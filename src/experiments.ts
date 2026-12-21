@@ -1,0 +1,87 @@
+export function scenario(code: string) {
+  const [mode, ...params] = code.split(':')
+  const [a, b, c] = params.map(Number)
+  const votes = a === 1 ? [1, 0, 1, 0, 0, 1, 0] : [0, 1, 1, 0, 1, 1, 0]
+  const cases = [
+    [2, 0],
+    [5, 0],
+    [6, 1],
+    [7, 0],
+    [8, 1],
+    [9, 1],
+  ]
+  const series = [a, b, c]
+  const isError = ['mean', 'median', 'bowl', 'capacity', 'rate'].includes(mode)
+  const end = mode === 'votes' ? 7 : mode === 'line' ? 6 : 10
+  const start = mode === 'votes' || mode === 'capacity' ? 1 : 0
+  const step = mode === 'votes' ? 2 : 1
+  const seed = mode === 'bowl' ? 7 : mode === 'capacity' ? 9 : mode === 'rate' ? 3 : start
+  const loss = (x: number) => {
+    if (mode === 'bowl') return (x - a) ** 2
+    if (mode === 'capacity') return (x - a) ** 2 + 6
+    if (mode === 'rate') return (a - (x / 10) * c * (a - b) - b) ** 2
+    return series.reduce((sum, y) => sum + Math.abs(y - x) ** (mode === 'mean' ? 2 : 1), 0) / 3
+  }
+  const pretty = (n: number) => Number(n.toFixed(2))
+  const inspect = (v: number) => {
+    const count = votes.slice(0, v).filter(Boolean).length
+    const tp = cases.filter(([s, y]) => s >= v && y).length,
+      fp = cases.filter(([s, y]) => s >= v && !y).length
+    switch (mode) {
+      case 'boundary':
+        return 'Errors · ' + boundaryPoints(a || 5).filter(([x, , y]) => +(x >= v) !== y).length
+      case 'line':
+        return 'ŷ = ' + v + 'x + ' + b + '   ·   At x = 4, ŷ = ' + (4 * v + b)
+      case 'votes':
+        return 'Blue ' + count + '   ·   Coral ' + (v - count)
+      case 'margin':
+        return v < a || v > b ? 'Outside the gap' : 'Smaller gap · ' + Math.min(v - a, b - v)
+      case 'rate':
+        return 'From ' + a + ' to ' + pretty(a - (v / 10) * c * (a - b)) + '   ·   Goal ' + b
+      case 'cut':
+        return 'True positives ' + tp + '/3   ·   False alarms ' + fp + '   ·   Misses ' + (3 - tp)
+      case 'bowl':
+        return 'Loss ' + loss(v) + '   ·   Gradient ' + 2 * (v - a)
+      case 'capacity':
+        return 'Training ' + pretty(24 / v) + '   ·   Validation ' + loss(v)
+      default:
+        return (
+          'Values ' +
+          series.join(', ') +
+          '   ·   Mean ' +
+          (mode === 'mean' ? 'squared' : 'absolute') +
+          ' error ' +
+          pretty(loss(v))
+        )
+    }
+  }
+  const label = (
+    {
+      boundary: 'Cutoff',
+      line: 'Slope',
+      mean: 'Prediction',
+      median: 'Prediction',
+      bowl: 'Weight',
+      rate: 'Learning rate',
+      capacity: 'Complexity',
+      cut: 'Cutoff',
+      votes: 'Neighbors',
+      margin: 'Boundary',
+    } as Record<string, string>
+  )[mode]
+  return { mode, a, b, c, label, step, seed, start, end, votes, cases, isError, loss, inspect }
+}
+export function boundaryPoints(t = 5) {
+  return [
+    [t - 2.8, 2, 0],
+    [t - 2.8, 5, 0],
+    [t - 2.8, 8, 0],
+    [t - 0.7, 3.5, 0],
+    [t - 0.7, 6.5, 0],
+    [t + 0.3, 4, 1],
+    [t + 0.9, 7, 1],
+    [t + 1.9, 5, 1],
+    [t + 2.4, 8, 1],
+    [t + 2.4, 2, 1],
+  ]
+}
