@@ -440,7 +440,7 @@ const content: Entry[] = [
     'Carry over half of four.',
     'The prior velocity contributes two. The opposing gradient removes one, leaving a positive velocity.',
     [
-      'Choose every gradient that reverses a previous velocity of 4 under this rule.',
+      'The new velocity is half the old velocity plus the gradient. Which gradients reverse a velocity of 4?',
       '−3|−1|−5|+1',
       '02',
       'The new gradient must be below −2 to make the velocity negative.',
@@ -567,7 +567,7 @@ const content: Entry[] = [
     'Multiply each count by its cost.',
     'A costs 23 and B costs 14. The right policy depends on the harm each mistake causes.',
     [
-      'Which alternatives cost less than 14?',
+      'A miss costs 10 and a false alarm costs 1. Which alternatives cost less than 14?',
       '1 miss, 2 alarms|2 misses, 0 alarms|0 misses, 9 alarms',
       '02',
       'The totals are 12, 20 and 9. Minimize the relevant cost rather than the number of errors.',

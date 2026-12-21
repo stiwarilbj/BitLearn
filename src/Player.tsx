@@ -3,7 +3,7 @@ import { Bookmark, CheckCircle2, Lightbulb, X, ArrowRight } from 'lucide-react'
 import type { Lesson } from './course'
 import type { Attempt } from './progress'
 import { ModelView } from './Plot'
-import { scenario } from './experiments'
+import { scenario, coaching } from './experiments'
 import { ThemeSwitch } from './Theme'
 import { Tutor } from './Tutor'
 import { Example } from './Example'
@@ -40,8 +40,16 @@ export function Player({
   const answer = w.answer ?? ''
   const feedback = second
     ? lab
-      ? 'Change the control and compare the updated result with your goal.'
-      : 'Check each option separately. More than one can be correct.'
+      ? answer === correct
+        ? 'This setting meets the goal. Check your answer to see why.'
+        : coaching(task[1], Number(answer || scenario(task[1]).seed))
+      : status === 'retry'
+        ? [...answer].some((n) => !correct.includes(n))
+          ? 'At least one selected answer does not fit. Test each selection against the question.'
+          : 'Your selections fit so far. Look for another answer that also works.'
+        : 'There are ' +
+          correct.length +
+          ' correct choices. Try applying the rule from the first example to each one.'
     : hint
   const choose = (val: string) => {
     if (ok) return
@@ -105,11 +113,21 @@ export function Player({
         {lab ? (
           <ModelView
             code={task[1]}
+            locked={ok}
             value={w.answer !== undefined ? Number(answer) : undefined}
             onChange={(v) => choose(String(v))}
           />
         ) : (
           <>
+            {second && id === 44 && <Example lesson={lesson} />}
+            {second && id !== 44 && (
+              <details className="recap">
+                <summary>Review the example</summary>
+                <p>{prompt}</p>
+                <Example lesson={lesson} />
+                <p>{why}</p>
+              </details>
+            )}
             {second && <p className="small">Select all that apply.</p>}
             <div className={'choices ' + (second ? 'multi' : '')}>
               {options.map((o, i) => {

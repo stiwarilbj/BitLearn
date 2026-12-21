@@ -75,15 +75,19 @@ export function Learn({ p, begin, openUnit }: Props & { openUnit?: number }) {
           alt="A machine sorting blue spheres, golden cubes and coral pyramids"
         />
         <h1>Machine Learning</h1>
-        <p>Learn how machines find patterns in data and make predictions.</p>
+        <p>
+          {next
+            ? 'Learn how machines find patterns in data and make predictions.'
+            : 'Course complete! You finished all 88 lessons. Revisit a favorite or choose a new challenge in Practice.'}
+        </p>
         <div className="meta">
           <span>
             <Layers />
-            11 units
+            {units.length} units
           </span>
           <span>
             <BookOpen />
-            88 lessons
+            {lessons.length} lessons
           </span>
         </div>
         <button className="pill" onClick={() => begin(target)}>

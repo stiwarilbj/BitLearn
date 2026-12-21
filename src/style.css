@@ -1294,3 +1294,23 @@ dialog .actions {
   text-align: left;
   white-space: pre-line;
 }
+.draggable {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.recap {
+  max-width: 95%;
+  font-size: 0.79em;
+  margin: 1.1em auto;
+}
+.recap summary {
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.9em;
+  font-weight: 670;
+  color: var(--soft);
+}
+.recap p {
+  margin-top: 1em;
+}

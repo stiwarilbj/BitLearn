@@ -29,14 +29,43 @@ function Grid({
   yName,
   children,
   describe,
+  move,
 }: {
   xName: string
   yName: string
   children: React.ReactNode
   describe: string
+  move?: (x: number) => void
 }) {
+  function slide(e: React.PointerEvent<SVGSVGElement>) {
+    const svg = e.currentTarget
+    const matrix = svg.getScreenCTM()
+    if (!matrix || !move) return
+    const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(matrix.inverse())
+    move(Math.max(0, Math.min(10, Math.round((point.x - X(0)) / 40))))
+  }
   return (
-    <svg className="plot" viewBox="0 0 504 324" role="img" aria-label={describe}>
+    <svg
+      className={move ? 'plot draggable' : 'plot'}
+      onPointerDown={
+        move
+          ? (e) => {
+              e.currentTarget.setPointerCapture(e.pointerId)
+              slide(e)
+            }
+          : undefined
+      }
+      onPointerMove={
+        move
+          ? (e) => {
+              if (e.currentTarget.hasPointerCapture(e.pointerId)) slide(e)
+            }
+          : undefined
+      }
+      viewBox="0 0 504 324"
+      role="img"
+      aria-label={describe}
+    >
       {Array.from({ length: 11 }, (_, i) => (
         <path
           key={i}
@@ -62,16 +91,40 @@ function Grid({
     </svg>
   )
 }
-export function Scatter({ cutoff, at = 5, axis }: { cutoff?: number; at?: number; axis?: string }) {
+export function Scatter({
+  cutoff,
+  at = 5,
+  axis,
+  move,
+}: {
+  move?: (x: number) => void
+  cutoff?: number
+  at?: number
+  axis?: string
+}) {
   const points = boundaryPoints(at)
   return (
     <Grid
+      move={move}
       xName="Width"
       yName="Height"
       describe="Five blue circles on the left and five orange triangles on the right, at overlapping heights."
     >
       {points.map(([x, y, t], i) => (
-        <Dot key={i} x={x} y={y} tri={!!t} />
+        <g key={i}>
+          <Dot x={x} y={y} tri={!!t} />
+          {cutoff !== undefined && Number(x >= cutoff) !== t && (
+            <circle
+              cx={X(x)}
+              cy={Y(y)}
+              r="18"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              fill="none"
+              strokeDasharray="3 2"
+            />
+          )}
+        </g>
       ))}
       {(cutoff !== undefined || axis === 'Width') && (
         <path
@@ -91,14 +144,22 @@ export function ModelView({
   code,
   value,
   onChange,
+  locked = false,
 }: {
   code: string
+  locked?: boolean
   value?: number
   onChange: (n: number) => void
 }) {
   const { mode, a, b, label, loss, inspect, seed, start, end, step, votes, cases, isError } =
     scenario(code)
   const v = value ?? seed
+  const move = locked
+    ? undefined
+    : (n: number) => {
+        const next = Math.max(start, Math.min(end, n))
+        if (v !== next) onChange(next)
+      }
   const vals = Array.from({ length: end - start + 1 }, (_, i) => i + start)
   const max = Math.max(...vals.map(loss), mode === 'capacity' ? 24 : 0, 1)
   const path = (fn: (n: number) => number) =>
@@ -106,7 +167,7 @@ export function ModelView({
   return (
     <section className="experiment">
       {mode === 'boundary' ? (
-        <Scatter cutoff={v} at={a || 5} />
+        <Scatter move={move} cutoff={v} at={a || 5} />
       ) : mode === 'line' ? (
         <Grid
           xName="Input"
@@ -132,6 +193,7 @@ export function ModelView({
         </Grid>
       ) : isError ? (
         <Grid
+          move={move}
           xName={label}
           yName={mode === 'capacity' ? 'Error' : 'Loss'}
           describe={'Blue loss curve. ' + inspect(v)}
@@ -204,6 +266,8 @@ export function ModelView({
         {label}
         <input
           type="range"
+          disabled={locked}
+          aria-valuetext={String(mode === 'rate' ? v / 10 : v)}
           aria-label={label}
           min={start}
           max={end}

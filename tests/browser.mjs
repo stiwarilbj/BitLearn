@@ -49,7 +49,14 @@ try {
   )
   await shot('feedback')
   await button('Continue').click()
-  await page.getByRole('slider').fill('3')
+  const plot = await find('.draggable').boundingBox()
+  await page.mouse.move(plot.x + plot.width * 0.24, plot.y + plot.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(plot.x + plot.width * 0.355, plot.y + plot.height / 2, { steps: 6 })
+  await page.mouse.up()
+  assert.equal(await page.getByRole('slider').inputValue(), '3')
+  await button('Hint').click()
+  await page.getByText(/dashed rings/).waitFor()
   await button('Exit lesson').click()
   await page.reload()
   await button('Continue course').click()
@@ -77,6 +84,11 @@ try {
       await submit()
       await page.getByText(l.task[0], { exact: true }).waitFor()
       if (l.task[1].includes('|')) {
+        if (l.id === 2) {
+          await page.getByText('Review the example').click()
+          await find('details table').waitFor()
+          await page.getByText('Review the example').click()
+        }
         for (const i of l.task[2]) await tap(find('.multi button').nth(Number(i)))
       } else {
         await page.getByRole('slider').fill(l.task[2])

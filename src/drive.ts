@@ -17,6 +17,7 @@ declare global {
           initTokenClient: (o: {
             client_id: string
             scope: string
+            include_granted_scopes: false
             callback: (t: Authorization) => void
             error_callback: () => void
           }) => TokenClient
@@ -47,6 +48,7 @@ export function authorize(client_id: string) {
     const client = window.google.accounts.oauth2.initTokenClient({
       client_id,
       scope,
+      include_granted_scopes: false,
       callback: (t) => (t.access_token ? resolve(t) : fail()),
       error_callback: fail,
     })
