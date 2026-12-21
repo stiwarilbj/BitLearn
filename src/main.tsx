@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BookOpen, Box, FlaskConical, Layers, Pencil } from 'lucide-react'
 import '@fontsource-variable/figtree'
 import './style.css'
-import { allLessons as lessons, courseOf, isLast, machine, systems } from './courses'
+import { allLessons as lessons, courseOf, isLast, machine, systems, courses, dsa } from './courses'
 import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
 import { Account } from './Account'
@@ -28,18 +28,20 @@ function App() {
   const [failed, warn] = useState(false)
   const lesson = page === 'lesson' ? lessons[Number(slug) - 1] : undefined
   const [opened, remember] = useState<number | undefined>(lesson?.id)
+  const direct = courses.find((c) => c.path === page)
   const course =
-    page === systems.path ||
-    (page === 'labs' && systemLabs.some((lab) => lab.slug === slug)) ||
-    (['map', 'practice'].includes(page) && slug === systems.path)
-      ? systems
-      : lesson
-        ? courseOf(lesson.id)
-        : ['learn', 'map', 'practice'].includes(page)
-          ? machine
-          : courseOf(p.last?.id)
-  const practicePath = course === systems ? 'practice/' + systems.path : 'practice'
-  const onCourse = page === 'home' || page === 'learn' || page === systems.path
+    direct ??
+    (lesson
+      ? courseOf(lesson.id)
+      : page === 'map' || page === 'practice'
+        ? (courses.find((c) => c.path === slug) ?? machine)
+        : page === 'labs' && slug === 'interviews'
+          ? dsa
+          : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+            ? systems
+            : courseOf(p.last?.id))
+  const practicePath = course === machine ? 'practice' : 'practice/' + course.path
+  const onCourse = page === 'home' || !!direct
   useEffect(() => {
     const onHash = () => {
       navigate(route())

@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from 'react'
-import { ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
-import { systems, type Course } from './courses'
+import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
+import { systems, dsa, type Course } from './courses'
 import { SystemIcon } from './Systems'
 import { systemLabs } from './SystemLabs'
 import { Art } from './Library'
@@ -61,6 +61,42 @@ export function Labs({ slug }: { slug?: string }) {
   const index = Number(slug),
     lab = labs[index]
   const sim = systemLabs.find((s) => s.slug === slug)
+  const [exercise, pickExercise] = useState(0)
+  if (slug === 'interviews') {
+    const l = dsa.lessons[exercise]
+    return (
+      <section className="page labpage">
+        <button className="maplink" onClick={() => (location.hash = 'labs')}>
+          <ArrowLeft />
+          All labs
+        </button>
+        <h1>Interview playground</h1>
+        <select
+          aria-label="Choose a Python example"
+          value={exercise}
+          onChange={(e) => pickExercise(+e.target.value)}
+        >
+          {dsa.units.map((name, i) => (
+            <optgroup label={name} key={name}>
+              {dsa.lessons.slice(i * 8, i * 8 + 8).map((l, j) => (
+                <option key={l.id} value={i * 8 + j}>
+                  {i * 8 + j + 1}. {l.title}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <p>{l.why}</p>
+        <Suspense fallback={<p>Preparing Python…</p>}>
+          <Python key={l.id} lesson={l} />
+        </Suspense>
+        <a className="maplink" href={'#lesson/' + l.id}>
+          Open lesson
+          <ArrowRight />
+        </a>
+      </section>
+    )
+  }
   if (sim)
     return (
       <section className="page labpage">
@@ -99,6 +135,17 @@ export function Labs({ slug }: { slug?: string }) {
       <p>
         Try a different input, inspect the result and rewind. Experiments leave course progress unchanged.
       </p>
+      <h2>{dsa.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/interviews')}>
+        <SystemIcon index={1} icon={CodeXml} />
+        Interview playground
+        <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + dsa.path)}>
+        <Network />
+        DSA concept map
+        <ArrowRight />
+      </button>
       <h2>Distributed Systems</h2>
       {systemLabs.map((s, i) => (
         <button key={s.slug} className="listitem" onClick={() => (location.hash = 'labs/' + s.slug)}>
@@ -145,6 +192,19 @@ const machineLinks = [
   [10],
   [],
 ]
+const interviewLinks = [
+  [1, 3, 4],
+  [2, 3, 6, 9],
+  [3, 4, 10],
+  [6, 9, 10],
+  [5, 7],
+  [6, 7, 8],
+  [7, 9, 10],
+  [8, 9, 10],
+  [9, 10],
+  [10],
+  [],
+]
 const systemsLinks = [
   [1, 2, 8, 10],
   [3, 9],
@@ -161,7 +221,7 @@ const systemsLinks = [
 ]
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
   const { units, lessons } = course
-  const links = course === systems ? systemsLinks : machineLinks
+  const links = course === dsa ? interviewLinks : course === systems ? systemsLinks : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

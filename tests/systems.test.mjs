@@ -4,16 +4,16 @@ import { allLessons, systems, machine, isLast, courseOf } from '../src/courses.t
 import { validate, merge, empty } from '../src/progress.ts'
 import { describe, fastest, snapshot, coach } from '../src/drills.ts'
 
-test('two independent courses, stable IDs, twelve complete systems units and distinct exercises', () => {
+test('independent courses, stable IDs, twelve complete systems units and distinct exercises', () => {
   assert.equal(systems.units.length, 12)
   assert.equal(systems.lessons.length, 96)
   assert.deepEqual(
     allLessons.map((l) => l.id),
-    Array.from({ length: 184 }, (_, i) => i + 1),
+    Array.from({ length: 272 }, (_, i) => i + 1),
   )
   assert.deepEqual(
     allLessons.filter((l) => isLast(l.id)).map((l) => l.id),
-    [88, 184],
+    [88, 184, 272],
   )
   assert.equal(courseOf(88), machine)
   for (const key of ['title', 'prompt', 'why', 'display', 'hint'])
@@ -66,7 +66,7 @@ test('every solution is reachable, has feedback and survives serialized backup v
   assert.equal(combined.work[88].finished, 1)
   assert.equal(combined.last.id, 184)
   assert.equal(combined.stars[184], 184)
-  assert.throws(() => validate({ ...p, last: { id: 185, at: 10 } }))
+  assert.throws(() => validate({ ...p, last: { id: 273, at: 10 } }))
 })
 test('routing excludes stale and unreachable replicas, waits when necessary and solves the incident traces', () => {
   assert.equal(fastest(snapshot(8, 8, 7, 8)), 2)

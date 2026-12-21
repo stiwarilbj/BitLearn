@@ -12,8 +12,9 @@ import {
 } from 'lucide-react'
 import { catalog, short } from './catalog'
 import type { Lesson } from './course'
-import { courses, systems, isSystem, type Course } from './courses'
+import { courses, systems, machine, dsa, isInterview, isSystem, type Course } from './courses'
 import { systemsOffset } from './distributed'
+import { InterviewArt } from './dsa/Art'
 import { SystemArt } from './Systems'
 import { reviewAfter, type Progress } from './progress'
 type Open = (id: number, practice?: boolean) => void
@@ -41,7 +42,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isSystem(l) && l.id % 8 !== 0 ? (
+      {isInterview(l) && l.id % 8 !== 0 ? (
+        <InterviewArt lesson={l} />
+      ) : isSystem(l) && l.id % 8 !== 0 ? (
         <SystemArt index={l.id - systemsOffset - 1} />
       ) : (
         <Art
@@ -76,7 +79,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
   const visible = expanded ?? Array.from(new Set([openUnit ?? current.unit, current.unit]))
   return (
     <div className="overview">
-      <section className={course === systems ? 'summary systems' : 'summary'}>
+      <section
+        className={
+          course === systems ? 'summary systems' : course === dsa ? 'summary interviews' : 'summary'
+        }
+      >
         <img className="machine" src={course.art} alt={course.alt} />
         <h1>{course.title}</h1>
         <p>
@@ -128,7 +135,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             </section>
           )
         })}
-        <button className="maplink" onClick={() => go(course === systems ? 'map/' + course.path : 'map')}>
+        <button className="maplink" onClick={() => go(course !== machine ? 'map/' + course.path : 'map')}>
           <Network /> Explore the concept map <ArrowRight />
         </button>
       </section>
@@ -238,7 +245,7 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
           <button
             key={c.path}
             aria-pressed={course === c}
-            onClick={() => go(c === systems ? 'practice/' + c.path : 'practice')}
+            onClick={() => go(c !== machine ? 'practice/' + c.path : 'practice')}
           >
             {c.title}
           </button>

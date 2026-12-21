@@ -1,4 +1,4 @@
-import { allLessons as lessons } from './courses.ts'
+import { allLessons as lessons, isInterview } from './courses.ts'
 export type Attempt = {
   at: number
   step: number
@@ -32,7 +32,10 @@ export function validate(data: unknown): Progress {
     const { at, step, answer, help, passed, finished, interval } = w
     if (
       answer !== undefined &&
-      (typeof answer !== 'string' || !/^\d{0,5}$/.test(answer) || Number(answer) > 9999)
+      (typeof answer !== 'string' ||
+        (isInterview(lessons[id - 1])
+          ? !/^\d{0,10}$/.test(answer)
+          : !/^\d{0,5}$/.test(answer) || Number(answer) > 9999))
     )
       invalid()
     if (finished !== undefined && !timestamp(finished)) invalid()

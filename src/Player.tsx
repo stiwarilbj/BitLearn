@@ -7,7 +7,9 @@ import { scenario, coaching } from './experiments'
 import { ThemeSwitch } from './Theme'
 import { Tutor } from './Tutor'
 import { Example } from './Example'
-import { isLast, isSystem } from './courses'
+import { BoardView, InterviewTask, Explore } from './dsa/Board'
+import { guide, solutionText } from './dsa/model'
+import { isInterview, isLast, isSystem } from './courses'
 import { RelatedLab } from './SystemLabs'
 import { Trace, SystemExperiment } from './Systems'
 import { coach, describe } from './drills'
@@ -33,6 +35,7 @@ export function Player({
   const { id, prompt, title, task, choices, why, hint } = lesson
   const [status, say] = useState<'idle' | 'hint' | 'retry' | 'explain'>('idle')
   const second = w.step === 1
+  const interview = isInterview(lesson)
   const system = isSystem(lesson)
   const lab = second && !task[1].includes('|')
   const pos = id === 1 ? 0 : (id * 7 + Math.floor(id / 3)) % choices.length
@@ -47,9 +50,11 @@ export function Player({
     ? lab
       ? answer === correct
         ? 'This setting meets the goal. Check your answer to see why.'
-        : system
-          ? coach(lesson.drill, answer)
-          : coaching(task[1], Number(answer || scenario(task[1]).seed))
+        : interview
+          ? guide(lesson.action, answer)
+          : system
+            ? coach(lesson.drill, answer)
+            : coaching(task[1], Number(answer || scenario(task[1]).seed))
       : status === 'retry'
         ? [...answer].some((n) => !correct.includes(n))
           ? 'At least one selected answer does not fit. Test each selection against the question.'
@@ -113,16 +118,20 @@ export function Player({
         </button>
         <ThemeSwitch />
       </div>
-      <div className={system ? 'question dsquestion' : 'question'}>
+      <div className={system || interview ? 'question dsquestion' : 'question'}>
         <h1>{title}</h1>
         <p>{second ? task[0] : prompt}</p>
         {!second &&
-          (system ? (
+          (interview ? (
+            <BoardView board={lesson.board} />
+          ) : system ? (
             <Trace lesson={lesson} />
           ) : (
             <Example lesson={lesson} selected={options[Number(w.answer)]} />
           ))}
-        {second && system ? (
+        {second && interview ? (
+          <InterviewTask action={lesson.action} value={answer} locked={ok} choose={choose} />
+        ) : second && system ? (
           <SystemExperiment id={id} d={lesson.drill} value={answer} locked={ok} choose={choose} />
         ) : lab ? (
           <ModelView
@@ -191,11 +200,13 @@ export function Player({
                 {!ok && (
                   <div>
                     {lab
-                      ? system
-                        ? describe(lesson.drill)
-                        : scenario(task[1]).label +
-                          ' = ' +
-                          (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
+                      ? interview
+                        ? solutionText(lesson.action)
+                        : system
+                          ? describe(lesson.drill)
+                          : scenario(task[1]).label +
+                            ' = ' +
+                            (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
                       : second
                         ? [...correct].map((n) => options[+n]).join(' • ')
                         : choices[0]}
@@ -211,6 +222,7 @@ export function Player({
             )}
           </aside>
         )}
+        {interview && <Explore lesson={lesson} />}
         {second && ok && system && <RelatedLab id={id} />}
       </div>
       <footer className="checkbar">
