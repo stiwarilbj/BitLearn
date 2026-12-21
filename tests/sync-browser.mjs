@@ -6,16 +6,17 @@ const files = new Map(),
 const chrome = await chromium.launch({ channel: 'chrome' })
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 try {
-  async function openDevice() {
+  async function openDevice(allowSignIn = Promise.resolve()) {
     const page = await chrome.newPage()
     page.setDefaultTimeout(6000)
     page.on('pageerror', (e) => errors.push(e.message))
-    await page.route('https://accounts.google.com/gsi/client', (route) =>
-      route.fulfill({
+    await page.route('https://accounts.google.com/gsi/client', async (route) => {
+      await allowSignIn
+      return route.fulfill({
         contentType: 'text/javascript',
         body: `window.google={accounts:{oauth2:{initTokenClient:opts=>({requestAccessToken(){ if(opts.scope==='https://www.googleapis.com/auth/drive.appdata'&&!opts.include_granted_scopes) opts.callback({access_token:'test-only',expires_in:3600}) }})}}}`,
-      }),
-    )
+      })
+    })
     await page.route('https://www.googleapis.com/**', async (route) => {
       const r = route.request(),
         uri = new URL(r.url()),
@@ -126,10 +127,20 @@ try {
   await click(b, 'Close')
   await b.goto(url + '#practice/distributed-systems')
   await b.getByText(/1 of 96/).waitFor()
-  const third = await openDevice()
+  // Reproduce a late Google Identity load while importing a backup in a fresh profile.
+  let release
+  const pending = new Promise((resolve) => {
+    release = resolve
+  })
+  const third = await openDevice(pending)
   await click(third, 'Sign in')
+  const input = third.getByLabel('Google web client ID')
+  if (await input.count()) await input.fill('1234-test.apps.googleusercontent.com')
   await third.locator('#restore').setInputFiles(path)
   await third.getByText(/Backup merged/).waitFor()
+  release()
+  await third.getByRole('button', { name: 'Continue with Google', exact: true }).waitFor()
+  assert.equal(await third.getByText(/Backup merged/).isVisible(), true)
   await click(third, 'Close')
   await third.goto(url + '#practice/distributed-systems')
   await third.getByText(/1 of 96/).waitFor()

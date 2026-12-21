@@ -17,6 +17,8 @@ export function Account({ p, add }: Props) {
   const [ready, prepare] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, notify] = useState('')
+  // Loading Google Identity can finish after an offline import.
+  const [backupMessage, reportBackup] = useState('')
   const [open, setOpen] = useState(false)
   const [retry, repeat] = useState(0)
   const syncing = useRef(false)
@@ -106,7 +108,14 @@ export function Account({ p, add }: Props) {
           'Sign in'
         )}
       </button>
-      <dialog ref={dialog} onClose={() => setOpen(false)} aria-labelledby="save">
+      <dialog
+        ref={dialog}
+        onClose={() => {
+          setOpen(false)
+          reportBackup('')
+        }}
+        aria-labelledby="save"
+      >
         <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>
           <X />
         </button>
@@ -183,6 +192,9 @@ export function Account({ p, add }: Props) {
             Import
           </button>
         </div>
+        <div className="small" role="status">
+          {backupMessage}
+        </div>
         <input
           hidden
           type="file"
@@ -195,9 +207,9 @@ export function Account({ p, add }: Props) {
             try {
               if (file.size > 500000) throw Error()
               add(validate(JSON.parse(await file.text())))
-              notify('Backup merged with local progress.')
+              reportBackup('Backup merged with local progress.')
             } catch {
-              notify('Choose a valid BitLearn progress file.')
+              reportBackup('Choose a valid BitLearn progress file.')
             }
           }}
         />
