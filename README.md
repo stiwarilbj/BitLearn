@@ -1,12 +1,35 @@
 # BitLearn
 
-[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
+[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Part 1 covers **Machine Learning** in 88 short lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 49 courses in the catalog are proposals for future parts.
-
-## Machine Learning
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons and **Distributed Systems** in 96 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 48 courses in the catalog are proposals for future parts.
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
+
+## Distributed Systems
+
+[Start with a missing reply](https://stiwarilbj.github.io/BitLearn/#lesson/89) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/distributed-systems). Each lesson pairs a visual scenario with a second exercise. You can replay the scenario, reorder events, change a parameter, select machines or route reads. All twelve units work offline without a code editor.
+
+| Unit | First lesson | What you will explore |
+| --- | --- | --- |
+| 1 | [Partial Failure](https://stiwarilbj.github.io/BitLearn/#lesson/89) | Lost replies, timeouts, idempotence and backoff |
+| 2 | [Time and Causality](https://stiwarilbj.github.io/BitLearn/#lesson/97) | Clock skew, happens-before, Lamport clocks and vector clocks |
+| 3 | [Replication and Stale Reads](https://stiwarilbj.github.io/BitLearn/#lesson/105) | Apply lag, read-your-writes and monotonic reads |
+| 4 | [Consistency Models](https://stiwarilbj.github.io/BitLearn/#lesson/113) | Operation intervals, linearizability, causality and convergence |
+| 5 | [Partitioning Data](https://stiwarilbj.github.io/BitLearn/#lesson/121) | Range and hash placement, hot keys and live migration |
+| 6 | [Quorums and Partitions](https://stiwarilbj.github.io/BitLearn/#lesson/129) | Read and write sets, CAP, handoff and repair |
+| 7 | [Consensus with Raft](https://stiwarilbj.github.io/BitLearn/#lesson/137) | Elections, log matching, commitment and recovery |
+| 8 | [Distributed Transactions](https://stiwarilbj.github.io/BitLearn/#lesson/145) | Prepare, durable decisions, coordinator failure and sagas |
+| 9 | [Messaging and Streams](https://stiwarilbj.github.io/BitLearn/#lesson/153) | Delivery semantics, partition order, replay and backpressure |
+| 10 | [Concurrent Updates](https://stiwarilbj.github.io/BitLearn/#lesson/161) | Conflict detection, version vectors, mergeable sets and counters |
+| 11 | [Operating a Distributed Service](https://stiwarilbj.github.io/BitLearn/#lesson/169) | Tail latency, retry storms, load shedding and tracing |
+| 12 | [Final Design Challenge](https://stiwarilbj.github.io/BitLearn/#lesson/177) | Keep a ticket service correct through a lost receipt, a regional split and recovery |
+
+Try [Retry a deposit](https://stiwarilbj.github.io/BitLearn/#labs/delivery), [Replica routing](https://stiwarilbj.github.io/BitLearn/#labs/replicas) and [Split a cluster](https://stiwarilbj.github.io/BitLearn/#labs/quorums) for open-ended practice. These simulations run locally and leave your recorded answers alone.
+
+The course uses simplified models. Replica routing assumes one ordered version history per record. The quorum exercise counts replies in a fixed membership. The Raft lessons assume crash failures and fixed membership. For the protocol details, see the original papers on [Raft](https://raft.github.io/raft.pdf) and [Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).
+
+## Machine Learning
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -24,15 +47,19 @@ Each unit contains seven lessons and a challenge. Start anywhere, bookmark an ex
 
 ## Local use and privacy
 
-* Visit once online and allow the service worker to install. The production build caches the course, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+* Visit once online and allow the service worker to install. The production build caches both courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
 * Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and Lesson Studio drafts stay on each device.
-* Labs include six model experiments with replay, a tiny neural network trained in the browser and an optional Python playground. Its editable examples run in a fresh MicroPython worker with a five-second limit. The interpreter supports a subset of Python. Use your own code and keep private data out of examples.
+* Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional Python playground. Its editable examples run in a fresh MicroPython worker with a five-second limit. The interpreter supports a subset of Python. Use your own code and keep private data out of examples.
 * Hints and worked explanations are built into every lesson. If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong and never grades your work.
 * No analytics or hosted application database. Google is optional. A configured site loads Google's sign-in script when you open the account dialog. Only choosing to authorize Google allows BitLearn to sync progress.
 
 ## Google sync
 
+The personal GitHub Pages deployment is configured for the owner’s Google test account. Google may show a testing notice. The interactive courses are available without signing in.
+
 On each computer, use **Sign in → Continue with Google** with the same authorized account. **Sync now** checks for changes before you change devices. Keep the page open until sync succeeds. BitLearn also syncs after a short pause in activity, on reconnect and when you return to the tab during a session. Google may ask you to sign in again after a reload or when a token expires.
+
+Both courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. The local storage key and Drive filename prefix retain their original names for compatibility.
 
 The app uses [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and only the [Drive app data folder](https://developers.google.com/workspace/drive/api/guides/appdata) scope. It stores a separate progress file per browser. The most recently updated attempt and bookmark decisions win. Previously earned completions are retained. The access token lives in memory. Signing out ends sync for this tab and keeps local work. Use a separate browser profile for each person. Remove the connection in your Google account settings to revoke access.
 
@@ -45,7 +72,13 @@ The app uses [Google Identity Services](https://developers.google.com/identity/o
 
 ## Development
 
-Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `npm test` for curriculum, numerical experiments, backup validation and simulated Drive tests. Run `npm run build` followed by `npm run preview` to serve a production build on port 4173. In a second terminal, run `npm run test:browser` with Google Chrome installed to exercise all lessons offline, labs and backup transfer using fresh profiles.
+Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `npm test` for curriculum, numerical experiments, backup validation and simulated Drive tests. Run `npm run build` followed by `npm run preview` to serve a production build on port 4173. With the preview server running and Chrome installed, use a second terminal for browser checks.
+
+* `npm run test:browser` completes all 88 Machine Learning lessons, runs the labs and transfers an offline backup.
+* `npm run test:systems` completes all 96 Distributed Systems lessons offline and checks both course boundaries, practice, saved attempts and all three systems labs.
+* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks both courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+
+Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 
 Pushes to main run tests, build the static website and deploy the dist directory through GitHub Pages. The service worker is generated after the build, so no server process or external CDN is needed for lessons.
 

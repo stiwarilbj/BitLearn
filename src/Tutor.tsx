@@ -41,7 +41,7 @@ export function Tutor({ question, why }: { question: string; why: string }) {
       try {
         set('Writing a second explanation…')
         const answer = await session.prompt(
-          'Explain this machine learning concept in two short plain English sentences, using a concrete analogy. Preserve the facts in the course explanation. No Markdown. Question: ' +
+          'Explain this computer science concept in two short plain English sentences, using a concrete analogy. Preserve the facts in the course explanation. No Markdown. Question: ' +
             question +
             ' Course explanation: ' +
             why,

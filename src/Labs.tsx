@@ -1,6 +1,8 @@
 import { useState, lazy, Suspense } from 'react'
 import { ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
-import { units } from './course'
+import { systems, type Course } from './courses'
+import { SystemIcon } from './Systems'
+import { systemLabs } from './SystemLabs'
 import { Art } from './Library'
 import { Sandbox } from './Plot'
 import { Neural } from './Neural'
@@ -58,6 +60,19 @@ const labs = [
 export function Labs({ slug }: { slug?: string }) {
   const index = Number(slug),
     lab = labs[index]
+  const sim = systemLabs.find((s) => s.slug === slug)
+  if (sim)
+    return (
+      <section className="page labpage">
+        <button className="maplink" onClick={() => (location.hash = 'labs')}>
+          <ArrowLeft />
+          All labs
+        </button>
+        <h1>{sim.name}</h1>
+        <p>{sim.intro}</p>
+        <sim.Experiment />
+      </section>
+    )
   if (lab)
     return (
       <section className="page labpage">
@@ -84,6 +99,20 @@ export function Labs({ slug }: { slug?: string }) {
       <p>
         Try a different input, inspect the result and rewind. Experiments leave course progress unchanged.
       </p>
+      <h2>Distributed Systems</h2>
+      {systemLabs.map((s, i) => (
+        <button key={s.slug} className="listitem" onClick={() => (location.hash = 'labs/' + s.slug)}>
+          <SystemIcon index={i} icon={s.icon} />
+          {s.name}
+          <ChevronRight />
+        </button>
+      ))}
+      <button className="maplink" onClick={() => (location.hash = 'map/' + systems.path)}>
+        <Network />
+        Distributed Systems concept map
+        <ArrowRight />
+      </button>
+      <h2>Machine Learning</h2>
       {labs.map(([name, , , art], i) => (
         <button key={name} className="listitem" onClick={() => (location.hash = 'labs/' + i)}>
           <Art i={art} />
@@ -103,7 +132,7 @@ export function Labs({ slug }: { slug?: string }) {
     </section>
   )
 }
-const links = [
+const machineLinks = [
   [1, 2, 4],
   [5, 9],
   [3, 5],
@@ -116,7 +145,23 @@ const links = [
   [10],
   [],
 ]
-export function ConceptMap({ begin }: { begin: (id: number) => void }) {
+const systemsLinks = [
+  [1, 2, 8, 10],
+  [3, 9],
+  [3, 5],
+  [5, 7, 9],
+  [5, 10],
+  [6, 11],
+  [7, 11],
+  [8, 11],
+  [9, 10],
+  [11],
+  [11],
+  [],
+]
+export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
+  const { units, lessons } = course
+  const links = course === systems ? systemsLinks : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>
@@ -126,7 +171,7 @@ export function ConceptMap({ begin }: { begin: (id: number) => void }) {
   return (
     <section className="page">
       <h1>Concept map</h1>
-      <p>Follow the connections between Machine Learning units.</p>
+      <p>Follow the connections between {course.title} units.</p>
       <select aria-label="Choose a concept" value={focus} onChange={(e) => pick(+e.target.value)}>
         {units.map((u, i) => (
           <option value={i} key={u}>
@@ -142,7 +187,7 @@ export function ConceptMap({ begin }: { begin: (id: number) => void }) {
             <span />
           </>
         )}
-        <button className="pill" onClick={() => begin(focus * 8 + 1)}>
+        <button className="pill" onClick={() => begin(lessons[focus * 8].id)}>
           {units[focus]}
           <ArrowRight />
         </button>

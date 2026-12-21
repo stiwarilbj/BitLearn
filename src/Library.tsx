@@ -11,7 +11,10 @@ import {
   Network,
 } from 'lucide-react'
 import { catalog, short } from './catalog'
-import { lessons, units, type Lesson } from './course'
+import type { Lesson } from './course'
+import { courses, systems, isSystem, type Course } from './courses'
+import { systemsOffset } from './distributed'
+import { SystemArt } from './Systems'
 import { reviewAfter, type Progress } from './progress'
 type Open = (id: number, practice?: boolean) => void
 type Props = { p: Progress; begin: Open }
@@ -38,17 +41,21 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      <Art
-        i={
-          l.id % 8 === 0
-            ? 7
-            : l.unit === 0
-              ? l.id - 1
-              : (l.id + l.unit * 2) % 8 === 7
-                ? 8
-                : (l.id + l.unit * 2) % 8
-        }
-      />
+      {isSystem(l) && l.id % 8 !== 0 ? (
+        <SystemArt index={l.id - systemsOffset - 1} />
+      ) : (
+        <Art
+          i={
+            l.id % 8 === 0
+              ? 7
+              : l.unit === 0
+                ? l.id - 1
+                : (l.id + l.unit * 2) % 8 === 7
+                  ? 8
+                  : (l.id + l.unit * 2) % 8
+          }
+        />
+      )}
       <span className="rowtext">
         <b>{l.title}</b>
         <small>
@@ -59,26 +66,25 @@ export function Row({
     </button>
   )
 }
-export function Learn({ p, begin, openUnit }: Props & { openUnit?: number }) {
+export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: number; course: Course }) {
+  const { lessons, units } = course
   const next = lessons.find((l) => !p.work[l.id]?.finished)
-  const last = p.last?.id
-  const target = last && p.work[last] && !p.work[last].finished ? last : (next?.id ?? 1)
-  const [expanded, toggle] = useState<number[]>(
-    Array.from(new Set([openUnit ?? Math.floor((target - 1) / 8), Math.floor((target - 1) / 8)])),
-  )
+  const last = lessons.filter((l) => p.work[l.id]).sort((a, b) => p.work[b.id].at - p.work[a.id].at)[0]
+  const current = last && !p.work[last.id].finished ? last : (next ?? lessons[0])
+  const target = current.id
+  const [expanded, toggle] = useState<number[] | undefined>()
+  const visible = expanded ?? Array.from(new Set([openUnit ?? current.unit, current.unit]))
   return (
     <div className="overview">
-      <section className="summary">
-        <img
-          className="machine"
-          src="./machine.webp"
-          alt="A machine sorting blue spheres, golden cubes and coral pyramids"
-        />
-        <h1>Machine Learning</h1>
+      <section className={course === systems ? 'summary systems' : 'summary'}>
+        <img className="machine" src={course.art} alt={course.alt} />
+        <h1>{course.title}</h1>
         <p>
           {next
-            ? 'Learn how machines find patterns in data and make predictions.'
-            : 'Course complete! You finished all 88 lessons. Revisit a favorite or choose a new challenge in Practice.'}
+            ? course.intro
+            : 'Course complete! You finished all ' +
+              lessons.length +
+              ' lessons. Revisit a favorite or choose a new challenge in Practice.'}
         </p>
         <div className="meta">
           <span>
@@ -91,19 +97,19 @@ export function Learn({ p, begin, openUnit }: Props & { openUnit?: number }) {
           </span>
         </div>
         <button className="pill" onClick={() => begin(target)}>
-          {!next ? 'Review course' : p.last ? 'Continue course' : 'Start course'} <ArrowRight />
+          {!next ? 'Review course' : last ? 'Continue course' : 'Start course'} <ArrowRight />
         </button>
       </section>
       <section className="units">
         {units.map((name, i) => {
           const group = lessons.slice(8 * i, 8 * i + 8),
-            show = expanded.includes(i)
+            show = visible.includes(i)
           return (
             <section className="unit" key={name}>
               <button
                 className="disclose"
                 aria-expanded={show}
-                onClick={() => toggle(show ? expanded.filter((x) => x !== i) : [...expanded, i])}
+                onClick={() => toggle(show ? visible.filter((x) => x !== i) : [...visible, i])}
               >
                 <span>
                   <small>Unit {i + 1}</small>
@@ -122,7 +128,7 @@ export function Learn({ p, begin, openUnit }: Props & { openUnit?: number }) {
             </section>
           )
         })}
-        <button className="maplink" onClick={() => go('map')}>
+        <button className="maplink" onClick={() => go(course === systems ? 'map/' + course.path : 'map')}>
           <Network /> Explore the concept map <ArrowRight />
         </button>
       </section>
@@ -132,20 +138,36 @@ export function Learn({ p, begin, openUnit }: Props & { openUnit?: number }) {
 export function Courses({ p, begin }: Props) {
   const [q, search] = useState('')
   const text = q.trim().toLowerCase()
-  const hits = lessons.filter(
-    (l) =>
-      text && (l.title + ' ' + units[l.unit] + ' ' + l.prompt + ' ' + l.why).toLowerCase().includes(text),
+  const hits = courses.map((course) => ({
+    course,
+    items: course.lessons.filter(
+      (l) =>
+        text &&
+        [l.title, course.units[l.unit], l.prompt, l.why, l.task[0]]
+          .join(' ')
+          .toLowerCase()
+          .includes(text),
+    ),
+  }))
+  const ready = courses.filter((course) =>
+    Object.entries(catalog).some(
+      ([category, names]) =>
+        names.includes(course.title) && (category + ' ' + course.title).toLowerCase().includes(text),
+    ),
   )
   const groups = Object.entries(catalog)
     .map(([category, names]) => ({
       category,
-      names: names.filter((name) => (category + ' ' + name).toLowerCase().includes(text)),
+      names: names.filter(
+        (name) =>
+          !courses.some((c) => c.title === name) && (category + ' ' + name).toLowerCase().includes(text),
+      ),
     }))
     .filter((x) => x.names.length)
   return (
     <section className="page">
       <h1>Courses</h1>
-      <p>Machine Learning is ready. The remaining subjects are planned for later parts.</p>
+      <p>Choose a course or search for a lesson.</p>
       <label className="search">
         <Search />
         <input
@@ -156,38 +178,53 @@ export function Courses({ p, begin }: Props) {
           onChange={(e) => search(e.target.value)}
         />
       </label>
-      {hits.length > 0 && (
-        <>
-          <h2>Machine Learning lessons</h2>
-          {hits.map((l) => (
-            <Row key={l.id} l={l} p={p} run={() => begin(l.id)} />
+      {ready.length > 0 && (
+        <div className="ready">
+          {ready.map((c) => (
+            <button key={c.path} className="listitem" onClick={() => go(c.path)}>
+              <img alt="" src={c.art} />
+              <span>
+                <b>{c.title}</b>
+                <small>
+                  {c.units.length} units · {c.lessons.filter((l) => p.work[l.id]?.finished).length} of{' '}
+                  {c.lessons.length} lessons complete
+                </small>
+              </span>
+              <ArrowRight />
+            </button>
           ))}
-        </>
+        </div>
+      )}
+      {hits.map(
+        ({ course, items }) =>
+          items.length > 0 && (
+            <div key={course.path}>
+              <h2>{course.title} lessons</h2>
+              {items.map((l) => (
+                <Row key={l.id} l={l} p={p} run={() => begin(l.id)} />
+              ))}
+            </div>
+          ),
       )}
       {groups.map(({ category, names }) => (
         <div key={category}>
           <h2>{category}</h2>
-          {names.map((name) =>
-            name === 'Machine Learning' ? (
-              <button key={name} className="listitem" onClick={() => go('learn')}>
-                <Art i={0} />
-                {name}
-                <ArrowRight />
-              </button>
-            ) : (
-              <div key={name} className="listitem">
-                {name}
-                <small>{short.has(name) ? 'Short · ' : ''}Planned</small>
-              </div>
-            ),
-          )}
+          {names.map((name) => (
+            <div key={name} className="listitem">
+              {name}
+              <small>{short.has(name) ? 'Short · ' : ''}Planned</small>
+            </div>
+          ))}
         </div>
       ))}
-      {!hits.length && !groups.length && <p>No matches. Try “trees” or “gradient”.</p>}
+      {!ready.length && !hits.some((h) => h.items.length) && !groups.length && (
+        <p>No matches. Try “trees” or “gradient”.</p>
+      )}
     </section>
   )
 }
-export function Practice({ p, begin }: Props) {
+export function Practice({ p, begin, course }: Props & { course: Course }) {
+  const { lessons, units } = course
   const [tab, setTab] = useState('Review')
   const due = lessons.filter((l) => p.work[l.id]?.finished && reviewAfter(p.work[l.id]) <= Date.now())
   const saved = lessons.filter((l) => p.stars[l.id] > 0)
@@ -196,7 +233,21 @@ export function Practice({ p, begin }: Props) {
   return (
     <section className="page">
       <h1>Practice</h1>
-      <p>{completed.length} of 88 lessons complete. Revisit a difficult idea or try a challenge.</p>
+      <div className="tabs">
+        {courses.map((c) => (
+          <button
+            key={c.path}
+            aria-pressed={course === c}
+            onClick={() => go(c === systems ? 'practice/' + c.path : 'practice')}
+          >
+            {c.title}
+          </button>
+        ))}
+      </div>
+      <p>
+        {completed.length} of {lessons.length} lessons complete. Revisit a difficult idea or try a
+        challenge.
+      </p>
       <div className="tabs">
         {['Review', 'Bookmarks', 'Completed'].map((t) => (
           <button key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>
@@ -217,7 +268,7 @@ export function Practice({ p, begin }: Props) {
       )}
       <h2>Unit challenges</h2>
       {units.map((u, i) => (
-        <button key={u} className="listitem" onClick={() => begin((i + 1) * 8, true)}>
+        <button key={u} className="listitem" onClick={() => begin(lessons[i * 8 + 7].id, true)}>
           <Art i={7} />
           {u}
           <ChevronRight />

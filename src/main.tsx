@@ -3,7 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { BookOpen, Box, FlaskConical, Layers, Pencil } from 'lucide-react'
 import '@fontsource-variable/figtree'
 import './style.css'
-import { lessons } from './course'
+import { allLessons as lessons, courseOf, isLast, machine, systems } from './courses'
+import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
 import { Account } from './Account'
 import { Learn, Courses, Practice } from './Library'
@@ -18,7 +19,7 @@ const navigation = [
   ['Labs', FlaskConical],
 ] as const
 function route() {
-  return location.hash.slice(1) || 'learn'
+  return location.hash.slice(1) || 'home'
 }
 function App() {
   const [url, navigate] = useState(route)
@@ -26,7 +27,19 @@ function App() {
   const [p, update] = useState<Progress>(read)
   const [failed, warn] = useState(false)
   const lesson = page === 'lesson' ? lessons[Number(slug) - 1] : undefined
-  const [openUnit, unit] = useState<number | undefined>(lesson?.unit)
+  const [opened, remember] = useState<number | undefined>(lesson?.id)
+  const course =
+    page === systems.path ||
+    (page === 'labs' && systemLabs.some((lab) => lab.slug === slug)) ||
+    (['map', 'practice'].includes(page) && slug === systems.path)
+      ? systems
+      : lesson
+        ? courseOf(lesson.id)
+        : ['learn', 'map', 'practice'].includes(page)
+          ? machine
+          : courseOf(p.last?.id)
+  const practicePath = course === systems ? 'practice/' + systems.path : 'practice'
+  const onCourse = page === 'home' || page === 'learn' || page === systems.path
   useEffect(() => {
     const onHash = () => {
       navigate(route())
@@ -48,9 +61,8 @@ function App() {
   }, [])
   useEffect(() => {
     document.title =
-      (lesson?.title ?? (page === 'learn' ? 'Machine Learning' : page[0].toUpperCase() + page.slice(1))) +
-      ' · BitLearn'
-  }, [page, lesson])
+      (lesson?.title ?? (onCourse ? course.title : page[0].toUpperCase() + page.slice(1))) + ' · BitLearn'
+  }, [page, lesson, course, onCourse])
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(p))
@@ -71,12 +83,12 @@ function App() {
     if ((p.work[id]?.passed && p.work[id].step === 1) || practice)
       save(id, { answer: undefined, passed: false, step: 0, help: false })
     else save(id, {})
-    unit(lessons[id - 1].unit)
+    remember(id)
     location.hash = 'lesson/' + id + (practice ? '/practice' : '')
   }
   function exit() {
-    if (lesson) unit(lesson.unit)
-    location.hash = 'learn'
+    if (lesson) remember(lesson.id)
+    location.hash = course.path
   }
   return (
     <>
@@ -87,16 +99,25 @@ function App() {
       )}
       <header hidden={!!lesson}>
         <div className="bar">
-          <a className="brand" href="#learn">
+          <a className="brand" href={'#' + course.path}>
             <Box />
             BitLearn
           </a>
           <nav>
             {navigation.map(([label, Icon]) => (
               <a
-                href={'#' + label.toLowerCase()}
+                href={
+                  '#' +
+                  (label === 'Learn'
+                    ? course.path
+                    : label === 'Practice'
+                      ? practicePath
+                      : label.toLowerCase())
+                }
                 aria-current={
-                  page === label.toLowerCase() || (label === 'Labs' && ['map', 'studio'].includes(page))
+                  (label === 'Learn' && onCourse) ||
+                  page === label.toLowerCase() ||
+                  (label === 'Labs' && ['map', 'studio'].includes(page))
                     ? 'page'
                     : undefined
                 }
@@ -122,8 +143,8 @@ function App() {
           exit={exit}
           advance={() => {
             if (mode === 'practice') {
-              location.hash = 'practice'
-            } else if (lesson.id === lessons.length) exit()
+              location.hash = practicePath
+            } else if (isLast(lesson.id)) exit()
             else begin(lesson.id + 1)
           }}
           practice={mode === 'practice'}
@@ -140,15 +161,21 @@ function App() {
           {page === 'courses' ? (
             <Courses p={p} begin={begin} />
           ) : page === 'practice' ? (
-            <Practice p={p} begin={begin} />
+            <Practice course={course} p={p} begin={begin} />
           ) : page === 'labs' ? (
             <Labs slug={slug} />
           ) : page === 'map' ? (
-            <ConceptMap begin={begin} />
+            <ConceptMap key={course.path} course={course} begin={begin} />
           ) : page === 'studio' ? (
             <Studio />
           ) : (
-            <Learn p={p} begin={begin} openUnit={openUnit} />
+            <Learn
+              key={course.path}
+              course={course}
+              p={p}
+              begin={begin}
+              openUnit={opened && courseOf(opened) === course ? lessons[opened - 1].unit : undefined}
+            />
           )}
         </main>
       )}

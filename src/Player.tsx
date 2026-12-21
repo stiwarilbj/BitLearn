@@ -7,6 +7,10 @@ import { scenario, coaching } from './experiments'
 import { ThemeSwitch } from './Theme'
 import { Tutor } from './Tutor'
 import { Example } from './Example'
+import { isLast, isSystem } from './courses'
+import { RelatedLab } from './SystemLabs'
+import { Trace, SystemExperiment } from './Systems'
+import { coach, describe } from './drills'
 export function Player({
   lesson,
   w,
@@ -29,6 +33,7 @@ export function Player({
   const { id, prompt, title, task, choices, why, hint } = lesson
   const [status, say] = useState<'idle' | 'hint' | 'retry' | 'explain'>('idle')
   const second = w.step === 1
+  const system = isSystem(lesson)
   const lab = second && !task[1].includes('|')
   const pos = id === 1 ? 0 : (id * 7 + Math.floor(id / 3)) % choices.length
   const options = second
@@ -42,7 +47,9 @@ export function Player({
     ? lab
       ? answer === correct
         ? 'This setting meets the goal. Check your answer to see why.'
-        : coaching(task[1], Number(answer || scenario(task[1]).seed))
+        : system
+          ? coach(lesson.drill, answer)
+          : coaching(task[1], Number(answer || scenario(task[1]).seed))
       : status === 'retry'
         ? [...answer].some((n) => !correct.includes(n))
           ? 'At least one selected answer does not fit. Test each selection against the question.'
@@ -106,11 +113,18 @@ export function Player({
         </button>
         <ThemeSwitch />
       </div>
-      <div className="question">
+      <div className={system ? 'question dsquestion' : 'question'}>
         <h1>{title}</h1>
         <p>{second ? task[0] : prompt}</p>
-        {!second && <Example lesson={lesson} selected={options[Number(w.answer)]} />}
-        {lab ? (
+        {!second &&
+          (system ? (
+            <Trace lesson={lesson} />
+          ) : (
+            <Example lesson={lesson} selected={options[Number(w.answer)]} />
+          ))}
+        {second && system ? (
+          <SystemExperiment id={id} d={lesson.drill} value={answer} locked={ok} choose={choose} />
+        ) : lab ? (
           <ModelView
             code={task[1]}
             locked={ok}
@@ -177,9 +191,11 @@ export function Player({
                 {!ok && (
                   <div>
                     {lab
-                      ? scenario(task[1]).label +
-                        ' = ' +
-                        (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
+                      ? system
+                        ? describe(lesson.drill)
+                        : scenario(task[1]).label +
+                          ' = ' +
+                          (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
                       : second
                         ? [...correct].map((n) => options[+n]).join(' • ')
                         : choices[0]}
@@ -195,6 +211,7 @@ export function Player({
             )}
           </aside>
         )}
+        {second && ok && system && <RelatedLab id={id} />}
       </div>
       <footer className="checkbar">
         <div>
@@ -209,7 +226,7 @@ export function Player({
           <button className="pill" disabled={!ok && !answer} onClick={submit}>
             {ok
               ? second
-                ? practice || id === 88
+                ? practice || isLast(id)
                   ? 'Finish'
                   : 'Next lesson'
                 : 'Continue'

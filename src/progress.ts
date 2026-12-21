@@ -1,4 +1,4 @@
-import { lessons } from './course.ts'
+import { allLessons as lessons } from './courses.ts'
 export type Attempt = {
   at: number
   step: number

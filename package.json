@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build && node offline.mjs",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "test:browser": "node --experimental-strip-types tests/browser.mjs"
+    "test:browser": "node --experimental-strip-types tests/browser.mjs",
+    "test:systems": "node --experimental-strip-types tests/systems-browser.mjs",
+    "test:sync": "node tests/sync-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
