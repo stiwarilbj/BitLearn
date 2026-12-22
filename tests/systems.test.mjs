@@ -9,11 +9,11 @@ test('independent courses, stable IDs, twelve complete systems units and distinc
   assert.equal(systems.lessons.length, 96)
   assert.deepEqual(
     allLessons.map((l) => l.id),
-    Array.from({ length: 272 }, (_, i) => i + 1),
+    Array.from({ length: 400 }, (_, i) => i + 1),
   )
   assert.deepEqual(
     allLessons.filter((l) => isLast(l.id)).map((l) => l.id),
-    [88, 184, 272],
+    [88, 184, 272, 400],
   )
   assert.equal(courseOf(88), machine)
   for (const key of ['title', 'prompt', 'why', 'display', 'hint'])
@@ -66,7 +66,7 @@ test('every solution is reachable, has feedback and survives serialized backup v
   assert.equal(combined.work[88].finished, 1)
   assert.equal(combined.last.id, 184)
   assert.equal(combined.stars[184], 184)
-  assert.throws(() => validate({ ...p, last: { id: 273, at: 10 } }))
+  assert.throws(() => validate({ ...p, last: { id: 401, at: 10 } }))
 })
 test('routing excludes stale and unreachable replicas, waits when necessary and solves the incident traces', () => {
   assert.equal(fastest(snapshot(8, 8, 7, 8)), 2)

@@ -1,9 +1,19 @@
+import { labMenu } from './llm/course'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BookOpen, Box, FlaskConical, Layers, Pencil } from 'lucide-react'
 import '@fontsource-variable/figtree'
 import './style.css'
-import { allLessons as lessons, courseOf, isLast, machine, systems, courses, dsa } from './courses'
+import {
+  allLessons as lessons,
+  courseOf,
+  isLast,
+  machine,
+  systems,
+  courses,
+  dsa,
+  language,
+} from './courses'
 import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
 import { Account } from './Account'
@@ -35,11 +45,13 @@ function App() {
       ? courseOf(lesson.id)
       : page === 'map' || page === 'practice'
         ? (courses.find((c) => c.path === slug) ?? machine)
-        : page === 'labs' && slug === 'interviews'
-          ? dsa
-          : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
-            ? systems
-            : courseOf(p.last?.id))
+        : page === 'labs' && labMenu.some((l) => l[0] === slug)
+          ? language
+          : page === 'labs' && slug === 'interviews'
+            ? dsa
+            : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+              ? systems
+              : courseOf(p.last?.id))
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path
   const onCourse = page === 'home' || !!direct
   useEffect(() => {

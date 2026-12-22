@@ -1,3 +1,4 @@
+import { LanguageArt } from './llm/Art'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -12,7 +13,17 @@ import {
 } from 'lucide-react'
 import { catalog, short } from './catalog'
 import type { Lesson } from './course'
-import { courses, systems, machine, dsa, isInterview, isSystem, type Course } from './courses'
+import {
+  courses,
+  systems,
+  machine,
+  dsa,
+  language,
+  isLanguage,
+  isInterview,
+  isSystem,
+  type Course,
+} from './courses'
 import { systemsOffset } from './distributed'
 import { InterviewArt } from './dsa/Art'
 import { SystemArt } from './Systems'
@@ -42,7 +53,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isInterview(l) && l.id % 8 !== 0 ? (
+      {isLanguage(l) && l.id % 8 !== 0 ? (
+        <LanguageArt index={l.id - 273} />
+      ) : isInterview(l) && l.id % 8 !== 0 ? (
         <InterviewArt lesson={l} />
       ) : isSystem(l) && l.id % 8 !== 0 ? (
         <SystemArt index={l.id - systemsOffset - 1} />
@@ -81,7 +94,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
     <div className="overview">
       <section
         className={
-          course === systems ? 'summary systems' : course === dsa ? 'summary interviews' : 'summary'
+          course === systems
+            ? 'summary systems'
+            : course === dsa || course === language
+              ? 'summary interviews'
+              : 'summary'
         }
       >
         <img className="machine" src={course.art} alt={course.alt} />
@@ -144,7 +161,8 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
 }
 export function Courses({ p, begin }: Props) {
   const [q, search] = useState('')
-  const text = q.trim().toLowerCase()
+  const raw = q.trim().toLowerCase()
+  const text = /^llms?$/.test(raw) ? 'large language models' : raw
   const hits = courses.map((course) => ({
     course,
     items: course.lessons.filter(

@@ -11,7 +11,8 @@
     "test:browser": "node --experimental-strip-types tests/browser.mjs",
     "test:systems": "node --experimental-strip-types tests/systems-browser.mjs",
     "test:sync": "node tests/sync-browser.mjs",
-    "test:interviews": "node --experimental-strip-types tests/interviews-browser.mjs"
+    "test:interviews": "node --experimental-strip-types tests/interviews-browser.mjs",
+    "test:language": "node --experimental-strip-types tests/language-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",

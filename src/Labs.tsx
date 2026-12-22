@@ -1,6 +1,9 @@
+import { labMenu, labPath, languageLinks } from './llm/course'
+import { LanguageArt } from './llm/Art'
+const LanguageLabs = lazy(() => import('./llm/Labs'))
 import { useState, lazy, Suspense } from 'react'
 import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
-import { systems, dsa, type Course } from './courses'
+import { systems, dsa, language, type Course } from './courses'
 import { SystemIcon } from './Systems'
 import { systemLabs } from './SystemLabs'
 import { Art } from './Library'
@@ -62,6 +65,13 @@ export function Labs({ slug }: { slug?: string }) {
     lab = labs[index]
   const sim = systemLabs.find((s) => s.slug === slug)
   const [exercise, pickExercise] = useState(0)
+  const languageLab = labMenu.findIndex((l) => l[0] === slug)
+  if (languageLab >= 0)
+    return (
+      <Suspense fallback={<p>Preparing the lab…</p>}>
+        <LanguageLabs key={slug} index={languageLab} />
+      </Suspense>
+    )
   if (slug === 'interviews') {
     const l = dsa.lessons[exercise]
     return (
@@ -135,6 +145,19 @@ export function Labs({ slug }: { slug?: string }) {
       <p>
         Try a different input, inspect the result and rewind. Experiments leave course progress unchanged.
       </p>
+      <h2>{language.title}</h2>
+      {labMenu.map(([slug, name], i) => (
+        <button key={slug} className="listitem" onClick={() => (location.hash = labPath(i))}>
+          <LanguageArt index={i} />
+          {name}
+          <ChevronRight />
+        </button>
+      ))}
+      <button className="maplink" onClick={() => (location.hash = 'map/' + language.path)}>
+        <Network />
+        LLM concept map
+        <ArrowRight />
+      </button>
       <h2>{dsa.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/interviews')}>
         <SystemIcon index={1} icon={CodeXml} />
@@ -221,7 +244,14 @@ const systemsLinks = [
 ]
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
   const { units, lessons } = course
-  const links = course === dsa ? interviewLinks : course === systems ? systemsLinks : machineLinks
+  const links =
+    course === language
+      ? languageLinks
+      : course === dsa
+        ? interviewLinks
+        : course === systems
+          ? systemsLinks
+          : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>
