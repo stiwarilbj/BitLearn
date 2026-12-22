@@ -1,0 +1,1445 @@
+# BitLearn plans and drafts
+
+[Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
+
+## Revised plans
+
+- [Bitflip · A personal computer science lab](#bitflip--a-personal-computer-science-lab)
+- [The CS curriculum](#the-cs-curriculum)
+- [The first 24 lessons](#the-first-24-lessons)
+- [Decisions and the $0 technology plan](#decisions-and-the-0-technology-plan)
+
+## First drafts
+
+- [A computer science lab you can rewind](#a-computer-science-lab-you-can-rewind)
+- [What should we teach?](#what-should-we-teach)
+- [One concert, three mysteries](#one-concert-three-mysteries)
+- [Design the platform together](#design-the-platform-together)
+
+---
+
+<!-- Original file: docs/01-Platform-plan.md -->
+<!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+
+# Bitflip · A personal computer science lab
+
+**Revised planning brief** · Bitflip is the proposed working name. The product is a free personal website for university-level computer science, professional development and technical interviews. Each visit should make it easy to understand one difficult idea through a short visual problem.
+
+[Choose a course](#the-cs-curriculum) · [Try the first 24 lesson outlines](#the-first-24-lessons) · [Review the 13 selected features and local technology plan](#decisions-and-the-0-technology-plan)
+
+## 1 · The product in one minute
+
+Open the site. Three illustrated servers show versions 8, 7 and 8. A successful write is marked 8. You tap the closest server. Its reply says 7. A small timeline lets you rewind and change where the request goes. Choose the fastest server that can see your change. The diagram identifies the precise guarantee you just enforced. One short question tests it under different conditions.
+
+The next screen offers **Continue**, **Explore freely** and **Save for review**. You can close the website at any point. Returning tomorrow brings you back to the relevant step.
+
+[Brilliant's instructional approach](https://brilliant.org/about/) is the reference for the pace, friendly illustrations, active problem solving, explanations and visible progression. Use original CS artwork, examples, diagrams and wording. Make the main interaction immediately obvious. A hard concept should feel approachable without losing its technical meaning.
+
+### Decisions carried forward
+
+| You chose | Design response |
+|---|---|
+| University students, professionals and interview candidates | Begin with a direct problem, define unfamiliar terms on demand and offer advanced follow-ups. |
+| Undergraduate coverage with graduate depth | Give each large subject a coherent sequence. Put harder counterexamples, assumptions and derivations beside the relevant lesson. |
+| Very little code | Every core lesson has a visual route. Selected DSA lessons offer prefilled Python. SQL belongs in database labs. JavaScript and C++ appear only where their particular behavior matters. |
+| Short, concept-driven learning | Target 1–10 minutes. Allow sub-minute observations. Replace narrative arcs with progress through the subject itself. |
+| Playful artwork, both themes, no mascot | Colorful objects carry meaning. Occasional people can appear in a usability example. No recurring character or presenter. |
+| Personal and entirely free | No purchase flow, account wall, hosted model, paid infrastructure, advertising or external runtime service requirement. |
+| No competitive or social platform | No streaks, points, rankings, competitive programming, public profiles, friends or study groups. A manually initiated shared editor is the one collaboration tool. |
+
+## 2 · The first screen and navigation
+
+Skip the marketing page. Open directly into **Learn**. The initial view has one clear action and a small number of alternatives.
+
+- **First visit** · A playable preview of “Which value comes back?” followed by three choices, Distributed Systems, DSA to Pass Interviews and Large Language Models. A search field can go straight to DNS, transformers or any published concept.
+- **Returning visit** · A large illustration of your active subsection, its next lesson and time estimate. Underneath, show the next few lessons in sequence, then one useful review if available. Example resume line — “You last saw version 9. Which replicas can you read from now?”
+- **Taking a break from a course** · Pin another subject without losing the first position. Keep shortcuts to recently opened labs and saved traces.
+- **New content** · Add a course to the personal library as soon as it has a playable subsection. Give it a clear scope. The long-term course menu belongs in planning until the lessons exist.
+
+| Destination | Main task | Key behavior |
+|---|---|---|
+| **Learn** | Resume or start | Restore the exact step and offer a quick recap if time has passed. |
+| **Courses** | Search subjects, courses and lessons | Search aliases match both “Big O” and “asymptotic cost.” Results show the course and a time estimate. |
+| **Map** | See how ideas relate | Open a focused neighborhood of prerequisites, applications and next topics. Offer the same links as a list. |
+| **Labs** | Experiment without an assessment | Reset the starting state, change assumptions, compare two runs and save an interesting case. |
+| **Review** | Revisit previously difficult ideas | Choose one to three fresh questions with reasons for the recommendation. Stop freely. |
+
+Keep **Saved**, **Settings** and **Lesson Studio** in a secondary menu. Search remains available from each main destination. On a phone use five bottom navigation items. Inside a lesson hide global navigation behind a clear exit that saves progress.
+
+## 3 · Course page and progression
+
+A course opens with a distinctive illustration, a one-sentence question and a **Resume** or **Start** button. Immediately below, show the sequence of subsections. Open the current one and collapse completed ones. Each lesson shows its title, illustrated concept, time and a quiet state marker.
+
+**Example** · Distributed Systems → Replication and stale reads. Eight nodes progress from a single write through message delays, session guarantees and a final routing challenge. A click on a completed node offers the last attempt, retry and free exploration. All later lessons are inspectable. If an advanced lesson assumes an unfamiliar skill, offer a short bridge and remember where to return.
+
+**Map design** · Start with five broad clusters. Zoom into a course to see prerequisites and applications around one selected concept. For instance, replication leads to stale reads, consistency models and system design. Caching has separate branches for processor caches, HTTP, shared services and LLM inference. A labeled edge explains why two concepts connect. Render only the current neighborhood until the learner expands it.
+
+## 4 · What a lesson feels like
+
+| Moment | Learner experience |
+|---|---|
+| Observe | A sentence and a diagram make the question concrete. Show only variables that matter to the current step. |
+| Predict | Tap an element, mark a range, move a slider or choose a possible outcome. Let the learner explore first when the idea is unfamiliar. |
+| Test | Play a short state change. Offer pause, one step forward or back, reset and compare when each actually helps. |
+| Understand | Highlight the first meaningful divergence. Explain the cause in a few sentences, name the formal idea and show a small counterexample. |
+| Transfer | Change one premise and ask the learner to use the same reasoning. Avoid asking them to repeat a memorized answer. |
+| Finish | Show what they have just learned and offer the next lesson or an open sandbox. |
+
+A 35-second lesson can combine the first three moments into one tap and give one line of explanation. A ten-minute challenge can repeat the loop across several decisions. Never add steps just to satisfy a template.
+
+**Hints** · Start with a pointer to the relevant observation. Then suggest a smaller case. Finally show the reasoning with a replay. A learner may reveal the answer, retry with fresh input or continue. The AI tutor is available on request. It stays out of the way of the core explanation.
+
+**Interview mode** · After solving, answer “What assumption did you use?”, “How much work did it take?” or “When would you pick another design?” Mark parts of the diagram to justify the answer, select a reasoning chain or reveal a concise model response for self-assessment. For architecture questions, accept several designs that meet the stated constraints. Expose the trade-offs. No countdown or public scoring.
+
+**Final challenges** · Each course ends with a new situation combining earlier concepts. A system design course might ask for a low-latency feed, then change the freshness requirement. A neural networks course might offer a dataset a linear boundary cannot separate. A long finale is divided into independently resumable decisions.
+
+## 5 · Artwork and interaction direction
+
+**A light, illustrated textbook with moving parts.** Leave breathing room around one central diagram. Use a rounded, legible typeface, large mathematical symbols, restrained outlines and short plain-language prompts. Technical terms and equations can expand inline. Monospace belongs on data, bit patterns and the occasional snippet.
+
+| Subject | Recurring visual vocabulary | Example of meaningful movement |
+|---|---|---|
+| Distributed systems | Soft blue server blocks, numbered version tiles, coral packets | A packet arrives, then its version tile changes only when applied. |
+| Algorithms | Golden tiles, movable brackets, violet comparison beams | Eliminated positions fold down while the candidate stays visible. |
+| ML and language models | Colored point clouds, layered cells, token chips, numeric grids | A selected weight brightens its contribution to the output. |
+| Computer architecture | Snap-together logic tiles, switches, small registers | Wires highlight in order, with the register changing on a clock edge. |
+| Networking | Illustrated devices, dotted routes, envelopes and buffers | A delayed packet moves through a queue beside a latency timeline. |
+
+**Themes** · Light mode uses warm paper, dark ink and saturated accents. Dark mode uses deep navy surfaces and softer light accents. Redraw diagram fills and outlines for both. Preserve the same visual grammar and label every important color with a symbol, number or text. Provide system, light and dark options.
+
+**Layout** · On a laptop, center the question and experiment with contextual controls close to the object. Open an inspector or code view beside it only when requested. On mobile, keep the question, current state and main control together. Offer large tap targets and alternatives to dragging. A full circuit editor can use a focused full-screen view.
+
+**Motion** · A changed value should be easy to follow at a glance. Keep small transitions short. Give instructional sequences a pause button and discrete steps. Respect reduced motion and provide a plain text event log. Use [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as a design goal and test with touch, keyboard, zoom and a screen reader.
+
+## 6 · Persistent practice without gamification
+
+Record two things separately. A lesson can be **finished** after a worked explanation. A skill can be **demonstrated independently** when the learner applies it correctly to a fresh case. The distinction makes the review queue useful without blocking progress.
+
+- After a hint-heavy attempt, add a changed example to the next review.
+- After independent success, try a related problem a few days later, then after a longer gap. Start with approximate intervals of 1, 3, 7 and 21 days and adjust from personal experience.
+- After a missed review, offer a short example exposing the particular misconception and bring the skill back sooner.
+- Default to at most three suggestions at a time. Show a reason such as “You identified a stale replica but mixed up two session guarantees.” Allow snooze, skip and manual selection.
+- Save a useful diagram state, explanation or challenge to revisit. Later changes to the lesson should preserve the original edition or offer a clear migration.
+
+## 7 · Open labs
+
+Each lab has **Guided** and **Explore** views. Guided opens the current lesson. Explore copies its starting state into an independent workspace with extra controls. Going back restores the exact lesson attempt. Saved experiments can serve as personal practice prompts.
+
+| Lab | Change | Inspect |
+|---|---|---|
+| Algorithms and data structures | Input order, duplicate values, boundaries, traversal choices | Operations, retained candidates, complexity and a comparison trace |
+| Replication and networks | Links, latency, message order, retries, packet loss and replica versions | Request history, read values, queue size and violated guarantees |
+| Neural networks | Points, activations, weights, layers, learning rate | Activations, loss, gradient direction and decision surface |
+| Attention | Tokens, scores, mask, values and head selection | Normalized weights and contributions to one vector |
+| Circuits and CPU | Inputs, gates, clock ticks, registers and miniature instructions | Signals, truth tables and before-and-after registers |
+| SQL | Sample data and prefilled queries | Joined rows, grouping behavior, constraints and resettable output |
+
+## 8 · Naming directions
+
+| Candidate | Why it could work | Visual direction |
+|---|---|---|
+| **Bitflip** · my recommendation | Short, recognizable and tied to a tiny interactive action. It can also suggest an error, which suits debugging exercises. | A rounded tile flips between 0 and 1. |
+| **Unroll** | Suggests unfolding a difficult idea one step at a time. | A folded strip opens into a trace. |
+| **Bitloom** | Suits a broad subject map with many connected ideas. | Colored paths interweave into a simple mark. |
+| **Stepwise** | Makes the learning pace immediately understandable. | Three offset squares form a small staircase. |
+| **Tinkerbit** | The most playful choice, especially suited to open labs. | Colorful logic blocks click together. |
+| **Trace** | A concise, developer-oriented name that emphasizes inspection. | One line connects a sequence of state changes. |
+| **Node & Edge** | Emphasizes how ideas connect across subjects. | Two differently shaped nodes share a link. |
+| **CS in Motion** | The clearest description if immediate recognition matters most. | A small sequence of diagram frames. |
+
+These are creative suggestions for a personal project. Name, trademark and domain availability have not been checked.
+
+## 9 · What to prioritize
+
+1. **Decide on the learning experience.** Try the three sample problems on paper. Identify which explanations feel too slow, too shallow or genuinely surprising.
+2. **After a separate decision to build, test one lesson.** Start with the stale-read example. Verify visual polish, dark mode, phone ergonomics, instant step controls, restore and a fresh check.
+3. **Create the 24-lesson pilot.** Make the basic lesson editor alongside the three simulation types. Validate the review queue, map, local backups and optional Python trace.
+4. **Complete Distributed Systems.** Reuse the timeline for networking, concurrency and system design. Begin the next extended course based on which subject is most useful.
+5. **Expand the labs and optional tools.** Add SQL, neural networks, circuit design, the on-device tutor and private shared editing in independently testable pieces. Follow the [technical plan](#decisions-and-the-0-technology-plan) for the mobile route and performance checks.
+
+**Current status** · A planning draft with proposed examples and targets. No application, integrations, paid services, model downloads or deployments have been created.
+
+
+---
+
+<!-- Original file: docs/02-Course-menu.md -->
+<!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+
+# The CS curriculum
+
+**33 proposed courses · 5 collections · 4 extended courses**
+
+For university students, working developers and technical interview preparation. Each course stands on its own. Each collection is a way to browse. You can open a concept directly or follow a sequence.
+
+[Website plan](#bitflip--a-personal-computer-science-lab) · [Play through the sample lessons](#the-first-24-lessons) · [Feature and technology decisions](#decisions-and-the-0-technology-plan)
+
+## How to read the plan
+
+The proposed lesson budgets add up to **1,358 lessons across the full library**, including 352 for the four extended courses. This is a measure of the long-term ambition. Start with the 24 outlined pilot lessons, then revise scope based on what is useful. A lesson can be a 30-second observation, a 2–5 minute experiment or a 6–10 minute challenge. An extended course stays short at the lesson level.
+
+| Size | Typical scope | How it ends |
+|---|---|---|
+| Short · 8–14 lessons | A focused practical skill, often finished over a few sittings | Resolve a new situation in the simulator |
+| Standard · 20–36 | A coherent undergraduate topic or applied discipline | Combine two or more concepts in one challenge |
+| Long · 40–64 | A full subject, including difficult cases and practical trade-offs | Diagnose, defend and improve a design or strategy |
+| Extended · 80–96 | Multiple layers of a field, with undergraduate foundations and advanced extensions | Complete a sequence of linked decisions with checkpoints no more than ten minutes apart |
+
+Every ordered list in the tables names course **subsections**. Each subsection contains short interactive lessons. The four extended courses have more detailed breakdowns below. Course numbers are planning references only. An interview course can link to an underlying lesson without asking you to complete it twice.
+
+## 1 · Algorithms, theory and interviewing
+
+| Course | Proposed lessons | Subsections in order | Final interactive challenge |
+|---|---:|---|---|
+| **01 · Data Structures** | 48 | Arrays and links → stacks and queues → sets and maps → hashing → trees → heaps → tries → graph representations → disjoint sets | Choose representations for five changing workloads, then measure what each change costs. |
+| **02 · Algorithms** | 56 | Big O → recursion → invariants → searching → sorting → graph traversal → shortest paths → greedy choices → dynamic programming → amortized analysis | Identify a broken greedy rule, produce a counterexample and compare two valid repairs. |
+| **03 · DSA to Pass Interviews** | **88** | Pattern recognition → array and string patterns → trees and graphs → recursion → optimization → mixed interviews | Solve a fresh prompt visually and defend the invariant, complexity and boundary cases. |
+| **04 · Theory of Computation** | 40 | Finite automata → regular languages → pumping arguments → grammars → pushdown machines → Turing machines → decidability → complexity classes | Decide which model recognizes each language and explain why a weaker model falls short. |
+| **05 · Discrete Math for CS** | 24 | Logic → sets and relations → counting → induction → graphs → elementary number theory | Use counting and modular cycles to predict when two repeating schedules coincide. |
+| **06 · Probability and Statistics** | 28 | Events → conditioning → Bayes' rule → random variables → expectation and variance → sampling → intervals → experiments | Change the base rate and sample size, then defend or retract a claim about an alert. |
+| **07 · CS Concepts for Technical Interviews** | 24 | Memory and processes → threads → networking → databases → caches → web fundamentals → explaining trade-offs | Respond to a sequence of follow-ups by selecting evidence, drawing a diagram and defending a concise answer. |
+
+**Three distinct goals.** Data Structures explains how representations work. Algorithms explains why procedures are correct and efficient. DSA to Pass Interviews teaches which approach to select when a prompt gives no pattern label. CS Concepts for Technical Interviews covers the short oral questions that often sit outside coding and large system design rounds.
+
+## 2 · Systems and hardware
+
+| Course | Proposed lessons | Subsections in order | Final interactive challenge |
+|---|---:|---|---|
+| **08 · Computer Architecture** | 48 | Bits and number representations → floating point → gates and adders → registers → CPU datapath → instruction cycle → pipelines → caches → locality | Assemble a small processor, execute a short instruction trace and diagnose a performance bottleneck. |
+| **09 · Operating Systems** | 52 | Kernel boundary → processes → scheduling → threads → synchronization → virtual memory → paging → filesystems → I/O → isolation | Balance responsiveness and throughput under CPU and memory pressure. |
+| **10 · Concurrency** | 36 | Interleavings → races → critical sections → atomics → locks → deadlock → condition variables → memory visibility → progress guarantees | Find a failing schedule, repair the shared-state rule and verify a second schedule. |
+| **11 · Compiler Design** | 44 | Tokens → grammars → parsing → syntax trees → scope and types → intermediate representations → control flow → optimization → code generation | Trace an expression through a miniature compiler and reject an optimization that changes its meaning. |
+| **12 · Robotics and Embedded Systems** | 28 | Inputs and outputs → sampling → interrupts → sensor noise → state estimation → feedback → motion planning | Tune a simulated controller to reach the target despite noisy measurements. |
+| **13 · Cybersecurity and Privacy** | 32 | Assets and trust boundaries → identity → authorization → data protection → least privilege → privacy and retention → defensive monitoring → recovery | Adjust a fictional system's permissions and data flows to satisfy its functional and privacy requirements. |
+
+## 3 · Internet, databases and distributed systems
+
+| Course | Proposed lessons | Subsections in order | Final interactive challenge |
+|---|---:|---|---|
+| **14 · Internet Fundamentals** | 24 | URLs → DNS → IP and ports → TCP and UDP → TLS purpose → HTTP requests and responses → GET, POST and other methods → status codes → cookies and caches | Rebuild the sequence behind a page load, a form submission and a cached reload. |
+| **15 · Networking** | 36 | Link layer → addressing and subnets → routing → packet loss → reliable transport → flow and congestion control → latency and jitter → QUIC overview | Route a changing workload while balancing retransmissions, delay and throughput. |
+| **16 · Databases and Management** | 56 | Data models → keys and constraints → relational algebra → joins → aggregation → indexes and B+ trees → query plans → transactions → isolation → recovery → alternative stores | Fix a duplicate result and a concurrency error, then justify an index under a changed workload. |
+| **17 · Distributed Systems** | **96** | Failure models → time and order → consistency → replication → partitioning → consensus → transactions → streams → recovery | Run a replicated service through retries, delay, leadership change and recovery while honoring an explicit guarantee. |
+| **18 · Scalability, Security and Reliability** | 48 | Capacity and bottlenecks → load balancing → caching → queues → service boundaries → authorization → observability → reliability targets → overload → recovery | Keep an architecture within its latency and error targets during a surge without losing access controls. |
+| **19 · System Design Interviews** | 60 | Clarifying requirements → estimates → interfaces → records and access patterns → architecture → bottlenecks → failures → security → trade-offs → full practice rounds | Design a notification service, then handle a changed delivery guarantee and a large traffic burst. |
+| **20 · Web Applications** | 32 | Browser rendering → events and forms → client/server state → HTTP contracts → sessions → caching → asynchronous updates → performance → accessibility | Repair a stale view, a duplicate submission and a slow first render in one visual application model. |
+
+**A useful distinction.** Internet Fundamentals follows one request. Networking explains how packets get there. Distributed Systems asks what independent machines can promise together. Scalability, Security and Reliability examines how a service behaves under pressure. System Design Interviews asks you to choose and defend an architecture under incomplete requirements.
+
+## 4 · Data science and AI
+
+| Course | Proposed lessons | Subsections in order | Final interactive challenge |
+|---|---:|---|---|
+| **21 · Data Science** | 36 | Sampling → cleaning → missingness → visualization → descriptive statistics → experiments → confounders → interpretation | Recover a trustworthy comparison from incomplete data and explain a reversal across groups. |
+| **22 · Artificial Intelligence** | 36 | Agents → search spaces → heuristics → games → constraints → planning → reasoning under uncertainty → reinforcement learning | Choose a strategy for a changing environment and explain a case in which it fails. |
+| **23 · Math for Machine Learning** | 24 | Vectors → dot products → matrices → transformations → projection → slopes → partial derivatives → gradients → log probabilities | Follow how changing one parameter affects a prediction and trace the direction that reduces loss. |
+| **24 · Machine Learning** | **88** | Features → fitting → loss → optimization → generalization → classical models → evaluation → advanced failure cases | Select a model and threshold, then defend the decision on a shifted population. |
+| **25 · Neural Networks** | 56 | Neurons → activations → layers → loss → backpropagation → optimizers → convolution → sequence models → residual connections → normalization | Build a tiny nonlinear classifier and explain where a gradient disappears. |
+| **26 · Natural Language Processing** | 32 | Text structure → normalization → tokenization → language modeling → embeddings → sequence tasks → retrieval → evaluation | Build a ranking strategy that works on synonyms and identify the effect of ambiguity. |
+| **27 · Large Language Models** | **80** | Tokenization → embeddings → attention → transformers → training → alignment → inference → evaluation → retrieval and tools | Trace one generated token and diagnose a failure caused by missing context, sampling or retrieval. |
+| **28 · New Tech — RAG, MCP, ADK and OpenClaw** | 24 | Retrieval and reranking → grounded answers → tool contracts → MCP → agent workflows → ADK → OpenClaw → permissions, testing and failure recovery | Inspect a simulated agent trace, fix a missing source and decide which tool action needs approval. |
+
+**Depth without a long math detour.** Teach counting, basic number theory, probability and statistics directly. Introduce vectors, gradients, logarithms and matrix operations when the relevant ML experiment needs them. Optional derivation cards can go deeper while the main sequence remains visual.
+
+## 5 · Human-computer interaction and developer tools
+
+| Course | Proposed lessons | Subsections in order | Final interactive challenge |
+|---|---:|---|---|
+| **29 · Human–Computer Interaction** | 24 | Mental models → perception and attention → memory → interaction costs → human error → user studies → evaluation | Compare two interfaces using observed behavior and choose an informative follow-up test. |
+| **30 · UI/UX Principles** | 24 | Hierarchy → spacing and typography → affordances → navigation → forms → feedback → accessibility → responsive states | Repair a confusing interface and test it using a keyboard, a narrow screen and enlarged text. |
+| **31 · CI/CD** | 12 | Build artifacts → checks and dependencies → continuous integration → staged release → rollback | Repair a pipeline and select a safe rollback after a failed release. |
+| **32 · Version Control — Git and GitHub** | 12 | Snapshots → working tree and staging → commits → branches → merges and conflicts → remotes and pull requests | Reconcile two changes while preserving both authors' intentions in a simulated history. |
+| **33 · Terminal Use** | 10 | Paths → files → streams → filters → pipes → redirection and exit status | Assemble a pipeline and predict its output in a disposable virtual filesystem. |
+
+The tools courses use diagrams, rearrangeable operations and a simulated terminal. GitHub is a subject of study. No account, external repository, live command shell or cloud build is required.
+
+---
+
+# Inside the four extended courses
+
+Each subsection below budgets eight short lessons, including a challenge. A full course deliberately revisits earlier ideas in later subsections. The order is a recommendation. An experienced learner can open a later challenge directly and follow a link back if a prerequisite is unfamiliar.
+
+## 17 · Distributed Systems · 12 subsections, 96 lessons
+
+**Central question** · What can machines agree on when messages take time and failures are ambiguous?
+
+| Subsection | Progression | A lesson you can manipulate |
+|---|---|---|
+| 1 · Partial failure | Processes → links → timeouts → ambiguous outcomes → retry safety | Drop the reply after a successful operation and distinguish what the server did from what the client knows. |
+| 2 · Time and causality | Clock skew → happens-before → logical clocks → vector clocks → concurrent events | Rearrange events that have no causal dependency while preserving every sent message. |
+| 3 · Replication and stale reads | Leaders and followers → propagation → read-your-writes → monotonic reads → lag | Pause replication, save a value and choose a replica that can safely answer. |
+| 4 · Consistency models | Histories → linearizability → sequential consistency → causal consistency → eventual convergence | Slide operations within their invocation and response intervals to test a candidate ordering. |
+| 5 · Partitioning data | Range and hash partitioning → skew → hotspots → rebalancing → consistent hashing | Add a node, count moved keys and identify the remaining hot key. |
+| 6 · Quorums and partitions | Read and write sets → overlap → version choice → partition behavior → CAP under stated conditions | Split a five-replica cluster and mark which requests the two sides can complete under a particular policy. |
+| 7 · Consensus | Terms → votes → leader election → replicated logs → commit rules → recovery | Partition a simulated Raft leader and predict which log entries survive. |
+| 8 · Distributed transactions | Atomic commit → two-phase commit → coordinator failure → blocking → compensation | Crash the coordinator after prepare and identify which participants are allowed to decide. |
+| 9 · Messaging and streams | Delivery semantics → duplicates → idempotence → ordering → offsets → backpressure | Replay a batch after a consumer restart without double-applying its effects. |
+| 10 · Concurrent updates | Lost updates → version vectors → conflict policies → mergeable data types → convergence | Edit a set in two disconnected replicas and inspect the result of different merge rules. |
+| 11 · Operating a distributed service | Tail latency → overload → retry storms → backoff → observability → incident diagnosis | Compare the same trace with and without synchronized retries. |
+| 12 · Final design challenge | Specify a guarantee → choose a design → inject failures → recover → explain residual risk | Maintain session guarantees under lag, a network split and a lost acknowledgment. Explain when returning “temporarily unavailable” is necessary. |
+
+**Advanced thread** · Distinguish safety from liveness, a concrete counterexample from a universal claim, and quorum intersection from a complete consistency protocol. Optional deeper reading includes [MIT's distributed systems sequence](https://pdos.csail.mit.edu/6.824/schedule.html) and [the Raft paper](https://raft.github.io/raft.pdf).
+
+## 03 · DSA to Pass Interviews · 11 subsections, 88 lessons
+
+**Central question** · What property of the input allows me to discard work without discarding a correct answer?
+
+| Subsection | Progression | A lesson you can manipulate |
+|---|---|---|
+| 1 · Reading the question | Clarify assumptions → work examples → brute force → estimate cost → Big O | Change the input limit and compare the operation budgets of three strategies. |
+| 2 · Arrays, strings and maps | Counting → membership → prefix sums → grouping → frequency differences | Replace a repeated scan with one remembered fact per value. |
+| 3 · Pointers and windows | Opposing pointers → same-direction pointers → fixed windows → variable windows | Introduce a negative number that breaks a simple sum-window rule. |
+| 4 · Binary search and boundaries | Exact search → lower bound → duplicates → monotone predicates → answer-space search | Move one boundary until the interval stops shrinking, then repair it. |
+| 5 · Stacks, queues and linked structures | Parsing → monotonic stacks → deque → pointer updates → cycles | Rearrange links without losing reachability, then locate a cycle visually. |
+| 6 · Trees and recursion | Base cases → return values → traversal → subtree information → ancestry | Decide what a recursive call must return to its parent to compute a diameter. |
+| 7 · Heaps, intervals and greedy choices | Top k → merging → overlaps → scheduling → proof sketches | Break a tempting interval rule with three well-chosen inputs. |
+| 8 · Graphs and grids | BFS → DFS → components → topological order → union-find → weighted paths | Add one edge that invalidates the original scheduling order. |
+| 9 · Backtracking | Decision trees → constraints → pruning → restoring state → duplicate choices | Mark branches that can be skipped and justify why they cannot contain a solution. |
+| 10 · Dynamic programming | Subproblem → recurrence → base case → evaluation order → space reduction → reconstruction | Build a table one dependency at a time and recover the choices behind the best value. |
+| 11 · Mixed interview rounds | Unlabeled prompts → clarify → select → defend → test → handle follow-ups | Solve an unfamiliar problem, then respond to “What if the input arrives as a stream?” |
+
+**Code policy** · Start with diagrams and movable operations. Selected lessons add a ready-to-run Python solution after an attempt. Change one line, inspect a failing input and compare the trace. Blank editors, timed rankings and competition scoring are outside this course.
+
+## 24 · Machine Learning · 11 subsections, 88 lessons
+
+**Central question** · What did the model learn, and under which conditions should we trust it?
+
+| Subsection | Progression | A lesson you can manipulate |
+|---|---|---|
+| 1 · Problem formulation | Features → labels → supervised vs. unsupervised learning → objective | Change the target definition and see which predictions become useless. |
+| 2 · Data and leakage | Sampling → train, validation and test splits → preprocessing → leakage | Remove a future-only feature and watch a suspiciously good score fall. |
+| 3 · Regression | Residuals → squared and absolute loss → fitting → outliers | Drag an outlier and compare two fitted lines. |
+| 4 · Optimization | Slope → gradient → step size → batches → convergence | Select a step size that converges on one surface and oscillates on a steeper one. |
+| 5 · Classification | Scores → probabilities → thresholds → decision boundaries → costs | Move a threshold and count which decisions change. |
+| 6 · Generalization | Capacity → bias and variance → cross-validation → regularization | Resample a dataset and compare the stability of simple and flexible models. |
+| 7 · Trees and ensembles | Splits → impurity → pruning → bagging → boosting | Compare averaging unstable trees with fitting a sequence of corrections. |
+| 8 · Neighbors and margins | Distance → scaling → nearest neighbors → margins → feature maps | Change a feature's units and see which points become neighbors. |
+| 9 · Unsupervised learning | Clusters → initialization → distance assumptions → PCA → projection loss | Rotate a projection until two distinct groups become indistinguishable. |
+| 10 · Evaluation | Precision and recall → ROC and PR curves → calibration → subgroup evaluation | Pick an operating point under an explicit cost for missed and false alerts. |
+| 11 · ML in changing conditions | Drift → monitoring → retraining choices → uncertainty → final review | Explain why a formerly reliable decision rule fails after the population changes. |
+
+**Advanced thread** · Use geometric and statistical reasoning to connect regularization, stability, optimization and evaluation. Make optional derivations inspectable one step at a time. [Stanford CS229](https://cs229.stanford.edu/) is a useful depth reference.
+
+## 27 · Large Language Models · 10 subsections, 80 lessons
+
+**Central question** · How does a sequence of text become a distribution over the next token, and what can go wrong along the way?
+
+| Subsection | Progression | A lesson you can manipulate |
+|---|---|---|
+| 1 · Tokens | Text → bytes → subwords → vocabulary → context budget | Apply successive merges to a tiny corpus and compare sequence lengths. |
+| 2 · Embeddings and position | Lookup → similarity → context → positional information | Swap two tokens and investigate what the representation remembers about order. |
+| 3 · Attention | Queries, keys and values → scores → causal masking → softmax → weighted values | Remove a mask and catch a future token influencing an earlier position. |
+| 4 · Transformer blocks | Multiple heads → residual paths → normalization → feed-forward layers → stacked blocks | Trace two parallel information paths and inspect the vectors where they recombine. |
+| 5 · Pretraining | Prediction targets → cross-entropy → batches → optimization → data mix and scale | Compare the penalty for a confident wrong prediction with an uncertain one. |
+| 6 · Post-training | Instruction examples → preferences → reward signals → optimization → limitations | Observe how a scoring rule can reward verbosity over correctness. |
+| 7 · Decoding | Logits → temperature → top-k → nucleus sampling → stopping | Hold the random draw fixed and compare outcomes as the distribution changes. |
+| 8 · Efficient inference | Prefill → decoding → KV cache → batching → quantization → memory cost | Trade context length for batch size within a fixed memory budget. |
+| 9 · Retrieval and tools | Missing knowledge → retrieval → context construction → tool selection → evidence | Move one relevant document outside the retrieved set and diagnose the resulting answer. |
+| 10 · Evaluation and limits | Factuality → robustness → long context → benchmarks → failure analysis | Inspect the path from text to output and decide which intervention a specific failure warrants. |
+
+**Advanced thread** · Work with small explicit matrices before exploring multiple heads, KV-cache size and inference trade-offs. Teach a decoder-only example and identify which choices differ across architectures. See [Attention Is All You Need](https://arxiv.org/abs/1706.03762) for the original transformer architecture and [Stanford CS336](https://cs336.stanford.edu/) for deeper language modeling topics.
+
+## Where specific topics live
+
+These should open directly from search, even if you have never started the parent course. Where a term has several meanings, search shows the context next to it.
+
+| Search for | Main home | Related view |
+|---|---|---|
+| Big O, asymptotic cost | 02 Algorithms | 03 interview time and space trade-offs |
+| Recursion | 02 Algorithms | 03 subtree returns, backtracking and the call stack |
+| Counting, probability, statistics, number theory | 05 and 06 | 23 and 24 for ML applications |
+| Floating-point arithmetic | 08 Computer Architecture | 27 precision and quantization |
+| DNS, TCP, UDP, HTTP, GET, POST | 14 Internet Fundamentals | 15 transport behavior and 20 web state |
+| Caching | 18 Scalability, Security and Reliability | 08 CPU cache, 14 HTTP cache, 17 stale replicas and 27 KV cache |
+| Git and GitHub | 32 Version Control | 31 CI/CD |
+| Transformers | 27 Large Language Models | 25 neural network components and 26 language tasks |
+| RAG, MCP, ADK, OpenClaw | 28 New Tech | 27 model behavior and 13 permission boundaries |
+
+## Course 28 should be easy to update
+
+Treat product names as replaceable case studies inside a stable conceptual course. List the date and version used by each case study when it is authored. Split the 24 lessons across six four-lesson units.
+
+1. **RAG.** Break a document into passages, retrieve candidates, rerank them and decide which answer is grounded in the evidence. [Original RAG paper](https://arxiv.org/abs/2005.11401)
+2. **Tools and context.** Match a request to a tool description, identify missing inputs, inspect the result and choose a safe response to failure.
+3. **MCP.** Place the host, client and server on a diagram, distinguish resources from tools, discover capabilities and trace a mock exchange. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+4. **Agent workflows.** Compare a fixed sequence with an agent deciding what to do next. Set a stopping condition and a boundary for actions that require approval.
+5. **ADK.** Use Google's Agent Development Kit as the example framework. Arrange agents, tools and session state, then interpret an evaluation trace. [ADK documentation](https://adk.dev/)
+6. **OpenClaw.** Trace a synthetic message through a gateway and session, inspect routing choices and flag which actions need confirmation. [OpenClaw gateway architecture](https://docs.openclaw.ai/concepts/architecture)
+
+All exercises can use authored examples, local datasets and mock responses. No agent installation, connected inbox, developer account or external model service is part of taking the course.
+
+## Suggested paths through the library
+
+| Goal | Suggested sequence |
+|---|---|
+| Prepare for a DSA interview | Open 03 first → use 01 and 02 for targeted refreshers → return to mixed prompts in 03 |
+| Prepare for a systems interview | 14 → 16 → 17 → 18 → 19, with 07 for short verbal questions |
+| Strengthen university CS | 05 → 01 → 02 → 04, then 08 → 09 → 10 → 11 |
+| Understand modern AI deeply | 06 → 23 → 24 → 25 → 26 → 27 → 28. Visit 22 for search, planning and decision-making. |
+| Understand what happens behind a web application | 14 → 15 → 20 → 16 → 13 → 18 |
+| Improve engineering workflow | 33 → 32 → 31, with 29 and 30 for interface design |
+
+**Recommendation for the first collection.** Pilot one eight-lesson subsection each from 17, 03 and 27. This tests three quite different forms of visual reasoning. Then complete Distributed Systems first. Keep the rest of this long-term menu out of the learner-facing catalog until a playable unit exists.
+
+
+---
+
+<!-- Original file: docs/03-Opening-collection.md -->
+<!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+
+# The first 24 lessons
+
+**Three independently playable subsections.** Each contains eight lessons. They sample the long courses before we invest in a full catalog. All 24 core activities are visual. Two optional code panels in the DSA subsection arrive prefilled. Nothing requires an empty editor.
+
+[Course catalog](#the-cs-curriculum) · [Website plan](#bitflip--a-personal-computer-science-lab) · [Technology and feature decisions](#decisions-and-the-0-technology-plan)
+
+## 17.3 · Distributed Systems — Replication and stale reads
+
+**Visual language** · Three rounded server blocks hold cards stamped with version numbers. A small triangle marks the leader. A packet slides between blocks only when the learner presses Step or Play. The screen always shows the last version each server applied.
+
+**Assumptions for this unit** · One fixed leader, two followers, one record and an ordered stream of committed versions. A write can be acknowledged before every follower applies it. Reads ask for the latest value of a single record at the chosen replica. No failover or conflicting writers in this unit.
+
+| Lesson | Target time | What you do | What you should see |
+|---|---:|---|---|
+| 1 · One write, three copies | 40 sec | Tap a new value at the leader. Predict how many replicas already have it. | A committed write can precede propagation to a follower. |
+| 2 · Received versus applied | 2 min | Deliver a packet to B, then advance its application separately. | A message in a queue does not yet change the readable version. |
+| 3 · Which value comes back? | 2 min | Pick a read destination while B and C lag by different amounts. | The same request can reach different versions. |
+| 4 · I just saved that | 4 min | Reproduce a stale read after a successful write. Rewind and change only the read destination. | A client's observed value can go backward. |
+| 5 · Remember the minimum | 3 min | Attach the acknowledged version to the next read. Select all eligible replicas. | A follower can safely serve this session once it has caught up enough. |
+| 6 · Read twice, go backward | 3 min | Read a version written by someone else, then read from a lagging follower. | Monotonic reads protect earlier observations, including other people's writes. |
+| 7 · What if the leader is unreachable? | 5 min | Try waiting, routing elsewhere or reporting that a fresh-enough read is unavailable. | The required guarantee determines which options are honest. |
+| 8 · Final challenge — Keep the promise | 7 min | Route four reads through changing replica states. Meet the requested guarantee and explain one wait. | Freshness, latency and availability can require different decisions. |
+
+**Estimated first pass** · 26 minutes 40 seconds, spread over as many sessions as desired.
+
+### Play lesson 4 now
+
+A label has changed from **Draft** to **Ready**. Your write succeeded at version 8. The application sends the next read to whichever server responds fastest.
+
+| Replica | Last applied | Value | Response time |
+|---|---:|---|---:|
+| A · leader | 8 | Ready | 80 ms |
+| B · follower | 7 | Draft | 12 ms |
+| C · follower | 8 | Ready | 25 ms |
+
+**First prediction** · Which value will the fastest response show? Choose A, B or C, then name the value.
+
+**Experiment** · The fastest response comes from B. A blue line connects the successful write at A to the request that read Draft at B. Slide the timeline back. All three servers keep their current state. You may change the read destination exactly once.
+
+**Second prediction** · Which server gives the quickest response that reflects at least your successful write?
+
+**Feedback by choice**
+
+- **A** — “Your change is visible. Another replica already has version 8. Can you save 55 ms?”
+- **B** — “B answered in 12 ms. Its card still says 7. What number did the write confirmation give you?”
+- **C** — “C has applied version 8 and answers in 25 ms. You kept the promise without returning to the leader.”
+
+**Name the concept** · Read-your-writes means a later read in this session should reflect your completed write or a subsequent version. The version check works under the single ordered history assumed here. It does not ensure the newest global value.
+
+**New case** · A holds version 10. B holds 8. C holds 9. Your last successful write was version 8 and you have since read version 9. Is B sufficient if you require only read-your-writes? What if you also require monotonic reads?
+
+**Answer** · B meets the write floor of 8. Monotonic reads require at least 9 because you have already observed it. A and C qualify for both. The lesson tests the distinction by changing a single fact about the session. [Read-your-writes reference](https://jepsen.io/consistency/models/read-your-writes)
+
+**Open sandbox** · Alter replication delays, choose what the session remembers, change destinations and compare response times. A text view lists versions in order. Any replay can become a fresh challenge by hiding the returned value.
+
+---
+
+## 03.4 · DSA to Pass Interviews — Binary search and boundaries
+
+**Visual language** · Each tile shows its index above its value. Brackets mark the remaining interval. A hatched region marks discarded positions. A separate marker records the best answer still under consideration.
+
+| Lesson | Target time | What you do | Interview skill |
+|---|---:|---|---|
+| 1 · Can I discard this half? | 45 sec | Inspect one sorted value and shade the impossible side. | Say what assumption makes elimination safe. |
+| 2 · The search must shrink | 2 min | Repair an update that keeps revisiting the same midpoint. | Explain progress and termination. |
+| 3 · One interval convention | 3 min | Move left-inclusive and right-exclusive brackets around a small array. | Keep the search range and insertion position distinct. |
+| 4 · Equal is not enough | 4 min | Find the first matching value among duplicates. | Recognize a boundary problem inside an exact-match prompt. |
+| 5 · Missing targets | 3 min | Insert a missing number at the beginning, middle or end. | Return an insertion point and check existence separately. |
+| 6 · Binary search on the answer | 5 min | Find the smallest capacity that allows a fixed-order shipment within a day limit. | Identify and defend a monotone feasibility test. |
+| 7 · Catch the boundary bug | 4 min | Find the smallest input that breaks a proposed rule. Optionally run prefilled Python. | Explain the bug using an invariant and a counterexample. |
+| 8 · Final challenge — Choose and defend | 7 min | Solve an unlabeled minimum-feasible-speed prompt. Select an invariant, state the cost and answer a follow-up. | Defend the strategy under changed assumptions. Optional Python reveal. |
+
+**Estimated first pass** · 28 minutes 45 seconds.
+
+### Play lesson 4 now
+
+**Prompt** · Find the first index whose value is at least 5.
+
+| Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Value | 1 | 3 | 5 | **5** | 5 | 8 | 11 |
+
+**You looked at index 3 and found 5. What next?**
+
+- Return index 3.
+- Keep index 3 as a possible answer and investigate smaller indices.
+- Throw away indices 0 through 3 and continue right.
+
+Choosing the first answer lights up a second 5 at index 2. “You found a match. Which word in the prompt are we still checking?” Choosing the third answer highlights the discarded candidates. The middle choice is correct.
+
+**Step through the reasoning.** We use a range that includes its left end and excludes its right end. The right boundary can still be the eventual insertion position.
+
+| Step | Indices still to inspect | Inspect | Fact learned | Next boundaries |
+|---|---|---|---|---|
+| 1 | 0 through 6 | Index 3 holds 5 | The first qualifying position is at or before 3. | Left 0, right 3 |
+| 2 | 0 through 2 | Index 1 holds 3 | Positions 0 and 1 are too small. | Left 2, right 3 |
+| 3 | 2 only | Index 2 holds 5 | Position 2 qualifies. | Left 2, right 2 |
+
+**Answer** · The boundaries meet at index 2. Every value to its left is below 5. Every existing value from that index onward is at least 5.
+
+**Interview follow-up** · Change the target to 6. The answer is index 5, where the value is 8. The target need not occur in the array. Change it to 12 and the insertion point is 7, just after the final item. An empty input gives 0.
+
+**Cost check** · With constant-time indexed access, each comparison cuts the remaining search roughly in half. The iterative approach uses logarithmic time and constant auxiliary space. In lesson 6 a feasibility check can itself require a complete scan, so learners must account for that additional cost.
+
+**Optional code surface** · A later lesson opens the corresponding working Python example. Edit the numbers or one comparison, run, then inspect each midpoint. The visual solution stays available for reference. Typing and reading code are optional.
+
+---
+
+## 27.3 · Large Language Models — Attention
+
+**Visual language** · A single row of token tiles above a grid. Selecting a token highlights one row of scores. A shutter covers positions the token cannot use. Selecting an output reveals the contributions from each allowed value. Weight labels and numbers accompany the color scale.
+
+**Assumptions** · A single causal self-attention head in a decoder-only model. Start with scalar values and precomputed scores. Later expose the small vectors. Keep the output of this head distinct from the eventual next-token probabilities.
+
+| Lesson | Target time | What you do | What it teaches |
+|---|---:|---|---|
+| 1 · Where can this token look? | 40 sec | Select the current position and mark which earlier or current positions it may use. | A causal dependency has a direction. |
+| 2 · Queries, keys and values | 3 min | Hold the keys fixed and change the query. Then change only a value. | How weights are chosen and what information is mixed are separate questions. |
+| 3 · From similarity to a score | 4 min | Multiply paired coordinates, add them and apply the scale factor. | Where one attention score comes from. |
+| 4 · The future token | 3 min | Move a mask over a three-token example and compare the output. | An unavailable position must contribute no probability mass. |
+| 5 · Turning scores into weights | 4 min | Compare equal and unequal scores, then shift all visible scores by the same amount. | Softmax normalizes relative scores. |
+| 6 · Mix the values | 3 min | Change one value and predict how much the output moves. | Weighted contributions can be traced numerically. |
+| 7 · All positions at once | 5 min | Fill the allowed cells of a causal grid and inspect each row. | Parallel training can respect the order constraint. |
+| 8 · Final challenge — Find the leak | 6 min | Diagnose a wrong mask, repair it and compute a new row with different scores. | Separate masking, weight normalization and value mixing. |
+
+**Estimated first pass** · 28 minutes 40 seconds.
+
+### Play lesson 4 now
+
+**Prompt** · At position 2, this decoder should use positions 1 and 2, including itself. During training the full sequence is on screen. Can position 3 influence the result?
+
+| Position | 1 | 2 · current | 3 · future |
+|---|---:|---:|---:|
+| Precomputed score | 0 | 0 | 0 |
+| Value | 2 | 4 | 12 |
+| Weight with the mask missing | ⅓ | ⅓ | ⅓ |
+
+**Try it without the mask.** Equal scores give equal weights. The output is 6. Change only the future value from 12 to 30. The output becomes 12. The current position can now depend on information that should be unavailable.
+
+**Repair it.** Cover the third score before normalization. The two allowed positions each receive half the weight. The output is 3, independent of the hidden value.
+
+**A tempting mistake.** Set the future contribution to zero after normalization and leave the other weights unchanged. That gives 2. Ask the learner to add the remaining weights. They sum to two thirds. Removing the masked position before normalization or correctly renormalizing the allowed weights yields 3.
+
+**Fresh check.** Give the first two visible positions normalized weights of one quarter and three quarters, with values 8 and 4. Hide a future value of 900. The correct output is 5. Ask which input can change without changing this row. Then ask whether 5 is the probability of the next token. It is a scalar head output in this simplified model.
+
+**Go deeper.** Reveal how the scores arise from a scaled query–key dot product. Show different values for the same attention weights, then place two heads side by side in the next subsection. [Transformer architecture and masking](https://arxiv.org/abs/1706.03762)
+
+## What the editor needs to capture
+
+| Field | Distributed Systems | DSA | LLMs |
+|---|---|---|---|
+| Starting state | Replica versions, delays, session floor | Sorted input, target, bounds | Tokens, visible scores, values, mask |
+| Allowed actions | Step, route, deliver, apply, wait | Inspect, move bounds, mark a candidate | Cover, uncover, adjust a score or value |
+| Evidence of a misconception | Picks the fastest stale replica | Stops at any equal element | Zeros a value and keeps the wrong denominator |
+| Correctness test | Required version and stated objective | First qualifying position and justified elimination | Visible weights and output, within a stated rounding tolerance |
+| Accessible alternative | Ordered event log with status table | Numbered list with explicit bracket controls | Numeric grid with labeled visibility toggles |
+| Explore freely | Change delays and requirements | Edit the array or target | Change scores, masks and values |
+
+**Total guided time estimate** · 84 minutes 5 seconds across 24 lessons. These are planning estimates. Optional explanations, coding, repeated attempts and open labs are outside the estimates.
+
+## What makes the pilot a useful test
+
+- Can you start each investigation from its first sentence and picture?
+- Can you predict the result, undo an action and explain why the answer changed?
+- Does a second example expose memorization of the earlier answer?
+- Can every core activity be completed on a phone, without a keyboard or account?
+- Can the same editor produce a second example using different content and the same interaction?
+- Does the interface stay responsive when a large optional module is unavailable or loading?
+
+A full course ends with a cumulative interactive challenge. These three subsection challenges provide an earlier test of that format. They do not imply completion of the corresponding full courses.
+
+
+---
+
+<!-- Original file: docs/04-Decisions.md -->
+<!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+
+# Decisions and the $0 technology plan
+
+[Product brief](#bitflip--a-personal-computer-science-lab) · [Curriculum](#the-cs-curriculum) · [Pilot lessons](#the-first-24-lessons)
+
+**Constraint** · The complete learning experience should run on hardware you already own. No paid service, cloud backend, third-party runtime request, hosted model, user account or API key should be required. This plan interprets “no APIs” as no external service dependency. The application would use the device's own browser capabilities and bundled libraries internally.
+
+The first installation needs a way to obtain the app and optional packages. These can be delivered as local files. The regular learning flow must work without internet access after setup. Avoid runtime downloads from public content delivery networks, third-party fonts, tracking scripts, remote grading and cloud-based fallbacks. External reading links are optional.
+
+## 1 · Selected features
+
+All 13 choices from the original technology list are retained. The order below separates decisions about scope from recommendations about which part to try first.
+
+| ID | Selected feature | What it means in this product | First useful milestone |
+|---|---|---|---|
+| **T1** | AI teaching assistant | Ask a local model to explain a selected step using curated lesson material. Keep non-generative hints available independently. | Compare answers on the same three misconceptions as the pilot. |
+| **T2** | Python execution | Open a ready-to-run example, edit a small part, run, stop and reset. | Two optional examples in binary search. |
+| **T3** | Interactive SQL | Query a small disposable local database, inspect results and restore the original rows. | Databases and Management, joins and grouping. |
+| **T4** | Live code visualization | Highlight the active line beside bounds, variable values and the simulator on supported examples. | Trace one search, then rerun a changed input. |
+| **T5** | Rewindable execution | Pause, step back, branch from a past state and compare outcomes. | First distributed systems lesson. |
+| **T9** | Neural network playground | Move examples and weights, change activation, train a tiny network and inspect loss. | A two-feature nonlinear classification problem. |
+| **T10** | Circuit and CPU designer | Link gates and registers, pulse the clock, inspect a truth table and execute tiny instructions. | An adder, then a four-bit teaching processor. |
+| **T11** | Network and distributed systems simulator | Schedule local simulated events, delay messages, inspect replicas and inject failures. | The replica timeline grows into a network lab. |
+| **T15** | Knowledge graph | Navigate concepts, prerequisites and uses in other courses. | A graph of the three pilot subsections and their dependencies. |
+| **T17** | Spaced review | Revisit a changed example using locally stored skill evidence. | A review queue with reasons, snooze and no penalties. |
+| **T21** | Collaborative editor | Manually pair two editors for a private session on a compatible local network. | Share one prefilled Python buffer with separate Run buttons. |
+| **T24** | Mobile app | Install the app on a phone, continue lessons offline and use touch controls. | Test a home-screen install on the target phone. Consider a local wrapper if needed. |
+| **T25** | Visual lesson editor | Assemble steps, configure diagrams, write feedback, test outcomes and save a course locally. | Recreate a second version of a pilot lesson without editing application source. |
+
+**Explicit exclusions** · Language courses, competitive programming, compulsory blank-editor tasks, mascots, story campaigns, XP, streaks, social feeds, public profiles, friends, billing and a hosted back office. T21 is a deliberate private utility. GitHub, MCP, ADK and OpenClaw are course topics. They do not require connected services.
+
+## 2 · My recommended stack
+
+| Area | Choice | Why it fits |
+|---|---|---|
+| Application | React, TypeScript and [Vite](https://vite.dev/guide/build) producing static files | One interactive personal app with no need for a server-rendered catalog, accounts or an application backend. |
+| Local installation | A stable local address on the computer, a bundled app shell and [service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) for offline assets where supported | Keep the installed experience independent of paid hosting. Avoid relying on double-clicking an HTML file for advanced browser features. |
+| Lesson content | Versioned local course bundles, typed activity settings, illustrations and reference cases | The same bundle feeds the lesson player, editor, map and review queue. |
+| Personal data | [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) plus exportable backup files | Keep history and authored work under personal control. Browser storage can be [evicted or cleared](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria). |
+| Drawing and motion | Semantic controls, SVG, CSS transitions and Canvas for dense plots. Consider [React Flow](https://reactflow.dev/) only for editable diagrams. | Most lessons involve a handful of labeled objects. Keep large rendering packages off the normal path. |
+| Computation | Small deterministic simulators, [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) for expensive work, optional WebAssembly packages | Keep playback controls usable during execution or training. |
+| Verification | Recorded reference runs, tests for simulator rules and [Playwright](https://playwright.dev/docs/intro) browser tests | Check both reasoning and interaction. Include a manual pass on the actual laptop and phone. |
+
+A local file server can serve the packaged app on the same computer. It needs no remote backend or keys. Keep its origin stable so that the browser can find existing data. A fresh installation on another device imports a backup explicitly. No automatic cross-device sync is assumed.
+
+## 3 · What “rewind” and “live code” mean
+
+**Simulations.** Record the starting state, content edition, controlled randomness and ordered actions. A rewind restores an earlier step. Changing an action creates a second trace so the original result can remain visible. A packet's delivery and its application are separate events. The timeline states which one changed the result.
+
+**Python.** Use [CodeMirror](https://github.com/codemirror/dev) for a small editor and [Pyodide running in a worker](https://pyodide.org/en/stable/usage/webworker.html) for selected examples. Package the interpreter locally and load it only after the learner requests code. Keep examples short and use a limited supported library set. [Pyodide compatibility details](https://pyodide.org/en/stable/usage/wasm-constraints.html)
+
+**Visualization.** For a search example, capture the active line and selected local values. The diagram follows that recorded trace. When a user changes the example, record a new run. If an edit no longer produces the expected variables, show ordinary output with a clear message and a restore option. Recorded playback covers observed states. Rewinding an arbitrary program with external effects is outside the design.
+
+**Run controls.** Preserve unfinished edits. Provide stop, timeout, output limits, a disposable environment and restrictions on network and personal storage access. Use a separately isolated execution context and review its boundaries before enabling arbitrary edits. A worker helps responsiveness. It still needs a separate isolation design. See [MDN on sandboxed frames](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) and [content restrictions](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP).
+
+**SQL.** [PGlite](https://pglite.dev/) can run Postgres in WebAssembly. Give every exercise its own synthetic tables, editable prefilled query and reset. Compare result sets while respecting whether the task requires ordering. Use the event simulator for multi-client transaction schedules so their order remains controllable.
+
+## 4 · A tutor that runs without a service
+
+The tutor has two independently usable parts.
+
+1. **Always available explanations.** Every authored mistake can carry a pointer, a smaller worked example and the full explanation. A local index finds related definitions. These are deterministic lesson features. Label them “Hint” and “Show why.”
+2. **Optional local AI.** Load a small, license-compatible model from a local package on supported devices. Start with [Transformers.js configured for local assets](https://huggingface.co/docs/transformers.js/en/custom_usage) and [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/deploy.html). Disable remote model fetching and package model weights, tokenizer and runtime files together. Evaluate [WebLLM](https://webllm.mlc.ai/docs/) as an alternative on devices with suitable WebGPU support if generation speed is a problem.
+
+**Example prompt available to the learner** · “I can see version 8. Why did it tell me my read was wrong?” The tutor can receive the selected replica, session's last write and last read, the lesson's guarantee and an approved reference explanation. It should identify the missing distinction in two or three sentences. The answer checker still comes from the simulator.
+
+**Cost and speed rule** · Never download model weights in the background during a normal lesson. Show the package size and device requirements before installation. Initialize only on request. Allow cancel and unload. Choose an actual model only after measuring quality, memory and first-response time on the intended machine. If the machine cannot run a useful model well, keep the written explanations available and label the AI feature unavailable. No hosted fallback.
+
+**Separate the two ML experiences.** A neural network playground needs only a tiny, inspectable local calculation. Teaching transformers can use precomputed matrices and small deterministic examples. Neither depends on installing the AI tutor.
+
+## 5 · Private collaborative editor, without a social platform
+
+**Proposed scope for T21** · Two devices, one ephemeral shared text buffer, local network only, entered deliberately from a coding exercise. No directory, accounts, room service, messaging or matchmaking.
+
+- Both devices open their installed editor. One creates an offer and the other sends an answer back. Exchange the complete connection details manually by copy or local transfer. A scan option can be added if the payload and devices permit it.
+- Use [WebRTC data channels](https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel) for the peer link, with manual [signaling](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity) and no public STUN or TURN servers. Without those servers [connection attempts are limited to local peers](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/RTCPeerConnection).
+- Use [Yjs](https://docs.yjs.dev/) to merge simultaneous edits. Share only the open buffer. Each person decides whether to run a snapshot locally. A peer edit must never trigger execution automatically.
+- School Wi-Fi, client isolation, browser restrictions and device firewalls can prevent pairing. Keep standalone editing usable and offer local file exchange as a fallback. This design cannot promise cross-internet live collaboration.
+
+## 6 · Mobile without subscriptions
+
+Start with an **installable web app** that can run offline. Use the same content and simulators on both screen sizes. A saved home-screen icon alone is insufficient. Test an offline relaunch, restoring a trace and touch input.
+
+[Installable web apps require HTTPS or a local loopback origin](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable). A laptop's localhost refers to the laptop. A phone opening the laptop's ordinary HTTP LAN address does not get the same installation conditions. Plan either a locally trusted HTTPS setup for installation or a local device package that embeds the assets. A trusted local setup requires configuration on the user's devices.
+
+If a web install is unsuitable, assess a [Capacitor wrapper](https://capacitorjs.com/docs) for the target operating system. Check local installation and signing requirements before committing to native packaging. App-store distribution and paid developer programs are outside the budget. The mobile delivery method depends on the phone. The design can still be tested at small sizes from the outset.
+
+**Device handoff** · Export a portable file containing the progress records, saved experiments and content editions. On import show the changes, retain differing attempts and keep both drafts on conflict. Exclude tutor model files and transient collaboration data from normal backups.
+
+## 7 · Visual Lesson Studio
+
+The editor is for one author. It should make routine content changes possible without touching application code.
+
+| Stage | Author action | Preview or validation |
+|---|---|---|
+| Organize | Select course and subsection, title a lesson, pick one skill and link prerequisites | Preview placement in the course and knowledge map. |
+| Compose | Add a prompt, illustration, prediction, interaction, explanation and fresh check | Reorder steps and see the student view immediately. |
+| Configure | Choose an existing simulation, set starting values and decide which controls are visible | Step through the exact initial state and reset it. |
+| Assess | Mark accepted outcomes, reasoning checks and alternative correct cases | Run a correct attempt, a common mistake and an edge case. |
+| Teach | Attach feedback and progressive hints to observed mistakes | Preview what happens after each wrong turn. |
+| Adapt | Add labels, text equivalent, reduced-motion sequence, review variant and optional code | Check phone width, keyboard controls, both themes and code-free completion. |
+| Save | Publish to the personal library, keep a prior edition and export a backup | Reopen from Learn, resume, then test rollback without erasing progress. |
+
+**Example authoring test** · Duplicate “I just saved that.” Set the write floor to 14, replica versions to 15, 13 and 14, and response times to 45, 9 and 20 ms. The editor should show why the 9 ms option fails and accept 20 ms as the fastest eligible reply. A completely new interaction type still requires a new simulator. Reusing an existing one should require only content and settings.
+
+## 8 · Proposed performance and reliability checks
+
+These are design targets for future measurement on the actual devices. No performance claims have been tested.
+
+| Check | Initial target |
+|---|---|
+| Returning to a normal installed lesson | Ready for input within 1 second on the primary laptop and 2 seconds on the target phone, with the lesson already local |
+| Ordinary taps, stepping and scrubbing | Visible response within 100 ms for at least 95% of sampled actions |
+| Diagram movement | Aim for 60 frames per second on the main device. Reduce decorative motion before sacrificing input responsiveness. |
+| First screen | Zero model, Python, SQL, collaboration or authoring modules initialized unless the destination requires them |
+| Slow optional tools | Show an immediate loading or cancel state. A cold model or interpreter can take longer. Keep the rest of the lesson available. |
+| Offline check | Start with the external network disconnected. Open a lesson, run a stored lab, save, quit and restore. Inspect for zero third-party runtime requests. |
+| Data durability | Export and reimport into a separate profile. Compare progress, notes, saved traces and authored lessons. Confirm a version change preserves earlier progress. |
+| Input and display | Complete pilot lessons with touch and keyboard, dark and light themes, reduced motion and large text. |
+| Local tutor | Test all built-in wrong turns and a correct alternative. If the model contradicts the checker or invents facts, narrow the task or disable generation for that case. |
+| Shared editor | Pair supported devices on the same network, type concurrently, disconnect and recover. Verify that peer text cannot trigger a run. |
+
+## 9 · Remaining choices
+
+The thirty original answers are incorporated. These are useful refinements for a future conversation. None blocks the planning draft.
+
+1. **Name.** Keep Bitflip as the working name, choose another name from the [shortlist](#bitflip--a-personal-computer-science-lab), or try a different direction?
+2. **First complete course.** After the samples, should Distributed Systems, DSA to Pass Interviews, Machine Learning or Large Language Models be the first full course?
+3. **Mobile target.** Which phone and browser should define the installation and speed tests? This affects T24.
+4. **Private pairing.** Does T21 mean sharing a code editor with someone on the same Wi-Fi, or primarily moving your own work between devices? The latter can start with local backup transfer.
+5. **Tutor priority.** Would a high-quality offline tutor on the laptop plus authored hints on the phone meet the goal if the phone cannot run the model smoothly?
+
+
+---
+
+<!-- Original file: docs/archive/first-draft/01-Platform-plan.md -->
+<!-- Original Markdown link targets, in order: 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md, 03-Opening-collection.md, 04-Decisions.md -->
+# A computer science lab you can rewind
+
+**Planning draft** · No implementation decisions are final. The concept is a CS-only learning website where learners can predict what a computer will do, run a small experiment, rewind it, change one rule and prove their understanding in a new situation.
+
+| To make this decision | Read this |
+|---|---|
+| What should the platform feel like, and how should it work? | This plan |
+| Which subjects are worth teaching? | [Course menu · 20 areas and 16 standalone ideas](#what-should-we-teach) |
+| Could the actual lessons be fun and rigorous? | [One concert, three mysteries · 36 lessons and three worked examples](#one-concert-three-mysteries) |
+| Which features, technologies and integrations should we choose? | [Decision sheet · start with the first eight questions](#design-the-platform-together) |
+
+## 1 · The pitch
+
+**Homepage headline** · *Two people just bought the last ticket.*
+
+**Next line** · *You control the order of events. Can you find out how it happened?*
+
+The first thing a visitor sees is a seat, two phones and a button for each buyer's next action. In under a minute, the visitor can cause or avoid a double booking. When two confirmations appear, the page offers **Rewind one step**. When only one appears, it asks **Can you get both phones to say yes?** The rest of the site opens from that experiment.
+
+[Brilliant's CS offering](https://brilliant.org/cs/) and its [learning paths](https://brilliant.org/help/features/what-are-learning-paths/) are useful references for guided sequences, short interactive problems and checks. Our distinctive feature would be letting a learner **inspect the history of a system and branch from any decision**. A person who learns the controls in a ticket puzzle should recognize them in an algorithm, a processor and a neural network.
+
+### The people to design for first
+
+| Learner | Question they bring | First route | What a good outcome looks like |
+|---|---|---|---|
+| Curious beginner | “Could I understand programming?” | No-code gate puzzle → F1 → optional Python | They change a rule and predict the result on a new case. |
+| CS student | “I have seen binary search. Why do my bounds keep breaking?” | Search for a concept → A1 boundary challenge → targeted review | They explain which positions remain possible and why the range shrinks. |
+| Working developer | “How did the app sell one seat twice?” | C1 challenge → counterexample → B3 or S1 when available | They reproduce the failure and defend a fix under stated assumptions. |
+
+**Recommended primary audience** · Curious beginners and early CS students. Offer experienced learners a “Try the challenge” shortcut. Advanced depth is a separate choice from reading level. A demanding lesson can still use plain language.
+
+**Scope rule** · Every lesson should teach a computational idea or a skill needed to build, reason about or evaluate computing systems. Math earns a place when it explains something concrete, such as why a dot product changes lighting. Ethics earns a place through choices such as how a ranking rule distributes attention.
+
+## 2 · How the library fits together
+
+| Level | Job | Example |
+|---|---|---|
+| Subject area | Groups related courses and explains how to start | Algorithms |
+| Course | A promise a learner can complete and a final task | Search Without Guessing |
+| Subsection | One coherent cluster of skills | Halving the search space |
+| Lesson | One playable investigation | Five looks before showtime |
+| Step | A single meaningful action | Reveal a card and indicate which positions are impossible |
+| Skill | Reusable evidence across lessons | Preserve all possible answers when narrowing a range |
+
+**Standalone topics** · A topic ending in @ becomes one course with its own subsections, lessons and completion. It can appear in several collections. For example, Recursion@ could appear in Programming, Algorithms and Languages while keeping one progress record. The @ is planning shorthand. Learners see the course title.
+
+**Paths** · A path is an ordered playlist of existing courses for a goal such as “Understand a web request.” It can include a standalone course. Assign prerequisites to specific skills, offer a short bridge when one is missing and allow learners to proceed. Avoid creating a second copy of the lesson for another path.
+
+**Search vocabulary** · A search for “off by one,” “less than or equal” or “last index” can surface a specific boundaries lesson. Show why the result matched, its parent course and the smallest useful prerequisite. A result that requires typing should indicate that before a mobile learner opens it.
+
+## 3 · The website, screen by screen
+
+Start with four learner destinations, **Home**, **Explore**, **Practice** and **Notebook**. Keep global search and account controls nearby. Add a separate Labs destination when several open-ended simulations exist. The first version can keep experiments within their courses.
+
+| Screen | What appears first | Primary action | A detail worth getting right |
+|---|---|---|---|
+| Public home | Playable ticket puzzle, then three course previews and a sample result | Try a move | Offer “Browse all courses” immediately for learners with a specific goal. |
+| Optional welcome | Goal, comfort level and preferred activity | Get a starting point | Ask after the first useful action. Make the questions skippable and editable. |
+| Learner home | Resume card with the exact paused problem, one small review and one next choice | Continue | If new, show one recommended starting problem. If caught up, offer a new challenge. |
+| Explore | Search, subject areas, standalone courses and goal paths | Preview a course | Filters for depth, estimated time, coding requirement, language and device needs. Keep the learner's filter state on return. |
+| Subject page | What the area helps you explain, starter course and related choices | Find my level | Show full courses and focused electives. Only advertise content that exists. |
+| Course overview | A working miniature, outcomes, assumed skills, approximate time, four subsections and a preview of the finale | Start, resume or try the challenge | Expand the current subsection and show completed, skipped and available lessons distinctly. |
+| Subsection | One goal, its three lessons and a short readiness check | Enter the next problem | Let a learner revisit any step without losing their current place. |
+| Lesson | One question, the experiment, the current state and controls | Predict, step or check | Keep the task visible during feedback. Preserve the learner's work after an error. |
+| Course finale | Unfamiliar problem, success criteria, scratch space and a test panel | Test a solution | Accept multiple valid strategies. Explain what the tests covered and what remains untested. |
+| Practice | A short mix of due concepts, reasons and estimated duration | Start a set | Let the learner swap a problem, review the lesson or stop after one. |
+| Notebook | Saved replays, personal explanations, bookmarks and projects | Reopen an experiment | Save the lesson version and starting conditions. Mark older examples clearly after revisions. |
+| Progress | Skills demonstrated, evidence still needed and next suggested challenges | Inspect a skill | Link every label to a specific task. Make completion and independent performance separately visible. |
+| Account and help | Save or sync, accessibility, reminders, privacy, export, deletion and issue reporting | Adjust preferences | Put a short “Report a problem” action on every lesson, with a preview of what gets sent. |
+| Author workspace | Drafts, reviewers, interactive preview, test cases, versions and learner reports | Preview as a learner | Begin with a structured editorial template. Build a dedicated editor only when authoring volume warrants it. |
+
+### Four journeys worth rehearsing
+
+1. **Guest to learner.** A visitor follows a link to a puzzle, finishes a trial, sees one related course and chooses whether to save across devices. Preserve the attempt either way. Explain that guest progress belongs to this browser and can disappear if local data is cleared.
+2. **Returning learner.** “You had narrowed 31 possible passes to 7.” Resume at that state, with a two-action recap or restart. Keep the earlier attempt available for comparison.
+3. **Experienced learner.** A learner opens A1 directly, solves a fresh challenge and gets credit for demonstrated skills. Offer the two missing boundary lessons. Leave every skipped lesson available.
+4. **Stuck learner.** After a repeated mistake, offer to replay the first divergence, work a smaller example or visit a prerequisite. Return them to the exact original state after the detour.
+
+### What the interface should feel like
+
+**Recommended direction** · A calm, illustrated technical workbench. Warm light background, ink-dark text, restrained blues for the learner's actions and amber for changed state. Pair every color with a label, shape or icon. Keep code and counters in a legible monospace face. Give each course a visual object such as a wristband, stack of cards or pair of phones.
+
+**Wide screens** · The experiment takes roughly two thirds of the workspace. The prompt, current prediction, hints and explanation take the rest. Pin step controls below the experiment. A small history strip lets the learner select any past decision. Show a second run only on request.
+
+**Phones** · Stack the prompt, experiment and primary action. Use one move per tap, a list alternative to diagrams and an expandable history. Collapse code into an optional panel. If a future project genuinely needs a keyboard, offer an equivalent reasoning exercise plus a way to save the typing task for later.
+
+**Motion and access** · Animate a changed value only when it helps explain causality. Provide pause, single-step, undo, reduced motion and a text account of changes. Avoid drag-only interactions, time pressure, sound-only cues and color-only state. Set [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) as the design target and test the core interactions with keyboard, screen reader, zoom and touch.
+
+## 4 · How to make lessons worth playing
+
+**Default length to test** · Five to ten minutes for a concept, fifteen to twenty-five for a final challenge. A subsection has two guided investigations and a third lesson that asks the learner to use the idea with less help. The opening collection ends each course with a project in that third slot. Adjust durations after observing learners.
+
+| Moment | What the learner sees or does | Why it is there |
+|---|---|---|
+| Hook | A specific failure, mystery or goal | Gives the learner a reason to care about the concept. |
+| Predict | Choose an outcome or mark a region before running anything | Makes the learner's current model visible. Allow “I don't know yet.” |
+| Experiment | Advance, stop, change one choice and replay | Connects a decision to its consequence. |
+| Explain | Point to the first relevant change, then see the formal concept and a concise example | Connects intuition to vocabulary and, where helpful, notation. |
+| Repair or create | Update a rule, route, program or structure | Requires constructing a solution. |
+| Use elsewhere | Solve the same underlying problem with a new surface story and different values | Checks whether the idea travels beyond the tutorial. |
+| Save | Choose a replay or write a one-line takeaway | Leaves something personal to return to. |
+
+The [Institute of Education Sciences practice guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) informs the use of worked examples, retrieval, later review and explanation. The lesson lengths, thresholds and review intervals here are hypotheses to test.
+
+### A small library of interactions
+
+| Reusable format | Learner action | First use | Later reuse |
+|---|---|---|---|
+| **State table and rule editor** | Step, inspect values and change one rule | Gate scanner | CPU registers, lifetime diagrams, function calls |
+| **Ordered collection** | Reveal, select a range, reorder or partition | Sorted pass IDs | Queues, sorting, memory pages |
+| **Event timeline** | Advance one actor, drop an event or compare orderings | Double booking | Threads, networks, event loops, distributed systems |
+| Graph builder | Connect nodes and watch a signal propagate | Route around a closed link | Logic circuits, syntax trees, neural networks |
+| Query workbench | Predict rows, run a query and trace where each row came from | Duplicate guest counts | Analytics, indexes, data cleaning |
+| Parameter experiment | Turn one control and compare runs against a goal | Fit a line to points | Rendering, audio, sensors, queueing |
+| Code and test bench | Edit real code, run visible cases and inspect a failing input | Python version of a gate rule | Data structures, testing, small projects |
+| Counterexample challenge | Find the smallest input that defeats a claim | Unsorted guest list | Proofs, algorithm design, testing, model evaluation |
+
+Start with the first three formats. Share prediction controls, history, hints and accessible text between them. Each new format should have a second plausible course that will use it. A strong one-off can still be worth it if it teaches something the existing formats cannot.
+
+**Replay contract** · A replay remembers the lesson edition, initial values, random seed where applicable and ordered choices. Rewinding then changing a choice creates a second run and keeps the original. A recorded simulation can be replayed exactly under the same rules. For unrestricted code with variable timing or external input, keep a recorded trace and label fresh executions separately.
+
+### Feedback that helps without taking over
+
+- **Mistake specific.** If the learner discards the wrong half, bring back the last visible comparison and ask which values could still match. Explain a correct guess when the reasoning is incomplete.
+- **Three hint levels.** Draw attention to a fact, suggest an operation, then work a smaller example. A learner can request the full explanation. Offer a fresh independent attempt afterward.
+- **Multiple correct answers.** Grade the conditions that must hold. A route-finding exercise can have several equally short paths. A search lesson can distinguish finding the item from guaranteeing a limit on comparisons.
+- **Unexpected answers.** Show a concrete failed case if one is known. If the checker cannot judge a novel approach, say so and offer comparison with a worked example plus an issue report. Keep open reflection separate from automatically scored tests.
+- **Failure recovery.** An interrupted run or broken widget never counts as an incorrect answer. Save the last stable step and provide restart, retry or a simpler equivalent view.
+
+## 5 · Progress, practice and motivation
+
+Keep two records. **Course progress** tells a learner where they have been. **Skill evidence** tells them what they have demonstrated. A learner can finish with hints, skip ahead by proving a skill or revisit an old concept without losing progress.
+
+| Skill label | Proposed evidence | Next recommendation |
+|---|---|---|
+| Seen | Tried the idea or watched an example | One guided attempt |
+| Practicing | Solved with help or repeated the same example | A new problem with fewer prompts |
+| Independent | Solved an unfamiliar case and answered the key reasoning check unaided | Another context after a delay |
+| Retained | Solved a different case independently in a later session | Occasional mixed practice or a harder application |
+
+**Scheduling experiment** · Offer one review at the next session, another around a week later and a later mixed review if it still seems useful. On difficulty, offer a smaller case, then a fresh one. Cap the default set at three items. Display reasons such as “You found the pass, but the last two positions were tricky.” Let the learner dismiss or reschedule.
+
+**Weekly loop** · Choose a personal goal, complete a few investigations, revisit a skill and save a project or explanation. A personal gallery of “things I can explain” is a fitting reward. Keep reminders opt-in. Test optional streaks only if learners want them. Avoid lives, penalties for hints and public rankings in the pilot.
+
+**Social layer, later** · Start with a link to a clean puzzle that opens at the same starting state. A separate opt-in action can share a reviewed replay. Ask for a preview before sharing. Keep notebooks private by default. Private pairs are a more manageable next step than public comments, which bring moderation and safeguarding work.
+
+## 6 · Producing the curriculum
+
+**Ownership** · One person can hold several roles, but make the passes distinct. A subject author specifies the idea, an interaction designer chooses the action, a reviewer tries to disprove the checker, and a learner tests comprehension. Track authorship, review date and the lesson edition.
+
+### The brief every lesson needs
+
+1. One observable learning outcome and the minimum prerequisite skills.
+2. A scenario, opening question, initial state and list of permitted actions.
+3. The correct reasoning, valid alternative answers, two likely misconceptions and the evidence that separates them.
+4. Three graduated hints, an explanation, a fresh check and a later review variant.
+5. A reference run, a common wrong run, edge cases and expected outcomes.
+6. Text and keyboard equivalents, narrow-screen behavior and a reduced-motion version.
+7. A rough time estimate, a method for saving progress and a record of which evidence the learner earns.
+8. A source or derivation for technical claims and an explicit note on what a simplified model leaves out.
+
+**Editorial workflow** · Pitch → paper test → interactive draft → subject review → accessibility and device checks → small pilot → publish → revise. Preview the answers and each hint path. Check empty lists, repeated values, interrupted lessons, restart, previous attempts after a content update and alternative correct solutions. Keep an earlier published edition available for old replays or offer an explained migration.
+
+**Scope reality** · Thirty-six lessons imply 36 independent checks and at least 36 review variants if every lesson gets one of each. Those need authoring and review. Measure the hours for the first three representative lessons before estimating the full release. Separate time spent building a reusable simulator from time spent authoring its next example.
+
+## 7 · How the parts would fit together
+
+**Technology is a choice for later.** The [decision sheet](#design-the-platform-together) pairs specific tools with experiences they would enable. These are the responsibilities to plan for regardless of the stack.
+
+| Part | What it owns | Important boundary |
+|---|---|---|
+| Content library | Courses, subsection order, steps, skill links, variants and published editions | Store lesson meaning separately from its visual presentation. |
+| Lesson player | The current prompt, experiment, history, hints and navigation | A page refresh can restore a stable checkpoint. |
+| Simulation or code environment | The rules, visible state, controlled inputs and outputs | A simplified model states its assumptions. A real program is labeled as such. |
+| Assessment | Valid outcomes, reasoning checks, known misconceptions and hint use | Explain why a case failed. Never treat a timeout of the platform as learner failure. |
+| Learner records | Attempts, resume point, independent checks, review queue and saved work | A skill can serve several courses. Keep the learner's notes separate from aggregate analytics. |
+| Recommendations | Missing prerequisites, requested goals, recent trouble and due reviews | Begin with transparent rules. Every recommendation should explain itself. |
+| Publishing and quality | Review state, reports, test fixtures, rollback and accessibility checks | A correction should preserve earned progress and explain material changes. |
+
+**Account policy to try** · Start as a guest. Offer an account for sync when there is progress worth saving. On sign-in merge completed work, preserve divergent attempts and ask which unfinished run to resume. Give people an export and deletion route. Decide the target age range and launch regions before collecting personal data or enabling classroom, AI or community features.
+
+**Running code** · Begin with authored simulations. If Python is selected, plan a separate, restricted execution environment without access to account data, an interrupt button, resource limits, controlled network behavior and resettable storage. A worker can keep the interface responsive. Treat isolation as its own design and review task. The relevant platform references are [MDN on workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers), [frame sandboxing](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) and [content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP). Client results are appropriate for personal practice. Revisit assessment integrity separately before offering verified credentials.
+
+**Optional AI tutor** · First author the most common hints. Later, let learners explicitly ask for a different explanation of the current step. Show what context would be sent, omit account details and unrelated notebook content, and provide a non-AI route. Require the tutor to use the actual state and lesson objective. Keep the simulator or tests responsible for correctness. Evaluate against known wrong turns, plausible alternate solutions, misleading prompts and requests to reveal the answer. Track cost and instructor corrections before expansion.
+
+## 8 · A release sequence with stopping points
+
+| Stage | Deliverable | Evidence to move on |
+|---|---|---|
+| **0 · Plan and playtest** | Choose audience, course set and interaction style. Run the three paper activities in [the opening collection](#one-concert-three-mysteries). | People can start a puzzle, describe a discovery and use the idea elsewhere. Confusing instructions have been revised. |
+| **1 · One great lesson** | After approval to build, make C1 lesson 04 with step, rewind, a hint, a fresh check, reset, text alternative and resume. | Learners can recover from an error on phone and desktop and identify why two confirmations occurred. |
+| **2 · Private mini-library** | Three connected lessons per course, nine total. Add Explore, course pages, guest progress, one short practice set and issue reporting. | A new visitor finds a relevant lesson, finishes a short sequence and resumes it later. At least one author besides the original designer can prepare a variant from the brief. |
+| **3 · Opening release** | Expand to 36 lessons, including three finales. Add a notebook, optional sync, review variants and a stable publishing process. | Each complete course passes technical and accessibility review. Returning learners can solve changed cases. Support and authoring effort are understood. |
+| **4 · Grow by demand** | Choose D1, B1 and N1, a deeper Python path or a different set based on learner requests. Introduce one new kind of lab at a time. | A new course fills a documented gap and justifies the ongoing maintenance of its tools. |
+| **5 · Optional audiences** | Choose one expansion such as classrooms, professional projects, paired play or an AI tutor. | A defined audience asks for it and someone owns privacy, support, reliability and recurring cost. |
+
+**Nine-lesson pilot detail** · Use F1 lessons 01, 04 and 05 with a short introduction to updating a count. Use A1 lessons 01, 04 and 05, ending with a changed deck. Use C1 lessons 01, 02 and 04 with a recap of valid orderings. Each is a short sampler. Name it as such until the remaining subsections are ready.
+
+### What to measure
+
+| Question | Suggested measure | Decision it should inform |
+|---|---|---|
+| Can people begin? | Visitors who take a meaningful first action divided by visitors who see the playable prompt | Revise the opening prompt, controls or loading experience. |
+| Did the explanation help? | Among learners who missed a concept, proportion solving a fresh related case after feedback | Rewrite the feedback or change the exercise. |
+| Can they transfer it? | First independent successes on a changed exit problem divided by learners who attempt it. Report non-attempts separately. | Decide whether a lesson is ready to publish. |
+| Does it stick? | Later independent successes among those offered and attempting a delayed check. Also report return and attempt rates. | Adjust review frequency and difficulty. |
+| Is the experience equitable? | Compare completion issues by input method and device where volunteered or observable without sensitive profiling. Include direct usability sessions. | Prioritize accessibility and performance fixes. |
+| Can we keep producing this? | Author and reviewer hours per tested lesson, broken steps, support reports and runtime cost per completed lab | Reuse, narrow or retire costly interactions. |
+
+**Primary outcome** · How many learners independently solve a new problem using an idea they encountered in an earlier session each week? Pair the count with the success rate and the number offered the check. A weekly count alone can rise simply because traffic grew.
+
+### Business and operating choices
+
+**Start with a free pilot.** If the goal is a public resource, make the content easy to link, budget for ongoing review and consider grants or sponsorship with editorial separation. If the goal is a subscription, keep at least one complete course and its practice free. A paid tier could offer deeper projects, optional coaching or additional collections. If schools are the goal, first test teacher-assigned links and a simple explanation of skill evidence. Save rostering, grade exchange and institutional sales for a real partner.
+
+**Budget drivers** · Authoring and reviewing lessons, building each new simulator, maintaining devices and browsers, optional code execution, AI usage, media delivery and learner support. Put a monthly ceiling on variable services before choosing them. A credible timeline needs the team size, polish target and measured time for the pilot lessons.
+
+**What I would defer** · A large custom authoring platform, native apps, unrestricted server-side execution, public forums, leaderboards, formal certificates, billing and a general-purpose chatbot. Each can be reconsidered when a chosen audience or course requires it.
+
+**Next decision** · Choose a primary learner, three courses, a preferred lesson style and one feature you want people to remember. The first eight prompts in [the decision sheet](#design-the-platform-together) are enough for that conversation.
+
+
+---
+
+<!-- Original file: docs/archive/first-draft/02-Course-menu.md -->
+<!-- Original Markdown link targets, in order: 03-Opening-collection.md, 04-Decisions.md -->
+# What should we teach?
+
+**A menu of 20 subject areas, 80 courses within them and 16 standalone course ideas.** Pick freely across levels. This is a long-term menu. The proposed opening collection has three courses.
+
+## How to pick
+
+- Choose an **area** such as **A** or write “Algorithms” to request a family of courses. The four entries are a suggested starting set.
+- Pick an **individual course** such as **A2** to prioritize only that course. Use **@** after any topic you want to keep as a single independently browsable course. For example, “Operating systems, Recursion@, Git@” requests a family and two standalone courses.
+- Give any pick a priority of **first**, **next**, **someday** or **skip**. If I suggest an area and you want it condensed, your @ takes priority. If you promote a subsection to a course, keep a short introduction in the parent and link to the deeper course.
+- Each row in a subject table is one course. Read the middle column left to right as its ordered subsections. Each subsection would contain several interactive lessons. The last column gives you a sample activity. See [the opening collection](#one-concert-three-mysteries) for a fully expanded example.
+
+**Level key** · **1** starts from everyday experience · **2** assumes a few basic ideas or the suggested bridge · **3** expects prior study or programming experience. These are entry recommendations. A learner can try an example before committing.
+
+I checked breadth against [ACM, IEEE-CS and AAAI's CS2023 knowledge areas](https://csed.acm.org/knowledge-areas/). The grouping, course titles, sequences and activities here are original proposals. The menu deliberately includes theory, hardware, human factors and the social consequences of computing alongside programming.
+
+## Choose a destination
+
+| If you want to… | Start here | Then explore | Final challenge |
+|---|---|---|---|
+| Learn from scratch | F1 → F2 | D1 → A1 → E1 | Build a ticket scanner and catch a regression |
+| Understand how a computer works | H1 → H2 | H3 → O1 → O2 | Explain why a tiny change made a program slow |
+| Get good at solving problems | F2 → M1 → D1 | A1 → A2 → D3 → A3 → A4 | Solve an unfamiliar routing puzzle and defend the trade-off |
+| Build an app people can use | F1 → W1 → U1 | W2 → W3 → B1 → Y1 → E2 | Ship a usable booking flow in a practice environment |
+| Understand a production outage | N1 → W3 → B1 | C1 → B3 → S1 → S4 | Rebuild a timeline from traces and pick a recovery plan |
+| Build an AI feature | F2 → M3 → M4 | V1 → I1 → I2 → I3 → I4 | Make a search tool and demonstrate a case where it fails |
+| Make games and visual tools | F1 → M4 → G1 | G2 → G3 → G4 → U2 | Make a tiny playable scene with accessible controls |
+| Study how languages work | F2 → D1 → T1 | L1 → L2 → L3 → L4 | Design a language for lighting a stage |
+| Learn physical computing | F1 → H1 | R1 → R2 → R3 → R4 | Direct a simulated robot through unreliable readings |
+
+These are optional routes across shared courses. A course keeps its progress everywhere it appears. The full routes become available as the catalog grows. The first three courses stand alone.
+
+## F · Programming foundations
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **F1 · How Programs Think** · 1 | State → decisions → loops → functions and tests | Run an entrance scanner and find the first person it lets in by mistake. |
+| **F2 · Python by Experiment** · 1 | Values and types → strings and lists → dictionaries → functions and files | Turn a messy set list into running times, then add a song with a missing duration. |
+| **F3 · JavaScript and Events** · 2 | Values and scope → event handlers → promises → event loop | Reorder two responses so the most recent search wins. |
+| **F4 · Modeling with Objects** · 2 | Identity → state and methods → composition → interfaces | Swap two payment simulators without changing the ticket desk. |
+
+## D · Data structures
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **D1 · Choose a Data Structure** · 1 | Lists → stacks and queues → sets → maps | Choose different storage for undo, a waitlist and duplicate check-ins. |
+| **D2 · How Collections Work** · 2 | Memory layouts → resizing → links → hashing and collisions | Move a capacity slider and see the cost of copying a growing list. |
+| **D3 · Trees and Priority Queues** · 2 | Traversals → search trees → balancing → heaps | Repair a skewed search tree and compare the longest search before and after. |
+| **D4 · Structures for Big Inputs** · 3 | Tries → disjoint sets → range queries → approximate membership | Choose a structure for autocomplete under a memory limit. |
+
+## A · Algorithms
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **A1 · Search Without Guessing** · 1 | Linear search → halving → boundaries → cost and strategy | Find a guest among 31 sorted pass IDs using no more than five comparisons. |
+| **A2 · Sorting and Growth** · 2 | Counting operations → insertion → partition and merge → stability | Sort runners by time while preserving registration order for ties. |
+| **A3 · Routes Through Graphs** · 2 | Graph models → breadth and depth → weighted routes → heuristics | Add a slow bridge and watch the route with the fewest hops lose. |
+| **A4 · Designing Algorithms** · 3 | Greedy choices → counterexamples → dynamic programming → reconstruction | Break a tempting packing rule, then recover the items in the best solution. |
+
+## M · Mathematics for computer science
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **M1 · Logic and Sets** · 1 | Boolean rules → quantifiers → sets → relations | Expose a faulty eligibility rule with the smallest possible guest list. |
+| **M2 · Proofs for Programmers** · 2 | Counterexamples → direct proofs → induction → loop invariants | Rearrange a proof that a search never discards a possible answer. |
+| **M3 · Counting and Probability** · 1 | Sample spaces → counting → conditional probability → expected cost | Decide whether an alert is useful after changing the base rate. |
+| **M4 · Linear Algebra in Motion** · 1 | Vectors → dot products → matrices → bases and projections | Turn a square into a stage in perspective with two transformations. |
+
+## T · Theory of computation
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **T1 · Machines That Recognize Patterns** · 1 | States → transitions → regular languages → equivalent machines | Wire a turnstile that accepts only valid tap sequences. |
+| **T2 · Grammars and Parsing** · 2 | Productions → derivations → parse trees → ambiguity | Make one expression produce two trees and fix the precedence rules. |
+| **T3 · What Can Computers Decide?** · 3 | Abstract machines → encodings → simulation → limits of decidability | Run a paper machine and distinguish a long run from a proof of nontermination. |
+| **T4 · Thinking About Complexity** · 3 | Input size → growth → verification → tractability | Compare checking a proposed timetable with finding one from scratch on tiny instances. |
+
+## L · Programming languages and compilers
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **L1 · How Languages Handle Values** · 2 | Names and scope → references → closures → evaluation order | Watch two closures remember different environments. |
+| **L2 · Build a Tiny Interpreter** · 2 | Tokens → syntax trees → evaluation → error messages | Invent commands for stage lights and highlight the exact ambiguous instruction. |
+| **L3 · Types as Design Tools** · 2 | Product and sum types → inference → generics → exhaustive cases | Remove an impossible ticket state by redesigning its type. |
+| **L4 · Inside a Compiler** · 3 | Intermediate forms → control flow → optimization → code generation | Remove redundant work while preserving all observable outputs of a small program. |
+
+## H · Digital logic and computer architecture
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **H1 · From Bits to Circuits** · 1 | Representation → gates → adders → memory cells | Connect switches to build a four-bit counter and predict overflow. |
+| **H2 · Build a Tiny CPU** · 2 | Registers → arithmetic unit → instructions → fetch and execute | Route one instruction through a working model and explain every changed register. |
+| **H3 · Why Memory Is Slow** · 2 | Memory hierarchy → cache lines → locality → misses | Paint the same image in two traversal orders and count cache misses. |
+| **H4 · Modern Processor Design** · 3 | Pipelines → hazards → prediction → parallel execution | Reorder independent instructions to remove bubbles in a simplified pipeline. |
+
+## O · Operating systems and systems programming
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **O1 · Who Gets the CPU?** · 1 | Processes → context switches → scheduling → fairness | Give an audio player enough time without starving a background task. |
+| **O2 · Virtual Memory** · 2 | Address spaces → pages → translation → eviction | Translate a virtual address and decide which page to evict under pressure. |
+| **O3 · Files That Survive a Crash** · 2 | Blocks → directories → buffering → recovery | Pull simulated power between two writes and recover a consistent directory. |
+| **O4 · Systems Programming in C** · 3 | Layout → pointers → allocation and lifetimes → file I/O | Trace which object is still alive when a function returns. |
+
+## N · Networking and the internet
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **N1 · Where Does a Click Go?** · 1 | Names and addresses → routes → requests and responses → caches | Follow a poster image from a browser to its origin, then reload it. |
+| **N2 · Reliable Delivery** · 2 | Packets → acknowledgments → loss and reordering → flow control | Drop a packet and reconstruct a message without duplicate bytes. |
+| **N3 · Routing a Network** · 2 | Local links → prefixes → route choice → convergence | Disconnect a link and predict which routers change their next hop. |
+| **N4 · Real-Time Media** · 3 | Latency → jitter → buffering → adaptation | Balance smooth audio against delay during a simulated live concert. |
+
+## B · Databases
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **B1 · SQL Detective** · 1 | Rows and filters → joins → groups → missing values | Find who attended without counting a guest twice after a join. |
+| **B2 · Design a Database** · 2 | Entities → keys → normalization → constraints | Redesign a booking sheet so editing a venue changes exactly one record. |
+| **B3 · Transactions in Practice** · 2 | Atomicity → isolation → conflicts → retries | Reproduce a double booking, then test a transaction that rejects one buyer. |
+| **B4 · Inside a Query Planner** · 3 | Scans → indexes → join strategies → plan estimates | Change a filter's selectivity until a scan becomes the better choice in the model. |
+
+## C · Concurrency and parallel computing
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **C1 · The Last Ticket** · 1 | Event order → races → safe claims → retries | Act as the scheduler and make two buyers receive the same seat. Then prevent it. |
+| **C2 · Threads and Locks** · 2 | Shared state → critical sections → lock ordering → deadlock | Freeze a kitchen with two cooks and two tools, then change the borrowing rules. |
+| **C3 · Asynchronous Programs** · 2 | Tasks → queues → cancellation → backpressure | Stop a slow autocomplete result from overwriting a newer one. |
+| **C4 · Thinking in Parallel** · 3 | Splitting work → dependencies → reductions → speedup limits | Add workers to an image processor until coordination dominates. |
+
+## S · Distributed systems and cloud infrastructure
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **S1 · Design a Service** · 2 | Traffic estimates → balancing → queues → caches | Handle a ticket drop within a budget while keeping a latency target. |
+| **S2 · Copies That Disagree** · 3 | Replication → stale reads → partitions → reconciliation | Let two offline devices edit a playlist and decide what a merge should preserve. |
+| **S3 · Containers and Deployment** · 2 | Images → processes → health checks → rollouts | Roll out a faulty version, read health signals and choose when to roll back. |
+| **S4 · Reliability Engineering** · 3 | Service goals → metrics and traces → overload → incident response | Locate a slow dependency in a trace and compare two mitigations under the same load. |
+
+## E · Software engineering and developer tools
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **E1 · Debugging by Evidence** · 1 | Reproduction → observations → hypotheses → regression tests | Shrink a broken playlist to the smallest input that still fails. |
+| **E2 · Working in a Codebase** · 2 | Version history → branches → reviews → continuous integration | Use a commit graph to isolate the edit that broke a build. |
+| **E3 · Testing Beyond Examples** · 2 | Boundaries → properties → doubles → integration tests | Design a test suite that catches five subtly broken implementations. |
+| **E4 · Software Design Trade-offs** · 3 | Boundaries → dependencies → contracts → refactoring | Replace the alert system while minimizing the modules that must change. |
+
+## W · Web and application development
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **W1 · Build a Web Page** · 1 | Semantic HTML → cascade → layout → responsive design | Make a festival schedule readable at three widths and with enlarged text. |
+| **W2 · Interactive Interfaces** · 2 | Events → state → rendering → asynchronous views | Repair a seat map that loses the selected seat on refresh. |
+| **W3 · APIs That Make Sense** · 2 | Resources → HTTP semantics → validation → pagination | Design an API for a changing waitlist and test page boundaries. |
+| **W4 · Mobile and Offline Apps** · 2 | Touch input → lifecycle → local storage → synchronization | Take a simulated train underground and reconcile queued edits on arrival. |
+
+## Y · Security and privacy
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **Y1 · Who Should See This?** · 1 | Identity → permissions → least privilege → audit records | Configure fictional staff roles so a snack vendor cannot read attendee addresses. |
+| **Y2 · Designing for Privacy** · 1 | Data inventory → minimization → retention → consent | Remove fields from a sign-up form while preserving every necessary feature. |
+| **Y3 · Secure Software Design** · 2 | Trust boundaries → validation → safe storage → dependency hygiene | Review a fictional data-flow map and put checks at the correct boundaries. |
+| **Y4 · Defending a Service** · 2 | Baselines → alerts → triage → recovery | Use synthetic logs to separate a legitimate traffic surge from a service failure. |
+
+## V · Data science and data engineering
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **V1 · Data You Can Trust** · 1 | Types → missingness → duplicates → provenance | Reconcile gate counts with sales and explain the unexplained rows. |
+| **V2 · Visualize a Question** · 1 | Comparisons → distributions → scales → uncertainty | Fix a chart that makes a small change appear dramatic. |
+| **V3 · Experiments and Inference** · 2 | Sampling → randomization → intervals → interpretation | Re-run a simulated experiment and explain why two estimates disagree. |
+| **V4 · Streaming Data Pipelines** · 3 | Ingestion → transformations → event time → late arrivals | Recompute a minute-by-minute audience count after delayed events arrive. |
+
+## I · Artificial intelligence and machine learning
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **I1 · How Machines Decide** · 1 | Search → rules → features → basic classifiers | Compare a hand-written sorting rule with a learned boundary on unfamiliar shapes. |
+| **I2 · Training a Model** · 2 | Data splits → loss → gradient descent → overfitting | Fit noisy points and watch the validation error change as the model grows. |
+| **I3 · Neural Networks by Hand** · 2 | Weighted sums → activations → layers → backpropagation | Move one weight and follow its effect through a tiny network. |
+| **I4 · Language Models and Retrieval** · 3 | Tokens → representations → attention → retrieval and evaluation | Build a set-list assistant and identify an answer unsupported by its retrieved notes. |
+
+## G · Graphics, games and simulation
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **G1 · From Pixels to Pictures** · 1 | Color → coordinates → rasterization → blending | Paint a triangle by deciding which pixel centers lie inside it. |
+| **G2 · A Camera in 3D** · 2 | Transforms → camera → projection → depth | Frame a stage from the balcony and fix a clipping problem. |
+| **G3 · Light and Shaders** · 2 | Normals → materials → texture sampling → shading | Turn a matte sphere into brushed metal by adjusting a lighting model. |
+| **G4 · Game Systems** · 2 | Game loop → fixed time steps → collision → state machines | Keep a bouncing puck on the same trajectory at different frame rates. |
+
+## U · Human-computer interaction, ethics and society
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **U1 · Design for Humans** · 1 | Mental models → affordances → feedback → usability testing | Diagnose why people tap a noninteractive seat label. |
+| **U2 · Accessible by Design** · 1 | Semantics → keyboard access → visual contrast → alternatives to motion | Buy a ticket with a keyboard and repair the step where focus gets lost. |
+| **U3 · Fairness in Algorithms** · 2 | Labels → subgroup errors → thresholds → competing objectives | Compare two allocation policies and explain who benefits from each. |
+| **U4 · Technology and Power** · 1 | Incentives → persuasive design → ranking → accountability | Change the ranking goal of a music feed and observe whose work disappears. |
+
+## R · Embedded systems, robotics and the physical world
+
+| Course and level | Subsections in order | One activity |
+|---|---|---|
+| **R1 · Meet a Microcontroller** · 1 | Inputs → digital outputs → timing → interrupts | Program a simulated crossing light that responds to a button during a countdown. |
+| **R2 · Reading Noisy Sensors** · 2 | Sampling → calibration → filtering → thresholds | Stop a stage light flickering when the sensor hovers near its cutoff. |
+| **R3 · Feedback and Control** · 2 | Setpoints → error → proportional control → oscillation | Tune a motor to reach a mark quickly without overshooting it. |
+| **R4 · Robot Navigation** · 3 | Coordinates → localization → planning → replanning | Guide a delivery rover around a moving obstacle with imperfect position data. |
+
+## Standalone course candidates
+
+These @ marks are suggestions you can accept, remove or replace. Each entry has its own page, progress, prerequisites and final challenge. “Link from” shows where it would also be discoverable. An introductory concept may appear in another course, but the detailed lessons have one home.
+
+| Pick and level | Subsections in order | Final challenge | Link from |
+|---|---|---|---|
+| **X01 · Recursion@** · 1 | Smaller problems → base cases → call stack → backtracking | Recover a lost file in nested folders while tracing every return. | F, A |
+| **X02 · Big O@** · 1 | Count work → compare growth → combine costs → cases | Find the input size at which a higher setup cost starts to pay off. | A, D |
+| **X03 · Dynamic Programming@** · 2 | States → recurrence → caching → reconstruction | Recover the best sequence of non-overlapping shows with different values. | A |
+| **X04 · Git Without Fear@** · 1 | Snapshots → branches → merge conflicts → recovery | Preserve two teammates' edits in a simulated repository. | E |
+| **X05 · Regular Expressions@** · 1 | Characters → repetition → grouping → anchors | Extract valid seat references from messy text without matching partial IDs. | T, L |
+| **X06 · Unicode and Emoji@** · 1 | Code points → encoding → graphemes → normalization | Fix a counter that splits a flag or a family emoji in half. | F, W |
+| **X07 · Floating Point@** · 2 | Binary fractions → rounding → accumulated error → tolerances | Repair a simulation that stops one tick late. | H, M |
+| **X08 · The Shell@** · 1 | Paths → streams → pipes → composition | Build a pipeline over a disposable collection of fictional logs. | O, E |
+| **X09 · DNS@** · 1 | Hierarchy → recursion → records → caching | Explain why two visitors still see different versions of a site after a move. | N |
+| **X10 · Caching@** · 2 | Hits and misses → eviction → invalidation → freshness | Keep a schedule fast without displaying a canceled show beyond a stated limit. | S, H, N |
+| **X11 · Rust Ownership@** · 2 | Moves → borrowing → mutable access → lifetimes | Route a shared music buffer through readers and a single editor. | L, O |
+| **X12 · How Search Engines Work@** · 2 | Crawling a toy web → inverted indexes → ranking → evaluation | Build a tiny search engine for a festival guide and test ambiguous queries. | I, D |
+| **X13 · Attention in Transformers@** · 3 | Embeddings → query and key scores → masking → weighted values | Calculate one toy attention head and spot where future information leaked. | I |
+| **X14 · Procedural Generation@** · 2 | Seeds → noise → constraints → playability | Generate a cave and guarantee a path between entrance and exit. | G, A |
+| **X15 · Audio Programming@** · 1 | Waveforms → sampling → mixing → filters | Rebuild a short sound by matching a displayed waveform, with sound optional. | G, R |
+| **X16 · Quantum Computing Basics@** · 2 | Qubit states → single-qubit gates → measurement → entanglement | Predict and compare measurement distributions on a tiny circuit simulator. | H, M |
+
+## Three ways to narrow the menu
+
+| Direction | First three | What makes it a coherent choice | What it postpones |
+|---|---|---|---|
+| **One concert, three mysteries** · recommended | F1, A1, C1 | Three entry points into the same world. Broad enough to test different interests. | A continuous programming-language sequence |
+| **Learn to program** | F1, F2, E1 | One skill grows across the three courses. A learner ends with a working, tested program. | The more unusual systems simulations |
+| **Computer science for developers** | C1, B3, S1 | The same failure is examined as an event order problem, a data problem and a service design problem. | A gentle general introduction for absolute beginners |
+
+**My first additions to the recommended set** would be D1, B1 and N1. These extend the scanner, ticket ledger and web request into a connected six-course path. If people mainly ask for coding practice, move F2 ahead of all three.
+
+To make your selection, use [the decision sheet](#design-the-platform-together) or just send names in chat.
+
+
+---
+
+<!-- Original file: docs/archive/first-draft/03-Opening-collection.md -->
+<!-- Original Markdown link targets, in order: 01-Platform-plan.md, 02-Course-menu.md -->
+# One concert, three mysteries
+
+**Proposed opening collection** · Three independently playable courses · Four subsections per course · Three lessons per subsection · 36 lessons total, including three final projects.
+
+The venue is an old planetarium hosting its first live show. Doors open in an hour. The team needs to fix a gate scanner, search the guest list and explain a double booking. Each course opens with a problem a curious beginner can investigate. The optional coding extensions can go deeper.
+
+Use one recurring detail, **seat C7**, across the courses. In F1, C7 is the value read by a scanner. In A1, it is a record to find. In C1, it is a resource two people want. At the end, let the learner explain why finding a seat, checking its availability and claiming it are three different operations.
+
+The setting is an experiment. The underlying lessons should also work with a library loan, a multiplayer lobby or a shared bicycle. Prove that by switching contexts for the independent checks.
+
+## F1 · How Programs Think
+
+**Promise** · Follow a small program, predict what it will do and change a rule with confidence. No prior code. Start with movable rules and offer a Python view. The final project has a complete visual route and an optional written version.
+
+| Subsection | Lesson | What the learner does | Evidence of understanding |
+|---|---|---|---|
+| 1 · State | **01 · Before doors open** | Set capacity and attendance, then advance three arrivals. | Distinguish what can change from the fixed capacity. |
+| 1 · State | **02 · The borrowed number** | Copy a count to a sign, admit a guest and predict both displays. | Explain why the copied number is stale. |
+| 1 · State | **03 · One out, two in** | Reconstruct a missing event from the final attendance. | Find a valid sequence and recognize another valid answer. |
+| 2 · Decisions | **04 · Choose a gate** | Route passes using a single yes/no rule. | Predict both branches, including the rejected case. |
+| 2 · Decisions | **05 · The 101st guest** | Adjust the admission test at the exact limit. | Pass the cases below, at and above capacity. |
+| 2 · Decisions | **06 · Staff or guest?** | Combine a valid credential check with two possible entrance types. | Find a counterexample to an overly permissive rule. |
+| 3 · Loops | **07 · Scan the line** | Advance one scan at a time and mark the current position. | Predict whether an empty line runs even once. |
+| 3 · Loops | **08 · Count the accepted passes** | Put the counter update in the correct branch. | Count accepted passes across mixed input. |
+| 3 · Loops | **09 · Stuck at the gate** | Fix a loop that never moves past a rejected pass. | Explain what changes on every iteration and why it stops. |
+| 4 · Functions and tests | **10 · Two gates, one rule** | Replace duplicated decisions with a named rule. | Predict how changing one rule affects both gates. |
+| 4 · Functions and tests | **11 · Try to break it** | Choose a short set of inputs to expose three faulty rules. | Cover an empty line, a rejected pass and the final free place. |
+| 4 · Functions and tests | **12 · Open the doors** | Build and test the entrance controller for a new venue. | Admit only eligible people up to capacity and keep the count accurate. |
+
+### Lesson 05 in full · The 101st guest
+
+**What appears first** · A counter shows 99 people inside. The sign says capacity 100. Two visitors have valid passes. “How many people should the gate admit?” The learner taps 0, 1 or 2. No syntax appears yet.
+
+1. **Commit to a prediction.** Keep it visible. Play the existing rule, which admits a valid visitor whenever the current count is at most 100. The counter advances to 100, then 101. Pause at the second decision.
+2. **Inspect the moment of failure.** Show two columns, “Before checking” and “After admitting.” Ask which number the gate actually compared with capacity. Stepping backward should reveal 100 immediately before the error.
+3. **Repair the rule.** Offer “below capacity,” “at capacity” and “at or below capacity.” Also allow “the new count would be at most capacity” as an equivalent repair when testing one arrival at a time.
+4. **Respond to the exact mistake.** For “at capacity,” show that the gate refuses a guest at 99. For “at or below,” freeze the gate at 100 and ask, “How many free places are there right now?” A correct answer gets a replay of the two runs side by side.
+5. **Change the setting.** An elevator permits eight people. Seven are inside and a party of two must travel together. Ask the learner to change the rule. One empty place is insufficient. Check that the current count plus the entire party fits.
+6. **Offer real code.** Reveal the matching Python comparison in a future coding version. Let the learner change one operator and run the same tests. A successful visual solution already completes the core lesson.
+
+**Hint sequence** · “Look at the count before the gate opens.” → “What happens when the count already equals capacity?” → Show one worked example with a capacity of three, then return to a fresh case.
+
+**Exit check** · At seven of eight, a party of one succeeds and a party of two fails. A learner who has only memorized “less than” will need to reconsider the size of the incoming group.
+
+**Author note** · This gate processes one arrival at a time. State that assumption. C1 deliberately removes it.
+
+## A1 · Search Without Guessing
+
+**Promise** · Choose a search strategy, keep track of what is still possible and explain when sorting helps. Use distinct numeric pass IDs first. Introduce duplicate keys only after a successful exact search.
+
+| Subsection | Lesson | What the learner does | Evidence of understanding |
+|---|---|---|---|
+| 1 · Linear search | **01 · Find guest 42** | Reveal one wristband at a time in an unordered tray. | Find the ID and count inspections. |
+| 1 · Linear search | **02 · Are they missing?** | Decide when an absence claim is justified. | Explain why an unseen card might still match. |
+| 1 · Linear search | **03 · The lucky first card** | Compare the same strategy on three orders. | Distinguish a lucky run from a worst case. |
+| 2 · Halving | **04 · The list is sorted** | Reveal one value and shade only impossible positions. | Point to the ordering fact that justifies each elimination. |
+| 2 · Halving | **05 · Five looks before showtime** | Find a pass among 31 sorted IDs in five inspections. | Keep the target in the remaining range at every step. |
+| 2 · Halving | **06 · One card out of order** | Move one card and reproduce a false absence. | State the condition under which halving is safe. |
+| 3 · Boundaries | **07 · Keep the middle?** | Repair bounds that repeat the same comparison. | Make the range shrink on every unsuccessful step. |
+| 3 · Boundaries | **08 · The empty interval** | Search for a missing ID between two adjacent IDs. | Stop at the right time and identify an insertion point. |
+| 3 · Boundaries | **09 · First matching wristband** | Find the earliest of several equal group IDs. | Continue in the correct direction after an equal comparison. |
+| 4 · Cost and strategy | **10 · Double the crowd** | Compare inspection counts as the tray grows. | Predict a worst-case bound for 63 sorted IDs. |
+| 4 · Cost and strategy | **11 · Worth sorting?** | Spend a fixed budget on sorting, then run repeated searches. | Pick a strategy using the supplied setup and lookup costs. |
+| 4 · Cost and strategy | **12 · Run the help desk** | Route one-off, repeated and changing lookup requests. | Defend a strategy for each workload and diagnose a broken assumption. |
+
+### Lesson 05 in full · Five looks before showtime
+
+**The physical puzzle** · Give someone 31 face-down index cards sorted by distinct pass ID, smallest on the left. They know the target ID is present. One inspection reveals a card and lets them compare it with the target. They must identify the target by revealing it. Which position would they choose first if the target could be anywhere?
+
+1. **Let them try.** A learner can open any card. Use a fixed deck for a run and reveal it after the attempt. Never move the target to punish a choice.
+2. **Show the risk of the first move.** Choosing position 8 leaves up to 23 cards on the right. Choosing position 16 leaves at most 15 on either side. Ask which choice gives the smaller worst case. A lucky hit on card 8 still counts as a hit.
+3. **Work one path.** In this particular sorted deck the target is at position 23. Revealing positions 16, 24, 20, 22 and 23 gives “too small, too large, too small, too small, found.” After each comparison the learner marks the remaining positions. Make the distinction between a position and the ID printed there explicit.
+4. **Catch a reasoning error.** If the learner removes the higher half after seeing a value below the target, keep their choice visible. Ask, “Could a smaller card to the left possibly hold the larger ID?” Let them undo the decision.
+5. **Challenge the guarantee.** Show the worst possible remaining counts after each miss, starting at 31 and falling to 15, 7, 3, 1 and 0. Ask why four inspections can guarantee success for 15 cards and cannot do so for 31.
+6. **Transfer.** A sorted archive contains 63 numbered tapes. The learner gets six inspections. In a second archive, one tape is out of order. Ask for a safe strategy and a reason.
+
+**Alternative controls** · A numbered list with “inspect here,” “keep lower positions” and “keep higher positions” exposes the same puzzle without precise pointing. Announce the remaining range after each move.
+
+**Exit check** · Require a justified elimination on a new deck and recognition that an unordered tray breaks the guarantee. A lucky five-click result alone is inconclusive.
+
+## C1 · The Last Ticket
+
+**Promise** · Explain how correct-looking individual actions can give an incorrect result together. The learner controls time. No knowledge of databases or threads is required.
+
+| Subsection | Lesson | What the learner does | Evidence of understanding |
+|---|---|---|---|
+| 1 · Event order | **01 · Two phones, one seat** | Compare the seat ledger with the two phones. | Distinguish a screen's remembered value from the current record. |
+| 1 · Event order | **02 · Take the next step** | Advance either buyer while keeping each buyer's own steps in order. | Produce two different valid orderings. |
+| 1 · Event order | **03 · Can this happen?** | Reconstruct a timeline from partial receipts. | Identify an impossible ordering and the missing prerequisite. |
+| 2 · Races | **04 · Both saw available** | Create two confirmations for C7 from one seat. | Point to the precise decision that used stale information. |
+| 2 · Races | **05 · One line lies** | Compare a final ledger with the history of confirmations. | Explain why a single final owner does not prove only one success. |
+| 2 · Races | **06 · Faster is still fallible** | Shrink a delay and hunt for a failing ordering. | Distinguish less frequent failure from prevention. |
+| 3 · Safe claims | **07 · Check and claim** | Replace two separate steps with one indivisible conditional claim. | Predict both possible winners and the losing response. |
+| 3 · Safe claims | **08 · Lock the right thing** | Compare a lock per phone, per seat and per venue in the model. | Preserve the one-winner rule while allowing independent seat sales. |
+| 3 · Safe claims | **09 · Test every order** | Explore all orderings of a tiny two-step model. | Explain what exhaustive checking establishes within that model. |
+| 4 · Retries | **10 · The reply went missing** | Drop a confirmation after a successful claim. | Explain why a timeout leaves the result unknown. |
+| 4 · Retries | **11 · One request, twice** | Attach a stable request ID to repeated submissions and store the outcome with the claim. | Replay an existing result without issuing a second reservation. |
+| 4 · Retries | **12 · Reopen the box office** | Protect a two-seat sale against overlap and a lost reply. | Demonstrate one owner per seat, correct confirmations and safe retries in the model. |
+
+### Lesson 04 in full · Both saw available
+
+**Opening line** · “Ada and Jo have confirmations for seat C7. The venue has exactly one C7. Can you make that happen again?”
+
+**Play it on paper** · Use one seat card, two buyer cards and two slips of paper for confirmations. Each buyer gets two actions in order. First, read the seat card and remember what it says. Second, if that earlier reading was “available,” write the buyer's name on the card and take a confirmation slip. Otherwise, report sold out. The flawed second action never rechecks the card.
+
+| Move | Seat card after move | Ada remembers | Jo remembers | Confirmations |
+|---|---|---|---|---|
+| Start | Available | — | — | None |
+| Ada reads | Available | Available | — | None |
+| Jo reads | Available | Available | Available | None |
+| Ada acts | Ada | Available | Available | Ada |
+| Jo acts | Jo | Available | Available | Ada and Jo |
+
+**The teaching moment** · Pause before Jo's final action. Ask two different questions. “Who owns the seat right now?” and “What does Jo's phone remember?” If the answers match, replay only the earlier read and Ada's write. If the learner blames the display, hide both screens and count the two confirmation slips.
+
+**Rewind** · Return to just after Ada's read. Let Ada act before Jo reads. The second buyer now sees “taken.” Keep both histories side by side and ask for the first point where the histories diverge. Introduce the term *race condition* after the learner has made both outcomes happen.
+
+**Later repair in lesson 07** · Each buyer now asks one shared desk to claim the seat only if it is still free. In this simplified model the desk finishes checking and assigning before it accepts another claim. It issues a confirmation only for success. Either buyer can win. Two buyers cannot both win.
+
+**Author's answer key for lesson 09** · Write A for Ada's next action and J for Jo's. The original two-action model has six possible sequences. AAJJ and JJAA give one confirmation. AJAJ, AJJA, JAAJ and JAJA give two. The repaired model has two single-action orderings, AJ and JA. Both succeed for the first buyer only. These counts describe possible orders, with no assumption that all are equally likely.
+
+**What the model leaves out** · One desk, one authoritative record, no cancellations, no payment processor and no server crash. Lesson 10 adds a missing reply. B3 later asks how a database can enforce a claim. S2 asks what changes when there are multiple copies.
+
+**Exit check** · Two library patrons request the last copy of a book. Give the learner three proposed fixes, refreshing the screen faster, disabling a single patron's button, or making the shared desk check and claim in one step. Ask them to produce a failing order for one of the weaker fixes and defend the stronger one.
+
+## What remains after each course
+
+| Course | Keep in the learner's notebook | Try later with fresh data |
+|---|---|---|
+| F1 | A working entrance rule, its edge cases and an optional Python version | Route groups onto a ferry with limited capacity. |
+| A1 | Two search replays annotated with which positions were impossible | Locate the earliest version of an app with a persistent bug, given that the bug stays present once introduced. |
+| C1 | A before-and-after timeline and a one-sentence safety rule | Allocate the final shared bike when two kiosks request it. |
+
+**Optional finale after all three** · The show moves to a smaller auditorium. Find a guest's reservation, verify that their party fits and handle two desks offering the same replacement seats. Let learners choose to fix one layer at a time. A final report shows which assumption each repair depends on. This follow-on project is outside the 36-lesson count.
+
+## First playtest, before building a lesson engine
+
+1. **Invite people from the intended audience.** Try a complete beginner, a CS student and someone who writes software. If one audience is the clear priority, recruit more from that group. Ask before recording anything.
+2. **Prepare three cheap props.** Two counters and two passes for F1, 31 numbered cards for A1 and a seat card with confirmation slips for C1. Give each learner one or two activities, changing the order across sessions.
+3. **Read only the opening prompt.** Observe their first action. If they ask how the rules work, record the exact question before explaining. Distinguish a confusing control from a confusing concept.
+4. **Withhold the names of the concepts.** Ask “What changed?” and “What would break your fix?” before introducing the terms. Record whether the learner can explain a cause in their own words.
+5. **Give the new setting.** Track independent success, success after a hint, or still stuck. If volunteers return, use a new example after a delay. Treat an early handful of sessions as design feedback.
+6. **Choose the first digital lesson.** Prefer a puzzle people can start unassisted, where the replay changes their explanation and where several can solve a fresh problem. If a popular puzzle teaches little, repair the exit check before expanding it.
+
+Return to [the site plan](#a-computer-science-lab-you-can-rewind) or [choose a different opening collection](#what-should-we-teach).
+
+
+---
+
+<!-- Original file: docs/archive/first-draft/04-Decisions.md -->
+<!-- Original Markdown link targets, in order: 02-Course-menu.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md -->
+# Design the platform together
+
+**Start with the first eight.** The other questions are a menu for later conversations. Feel free to disagree with every suggestion, mix options, use your own wording or say “decide later.” Your topic list can be as short as “Algorithms, Operating Systems, Recursion@, Git@.”
+
+## Round one · What would make this worth building?
+
+| # | Question | Directions to consider | My provisional pick |
+|---|---|---|---|
+| 1 | Who is the first person you want to delight? | A curious teen, a complete beginner, a university CS student, a self-taught developer, an interview candidate, a professional engineer, a teacher | Beginners and early CS students, with challenge shortcuts |
+| 2 | What should that person be able to do after a month? | Explain unfamiliar systems, write small programs, pass a class, solve interviews, build a project, explore for fun | Explain and fix a small program or system they haven't seen before |
+| 3 | Which broad subjects and which standalone topics are must-haves? | Use names or [course IDs](#what-should-we-teach). Put @ after each standalone topic. Pick as many as you like. | Start with programming, algorithms and concurrency |
+| 4 | Which three courses should open first? | One shared story, a continuous coding path, a systems deep dive or your own set | F1 How Programs Think, A1 Search Without Guessing, C1 The Last Ticket |
+| 5 | How much actual coding should a beginner encounter? | Visual only, optional code after each puzzle, mandatory short edits, full programs from lesson one | Optional Python after the visual puzzle, with required coding in language courses |
+| 6 | What should the site feel like? | Curious science museum, playful adventure, elegant technical notebook, professional engineering console | Welcoming science museum with a calm workspace |
+| 7 | Which one feature should someone show a friend? | Rewind and branch, live code changing a diagram, two-player mysteries, build-your-own labs, personal AI tutor | Rewind and branch |
+| 8 | What do you ultimately want to own? | A personal learning project, free public resource, subscription business, school platform, open-source community | A free public pilot while we learn which direction fits |
+
+### Quick reply sheet
+
+- **First learner and age range** —
+- **One-month outcome** —
+- **Broad subjects** —
+- **Standalone topics ending in @** —
+- **First three courses** —
+- **Code preference and language** —
+- **Visual feel and signature feature** —
+- **Long-term goal and any firm constraints** —
+
+## Round two · What belongs in the curriculum?
+
+9. If someone finishes the first collection, should the next recommendation deepen the same discipline or show how it connects to another area?
+10. Should there be a systematic “CS degree foundations” route, goal-based paths such as “Build an app,” or both? Which route deserves the most editorial attention?
+11. Which topics do you wish someone had taught you visually? Which topic do you personally find hard to explain with words?
+12. Would you make programming languages separate tracks, or teach each concept once with switchable examples in Python, JavaScript, C++, Java or Rust?
+13. For algorithms, do you want intuition, correctness proofs, implementation, interview patterns or competitive programming under constraints? Rank your top two.
+14. How much mathematical notation feels appropriate on the main path? Would an expandable derivation satisfy learners who want more rigor?
+15. Should mathematical prerequisites get their own courses, short just-in-time refreshers, or both?
+16. How deep should AI go, from visual intuition through training small models to implementing pieces of a transformer?
+17. Would you prioritize classic CS subjects or emerging areas such as model evaluation, edge AI and GPU programming when two ideas compete for time?
+18. Are there courses you definitely want to exclude, even if they are popular?
+19. Should courses map to a particular school syllabus, college sequence, interview curriculum or professional role?
+20. Should learners see all courses immediately, receive recommendations with optional shortcuts, or demonstrate prerequisites first?
+
+## Round three · How should a lesson feel?
+
+21. Which sample would you try first, catching the 101st guest, finding a pass in five looks or double-booking C7?
+22. Should a learner normally discover the rule, see a short worked example first or choose either approach?
+23. Is a typical session closer to a five-minute phone break, fifteen minutes at a desk or a full project hour?
+24. Do you like the shared concert setting? Would you prefer a space station, a little city, real engineering incidents or independent mini-worlds for each idea?
+25. Would you enjoy a recurring guide, a direct human teaching voice, learner-controlled narration or very little story?
+26. How should a learner respond when asked “why,” by choosing an explanation, marking a relevant event, drawing an example, writing a sentence or recording an explanation?
+27. Should learners ever have to type an answer on a phone? Which activities absolutely must work one-handed?
+28. Where should the code appear, beside the diagram, in a switchable tab or after the visual solution?
+29. Would you rather debug a broken system, build from an empty workspace or optimize a working one? How often should we change formats?
+30. Should asking for a solution reveal the whole answer immediately, reveal a smaller example first or let learners choose?
+31. Should each course end with a new puzzle, a creative project, a mixed assessment or a project plus a short explanation?
+32. Would you want advanced challenges to include a timer as an optional mode? Is accessibility without time pressure a firm requirement for normal lessons?
+
+## Round four · Progress, identity and community
+
+33. What should count as completing a course, finishing lessons, passing a fresh challenge, demonstrating the skills later or some combination?
+34. Should the home screen prioritize continuing, practicing weak skills or a daily mystery?
+35. Which reward would bring you back, a collection of working projects, a personal skill map, a streak, XP, badges or none?
+36. Would you prefer adjustable weekly learning goals, a daily schedule or completely self-directed exploration?
+37. What should a learner see after an extended break, a recap, an easy warm-up or the exact paused step?
+38. How soon should an account be requested? Which sign-in choices matter, email, Google, GitHub or a school account?
+39. Should learners share a clean challenge, a solution replay, a private project link or a public portfolio? Which should remain private?
+40. Would you want private study groups, asynchronous peer challenges, live pair work or public discussion? Who could moderate them?
+41. Do teachers, parents or organizations need a separate view? What evidence should they be able to see?
+42. Should the first release support more than one language? If so, which languages, and should technical terms appear in English alongside the translation?
+
+## Round five · Technology and integration choices
+
+Mark each **first**, **later**, **skip** or **tell me more**. The questions are about what learners should be able to do. The suggested tools are candidates for a future implementation. The links go to the relevant technical references.
+
+| # | Would you want this experience? | How it could work | My pick and the main trade-off |
+|---|---|---|---|
+| 43 | **Rewind and branch** · Can learners jump back three events and compare a different decision? | Use explicit state transitions, potentially [XState](https://stately.ai/docs/xstate), plus our own saved history and comparison views. | **First.** Design the replay rules before adding elaborate animation. XState itself is optional. |
+| 44 | **Live code** · Should changing a line of Python change what the scanner does? | A [CodeMirror](https://github.com/codemirror/dev) editor and [Pyodide in a worker](https://pyodide.org/en/stable/usage/webworker.html) can run Python in a browser. We'd connect a defined set of outputs to the simulator. | **First coding course.** Budget for loading, interruption, isolation and [package limitations](https://pyodide.org/en/stable/usage/wasm-constraints.html). A general-purpose visual debugger is additional work. |
+| 45 | **Real SQL** · Can a learner run a query on the ticket ledger, change rows and reset the exercise? | [PGlite](https://pglite.dev/) brings a WebAssembly build of Postgres into the lesson. Use synthetic data and a fresh database per exercise. | **With B1.** Use it for queries and constraints. Keep the two-buyer concurrency lesson in a controlled simulator. |
+| 46 | **Wire a system** · Could learners connect routers, circuits or nodes, then watch a signal travel? | Use [SVG](https://developer.mozilla.org/en-US/docs/Web/SVG) for focused diagrams and consider [React Flow](https://reactflow.dev/) for editable graphs. | **SVG first.** Add free editing when a course needs it. Budget for [keyboard controls](https://reactflow.dev/learn/advanced-use/accessibility) and an equivalent list view. |
+| 47 | **See syntax grow** · Would a changing syntax tree help explain compilers? | [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) can update a concrete syntax tree as a learner edits an expression. | **With L2.** Show only relevant nodes at first. Explaining meaning and executing the program require separate lesson logic. |
+| 48 | **Train or inspect a model** · Should a learner run an actual small model on their device? | Use a transparent toy model for training. Consider [Transformers.js](https://huggingface.co/docs/transformers.js/en/index) for inference and [WebGPU](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) when available. | **Later.** Offer small examples or recorded outputs where model downloads, device power or browser support get in the way. |
+| 49 | **Two-player debugging** · Could one person play each buyer, then swap roles? | [Yjs](https://docs.yjs.dev/) could synchronize the shared workspace. A separate referee orders game actions and validates the run. | **Later.** First test turn-taking on one device. Rooms introduce access control, reconnection and moderation work. |
+| 50 | **AI hints** · Would you want a tutor to answer “Why did my attempt fail?” using the current diagram? | Start with authored feedback. Trial an opt-in tutor that receives only the problem, selected state and approved explanation. | **Later.** Compare it against written hints on fresh problem success, errors, privacy and cost. Decide if model requests may leave the device. |
+| 51 | **Full web projects** · Should a learner run a small Node app in the lesson? | [WebContainers](https://webcontainers.io/guides/introduction) is a candidate for browser-based project execution. | **With advanced web courses.** Check [browser and isolation requirements](https://webcontainers.io/guides/browser-support), current commercial terms and a fallback before committing. |
+| 52 | **GitHub projects** · Should finishers be able to keep building outside the site? | Offer a [template repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) and optionally [Codespaces](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-from-a-template). | **Later.** Templates provide a starting point. Exporting personal progress needs a separate explicit step. Keep account and usage costs visible. |
+| 53 | **Offline lessons** · Should a learner download a chapter for a commute? | Use [IndexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) for progress and [service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) for selected assets. | **Local resume first.** Offline chapters add version management, storage limits and sync conflicts. |
+| 54 | **Hear an algorithm** · Would you try listening to swaps, CPU scheduling or a sampled waveform? | [Web Audio](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API) could sonify events alongside a visual timeline. | **Optional experiment.** Start muted and preserve an equivalent visual and text experience. |
+| 55 | **Physical computing** · Could a real sensor or board drive a lesson? | Try a simulated device first. [Web Serial](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API) could later connect supported devices with permission. | **With R1 if requested.** Hardware access and browser compatibility constrain the audience. |
+| 56 | **School integrations** · Should instructors be able to assign lessons inside a learning management system? | Pilot simple links, then investigate [1EdTech LTI Advantage](https://www.1edtech.org/standards/lti) with a partner institution. | **Later.** Confirm which systems, grade exchange expectations, policies and administrator support actually exist. |
+| 57 | **Character animation** · Would you want an illustrated guide that responds to learner actions? | [Rive's web runtime](https://rive.app/docs/runtimes/web/web-js) could support purpose-built animated states. | **Later.** Worth testing only if reactions teach or clarify. Allow reduced motion and account for illustration time. |
+| 58 | **Cross-device sync** · Should a learner pause mid-experiment on a phone and resume on a laptop? | A candidate is [Supabase](https://supabase.com/docs) for accounts and Postgres, with [per-user access policies](https://supabase.com/docs/guides/database/postgres/row-level-security) and our own conflict handling. | **Opening release if needed.** Local progress is enough for the first test. Sync adds data handling and recovery work. |
+
+**If you want me to choose the engineering starting point later** · I would shortlist TypeScript, React and the [Next.js App Router](https://nextjs.org/docs/app) for a public catalog and interactive lesson pages, native controls and SVG for the first labs, a small versioned content library, local progress, and [Playwright](https://playwright.dev/docs/intro) for repeatable browser checks. I would test the hardest interaction on a lower-powered phone before committing to that combination. Existing team experience could change the choice.
+
+## Round six · Real-world constraints
+
+59. Is there a team, budget range, target date or existing stack to plan around? Which is least flexible?
+60. Are you primarily the curriculum author, designer, developer, product owner or a learner helping choose topics? What work would you like to do yourself?
+61. Who can check the technical accuracy of advanced lessons? Would it help to invite instructors or subject specialists?
+62. Do authors need a visual course editor early, or would a well-structured writing template and preview suffice?
+63. Is there an existing name, domain, brand, logo or visual reference beyond Brilliant? Which part of Brilliant should we particularly preserve or avoid?
+64. What is the least powerful device or slowest connection we should design around? Are school Chromebooks or shared computers important?
+65. Which countries and age ranges are you considering? Could minors, classrooms or public sharing be part of the first release?
+66. Which features would you feel comfortable charging for? Would you keep all core lessons free, offer a subscription or sell to schools?
+67. What limits should we set on AI usage, third-party data sharing, accounts, telemetry and monthly operating costs?
+68. What result would make you want to invest in the next ten courses? What result would tell you to change direction?
+
+**A compact example answer** · “College beginners. Help them debug. Algorithms, computer architecture, databases, Recursion@ and Git@. Start F1, D1 and A1. Python optional. A technical notebook with rewind. Free pilot for phones and laptops. Try 43 and 44 first, 45 and 52 later, skip AI for now.”
+
+Back to [the platform plan](#a-computer-science-lab-you-can-rewind) · [Browse topics](#what-should-we-teach) · [Read the worked lessons](#one-concert-three-mysteries)
