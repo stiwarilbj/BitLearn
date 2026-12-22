@@ -9,7 +9,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Course | Lessons | Explanation pages | New opening questions |
 | --- | --- | --- | --- |
 | Machine Learning | 88 | **Done**, 411 pages, 70% of screens | 56 |
-| Distributed Systems | 96 | Not yet | 57 |
+| Distributed Systems | 96 | **Done**, 438 pages, 70% of screens | 57 |
 | DSA to Pass Interviews | 88 | Not yet | 55 |
 | Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 109 |
 | Operating Systems | 144 | Not yet | 86 |
@@ -20,7 +20,7 @@ Where the project stands and what changed, updated with every change. For the de
 
 ## Still to do
 
-- [ ] Write explanation pages for the other five courses, aiming for 70% of each, with interactive parts in about half of the pages
+- [ ] Write explanation pages for the other four courses, aiming for 70% of each, with interactive parts in about half of the pages
 - [ ] Check the Large Language Models text against the research papers listed in the README
 - [ ] Test in Safari and on a real phone
 
@@ -30,6 +30,7 @@ Newest first.
 
 ### 2026-12-22
 
+- **Distributed Systems.** Wrote 438 explanation pages for all 96 lessons, so 70% of the course explains. Added 121 terms, a text above all 192 questions and reasons for the pieces of sorting and matching questions. [Details](changes/2026-12-22-distributed-systems-pages.md)
 - **Machine Learning.** Wrote 411 explanation pages for all 88 lessons, so 70% of the course explains. Added 108 terms, a short text above all 176 questions, and a line under each one that says what it shows. [Details](changes/2026-12-22-machine-learning-pages.md)
 - **Large Language Models, reworked.** Added 221 pages, so 71% of the course explains. About half of all pages now have an interactive part between the paragraphs, and every question has a short text above it. [Details](changes/2026-12-22-mixed-lessons.md)
 - **Progress tracker.** Added this file. [Details](changes/2026-12-22-progress-tracker.md)

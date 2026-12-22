@@ -93,19 +93,22 @@ function Balance({ left, right, tilt }: { left: string; right: string; tilt: num
 }
 
 function Loop({ steps }: { steps: string[] }) {
-  const n = steps.length
+  const n = steps.length,
+    w = n > 4 ? 140 : 170,
+    h = n > 4 ? 56 : 62,
+    rx = n > 4 ? 210 : 192
   const spot = (i: number) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n
-    return [300 + 192 * Math.cos(a), 150 + 104 * Math.sin(a)]
+    return [300 + rx * Math.cos(a), 150 + 104 * Math.sin(a)]
   }
   return (
     <Drawing box="0 0 600 306" label={'A cycle: ' + steps.join(', then ')}>
-      <ellipse cx="300" cy="150" rx="192" ry="104" fill="none" stroke="var(--line)" strokeWidth="9" />
+      <ellipse cx="300" cy="150" rx={rx} ry="104" fill="none" stroke="var(--line)" strokeWidth="9" />
       {steps.map((_, i) => {
         const a = -Math.PI / 2 + (2 * Math.PI * (i + 0.5)) / n
-        const x = 300 + 192 * Math.cos(a),
+        const x = 300 + rx * Math.cos(a),
           y = 150 + 104 * Math.sin(a)
-        const turn = (Math.atan2(104 * Math.cos(a), -192 * Math.sin(a)) * 180) / Math.PI
+        const turn = (Math.atan2(104 * Math.cos(a), -rx * Math.sin(a)) * 180) / Math.PI
         return (
           <path
             key={i}
@@ -120,10 +123,10 @@ function Loop({ steps }: { steps: string[] }) {
         return (
           <g key={i}>
             <rect
-              x={x - 85}
-              y={y - 31}
-              width="170"
-              height="62"
+              x={x - w / 2}
+              y={y - h / 2}
+              width={w}
+              height={h}
               rx="16"
               fill={paint(i)}
               stroke={ink}
@@ -235,6 +238,20 @@ function Plot({ dots, arrows }: { dots: string[][]; arrows: string[][] }) {
     const d = dots.find((p) => p[0] === i)!
     return [60 + +d[1] * 44, 236 - +d[2] * 21]
   }
+  // A name goes above its dot, unless an arrow leaves that way.
+  const name = (i: string): [number, number, 'middle' | 'start'] => {
+    const [x, y] = at(i)
+    const leaves = (way: number) =>
+      arrows
+        .filter((a) => a.includes(i))
+        .map((a) => at(a[0] === i ? a[1] : a[0]))
+        .some(([u, v]) => (v - y) * way > Math.abs(u - x) * 0.8)
+    return !leaves(-1)
+      ? [x, y - 19, 'middle']
+      : !leaves(1)
+        ? [x, y + 33, 'middle']
+        : [x + 20, y + 6, 'start']
+  }
   return (
     <Drawing box="0 0 560 262" label={'A map of ' + dots.map((d) => d[0]).join(', ')}>
       <rect x="22" y="8" width="516" height="244" rx="18" fill="var(--shade)" />
@@ -263,11 +280,12 @@ function Plot({ dots, arrows }: { dots: string[][]; arrows: string[][] }) {
         )
       })}
       {dots.map(([s], i) => {
-        const [x, y] = at(s)
+        const [x, y] = at(s),
+          [tx, ty, anchor] = name(s)
         return (
           <g key={i}>
             <circle cx={x} cy={y} r="11" fill={paint(i)} stroke={ink} strokeWidth="3" />
-            <text x={x} y={y - 19} textAnchor="middle" className="plain">
+            <text x={tx} y={ty} textAnchor={anchor} className="plain">
               {s}
             </text>
           </g>
@@ -414,7 +432,7 @@ export function Illustration({ a }: { a: Art }) {
           {a.rows.map(([s, n], i) => (
             <div key={i}>
               <span>{s}</span>
-              <Marks n={+n} />
+              {+n <= 20 && <Marks n={+n} />}
               <b>{n}</b>
             </div>
           ))}

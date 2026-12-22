@@ -17,17 +17,19 @@ function Sentence({ a }: { a: Setting }) {
       {a.view && <Picture show={a.view(i)} />}
       <p className="rd-sentence" aria-live="polite">
         <Inline text={head} />
-        <span className="rd-glue">
-          {word ? (
-            <span className="rd-options" role="group" aria-label={a.label}>
-              {a.values.map((v, k) => (
-                <button key={v} aria-pressed={i === k} onClick={() => set(k)}>
+        {word ? (
+          <span className="rd-options" role="group" aria-label={a.label}>
+            {a.values.map((v, k) => (
+              <span key={v}>
+                <button aria-pressed={i === k} onClick={() => set(k)}>
                   <Inline text={v} />
                 </button>
-              ))}
-              <i>{stop(tail)}</i>
-            </span>
-          ) : (
+                {k === a.values.length - 1 && stop(tail)}
+              </span>
+            ))}
+          </span>
+        ) : (
+          <span className="rd-glue">
             <span className="rd-stepper" role="group" aria-label={a.label}>
               <button aria-label={'Lower: ' + a.label} disabled={!i} onClick={() => set(i - 1)}>
                 <Minus />
@@ -41,9 +43,9 @@ function Sentence({ a }: { a: Setting }) {
                 <Plus />
               </button>
             </span>
-          )}
-          {!word && stop(tail)}
-        </span>
+            {stop(tail)}
+          </span>
+        )}
         <Inline text={tail.slice(stop(tail).length)} />
       </p>
       {!word && a.values.length > 6 && (

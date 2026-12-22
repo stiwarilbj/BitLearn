@@ -193,7 +193,7 @@
 .play-spot.lines button + button {
   border-top: 1px solid #3b4049;
 }
-.play-spot.lines button:enabled:hover {
+.play-spot.lines button:enabled:hover:not([aria-pressed='true']) {
   background: #30343d;
 }
 .play-spot.lines button[aria-pressed='true'] {

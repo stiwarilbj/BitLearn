@@ -124,6 +124,10 @@ export function teach(
   return { before, between, after, claims, one, two }
 }
 
+const head = (s: string) => {
+  const i = s.indexOf(':')
+  return [s.slice(0, i).trim(), s.slice(i + 1).trim()]
+}
 const pairs = (s: string) => list(s).map((x) => x.split(':').map((y) => y.trim()))
 // "you: Hello|model: Hi"
 export const talk = (s: string): Art => ({
@@ -160,7 +164,12 @@ export const loop = (s: string): Art => ({ art: 'loop', steps: list(s) })
 export const steps = (s: string): Art => ({ art: 'steps', steps: list(s) })
 // "p:chance|×|v:value". A part without a label is an operator.
 export const formula = (s: string): Art => ({ art: 'formula', parts: pairs(s) })
-export const note = (head: string, s: string): Art => ({ art: 'note', head, rows: pairs(s) })
+// "banana: 3|kiwi: 5". Up to 20, a number is also drawn as tally marks.
+export const note = (title: string, s: string): Art => ({
+  art: 'note',
+  head: title,
+  rows: list(s).map(head),
+})
 // Book sizes run from 1 to 10.
 export const shelf = (s: string): Art => ({ art: 'shelf', items: pairs(s) })
 // A positive tilt lowers the right side.

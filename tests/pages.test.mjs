@@ -150,6 +150,11 @@ test('every interactive part works at every setting', () => {
           p.show.groups.every((g) => /^[1-9]\d*$/.test(g[1])),
           at + ' needs whole squares',
         )
+      if (p.show?.table) {
+        const cells = p.show.table.split('/').map((r) => r.split(',').length)
+        assert(new Set(cells).size === 1, at + ' has uneven rows')
+      }
+      if (p.show?.art === 'venn') assert(p.show.both, at + ' needs a label in the middle')
       if (p.show?.mode) for (let i = p.show.min ?? 0; i <= p.show.max; i++) assert(p.show.view(i), at)
       if (!a) continue
       if (a.touch === 'dial' || a.touch === 'choose') {

@@ -1452,7 +1452,7 @@ export const systemsLessons: SystemsLesson[] = scenes.map(
   ([title, display, prompt, choices, hint, why, drill], i) => ({
     id: systemsOffset + i + 1,
     unit: Math.floor(i / 8),
-    minutes: [2, 2, 3, 3, 3, 4, 4, 5][i % 8],
+    minutes: [4, 4, 5, 5, 5, 6, 6, 7][i % 8],
     title,
     display,
     prompt,

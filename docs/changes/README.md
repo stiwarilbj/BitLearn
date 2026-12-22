@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-22 | [Explanations in Distributed Systems](2026-12-22-distributed-systems-pages.md) | 438 pages, so 70% of the course now teaches |
 | 2026-12-22 | [Explanations in Machine Learning](2026-12-22-machine-learning-pages.md) | 411 pages of text, pictures and small experiments, so 70% of the course now teaches |
 | 2026-12-22 | [Text and interaction mixed, starting with Large Language Models](2026-12-22-mixed-lessons.md) | Eight interactive parts that sit inside explanations, 221 new pages, and text above every question |
 | 2026-12-22 | [Progress tracker](2026-12-22-progress-tracker.md) | One page that shows where each course stands and what is left |

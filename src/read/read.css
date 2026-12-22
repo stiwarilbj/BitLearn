@@ -310,13 +310,14 @@
   font-size: 1.1em;
 }
 .rd-note > div {
-  display: grid;
-  grid-template-columns: 5em 1fr 1.8em;
+  display: flex;
   align-items: center;
+  gap: 0.9em;
   height: 2.45em;
+  white-space: nowrap;
 }
 .rd-note b {
-  text-align: right;
+  margin-left: auto;
 }
 .rd-marks {
   height: 1.5em;
@@ -553,7 +554,11 @@
   border-color: #ffcf4a;
   background: #3a3a2c;
 }
+.rd-prose .rd-code code,
 .rd-code code {
+  padding: 0;
+  border: 0;
+  background: none;
   font:
     600 0.95em ui-monospace,
     SFMono-Regular,
@@ -607,9 +612,9 @@
 }
 .rd-strip span {
   display: grid;
-  justify-items: center;
   align-content: start;
   gap: 0.3em;
+  text-align: center;
 }
 .rd-strip b {
   display: grid;
@@ -634,6 +639,7 @@
   z-index: 1;
 }
 .rd-strip small {
+  padding: 0 0.35em;
   color: var(--soft);
 }
 /* Interactive parts between paragraphs */
@@ -713,8 +719,7 @@
   font-size: 1.06em;
   line-height: 2.1;
 }
-.rd-stepper,
-.rd-options {
+.rd-stepper {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
@@ -745,25 +750,24 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.rd-sentence .rd-options {
-  flex-wrap: wrap;
-  gap: 0.3em;
-  border: 0;
-  background: none;
-  overflow: visible;
+.rd-options > span {
+  white-space: nowrap;
+}
+.rd-options > span:not(:last-child) {
+  margin-right: 0.35em;
 }
 .rd-options button {
+  max-width: 100%;
   min-height: 2em;
   padding: 0.15em 0.65em;
   border: 2px solid #15171b;
   border-radius: 0.55em;
   background: #fff;
+  color: #15171b;
   font-weight: 660;
-}
-.rd-options i {
-  align-self: end;
-  color: var(--ink);
-  font-style: normal;
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: normal;
 }
 .rd-options button[aria-pressed='true'] {
   background: #ffcf4a;

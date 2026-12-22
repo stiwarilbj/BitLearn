@@ -305,7 +305,7 @@ That's the main idea: rare words count for more. It also gives a little less cre
         `It helps to know the blind spots by heart, because users will find them for you.
 
 Word search doesn't know that a *couch* is a *sofa*. Meaning search barely notices that *2023* isn't *2024*. Put them together and each covers for the other. That's why most serious systems use both.`,
-        venn('Exact codes', 'Everyday questions', 'Other words, same meaning', 'lbr'),
+        venn('Exact codes', 'Everyday questions', 'Same meaning', 'lbr'),
       ),
     ],
     [

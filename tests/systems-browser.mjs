@@ -31,6 +31,7 @@ try {
   assert.equal(await loc('.unit').count(), 12)
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 })
   await click('Start course')
+  await read(page, pages(systems.lessons[0], 'before'))
   await click('Lose request')
   await page.getByText('Request lost', { exact: true }).click()
   await click('Next step')
@@ -39,6 +40,7 @@ try {
   await page.getByText('Reply lost', { exact: true }).click()
   await page.getByText(/timeout · Bank added \$5/).waitFor()
   await click('Bookmark lesson')
+  for (const _ of pages(systems.lessons[0], 'before')) await click('Previous page')
   await missFirst(page, systems.lessons[0])
   await context.setOffline(true)
   const counts = {}
