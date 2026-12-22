@@ -1,3 +1,4 @@
+import { conceptLabs } from './concepts/course'
 import { archLabs } from './arch/course'
 import { osLabs } from './os/course'
 import { labMenu } from './llm/course'
@@ -17,6 +18,7 @@ import {
   language,
   operating,
   architecture,
+  concepts,
 } from './courses'
 import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
@@ -49,17 +51,19 @@ function App() {
       ? courseOf(lesson.id)
       : page === 'map' || page === 'practice'
         ? (courses.find((c) => c.path === slug) ?? machine)
-        : page === 'labs' && archLabs.some((l) => l[0] === slug)
-          ? architecture
-          : page === 'labs' && osLabs.some((l) => l[0] === slug)
-            ? operating
-            : page === 'labs' && labMenu.some((l) => l[0] === slug)
-              ? language
-              : page === 'labs' && slug === 'interviews'
-                ? dsa
-                : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
-                  ? systems
-                  : courseOf(p.last?.id))
+        : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
+          ? concepts
+          : page === 'labs' && archLabs.some((l) => l[0] === slug)
+            ? architecture
+            : page === 'labs' && osLabs.some((l) => l[0] === slug)
+              ? operating
+              : page === 'labs' && labMenu.some((l) => l[0] === slug)
+                ? language
+                : page === 'labs' && slug === 'interviews'
+                  ? dsa
+                  : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+                    ? systems
+                    : courseOf(p.last?.id))
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path
   const onCourse = page === 'home' || !!direct
   useEffect(() => {

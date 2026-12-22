@@ -1,10 +1,50 @@
 # BitLearn
 
-[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
+[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons and **Computer Architecture** in 160 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 44 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons and **CS Concepts for Technical Interviews** in 112 lessons. Together these seven courses contain 816 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 43 courses in the catalog are proposals for future parts.
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
+
+## CS Concepts for Technical Interviews
+
+[Start the first lesson](https://stiwarilbj.github.io/BitLearn/#lesson/705) · [Open the concept map](https://stiwarilbj.github.io/BitLearn/#map/cs-concepts-for-technical-interviews) · [Review saved questions](https://stiwarilbj.github.io/BitLearn/#practice/cs-concepts-for-technical-interviews)
+
+Practice the short conceptual questions that come up alongside coding interviews. Each of the 112 lessons has a prediction, a second problem you can manipulate and an optional interviewer follow-up. Finish the two checked steps to save lesson credit. Try answering the follow-up aloud before you reveal the sample response. The 14 units each end in a challenge.
+
+| Unit | Start here | What you practice |
+| --- | --- | --- |
+| 1 | [Processes and Memory](https://stiwarilbj.github.io/BitLearn/#lesson/705) | Trace a shared mapping, a page fault and a plugin failure |
+| 2 | [Threads and Concurrency](https://stiwarilbj.github.io/BitLearn/#lesson/713) | Repair a lost update and a deadlock, then defend a seat reservation |
+| 3 | [Complexity and Data Structures](https://stiwarilbj.github.io/BitLearn/#lesson/721) | Justify amortized cost, choose a frontier and size a streaming window |
+| 4 | [Objects and Runtime Behavior](https://stiwarilbj.github.io/BitLearn/#lesson/729) | Trace shared references, cleanup and an audit log that changes |
+| 5 | [DNS, TCP and Networking](https://stiwarilbj.github.io/BitLearn/#lesson/737) | Follow a DNS referral, a missing byte and a slow connection |
+| 6 | [HTTP, Browsers and APIs](https://stiwarilbj.github.io/BitLearn/#lesson/745) | Debug cross-origin access, pagination and the path to first paint |
+| 7 | [SQL and Indexes](https://stiwarilbj.github.io/BitLearn/#lesson/753) | Inspect NULLs, join multiplicity, composite indexes and N+1 queries |
+| 8 | [Transactions and Isolation](https://stiwarilbj.github.io/BitLearn/#lesson/761) | Reconstruct dirty reads, write skew and retry-safe checkout |
+| 9 | [Caching and Freshness](https://stiwarilbj.github.io/BitLearn/#lesson/769) | Measure stale intervals and coalesce concurrent misses |
+| 10 | [Distributed Guarantees](https://stiwarilbj.github.io/BitLearn/#lesson/777) | Reason about lost replies, quorum overlap, partitions and fencing |
+| 11 | [Capacity and Reliability](https://stiwarilbj.github.io/BitLearn/#lesson/785) | Estimate in-flight work, tail latency, retries and deadlines |
+| 12 | [Identity and Data Protection](https://stiwarilbj.github.io/BitLearn/#lesson/793) | Enforce permissions, limit session exposure and select diagnostic fields |
+| 13 | [Testing and Debugging](https://stiwarilbj.github.io/BitLearn/#lesson/801) | Design focused tests, narrow down a regression and interpret a trace |
+| 14 | [Mixed Interview Rounds](https://stiwarilbj.github.io/BitLearn/#lesson/809) | Defend decisions across eight scenarios, from a vanishing cart to a contested ticket |
+
+### Six ways to rehearse
+
+- [Mock interview room](https://stiwarilbj.github.io/BitLearn/#labs/mock-interview) · Practice out loud or type a response. Sketch your reasoning, compare with a sample answer and revisit anything you want to practice again.
+- [The last seat](https://stiwarilbj.github.io/BitLearn/#labs/last-seat) · Two customers want one seat. Choose how their operations interleave, then change the reservation rule and replay the same order.
+- [Where did the time go?](https://stiwarilbj.github.io/BitLearn/#labs/request-path) · Trace a browser request. Change the round trip, connection state and server work to see which change saves the most time.
+- [Build an index](https://stiwarilbj.github.io/BitLearn/#labs/query-plan) · Choose an access path for an order history query. Compare the entries examined and the rows returned across different customers and dates.
+- [Stale price detective](https://stiwarilbj.github.io/BitLearn/#labs/freshness) · Read a price through a cache, change the source and see exactly when a reader discovers the update.
+- [Queue under pressure](https://stiwarilbj.github.io/BitLearn/#labs/backlog) · Send a burst through a worker pool. Change the worker count and waiting room size to compare throughput, backlog and dropped work.
+
+The mock interview draws five or eight different questions from one unit or the whole course. It runs without a timer, microphone or remote evaluator. Self-assess each response and retry marked questions from the recap. Notes, drawings and the current practice round stay in memory and disappear when you move on. Lab exercises never change lesson credit. Simulations use small, explicit assumptions such as equal round trips, instantaneous cache invalidation and index entry counts after a seek.
+
+### Further reading
+
+- For memory and concurrency, see [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/). Compare database examples with PostgreSQL’s documentation on [transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html) and [multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html).
+- For web and networking questions, see [TCP](https://www.rfc-editor.org/rfc/rfc9293.html), [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html), [HTTP caching](https://www.rfc-editor.org/rfc/rfc9111.html) and [MDN’s guide to CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS).
+- The OWASP guides on [authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [parameterized queries](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) and [session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) expand on the data protection unit.
 
 ## Computer Architecture
 
@@ -198,7 +238,7 @@ The course uses simplified models. Replica routing assumes one ordered version h
 
 ## Local use and privacy
 
-* Visit once online and allow the service worker to install. The production build caches all six courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+* Visit once online and allow the service worker to install. The production build caches all seven courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
 * Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and Lesson Studio drafts stay on each device.
 * Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional Python playground. Its editable examples run in a fresh MicroPython worker with a five-second limit. The interpreter supports a subset of Python. Use your own code and keep private data out of examples.
 * Hints and worked explanations are built into every lesson. If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong and never grades your work.
@@ -210,7 +250,7 @@ The personal GitHub Pages deployment is configured for the owner’s Google test
 
 On each computer, use **Sign in → Continue with Google** with the same authorized account. **Sync now** checks for changes before you change devices. Keep the page open until sync succeeds. BitLearn also syncs after a short pause in activity, on reconnect and when you return to the tab during a session. Google may ask you to sign in again after a reload or when a token expires.
 
-All six courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. The local storage key and Drive filename prefix retain their original names for compatibility.
+All seven courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. CS Concepts for Technical Interviews uses 705–816. The local storage key and Drive filename prefix retain their original names for compatibility.
 
 The app uses [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and only the [Drive app data folder](https://developers.google.com/workspace/drive/api/guides/appdata) scope. It stores a separate progress file per browser. The most recently updated attempt and bookmark decisions win. Previously earned completions are retained. The access token lives in memory. Signing out ends sync for this tab and keeps local work. Use a separate browser profile for each person. Remove the connection in your Google account settings to revoke access.
 
@@ -231,7 +271,8 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 * `npm run test:language` completes all 128 language lessons offline and checks seven labs, bookmarks, practice, progress and the concept map.
 * `npm run test:os` walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
 * `npm run test:arch` completes all 160 Computer Architecture lessons offline, checks the pixel preview, resumes a partial eight-step challenge, then exercises all eleven labs and the course map.
-* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all six courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+* `npm run test:concepts` completes 112 lessons and checks every follow-up offline, all six labs, the sketchpad, mock interview retries, practice, bookmarks, concept links and a partial final answer after reload.
+* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all seven courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 

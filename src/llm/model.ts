@@ -1,3 +1,4 @@
+import type { scene, grid } from '../concepts/tools.ts'
 import type { ArchFrame } from '../arch/frames.ts'
 import type { Lesson } from '../course.ts'
 
@@ -121,6 +122,7 @@ export const tracks = (labels: string, rows: string[], note: string, focus = -1,
 })
 export type Frame =
   | ArchFrame
+  | ReturnType<typeof scene | typeof grid>
   | ReturnType<typeof tracks>
   | ReturnType<
       typeof ribbon | typeof heat | typeof fan | typeof plane | typeof curve | typeof bars | typeof budget

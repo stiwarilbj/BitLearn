@@ -1,3 +1,4 @@
+import { ConceptArt } from './concepts/Art'
 import { ArchArt } from './arch/Art'
 import { OSArt } from './os/Art'
 import { LanguageArt } from './llm/Art'
@@ -26,6 +27,8 @@ import {
   operating,
   architecture,
   isArchitecture,
+  isConcept,
+  concepts,
   isInterview,
   isSystem,
   type Course,
@@ -59,7 +62,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isArchitecture(l) && l.id % 8 !== 0 ? (
+      {isConcept(l) && l.id % 8 !== 0 ? (
+        <ConceptArt index={l.id - 705} />
+      ) : isArchitecture(l) && l.id % 8 !== 0 ? (
         <ArchArt index={l.id - 545} />
       ) : isOperating(l) && l.id % 8 !== 0 ? (
         <OSArt index={l.id - 401} />
@@ -104,11 +109,13 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
     <div className="overview">
       <section
         className={
-          course === systems
-            ? 'summary systems'
-            : course === dsa || course === architecture || course === language || course === operating
-              ? 'summary interviews'
-              : 'summary'
+          course === concepts
+            ? 'summary concepts'
+            : course === systems
+              ? 'summary systems'
+              : course === dsa || course === architecture || course === language || course === operating
+                ? 'summary interviews'
+                : 'summary'
         }
       >
         <img className="machine" src={course.art} alt={course.alt} />
@@ -133,6 +140,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         <button className="pill" onClick={() => begin(target)}>
           {!next ? 'Review course' : last ? 'Continue course' : 'Start course'} <ArrowRight />
         </button>
+        {course === concepts && (
+          <a className="mock-start" href="#labs/mock-interview">
+            Practice a mock interview <ArrowRight size={18} />
+          </a>
+        )}
       </section>
       <section className="units">
         {units.map((name, i) => {
@@ -185,7 +197,7 @@ export function Courses({ p, begin }: Props) {
     items: course.lessons.filter(
       (l) =>
         text &&
-        [l.title, course.units[l.unit], l.prompt, l.why, l.task[0]]
+        [l.title, course.units[l.unit], l.prompt, l.why, l.task[0], isConcept(l) ? l.followup : '']
           .join(' ')
           .toLowerCase()
           .includes(text),
@@ -307,6 +319,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
         </p>
       ) : (
         list.map((l) => <Row key={l.id} l={l} p={p} run={() => begin(l.id, true)} />)
+      )}
+      {course === concepts && (
+        <a className="lm-link" href="#labs/mock-interview">
+          Open mock interview room <ArrowRight />
+        </a>
       )}
       <h2>Unit challenges</h2>
       {units.map((u, i) => (

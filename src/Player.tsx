@@ -12,10 +12,12 @@ import { Example } from './Example'
 import { BoardView, InterviewTask, Explore } from './dsa/Board'
 import { guide, solutionText } from './dsa/model'
 import { OSLink } from './os/Art'
+import { ConceptLink, Followup } from './concepts/Art'
 import { ArchLink } from './arch/Art'
 import {
   isVisual,
   isArchitecture,
+  isConcept,
   isOperating,
   isLanguage,
   isInterview,
@@ -246,11 +248,13 @@ export function Player({
             ) : (
               feedback
             )}
+            {second && ok && isConcept(lesson) && <Followup lesson={lesson} />}
             {(ok || status === 'explain') && (
               <Tutor key={w.step} question={second ? task[0] : prompt} why={result} />
             )}
           </aside>
         )}
+        {isConcept(lesson) && <ConceptLink unit={lesson.unit} />}
         {isArchitecture(lesson) && <ArchLink unit={lesson.unit} />}
         {isOperating(lesson) && <OSLink unit={lesson.unit} />}
         {isLanguage(lesson) && <LabLink unit={lesson.unit} />}

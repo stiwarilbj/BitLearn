@@ -1,0 +1,331 @@
+.summary.concepts h1 {
+  font-size: clamp(30px, calc(49 * var(--s)), 49px);
+  text-wrap: balance;
+  line-height: 1.04;
+}
+.concepts .machine {
+  max-height: 30vh;
+}
+.concepts .meta {
+  margin-bottom: calc(26 * var(--s));
+}
+.mock-start {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 735;
+  text-decoration: none;
+}
+.mock-start:hover {
+  text-decoration: underline;
+}
+.cs-scene {
+  display: flex;
+  align-items: stretch;
+  isolation: isolate;
+  position: relative;
+  justify-content: space-between;
+  gap: 5%;
+  margin: 10px auto;
+}
+.cs-scene:before {
+  content: '';
+  border-bottom: 2px dashed var(--dim);
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 50%;
+  z-index: -1;
+}
+.cs-scene div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(13px, 1.3vw, 17px);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  padding: 14px 4px;
+}
+.cs-scene .lit,
+.cs-grid .lit {
+  border-color: var(--accent);
+  background: var(--good);
+  color: var(--accent);
+}
+.cs-scene div svg {
+  padding: 7px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  color: #141414;
+  border: 2px solid;
+  box-shadow: 0 2px 0;
+  margin-bottom: 5px;
+}
+.cs-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  text-align: center;
+  font-size: clamp(13px, 1.4vw, 17px);
+  font-variant-numeric: tabular-nums;
+}
+.cs-grid td,
+.cs-grid th {
+  padding: 9px 4px;
+}
+.cs-grid th {
+  background: #ffdb74;
+  color: #171717;
+}
+.cs-grid td {
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.cs-follow {
+  margin: 16px 0 0;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: left;
+}
+.cs-follow strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.cs-follow summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 740;
+  margin: 10px 0 5px;
+}
+.cs-room h2 {
+  max-width: 28em;
+  margin: 12px auto 22px;
+  text-wrap: balance;
+}
+.cs-room img {
+  margin: 4px auto 8px;
+}
+.cs-room label,
+.cs-sketch b {
+  font-weight: 720;
+}
+.cs-room select {
+  color: var(--ink);
+}
+.cs-count {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 715;
+}
+.cs-response {
+  margin-bottom: 22px;
+}
+.cs-response label,
+.cs-sketch {
+  display: grid;
+  grid-template-rows: 32px 180px;
+  gap: 6px;
+  font-size: 17px;
+  line-height: 32px;
+}
+.cs-response textarea,
+.cs-pad {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cs-response textarea {
+  padding: 14px;
+  resize: none;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.cs-sketch > div,
+.cs-sketch b,
+.cs-sketch button,
+.cs-review {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cs-sketch b {
+  margin-right: auto;
+}
+.cs-sketch button {
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 20px;
+  padding: 6px;
+  border: 1px solid transparent;
+}
+.cs-pad {
+  touch-action: none;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 16px 16px;
+  cursor: crosshair;
+}
+.cs-review,
+.cs-answer {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 14px;
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.4;
+}
+.cs-answer strong,
+.cs-review b {
+  color: var(--accent);
+}
+.cs-answer p {
+  margin: 6px 0 16px;
+}
+.cs-review {
+  margin: 6px auto;
+  justify-content: space-between;
+  text-decoration: none;
+  font-size: 17px;
+}
+.cs-review:hover {
+  text-decoration: underline;
+}
+.lm-lab .cs-room .lm-hint {
+  font-size: 15px;
+  margin: 22px auto 0;
+  max-width: 34em;
+}
+.lm-stage > output {
+  display: block;
+  font-weight: 720;
+  margin-top: 18px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cs-waterfall {
+  max-width: 620px;
+  margin: 28px auto;
+}
+.cs-waterfall > div {
+  display: grid;
+  grid-template-columns: 4.3em 1fr 4.4em;
+  gap: 10px;
+  align-items: center;
+  font-size: 17px;
+  margin-bottom: 8px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cs-waterfall b {
+  text-align: left;
+}
+.cs-waterfall div div {
+  background: var(--bg);
+  border-radius: 5px;
+}
+.cs-waterfall span {
+  display: block;
+  height: 24px;
+  border-radius: 5px;
+  background: #69a6ff;
+  transition:
+    margin-left 0.16s,
+    width 0.16s;
+}
+.cs-waterfall > div:nth-child(2n) span {
+  background: #ffc344;
+}
+.cs-waterfall > div:last-child span {
+  background: #36d4a5;
+}
+.cs-orders {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 24px auto;
+}
+.cs-orders span {
+  display: grid;
+  gap: 5px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--soft);
+  border-radius: 13px;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 12px 2px;
+}
+.cs-orders small {
+  font-size: 13px;
+  font-weight: 600;
+}
+.cs-orders .match {
+  background: #7aeab4;
+  color: #152527;
+  border-color: currentColor;
+}
+.cs-orders .seen {
+  background: #ffe5a0;
+  color: #402b13;
+  border-color: currentColor;
+}
+@media (max-width: 620px) {
+  .cs-orders {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cs-response label {
+    grid-template-rows: 32px 130px;
+  }
+  .cs-waterfall > div {
+    font-size: 14px;
+  }
+  .cs-grid {
+    overflow-wrap: anywhere;
+    table-layout: fixed;
+  }
+  .cs-scene {
+    gap: 3%;
+  }
+}
+.cs-labs .lm-stage > .cs-warning {
+  color: #b13c22;
+}
+.dark .cs-labs .lm-stage > .cs-warning {
+  color: #ff9989;
+}
+.cs-labs .lm-lab-actions button:focus-visible,
+.cs-review:focus-visible,
+.cs-follow summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-waterfall span {
+    transition: none;
+  }
+}
