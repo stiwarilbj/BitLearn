@@ -1,6 +1,20 @@
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowRight, Bot, Search, UserRound } from 'lucide-react'
-import { Branch, Chart, Cloud, Code, Lanes, Links, Ruler, Runs, Strip, Venn, Waffle } from './Draw'
+import {
+  Branch,
+  Chart,
+  Cloud,
+  Code,
+  Gates,
+  Lanes,
+  Links,
+  Ruler,
+  Runs,
+  Strip,
+  Venn,
+  Waffle,
+  Waves,
+} from './Draw'
 import type { Art } from './model'
 
 export const palette = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee']
@@ -501,5 +515,9 @@ export function Illustration({ a }: { a: Art }) {
       return <Runs {...a} />
     case 'links':
       return <Links {...a} />
+    case 'gate':
+      return <Gates {...a} />
+    case 'waves':
+      return <Waves {...a} />
   }
 }

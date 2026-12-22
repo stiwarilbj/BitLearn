@@ -29,6 +29,8 @@ export type Art =
   | { art: 'cloud'; dots: string[][]; lines: number[][]; x: string; y: string }
   | { art: 'runs'; rows: { name: string; cells: string[] }[]; hot: number[]; steps: boolean }
   | { art: 'links'; sides: string[][]; joins: number[][]; heads: string[]; hot: number[] }
+  | { art: 'gate'; kinds: string[]; bits: number[]; names: string[]; outs: string[] }
+  | { art: 'waves'; rows: string[][]; hot: number[] }
 // A message between two lanes. Without a destination it is work done in place.
 export type Send = { from: number; to?: number; lost: boolean; text: string }
 export type Twig = { name: string; edge: string; kids: Twig[] }
@@ -275,6 +277,16 @@ export const links = (
   heads: heads ? list(heads) : [],
   hot,
 })
+// Logic gates that share their inputs: gate('XOR|AND', '11', 'A|B', 'Sum|Carry'). Wires carrying a 1 are lit.
+export const gate = (kinds: string, bits: string, names = 'A|B', outs = ''): Art => ({
+  art: 'gate',
+  kinds: list(kinds),
+  bits: [...bits].map(Number),
+  names: list(names),
+  outs: outs ? list(outs) : [],
+})
+// Signals over time: waves('Clock:0101|Data:0011'). A "?" is a level nobody can rely on.
+export const waves = (s: string, hot: number[] = []): Art => ({ art: 'waves', rows: pairs(s), hot })
 // `lit` names the shaded areas: l, b and r.
 export const venn = (left: string, both: string, right: string, lit = 'lbr'): Art => ({
   art: 'venn',

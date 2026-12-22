@@ -8,6 +8,7 @@ const shelves: Record<string, () => Promise<Shelf>> = {
   'distributed-systems': () => import('../systems/pages/index.ts'),
   'dsa-to-pass-interviews': () => import('../dsa/pages/index.ts'),
   'operating-systems': () => import('../os/pages/index.ts'),
+  'computer-architecture': () => import('../arch/pages/index.ts'),
   'large-language-models': () => import('../llm/pages/index.ts'),
 }
 const none: Promise<Shelf> = Promise.resolve({ taught: {}, terms: {} })

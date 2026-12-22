@@ -13,14 +13,14 @@ Where the project stands and what changed, updated with every change. For the de
 | DSA to Pass Interviews | 88 | **Done**, 422 pages, 71% of screens | 55 |
 | Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 109 |
 | Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 86 |
-| Computer Architecture | 160 | Not yet | 100 |
+| Computer Architecture | 160 | **Done**, 673 pages, 68% of screens | 100 |
 | CS Concepts for Technical Interviews | 112 | Not yet | 70 |
 
 “Not yet” means the lessons with a new opening question have a short primer, and the course has no full explanation pages.
 
 ## Still to do
 
-- [ ] Write explanation pages for the other two courses, aiming for 70% of each, with interactive parts in about half of the pages
+- [ ] Write explanation pages for CS Concepts for Technical Interviews, aiming for 70% of its screens, with interactive parts in about half of the pages
 - [ ] Check the Large Language Models text against the research papers listed in the README
 - [ ] Test in Safari and on a real phone
 
@@ -30,6 +30,7 @@ Newest first.
 
 ### 2026-12-22
 
+- **Computer Architecture.** Wrote 673 explanation pages for all 160 lessons, so 68% of the course explains. Added 190 terms, a text above all 320 questions, drawings for gates and signals, and numbers measured on a real processor. [Details](changes/2026-12-22-arch-pages.md)
 - **Operating Systems.** Wrote 625 explanation pages for all 144 lessons, so 68% of the course explains. Added 160 terms, a text above all 288 questions, and two drawings for timelines and mappings. [Details](changes/2026-12-22-os-pages.md)
 - **DSA to Pass Interviews.** Wrote 422 explanation pages for all 88 lessons, so 71% of the course explains. Algorithms can be followed step by step, and there are 71 terms, a text above all 176 questions and reasons for the pieces of sorting and matching questions. [Details](changes/2026-12-22-dsa-pages.md)
 - **Distributed Systems.** Wrote 438 explanation pages for all 96 lessons, so 70% of the course explains. Added 121 terms, a text above all 192 questions and reasons for the pieces of sorting and matching questions. [Details](changes/2026-12-22-distributed-systems-pages.md)

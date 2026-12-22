@@ -421,6 +421,160 @@ export function Runs({
   )
 }
 
+const rules: Record<string, (a: number, b: number) => number> = {
+  AND: (a, b) => a & b,
+  OR: (a, b) => a | b,
+  XOR: (a, b) => a ^ b,
+  NAND: (a, b) => 1 - (a & b),
+  NOR: (a, b) => 1 - (a | b),
+  NOT: (a) => 1 - a,
+}
+// The usual symbols, 100 units wide and 80 high. An inverting gate gets a small circle at its tip.
+function symbol(kind: string) {
+  if (kind === 'NOT') return 'M0 0L86 40L0 80Z'
+  if (/AND/.test(kind)) return 'M0 0H56A40 40 0 0 1 56 80H0Z'
+  return 'M0 0H26Q74 2 98 40Q74 78 26 80H0Q22 40 0 0Z'
+}
+export function Gates({
+  kinds,
+  bits,
+  names,
+  outs,
+}: {
+  kinds: string[]
+  bits: number[]
+  names: string[]
+  outs: string[]
+}) {
+  const wire = (v: number) => (v ? 'var(--accent)' : 'var(--soft)')
+  const pin = (i: number) => (bits.length > 1 ? 18 + 44 * i : 40)
+  const top = (g: number) => 6 + g * 104
+  const out = kinds.map((k) => rules[k](bits[0], bits[1]))
+  // Long input names push the drawing to the right.
+  const room = Math.max(0, Math.max(...names.map((n) => n.length)) * 14 - 24)
+  return (
+    <Drawing
+      box={`${-room} 0 ${560 + room} ${kinds.length * 104 - 12}`}
+      label={kinds.map((k, g) => bits.join(' ' + k + ' ') + ' gives ' + out[g]).join('. ')}
+    >
+      {bits.map((v, i) => (
+        <g key={i} fill="none" stroke={wire(v)} strokeWidth="6">
+          {kinds.map((_, g) => (
+            <path key={g} d={`M${g ? 128 + i * 32 : 70} ${top(g) + pin(i)}H238`} />
+          ))}
+          {kinds.length > 1 && (
+            <>
+              <path d={`M${128 + i * 32} ${top(0) + pin(i)}V${top(kinds.length - 1) + pin(i)}`} />
+              <circle cx={128 + i * 32} cy={top(0) + pin(i)} r="5" fill={wire(v)} />
+            </>
+          )}
+        </g>
+      ))}
+      {bits.map((v, i) => (
+        <g key={i}>
+          <text x="28" y={top(0) + pin(i) + 7} textAnchor="end" className="plain">
+            {names[i]}
+          </text>
+          <rect
+            x="38"
+            y={top(0) + pin(i) - 18}
+            width="36"
+            height="36"
+            rx="9"
+            fill={v ? paint(2) : 'var(--shade)'}
+            stroke={v ? ink : 'var(--soft)'}
+            strokeWidth="3"
+          />
+          <text x="56" y={top(0) + pin(i) + 7} textAnchor="middle" className={v ? '' : 'plain'}>
+            {v}
+          </text>
+        </g>
+      ))}
+      {kinds.map((k, g) => {
+        const flips = /^N/.test(k)
+        return (
+          <g key={g} transform={`translate(226 ${top(g)})`}>
+            <path d="M96 40H196" stroke={wire(out[g])} strokeWidth="6" />
+            {k === 'XOR' && (
+              <path d="M-12 0Q10 40 -12 80" fill="none" stroke="var(--ink)" strokeWidth="4" />
+            )}
+            <path d={symbol(k)} fill={paint(1)} stroke={ink} strokeWidth="4" />
+            {flips && (
+              <circle
+                cx={k === 'NOT' ? 95 : 106}
+                cy="40"
+                r="9"
+                fill={paint(1)}
+                stroke={ink}
+                strokeWidth="4"
+              />
+            )}
+            <text x={k === 'NOT' ? 30 : /AND/.test(k) ? 46 : 52} y="47" textAnchor="middle">
+              {k}
+            </text>
+            <circle
+              cx="216"
+              cy="40"
+              r="24"
+              fill={out[g] ? paint(0) : 'var(--shade)'}
+              stroke={out[g] ? ink : 'var(--soft)'}
+              strokeWidth="4"
+            />
+            <text x="216" y="47" textAnchor="middle" className={out[g] ? '' : 'plain'}>
+              {out[g]}
+            </text>
+            {outs[g] && (
+              <text x="250" y="47" className="plain">
+                {outs[g]}
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
+export function Waves({ rows, hot }: { rows: string[][]; hot: number[] }) {
+  const n = rows[0][1].length,
+    dx = 456 / n,
+    tall = rows.length * 58
+  const level: Record<string, number> = { 0: 42, 1: 8, '?': 25 }
+  return (
+    <Drawing
+      box={`0 0 580 ${tall + 22}`}
+      label={rows.map(([name, v]) => name + ': ' + [...v].join(' ')).join('. ')}
+    >
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i}>
+          {hot.includes(i) && (
+            <rect x={116 + i * dx} y="0" width={dx} height={tall} fill="var(--accent)" opacity=".18" />
+          )}
+          <path d={`M${116 + i * dx} 0V${tall}`} stroke="var(--grid)" strokeWidth="2" />
+          <text x={116 + (i + 0.5) * dx} y={tall + 17} textAnchor="middle" className="soft">
+            {i}
+          </text>
+        </g>
+      ))}
+      {rows.map(([name, v], r) => {
+        const y = r * 58
+        const line = [...v]
+          .map((c, i) => `${i ? 'L' : 'M'}${116 + i * dx} ${y + level[c]}H${116 + (i + 1) * dx}`)
+          .join('')
+        return (
+          <g key={name}>
+            <text x="4" y={y + 32} className="plain">
+              {name}
+            </text>
+            <path d={`${line}V${y + 42}H116Z`} fill={paint(r + 1)} opacity=".45" />
+            <path d={line} fill="none" stroke="var(--ink)" strokeWidth="5" strokeLinejoin="round" />
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
 export function Links({
   sides,
   joins,

@@ -77,7 +77,7 @@ export const archLessons: ArchLesson[] = [
     hint,
     why,
     demo,
-    minutes: [4, 5, 5, 6, 6, 7, 7, 9][i % 8],
+    minutes: [6, 7, 7, 8, 8, 9, 9, 11][i % 8],
     arch: true,
     display: demo.label,
     task: [goal, 'architecture', demo.key, reason],
