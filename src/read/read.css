@@ -496,3 +496,7 @@
     font-size: 0.78em;
   }
 }
+.rd-prose em {
+  font-style: italic;
+  font-synthesis: style;
+}

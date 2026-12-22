@@ -47,7 +47,8 @@ function Tally() {
   )
 }
 
-const corpus = 'low low low lower lower newest newest newest newest widest widest'
+// The word counts follow the worked example in Sennrich et al. (2016).
+const corpus = ['low '.repeat(5), 'lower '.repeat(2), 'newest '.repeat(6), 'widest '.repeat(3)].join('')
 function Tokenize() {
   const [word, type] = useState('lowest'),
     [steps, set] = useState(0)
@@ -67,7 +68,7 @@ function Tokenize() {
         {pieces.length} {pieces.length === 1 ? 'token' : 'tokens'}.{' '}
         {m.rules.length ? 'Last merge learned: ' + m.rules.at(-1) : 'No merges yet, so every letter stands alone.'}
       </p>
-      <Slider label="Merges learned" max={8} value={steps} change={set} />
+      <Slider label="Merges learned" max={7} value={steps} change={set} />
     </>
   )
 }

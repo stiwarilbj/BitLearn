@@ -1,0 +1,328 @@
+import { bars, curve, fmt, heat, swap, tune } from '../model.ts'
+import { match, place, sketch, sort, spot } from '../../play/model.ts'
+import { balance, box, formula, machine, page, steps, talk, teach, versus } from '../../read/model.ts'
+
+const lost = [0.96, 0.88, 0.7, 0.52, 0.65, 0.82, 0.94]
+export const evaluation = [
+  teach(
+    [
+      page(
+        'Did it study, or did it see the exam?',
+        `A student scores 98% on an exam. Impressive, until you learn that the paper had been lying in the library for a year.
+
+Models have read a large part of the public web, and that includes a lot of public tests along with their answers. A high score on such a test may show skill, or it may show memory. This is [[contamination]], and from the score alone you can't tell which.`,
+        machine('A test from the web', 'Model that read the web', '98%?'),
+      ),
+      page(
+        'Copies in disguise',
+        `Looking for identical questions is a start. It misses the ones that were reworded, translated or given new names. *What is 17 times 24?* and *Compute 17 × 24* are the same question in different clothes.
+
+So a careful check compares by similarity and flags anything too close. A flag is not a conviction. Someone still has to look.`,
+        bars('Question A|Question B|Question C|Question D', [0.21, 0.98, 0.44, 0.93], 'Similarity to the closest training text', '', 1),
+      ),
+    ],
+    [
+      page(
+        'Write your own',
+        `The most convincing test is one that couldn't have leaked. Write new questions after the model was trained, or keep them private. Better still, use real cases from your own work.
+
+Fifty questions that look like your actual problems will tell you more than a famous benchmark with ten thousand questions about something else.`,
+        versus('Public benchmark: Easy to compare; May have leaked', 'Your own test: Fits your work; Stays secret'),
+      ),
+    ],
+    [],
+    [
+      'A reworded copy leaks the answer just as an exact copy does.',
+      'A similarity threshold picks out the items that need a second look.',
+    ],
+    spot(
+      'The training text contains the question “What is 17 × 24?” with its answer. Tap every test question that no longer tells you anything about multiplication skill.',
+      'What is 17 × 24?|Compute 17 times 24.|What is 31 × 16?|What is 58 × 7?',
+      '01',
+      1,
+      'Would remembering the training text be enough to answer it?',
+      'The second question is worded differently, but the answer the model memorized still works. The last two need actual multiplication.',
+    ),
+  ),
+  teach(
+    [
+      page(
+        'Marking is harder than it looks',
+        `The reference answer is *New York City*. The model says *NYC*. Any person would accept it. A program that compares letter by letter gives zero points.
+
+Every automatic score has a definition of "correct" built in. If the definition is too strict, good answers fail. If it is too loose, bad ones pass.`,
+        talk('Model: NYC|Checker: Expected “New York City”. Zero points.'),
+      ),
+      page(
+        'Loosen it one notch at a time',
+        `Start strict and see what gets rejected unfairly, then add a rule for it. Ignoring capitals is safe nearly everywhere. A list of accepted nicknames takes some work but stays under control.
+
+"Contains the right words somewhere" sounds handy and is risky. *It is not New York City* would pass.`,
+        swap('Letter by letter|Ignore capitals|Accept nicknames', 0, (i) => bars('New York City|new york city|NYC', [[1, 0, 0], [1, 1, 0], [1, 1, 1]][i], '1 means accepted', '', 1)),
+      ),
+    ],
+    [
+      page(
+        'Read what it got wrong',
+        `Before trusting any score, open twenty answers that were marked wrong and read them. You will often find that some are fine and the checker is at fault.
+
+It's dull work, and it is the best use of an hour in the whole process. A team that skips it can spend weeks improving a model on mistakes that it never made.`,
+        steps('Collect the failures|Read twenty of them|Fix the checker if it was unfair|Score again'),
+      ),
+    ],
+    [],
+    [
+      'Every rule for marking accepts some variations and rejects others, so the rule is part of the result.',
+      'An approved list accepts a known abbreviation while keeping the check strict.',
+    ],
+    match(
+      'The reference answer is “New York City”. Match each reply with the gentlest rule that would accept it.',
+      'New York City=Compare letter by letter|new york city=Ignore capital letters|NYC=Keep a list of nicknames|Probably the one with the Statue of Liberty=Ask a person',
+      'Start with the strictest rule and see what it lets through.',
+      'Every step accepts more and costs more. No simple rule handles the last reply, and that is where people or a judge model come in.',
+    ),
+  ),
+  teach(
+    [
+      page(
+        'When it says 80%',
+        `A forecaster says there's an 80% chance of rain on ten different days. If it rains on eight of them, you have a good forecaster. If it rains on four, you should stop trusting the number, however certain it sounds.
+
+[[Calibration]] is this match between stated confidence and actual results. It's not about being right. It's about knowing how often you are.`,
+        bars('Said|Happened', [80, 80], 'A well-calibrated forecaster', '%', 100),
+      ),
+      page(
+        'Sort by confidence, then check',
+        `To test it, gather all the answers given with about 80% confidence and count how many were right. Do the same for 60%, 70% and so on.
+
+Slide the number of correct answers and watch the gap. Too few and the model is overconfident, which is the usual finding. Too many and it is underrating itself.`,
+        tune('Right out of 10', 10, 4, (x) => bars('It said|It got', [80, 10 * x], x < 8 ? 'Overconfident by ' + (80 - 10 * x) + ' points' : x > 8 ? 'Underconfident by ' + (10 * x - 80) + ' points' : 'Well calibrated', '%', 100)),
+      ),
+    ],
+    [
+      page(
+        'Don’t ask it how sure it is',
+        `You could just ask the model, *How confident are you?* It will answer with a number, since a number is what usually follows such a question. That doesn't mean it looked inward and measured anything.
+
+You also can't take a token's chance as confidence in the whole answer. Both can be useful signals. But treat them as claims, and check them against results before you rely on them.`,
+        talk('You: How sure are you?|Model: 95% sure.|You: Based on what?'),
+      ),
+    ],
+    [],
+    [
+      'For a calibrated model, stated confidence and actual accuracy rise together, step for step.',
+      'Calibration for one group means that its share of correct answers matches the confidence it stated.',
+    ],
+    sketch(
+      'Sketch the line for a perfectly calibrated model: how often it is right, for each level of confidence it states.',
+      '10%|30%|50%|70%|90%',
+      '13579',
+      ['It says', 'It is right'],
+      'When it says 50%, how often should it be right?',
+      'A straight diagonal. An overconfident model’s line sags below it, especially at the right end, where it claims 90% and gets maybe 70.',
+      1,
+    ),
+  ),
+  teach(
+    [
+      page(
+        'The value of “I don’t know”',
+        `Two assistants each face ten questions. One answers all of them and gets six right. The other answers eight, gets six right, and says "I'm not sure" twice. Which would you want?
+
+It depends on what a wrong answer costs. When the stakes are high, an honest pass is worth a great deal.`,
+        versus('Always answers: 10 answered; 4 wrong', 'Knows its limits: 8 answered; 2 wrong'),
+      ),
+      page(
+        'Two numbers, always together',
+        `[[Coverage]] is the share of questions it answers. *Selective accuracy* is how often it is right when it does. Lower the bar for answering and coverage goes up while accuracy tends to go down.
+
+Quote one without the other and you can make any model look good. A model that answers a single easy question and refuses everything else has perfect accuracy.`,
+        tune('Questions answered, surest first', 10, 4, (x) => {
+          const right = [1, 1, 1, 1, 0, 1, 1, 0, 0, 1].slice(0, x).reduce((s, v) => s + v, 0)
+          return bars('Coverage|Accuracy when answering', [10 * x, (100 * right) / x], right + ' right out of ' + x, '%', 100)
+        }, 1),
+      ),
+    ],
+    [
+      page(
+        'Where to set the bar',
+        `Suppose that a wrong answer costs you ten times as much as passing the question to a person. Then you'd want the model to answer only if it is right more than nine times out of ten.
+
+Set the bar with one group of questions and test it with another. If you choose and test on the same questions, the result will look better than it is.`,
+        balance('Cost of asking a person', 'Cost of being wrong', 1),
+      ),
+    ],
+    [],
+    [
+      'Skipped questions don’t count against accuracy, so accuracy alone hides how much was skipped.',
+      'Answering more cases raises coverage, and at some point accuracy falls below what you can accept.',
+    ],
+    place(
+      'Out of ten questions, a model answers six correctly, gets two wrong and skips two. How accurate is it on the questions it answered?',
+      [0, 100, 75],
+      '%',
+      'It answered eight.',
+      'Six of eight is 75%. Of all ten questions it got 60%. Both numbers are honest, as long as you say which one you are quoting.',
+      5,
+    ),
+  ),
+  teach(
+    [
+      page(
+        'Same question, different clothes',
+        `*What's the capital of Peru?* and *Peru's capital city is which?* ask for the same thing. You would answer both alike. A model may not.
+
+If small changes in wording flip the answer, then the score you measured was partly a score for your *wording*. The ability to give the same answer to the same question is called [[robustness]].`,
+        talk('You: What’s the capital of Peru?|Model: Lima.|You: Peru’s capital city is which?|Model: Cusco.'),
+      ),
+      page(
+        'Averages hide flips',
+        `Here are four questions, each asked in two ways. Both versions score 50%. By the averages, nothing has changed.
+
+Look at the rows, though. Two of the four flipped, in opposite directions. When you test rewordings, always compare question by question. The average can sit perfectly still while everything underneath it moves.`,
+        heat('Q1|Q2|Q3|Q4', 'Original|Reworded', [[1, 1], [1, 0], [0, 1], [0, 0]], '1 is right, 0 is wrong. Each column averages 50%'),
+      ),
+    ],
+    [],
+    [
+      page(
+        'What to vary',
+        `Change one thing at a time and keep the meaning fixed: politeness, word order, the order of the options, a typo or two. Those are the changes real users will make.
+
+Being consistent isn't the same as being right. A model that always answers *Cusco* is wonderfully robust and always wrong. You need both numbers.`,
+        versus('Consistent: Same answer each time', 'Correct: The right answer'),
+      ),
+    ],
+    [
+      'Only by keeping the task fixed and changing the wording can you blame the wording for a change.',
+      'Two flips in opposite directions cancel in the average, so you have to look at each item.',
+    ],
+  ),
+  teach(
+    [
+      page(
+        'Lost in the middle',
+        `Listen to a list of twenty names and you'll probably remember the first few and the last few. Models often show something similar with long prompts.
+
+They may accept an entire book and still be worse at using a fact from the middle than one from either end. Researchers named the effect [[lost in the middle]].`,
+        curve(lost.map((v) => v * 100), 3, 'Example: how often a fact was used, by where it was placed', 'Position'),
+      ),
+      page(
+        'Hide a needle, look for it',
+        `You can test this yourself. Take a long text, slip in one odd fact, and ask about it. Then move the same fact somewhere else and ask again. Nothing changes except the position.
+
+This is the needle in a haystack test. Slide the needle along and see where this example model has trouble.`,
+        tune('Position of the fact', 6, 0, (i) => curve(lost.map((v) => v * 100), i, 'Used ' + fmt(lost[i] * 100) + '% of the time', 'Position')),
+      ),
+    ],
+    [
+      page(
+        'What you can do about it',
+        `A long context window is a promise about *capacity*, not about attention. Newer models are better at this, and still, some placements work better than others.
+
+Put the most important material near the beginning or the end. Repeat the question after a long document. And if you only need two pages of a book, send two pages.`,
+        box('> Question first|… 80 pages of report …|> Question again, at the end'),
+      ),
+    ],
+    [],
+    [
+      'Fitting in the window doesn’t mean being used. Position can decide whether a fact gets noticed.',
+      'Moving one fact while everything else stays the same shows where the model is weakest.',
+    ],
+    sketch(
+      'You hide one fact at different places in a long prompt. Sketch how often a model like the one above finds it: nearly always at the start, about half the time in the middle.',
+      'Start|A quarter in|Middle|Three quarters|End',
+      '97579',
+      ['Where the fact is', 'How often it is used'],
+      'Think of the twenty names. Which ones did you remember?',
+      'The line dips in the middle and recovers. How deep the dip is depends on the model and the task, so measure your own.',
+      1,
+    ),
+  ),
+  teach(
+    [
+      page(
+        'Best of how many?',
+        `A headline says that a model solved 90% of the problems. The small print says it had 32 attempts at each. That is a different claim.
+
+If each try is a coin flip, one try succeeds half of the time. With two tries, at least one works 75% of the time. The model hasn't improved. It just got more tickets in the raffle.`,
+        bars('One try|Two tries|Four tries', [50, 75, 93.75], 'Chance that at least one works, at 50% each', '%', 100),
+      ),
+      page(
+        'Count the failures',
+        `The easy way to work this out is backwards. For "at least one success", find the chance that *all* tries fail, then subtract it from 100%.
+
+Add attempts and see the failures shrink by half each time. The gains are large at first and then fade away, while the cost of each attempt stays the same.`,
+        tune('Attempts', 6, 1, (k) => bars('At least one works|All fail', [100 * (1 - 0.5 ** k), 100 * 0.5 ** k], '50% chance per attempt', '%', 100), 1),
+      ),
+    ],
+    [
+      page(
+        'Which one was right?',
+        `Many attempts help only if you can recognize the good one. For code, you can run the tests. For a math proof, you might check each step. For a travel plan or a legal opinion, you may be holding eight confident answers and no way to choose.
+
+"One of its answers was right" and "it gave me the right answer" are far apart. Ask which one was measured.`,
+        versus('Easy to check: Code with tests; A sudoku', 'Hard to check: Advice; A summary'),
+      ),
+    ],
+    [],
+    [
+      'More attempts raise the chance of at least one success without making any single attempt better.',
+      'Failures shrink by the same factor with each attempt, so reaching 90% takes several.',
+    ],
+    place(
+      'Each attempt succeeds half the time. You allow two attempts. What is the chance that at least one succeeds?',
+      [0, 100, 75],
+      '%',
+      'What is the chance that both fail?',
+      'Both fail 25% of the time, so at least one works 75% of the time. Adding 50% and 50% would promise certainty, which two coin flips can’t give you.',
+      5,
+    ),
+  ),
+  teach(
+    [
+      page(
+        'One point apart',
+        `Model A gets 80 out of 100 and model B gets 81. Is B better? Ask 100 *different* questions and it could easily go the other way. With so few questions, a gap of a point or two is mostly luck.
+
+Before calling a winner, ask how much the result would wobble if you repeated it. That wobble is the [[uncertainty]].`,
+        bars('Model A|Model B', [80, 81], 'With 100 questions, either could be up to about 8 points off', '%', 100),
+      ),
+      page(
+        'Same conditions, or no contest',
+        `A fair race has one track and one starting gun. For models, that means the same questions, the same number of attempts, the same amount of room to think, and prompts that got equal care.
+
+It also pays to look below the average. Here B wins on easy questions and loses on hard ones. Which model is better depends on which kind you have.`,
+        heat('Easy questions|Hard questions', 'A|B', [[96, 99], [64, 63]], 'Accuracy in percent. The averages are 80 and 81'),
+      ),
+    ],
+    [
+      page(
+        'Look at the disagreements',
+        `When both models answer the same questions, most answers tell you nothing, because both are right or both are wrong. The information is in the cases where they differ.
+
+If B wins 12 of those and A wins 11, you have a tie. If B wins 20 and A wins 3, you have something. This is called a [[paired comparison]], and it gets much more out of the same number of questions.`,
+        bars('Both right|Only A right|Only B right|Both wrong', [69, 11, 12, 8], '100 questions, and only 23 of them can tell the models apart'),
+      ),
+    ],
+    [
+      page(
+        'Honest numbers',
+        `Fresh questions, a fair marker, stated confidence that means something, coverage beside accuracy, rewordings, positions, attempts and uncertainty. That's a long list, and any one of them can turn a good score into a misleading one.
+
+In the last unit you'll put this to use. Something is broken, and you have to find out where.`,
+      ),
+    ],
+    [
+      'A comparison is fair only if everything except the model is held the same.',
+      'Matching questions and budgets, and showing the parts behind the average, makes a small gap interpretable.',
+    ],
+    sort(
+      'You want to know which of two models is better. Which choices help, and which spoil the comparison?',
+      'Makes it fair|Spoils it',
+      'Both answer the same questions>0|Both get the same number of attempts>0|You report how much the result could wobble>0|One gets a prompt you spent a week on>1|You keep testing until your favorite wins>1',
+      'Would the losing side call it fair?',
+      'The first three hold conditions equal and admit the uncertainty. The last two measure your effort and your patience, not the models.',
+    ),
+  ),
+]

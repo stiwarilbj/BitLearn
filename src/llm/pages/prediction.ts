@@ -53,7 +53,7 @@ It also tells you something about trust. A high chance means "this continuation 
     [
       page(
         'One sentence, many lessons',
-        `Cover everything after *A* and guess the next word. Uncover *fox* and guess again. By the time you reach the full stop, one short sentence has quizzed you several times.
+        `Cover everything after *A* and guess the next word. Uncover *fox* and guess again. By the time you reach the period, one short sentence has quizzed you several times.
 
 Models train the same way. Nobody writes the questions or marks the answers, because the text already contains both. That is the quiet reason a model can learn from billions of pages.`,
         ribbon('Each word is the answer to the words before it', 'A|fox|jumps|high|END', 'Four words and an ending', [1]),
@@ -103,7 +103,7 @@ The habit is learned one word ahead. Yet to guess the next word well in a proof,
         'Keep a tally',
         `The simplest language model does nothing clever. It reads some text, and whenever it meets *rain*, it writes down the word that came next.
 
-After enough reading, the tally becomes a prediction. If *fell* followed *rain* twice as often as *stopped* did, then *fell* gets twice the chance. Counting pairs of neighbours like this is called a [[bigram]] model.`,
+After enough reading, the tally becomes a prediction. If *fell* followed *rain* twice as often as *stopped* did, then *fell* gets twice the chance. Counting pairs of neighbors like this is called a [[bigram]] model.`,
         note('After “rain”', 'fell:4|stopped:2'),
       ),
       page(
@@ -247,7 +247,7 @@ Multiplying [[conditional|conditional probability]] chances is called the [[chai
         'Rare is not the same as wrong',
         `So every long sentence is unlikely, including the one you are reading. That is no reason to distrust it. There are simply a great many good ways to say something, and they share the total between them.
 
-It does cause trouble when you compare. A three-word reply has fewer factors to multiply than a thirty-word one, so raw probability favours whatever is short. Fair comparisons adjust for length, often by looking at the average per token.`,
+It does cause trouble when you compare. A three-word reply has fewer factors to multiply than a thirty-word one, so raw probability favors whatever is short. Fair comparisons adjust for length, often by looking at the average per token.`,
       ),
     ],
     [
@@ -302,7 +302,7 @@ The model has no separate plan stored away. Whatever it "decided" earlier exists
         `Because the text is all it has, a model builds on its own words. If it writes *The capital of Australia is Sydney*, the next sentence will probably be about Sydney, told with a straight face.
 
 It can sometimes notice and correct itself, since the mistake is there to be read. Still, nothing goes back to erase it. That is one reason a second attempt from the same prompt may turn out better than a long argument with the first one.`,
-        box('> What is the capital of Australia?|Sydney. It is known for its harbour and …|# Each new word now has to follow “Sydney”.'),
+        box('> What is the capital of Australia?|Sydney. It is known for its harbor and …|# Each new word now has to follow “Sydney”.'),
       ),
     ],
     [
@@ -378,7 +378,7 @@ Text goes in at the top. It is cut into tokens, and each token becomes a number,
       ),
       page(
         'IDs carry no meaning',
-        `The ID is a row number and nothing more. If *cat* is 1 and *dog* is 2, that says as little about them as neighbouring seats say about two passengers.
+        `The ID is a row number and nothing more. If *cat* is 1 and *dog* is 2, that says as little about them as neighboring seats say about two passengers.
 
 Meaning starts at the [[embedding]] table. Row 1 holds the numbers learned for *cat*, and looking them up is the first thing the network does. Those numbers are weights, tuned in training like all the rest.`,
         machine('ID 1', 'Table', '0|1|0.4'),
