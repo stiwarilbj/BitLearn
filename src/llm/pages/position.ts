@@ -139,7 +139,7 @@ This is called [[RoPE]], short for rotary position embedding, and many current m
         'What a turn leaves alone',
         `Spin a pencil on a table and it stays as long as it was. Rotating a vector is no different: its direction changes and its length does not.
 
-What does change is how well it lines up with others. Slide the turn and watch the match score against a fixed vector. Facing the same way it is 1, at a right angle it is 0, and facing backwards it is −1.`,
+What does change is how well it lines up with others. Slide the turn and watch the match score against a fixed vector. Facing the same way it is 1, at a right angle it is 0, and facing backward it is −1.`,
         tune('Turn (× 30°)', 12, 0, (x) =>
           plane('Fixed|Turned', [turn(0), turn(30 * x)], 'Match ' + fmt(Math.cos((30 * x * Math.PI) / 180)) + ' · length still 1'),
         ),

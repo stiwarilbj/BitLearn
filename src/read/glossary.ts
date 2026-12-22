@@ -72,7 +72,7 @@ export const glossary: Record<string, string> = {
   'cross-entropy': 'is the surprise at the real answer: minus the logarithm of the chance it was given.',
   perplexity: 'turns average loss into a number of equally likely choices.',
   gradient: 'says how the loss would change if you raised a number slightly.',
-  backpropagation: 'works backwards through the network to find every weight’s effect on the loss.',
+  backpropagation: 'works backward through the network to find every weight’s effect on the loss.',
   'chain rule of calculus': 'says that effects multiply along a path and add up across paths.',
   'gradient descent': 'lowers the loss by repeatedly moving each weight a little against its gradient.',
   'learning rate': 'sets how large a step each update takes.',

@@ -320,7 +320,7 @@ The reply goes in it too, which is easy to forget. Every token the model writes 
         'Plan the reply first',
         `Fill the window to the brim with documents and the model has nowhere left to answer. It may stop halfway through a sentence.
 
-So work backwards. Decide how long the answer needs to be and set that aside. Take off the fixed parts, such as the template and the question. Whatever remains is yours to spend on evidence.`,
+So work backward. Decide how long the answer needs to be and set that aside. Take off the fixed parts, such as the template and the question. Whatever remains is yours to spend on evidence.`,
         steps('Set aside room for the reply|Subtract the template and question|Spend the rest on documents'),
       ),
     ],

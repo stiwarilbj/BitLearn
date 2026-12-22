@@ -179,7 +179,7 @@ The words that lose most are those the model was most wrongly sure about. *Tea* 
         'Who is to blame?',
         `The scores were wrong, but nobody can edit the scores directly. They came out of billions of weights in dozens of layers. Which ones caused the mistake, and by how much?
 
-[[Backpropagation]] answers that by working backwards. Each layer receives a complaint from the layer above, figures out its own part in it, and passes the rest down.`,
+[[Backpropagation]] answers that by working backward. Each layer receives a complaint from the layer above, figures out its own part in it, and passes the rest down.`,
         stack('Loss: “too high!”|Last layer takes its share|Middle layers take theirs|First layer takes the rest', 0),
       ),
       page(

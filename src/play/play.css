@@ -88,7 +88,6 @@
 .play-line output {
   position: absolute;
   top: -2.7em;
-  transform: translateX(-50%);
   padding: 0.2em 0.65em;
   background: #ffcf4a;
   color: #111;
@@ -189,6 +188,7 @@
   background: none;
   gap: 0.9em;
   font-weight: 600;
+  white-space: pre-wrap;
 }
 .play-spot.lines button + button {
   border-top: 1px solid #3b4049;
@@ -425,6 +425,11 @@
   border-left: 4px solid #ffcf4a;
   font-size: 0.86em;
   line-height: 1.42;
+  text-align: left;
+}
+.question > .primer ~ p {
+  max-width: none;
+  text-align: left;
 }
 .feedback .proves {
   margin-top: 0.7em;

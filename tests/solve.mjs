@@ -17,7 +17,9 @@ export async function solve(page, d) {
   if (d.kind === 'match')
     for (const [i, text] of d.right.entries()) {
       await board.locator('.play-match > div:first-child button').nth(i).click()
-      await board.locator('.play-match > div:last-child').getByText(text, { exact: true }).first().click()
+      const right = board.locator('.play-match > div:last-child button')
+      const all = await right.evaluateAll((b) => b.map((x) => x.lastChild.textContent))
+      await right.nth(all.indexOf(text)).click()
     }
   if (d.kind === 'spot') for (const i of key) await board.locator('.play-spot button').nth(+i).click()
   if (d.kind === 'fill')

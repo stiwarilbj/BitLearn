@@ -250,7 +250,7 @@ If each try is a coin flip, one try succeeds half of the time. With two tries, a
       ),
       page(
         'Count the failures',
-        `The easy way to work this out is backwards. For "at least one success", find the chance that *all* tries fail, then subtract it from 100%.
+        `The easy way to work this out is backward. For "at least one success", find the chance that *all* tries fail, then subtract it from 100%.
 
 Add attempts and see the failures shrink by half each time. The gains are large at first and then fade away, while the cost of each attempt stays the same.`,
         tune('Attempts', 6, 1, (k) => bars('At least one works|All fail', [100 * (1 - 0.5 ** k), 100 * 0.5 ** k], '50% chance per attempt', '%', 100), 1),

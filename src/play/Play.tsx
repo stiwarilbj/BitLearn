@@ -89,8 +89,8 @@ function SortBoard({ d, draft, set, locked }: Props<Sort>) {
 
 // One token, two tokens.
 const amount = (n: number, unit: string) => {
-  const v = +n.toFixed(3)
-  return v + (v === 1 && unit.startsWith(' ') ? unit.replace(/(\w{2,})s$/, '$1') : unit)
+  const v = +n.toFixed(4)
+  return String(v).replace('-', '−') + (v === 1 && unit.startsWith(' ') ? unit.replace(/(\w{2,})s$/, '$1') : unit)
 }
 function PlaceBoard({ d, draft, set, locked }: Props<Place>) {
   const middle = d.min + Math.round((d.max - d.min) / 2 / d.step) * d.step
@@ -99,7 +99,7 @@ function PlaceBoard({ d, draft, set, locked }: Props<Place>) {
   const show = (n: number) => amount(n, d.unit)
   return (
     <div className="play-line">
-      <output style={{ left: at + '%' }} className={draft ? '' : 'unset'}>
+      <output style={{ left: at + '%', translate: -at + '%' }} className={draft ? '' : 'unset'}>
         {draft ? show(value) : '?'}
       </output>
       <input

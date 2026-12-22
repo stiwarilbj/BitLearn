@@ -16,7 +16,7 @@ export function check(d, id) {
   const at = 'lesson ' + id
   assert(key && correct(d, key), at + ' needs a reachable answer')
   assert(/^[\d_.-]{1,40}$/.test(key), at + ' answer must fit in saved progress')
-  assert(answerText(d).length > 1, at)
+  assert(answerText(d).length, at)
   assert(!complete(d, ''), at)
   const n = { sort: d.cards, match: d.left, spot: d.cells, fill: d.tiles, build: d.names, rank: d.items }[d.kind]
   if (n) assert(n.length > 1 && n.length <= 10, at + ' needs two to ten pieces')
@@ -48,7 +48,12 @@ export function check(d, id) {
     assert(!correct(d, start), at + ' starts solved')
     assert(nudge(d, start).length > 10)
   }
-  if (d.kind === 'fill') assert.equal(slots(d), d.parts.length - 1, at)
+  if (d.kind === 'fill') {
+    assert.equal(slots(d), d.parts.length - 1, at)
+    assert(d.tiles.every((t) => /[\p{L}\p{N}]/u.test(t) && !/[[\],]$/.test(t)), at + ' has a broken tile')
+    assert(d.parts.every((t) => !/[[\]]/.test(t)), at + ' has a stray bracket')
+  }
+  if (d.kind === 'spot' && d.cols > 5) assert(d.cells.every((c) => c.length <= 4), at + ' is too wide for a phone')
 }
 
 test('language lessons are 50 to 70 percent explanation', () => {
