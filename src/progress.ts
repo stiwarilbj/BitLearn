@@ -1,4 +1,4 @@
-import { allLessons as lessons, isInterview, isLanguage, isOperating } from './courses.ts'
+import { allLessons as lessons, isInterview, isVisual } from './courses.ts'
 export type Attempt = {
   at: number
   step: number
@@ -34,16 +34,21 @@ export function validate(data: unknown): Progress {
     if (
       answer !== undefined &&
       (typeof answer !== 'string' ||
-        (isInterview(lesson) || isOperating(lesson) || isLanguage(lesson)
+        (isInterview(lesson) || isVisual(lesson)
           ? !/^\d{0,10}$/.test(answer)
           : !/^\d{0,5}$/.test(answer) || Number(answer) > 9999))
     )
       invalid()
-    if ((isOperating(lesson) || isLanguage(lesson)) && answer) {
+    if (isVisual(lesson) && answer) {
       const { max, items } = lesson.demo
       if (step === 0 || max > 0) {
         const last = step === 0 ? lesson.choices.length - 1 : max
-        if (+answer > last || String(+answer) !== answer) invalid()
+        if (
+          (step === 1 && +answer < (lesson.demo.min ?? 0)) ||
+          +answer > last ||
+          String(+answer) !== answer
+        )
+          invalid()
       } else if (
         new Set(answer).size !== answer.length ||
         Array.from(answer, Number).some((i) => i >= items.length)

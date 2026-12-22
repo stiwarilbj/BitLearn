@@ -1,3 +1,4 @@
+import { Diagram } from '../arch/Diagrams'
 import { Timeline } from '../os/Timeline'
 import { useEffect, useState } from 'react'
 import { ArrowRight, FlaskConical, Pause, Play, RotateCcw, Undo2 } from 'lucide-react'
@@ -7,7 +8,9 @@ import './language.css'
 
 const colors = ['#97baff', '#ffc955', '#65dda9', '#fc9787', '#c4abff', '#87e2ee']
 const color = (i: number) => colors[i % colors.length]
-function Graphic({ f, locked }: { f: Frame; locked: boolean }) {
+function Graphic({ f, locked, change }: { f: Frame; locked: boolean; change?: (x: number) => void }) {
+  if (f.kind === 'word' || f.kind === 'signal' || f.kind === 'scope' || f.kind === 'gate')
+    return <Diagram f={f} change={locked ? undefined : change} />
   if (f.kind === 'tracks') return <Timeline f={f} locked={locked} />
   if (f.kind === 'ribbon')
     return (
@@ -288,10 +291,18 @@ function Graphic({ f, locked }: { f: Frame; locked: boolean }) {
   )
 }
 
-export function Figure({ frame, locked = false }: { frame: Frame; locked?: boolean }) {
+export function Figure({
+  frame,
+  locked = false,
+  change,
+}: {
+  frame: Frame
+  locked?: boolean
+  change?: (x: number) => void
+}) {
   return (
     <figure className={'lm-figure lm-frame-' + frame.kind}>
-      <Graphic f={frame} locked={locked} />
+      <Graphic change={change} f={frame} locked={locked} />
       <figcaption aria-live="polite">{frame.note}</figcaption>
     </figure>
   )
@@ -389,11 +400,11 @@ export function VisualDemo({
   }
   return (
     <section className={'lm-demo ' + (choose ? 'lm-work' : 'lm-preview')}>
-      <Figure key={resetKey} locked={locked} frame={d.view(d.max ? x : 0)} />
+      <Figure change={move} key={resetKey} locked={locked} frame={d.view(d.max ? x : 0)} />
       {!!d.max && (
         <div className="lm-controls">
           {d.mode === 'tune' ? (
-            <Slider label={d.label} value={x} max={d.max} change={move} locked={locked} />
+            <Slider min={d.min} label={d.label} value={x} max={d.max} change={move} locked={locked} />
           ) : (
             <Switches items={d.items} index={x} change={move} locked={locked} />
           )}
@@ -402,7 +413,7 @@ export function VisualDemo({
               className="lm-icon"
               aria-label={play ? 'Pause visualization' : 'Play visualization'}
               onClick={() => {
-                if (x === d.max) setPreview(0)
+                if (x === d.max) setPreview(d.min ?? 0)
                 run(!play)
               }}
             >

@@ -1,16 +1,6 @@
-import { useState, useEffect } from 'react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  RotateCcw,
-  Play,
-  Pause,
-  Undo2,
-  Lock,
-  LockOpen,
-  Cpu,
-  HardDrive,
-} from 'lucide-react'
+import { Steps } from '../Steps'
+import { useState } from 'react'
+import { ArrowLeft, ArrowRight, RotateCcw, Undo2, Lock, LockOpen, Cpu, HardDrive } from 'lucide-react'
 import { Switches, Figure, Slider } from '../llm/Visual'
 import { osLabs } from './course'
 import { nums, heat, tracks, line, ribbon, bars } from './tools'
@@ -31,61 +21,6 @@ import {
   crash,
 } from './simulation'
 
-function Steps({ value, max, change }: { value: number; max: number; change: (x: number) => void }) {
-  const [play, run] = useState(false)
-  useEffect(() => {
-    if (!play) return
-    if (value === max) {
-      run(false)
-      return
-    }
-    const id = setTimeout(() => change(value + 1), 850)
-    return () => clearTimeout(id)
-  }, [value, play, max, change])
-  return (
-    <div className="lm-lab-actions">
-      <button
-        disabled={value === 0}
-        onClick={() => {
-          run(false)
-          change(value - 1)
-        }}
-      >
-        <ArrowLeft />
-        Back
-      </button>
-      <button
-        className="primary"
-        onClick={() => {
-          if (value === max) change(0)
-          run(!play)
-        }}
-      >
-        {play ? (
-          <>
-            <Pause />
-            Pause
-          </>
-        ) : (
-          <>
-            <Play />
-            Play
-          </>
-        )}
-      </button>
-      <button
-        disabled={value === max}
-        onClick={() => {
-          run(false)
-          change(value + 1)
-        }}
-      >
-        Step
-        <ArrowRight />
-      </button>
-    </div>
-  )
-}
 function Scheduler() {
   const [policy, select] = useState(3),
     [q, setQ] = useState(2),

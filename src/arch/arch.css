@@ -1,0 +1,183 @@
+.ca-word,
+.ca-word > div > div,
+.ca-path {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  text-align: center;
+  margin: 0.45em auto;
+  flex-wrap: wrap;
+}
+.ca-word > div > div {
+  gap: 0.22em;
+  flex-wrap: nowrap;
+}
+.ca-swatch {
+  width: 3.5em;
+  height: 3.5em;
+  margin: 0.4em auto 0.75em;
+}
+.ca-bit,
+.ca-swatch,
+.ca-path b {
+  display: block;
+  color: #141719;
+  border: 2px solid #141719;
+  border-radius: 0.5em;
+  font-weight: 800;
+  box-shadow: 0 3px #141719;
+  transition:
+    background 0.14s,
+    transform 0.15s;
+}
+.ca-bit {
+  font-size: 1.25em;
+  width: 1.87em;
+  line-height: 2.15;
+  padding: 0;
+  margin: 0 0 0.22em;
+}
+button.ca-bit:enabled:hover {
+  transform: translateY(-3px);
+}
+.ca-word small,
+.ca-path small {
+  font-weight: 750;
+  color: var(--soft);
+}
+.ca-chip {
+  display: block;
+  width: min(100%, 24em);
+  margin: 0.5em auto;
+  overflow: visible;
+}
+.ca-chip.ca-wide {
+  width: min(100%, 30em);
+}
+.ca-chip text {
+  font:
+    800 22px 'Figtree Variable',
+    sans-serif;
+  fill: #141719;
+  text-anchor: middle;
+}
+.ca-chip text.ca-label {
+  fill: var(--ink);
+  font-size: 18px;
+}
+.ca-chip circle,
+.ca-chip rect {
+  stroke: #141719;
+  stroke-width: 3;
+}
+.ca-chip * {
+  transition:
+    stroke 0.15s,
+    fill 0.15s;
+}
+.ca-path {
+  gap: 1.5em;
+}
+.ca-path > div {
+  position: relative;
+}
+.ca-path > div + div:before {
+  content: '→';
+  position: absolute;
+  left: -1.22em;
+  bottom: 0.45em;
+  font-weight: 800;
+}
+.ca-path b {
+  margin: 0.42em auto 0.08em;
+  min-width: 4.3em;
+  padding: 0.4em 0.6em;
+}
+.ca-focus b {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  transform: translateY(-2px);
+}
+@media (max-width: 520px) {
+  .ca-bit {
+    font-size: 1em;
+    width: 1.76em;
+  }
+  .ca-path {
+    font-size: 0.86em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-bit,
+  .ca-chip *,
+  .ca-path b {
+    transition: none;
+  }
+}
+
+.ca-edit,
+.ca-bank {
+  display: grid;
+  gap: 0.36em;
+  align-items: center;
+  grid-template-columns: 4em repeat(8, 1fr);
+  max-width: 30em;
+  margin: 0.5em auto;
+}
+.ca-edit strong {
+  text-align: right;
+  padding-right: 0.25em;
+}
+.ca-edit button,
+.ca-bank button {
+  font-weight: 780;
+  border: 2px solid #141719;
+  border-radius: 0.45em;
+  padding: 0.45em 0;
+  display: block;
+  color: #141719;
+  background: #f5f6f9;
+  box-shadow: 0 2px #141719;
+}
+.ca-edit button[aria-pressed='true'] {
+  background: #91c0ff;
+}
+.ca-bank {
+  max-width: 17em;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5em;
+}
+.ca-bank .ca-resident {
+  background: #81eab1;
+}
+.ca-bank button[aria-pressed='true'] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.ca-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.ca-input .lm-lab-actions {
+  margin: 0;
+}
+.ca-input input {
+  width: 15em;
+}
+.ca-chip.ca-board {
+  width: min(100%, 34em);
+}
+@media (max-width: 540px) {
+  .ca-edit {
+    gap: 0.2em;
+    font-size: 0.88em;
+  }
+  .ca-edit button {
+    padding: 0.4em 0;
+  }
+}

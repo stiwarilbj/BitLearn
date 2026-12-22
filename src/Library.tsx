@@ -1,3 +1,4 @@
+import { ArchArt } from './arch/Art'
 import { OSArt } from './os/Art'
 import { LanguageArt } from './llm/Art'
 import { useState } from 'react'
@@ -23,6 +24,8 @@ import {
   isLanguage,
   isOperating,
   operating,
+  architecture,
+  isArchitecture,
   isInterview,
   isSystem,
   type Course,
@@ -56,7 +59,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isOperating(l) && l.id % 8 !== 0 ? (
+      {isArchitecture(l) && l.id % 8 !== 0 ? (
+        <ArchArt index={l.id - 545} />
+      ) : isOperating(l) && l.id % 8 !== 0 ? (
         <OSArt index={l.id - 401} />
       ) : isLanguage(l) && l.id % 8 !== 0 ? (
         <LanguageArt index={l.id - 273} />
@@ -101,7 +106,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         className={
           course === systems
             ? 'summary systems'
-            : course === dsa || course === language || course === operating
+            : course === dsa || course === architecture || course === language || course === operating
               ? 'summary interviews'
               : 'summary'
         }
@@ -167,7 +172,14 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
 export function Courses({ p, begin }: Props) {
   const [q, search] = useState('')
   const raw = q.trim().toLowerCase()
-  const text = raw === 'os' ? 'operating systems' : /^llms?$/.test(raw) ? 'large language models' : raw
+  const text =
+    raw === 'arch' || raw === 'ca'
+      ? 'computer architecture'
+      : raw === 'os'
+        ? 'operating systems'
+        : /^llms?$/.test(raw)
+          ? 'large language models'
+          : raw
   const hits = courses.map((course) => ({
     course,
     items: course.lessons.filter(

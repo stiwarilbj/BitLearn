@@ -1,3 +1,4 @@
+import { archUnits, archLessons, type ArchLesson } from './arch/course.ts'
 import { osUnits, osLessons, type OperatingLesson } from './os/course.ts'
 import { languageUnits, languageLessons } from './llm/course.ts'
 import type { LanguageLesson } from './llm/model.ts'
@@ -53,9 +54,25 @@ export const operating = {
   intro:
     'Follow a keystroke through the kernel. Schedule tasks, map memory and recover files after a crash.',
 }
-export const courses = [machine, systems, dsa, language, operating]
+export const architecture = {
+  path: 'computer-architecture',
+  title: 'Computer Architecture',
+  lessons: archLessons,
+  units: archUnits,
+  art: './architecture.webp',
+  alt: 'A blue processor with four colorful cores and golden pins',
+  intro: 'Flip bits, build an adder and step through a processor. Find out what makes a computer fast.',
+}
+export const courses = [machine, systems, dsa, language, operating, architecture]
 export type Course = (typeof courses)[number]
-export const allLessons = [...lessons, ...systemsLessons, ...interviews, ...languageLessons, ...osLessons]
+export const allLessons = [
+  ...lessons,
+  ...systemsLessons,
+  ...interviews,
+  ...languageLessons,
+  ...osLessons,
+  ...archLessons,
+]
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
 }
@@ -63,7 +80,13 @@ export function isInterview(l: Lesson): l is Interview {
   return 'action' in l
 }
 export function isLanguage(l: Lesson): l is LanguageLesson {
-  return 'demo' in l && !isOperating(l)
+  return isVisual(l) && !isOperating(l) && !isArchitecture(l)
+}
+export function isVisual(l: Lesson): l is LanguageLesson {
+  return 'demo' in l
+}
+export function isArchitecture(l: Lesson): l is ArchLesson {
+  return 'arch' in l
 }
 export function isOperating(l: Lesson): l is OperatingLesson {
   return 'os' in l
@@ -71,15 +94,17 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
-  return isOperating(lesson)
-    ? operating
-    : isLanguage(lesson)
-      ? language
-      : isInterview(lesson)
-        ? dsa
-        : isSystem(lesson)
-          ? systems
-          : machine
+  return isArchitecture(lesson)
+    ? architecture
+    : isOperating(lesson)
+      ? operating
+      : isLanguage(lesson)
+        ? language
+        : isInterview(lesson)
+          ? dsa
+          : isSystem(lesson)
+            ? systems
+            : machine
 }
 export function isLast(id: number) {
   return courseOf(id).lessons.at(-1)?.id === id

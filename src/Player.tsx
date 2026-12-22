@@ -12,7 +12,16 @@ import { Example } from './Example'
 import { BoardView, InterviewTask, Explore } from './dsa/Board'
 import { guide, solutionText } from './dsa/model'
 import { OSLink } from './os/Art'
-import { isOperating, isLanguage, isInterview, isLast, isSystem } from './courses'
+import { ArchLink } from './arch/Art'
+import {
+  isVisual,
+  isArchitecture,
+  isOperating,
+  isLanguage,
+  isInterview,
+  isLast,
+  isSystem,
+} from './courses'
 import { RelatedLab } from './SystemLabs'
 import { Trace, SystemExperiment } from './Systems'
 import { coach, describe } from './drills'
@@ -38,7 +47,7 @@ export function Player({
   const { id, prompt, title, task, choices, why, hint } = lesson
   const [status, say] = useState<'idle' | 'hint' | 'retry' | 'explain'>('idle')
   const second = w.step === 1
-  const visual = isLanguage(lesson) || isOperating(lesson)
+  const visual = isVisual(lesson)
   const interview = isInterview(lesson)
   const system = isSystem(lesson)
   const lab = second && !task[1].includes('|')
@@ -242,6 +251,7 @@ export function Player({
             )}
           </aside>
         )}
+        {isArchitecture(lesson) && <ArchLink unit={lesson.unit} />}
         {isOperating(lesson) && <OSLink unit={lesson.unit} />}
         {isLanguage(lesson) && <LabLink unit={lesson.unit} />}
         {interview && <Explore lesson={lesson} />}

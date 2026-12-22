@@ -9,6 +9,10 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: 'architecture-lessons',
+              test: /[\\/]src[\\/]arch[\\/](course|frames|tools|logic|arithmetic|numbers|processor|speed|execution|locality|storage|sharing|parallel)\.ts$/,
+            },
+            {
               name: 'os-lessons',
               test: /[\\/]src[\\/]os[\\/](cpu|course|devices|files|ipc|isolation|kernel|memory|paging|threads|tools)\.ts$/,
             },

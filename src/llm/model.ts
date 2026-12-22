@@ -1,3 +1,4 @@
+import type { ArchFrame } from '../arch/frames.ts'
 import type { Lesson } from '../course.ts'
 
 export const nums = (n: number) => Array.from({ length: n }, (_, i) => i)
@@ -119,6 +120,7 @@ export const tracks = (labels: string, rows: string[], note: string, focus = -1,
   cpu,
 })
 export type Frame =
+  | ArchFrame
   | ReturnType<typeof tracks>
   | ReturnType<
       typeof ribbon | typeof heat | typeof fan | typeof plane | typeof curve | typeof bars | typeof budget
@@ -131,6 +133,7 @@ export type Demo = {
   key: string
   view: Change
   start: number
+  min?: number
   max: number
 }
 export function tune(label: string, max: number, key: number, view: Change, start = 0): Demo {

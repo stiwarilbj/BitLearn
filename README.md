@@ -1,10 +1,57 @@
 # BitLearn
 
-[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
+[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons and **Operating Systems** in 144 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 45 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons and **Computer Architecture** in 160 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 44 courses in the catalog are proposals for future parts.
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
+
+## Computer Architecture
+
+[Flip your first bits](https://stiwarilbj.github.io/BitLearn/#lesson/545), [follow the concept map](https://stiwarilbj.github.io/BitLearn/#map/computer-architecture) or [review the challenges](https://stiwarilbj.github.io/BitLearn/#practice/computer-architecture). Each lesson starts with a prediction and ends with a second problem. Try changing an input before you answer. You can play the diagram, reset it or open the linked lab without losing your place.
+
+| Unit | First lesson | What you will explore |
+| --- | --- | --- |
+| 1 | [Bits and Binary](https://stiwarilbj.github.io/BitLearn/#lesson/545) | Flip binary switches, reinterpret signed bytes and pack a color into one pixel |
+| 2 | [Switches and Logic Gates](https://stiwarilbj.github.io/BitLearn/#lesson/553) | Trace transistor paths and combine AND and XOR into a half adder |
+| 3 | [Clocks and State](https://stiwarilbj.github.io/BitLearn/#lesson/561) | Compare latch and flip-flop waveforms, then cross a clock boundary |
+| 4 | [Inside the ALU](https://stiwarilbj.github.io/BitLearn/#lesson/569) | Propagate a carry, subtract, detect overflow and saturate a sum |
+| 5 | [Floating-Point Arithmetic](https://stiwarilbj.github.io/BitLearn/#lesson/577) | Set exponent and significand bits and measure gaps between neighbors |
+| 6 | [The Instruction Set](https://stiwarilbj.github.io/BitLearn/#lesson/585) | Split opcodes and operands and decode a four-byte program |
+| 7 | [Building a Processor](https://stiwarilbj.github.io/BitLearn/#lesson/593) | Follow the program counter, control signals, ALU and memory writes |
+| 8 | [Calls, Stacks and Exceptions](https://stiwarilbj.github.io/BitLearn/#lesson/601) | Reconstruct nested calls, stack frames, traps and a fault retry |
+| 9 | [Measuring Performance](https://stiwarilbj.github.io/BitLearn/#lesson/609) | Compare latency, throughput, instruction mix, power and energy |
+| 10 | [Pipelines and Hazards](https://stiwarilbj.github.io/BitLearn/#lesson/617) | Locate pipeline holds, forward results and schedule independent work |
+| 11 | [Branch Prediction](https://stiwarilbj.github.io/BitLearn/#lesson/625) | Train a saturating counter and count discarded work after a wrong guess |
+| 12 | [Out-of-Order Execution](https://stiwarilbj.github.io/BitLearn/#lesson/633) | Rename registers, wake consumers and retire completed work in order |
+| 13 | [Cache Anatomy](https://stiwarilbj.github.io/BitLearn/#lesson/641) | Split a byte address, match tags and estimate average access time |
+| 14 | [Cache Policies and Locality](https://stiwarilbj.github.io/BitLearn/#lesson/649) | Change associativity, trace dirty evictions and size matrix tiles |
+| 15 | [DRAM and Memory Systems](https://stiwarilbj.github.io/BitLearn/#lesson/657) | Follow a row activation, overlap bank requests and fill a channel |
+| 16 | [Address Translation and I/O](https://stiwarilbj.github.io/BitLearn/#lesson/665) | Translate page offsets, overlap TLB and cache lookups and receive a packet |
+| 17 | [Multicore Coherence](https://stiwarilbj.github.io/BitLearn/#lesson/673) | Track MSI ownership and invalidations and uncover false sharing |
+| 18 | [Memory Ordering and Atomics](https://stiwarilbj.github.io/BitLearn/#lesson/681) | Explore store buffers, acquire and release, and a compare-and-swap retry |
+| 19 | [SIMD, GPUs and Accelerators](https://stiwarilbj.github.io/BitLearn/#lesson/689) | Mask the tail of a vector, reduce a sum and coalesce memory accesses |
+| 20 | [Design a Faster Computer](https://stiwarilbj.github.io/BitLearn/#lesson/697) | Compare hardware upgrades and trace a wrapped sum from opcode to RAM |
+
+### Eleven interactive labs
+
+These simulations use deliberately small teaching models and run in the browser. For a connected experiment, [run a tiny CPU](https://stiwarilbj.github.io/BitLearn/#labs/cpu) with A = 200 and B = 100. At microstep 8 the adder holds 300. Advance once to see the eight-bit accumulator retain 44. Advance to step 12 to write that byte to address 10. Then try [the final challenge](https://stiwarilbj.github.io/BitLearn/#lesson/704) without the trace.
+
+- [Logic gate workbench](https://stiwarilbj.github.io/BitLearn/#labs/gates) · Toggle two switches. Compare six gates and see how XOR and AND together add two bits.
+- [Clock and register](https://stiwarilbj.github.io/BitLearn/#labs/clock) · Draw a data signal and decide which clock edges can write. Compare a latch with a flip-flop.
+- [Ripple-carry adder](https://stiwarilbj.github.io/BitLearn/#labs/alu) · Flip operand bits, then follow each carry from right to left. Try subtraction with the same adder.
+- [Floating-point explorer](https://stiwarilbj.github.io/BitLearn/#labs/float) · Edit an eight-bit teaching format. Explore signed zero, tiny fractions, rounding gaps and infinity.
+- [Run a tiny CPU](https://stiwarilbj.github.io/BitLearn/#labs/cpu) · Step through a four-byte program. Watch each instruction move data between memory, the accumulator and the adder.
+- [Pipeline simulator](https://stiwarilbj.github.io/BitLearn/#labs/pipeline) · Send three instructions through five stages. Add a dependency, change forwarding and count the stalls.
+- [Branch predictor](https://stiwarilbj.github.io/BitLearn/#labs/branch) · Train a predictor on your own sequence of branch outcomes. See how one surprise affects the next prediction.
+- [Cache explorer](https://stiwarilbj.github.io/BitLearn/#labs/cache) · Replay a stream of byte addresses. Split each address into fields and see which block gets evicted.
+- [Inside a DRAM bank](https://stiwarilbj.github.io/BitLearn/#labs/dram) · Choose a row and column. Watch the bank open a row, reuse its buffer or close it for another request.
+- [Two cores, one line](https://stiwarilbj.github.io/BitLearn/#labs/coherence) · Read and write one shared word. Follow ownership, invalidations and writebacks under a three-state coherence protocol.
+- [Find the bottleneck](https://stiwarilbj.github.io/BitLearn/#labs/roofline) · Vary compute throughput, memory bandwidth and work per byte. Find the point where a faster processor stops helping.
+
+### Further reading
+
+The course uses a custom instruction set, a five-stage in-order pipeline, an eight-bit floating-point format and a four-line cache. Their sizes and latencies are chosen for tracing. For deeper study, see the Computation Structures lectures on [encoding information](https://computationstructures.org/lectures/info/info.html), [pipelining](https://computationstructures.org/lectures/pbeta/pbeta.html) and [memory hierarchy](https://computationstructures.org/lectures/caches/caches.html). Compare the float explorer with [IEEE arithmetic and standard floating-point formats](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html).
 
 ## Operating Systems
 
@@ -151,7 +198,7 @@ The course uses simplified models. Replica routing assumes one ordered version h
 
 ## Local use and privacy
 
-* Visit once online and allow the service worker to install. The production build caches all five courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+* Visit once online and allow the service worker to install. The production build caches all six courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
 * Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and Lesson Studio drafts stay on each device.
 * Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional Python playground. Its editable examples run in a fresh MicroPython worker with a five-second limit. The interpreter supports a subset of Python. Use your own code and keep private data out of examples.
 * Hints and worked explanations are built into every lesson. If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong and never grades your work.
@@ -163,7 +210,7 @@ The personal GitHub Pages deployment is configured for the owner’s Google test
 
 On each computer, use **Sign in → Continue with Google** with the same authorized account. **Sync now** checks for changes before you change devices. Keep the page open until sync succeeds. BitLearn also syncs after a short pause in activity, on reconnect and when you return to the tab during a session. Google may ask you to sign in again after a reload or when a token expires.
 
-All five courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. The local storage key and Drive filename prefix retain their original names for compatibility.
+All six courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. The local storage key and Drive filename prefix retain their original names for compatibility.
 
 The app uses [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and only the [Drive app data folder](https://developers.google.com/workspace/drive/api/guides/appdata) scope. It stores a separate progress file per browser. The most recently updated attempt and bookmark decisions win. Previously earned completions are retained. The access token lives in memory. Signing out ends sync for this tab and keeps local work. Use a separate browser profile for each person. Remove the connection in your Google account settings to revoke access.
 
@@ -183,7 +230,8 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 * `npm run test:interviews` completes 88 DSA lessons offline, plays every trace, runs 264 Python cases and checks edits, reset, search, review, the concept map and the playground.
 * `npm run test:language` completes all 128 language lessons offline and checks seven labs, bookmarks, practice, progress and the concept map.
 * `npm run test:os` walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
-* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all five courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+* `npm run test:arch` completes all 160 Computer Architecture lessons offline, checks the pixel preview, resumes a partial eight-step challenge, then exercises all eleven labs and the course map.
+* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all six courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 
