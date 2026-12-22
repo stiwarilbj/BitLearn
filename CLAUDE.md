@@ -9,4 +9,5 @@ A static React and TypeScript site with interactive computer science courses. Re
 - Code style: no semicolons, single quotes, lines up to 105 characters.
 - The live site publishes from `main`.
 - Commit your work every time you finish a change, including changes to a pull request. Before you end a turn, run `git status` and commit anything of yours that is left. Never commit secrets or build output.
-- For every change, add a file to `docs/changes/` in the same commit and list it in [docs/changes/README.md](docs/changes/README.md). When the owner’s computer is connected, also copy the new files to the BitLearn documentation folder there.
+- For every change, add a file to `docs/changes/` in the same commit and list it in [docs/changes/README.md](docs/changes/README.md). Update [docs/Progress.md](docs/Progress.md) too.
+- When the owner’s computer is connected, copy `Progress.md` and `changes/` to the “BitLearn Documentation” folder in its Downloads. If it isn’t connected, say that the local copy still needs updating.

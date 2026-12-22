@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-22 | [Progress tracker](2026-12-22-progress-tracker.md) | One page that shows where each course stands and what is left |
 | 2026-12-22 | [Explanations in Large Language Models](2026-12-22-language-model-explanations.md) | 407 pages of text and figures, so 61% of the course now teaches |
 | 2026-12-22 | [New questions in every course](2026-12-22-new-questions.md) | Eight interactive formats, and 424 new opening questions in the other six courses |
 | 2026-12-22 | [Player, saved progress, tests and docs](2026-12-22-player-tests-and-docs.md) | What had to change underneath, and how it was tested |
@@ -15,5 +16,6 @@ Write one for every change, in the same commit as the change itself.
 1. Name the file `YYYY-MM-DD-short-topic.md`.
 2. Cover these points, and skip any that don’t apply: what changed, why, where it is, how it was checked, and what is still open.
 3. Add a row at the top of the table above.
+4. Update [Progress.md](../Progress.md): the date, the log, and the course table or to-do list if they changed.
 
 A small fix needs only a few lines. Write for someone who wasn’t there.

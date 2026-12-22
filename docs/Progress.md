@@ -1,0 +1,37 @@
+# BitLearn progress
+
+Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
+
+**Last updated:** 2026-12-22
+
+## Courses
+
+| Course | Lessons | Explanation pages | New opening questions |
+| --- | --- | --- | --- |
+| Machine Learning | 88 | Not yet | 56 |
+| Distributed Systems | 96 | Not yet | 57 |
+| DSA to Pass Interviews | 88 | Not yet | 55 |
+| Large Language Models | 128 | **Done**, 407 pages, 61% of screens | 109 |
+| Operating Systems | 144 | Not yet | 86 |
+| Computer Architecture | 160 | Not yet | 100 |
+| CS Concepts for Technical Interviews | 112 | Not yet | 70 |
+
+“Not yet” means the lessons with a new opening question have a short primer, and the course has no full explanation pages.
+
+## Still to do
+
+- [ ] Write explanation pages for the other six courses, aiming for 50 to 70% of each
+- [ ] Check the Large Language Models text against the research papers listed in the README
+- [ ] Test in Safari and on a real phone
+
+## Log
+
+Newest first.
+
+### 2026-12-22
+
+- **Progress tracker.** Added this file. [Details](changes/2026-12-22-progress-tracker.md)
+- **Change log.** Started a file for every change, and merged all the work so far into `main`, which published the live site.
+- **Large Language Models.** Wrote 407 explanation pages with pictures and live figures, tied each question to the text and added a glossary of 145 terms. [Details](changes/2026-12-22-language-model-explanations.md)
+- **All other courses.** Built eight interactive question formats and used them for 424 new opening questions. [Details](changes/2026-12-22-new-questions.md)
+- **Under the hood.** Lessons can mix pages and questions, your place in the text is saved and synced, and tests cover the new flow. [Details](changes/2026-12-22-player-tests-and-docs.md)

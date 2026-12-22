@@ -384,6 +384,7 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 
 | What you need | Where to look |
 | --- | --- |
+| Where each course stands and what is left | [Progress](docs/Progress.md) |
 | What changed, and why | [Change log](docs/changes/README.md) |
 | How to write explanations and questions | [Lesson guide](docs/lesson-guide.md) |
 | BitLearn overview and the seven released courses | [Project overview](#bitlearn--parts-17) |
