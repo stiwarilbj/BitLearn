@@ -37,6 +37,6 @@ export const interviews: Interview[] = [
     ...l,
     id: 185 + i,
     unit: Math.floor(i / 8),
-    minutes: i >= 80 ? 9 : [4, 5, 5, 5, 6, 6, 7, 9][i % 8],
+    minutes: i >= 80 ? 11 : [6, 7, 7, 7, 8, 8, 9, 11][i % 8],
     task: [l.action.goal, 'interview', l.action.answer, l.action.reason],
   }))
