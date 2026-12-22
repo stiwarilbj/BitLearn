@@ -1,0 +1,420 @@
+import type { ReactNode } from 'react'
+import { ArrowDown, ArrowRight, Bot, Search, UserRound } from 'lucide-react'
+import type { Art } from './model'
+
+const palette = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee']
+const paint = (i: number) => palette[i % palette.length]
+const ink = '#15171b'
+const machines = /^(model|assistant|bot|judge|encoder|decoder|retriever|agent|draft|target)/i
+// Break a long label into two balanced lines.
+function wrap(s: string, limit = 13) {
+  const words = s.split(' ')
+  if (s.length <= limit || words.length < 2) return [s]
+  let best = [s]
+  for (let i = 1; i < words.length; i++) {
+    const pair = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
+    if (best.length === 1 || Math.max(...pair.map((p) => p.length)) < Math.max(...best.map((p) => p.length)))
+      best = pair
+  }
+  return best
+}
+const Lines = ({ x, y, s, limit }: { x: number; y: number; s: string; limit?: number }) => {
+  const rows = wrap(s, limit)
+  return (
+    <text x={x} y={y - (rows.length - 1) * 11 + 6} textAnchor="middle">
+      {rows.map((r, i) => (
+        <tspan key={i} x={x} dy={i ? 22 : 0}>
+          {r}
+        </tspan>
+      ))}
+    </text>
+  )
+}
+const Drawing = ({ box, label, children }: { box: string; label: string; children: ReactNode }) => (
+  <svg className="rd-svg" viewBox={box} role="img" aria-label={label}>
+    {children}
+  </svg>
+)
+
+function Balance({ left, right, tilt }: { left: string; right: string; tilt: number }) {
+  const drop = tilt * 9
+  const pan = (x: number, y: number, s: string, i: number) => (
+    <g>
+      <path d={`M${x} ${y}L${x - 62} ${y + 74}M${x} ${y}L${x + 62} ${y + 74}`} stroke="var(--ink)" strokeWidth="3" />
+      <rect x={x - 84} y={y + 20} width="168" height="56" rx="12" fill={paint(i)} stroke={ink} strokeWidth="3" />
+      <Lines x={x} y={y + 48} s={s} />
+      <path d={`M${x - 88} ${y + 78}h176q-20 26 -88 26t-88 -26Z`} fill="#dfe5ee" stroke={ink} strokeWidth="3" />
+    </g>
+  )
+  return (
+    <Drawing box="0 0 560 262" label={left + ' balanced against ' + right}>
+      <path d="M280 48V236M220 240H340" stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
+      <path d={`M120 ${52 - drop}L440 ${52 + drop}`} stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
+      <circle cx="280" cy="52" r="13" fill={paint(0)} stroke={ink} strokeWidth="3" />
+      {pan(120, 52 - drop, left, 1)}
+      {pan(440, 52 + drop, right, 3)}
+    </Drawing>
+  )
+}
+
+function Loop({ steps }: { steps: string[] }) {
+  const n = steps.length
+  const spot = (i: number) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * i) / n
+    return [300 + 192 * Math.cos(a), 150 + 104 * Math.sin(a)]
+  }
+  return (
+    <Drawing box="0 0 600 306" label={'A cycle: ' + steps.join(', then ')}>
+      <ellipse cx="300" cy="150" rx="192" ry="104" fill="none" stroke="var(--line)" strokeWidth="9" />
+      {steps.map((_, i) => {
+        const a = -Math.PI / 2 + (2 * Math.PI * (i + 0.5)) / n
+        const x = 300 + 192 * Math.cos(a),
+          y = 150 + 104 * Math.sin(a)
+        const turn = (Math.atan2(104 * Math.cos(a), -192 * Math.sin(a)) * 180) / Math.PI
+        return (
+          <path
+            key={i}
+            d="M-9 -10L10 0L-9 10Z"
+            fill="var(--ink)"
+            transform={`translate(${x} ${y}) rotate(${turn})`}
+          />
+        )
+      })}
+      {steps.map((s, i) => {
+        const [x, y] = spot(i)
+        return (
+          <g key={i}>
+            <rect
+              x={x - 85}
+              y={y - 31}
+              width="170"
+              height="62"
+              rx="16"
+              fill={paint(i)}
+              stroke={ink}
+              strokeWidth="3"
+            />
+            <Lines x={x} y={y} s={s} />
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
+function Arcs({ words, from, to }: { words: string[]; from: number; to: number[] }) {
+  const widths = words.map((w) => Math.max(44, w.length * 12.5 + 24))
+  const total = widths.reduce((s, w) => s + w + 10, -10)
+  const width = Math.max(560, total + 20)
+  let x = (width - total) / 2
+  const centers = widths.map((w) => {
+    const c = x + w / 2
+    x += w + 10
+    return c
+  })
+  return (
+    <Drawing
+      box={`0 0 ${width} 172`}
+      label={words[from] + ' connects to ' + to.map((i) => words[i]).join(' and ')}
+    >
+      {to.map((i, k) => {
+        const a = centers[from],
+          b = centers[i]
+        const h = 104 - Math.min(92, 28 + Math.abs(a - b) * 0.24)
+        return (
+          <path
+            key={i}
+            d={`M${a} 110C${a} ${h - 18},${b} ${h - 18},${b} 104`}
+            fill="none"
+            stroke={paint(k + 1)}
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+        )
+      })}
+      {words.map((w, i) => (
+        <g key={i}>
+          <rect
+            x={centers[i] - widths[i] / 2}
+            y="108"
+            width={widths[i]}
+            height="46"
+            rx="12"
+            fill={i === from ? '#ffcf4a' : to.includes(i) ? paint(to.indexOf(i) + 1) : 'var(--shade)'}
+            stroke={i === from || to.includes(i) ? ink : 'var(--line)'}
+            strokeWidth="3"
+          />
+          <text
+            x={centers[i]}
+            y="138"
+            textAnchor="middle"
+            className={i === from || to.includes(i) ? '' : 'plain'}
+          >
+            {w}
+          </text>
+        </g>
+      ))}
+    </Drawing>
+  )
+}
+
+function Stack({ layers, hot }: { layers: string[]; hot: number }) {
+  const h = 44
+  return (
+    <Drawing
+      box={`0 0 560 ${layers.length * h + 52}`}
+      label={'Layers from top to bottom: ' + layers.join(', ')}
+    >
+      {layers.map((s, k) => {
+        const i = layers.length - 1 - k,
+          y = i * h + 8,
+          on = hot < 0 || hot === i
+        return (
+          <g key={i} opacity={on ? 1 : 0.62}>
+            <path
+              d={`M96 ${y + 16}L136 ${y}H464L424 ${y + 16}Z`}
+              fill="#fff"
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            <path
+              d={`M96 ${y + 16}H424V${y + 48}H96ZM424 ${y + 16}L464 ${y}V${y + 32}L424 ${y + 48}Z`}
+              fill={paint(i)}
+              stroke={ink}
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            <text x="260" y={y + 39} textAnchor="middle">
+              {layers[i]}
+            </text>
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
+function Plot({ dots, arrows }: { dots: string[][]; arrows: string[][] }) {
+  const at = (i: string) => {
+    const d = dots.find((p) => p[0] === i)!
+    return [60 + +d[1] * 44, 236 - +d[2] * 21]
+  }
+  return (
+    <Drawing box="0 0 560 262" label={'A map of ' + dots.map((d) => d[0]).join(', ')}>
+      <rect x="22" y="8" width="516" height="244" rx="18" fill="var(--shade)" />
+      {[1, 2, 3, 4, 5].map((i) => (
+        <path
+          key={i}
+          d={`M${22 + i * 86} 8v244M22 ${8 + i * 41}h516`}
+          stroke="var(--grid)"
+          strokeWidth="1.5"
+        />
+      ))}
+      {arrows.map(([a, b], i) => {
+        const [x, y] = at(a),
+          [u, v] = at(b)
+        const d = Math.hypot(u - x, v - y),
+          ex = u - ((u - x) / d) * 16,
+          ey = v - ((v - y) / d) * 16
+        return (
+          <g key={i} stroke="var(--ink)" fill="var(--ink)">
+            <path d={`M${x} ${y}L${ex} ${ey}`} strokeWidth="3.5" strokeDasharray="7 6" fill="none" />
+            <path
+              d="M-12 -7L2 0L-12 7Z"
+              transform={`translate(${ex} ${ey}) rotate(${(Math.atan2(v - y, u - x) * 180) / Math.PI})`}
+            />
+          </g>
+        )
+      })}
+      {dots.map(([s], i) => {
+        const [x, y] = at(s)
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r="11" fill={paint(i)} stroke={ink} strokeWidth="3" />
+            <text x={x} y={y - 19} textAnchor="middle" className="plain">
+              {s}
+            </text>
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
+// Five strokes make a bundle, as they would on paper.
+function Marks({ n }: { n: number }) {
+  return (
+    <svg viewBox={`0 0 ${Math.max(1, Math.ceil(n / 5)) * 58} 34`} className="rd-marks" aria-hidden>
+      {Array.from({ length: n }, (_, i) => {
+        const x = Math.floor(i / 5) * 58 + 8
+        return (
+          <path
+            key={i}
+            d={i % 5 === 4 ? `M${x - 5} 27L${x + 38} 7` : `M${x + (i % 5) * 10} 4L${x + (i % 5) * 10 + 1} 30`}
+            stroke="#2466c9"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        )
+      })}
+    </svg>
+  )
+}
+
+export function Illustration({ a }: { a: Art }) {
+  switch (a.art) {
+    case 'talk':
+      return (
+        <div className="rd-talk">
+          {a.lines.map(([who, text], i) => {
+            const bot = machines.test(who)
+            return (
+              <div key={i} className={bot ? 'bot' : ''}>
+                <span style={{ background: bot ? '#7fe5b4' : paint(i) }}>{bot ? <Bot /> : <UserRound />}</span>
+                <p>
+                  <small>{who}</small>
+                  {text}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+      )
+    case 'chips':
+      return (
+        <div className="rd-chips">
+          {a.words.map((w, i) => (
+            <span
+              key={i}
+              className={w === '?' ? 'blank' : a.hot.includes(i) ? 'hot' : ''}
+              style={{
+                transform: `rotate(${((i * 37) % 9) - 4}deg) translateY(${((i * 23) % 17) - 8}px)`,
+                background: w === '?' ? undefined : a.hot.length && !a.hot.includes(i) ? undefined : paint(i),
+              }}
+            >
+              {w}
+              {a.hot.length > 0 && a.hot[0] === i && <Search aria-hidden />}
+            </span>
+          ))}
+        </div>
+      )
+    case 'machine':
+      return (
+        <div className="rd-machine">
+          <div>
+            {a.input.map((s, i) => (
+              <span key={i} style={{ background: paint(i) }}>
+                {s}
+              </span>
+            ))}
+          </div>
+          <ArrowRight aria-hidden />
+          <strong>
+            <i />
+            <i />
+            {a.name}
+          </strong>
+          <ArrowRight aria-hidden />
+          <div>
+            {a.output.map((s, i) => (
+              <span key={i} style={{ background: paint(i + 2) }}>
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      )
+    case 'versus':
+      return (
+        <div className="rd-versus">
+          {a.sides.map((s, i) => (
+            <div key={i}>
+              <b style={{ background: paint(i ? 2 : 1) }}>{s.head}</b>
+              {s.items.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      )
+    case 'steps':
+      return (
+        <ol className="rd-steps">
+          {a.steps.map((s, i) => (
+            <li key={i}>
+              <b style={{ background: paint(i) }}>{i + 1}</b>
+              <span>{s}</span>
+              {i < a.steps.length - 1 && <ArrowDown aria-hidden />}
+            </li>
+          ))}
+        </ol>
+      )
+    case 'formula':
+      return (
+        <div className="rd-formula">
+          {a.parts.map(([s, label], i) =>
+            label ? (
+              <span key={i}>
+                <b style={{ background: paint(i) }}>{s}</b>
+                <small>{label}</small>
+              </span>
+            ) : (
+              <i key={i}>{s}</i>
+            ),
+          )}
+        </div>
+      )
+    case 'note':
+      return (
+        <div className="rd-note">
+          <strong>{a.head}</strong>
+          {a.rows.map(([s, n], i) => (
+            <div key={i}>
+              <span>{s}</span>
+              <Marks n={+n} />
+              <b>{n}</b>
+            </div>
+          ))}
+        </div>
+      )
+    case 'shelf':
+      return (
+        <div className="rd-shelf">
+          {a.items.map(([s, n], i) => (
+            <div key={i}>
+              <div aria-hidden>
+                {Array.from({ length: +n }, (_, j) => (
+                  <i
+                    key={j}
+                    style={{ background: paint(i * 2 + j), height: 52 + ((i * 13 + j * 29) % 37) + 'px' }}
+                  />
+                ))}
+              </div>
+              <span>{s}</span>
+            </div>
+          ))}
+        </div>
+      )
+    case 'box':
+      return (
+        <div className="rd-box">
+          {a.lines.map((l, i) => (
+            <p key={i} className={l.startsWith('>') ? 'typed' : l.startsWith('#') ? 'aside' : ''}>
+              {l.replace(/^[>#]\s*/, '')}
+            </p>
+          ))}
+        </div>
+      )
+    case 'balance':
+      return <Balance {...a} />
+    case 'loop':
+      return <Loop {...a} />
+    case 'arcs':
+      return <Arcs {...a} />
+    case 'stack':
+      return <Stack {...a} />
+    case 'map':
+      return <Plot {...a} />
+  }
+}

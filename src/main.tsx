@@ -2,7 +2,7 @@ import { conceptLabs } from './concepts/course'
 import { archLabs } from './arch/course'
 import { osLabs } from './os/course'
 import { labMenu } from './llm/course'
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BookOpen, Box, FlaskConical, Layers, Pencil } from 'lucide-react'
 import '@fontsource-variable/figtree'
@@ -24,10 +24,11 @@ import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
 import { Account } from './Account'
 import { Learn, Courses, Practice } from './Library'
-import { Player } from './Player'
 import { Labs, ConceptMap } from './Labs'
 import { Studio } from './Studio'
 import { type Progress, type Attempt, merge, storageKey, read } from './progress'
+// Explanation text loads with the first lesson, not with the home page.
+const Player = lazy(() => import('./Player').then((m) => ({ default: m.Player })))
 const navigation = [
   ['Learn', BookOpen],
   ['Courses', Layers],
@@ -106,8 +107,16 @@ function App() {
     }))
   }
   function begin(id: number, practice = false) {
-    if ((p.work[id]?.passed && p.work[id].step === 1) || practice)
-      save(id, { answer: undefined, passed: false, step: 0, help: false })
+    const work = p.work[id]
+    if ((work?.passed && work.step === 1 && work.page === undefined) || practice)
+      save(id, {
+        answer: undefined,
+        draft: undefined,
+        page: undefined,
+        passed: false,
+        step: 0,
+        help: false,
+      })
     else save(id, {})
     remember(id)
     location.hash = 'lesson/' + id + (practice ? '/practice' : '')
@@ -161,6 +170,7 @@ function App() {
         </div>
       </header>
       {lesson ? (
+        <Suspense fallback={<main className="player" aria-busy="true" />}>
         <Player
           key={lesson.id}
           lesson={lesson}
@@ -182,6 +192,7 @@ function App() {
             }))
           }
         />
+        </Suspense>
       ) : (
         <main>
           {page === 'courses' ? (

@@ -625,7 +625,12 @@ progress::-moz-progress-bar {
   min-width: 11.3em;
   padding: 0.55em 1.25em;
 }
-.checkbar button:first-child svg {
+.checkbar .steps {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+.checkbar .steps button svg {
   width: 1.7em;
   height: auto;
   stroke-width: 1.65;

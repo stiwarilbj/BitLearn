@@ -1,7 +1,7 @@
 import { VisualDemo, LabLink } from './llm/Visual'
 import { advice, showKey } from './llm/model'
 import { useState, useEffect, useRef } from 'react'
-import { Bookmark, CheckCircle2, Lightbulb, X, ArrowRight } from 'lucide-react'
+import { Bookmark, CheckCircle2, Lightbulb, X, ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Lesson } from './course'
 import type { Attempt } from './progress'
 import { ModelView } from './Plot'
@@ -27,6 +27,12 @@ import {
 import { RelatedLab } from './SystemLabs'
 import { Trace, SystemExperiment } from './Systems'
 import { coach, describe } from './drills'
+import { answerText, complete, correct as solved, nudge } from './play/model'
+import { openers } from './play/openers'
+import { PlayBoard } from './play/Play'
+import { taught } from './llm/pages'
+import { Prose, Reading } from './read/Read'
+import { position, screens } from './read/screens'
 export function Player({
   lesson,
   w,
@@ -48,20 +54,36 @@ export function Player({
 }) {
   const { id, prompt, title, task, choices, why, hint } = lesson
   const [status, say] = useState<'idle' | 'hint' | 'retry' | 'explain'>('idle')
-  const second = w.step === 1
+  const lessonPages = taught[id]
+  const list = screens(lessonPages, practice)
+  const paged = !!lessonPages && !practice
+  const at = position(list, practice ? { ...w, page: undefined } : w)
+  const screen = list[at]
+  const reading = 'page' in screen
+  const second = 'ask' in screen && screen.ask === 1
+  const play = second ? lessonPages?.two : (lessonPages?.one ?? openers[id])
   const visual = isVisual(lesson)
   const interview = isInterview(lesson)
   const system = isSystem(lesson)
-  const lab = second && !task[1].includes('|')
+  const lab = second && !play && !task[1].includes('|')
   const pos = id === 1 ? 0 : (id * 7 + Math.floor(id / 3)) % choices.length
   const options = second
     ? task[1].split('|')
     : [...choices.slice(choices.length - pos), ...choices.slice(0, choices.length - pos)]
   const correct = second ? task[2] : String(pos)
-  const ok = !!w.passed
-  const result = second ? task[3] : why
-  const answer = w.answer ?? ''
-  const feedback = second
+  // Stepping back shows the first question solved.
+  const earlier = !second && w.step === 1
+  const ok = !reading && (earlier || !!w.passed)
+  const ask = play?.ask ?? (second ? task[0] : prompt)
+  const result = play?.why ?? (second ? task[3] : why)
+  const answer = earlier ? correct : (w.answer ?? '')
+  const draft = earlier ? undefined : w.draft
+  const claim = lessonPages?.claims[second ? 1 : 0]
+  const feedback = play
+    ? status === 'retry'
+      ? nudge(play, draft)
+      : (play.hint ?? (second ? 'Look back at the explanation before this question.' : hint))
+    : second
     ? lab
       ? answer === correct
         ? 'This setting meets the goal. Check your answer to see why.'
@@ -87,22 +109,29 @@ export function Player({
   }
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [id, second])
+    say('idle')
+  }, [id, at])
   const notice = useRef<HTMLElement>(null)
   useEffect(() => {
     notice.current?.scrollIntoView({ block: 'nearest' })
   }, [status, ok])
   function submit() {
-    if (ok) {
-      if (second) {
+    if (reading || ok) {
+      if (at === list.length - 1) {
+        // Without a saved page, opening a finished lesson starts it again.
+        if (w.page !== undefined) save({ page: undefined })
         advance()
         return
       }
-      save({ step: 1, passed: false, answer: undefined })
-      say('idle')
+      const page = paged ? { page: at + 1 } : {}
+      save(
+        !reading && !second && !earlier
+          ? { step: 1, passed: false, answer: undefined, draft: undefined, ...page }
+          : page,
+      )
       return
     }
-    if (answer !== correct) {
+    if (play ? !solved(play, draft) : answer !== correct) {
       save({ help: true })
       say('retry')
       return
@@ -115,6 +144,7 @@ export function Player({
     )
     say('idle')
   }
+  const ready = reading || ok || (play ? complete(play, draft) : !!answer)
   const showHelp = () => {
     save({ help: true })
     say(status === 'hint' || status === 'retry' ? 'explain' : 'hint')
@@ -125,7 +155,11 @@ export function Player({
         <button aria-label="Exit lesson" onClick={exit}>
           <X />
         </button>
-        <progress aria-label="Lesson progress" value={ok && second ? 3 : second ? 2 : 1} max="3" />
+        <progress
+          aria-label="Lesson progress"
+          value={paged ? at + 1 : ok && second ? 3 : second ? 2 : 1}
+          max={paged ? list.length : 3}
+        />
         <button
           onClick={star}
           aria-label={starred ? 'Remove bookmark' : 'Bookmark lesson'}
@@ -136,17 +170,40 @@ export function Player({
         <ThemeSwitch />
       </div>
       <div
+        key={at}
         className={
-          visual
-            ? 'question dsquestion lm-question'
-            : system || interview
-              ? 'question dsquestion'
-              : 'question'
+          reading
+            ? 'question reading'
+            : visual
+              ? 'question dsquestion lm-question'
+              : system || interview
+                ? 'question dsquestion'
+                : 'question'
         }
       >
+        {reading ? (
+          <Reading page={screen.page} />
+        ) : (
+          <>
         <h1>{title}</h1>
-        <p>{second ? task[0] : prompt}</p>
-        {!second &&
+        {play?.idea && (
+          <div className="primer">
+            <Prose text={play.idea} />
+          </div>
+        )}
+        {practice && lessonPages && !second && (
+          <details className="recap reread">
+            <summary>Reread the explanation</summary>
+            {[...lessonPages.before, ...lessonPages.between].map((p) => (
+              <section key={p.title}>
+                <h2>{p.title}</h2>
+                <Prose text={p.text} />
+              </section>
+            ))}
+          </details>
+        )}
+        <p>{ask}</p>
+        {!second && (!play || play.look) &&
           (visual ? (
             <VisualDemo d={lesson.demo} key="explore" />
           ) : interview ? (
@@ -156,7 +213,18 @@ export function Player({
           ) : (
             <Example lesson={lesson} selected={options[Number(w.answer)]} />
           ))}
-        {second && visual ? (
+        {play ? (
+          <PlayBoard
+            key={second ? 'two' : 'one'}
+            d={play}
+            draft={draft}
+            locked={ok}
+            change={(draft) => {
+              say('idle')
+              save({ draft })
+            }}
+          />
+        ) : second && visual ? (
           <VisualDemo key="apply" d={lesson.demo} choose={choose} answer={answer} locked={ok} />
         ) : second && interview ? (
           <InterviewTask action={lesson.action} value={answer} locked={ok} choose={choose} />
@@ -228,7 +296,7 @@ export function Player({
               <>
                 {!ok && (
                   <div>
-                    {lab
+                    {play ? answerText(play) : lab
                       ? visual
                         ? showKey(lesson.demo)
                         : interview
@@ -244,13 +312,18 @@ export function Player({
                   </div>
                 )}
                 {result}
+                {ok && claim && (
+                  <p className="proves">
+                    <b>What this shows</b> {claim}
+                  </p>
+                )}
               </>
             ) : (
               feedback
             )}
             {second && ok && isConcept(lesson) && <Followup lesson={lesson} />}
             {(ok || status === 'explain') && (
-              <Tutor key={w.step} question={second ? task[0] : prompt} why={result} />
+              <Tutor key={w.step} question={ask} why={result} />
             )}
           </aside>
         )}
@@ -260,26 +333,35 @@ export function Player({
         {isLanguage(lesson) && <LabLink unit={lesson.unit} />}
         {interview && <Explore lesson={lesson} />}
         {second && ok && system && <RelatedLab id={id} />}
+          </>
+        )}
       </div>
       <footer className="checkbar">
         <div>
-          {ok ? (
-            <button onClick={exit}>Back to course</button>
-          ) : (
-            <button onClick={showHelp}>
-              <Lightbulb fill="#ffcf21" />
-              {status === 'retry' || status === 'hint' ? 'Show why' : 'Hint'}
-            </button>
-          )}
-          <button className="pill" disabled={!ok && !answer} onClick={submit}>
-            {ok
-              ? second
+          <div className="steps">
+            {paged && at > 0 && (
+              <button aria-label="Previous page" onClick={() => save({ page: at - 1 })}>
+                <ArrowLeft />
+              </button>
+            )}
+            {reading || ok ? (
+              (at === 0 || ok) && <button onClick={exit}>Back to course</button>
+            ) : (
+              <button onClick={showHelp}>
+                <Lightbulb fill="#ffcf21" />
+                {status === 'retry' || status === 'hint' ? 'Show why' : 'Hint'}
+              </button>
+            )}
+          </div>
+          <button className="pill" disabled={!ready} onClick={submit}>
+            {reading || ok
+              ? at === list.length - 1
                 ? practice || isLast(id)
                   ? 'Finish'
                   : 'Next lesson'
                 : 'Continue'
               : 'Check answer'}
-            {ok && <ArrowRight />}
+            {(reading || ok) && <ArrowRight />}
           </button>
         </div>
       </footer>

@@ -7,6 +7,10 @@ export type Attempt = {
   passed?: boolean
   finished?: number
   interval?: number
+  // The open screen in a lesson with explanation pages, and an unfinished answer to a
+  // question format from src/play. Older versions of the app ignore both.
+  page?: number
+  draft?: string
 }
 export type Progress = {
   v: 1
@@ -29,7 +33,7 @@ export function validate(data: unknown): Progress {
     const id = Number(key)
     if (!validId(id) || key !== String(id) || !record(w) || ![0, 1].includes(w.step) || !timestamp(w.at))
       invalid()
-    const { at, step, answer, help, passed, finished, interval } = w
+    const { at, step, answer, help, passed, finished, interval, page, draft } = w
     const lesson = lessons[id - 1]
     if (
       answer !== undefined &&
@@ -60,6 +64,9 @@ export function validate(data: unknown): Progress {
       invalid()
     if ([passed, help].some((x) => x !== undefined && typeof x !== 'boolean')) invalid()
     clean.work[id] = { step, at, answer, help, passed, finished, interval }
+    // These only restore a place in a lesson, so a bad value is dropped, not fatal.
+    if (Number.isInteger(page) && page! >= 0 && page! < 30) clean.work[id].page = page
+    if (typeof draft === 'string' && /^[\d_.-]{1,40}$/.test(draft)) clean.work[id].draft = draft
   }
   for (const [key, t] of Object.entries(v.stars)) {
     if (!validId(+key) || key !== String(+key) || !Number.isSafeInteger(t)) invalid()
