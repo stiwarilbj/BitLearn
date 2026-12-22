@@ -87,7 +87,7 @@ A reward model is a stand-in. It captures what reviewers *tended* to like, not w
         'The length trap',
         `Here is a common case. Reviewers slightly prefer longer answers, since they look thorough. The reward model picks up on this. Then the model being trained discovers that padding pays.
 
-Add empty sentences below. The points go up and the number of useful facts stays at one. This is called [[reward hacking]].`,
+Add some empty sentences. The points go up and the number of useful facts stays at one. This is called [[reward hacking]].`,
         tune('Extra sentences', 6, 0, (x) => bars('Points|Useful facts', [2 + 2 * x, 1], '1 useful sentence and ' + x + ' empty ones', '', 14)),
       ),
     ],

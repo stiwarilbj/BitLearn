@@ -87,11 +87,16 @@ function SortBoard({ d, draft, set, locked }: Props<Sort>) {
   )
 }
 
+// One token, two tokens.
+const amount = (n: number, unit: string) => {
+  const v = +n.toFixed(3)
+  return v + (v === 1 && unit.startsWith(' ') ? unit.replace(/(\w{2,})s$/, '$1') : unit)
+}
 function PlaceBoard({ d, draft, set, locked }: Props<Place>) {
   const middle = d.min + Math.round((d.max - d.min) / 2 / d.step) * d.step
   const value = draft ? +draft : middle
   const at = ((value - d.min) / (d.max - d.min)) * 100
-  const show = (n: number) => +n.toFixed(3) + d.unit
+  const show = (n: number) => amount(n, d.unit)
   return (
     <div className="play-line">
       <output style={{ left: at + '%' }} className={draft ? '' : 'unset'}>
@@ -340,7 +345,7 @@ function SketchBoard({ d, draft, set, locked }: Props<Sketch>) {
 
 function BuildBoard({ d, draft, set, locked }: Props<Build>) {
   const now = total(d, draft)
-  const show = (n: number) => +n.toFixed(3) + d.unit
+  const show = (n: number) => amount(n, d.unit)
   const peak = Math.max(
     d.goal,
     d.values.reduce((s, v) => s + Math.max(0, v), 0),
@@ -442,7 +447,7 @@ export function PlayBoard({
   const value = draft || (locked ? solution(d) : blank(d))
   const shared = { draft: value, set: (s: string) => change(s), locked }
   return (
-    <section className="play" data-kind={d.kind}>
+    <section className={locked ? 'play done' : 'play'} data-kind={d.kind}>
       {d.kind === 'sort' && <SortBoard d={d} {...shared} />}
       {d.kind === 'place' && <PlaceBoard d={d} {...shared} />}
       {d.kind === 'match' && <MatchBoard d={d} {...shared} />}

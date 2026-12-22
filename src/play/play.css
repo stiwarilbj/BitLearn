@@ -7,7 +7,7 @@
   letter-spacing: normal;
   text-align: center;
 }
-.play button:disabled {
+.play button:where(:disabled) {
   color: inherit;
 }
 .play-card {
@@ -199,6 +199,9 @@
 .play-spot.lines button[aria-pressed='true'] {
   background: #ffa593;
   color: #111;
+}
+.play.done .play-spot button[aria-pressed='true'] {
+  background: #7fe5b4;
 }
 .play-spot.lines i {
   font-style: normal;

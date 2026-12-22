@@ -230,7 +230,7 @@ Put the most important material near the beginning or the end. Repeat the questi
       'Moving one fact while everything else stays the same shows where the model is weakest.',
     ],
     sketch(
-      'You hide one fact at different places in a long prompt. Sketch how often a model like the one above finds it: nearly always at the start, about half the time in the middle.',
+      'You hide one fact at different places in a long prompt. Sketch how often the model you just saw finds it: nearly always at the start, about half the time in the middle.',
       'Start|A quarter in|Middle|Three quarters|End',
       '97579',
       ['Where the fact is', 'How often it is used'],

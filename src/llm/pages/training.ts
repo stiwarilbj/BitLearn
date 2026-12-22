@@ -145,7 +145,7 @@ Common sense says to raise water and lower the other two. The math agrees, and i
         'Read the arrows',
         `These differences are called [[gradients|gradient]]. The sign gives the direction. Training moves *against* the gradient, so a negative value means "raise this score" and a positive one means "lower it".
 
-Change the right answer below. The correct word always gets the only negative number, and the bigger the mistake, the harder the push. A word that already had 99% would hardly be touched.`,
+Change the right answer and watch. The correct word always gets the only negative number, and the bigger the mistake, the harder the push. A word that already had 99% would hardly be touched.`,
         swap('Answer: tea|Answer: juice|Answer: water', 2, (i) =>
           bars('tea|juice|water', [0.5, 0.3, 0.2].map((p, j) => p - Number(i === j)), 'Chance minus target. The three always add up to 0', '', 1),
         ),
@@ -196,7 +196,7 @@ If a weight affects the loss by two routes, you add the two results. Slide the s
         `The naive approach would be to nudge each weight in turn and see what happens. With a billion weights, you'd run the model a billion times to take one step.
 
 Backpropagation gets every weight's share of the blame in a single backward sweep that costs only a few times as much as a forward one. It is not an exaggeration to say that modern AI rests on that saving.`,
-        bars('Nudge each weight|Backpropagation', [1000, 3], 'Relative cost for a model with just 1,000 weights', '×'),
+        bars('Nudge each weight|One sweep back', [1000, 3], 'Relative cost for a model with just 1,000 weights', '×'),
       ),
     ],
     [],

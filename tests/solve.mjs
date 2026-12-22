@@ -21,7 +21,7 @@ export async function solve(page, d) {
     }
   if (d.kind === 'spot') for (const i of key) await board.locator('.play-spot button').nth(+i).click()
   if (d.kind === 'fill')
-    for (const i of digits(key.length)) await card(board.locator('.play-tray'), d.tiles[i]).first().click()
+    for (const i of digits(key.length)) await card(board.locator('.play-tray'), d.tiles[i]).and(board.locator(':enabled')).first().click()
   if (d.kind === 'sketch')
     for (const [i, level] of d.target.slice(1).entries()) {
       await board.locator('.play-levels input').nth(i).fill(level ? '0' : '9')

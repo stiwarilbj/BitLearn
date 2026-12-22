@@ -93,7 +93,7 @@ It also helps to stamp each chunk with where it came from: the title, the sectio
         `A customer types *How do I get my money back?* Your help page is titled *Refund policy*. The two share no words at all, and a simple word search would miss it.
 
 [[Dense retrieval]] turns both into vectors using a model that was trained to place similar meanings close together. The search then looks for the nearest neighbors.`,
-        map('money back?:3:7|Refund policy:4.4:8|Shipping times:7.6:4|Our history:9:1.4'),
+        map('money back?:2.6:5.4|Refund policy:4.4:8|Shipping times:7.6:4|Our history:9:1.4'),
       ),
       page(
         'Closest direction wins',

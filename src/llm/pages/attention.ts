@@ -242,7 +242,7 @@ If you ever see a training run suddenly report a loss of NaN, an unprotected exp
     [
       page(
         'Take a bit of each',
-        `You have the shares. Now for the pay-off. Each word you looked at hands over its value, scaled by its share, and you add everything up. If you give 75% to one word and 25% to another, you get a blend that is three parts the first and one part the second.
+        `You have the shares. Now for the payoff. Each word you looked at hands over its value, scaled by its share, and you add everything up. If you give 75% to one word and 25% to another, you get a blend that is three parts the first and one part the second.
 
 That blend is the output of attention for this word.`,
         formula('0.75 × 2:from the first|+|0.25 × 10:from the second|=|4:the blend'),

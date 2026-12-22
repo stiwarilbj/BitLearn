@@ -16,7 +16,7 @@ When something breaks, it is tempting to look at the most complicated part first
         'Print it, don’t assume it',
         `The prompt in your code and the prompt that reaches the model aren't always the same. Templates get added, sometimes twice. A library update might swap the tokenizer.
 
-Compare the three versions below. They all contain the same user message, and the model sees three different things. You would never notice by looking at the chat window.`,
+Compare the three versions above. They all contain the same user message, and the model sees three different things. You would never notice by looking at the chat window.`,
         swap('Friday|Header twice|Wrong tokenizer', 0, (i) => ribbon('What the model receives', ['USER|sunrise|END', 'USER|USER|sunrise|END', 'USER|s|un|ri|se|END'][i], ['3 tokens', '4 tokens, with a repeated marker', '6 tokens, and the word is in pieces'][i])),
       ),
     ],
@@ -62,10 +62,10 @@ In this example they match up to layer 1, and at layer 2 they don't. The later l
     [
       page(
         'The first fault, not the biggest',
-        `Your eye goes to the tallest bar, at layer 5. That would be a mistake. A burst pipe on the second floor does its worst damage in the basement, and that's not where you send the plumber.
+        `Your eye goes to the highest point, at layer 5. That would be a mistake. A burst pipe on the second floor does its worst damage in the basement, and that's not where you send the plumber.
 
 This holds well beyond language models. In any chain of steps, look for the earliest one that went wrong. Fix it, then check whether the others recover by themselves.`,
-        stack('Layer 5: very wet|Layer 4: wet|Layer 3: wet|Layer 2: burst pipe|Layer 1: dry', 3),
+        stack('Layer 1: dry|Layer 2: burst pipe|Layer 3: wet|Layer 4: wet|Layer 5: very wet', 1),
       ),
     ],
     [],
@@ -94,7 +94,7 @@ Researchers found small circuits in transformers that do just this. They look fo
         'It takes two',
         `The trick needs teamwork between layers. In an early layer, each word notes who stood before it. *Potter* now carries a little label saying "I came after Mrs."
 
-Later, a second head at the new *Mrs.* searches for that very label. It finds *Potter* and copies it. Compare the patterns below, where the current word is the second *red*.`,
+Later, a second head at the new *Mrs.* searches for that very label. It finds *Potter* and copies it. Compare the patterns above, where the current word is the second *red*.`,
         swap('Looks at itself|Looks at the same word|Looks one past it', 0, (i) => fan('red|fox|blue|red', 3, softmax([[0, 0, 0, 4], [4, 0, 0, 0], [0, 4, 0, 0]][i]), ['No help here', 'Finds the match but not what followed', 'Finds what came next: fox'][i])),
       ),
     ],
@@ -116,7 +116,7 @@ During training, these heads tend to appear quite suddenly, and at around the sa
       'The model has just read the last word and must predict the next one. Tap the earlier word that an induction head would copy.',
       'Mrs.|Potter|smiled|and|then|Mrs.',
       '1',
-      6,
+      3,
       'Find the earlier copy of the last word, then look one place to its right.',
       'The head matches the earlier “Mrs.” and copies the word after it. It would do the same with a made-up name it has never seen before.',
     ),
@@ -213,7 +213,7 @@ Not so fast. Between the search and the model, there is a step that fits everyth
         'Follow one item through',
         `Pick the one thing you need, in this case the notice, and check for it at every stage. It is like tracking a lost parcel. You don't question every driver. You find the last scan that worked.
 
-Step through the stages below and find the first one where the notice is missing.`,
+Step through the stages and find the first one where the notice is missing.`,
         swap('In the library|After search|After packing|In the answer', 0, (i) => ribbon('Is the notice here?', ['Guide|Notice|Map|Archive', 'Guide|Notice|Map', 'Guide|Map', 'Guide'][i], ['Yes', 'Yes, in second place', 'No', 'No, so the answer is wrong'][i], i < 2 ? [1] : [])),
       ),
     ],
@@ -302,7 +302,7 @@ One change, one measurement, one note about what happened. It feels slow, and it
         `You began with a tally of words that follow *rain*. Since then you've cut text into tokens, given them places, built attention from dot products, trained a model, put it to work and caught it making mistakes.
 
 There is no magic left in it, and it's no less remarkable for that. Next time a model surprises you, for better or worse, you'll have a good idea of where to look.`,
-        stack('Check|Choose a token|Scores|Attention and thinking, many times|Vectors with places|Tokens|Your text'),
+        stack('Check|Choose a token|Scores|Many rounds of attention|Vectors with places|Tokens|Your text'),
       ),
     ],
     [

@@ -104,7 +104,7 @@ Order can matter as well, with the last example often counting for more. When re
     ],
     fill(
       'No rule is given, only examples. Finish the last line.',
-      'happy → HAPPY!   slow → SLOW!   quiet → [QUIET!]',
+      'If happy → HAPPY! and slow → SLOW! then quiet → [QUIET!]',
       'quiet|LOUD!|Quiet!',
       'What happened to each word on its way across the arrow?',
       'Nobody told you to use capitals and an exclamation point. You worked it out from two examples, which is just what a model does with a few-shot prompt.',
@@ -123,7 +123,7 @@ It is also heavy. For each weight that can move, training has to keep the weight
         'Freeze most of it',
         `You can save a lot by freezing parts of the model. A frozen weight still takes part in every calculation, so it must stay in memory, but it needs no gradient and no averages.
 
-Choose how many of the four blocks to train below. The weights always take 60 units. Only the extra baggage grows.`,
+Choose how many of the four blocks to train. The weights always take 60 units. Only the extra baggage grows.`,
         tune('Blocks being trained', 4, 1, (x) => budget('Weights|Training extras', [60, 15 * x], 120, x + ' of 4 blocks can change')),
       ),
     ],

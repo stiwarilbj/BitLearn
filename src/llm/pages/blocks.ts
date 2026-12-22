@@ -129,7 +129,7 @@ Along the addition, it passes straight through. This is a big part of why networ
         'Two common recipes',
         `LayerNorm subtracts the average, then divides by the spread. The numbers end up centered on zero. RMSNorm skips the first part and only divides by the typical size. It is a little cheaper, and many recent models use it.
 
-Compare them on [1, 2, 3]. One centres the values and the other keeps them all positive.`,
+Compare them on [1, 2, 3]. One centers the values and the other keeps them all positive.`,
         swap('Original|LayerNorm|RMSNorm', 0, (i) => {
           const r = Math.sqrt(14 / 3), s = Math.sqrt(2 / 3)
           return bars('x|y|z', [[1, 2, 3], [-1 / s, 0, 1 / s], [1 / r, 2 / r, 3 / r]][i], ['As they came', 'Average 0, spread 1', 'Typical size 1, no centering'][i], '', 3)
@@ -147,7 +147,7 @@ That is handy. A word is normalized the same way whether it is processed alone o
     [],
     [
       'The statistics come from a single word’s own numbers and from nowhere else.',
-      'Subtracting the average centres the numbers. Dividing by the spread sets their scale.',
+      'Subtracting the average centers the numbers. Dividing by the spread sets their scale.',
     ],
     spot(
       'Rows are words and columns are features. Tap every number LayerNorm uses when it normalizes “cat”.',
@@ -172,7 +172,7 @@ That is the job of the [[feed-forward network]]. It takes one word's vector, spr
         'The kink in the middle',
         `Between spreading out and squeezing back sits a simple rule. The classic one is [[ReLU]]: if a number is negative, make it zero, otherwise leave it.
 
-Raise the threshold below and see small signals go silent while strong ones get through. Without a kink like this, stacking layers would be pointless, since a chain of plain multiplications can always be collapsed into one.`,
+Raise the threshold and see small signals go silent while strong ones get through. Without a kink like this, stacking layers would be pointless, since a chain of plain multiplications can always be collapsed into one.`,
         tune('Threshold', 5, 0, (t) =>
           bars('A: −1|B: 1|C: 3|D: 5', [-1, 1, 3, 5].map((v) => Math.max(0, v - t)), 'What is left after subtracting ' + t + ' and dropping negatives', '', 5),
         ),

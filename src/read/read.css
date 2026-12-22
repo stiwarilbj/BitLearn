@@ -160,7 +160,6 @@
   border: 2.5px solid #15171b;
   border-radius: 0.55em;
   color: #15171b;
-  overflow-wrap: anywhere;
 }
 .rd-machine strong {
   position: relative;

@@ -20,7 +20,7 @@ Attention is that party. Every token is compared with every earlier one, so twic
         `Since tokens only look back, nearly half of the pairs drop out. That helps, but it doesn't change how things grow. Half of a hundred million is still fifty million.
 
 Drag the length and compare. The two bars keep roughly the same proportion, while both race upward.`,
-        tune('Tokens', 10, 1, (n) => bars('All pairs|Looking back only', [n * n, (n * (n + 1)) / 2], n + ' tokens', '', 100), 1),
+        tune('Tokens', 10, 1, (n) => bars('All pairs|Looking back only', [n * n, (n * (n + 1)) / 2], n + (n === 1 ? ' token' : ' tokens'), '', 100), 1),
       ),
     ],
     [
@@ -275,7 +275,7 @@ A poor draft only costs time. That makes the method popular for predictable text
       'Only the matching beginning of a draft is reusable, whatever comes later.',
     ],
     spot(
-      'The big model checks the draft below and would have written “The cat sat beside…”. Tap the draft words that are kept.',
+      'The big model checks this draft and would have written “The cat sat beside…”. Tap the draft words that are kept.',
       'The|cat|sat|on|the|mat',
       '012',
       6,

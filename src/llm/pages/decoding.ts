@@ -172,7 +172,7 @@ In a long answer that is plenty of chances to go off the rails.`,
         'Only the front runners',
         `[[Top-k]] sampling is a blunt and effective fix. Keep the k best words, drop the rest, and scale up the survivors so they total 100% again.
 
-Lower k below and see the survivors grow. Note that dropping *soda* does not hand its share to one lucky word. All the remaining words grow in proportion.`,
+Lower k and see the survivors grow. Note that dropping *soda* does not hand its share to one lucky word. All the remaining words grow in proportion.`,
         tune('Words to keep', 4, 4, (k) => probs(drinks, truncate(menu, k), k + (k === 1 ? ' word' : ' words') + ' in the running'), 1),
       ),
     ],

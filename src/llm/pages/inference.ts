@@ -56,7 +56,7 @@ A naive model does exactly this. Each new token needs the keys and values of all
         'Keep the notes',
         `The [[KV cache]] stores the keys and values of every token so far. For each new token, the model computes one new pair, adds it to the store and looks up the rest.
 
-Step through both modes below. After eight tokens, the naive way has done 36 pieces of work and the cache has done 8. The longer the text, the wider the gap.`,
+Step through both modes. After eight tokens, the naive way has done 36 pieces of work and the cache has done 8. The longer the text, the wider the gap.`,
         live('cache'),
       ),
     ],
@@ -89,7 +89,7 @@ In long chats, fetching those notes from memory often takes longer than the arit
         `Those notes aren't free. For every token, every layer stores a key and a value for each head. Multiply it out and a single long chat can fill gigabytes.
 
 The 2 at the front is there because keys and values are both kept. Everything else is a matter of the model's design and the length of the text.`,
-        formula('2:key and value|×|layers|×|heads × width|×|bytes|×|tokens'),
+        formula('2:key and value|×|layers:in the model|×|heads × width:in each layer|×|bytes:per number|×|tokens:in the text'),
       ),
       page(
         'It grows with every word',
@@ -248,7 +248,7 @@ So better methods use separate scales for small groups of weights, or treat the 
         `There is a sum that will save you many failed downloads. Take the number of weights and multiply it by the bits per weight. Divide by 8, because there are 8 bits in a byte.
 
 An 8 billion weight model at 16 bits comes to 16 GB. At 4 bits it is 4 GB, and suddenly an ordinary laptop is in the game.`,
-        formula('8 billion:weights|×|4:bits|÷|8:bits per byte|=|4 GB'),
+        formula('8 billion:weights|×|4:bits|÷|8:bits per byte|=|4 GB:of memory'),
       ),
       page(
         'Leave room for the rest',
@@ -293,7 +293,7 @@ Let in too few and an expensive chip sits idle. Let in too many and the memory r
         `A request starts small and grows as the reply is written. If you admit people based on how big they are *now*, they will all swell at once, and you are in trouble.
 
 The careful approach reserves space for the full length from the beginning. It is safe, but it wastes room on replies that turn out short. Real schedulers take a calculated risk and have a plan for when it goes wrong.`,
-        tune('Requests admitted', 6, 1, (x) => budget('Weights|Buffers|Caches', [256, 96, 32 * x], 512, x + ' requests at full length, 32 MiB each'), 1),
+        tune('Requests admitted', 6, 1, (x) => budget('Weights|Buffers|Caches', [256, 96, 32 * x], 512, x + (x === 1 ? ' request' : ' requests') + ' at full length, 32 MiB each'), 1),
       ),
     ],
     [

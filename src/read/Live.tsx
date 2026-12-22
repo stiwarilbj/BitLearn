@@ -181,7 +181,9 @@ function Surprise() {
     <>
       <div className="rd-surprise" aria-live="polite">
         <span style={{ fontSize: 1.6 + cost * 0.34 + 'em' }}>{cost < 1.01 ? '🙂' : cost < 3.4 ? '😯' : '😱'}</span>
-        <b>{fmt(cost)} bits of surprise</b>
+        <b>
+          {fmt(cost)} {cost === 1 ? 'bit' : 'bits'} of surprise
+        </b>
       </div>
       <Slider label="Chance given to the word that came" min={1} max={100} value={p} change={set} />
       <Figure
