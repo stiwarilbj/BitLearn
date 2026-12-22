@@ -1,3 +1,4 @@
+import { osLabs } from './os/course'
 import { labMenu } from './llm/course'
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -13,6 +14,7 @@ import {
   courses,
   dsa,
   language,
+  operating,
 } from './courses'
 import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
@@ -45,13 +47,15 @@ function App() {
       ? courseOf(lesson.id)
       : page === 'map' || page === 'practice'
         ? (courses.find((c) => c.path === slug) ?? machine)
-        : page === 'labs' && labMenu.some((l) => l[0] === slug)
-          ? language
-          : page === 'labs' && slug === 'interviews'
-            ? dsa
-            : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
-              ? systems
-              : courseOf(p.last?.id))
+        : page === 'labs' && osLabs.some((l) => l[0] === slug)
+          ? operating
+          : page === 'labs' && labMenu.some((l) => l[0] === slug)
+            ? language
+            : page === 'labs' && slug === 'interviews'
+              ? dsa
+              : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+                ? systems
+                : courseOf(p.last?.id))
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path
   const onCourse = page === 'home' || !!direct
   useEffect(() => {

@@ -1,10 +1,50 @@
 # BitLearn
 
-[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
+[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons and **Large Language Models** in 128 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 46 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons and **Operating Systems** in 144 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 45 courses in the catalog are proposals for future parts.
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
+
+## Operating Systems
+
+[Start with two applications sharing a CPU](https://stiwarilbj.github.io/BitLearn/#lesson/401) or [browse the concept map](https://stiwarilbj.github.io/BitLearn/#map/operating-systems). Each of 18 units ends with an interactive challenge. The [last challenge](https://stiwarilbj.github.io/BitLearn/#lesson/544) connects a keyboard interrupt to a file synchronization acknowledgment.
+
+| Unit | First lesson | What you will explore |
+| --- | --- | --- |
+| 1 | [Inside the Kernel](https://stiwarilbj.github.io/BitLearn/#lesson/401) | Trace kernel entry, hardware interrupts and a blocking read |
+| 2 | [Processes and Context Switches](https://stiwarilbj.github.io/BitLearn/#lesson/409) | Create, replace and reap processes and account for switching overhead |
+| 3 | [CPU Scheduling](https://stiwarilbj.github.io/BitLearn/#lesson/417) | Compare FIFO, shortest job, preemption, round robin, feedback queues and weights |
+| 4 | [Multicore and Real Time](https://stiwarilbj.github.io/BitLearn/#lesson/425) | Distribute work across cores, explore locality and admit periodic tasks |
+| 5 | [Threads and Races](https://stiwarilbj.github.io/BitLearn/#lesson/433) | Interleave two increments and preserve worker results through a join |
+| 6 | [Locks and Synchronization](https://stiwarilbj.github.io/BitLearn/#lesson/441) | Try atomic updates, semaphores, condition variables and barriers |
+| 7 | [Deadlock and Progress](https://stiwarilbj.github.io/BitLearn/#lesson/449) | Find a wait cycle, construct a safe sequence and resolve priority inversion |
+| 8 | [Virtual Address Spaces](https://stiwarilbj.github.io/BitLearn/#lesson/457) | Separate pages from offsets and trace memory protection and faults |
+| 9 | [Page Tables and the TLB](https://stiwarilbj.github.io/BitLearn/#lesson/465) | Walk sparse mappings, measure translation costs and follow copy-on-write |
+| 10 | [Demand Paging and Reclaim](https://stiwarilbj.github.io/BitLearn/#lesson/473) | Compare FIFO, LRU and Clock and size the working set |
+| 11 | [Memory Allocation](https://stiwarilbj.github.io/BitLearn/#lesson/481) | Explore fragmentation, coalescing, buddy allocation and slabs |
+| 12 | [Pipes and Communication](https://stiwarilbj.github.io/BitLearn/#lesson/489) | Trace shared offsets, pipe lifetimes, backpressure and readiness |
+| 13 | [Devices and Interrupts](https://stiwarilbj.github.io/BitLearn/#lesson/497) | Compare polling, interrupts, DMA, queue depth and double buffering |
+| 14 | [Disks, Flash and RAID](https://stiwarilbj.github.io/BitLearn/#lesson/505) | Order disk requests, estimate flash write amplification and recover parity |
+| 15 | [Files and Directories](https://stiwarilbj.github.io/BitLearn/#lesson/513) | Follow directory lookups, hard links, allocation and cached reads |
+| 16 | [Journaling and Recovery](https://stiwarilbj.github.io/BitLearn/#lesson/521) | Rebuild consistent metadata and safely replace an existing file |
+| 17 | [Isolation and Virtualization](https://stiwarilbj.github.io/BitLearn/#lesson/529) | Compare permissions, namespaces, group budgets and nested translation |
+| 18 | [Diagnose a Running System](https://stiwarilbj.github.io/BitLearn/#lesson/537) | Investigate delays and resource pressure, then trace a save from input to storage |
+
+### Eight browser simulations
+
+- [CPU scheduling studio](https://stiwarilbj.github.io/BitLearn/#labs/scheduler) compares four policies on the same three jobs. Change the arrival time, burst length and quantum. The simulation assumes known CPU bursts, integer ticks, one core and no context switch cost.
+- [The lost update](https://stiwarilbj.github.io/BitLearn/#labs/race) lets you choose each load, addition and store. Interleave two workers and repeat with mutual exclusion. Each button advances one indivisible teaching step.
+- [Deadlock detective](https://stiwarilbj.github.io/BitLearn/#labs/locks) draws the wait-for graph for two exclusive locks. Try stepping A, B, A, B and then enforcing a single acquisition order.
+- [Address translator](https://stiwarilbj.github.io/BitLearn/#labs/address) splits a six-bit address, maps eight-byte pages and caches two translations. Service the fault at byte 19, retry, then read byte 20.
+- [Page replacement](https://stiwarilbj.github.io/BitLearn/#labs/reclaim) accepts a custom reference string. Compare FIFO with three and four frames, then check LRU, Clock and the optimal offline bound.
+- [Pipe simulator](https://stiwarilbj.github.io/BitLearn/#labs/pipe) sends one byte per action with a permanently open read end. Fill the buffer, drain it and close the last duplicate writer.
+- [Disk head planner](https://stiwarilbj.github.io/BitLearn/#labs/disk) compares arrival order, nearest-track and two LOOK sweeps. It measures movement in tracks for a fixed queue on a mechanical disk.
+- [Crash the filesystem](https://stiwarilbj.github.io/BitLearn/#labs/journal) simulates a power loss between ordered, atomic metadata writes. Compare a direct write with a redo journal at the same stage. Every operation stays in browser memory. No local files or devices are affected.
+
+### Further reading
+
+The material uses simplified Unix-like examples. [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) covers virtualization, concurrency and persistence in depth. For concrete Linux behavior see the manual pages on [fork](https://man7.org/linux/man-pages/man2/fork.2.html), [pipes](https://man7.org/linux/man-pages/man7/pipe.7.html) and [fsync](https://man7.org/linux/man-pages/man2/fsync.2.html). The kernel documentation covers [deadline scheduling](https://docs.kernel.org/scheduler/sched-deadline.html), [control groups](https://docs.kernel.org/admin-guide/cgroup-v2.html) and [ext4 journaling](https://docs.kernel.org/filesystems/ext4/journal.html).
 
 ## Large Language Models
 
@@ -111,7 +151,7 @@ The course uses simplified models. Replica routing assumes one ordered version h
 
 ## Local use and privacy
 
-* Visit once online and allow the service worker to install. The production build caches all four courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+* Visit once online and allow the service worker to install. The production build caches all five courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
 * Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and Lesson Studio drafts stay on each device.
 * Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional Python playground. Its editable examples run in a fresh MicroPython worker with a five-second limit. The interpreter supports a subset of Python. Use your own code and keep private data out of examples.
 * Hints and worked explanations are built into every lesson. If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong and never grades your work.
@@ -123,7 +163,7 @@ The personal GitHub Pages deployment is configured for the owner’s Google test
 
 On each computer, use **Sign in → Continue with Google** with the same authorized account. **Sync now** checks for changes before you change devices. Keep the page open until sync succeeds. BitLearn also syncs after a short pause in activity, on reconnect and when you return to the tab during a session. Google may ask you to sign in again after a reload or when a token expires.
 
-All four courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. The local storage key and Drive filename prefix retain their original names for compatibility.
+All five courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. The local storage key and Drive filename prefix retain their original names for compatibility.
 
 The app uses [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and only the [Drive app data folder](https://developers.google.com/workspace/drive/api/guides/appdata) scope. It stores a separate progress file per browser. The most recently updated attempt and bookmark decisions win. Previously earned completions are retained. The access token lives in memory. Signing out ends sync for this tab and keeps local work. Use a separate browser profile for each person. Remove the connection in your Google account settings to revoke access.
 
@@ -142,7 +182,8 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 * `npm run test:systems` completes all 96 Distributed Systems lessons offline and checks both course boundaries, practice, saved attempts and all three systems labs.
 * `npm run test:interviews` completes 88 DSA lessons offline, plays every trace, runs 264 Python cases and checks edits, reset, search, review, the concept map and the playground.
 * `npm run test:language` completes all 128 language lessons offline and checks seven labs, bookmarks, practice, progress and the concept map.
-* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all four courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+* `npm run test:os` walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
+* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all five courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 

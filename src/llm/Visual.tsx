@@ -1,3 +1,4 @@
+import { Timeline } from '../os/Timeline'
 import { useEffect, useState } from 'react'
 import { ArrowRight, FlaskConical, Pause, Play, RotateCcw, Undo2 } from 'lucide-react'
 import { labByUnit, labMenu, labPath } from './course'
@@ -6,7 +7,8 @@ import './language.css'
 
 const colors = ['#97baff', '#ffc955', '#65dda9', '#fc9787', '#c4abff', '#87e2ee']
 const color = (i: number) => colors[i % colors.length]
-function Graphic({ f }: { f: Frame }) {
+function Graphic({ f, locked }: { f: Frame; locked: boolean }) {
+  if (f.kind === 'tracks') return <Timeline f={f} locked={locked} />
   if (f.kind === 'ribbon')
     return (
       <>
@@ -286,10 +288,10 @@ function Graphic({ f }: { f: Frame }) {
   )
 }
 
-export function Figure({ frame }: { frame: Frame }) {
+export function Figure({ frame, locked = false }: { frame: Frame; locked?: boolean }) {
   return (
     <figure className={'lm-figure lm-frame-' + frame.kind}>
-      <Graphic f={frame} />
+      <Graphic f={frame} locked={locked} />
       <figcaption aria-live="polite">{frame.note}</figcaption>
     </figure>
   )
@@ -349,7 +351,7 @@ export function Slider({
     </label>
   )
 }
-export function LanguageDemo({
+export function VisualDemo({
   d,
   answer = '',
   choose,
@@ -361,6 +363,7 @@ export function LanguageDemo({
   locked?: boolean
 }) {
   const [preview, setPreview] = useState(d.start)
+  const [resetKey, resetFigure] = useState(0)
   const [play, run] = useState(false)
   const x = choose && answer ? +answer : preview
   useEffect(() => {
@@ -386,7 +389,7 @@ export function LanguageDemo({
   }
   return (
     <section className={'lm-demo ' + (choose ? 'lm-work' : 'lm-preview')}>
-      <Figure frame={d.view(d.max ? x : 0)} />
+      <Figure key={resetKey} locked={locked} frame={d.view(d.max ? x : 0)} />
       {!!d.max && (
         <div className="lm-controls">
           {d.mode === 'tune' ? (
@@ -413,6 +416,7 @@ export function LanguageDemo({
             onClick={() => {
               run(false)
               setPreview(d.start)
+              resetFigure((n) => n + 1)
               choose?.('')
             }}
           >

@@ -1,0 +1,177 @@
+.os-scroll {
+  overflow: auto;
+  padding: 0.5em;
+  max-width: 100%;
+  margin: auto;
+}
+.os-tracks {
+  display: grid;
+  align-items: center;
+  gap: 0.36em;
+  max-width: 100%;
+  width: max-content;
+  min-width: min(100%, 24em);
+  margin: auto;
+  font-weight: 770;
+  font-size: 0.93em;
+}
+.os-lane {
+  display: contents;
+}
+.os-lane :is(span, button) {
+  padding: 0.45em 0.42em;
+  color: #121417;
+  box-shadow: 0 0.11em #17191a;
+  border: 2px solid #17191a;
+  border-radius: 0.5em;
+  min-height: 2.5em;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.15s,
+    transform 0.2s;
+}
+.os-lane strong {
+  text-align: right;
+  padding-right: 0.4em;
+}
+.os-lane .os-empty {
+  background: var(--shade);
+  color: var(--soft);
+  border: 1.5px dashed var(--soft);
+  box-shadow: none;
+}
+.os-lane .os-now {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  transform: translateY(-3px);
+}
+.os-panel .os-empty {
+  background: var(--bg);
+}
+.os-panel .lm-slider {
+  flex-wrap: wrap;
+}
+.os-panel .lm-lab-actions {
+  font-size: 0.92em;
+}
+.os-panel .lm-lab-actions svg {
+  width: 1em;
+  height: 1em;
+}
+.os-panel .lm-lab-actions button[disabled] {
+  cursor: default;
+}
+.os-panel .lm-lab-actions button {
+  background: var(--bg);
+}
+.os-panel .lm-lab-actions button.primary {
+  background: var(--ink);
+}
+.os-panel output {
+  display: block;
+  text-align: center;
+  font-weight: 720;
+  margin: 0.8em auto;
+}
+.os-panel .lm-hint {
+  min-height: 2.7em;
+}
+.os-panel .lm-figure > .lm-bars > div > div {
+  background: var(--bg);
+}
+.os-panel .os-summary {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin: 1em auto;
+  font-size: 0.94em;
+  font-weight: 750;
+}
+.os-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin: 1em auto;
+}
+.os-state button {
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 1em;
+  min-width: 8em;
+  display: grid;
+  padding: 0.7em;
+  gap: 0.25em;
+  font-weight: 750;
+  box-shadow: 0 3px var(--ink);
+}
+.os-state button:hover:enabled {
+  background: var(--good);
+}
+.os-state button svg {
+  margin: auto;
+}
+.os-panel .lm-figure figcaption {
+  color: var(--ink);
+}
+.os-panel svg.os-svg {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: auto;
+  overflow: visible;
+}
+@media (max-width: 620px) {
+  .os-tracks {
+    font-size: 0.86em;
+    gap: 0.3em;
+  }
+  .os-lane :is(span, button) {
+    padding: 0.3em 0.25em;
+  }
+  .os-state button {
+    min-width: 6em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-lane :is(span, button) {
+    transition: none;
+  }
+}
+.os-cpu {
+  display: block;
+  margin: 0.5em auto;
+  width: min(100%, 22em);
+}
+.os-cpu text {
+  font:
+    800 19px 'Figtree Variable',
+    sans-serif;
+  text-anchor: middle;
+  fill: #151618;
+}
+.os-cpu path,
+.os-cpu rect {
+  transition:
+    stroke 0.15s,
+    fill 0.15s;
+}
+.os-lane button {
+  font: inherit;
+}
+.os-lane button:enabled:hover {
+  transform: translateY(-3px);
+}
+.os-lane button:focus-visible {
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-cpu path,
+  .os-cpu rect {
+    transition: none;
+  }
+}

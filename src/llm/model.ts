@@ -109,9 +109,20 @@ export const budget = (s: Cells, v: number[], cap: number, note: string) => ({
   cap,
   note,
 })
-export type Frame = ReturnType<
-  typeof ribbon | typeof heat | typeof fan | typeof plane | typeof curve | typeof bars | typeof budget
->
+// Grid cells share a color when they carry the same job, page or resource.
+export const tracks = (labels: string, rows: string[], note: string, focus = -1, cpu = false) => ({
+  kind: 'tracks' as const,
+  labels: labels.split('|'),
+  data: rows.map((r) => r.split(' ')),
+  note,
+  focus,
+  cpu,
+})
+export type Frame =
+  | ReturnType<typeof tracks>
+  | ReturnType<
+      typeof ribbon | typeof heat | typeof fan | typeof plane | typeof curve | typeof bars | typeof budget
+    >
 type Change = (x: number) => Frame
 export type Demo = {
   mode: 'tune' | 'swap' | 'pick' | 'order'

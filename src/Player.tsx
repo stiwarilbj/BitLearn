@@ -1,4 +1,4 @@
-import { LanguageDemo, LabLink } from './llm/Visual'
+import { VisualDemo, LabLink } from './llm/Visual'
 import { advice, showKey } from './llm/model'
 import { useState, useEffect, useRef } from 'react'
 import { Bookmark, CheckCircle2, Lightbulb, X, ArrowRight } from 'lucide-react'
@@ -11,7 +11,8 @@ import { Tutor } from './Tutor'
 import { Example } from './Example'
 import { BoardView, InterviewTask, Explore } from './dsa/Board'
 import { guide, solutionText } from './dsa/model'
-import { isLanguage, isInterview, isLast, isSystem } from './courses'
+import { OSLink } from './os/Art'
+import { isOperating, isLanguage, isInterview, isLast, isSystem } from './courses'
 import { RelatedLab } from './SystemLabs'
 import { Trace, SystemExperiment } from './Systems'
 import { coach, describe } from './drills'
@@ -37,7 +38,7 @@ export function Player({
   const { id, prompt, title, task, choices, why, hint } = lesson
   const [status, say] = useState<'idle' | 'hint' | 'retry' | 'explain'>('idle')
   const second = w.step === 1
-  const lm = isLanguage(lesson)
+  const visual = isLanguage(lesson) || isOperating(lesson)
   const interview = isInterview(lesson)
   const system = isSystem(lesson)
   const lab = second && !task[1].includes('|')
@@ -53,7 +54,7 @@ export function Player({
     ? lab
       ? answer === correct
         ? 'This setting meets the goal. Check your answer to see why.'
-        : lm
+        : visual
           ? advice(lesson.demo, answer)
           : interview
             ? guide(lesson.action, answer)
@@ -125,7 +126,7 @@ export function Player({
       </div>
       <div
         className={
-          lm
+          visual
             ? 'question dsquestion lm-question'
             : system || interview
               ? 'question dsquestion'
@@ -135,8 +136,8 @@ export function Player({
         <h1>{title}</h1>
         <p>{second ? task[0] : prompt}</p>
         {!second &&
-          (lm ? (
-            <LanguageDemo d={lesson.demo} key="explore" />
+          (visual ? (
+            <VisualDemo d={lesson.demo} key="explore" />
           ) : interview ? (
             <BoardView board={lesson.board} />
           ) : system ? (
@@ -144,8 +145,8 @@ export function Player({
           ) : (
             <Example lesson={lesson} selected={options[Number(w.answer)]} />
           ))}
-        {second && lm ? (
-          <LanguageDemo key="apply" d={lesson.demo} choose={choose} answer={answer} locked={ok} />
+        {second && visual ? (
+          <VisualDemo key="apply" d={lesson.demo} choose={choose} answer={answer} locked={ok} />
         ) : second && interview ? (
           <InterviewTask action={lesson.action} value={answer} locked={ok} choose={choose} />
         ) : second && system ? (
@@ -217,7 +218,7 @@ export function Player({
                 {!ok && (
                   <div>
                     {lab
-                      ? lm
+                      ? visual
                         ? showKey(lesson.demo)
                         : interview
                           ? solutionText(lesson.action)
@@ -241,7 +242,8 @@ export function Player({
             )}
           </aside>
         )}
-        {lm && <LabLink unit={lesson.unit} />}
+        {isOperating(lesson) && <OSLink unit={lesson.unit} />}
+        {isLanguage(lesson) && <LabLink unit={lesson.unit} />}
         {interview && <Explore lesson={lesson} />}
         {second && ok && system && <RelatedLab id={id} />}
       </div>

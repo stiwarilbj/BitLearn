@@ -1,3 +1,4 @@
+import { osUnits, osLessons, type OperatingLesson } from './os/course.ts'
 import { languageUnits, languageLessons } from './llm/course.ts'
 import type { LanguageLesson } from './llm/model.ts'
 import { interviews, interviewUnits } from './dsa/course.ts'
@@ -42,9 +43,19 @@ export const language = {
   intro:
     'Follow a token through a transformer, train a tiny model and see how a prompt becomes an answer.',
 }
-export const courses = [machine, systems, dsa, language]
+export const operating = {
+  path: 'operating-systems',
+  title: 'Operating Systems',
+  lessons: osLessons,
+  units: osUnits,
+  art: './operating.webp',
+  alt: 'A mint desktop computer with two open windows and a golden gear',
+  intro:
+    'Follow a keystroke through the kernel. Schedule tasks, map memory and recover files after a crash.',
+}
+export const courses = [machine, systems, dsa, language, operating]
 export type Course = (typeof courses)[number]
-export const allLessons = [...lessons, ...systemsLessons, ...interviews, ...languageLessons]
+export const allLessons = [...lessons, ...systemsLessons, ...interviews, ...languageLessons, ...osLessons]
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
 }
@@ -52,12 +63,23 @@ export function isInterview(l: Lesson): l is Interview {
   return 'action' in l
 }
 export function isLanguage(l: Lesson): l is LanguageLesson {
-  return 'demo' in l
+  return 'demo' in l && !isOperating(l)
+}
+export function isOperating(l: Lesson): l is OperatingLesson {
+  return 'os' in l
 }
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
-  return isLanguage(lesson) ? language : isInterview(lesson) ? dsa : isSystem(lesson) ? systems : machine
+  return isOperating(lesson)
+    ? operating
+    : isLanguage(lesson)
+      ? language
+      : isInterview(lesson)
+        ? dsa
+        : isSystem(lesson)
+          ? systems
+          : machine
 }
 export function isLast(id: number) {
   return courseOf(id).lessons.at(-1)?.id === id

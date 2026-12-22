@@ -1,3 +1,4 @@
+import { OSArt } from './os/Art'
 import { LanguageArt } from './llm/Art'
 import { useState } from 'react'
 import {
@@ -20,6 +21,8 @@ import {
   dsa,
   language,
   isLanguage,
+  isOperating,
+  operating,
   isInterview,
   isSystem,
   type Course,
@@ -53,7 +56,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isLanguage(l) && l.id % 8 !== 0 ? (
+      {isOperating(l) && l.id % 8 !== 0 ? (
+        <OSArt index={l.id - 401} />
+      ) : isLanguage(l) && l.id % 8 !== 0 ? (
         <LanguageArt index={l.id - 273} />
       ) : isInterview(l) && l.id % 8 !== 0 ? (
         <InterviewArt lesson={l} />
@@ -96,7 +101,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         className={
           course === systems
             ? 'summary systems'
-            : course === dsa || course === language
+            : course === dsa || course === language || course === operating
               ? 'summary interviews'
               : 'summary'
         }
@@ -162,7 +167,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
 export function Courses({ p, begin }: Props) {
   const [q, search] = useState('')
   const raw = q.trim().toLowerCase()
-  const text = /^llms?$/.test(raw) ? 'large language models' : raw
+  const text = raw === 'os' ? 'operating systems' : /^llms?$/.test(raw) ? 'large language models' : raw
   const hits = courses.map((course) => ({
     course,
     items: course.lessons.filter(
