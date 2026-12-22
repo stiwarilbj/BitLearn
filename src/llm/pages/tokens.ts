@@ -1,6 +1,19 @@
 import { bars, budget, fmt, ribbon, tune } from '../model.ts'
 import { build, fill, match, place, sketch, sort, spot } from '../../play/model.ts'
-import { box, chips, formula, live, machine, note, page, shelf, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  box,
+  chips,
+  formula,
+  live,
+  machine,
+  note,
+  page,
+  shelf,
+  steps,
+  talk,
+  teach,
+  versus,
+} from '../../read/model.ts'
 
 export const tokens = [
   teach(
@@ -118,7 +131,12 @@ That pair becomes a new piece. Then it asks again.`,
 
 Watch the window on *banana*. Both \`an\` and \`na\` show up twice, so they tie. Any fixed rule can settle a tie, as long as it is always the same rule. Otherwise two people training on the same text could end up with different tokenizers.`,
         tune('Window', 4, 0, (x) =>
-          ribbon('b a n a n a', 'b|a|n|a|n|a', 'Pair ' + (x + 1) + ' of 5: “' + 'banana'.slice(x, x + 2) + '”', [x, x + 1]),
+          ribbon(
+            'b a n a n a',
+            'b|a|n|a|n|a',
+            'Pair ' + (x + 1) + ' of 5: “' + 'banana'.slice(x, x + 2) + '”',
+            [x, x + 1],
+          ),
         ),
       ),
     ],
@@ -237,7 +255,9 @@ The result is often a slightly odd answer. When a prompt misbehaves for no clear
         `Here is that conversation the way a model might receive it. The layout is called a [[chat template]], and each family of models has its own.
 
 Notice the last line. The template ends by opening the assistant's turn and leaving it empty. The model does what it always does and continues the text. Continuing that text means writing the reply.`,
-        box('USER|> Hi|END|ASSISTANT|> Hello! How can I help?|END|USER|> What is a token?|END|ASSISTANT|# The model writes from here.'),
+        box(
+          'USER|> Hi|END|ASSISTANT|> Hello! How can I help?|END|USER|> What is a token?|END|ASSISTANT|# The model writes from here.',
+        ),
       ),
     ],
     [
@@ -280,7 +300,14 @@ In a very large model the table is a small part of the whole. In a small model i
           'Entries (thousands)',
           16,
           4,
-          (x) => bars('Table size', [(x * 256) / 1000], fmt((x * 256) / 1000) + ' million weights at width 256', 'M', 4.2),
+          (x) =>
+            bars(
+              'Table size',
+              [(x * 256) / 1000],
+              fmt((x * 256) / 1000) + ' million weights at width 256',
+              'M',
+              4.2,
+            ),
           4,
         ),
       ),
@@ -321,7 +348,9 @@ The reply goes in it too, which is easy to forget. Every token the model writes 
         `Fill the window to the brim with documents and the model has nowhere left to answer. It may stop halfway through a sentence.
 
 So work backward. Decide how long the answer needs to be and set that aside. Take off the fixed parts, such as the template and the question. Whatever remains is yours to spend on evidence.`,
-        steps('Set aside room for the reply|Subtract the template and question|Spend the rest on documents'),
+        steps(
+          'Set aside room for the reply|Subtract the template and question|Spend the rest on documents',
+        ),
       ),
     ],
     [

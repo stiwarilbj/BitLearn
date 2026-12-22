@@ -5,7 +5,16 @@ import { glossary } from '../src/read/glossary.ts'
 import { words } from '../src/read/model.ts'
 import { position, screens } from '../src/read/screens.ts'
 import { follow } from '../src/read/tally.ts'
-import { answerText, complete, correct, digits, nudge, solution, startRank, slots } from '../src/play/model.ts'
+import {
+  answerText,
+  complete,
+  correct,
+  digits,
+  nudge,
+  solution,
+  startRank,
+  slots,
+} from '../src/play/model.ts'
 import { openers } from '../src/play/openers.ts'
 import { allLessons, languageLessons, courses, language } from './lessons.mjs'
 
@@ -18,12 +27,23 @@ export function check(d, id) {
   assert(/^[\d_.-]{1,40}$/.test(key), at + ' answer must fit in saved progress')
   assert(answerText(d).length, at)
   assert(!complete(d, ''), at)
-  const n = { sort: d.cards, match: d.left, spot: d.cells, fill: d.tiles, build: d.names, rank: d.items }[d.kind]
+  const n = {
+    sort: d.cards,
+    match: d.left,
+    spot: d.cells,
+    fill: d.tiles,
+    build: d.names,
+    rank: d.items,
+  }[d.kind]
   if (n) assert(n.length > 1 && n.length <= 10, at + ' needs two to ten pieces')
-  if (n && d.kind !== 'fill' && d.kind !== 'spot') assert.equal(new Set(n).size, n.length, at + ' has duplicate pieces')
+  if (n && d.kind !== 'fill' && d.kind !== 'spot')
+    assert.equal(new Set(n).size, n.length, at + ' has duplicate pieces')
   if (d.kind === 'sort') {
     assert(d.bins.length > 1 && d.bins.length <= 6, at)
-    assert(d.bins.every((_, i) => d.key.includes(String(i))), at + ' has an empty group')
+    assert(
+      d.bins.every((_, i) => d.key.includes(String(i))),
+      at + ' has an empty group',
+    )
     assert([...d.key].every((i) => +i < d.bins.length) && d.key.length === d.cards.length, at)
   }
   if (d.kind === 'match') assert.equal(new Set(d.right).size, d.right.length, at)
@@ -34,7 +54,10 @@ export function check(d, id) {
     assert(!correct(d, String(d.min)) && !correct(d, String(d.max)), at + ' answer sits at the edge')
   }
   if (d.kind === 'spot') {
-    assert([...d.key].every((i) => +i < d.cells.length), at)
+    assert(
+      [...d.key].every((i) => +i < d.cells.length),
+      at,
+    )
     assert.equal([...d.key].sort().join(''), d.key, at)
     if (d.cols > 1) assert.equal(d.cells.length % d.cols, 0, at + ' grid is uneven')
   }
@@ -50,10 +73,20 @@ export function check(d, id) {
   }
   if (d.kind === 'fill') {
     assert.equal(slots(d), d.parts.length - 1, at)
-    assert(d.tiles.every((t) => /[\p{L}\p{N}]/u.test(t) && !/[[\],]$/.test(t)), at + ' has a broken tile')
-    assert(d.parts.every((t) => !/[[\]]/.test(t)), at + ' has a stray bracket')
+    assert(
+      d.tiles.every((t) => /[\p{L}\p{N}]/u.test(t) && !/[[\],]$/.test(t)),
+      at + ' has a broken tile',
+    )
+    assert(
+      d.parts.every((t) => !/[[\]]/.test(t)),
+      at + ' has a stray bracket',
+    )
   }
-  if (d.kind === 'spot' && d.cols > 5) assert(d.cells.every((c) => c.length <= 4), at + ' is too wide for a phone')
+  if (d.kind === 'spot' && d.cols > 5)
+    assert(
+      d.cells.every((c) => c.length <= 4),
+      at + ' is too wide for a phone',
+    )
 }
 
 test('language lessons are 50 to 70 percent explanation', () => {
@@ -93,6 +126,12 @@ test('every question names the claim it supports', () => {
     for (const d of [t.one, t.two]) if (d) assert(d.ask && d.hint && d.why, id + ' question text')
   }
 })
+test('spelling is American throughout', () => {
+  const text = JSON.stringify([taught, openers])
+  const british =
+    /\b(backwards|afterwards|towards|colour\w*|behaviour\w*|favour\w*|neighbour\w*|centre\w*|grey|learnt|analyse\w*|cancell(ed|ing)|modell(ed|ing)|labell(ed|ing)|summaris(e|es|ed|ing|ation)|optimis(e|es|ed|ing|ation)|normalis(e|es|ed|ing|ation)|organis(e|es|ed|ing|ation)|recognis(e|es|ed|ing|ation))\b/i
+  assert.equal(text.match(british)?.[0], undefined)
+})
 test('question formats have valid answers and vary', () => {
   for (const [id, t] of entries) for (const d of [t.one, t.two]) if (d) check(d, id)
   for (const [id, d] of Object.entries(openers)) check(d, id)
@@ -112,7 +151,9 @@ test('other courses open at least half of each unit in a new way', () => {
   for (const id of Object.keys(openers)) assert(allLessons[id - 1] && !taught[id], id)
 })
 test('wrong answers get specific help', () => {
-  for (const d of [...entries.flatMap(([, t]) => [t.one, t.two]), ...Object.values(openers)].filter(Boolean)) {
+  for (const d of [...entries.flatMap(([, t]) => [t.one, t.two]), ...Object.values(openers)].filter(
+    Boolean,
+  )) {
     let wrong
     if (d.kind === 'place') wrong = String(d.min)
     else if (d.kind === 'spot') wrong = String(digits(d.cells.length).find((i) => !d.key.includes(i)))
@@ -140,7 +181,13 @@ test('a saved place is restored safely', () => {
   assert.equal(screens(undefined).length, 2)
 })
 test('numbers quoted from the counting passage are right', () => {
-  assert.deepEqual(follow('rain'), [['fell', 2], ['stopped', 1]])
+  assert.deepEqual(follow('rain'), [
+    ['fell', 2],
+    ['stopped', 1],
+  ])
   assert.deepEqual(follow('umbrella'), [])
-  assert.equal(follow('the').reduce((s, r) => s + r[1], 0), 9)
+  assert.equal(
+    follow('the').reduce((s, r) => s + r[1], 0),
+    9,
+  )
 })

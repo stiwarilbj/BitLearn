@@ -88,7 +88,8 @@ function App() {
   }, [])
   useEffect(() => {
     document.title =
-      (lesson?.title ?? (onCourse ? course.title : page[0].toUpperCase() + page.slice(1))) + ' · BitLearn'
+      (lesson?.title ?? (onCourse ? course.title : page[0].toUpperCase() + page.slice(1))) +
+      ' · BitLearn'
   }, [page, lesson, course, onCourse])
   useEffect(() => {
     try {
@@ -171,27 +172,27 @@ function App() {
       </header>
       {lesson ? (
         <Suspense fallback={<main className="player" aria-busy="true" />}>
-        <Player
-          key={lesson.id}
-          lesson={lesson}
-          w={p.work[lesson.id] || { step: 0, at: 0 }}
-          save={(patch) => save(lesson.id, patch)}
-          exit={exit}
-          advance={() => {
-            if (mode === 'practice') {
-              location.hash = practicePath
-            } else if (isLast(lesson.id)) exit()
-            else begin(lesson.id + 1)
-          }}
-          practice={mode === 'practice'}
-          starred={p.stars[lesson.id] > 0}
-          star={() =>
-            update((old) => ({
-              ...old,
-              stars: { ...old.stars, [lesson.id]: Date.now() * (old.stars[lesson.id] > 0 ? -1 : 1) },
-            }))
-          }
-        />
+          <Player
+            key={lesson.id}
+            lesson={lesson}
+            w={p.work[lesson.id] || { step: 0, at: 0 }}
+            save={(patch) => save(lesson.id, patch)}
+            exit={exit}
+            advance={() => {
+              if (mode === 'practice') {
+                location.hash = practicePath
+              } else if (isLast(lesson.id)) exit()
+              else begin(lesson.id + 1)
+            }}
+            practice={mode === 'practice'}
+            starred={p.stars[lesson.id] > 0}
+            star={() =>
+              update((old) => ({
+                ...old,
+                stars: { ...old.stars, [lesson.id]: Date.now() * (old.stars[lesson.id] > 0 ? -1 : 1) },
+              }))
+            }
+          />
         </Suspense>
       ) : (
         <main>

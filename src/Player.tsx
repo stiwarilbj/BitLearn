@@ -84,24 +84,24 @@ export function Player({
       ? nudge(play, draft)
       : (play.hint ?? (second ? 'Look back at the explanation before this question.' : hint))
     : second
-    ? lab
-      ? answer === correct
-        ? 'This setting meets the goal. Check your answer to see why.'
-        : visual
-          ? advice(lesson.demo, answer)
-          : interview
-            ? guide(lesson.action, answer)
-            : system
-              ? coach(lesson.drill, answer)
-              : coaching(task[1], Number(answer || scenario(task[1]).seed))
-      : status === 'retry'
-        ? [...answer].some((n) => !correct.includes(n))
-          ? 'At least one selected answer does not fit. Test each selection against the question.'
-          : 'Your selections fit so far. Look for another answer that also works.'
-        : 'There are ' +
-          correct.length +
-          ' correct choices. Try applying the rule from the first example to each one.'
-    : hint
+      ? lab
+        ? answer === correct
+          ? 'This setting meets the goal. Check your answer to see why.'
+          : visual
+            ? advice(lesson.demo, answer)
+            : interview
+              ? guide(lesson.action, answer)
+              : system
+                ? coach(lesson.drill, answer)
+                : coaching(task[1], Number(answer || scenario(task[1]).seed))
+        : status === 'retry'
+          ? [...answer].some((n) => !correct.includes(n))
+            ? 'At least one selected answer does not fit. Test each selection against the question.'
+            : 'Your selections fit so far. Look for another answer that also works.'
+          : 'There are ' +
+            correct.length +
+            ' correct choices. Try applying the rule from the first example to each one.'
+      : hint
   const choose = (val: string) => {
     if (ok) return
     say('idle')
@@ -185,154 +185,155 @@ export function Player({
           <Reading page={screen.page} />
         ) : (
           <>
-        <h1>{title}</h1>
-        {play?.idea && (
-          <div className="primer">
-            <Prose text={play.idea} />
-          </div>
-        )}
-        {practice && lessonPages && !second && (
-          <details className="recap reread">
-            <summary>Reread the explanation</summary>
-            {[...lessonPages.before, ...lessonPages.between].map((p) => (
-              <section key={p.title}>
-                <h2>{p.title}</h2>
-                <Prose text={p.text} />
-              </section>
-            ))}
-          </details>
-        )}
-        <p>{ask}</p>
-        {!second && (!play || play.look) &&
-          (visual ? (
-            <VisualDemo d={lesson.demo} key="explore" />
-          ) : interview ? (
-            <BoardView board={lesson.board} />
-          ) : system ? (
-            <Trace lesson={lesson} />
-          ) : (
-            <Example lesson={lesson} selected={options[Number(w.answer)]} />
-          ))}
-        {play ? (
-          <PlayBoard
-            key={second ? 'two' : 'one'}
-            d={play}
-            draft={draft}
-            locked={ok}
-            change={(draft) => {
-              say('idle')
-              save({ draft })
-            }}
-          />
-        ) : second && visual ? (
-          <VisualDemo key="apply" d={lesson.demo} choose={choose} answer={answer} locked={ok} />
-        ) : second && interview ? (
-          <InterviewTask action={lesson.action} value={answer} locked={ok} choose={choose} />
-        ) : second && system ? (
-          <SystemExperiment id={id} d={lesson.drill} value={answer} locked={ok} choose={choose} />
-        ) : lab ? (
-          <ModelView
-            code={task[1]}
-            locked={ok}
-            value={w.answer !== undefined ? Number(answer) : undefined}
-            onChange={(v) => choose(String(v))}
-          />
-        ) : (
-          <>
-            {second && id === 44 && <Example lesson={lesson} />}
-            {second && id !== 44 && (
-              <details className="recap">
-                <summary>Review the example</summary>
-                <p>{prompt}</p>
-                <Example lesson={lesson} />
-                <p>{why}</p>
+            <h1>{title}</h1>
+            {play?.idea && (
+              <div className="primer">
+                <Prose text={play.idea} />
+              </div>
+            )}
+            {practice && lessonPages && !second && (
+              <details className="recap reread">
+                <summary>Reread the explanation</summary>
+                {[...lessonPages.before, ...lessonPages.between].map((p) => (
+                  <section key={p.title}>
+                    <h2>{p.title}</h2>
+                    <Prose text={p.text} />
+                  </section>
+                ))}
               </details>
             )}
-            {second && <p className="small">Select all that apply.</p>}
-            <div className={'choices ' + (second ? 'multi' : '')}>
-              {options.map((o, i) => {
-                const picked = second ? answer.includes(String(i)) : answer === String(i)
-                return (
-                  <button
-                    key={o}
-                    className={(picked ? 'picked ' : '') + (ok && picked ? 'pass' : '')}
-                    disabled={ok}
-                    aria-pressed={picked}
-                    onClick={() =>
-                      choose(
-                        second
-                          ? picked
-                            ? answer.replace(String(i), '')
-                            : [...answer, String(i)].sort().join('')
-                          : String(i),
-                      )
-                    }
-                  >
-                    {second && <span className="tick">{picked && '✓'}</span>}
-                    {o}
-                  </button>
-                )
-              })}
-            </div>
-          </>
-        )}
-        {(ok || status !== 'idle') && (
-          <aside ref={notice} className={'feedback ' + (ok ? 'good' : '')} role="status">
-            <strong>
-              {ok ? (
-                <>
-                  <CheckCircle2 size={22} />
-                  {second ? 'Lesson complete' : 'That’s right'}
-                </>
-              ) : status === 'retry' ? (
-                'Try again'
-              ) : status === 'hint' ? (
-                'A hint'
+            <p>{ask}</p>
+            {!second &&
+              (!play || play.look) &&
+              (visual ? (
+                <VisualDemo d={lesson.demo} key="explore" />
+              ) : interview ? (
+                <BoardView board={lesson.board} />
+              ) : system ? (
+                <Trace lesson={lesson} />
               ) : (
-                'How it works'
-              )}
-            </strong>
-            {ok || status === 'explain' ? (
-              <>
-                {!ok && (
-                  <div>
-                    {play ? answerText(play) : lab
-                      ? visual
-                        ? showKey(lesson.demo)
-                        : interview
-                          ? solutionText(lesson.action)
-                          : system
-                            ? describe(lesson.drill)
-                            : scenario(task[1]).label +
-                              ' = ' +
-                              (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
-                      : second
-                        ? [...correct].map((n) => options[+n]).join(' • ')
-                        : choices[0]}
-                  </div>
-                )}
-                {result}
-                {ok && claim && (
-                  <p className="proves">
-                    <b>What this shows</b> {claim}
-                  </p>
-                )}
-              </>
+                <Example lesson={lesson} selected={options[Number(w.answer)]} />
+              ))}
+            {play ? (
+              <PlayBoard
+                key={second ? 'two' : 'one'}
+                d={play}
+                draft={draft}
+                locked={ok}
+                change={(draft) => {
+                  say('idle')
+                  save({ draft })
+                }}
+              />
+            ) : second && visual ? (
+              <VisualDemo key="apply" d={lesson.demo} choose={choose} answer={answer} locked={ok} />
+            ) : second && interview ? (
+              <InterviewTask action={lesson.action} value={answer} locked={ok} choose={choose} />
+            ) : second && system ? (
+              <SystemExperiment id={id} d={lesson.drill} value={answer} locked={ok} choose={choose} />
+            ) : lab ? (
+              <ModelView
+                code={task[1]}
+                locked={ok}
+                value={w.answer !== undefined ? Number(answer) : undefined}
+                onChange={(v) => choose(String(v))}
+              />
             ) : (
-              feedback
+              <>
+                {second && id === 44 && <Example lesson={lesson} />}
+                {second && id !== 44 && (
+                  <details className="recap">
+                    <summary>Review the example</summary>
+                    <p>{prompt}</p>
+                    <Example lesson={lesson} />
+                    <p>{why}</p>
+                  </details>
+                )}
+                {second && <p className="small">Select all that apply.</p>}
+                <div className={'choices ' + (second ? 'multi' : '')}>
+                  {options.map((o, i) => {
+                    const picked = second ? answer.includes(String(i)) : answer === String(i)
+                    return (
+                      <button
+                        key={o}
+                        className={(picked ? 'picked ' : '') + (ok && picked ? 'pass' : '')}
+                        disabled={ok}
+                        aria-pressed={picked}
+                        onClick={() =>
+                          choose(
+                            second
+                              ? picked
+                                ? answer.replace(String(i), '')
+                                : [...answer, String(i)].sort().join('')
+                              : String(i),
+                          )
+                        }
+                      >
+                        {second && <span className="tick">{picked && '✓'}</span>}
+                        {o}
+                      </button>
+                    )
+                  })}
+                </div>
+              </>
             )}
-            {second && ok && isConcept(lesson) && <Followup lesson={lesson} />}
-            {(ok || status === 'explain') && (
-              <Tutor key={w.step} question={ask} why={result} />
+            {(ok || status !== 'idle') && (
+              <aside ref={notice} className={'feedback ' + (ok ? 'good' : '')} role="status">
+                <strong>
+                  {ok ? (
+                    <>
+                      <CheckCircle2 size={22} />
+                      {second ? 'Lesson complete' : 'That’s right'}
+                    </>
+                  ) : status === 'retry' ? (
+                    'Try again'
+                  ) : status === 'hint' ? (
+                    'A hint'
+                  ) : (
+                    'How it works'
+                  )}
+                </strong>
+                {ok || status === 'explain' ? (
+                  <>
+                    {!ok && (
+                      <div>
+                        {play
+                          ? answerText(play)
+                          : lab
+                            ? visual
+                              ? showKey(lesson.demo)
+                              : interview
+                                ? solutionText(lesson.action)
+                                : system
+                                  ? describe(lesson.drill)
+                                  : scenario(task[1]).label +
+                                    ' = ' +
+                                    (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
+                            : second
+                              ? [...correct].map((n) => options[+n]).join(' • ')
+                              : choices[0]}
+                      </div>
+                    )}
+                    {result}
+                    {ok && claim && (
+                      <p className="proves">
+                        <b>What this shows</b> {claim}
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  feedback
+                )}
+                {second && ok && isConcept(lesson) && <Followup lesson={lesson} />}
+                {(ok || status === 'explain') && <Tutor key={w.step} question={ask} why={result} />}
+              </aside>
             )}
-          </aside>
-        )}
-        {isConcept(lesson) && <ConceptLink unit={lesson.unit} />}
-        {isArchitecture(lesson) && <ArchLink unit={lesson.unit} />}
-        {isOperating(lesson) && <OSLink unit={lesson.unit} />}
-        {isLanguage(lesson) && <LabLink unit={lesson.unit} />}
-        {interview && <Explore lesson={lesson} />}
-        {second && ok && system && <RelatedLab id={id} />}
+            {isConcept(lesson) && <ConceptLink unit={lesson.unit} />}
+            {isArchitecture(lesson) && <ArchLink unit={lesson.unit} />}
+            {isOperating(lesson) && <OSLink unit={lesson.unit} />}
+            {isLanguage(lesson) && <LabLink unit={lesson.unit} />}
+            {interview && <Explore lesson={lesson} />}
+            {second && ok && system && <RelatedLab id={id} />}
           </>
         )}
       </div>

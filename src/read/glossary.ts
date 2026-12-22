@@ -1,43 +1,58 @@
 // One plain sentence per term. Keys are lower case.
 export const glossary: Record<string, string> = {
-  'language model': 'is a program that reads text and gives a chance to each piece of text that could come next.',
-  token: 'means one piece of text the model reads or writes: a word, part of a word, a space or a symbol.',
+  'language model':
+    'is a program that reads text and gives a chance to each piece of text that could come next.',
+  token:
+    'means one piece of text the model reads or writes: a word, part of a word, a space or a symbol.',
   logit: 'is the raw score a model gives a token before the scores are turned into chances.',
-  softmax: 'turns a list of scores into positive shares that add up to 1. Bigger scores get bigger shares.',
+  softmax:
+    'turns a list of scores into positive shares that add up to 1. Bigger scores get bigger shares.',
   distribution: 'means a full set of chances for every option, adding up to 100%.',
   target: 'is the right answer the model is graded against at one position.',
   'causal mask': 'hides later positions, so a prediction can use only what came before it.',
-  'self-supervised': 'learning takes its answers from the data itself, so people do not have to label anything.',
+  'self-supervised':
+    'learning takes its answers from the data itself, so people do not have to label anything.',
   bigram: 'means a pair of neighboring words. A bigram model predicts from one previous word.',
-  'neural network': 'is a chain of simple calculations with adjustable numbers that are tuned from examples.',
+  'neural network':
+    'is a chain of simple calculations with adjustable numbers that are tuned from examples.',
   context: 'is all the text a model can read when it makes a prediction.',
   prefix: 'is the text that comes before the token being predicted.',
   attention: 'lets each token look at other tokens and collect what is useful from them.',
-  'conditional probability': 'is the chance of something given that something else has already happened.',
+  'conditional probability':
+    'is the chance of something given that something else has already happened.',
   'chain rule': 'says the chance of a whole sequence is the product of the chances of its steps.',
   logarithm: 'turns multiplying into adding. In base 2, each halving counts as −1.',
   autoregressive: 'means each output is fed back in as part of the next input.',
   'end token': 'is a special token a model writes to say it has finished.',
   weights: 'are the numbers inside a model that training adjusts. They stay fixed while you use it.',
-  'in-context learning': 'means picking up a fact or pattern from the prompt, with no change to the weights.',
+  'in-context learning':
+    'means picking up a fact or pattern from the prompt, with no change to the weights.',
   'fine-tuning': 'is extra training that changes the weights of a model that has already been trained.',
   embedding: 'is the learned list of numbers that stands for a token inside the model.',
-  transformer: 'is the layered network design behind most language models. It mixes context in through attention.',
-  'subword tokenization': 'cuts text into pieces that can be smaller than words, so rare words are built from common parts.',
+  transformer:
+    'is the layered network design behind most language models. It mixes context in through attention.',
+  'subword tokenization':
+    'cuts text into pieces that can be smaller than words, so rare words are built from common parts.',
   byte: 'is a number from 0 to 255, the basic unit computers use to store text.',
   'utf-8': 'is the standard way to turn characters into bytes. A character takes one to four of them.',
-  'byte pair encoding': 'builds a token list by repeatedly joining the pair of neighbors that appears most often.',
-  'special token': 'is a token that marks structure, such as the end of a turn, instead of ordinary text.',
+  'byte pair encoding':
+    'builds a token list by repeatedly joining the pair of neighbors that appears most often.',
+  'special token':
+    'is a token that marks structure, such as the end of a turn, instead of ordinary text.',
   'chat template': 'is the exact layout a model expects a conversation to be written in.',
   vocabulary: 'is the full list of tokens a model can read and write.',
-  'context window': 'is the largest number of tokens a model can handle at once, counting its own reply.',
+  'context window':
+    'is the largest number of tokens a model can handle at once, counting its own reply.',
   'one-hot': 'means a list of zeros with a single 1 that marks which item you mean.',
   'dot product': 'multiplies two lists number by number and adds the results into one score.',
-  'cosine similarity': 'compares the directions of two vectors and ignores their lengths. It runs from −1 to 1.',
+  'cosine similarity':
+    'compares the directions of two vectors and ignores their lengths. It runs from −1 to 1.',
   matrix: 'is a grid of numbers that blends one list of numbers into another.',
   projection: 'means multiplying a vector by a matrix to get a new view of it.',
-  'hidden state': 'is the vector for one token partway through the network, after context has been mixed in.',
-  activation: 'is a number the network computes for one particular input. It is not stored as part of the model.',
+  'hidden state':
+    'is the vector for one token partway through the network, after context has been mixed in.',
+  activation:
+    'is a number the network computes for one particular input. It is not stored as part of the model.',
   'bag of words': 'treats a text as a pile of words and ignores their order.',
   'sinusoidal position': 'marks each position with sine and cosine waves of different speeds.',
   rope: 'marks position by rotating a vector, with a bigger turn for later positions.',
@@ -48,17 +63,20 @@ export const glossary: Record<string, string> = {
   value: 'is the vector a word hands over once another word pays attention to it.',
   quadratic: 'growth means that doubling the input makes the work four times as large.',
   'attention head': 'is one complete run of attention with its own query, key and value matrices.',
-  'multi-head attention': 'runs several attention heads side by side, so each can look for something different.',
+  'multi-head attention':
+    'runs several attention heads side by side, so each can look for something different.',
   concatenation: 'means placing lists end to end to make one longer list.',
   'residual connection': 'adds a layer’s input to its output, so the layer only has to supply a change.',
   normalization: 'rescales the numbers in a vector so that they have a standard size.',
   'feed-forward network': 'is the part of a block that processes each word’s vector by itself.',
   relu: 'turns negative numbers into zero and leaves positive ones alone.',
   gate: 'is a multiplier that decides how much of a signal gets through.',
-  'transformer block': 'is one round of attention and feed-forward processing, with shortcuts around both.',
+  'transformer block':
+    'is one round of attention and feed-forward processing, with shortcuts around both.',
   decoder: 'is a transformer that hides the future, which lets it write text one token at a time.',
   'weight tying': 'uses one table both to look up input tokens and to score output tokens.',
-  temperature: 'divides the scores before softmax. Low values favor the leader, high values even things out.',
+  temperature:
+    'divides the scores before softmax. Low values favor the leader, high values even things out.',
   'greedy decoding': 'always takes the most likely next token.',
   sampling: 'means picking the next token at random, in proportion to its chance.',
   seed: 'is the starting number for a random generator. The same seed gives the same sequence.',
@@ -82,7 +100,8 @@ export const glossary: Record<string, string> = {
   'data curation': 'is the work of collecting, cleaning and choosing the text a model trains on.',
   deduplication: 'removes repeated documents so that no single page counts too often.',
   hash: 'is a short fingerprint computed from data. Equal data gives an equal hash.',
-  contamination: 'means test material has leaked into the training text, which makes scores look too good.',
+  contamination:
+    'means test material has leaked into the training text, which makes scores look too good.',
   padding: 'fills short texts with blanks so that every text in a batch has the same length.',
   packing: 'places several short texts in one row so that less space is wasted on blanks.',
   'data parallelism': 'gives each chip a copy of the model and a different part of the batch.',
@@ -116,15 +135,18 @@ export const glossary: Record<string, string> = {
   'prefix caching': 'reuses the cache of a shared beginning for many requests.',
   'grouped-query attention': 'lets several query heads share one set of keys and values.',
   batch: 'is a group of texts or requests that are processed together.',
-  'continuous batching': 'lets new requests join as soon as others finish, without waiting for the whole batch.',
+  'continuous batching':
+    'lets new requests join as soon as others finish, without waiting for the whole batch.',
   quantization: 'stores numbers with fewer digits to save memory, at the cost of small rounding errors.',
   flashattention: 'computes ordinary attention in small tiles, which saves memory and time.',
   'sparse attention': 'lets each token look at only some of the others.',
   anchor: 'is a position, often at the start, that every later token may look at.',
-  'mixture of experts': 'splits a layer into several networks and uses only a few of them for each token.',
+  'mixture of experts':
+    'splits a layer into several networks and uses only a few of them for each token.',
   router: 'is the small part that decides which experts handle a token.',
   'speculative decoding': 'has a small model draft tokens that a large model then checks in one pass.',
-  'retrieval-augmented generation': 'finds relevant text first and has the model answer with that text in its prompt.',
+  'retrieval-augmented generation':
+    'finds relevant text first and has the model answer with that text in its prompt.',
   chunk: 'is a passage cut from a longer document so that it can be searched and quoted.',
   overlap: 'means that neighboring chunks repeat a few words, so sentences at the border stay whole.',
   'dense retrieval': 'searches by comparing vectors that capture meaning.',

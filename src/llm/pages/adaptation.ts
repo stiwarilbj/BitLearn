@@ -10,7 +10,9 @@ export const adaptation = [
         `Ask a base model *What is the capital of France?* and you may get *What is the capital of Spain? What is the capital of Italy?* It isn't being difficult. It has seen many quizzes, and in a quiz, a question is usually followed by another question.
 
 It does exactly what it learned to do, which is to carry on the text. Being helpful was never part of the job.`,
-        box('> What is the capital of France?|What is the capital of Spain?|What is the capital of Italy?'),
+        box(
+          '> What is the capital of France?|What is the capital of Spain?|What is the capital of Italy?',
+        ),
       ),
       page(
         'Show it the job',
@@ -48,7 +50,12 @@ Quality beats quantity here. A small set of careful examples can do better than 
         `A training example contains a question and an answer. Should the model be graded on both? Not usually. You want it to get better at *answering*, not at guessing what people will ask.
 
 So the loss is switched off for the question and left on for the reply. This is called [[loss masking]].`,
-        ribbon('What gets graded', 'USER|2 + 3?|ASSISTANT|5|END', 'Only the reply and its ending', [3, 4]),
+        ribbon(
+          'What gets graded',
+          'USER|2 + 3?|ASSISTANT|5|END',
+          'Only the reply and its ending',
+          [3, 4],
+        ),
       ),
       page(
         'Ungraded is not unseen',
@@ -79,14 +86,23 @@ If a fine-tuned model rambles, check whether the end marker was part of what it 
         `You can adapt a model without training it at all. Put a few worked examples in the prompt, then your real question. This is [[few-shot prompting]].
 
 It works because the model is so good at spotting patterns in text. Show it three reviews with labels and it will label the fourth. No weight moves, and the effect ends along with the conversation.`,
-        box('> Great film! → positive|> I left halfway. → negative|> Can’t wait to see it again. →|positive'),
+        box(
+          '> Great film! → positive|> I left halfway. → negative|> Can’t wait to see it again. →|positive',
+        ),
       ),
       page(
         'Examples take up room',
         `Every example uses tokens, and all of them share the window with your question and the reply. Here, each one costs 8 tokens out of 48.
 
 Add examples and watch the free space vanish. The first one or two usually help the most. After that you are mainly paying for more of the same, on every single request.`,
-        tune('Examples', 4, 0, (x) => budget('Task|Examples|Reply', [12, 8 * x, 12], 48, x + ' examples, ' + (24 + 8 * x) + ' tokens in total')),
+        tune('Examples', 4, 0, (x) =>
+          budget(
+            'Task|Examples|Reply',
+            [12, 8 * x, 12],
+            48,
+            x + ' examples, ' + (24 + 8 * x) + ' tokens in total',
+          ),
+        ),
       ),
     ],
     [
@@ -124,7 +140,9 @@ It is also heavy. For each weight that can move, training has to keep the weight
         `You can save a lot by freezing parts of the model. A frozen weight still takes part in every calculation, so it must stay in memory, but it needs no gradient and no averages.
 
 Choose how many of the four blocks to train. The weights always take 60 units. Only the extra baggage grows.`,
-        tune('Blocks being trained', 4, 1, (x) => budget('Weights|Training extras', [60, 15 * x], 120, x + ' of 4 blocks can change')),
+        tune('Blocks being trained', 4, 1, (x) =>
+          budget('Weights|Training extras', [60, 15 * x], 120, x + ' of 4 blocks can change'),
+        ),
       ),
     ],
     [],
@@ -164,7 +182,20 @@ The files are tiny. You can keep one big model and swap in different notes for d
         `A full change to an 8 × 8 grid needs 64 numbers. LoRA writes it as a tall thin grid times a short wide one. With a [[rank]] of 1, that is 8 + 8 = 16 numbers.
 
 Raise the rank and the saving shrinks, until at rank 4 there is none left. Real grids are thousands wide, so a rank of 8 or 16 is still a tiny fraction.`,
-        tune('Rank', 6, 1, (r) => bars('Full change|LoRA', [64, 16 * r], '8 × ' + r + ' and ' + r + ' × 8, or ' + 16 * r + ' numbers', '', 96), 1),
+        tune(
+          'Rank',
+          6,
+          1,
+          (r) =>
+            bars(
+              'Full change|LoRA',
+              [64, 16 * r],
+              '8 × ' + r + ' and ' + r + ' × 8, or ' + 16 * r + ' numbers',
+              '',
+              96,
+            ),
+          1,
+        ),
       ),
     ],
     [
@@ -173,7 +204,10 @@ Raise the rank and the saving shrinks, until at rank 4 there is none left. Real 
         `A low-rank change can only push in a few directions at once. Imagine adjusting a photo with two sliders and nothing else. You can make it warmer or brighter, but you can't repaint the sky.
 
 For many tasks, two sliders are plenty. Adapting to a new style or format turns out to need only a few directions. Learning a large body of new facts may need more.`,
-        versus('Fits LoRA: New tone; New format; A narrow task', 'May need more: A new language; A big new field'),
+        versus(
+          'Fits LoRA: New tone; New format; A narrow task',
+          'May need more: A new language; A big new field',
+        ),
       ),
     ],
     [],
@@ -203,7 +237,16 @@ You have seen this shape before. It is a residual connection again, wrapped arou
         `The side road has a volume control. At 0, you get the original model back, untouched. Turn it up and the output shifts along a direction that was learned in training.
 
 This makes LoRA easy to undo, and easy to compare. If the adapted model misbehaves, switch off the notes and check whether the original does the same.`,
-        tune('Adapter strength', 4, 0, (x) => plane('Original|Adapted', [[1, 2], [1 + x, 2 - x]], '[1, 2] + ' + x + ' × [1, −1]')),
+        tune('Adapter strength', 4, 0, (x) =>
+          plane(
+            'Original|Adapted',
+            [
+              [1, 2],
+              [1 + x, 2 - x],
+            ],
+            '[1, 2] + ' + x + ' × [1, −1]',
+          ),
+        ),
       ),
     ],
     [
@@ -234,7 +277,15 @@ This is [[catastrophic forgetting]]. The weights that did one job are being reus
         `A simple remedy is to mix some general examples back in, so that old skills get some practice too. Slide the share upward. Writing recovers, and code slips a little.
 
 You can't have the maximum of both. What you can do is decide how much writing quality you need, then give the rest to code.`,
-        tune('General examples, in tenths', 5, 0, (x) => bars('Code|Writing', [[94, 92, 89, 85, 80, 74][x], [64, 71, 76, 79, 81, 82][x]], 'Example scores with ' + 10 * x + '% general text', '%', 100)),
+        tune('General examples, in tenths', 5, 0, (x) =>
+          bars(
+            'Code|Writing',
+            [[94, 92, 89, 85, 80, 74][x], [64, 71, 76, 79, 81, 82][x]],
+            'Example scores with ' + 10 * x + '% general text',
+            '%',
+            100,
+          ),
+        ),
       ),
     ],
     [
@@ -273,7 +324,10 @@ Try a clear instruction. If that isn't enough, add examples. If facts are missin
         `One question settles most cases. Is the model missing a *fact*, or does it have the wrong *habit*?
 
 Facts that change, such as prices, schedules or yesterday's news, belong in something you can look up and correct. Habits, such as a format it should follow in every reply, suit training. Trying to train in a daily price list means that you will be training every day.`,
-        versus('Missing fact: Look it up; Easy to update', 'Wrong habit: Show examples; Train if it persists'),
+        versus(
+          'Missing fact: Look it up; Easy to update',
+          'Wrong habit: Show examples; Train if it persists',
+        ),
       ),
     ],
     [
@@ -282,7 +336,10 @@ Facts that change, such as prices, schedules or yesterday's news, belong in some
         `Suppose you decide to fine-tune. Measure first. Write down how often the problem happens now, on a set of examples you will not train on. Then train, and measure again on that same set.
 
 Without the first number, you'll be left with "it feels better". That feeling is unreliable, especially right after you have spent a week on something.`,
-        map('Before:1.5:3|After prompt:5:5.6|After training:8.5:8', 'Before>After prompt|After prompt>After training'),
+        map(
+          'Before:1.5:3|After prompt:5:5.6|After training:8.5:8',
+          'Before>After prompt|After prompt>After training',
+        ),
       ),
     ],
     [
@@ -291,7 +348,11 @@ Without the first number, you'll be left with "it feels better". That feeling is
         `Fine-tuning needs somebody to write down the right answer. For many tasks, that is hard. What is *the* right poem, or *the* right apology?
 
 Yet you can usually tell which of two is better. The next unit builds on that small observation, and it is how most assistants got their manners.`,
-        probs('I can write the best answer|I can tell which is better', [0.3, 0.9], 'A guess at how often each is true for you'),
+        probs(
+          'I can write the best answer|I can tell which is better',
+          [0.3, 0.9],
+          'A guess at how often each is true for you',
+        ),
       ),
     ],
     [

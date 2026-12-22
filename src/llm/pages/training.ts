@@ -1,6 +1,17 @@
 import { bars, curve, fmt, nums, ribbon, sigmoid, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import { balance, formula, live, loop, machine, page, stack, steps, teach, versus } from '../../read/model.ts'
+import {
+  balance,
+  formula,
+  live,
+  loop,
+  machine,
+  page,
+  stack,
+  steps,
+  teach,
+  versus,
+} from '../../read/model.ts'
 
 const drop = (() => {
   let w = -1
@@ -18,7 +29,12 @@ export const training = [
         `Picture a teacher who stops you at every wrong note, puts your finger on the right key and has you carry on from there. You never get lost, because one mistake doesn't lead to the next.
 
 Models are trained in the same way. Whatever the model guesses, its next guess starts from the *real* text. This is called [[teacher forcing]].`,
-        ribbon('Guess, get corrected, carry on', 'The|cat|sat|down', 'The model guessed “dog”, but it reads “cat” from here on', [1]),
+        ribbon(
+          'Guess, get corrected, carry on',
+          'The|cat|sat|down',
+          'The model guessed “dog”, but it reads “cat” from here on',
+          [1],
+        ),
       ),
       page(
         'Training and writing differ',
@@ -26,7 +42,12 @@ Models are trained in the same way. Whatever the model guesses, its next guess s
 
 So a model spends its training reading good text and then has to live with its own. One odd word can take it somewhere that its training rarely prepared it for.`,
         swap('Training|Writing', 0, (i) =>
-          ribbon('The model guessed “dog”', ['The|cat|?', 'The|dog|?'][i], ['Next guess builds on the real text', 'Next guess builds on its own word'][i], [1]),
+          ribbon(
+            'The model guessed “dog”',
+            ['The|cat|?', 'The|dog|?'][i],
+            ['Next guess builds on the real text', 'Next guess builds on its own word'][i],
+            [1],
+          ),
         ),
       ),
     ],
@@ -108,7 +129,13 @@ An average of "2.3 bits" is not something most people have a feel for, so there 
 
 Move the last loss and see both numbers respond. Perplexity is 2 raised to the average, so it climbs quickly: one extra bit of average loss doubles the number of doors.`,
         tune('Third token’s loss', 8, 0, (x) =>
-          bars('Token 1|Token 2|Token 3|Average|Perplexity', [1, 3, x, (4 + x) / 3, 2 ** ((4 + x) / 3)], 'Average ' + fmt((4 + x) / 3) + ' bits, or ' + fmt(2 ** ((4 + x) / 3)) + ' doors', '', 16),
+          bars(
+            'Token 1|Token 2|Token 3|Average|Perplexity',
+            [1, 3, x, (4 + x) / 3, 2 ** ((4 + x) / 3)],
+            'Average ' + fmt((4 + x) / 3) + ' bits, or ' + fmt(2 ** ((4 + x) / 3)) + ' doors',
+            '',
+            16,
+          ),
         ),
       ),
     ],
@@ -147,7 +174,13 @@ Common sense says to raise water and lower the other two. The math agrees, and i
 
 Change the right answer and watch. The correct word always gets the only negative number, and the bigger the mistake, the harder the push. A word that already had 99% would hardly be touched.`,
         swap('Answer: tea|Answer: juice|Answer: water', 2, (i) =>
-          bars('tea|juice|water', [0.5, 0.3, 0.2].map((p, j) => p - Number(i === j)), 'Chance minus target. The three always add up to 0', '', 1),
+          bars(
+            'tea|juice|water',
+            [0.5, 0.3, 0.2].map((p, j) => p - Number(i === j)),
+            'Chance minus target. The three always add up to 0',
+            '',
+            1,
+          ),
         ),
       ),
     ],
@@ -180,14 +213,19 @@ The words that lose most are those the model was most wrongly sure about. *Tea* 
         `The scores were wrong, but nobody can edit the scores directly. They came out of billions of weights in dozens of layers. Which ones caused the mistake, and by how much?
 
 [[Backpropagation]] answers that by working backward. Each layer receives a complaint from the layer above, figures out its own part in it, and passes the rest down.`,
-        stack('Loss: “too high!”|Last layer takes its share|Middle layers take theirs|First layer takes the rest', 0),
+        stack(
+          'Loss: “too high!”|Last layer takes its share|Middle layers take theirs|First layer takes the rest',
+          0,
+        ),
       ),
       page(
         'Multiply along the way',
         `Say that nudging a weight by 1 moves a feature by 3, and moving that feature by 1 changes the loss by −2. Then nudging the weight changes the loss by 3 × −2 = −6. Effects multiply along a path. This is the [[chain rule of calculus]].
 
 If a weight affects the loss by two routes, you add the two results. Slide the second route and see how the pair can help or cancel each other.`,
-        tune('Second path', 9, 0, (x) => bars('First path|Second path|Total', [-6, x, x - 6], 'Total effect ' + (x - 6), '', 9)),
+        tune('Second path', 9, 0, (x) =>
+          bars('First path|Second path|Total', [-6, x, x - 6], 'Total effect ' + (x - 6), '', 9),
+        ),
       ),
     ],
     [
@@ -196,7 +234,12 @@ If a weight affects the loss by two routes, you add the two results. Slide the s
         `The naive approach would be to nudge each weight in turn and see what happens. With a billion weights, you'd run the model a billion times to take one step.
 
 Backpropagation gets every weight's share of the blame in a single backward sweep that costs only a few times as much as a forward one. It is not an exaggeration to say that modern AI rests on that saving.`,
-        bars('Nudge each weight|One sweep back', [1000, 3], 'Relative cost for a model with just 1,000 weights', '×'),
+        bars(
+          'Nudge each weight|One sweep back',
+          [1000, 3],
+          'Relative cost for a model with just 1,000 weights',
+          '×',
+        ),
       ),
     ],
     [],
@@ -219,7 +262,11 @@ Backpropagation gets every weight's share of the blame in a single backward swee
         `You are on a hillside in thick fog and want to reach the valley. You can't see it, but you can feel which way the ground slopes. So you take a step downhill, feel again, and repeat.
 
 That is [[gradient descent]]. The slope is the gradient, and the length of your stride is the [[learning rate]]. Nobody needs a map of the whole mountain.`,
-        curve(nums(11).map((i) => ((10 - i) / 10) ** 2 * 9 + 1), 3, 'Height is the loss. Each step heads downhill'),
+        curve(
+          nums(11).map((i) => ((10 - i) / 10) ** 2 * 9 + 1),
+          3,
+          'Height is the loss. Each step heads downhill',
+        ),
       ),
       page(
         'Teach a tiny model',
@@ -235,7 +282,10 @@ Take one step, then ten. The chances slide toward the real proportions, quickly 
         `Plain descent treats every weight alike. In practice, some slopes are steep and some are gentle, so one stride does not suit them all.
 
 Optimizers such as [[Adam]] keep a running record for each weight: which way it has been heading, and how bumpy the ride has been. Steady directions get confident steps, and shaky ones get careful steps. Almost every large model is trained with a relative of it.`,
-        versus('Plain descent: One stride for all; No memory', 'Adam: A stride for each weight; Remembers recent slopes'),
+        versus(
+          'Plain descent: One stride for all; No memory',
+          'Adam: A stride for each weight; Remembers recent slopes',
+        ),
       ),
     ],
     [],
@@ -251,7 +301,10 @@ Optimizers such as [[Adam]] keep a running record for each weight: which way it 
         `Back on the foggy hillside, how long should your stride be? Shuffle along by inches and you'll still be there tomorrow. Take giant leaps and you may jump clean over the valley and land higher up on the other side.
 
 The learning rate has the same two ways to go wrong, and only one of them is easy to spot.`,
-        versus('Too small: Safe; Painfully slow; Looks like it is working', 'Too large: Bounces around; Can get worse each step; Fails loudly'),
+        versus(
+          'Too small: Safe; Painfully slow; Looks like it is working',
+          'Too large: Bounces around; Can get worse each step; Fails loudly',
+        ),
       ),
       page(
         'Pick a stride',
@@ -260,7 +313,12 @@ The learning rate has the same two ways to go wrong, and only one of them is eas
 The perfect stride exists only because this bowl is so simple. Real loss surfaces are steep in some directions and flat in others.`,
         swap('0.2|1|2|2.5', 0, (i) => {
           const r = [0.2, 1, 2, 2.5][i]
-          return curve(nums(7).map((s) => (2 * (1 - r) ** s) ** 2 / 2), 6, ['Slow but steady', 'There in one step', 'Same height every time', 'Getting worse'][i] + ' · loss after each step')
+          return curve(
+            nums(7).map((s) => (2 * (1 - r) ** s) ** 2 / 2),
+            6,
+            ['Slow but steady', 'There in one step', 'Same height every time', 'Getting worse'][i] +
+              ' · loss after each step',
+          )
         }),
       ),
     ],
@@ -270,7 +328,11 @@ The perfect stride exists only because this bowl is so simple. Real loss surface
         `Large models rarely use a single rate. They begin with tiny steps while everything is still random and touchy, build up to full stride, then ease off to settle down. The plan is called a [[schedule]], and the gentle start is its warm-up.
 
 When training suddenly goes wrong, the learning rate is the first thing most people check, and often the last.`,
-        curve([0, 3, 6, 9, 8.8, 8.2, 7.2, 6, 4.6, 3.2, 2, 1.1, 0.5], 3, 'A typical shape: warm up, then ease off'),
+        curve(
+          [0, 3, 6, 9, 8.8, 8.2, 7.2, 6, 4.6, 3.2, 2, 1.1, 0.5],
+          3,
+          'A typical shape: warm up, then ease off',
+        ),
       ),
     ],
     [],
@@ -308,7 +370,9 @@ The model must not move between the pieces. If it did, the later pieces would be
         `In most software, gradients pile up until you clear them. That is just what you want for the trick on the last page, and just what you don't want otherwise.
 
 Forget to clear them and every step gets dragged along by old complaints. The run won't crash. It will just learn poorly, and you may spend a day looking for the reason. So a training step starts by wiping the slate.`,
-        steps('Clear the old gradients|Run the model forward|Work out the loss|Run backward|Update the weights'),
+        steps(
+          'Clear the old gradients|Run the model forward|Work out the loss|Run backward|Update the weights',
+        ),
       ),
     ],
     [

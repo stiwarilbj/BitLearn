@@ -19,7 +19,15 @@ You compare it with every word in the vocabulary. Each has its own direction, st
         `Here the final vector is [2, y], and three words point in three directions. Raise y and the vector swings toward *juice*, while *water* falls behind. At y = 2 two words tie.
 
 So the job of all those layers can be put very simply: turn the vector until it points at a good next word.`,
-        tune('y', 5, 0, (y) => bars('tea [1, 0]|juice [0, 1]|water [1, −1]', [2, y, 2 - y], 'Final vector [2, ' + y + ']', '', 5)),
+        tune('y', 5, 0, (y) =>
+          bars(
+            'tea [1, 0]|juice [0, 1]|water [1, −1]',
+            [2, y, 2 - y],
+            'Final vector [2, ' + y + ']',
+            '',
+            5,
+          ),
+        ),
       ),
     ],
     [
@@ -28,7 +36,10 @@ So the job of all those layers can be put very simply: turn the vector until it 
         `You have seen a table with one row per word before. The embedding table turns a word into a vector, and this one turns a vector into words. Some models use a single table for both, which is called [[weight tying]].
 
 It saves a lot of memory in a small model. It also has a pleasant logic: the direction that *means* tea going in is the direction that *says* tea coming out.`,
-        versus('Going in: Word to vector; Pick one row', 'Coming out: Vector to words; Compare with all rows'),
+        versus(
+          'Going in: Word to vector; Pick one row',
+          'Coming out: Vector to words; Compare with all rows',
+        ),
       ),
     ],
     [],
@@ -58,7 +69,9 @@ Each extra point multiplies the odds by the same number, *e*, which is roughly 2
         `Open up the gap and watch how quickly it stops being a contest. At 0 the words are level. By 3 the leader has about 95%, and by 5 there is hardly anything left for the other one.
 
 It works in your favor, too. A model can express strong confidence with quite ordinary numbers, and no score needs to be enormous.`,
-        tune('Gap between the scores', 6, 0, (g) => probs('A|B', softmax([g, 0]), 'Odds of ' + fmt(Math.exp(g)) + ' to 1')),
+        tune('Gap between the scores', 6, 0, (g) =>
+          probs('A|B', softmax([g, 0]), 'Odds of ' + fmt(Math.exp(g)) + ' to 1'),
+        ),
       ),
     ],
     [
@@ -67,7 +80,13 @@ It works in your favor, too. A model can express strong confidence with quite or
         `Suppose *tea* and *coffee* are two points apart, and then *lemonade* shoots up. Both tea and coffee lose some of their share to it. Yet tea is still 7.4 times as likely as coffee, since their gap has not moved.
 
 This makes scores easy to adjust. An app can add a small bonus to one word, or subtract a penalty for repeating, and you can say exactly how the odds will shift.`,
-        bars('tea|coffee|lemonade', [41, 6, 53], 'Lemonade rose, but tea against coffee is unchanged', '%', 100),
+        bars(
+          'tea|coffee|lemonade',
+          [41, 6, 53],
+          'Lemonade rose, but tea against coffee is unchanged',
+          '%',
+          100,
+        ),
       ),
     ],
     [],
@@ -89,7 +108,10 @@ This makes scores easy to adjust. An app can add a small bonus to one word, or s
         `Order the same thing at a restaurant every time and you will never be disappointed, or surprised. Pick at random from the whole menu and one day you'll be eating something with too many legs.
 
 [[Temperature]] sets where a model sits between those two. Low temperature sticks to the favorites. High temperature gives long shots a real chance.`,
-        versus('Low: Predictable; Repeats itself; Good for facts and code', 'High: Surprising; More slips; Good for brainstorming'),
+        versus(
+          'Low: Predictable; Repeats itself; Good for facts and code',
+          'High: Surprising; More slips; Good for brainstorming',
+        ),
       ),
       page(
         'Turn it and draw',
@@ -134,7 +156,14 @@ That is [[sampling]]. Likely words get wide strips and are hit often. Unlikely w
         `The computer's dart is a random number between 0 and 1. Slide it along and see which word it lands on. From 0.50 up to just under 0.80 it is always juice, because juice owns that stretch.
 
 Notice where the chance comes in. The model gave you fixed shares. The luck belongs to the dart, and to nothing before it.`,
-        tune('Dart, in hundredths', 99, 35, (x) => budget(drinks, [50, 30, 15, 5], 100, 'Dart at ' + fmt(x / 100) + ' lands on ' + drinks.split('|')[sample(menu, x / 100)])),
+        tune('Dart, in hundredths', 99, 35, (x) =>
+          budget(
+            drinks,
+            [50, 30, 15, 5],
+            100,
+            'Dart at ' + fmt(x / 100) + ' lands on ' + drinks.split('|')[sample(menu, x / 100)],
+          ),
+        ),
       ),
     ],
     [
@@ -166,14 +195,27 @@ It is a handy thing to know when you are testing. If you change a prompt and the
         `A vocabulary has tens of thousands of entries, and almost all of them are silly in any given spot. Each one has a tiny chance. Add up fifty thousand tiny chances, though, and you may find that a silly word is picked every few dozen steps.
 
 In a long answer that is plenty of chances to go off the rails.`,
-        bars('Top 3 words|All the others', [94, 6], 'Example: small shares add up to a real risk', '%', 100),
+        bars(
+          'Top 3 words|All the others',
+          [94, 6],
+          'Example: small shares add up to a real risk',
+          '%',
+          100,
+        ),
       ),
       page(
         'Only the front runners',
         `[[Top-k]] sampling is a blunt and effective fix. Keep the k best words, drop the rest, and scale up the survivors so they total 100% again.
 
 Lower k and see the survivors grow. Note that dropping *soda* does not hand its share to one lucky word. All the remaining words grow in proportion.`,
-        tune('Words to keep', 4, 4, (k) => probs(drinks, truncate(menu, k), k + (k === 1 ? ' word' : ' words') + ' in the running'), 1),
+        tune(
+          'Words to keep',
+          4,
+          4,
+          (k) =>
+            probs(drinks, truncate(menu, k), k + (k === 1 ? ' word' : ' words') + ' in the running'),
+          1,
+        ),
       ),
     ],
     [],
@@ -183,7 +225,10 @@ Lower k and see the survivors grow. Note that dropping *soda* does not hand its 
         `Sometimes there are a dozen good ways to go on. *My favorite animal is the…* could end in a hundred ways, and keeping 3 throws away perfectly good answers. After *The Eiffel Tower is in…*, keeping 3 means including two wrong ones.
 
 A fixed k can't adapt. The next lesson lets the number of survivors change from word to word.`,
-        versus('Wide open: Many good words; A small k is too strict', 'Nearly certain: One good word; A small k is too loose'),
+        versus(
+          'Wide open: Many good words; A small k is too strict',
+          'Nearly certain: One good word; A small k is too loose',
+        ),
       ),
     ],
     [
@@ -198,7 +243,12 @@ A fixed k can't adapt. The next lesson lets the number of survivors change from 
         `Here is a more flexible rule. Go down the list from the top, adding up the chances, and stop once you have covered, say, 90%. Everything you passed stays in. Everything below is out.
 
 This is [[top-p]], also called nucleus sampling. When the model is sure, one word may be enough. When it is torn, dozens may stay.`,
-        budget('tea|juice|water', [50, 30, 15], 90, 'Two words cover 80%, so the third is needed to pass 90%'),
+        budget(
+          'tea|juice|water',
+          [50, 30, 15],
+          90,
+          'Two words cover 80%, so the third is needed to pass 90%',
+        ),
       ),
       page(
         'It adapts to the moment',
@@ -206,8 +256,15 @@ This is [[top-p]], also called nucleus sampling. When the model is sure, one wor
 
 A fixed top-k would treat both the same way. This is why top-p has become a common default.`,
         swap('Nearly certain|Wide open', 0, (i) => {
-          const p = [[0.93, 0.04, 0.02, 0.01], [0.3, 0.27, 0.23, 0.2]][i]
-          return probs(['Paris|Lyon|Rome|a cake', 'cat|dog|otter|horse'][i], truncate(p, 4, 0.9), i ? 'Four words kept' : 'One word kept')
+          const p = [
+            [0.93, 0.04, 0.02, 0.01],
+            [0.3, 0.27, 0.23, 0.2],
+          ][i]
+          return probs(
+            ['Paris|Lyon|Rome|a cake', 'cat|dog|otter|horse'][i],
+            truncate(p, 4, 0.9),
+            i ? 'Four words kept' : 'One word kept',
+          )
         }),
       ),
     ],
@@ -278,17 +335,27 @@ It shines when there is roughly one right answer, as in translation. For open-en
         `The model has no sense of being finished. The generation loop runs until something ends it. The best ending is when the model itself writes the [[end token]], because then it "thinks" the answer is complete.
 
 The other endings come from outside: a limit on the number of tokens, or a [[stop sequence]] that you chose, such as a blank line.`,
-        steps('The model writes the end token|The text hits a stop sequence you set|The token limit runs out'),
+        steps(
+          'The model writes the end token|The text hits a stop sequence you set|The token limit runs out',
+        ),
       ),
       page(
         'Cut off or done?',
         `Raise the limit and watch. With a small limit the reply breaks off, and nothing on the screen tells you so. Once the end token fits, raising the limit further makes no difference.
 
 If you build on a model, check *why* it stopped. Most services report a reason. "Hit the limit" means that you are holding half an answer.`,
-        tune('Token limit', 6, 2, (x) => {
-          const w = 'tea|is|ready|END'.split('|').slice(0, Math.min(4, x))
-          return ribbon('Reply', w, x < 4 ? 'Cut off by the limit' : 'The model finished by itself', [w.length - 1])
-        }, 1),
+        tune(
+          'Token limit',
+          6,
+          2,
+          (x) => {
+            const w = 'tea|is|ready|END'.split('|').slice(0, Math.min(4, x))
+            return ribbon('Reply', w, x < 4 ? 'Cut off by the limit' : 'The model finished by itself', [
+              w.length - 1,
+            ])
+          },
+          1,
+        ),
       ),
     ],
     [

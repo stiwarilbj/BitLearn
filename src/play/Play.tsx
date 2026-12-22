@@ -63,8 +63,15 @@ function SortBoard({ d, draft, set, locked }: Props<Sort>) {
   return (
     <>
       {!locked && (
-        <div className="play-tray" {...drop((i) => i < d.cards.length && set(put(draft, i, '_')), locked)}>
-          {waiting.length ? waiting.map(card) : <span className="play-note">Every card has a group.</span>}
+        <div
+          className="play-tray"
+          {...drop((i) => i < d.cards.length && set(put(draft, i, '_')), locked)}
+        >
+          {waiting.length ? (
+            waiting.map(card)
+          ) : (
+            <span className="play-note">Every card has a group.</span>
+          )}
         </div>
       )}
       <div className="play-bins">
@@ -90,7 +97,10 @@ function SortBoard({ d, draft, set, locked }: Props<Sort>) {
 // One token, two tokens.
 const amount = (n: number, unit: string) => {
   const v = +n.toFixed(4)
-  return String(v).replace('-', '−') + (v === 1 && unit.startsWith(' ') ? unit.replace(/(\w{2,})s$/, '$1') : unit)
+  return (
+    String(v).replace('-', '−') +
+    (v === 1 && unit.startsWith(' ') ? unit.replace(/(\w{2,})s$/, '$1') : unit)
+  )
 }
 function PlaceBoard({ d, draft, set, locked }: Props<Place>) {
   const middle = d.min + Math.round((d.max - d.min) / 2 / d.step) * d.step
@@ -175,7 +185,9 @@ function MatchBoard({ d, draft, set, locked }: Props<Match>) {
           })}
         </div>
       </div>
-      {!locked && <p className="play-note">The outlined item is waiting for a partner on the other side.</p>}
+      {!locked && (
+        <p className="play-note">The outlined item is waiting for a partner on the other side.</p>
+      )}
     </>
   )
 }
@@ -190,7 +202,9 @@ function SpotBoard({ d, draft, set, locked }: Props<Spot>) {
         className={'play-spot' + (d.cols === 1 ? ' lines' : '')}
         style={{ gridTemplateColumns: 'repeat(' + d.cols + ', minmax(0, 1fr))' }}
       >
-        {d.top?.map((t, i) => <small key={'t' + i}>{t}</small>)}
+        {d.top?.map((t, i) => (
+          <small key={'t' + i}>{t}</small>
+        ))}
         {d.cells.map((c, i) => (
           <button
             key={i}
@@ -226,7 +240,9 @@ function FillBoard({ d, draft, set, locked }: Props<Fill>) {
             {p}
             {i < d.parts.length - 1 && (
               <button
-                className={(draft[i] === '_' ? 'empty' : '') + (target === i && !locked ? ' active' : '')}
+                className={
+                  (draft[i] === '_' ? 'empty' : '') + (target === i && !locked ? ' active' : '')
+                }
                 disabled={locked}
                 aria-label={'Blank ' + (i + 1) + (draft[i] === '_' ? '' : ', ' + d.tiles[+draft[i]])}
                 {...drop((t) => drops(i, t), locked)}
@@ -278,7 +294,8 @@ function SketchBoard({ d, draft, set, locked }: Props<Sketch>) {
     }
   }
   const points = digits(n).filter((i) => draft[i] !== '_')
-  const line = (v: (i: number) => number, ids: number[]) => ids.map((i) => X(i, n) + ',' + Y(v(i))).join(' ')
+  const line = (v: (i: number) => number, ids: number[]) =>
+    ids.map((i) => X(i, n) + ',' + Y(v(i))).join(' ')
   return (
     <div className="play-sketch">
       <svg
@@ -337,7 +354,9 @@ function SketchBoard({ d, draft, set, locked }: Props<Sketch>) {
         ))}
       </div>
       <p className="play-note">
-        {locked ? 'Yellow is your line. Green is the actual shape.' : 'Drag across the chart, or use the sliders.'}
+        {locked
+          ? 'Yellow is your line. Green is the actual shape.'
+          : 'Drag across the chart, or use the sliders.'}
       </p>
     </div>
   )

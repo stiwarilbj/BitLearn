@@ -9,6 +9,14 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: 'language-pages',
+              test: /[\\/]src[\\/](llm[\\/]pages[\\/]\w+|read[\\/]glossary)\.ts$/,
+            },
+            {
+              name: 'opening-questions',
+              test: /[\\/]src[\\/]play[\\/](machine|systems|dsa|operating|architecture|concepts|openers)\.ts$/,
+            },
+            {
               name: 'concepts-lessons',
               test: /[\\/]src[\\/]concepts[\\/](course|tools|process|runtime|network|data|service|quality|rounds)\.ts$/,
             },

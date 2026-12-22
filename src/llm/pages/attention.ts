@@ -48,14 +48,26 @@ Attention gives these parts names. Your question is the [[query]], the title is 
         `Each word arrives with a single vector. Three learned matrices then turn it into three new ones: a query, a key and a value. You have met this move before. It is a [[projection]], used three times with different recipes.
 
 The recipes are weights, so they are the same for every word in the text. What changes is the vector that goes in.`,
-        heat('Query|Key|Value', 'x|y', [[2, 1], [1, -1], [0, 4]], 'Three views of the same word'),
+        heat(
+          'Query|Key|Value',
+          'x|y',
+          [
+            [2, 1],
+            [1, -1],
+            [0, 4],
+          ],
+          'Three views of the same word',
+        ),
       ),
       page(
         'Why the title isn’t the book',
         `You could imagine using one vector for everything, but then a word would have to *advertise* exactly what it *delivers*. Splitting them is far more flexible.
 
 A name might advertise "I am a person, singular", so that a later *she* can find it. What it hands over could be something else, such as facts about who that person is. The title gets you to the shelf. The contents are what you came for.`,
-        versus('Key: Says “person, singular”; Used for matching', 'Value: Says which person; Used for the result'),
+        versus(
+          'Key: Says “person, singular”; Used for matching',
+          'Value: Says which person; Used for the result',
+        ),
       ),
     ],
     [],
@@ -136,7 +148,11 @@ Large scores are bad news for [[softmax]]. A gap of 8 means the top word gets ne
 
 Try the settings. With no scaling, A takes everything. Divided by 8, A still leads and the others stay in the running. Divided by 64, everyone looks about the same and the ranking barely shows.`,
         swap('No scaling|Divide by 8|Divide by 64', 0, (i) =>
-          probs('A|B|C', softmax([16, 8, 0], [1, 8, 64][i]), ['Nearly all or nothing', 'A clear lead, but others count', 'Almost a tie'][i]),
+          probs(
+            'A|B|C',
+            softmax([16, 8, 0], [1, 8, 64][i]),
+            ['Nearly all or nothing', 'A clear lead, but others count', 'Almost a tie'][i],
+          ),
         ),
       ),
     ],
@@ -170,7 +186,11 @@ Dividing by that typical distance brings scores back to a normal size, whatever 
         `You know that a word must not see the future. Now that scores exist, there is a precise moment to enforce it: *before* they become shares.
 
 The tempting move is to set the forbidden scores to zero. But zero is a perfectly good score. It beats −3, and softmax will happily give it a share.`,
-        probs('a|fox|runs ✕|fast ✕', softmax([1, 2, 0, 0]), 'Forbidden scores set to 0 still collect a share'),
+        probs(
+          'a|fox|runs ✕|fast ✕',
+          softmax([1, 2, 0, 0]),
+          'Forbidden scores set to 0 still collect a share',
+        ),
       ),
       page(
         'Minus infinity does it',
@@ -178,7 +198,12 @@ The tempting move is to set the forbidden scores to zero. But zero is a perfectl
 
 Compare the three settings. Only one of them gives the future nothing at all.`,
         swap('No mask|Set to 0|Set to −∞', 0, (i) =>
-          fan('a|fox|runs|fast', 1, i === 2 ? [...softmax([1, 2]), 0, 0] : softmax(i ? [1, 2, 0, 0] : [1, 2, 5, 4]), ['The future wins', 'The future still gets a share', 'The future gets nothing'][i]),
+          fan(
+            'a|fox|runs|fast',
+            1,
+            i === 2 ? [...softmax([1, 2]), 0, 0] : softmax(i ? [1, 2, 0, 0] : [1, 2, 5, 4]),
+            ['The future wins', 'The future still gets a share', 'The future gets nothing'][i],
+          ),
         ),
       ),
     ],
@@ -253,7 +278,13 @@ That blend is the output of attention for this word.`,
 
 Also notice how much a modest share of a big value matters. At one quarter, the 10 already contributes more than the 2.`,
         tune('Share given to the 10 (eighths)', 8, 0, (x) =>
-          bars('From the 2|From the 10|Output', [2 * (1 - x / 8), (10 * x) / 8, 2 + x], fmt(100 - 12.5 * x) + '% and ' + fmt(12.5 * x) + '%', '', 10),
+          bars(
+            'From the 2|From the 10|Output',
+            [2 * (1 - x / 8), (10 * x) / 8, 2 + x],
+            fmt(100 - 12.5 * x) + '% and ' + fmt(12.5 * x) + '%',
+            '',
+            10,
+          ),
         ),
       ),
     ],
@@ -286,14 +317,25 @@ But a weight only tells you how much was taken, not what was taken, or whether a
         `You have now built every part of an attention [[head|attention head]]. Put in order, it takes five short steps, and most of them are plain multiplication.
 
 If you have seen the famous formula, softmax(QKᵀ / √d)V, read it again now. Queries times keys, shrink, turn into shares, mix the values. The mask slips in just before the softmax.`,
-        steps('Make queries, keys and values|Score queries against keys, divided by √d|Mask out the future|Softmax each row|Mix the values'),
+        steps(
+          'Make queries, keys and values|Score queries against keys, divided by √d|Mask out the future|Softmax each row|Mix the values',
+        ),
       ),
       page(
         'Watch the shapes',
         `Say there are T words and each head vector has d numbers. The queries form a block of T × d. So do the keys and the values.
 
 The scores are the odd one out. Every word meets every word, so they form a square, T × T. After mixing, you are back to T × d: one result per word, ready for the next step.`,
-        heat('A|B|C', 'A|B|C', [[1, null, null], [0.4, 0.6, null], [0.1, 0.7, 0.2]], 'Three words, so a 3 × 3 table. Each row adds up to 1'),
+        heat(
+          'A|B|C',
+          'A|B|C',
+          [
+            [1, null, null],
+            [0.4, 0.6, null],
+            [0.1, 0.7, 0.2],
+          ],
+          'Three words, so a 3 × 3 table. Each row adds up to 1',
+        ),
       ),
     ],
     [
@@ -302,7 +344,9 @@ The scores are the odd one out. Every word meets every word, so they form a squa
         `One subtle point is worth a pause. The shares are not weights in the sense of learned numbers. They are recomputed for every text, and they vanish afterward. What training stored are the matrices that produce queries, keys and values.
 
 So a head does not remember *where to look*. It has learned *how to decide* where to look. That is why the same head can handle a sentence nobody has ever written before.`,
-        talk('Curious reader: Where is the attention table kept?|Model: Nowhere. I make a new one every time.'),
+        talk(
+          'Curious reader: Where is the attention table kept?|Model: Nowhere. I make a new one every time.',
+        ),
       ),
     ],
     [],

@@ -37,7 +37,13 @@ export type Sketch = Base & {
   x: string
   y: string
 }
-export type Build = Base & { kind: 'build'; names: string[]; values: number[]; goal: number; unit: string }
+export type Build = Base & {
+  kind: 'build'
+  names: string[]
+  values: number[]
+  goal: number
+  unit: string
+}
 export type Rank = Base & { kind: 'rank'; items: string[]; low: string; high: string }
 export type Play = Sort | Place | Match | Spot | Fill | Sketch | Build | Rank
 
@@ -142,7 +148,11 @@ export function rank(
   return { kind: 'rank', ask, items: split(items), low, high, hint, why }
 }
 // Add a primer, and optionally keep the lesson's diagram.
-export const primer = <T extends Play>(idea: string, play: T, look = false): T => ({ ...play, idea, look })
+export const primer = <T extends Play>(idea: string, play: T, look = false): T => ({
+  ...play,
+  idea,
+  look,
+})
 
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-9
 const blanks = (d: Fill) => d.parts.length - 1
@@ -195,7 +205,8 @@ export function solution(d: Play): string {
     }
   }
 }
-export const total = (d: Build, draft: string) => d.values.reduce((s, v, i) => s + (draft[i] === '1' ? v : 0), 0)
+export const total = (d: Build, draft: string) =>
+  d.values.reduce((s, v, i) => s + (draft[i] === '1' ? v : 0), 0)
 export function complete(d: Play, draft = '') {
   if (!draft) return false
   if (d.kind === 'build') return draft.includes('1')
@@ -226,31 +237,63 @@ export function nudge(d: Play, draft = ''): string {
     case 'sort': {
       const wrong = d.cards.findIndex((_, i) => draft[i] !== d.key[i])
       const right = d.cards.filter((_, i) => draft[i] === d.key[i]).length
-      return right + ' of ' + d.cards.length + ' cards are in the right group. Look again at “' + d.cards[wrong] + '”.'
+      return (
+        right +
+        ' of ' +
+        d.cards.length +
+        ' cards are in the right group. Look again at “' +
+        d.cards[wrong] +
+        '”.'
+      )
     }
     case 'match': {
       const wrong = d.left.findIndex((_, i) => d.right[+draft[i]] !== d.right[i])
       return 'Check the partner you chose for “' + d.left[wrong] + '”.'
     }
     case 'place':
-      return +draft > d.at ? 'That is too high. Try a smaller value.' : 'That is too low. Try a larger value.'
+      return +draft > d.at
+        ? 'That is too high. Try a smaller value.'
+        : 'That is too low. Try a larger value.'
     case 'spot': {
-      if ([...draft].some((i) => !d.key.includes(i))) return 'One of your picks is fine as it is. Look for what breaks the rule.'
+      if ([...draft].some((i) => !d.key.includes(i)))
+        return 'One of your picks is fine as it is. Look for what breaks the rule.'
       return 'Good so far. There is more to find.'
     }
     case 'fill': {
       const wrong = digits(blanks(d)).find((i) => d.tiles[+draft[i]] !== d.tiles[i])!
-      return '“' + d.tiles[+draft[wrong]] + '” does not fit in blank ' + (wrong + 1) + '. Read the sentence out loud with it.'
+      return (
+        '“' +
+        d.tiles[+draft[wrong]] +
+        '” does not fit in blank ' +
+        (wrong + 1) +
+        '. Read the sentence out loud with it.'
+      )
     }
     case 'sketch': {
       const wrong = d.target.findIndex((t, i) => Math.abs(+draft[i] - t) > d.within)
-      return 'Look at “' + d.marks[wrong] + '”. Your curve is too ' + (+draft[wrong] > d.target[wrong] ? 'high' : 'low') + ' there.'
+      return (
+        'Look at “' +
+        d.marks[wrong] +
+        '”. Your curve is too ' +
+        (+draft[wrong] > d.target[wrong] ? 'high' : 'low') +
+        ' there.'
+      )
     }
     case 'build':
-      return 'Your pieces add up to ' + round(total(d, draft)) + d.unit + '. You need ' + round(d.goal) + d.unit + '.'
+      return (
+        'Your pieces add up to ' +
+        round(total(d, draft)) +
+        d.unit +
+        '. You need ' +
+        round(d.goal) +
+        d.unit +
+        '.'
+      )
     case 'rank': {
       const wrong = [...draft].findIndex((c, i) => +c !== i)
-      return 'Position ' + (wrong + 1) + ' is the first one out of place. Compare it with the ones below it.'
+      return (
+        'Position ' + (wrong + 1) + ' is the first one out of place. Compare it with the ones below it.'
+      )
     }
   }
 }

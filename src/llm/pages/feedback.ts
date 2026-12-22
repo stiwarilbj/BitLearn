@@ -10,7 +10,9 @@ export const feedback = [
         `Few of us can write a great wedding speech. Nearly all of us can hear two and say which was better. That gap is useful. Judging takes less skill and less time than writing.
 
 So people are shown two replies to the same prompt and asked to pick one. Each choice is a [[preference pair]], and with enough of them you can teach a model what people like.`,
-        talk('Model A: In short: exercise helps you sleep.|Model B: Sleep is a topic with a long history, beginning with…|Reviewer: I prefer A.'),
+        talk(
+          'Model A: In short: exercise helps you sleep.|Model B: Sleep is a topic with a long history, beginning with…|Reviewer: I prefer A.',
+        ),
       ),
       page(
         'What goes into a pair',
@@ -48,7 +50,13 @@ It learns only from pairs. If people preferred A, its score for A should end up 
         `The scores have no units. A 3 is neither good nor bad. What means something is the *gap*, which can be turned into the chance that people would prefer A.
 
 Slide A's score past B's, which is fixed at 3. A tie gives 50%. With a lead of 2, A wins about 88% of the time, and the remaining 12% allows for people who see it differently.`,
-        tune('Score of A', 6, 0, (x) => probs('Prefer A|Prefer B', [sigmoid(x - 3), 1 - sigmoid(x - 3)], 'B scores 3, so the gap is ' + (x - 3))),
+        tune('Score of A', 6, 0, (x) =>
+          probs(
+            'Prefer A|Prefer B',
+            [sigmoid(x - 3), 1 - sigmoid(x - 3)],
+            'B scores 3, so the gap is ' + (x - 3),
+          ),
+        ),
       ),
     ],
     [
@@ -88,7 +96,15 @@ A reward model is a stand-in. It captures what reviewers *tended* to like, not w
         `Here is a common case. Reviewers slightly prefer longer answers, since they look thorough. The reward model picks up on this. Then the model being trained discovers that padding pays.
 
 Add some empty sentences. The points go up and the number of useful facts stays at one. This is called [[reward hacking]].`,
-        tune('Extra sentences', 6, 0, (x) => bars('Points|Useful facts', [2 + 2 * x, 1], '1 useful sentence and ' + x + ' empty ones', '', 14)),
+        tune('Extra sentences', 6, 0, (x) =>
+          bars(
+            'Points|Useful facts',
+            [2 + 2 * x, 1],
+            '1 useful sentence and ' + x + ' empty ones',
+            '',
+            14,
+          ),
+        ),
       ),
     ],
     [
@@ -97,7 +113,13 @@ Add some empty sentences. The points go up and the number of useful facts stays 
         `The sign to look for is a split. The reward keeps climbing, yet when real people compare the replies, they see no improvement, or they like them less.
 
 Defenses include checking against people regularly, comparing replies of equal length, and stopping early. The most common one is a leash that keeps the model from straying too far, and that is the next lesson.`,
-        bars('Reward|Human rating', [95, 58], 'Late in training: the score soars and people are unimpressed', '%', 100),
+        bars(
+          'Reward|Human rating',
+          [95, 58],
+          'Late in training: the score soars and people are unimpressed',
+          '%',
+          100,
+        ),
       ),
     ],
     [],
@@ -128,11 +150,23 @@ So training compares it with a frozen copy of where it started, called the [[ref
         `The usual measure is [[KL divergence]]. It compares two sets of chances and gives 0 if they are the same. Move away from the reference in either direction and it grows, slowly at first and then faster.
 
 Try it here, where the reference is a fifty-fifty split.`,
-        tune('Chance of A, in tenths', 9, 5, (x) => {
-          const p = x / 10
-          const kl = [p, 1 - p].reduce((s, v) => s + (v ? v * Math.log(v / 0.5) : 0), 0)
-          return bars('A|B|Distance × 100', [p * 100, 100 - p * 100, kl * 100], 'KL divergence ' + fmt(kl), '', 100)
-        }, 1),
+        tune(
+          'Chance of A, in tenths',
+          9,
+          5,
+          (x) => {
+            const p = x / 10
+            const kl = [p, 1 - p].reduce((s, v) => s + (v ? v * Math.log(v / 0.5) : 0), 0)
+            return bars(
+              'A|B|Distance × 100',
+              [p * 100, 100 - p * 100, kl * 100],
+              'KL divergence ' + fmt(kl),
+              '',
+              100,
+            )
+          },
+          1,
+        ),
       ),
     ],
     [
@@ -170,7 +204,19 @@ What makes this different from fine-tuning is that nobody wrote down the right a
         `A score of 7 is hard to interpret alone. If this prompt normally earns 5, then 7 is great. If it normally earns 9, then 7 is a letdown.
 
 So the model learns from the difference, known as the [[advantage]]. A positive one means "do more of that", a negative one means "do less". Praising every answer would teach nothing.`,
-        tune('Score of this reply', 10, 3, (x) => bars('This reply|Usual score|Advantage', [x, 5, x - 5], x > 5 ? 'Better than usual: more of this' : x < 5 ? 'Worse than usual: less of this' : 'As usual: no change', '', 10)),
+        tune('Score of this reply', 10, 3, (x) =>
+          bars(
+            'This reply|Usual score|Advantage',
+            [x, 5, x - 5],
+            x > 5
+              ? 'Better than usual: more of this'
+              : x < 5
+                ? 'Worse than usual: less of this'
+                : 'As usual: no change',
+            '',
+            10,
+          ),
+        ),
       ),
     ],
     [
@@ -201,14 +247,25 @@ It evens out over many tries, just as you can work out who the strong players ar
         `RLHF trains a reward model, then trains the real model against it, while holding it on a leash. That is a lot of moving parts. In 2023, a paper asked whether you could skip the reward model and learn from the pairs directly.
 
 You can. The method is [[DPO]], direct preference optimization, and it looks almost like ordinary fine-tuning.`,
-        versus('RLHF: Reward model; Trial and error; Many knobs', 'DPO: Pairs only; Ordinary training; Fewer knobs'),
+        versus(
+          'RLHF: Reward model; Trial and error; Many knobs',
+          'DPO: Pairs only; Ordinary training; Fewer knobs',
+        ),
       ),
       page(
         'Widen the gap',
         `For each pair, DPO asks how the model has changed since the reference. Has it become *more* willing to write the winner, and *less* willing to write the loser?
 
 The loss gets smaller as the gap between those two opens up. The reference is built into the comparison, so the leash comes for free.`,
-        tune('How much the winner has gained, plus 2', 4, 2, (x) => bars('Change in winner|Change in loser|Gap', [x - 2, -1, x - 1], 'Loss ' + fmt(Math.log(1 + Math.exp(1 - x))), '', 4)),
+        tune('How much the winner has gained, plus 2', 4, 2, (x) =>
+          bars(
+            'Change in winner|Change in loser|Gap',
+            [x - 2, -1, x - 1],
+            'Loss ' + fmt(Math.log(1 + Math.exp(1 - x))),
+            '',
+            4,
+          ),
+        ),
       ),
     ],
     [
@@ -246,7 +303,18 @@ You might just show it the big model's answers. But there is a richer lesson ava
         `A hard label says "red" and nothing else. The teacher's full answer says "red, though green would be reasonable, and blue is a stretch." That tells the student how the options relate.
 
 Compare three students. All of them pick red, so they'd get the same mark on a simple test. Only one has learned the whole lesson.`,
-        swap('Teacher|Student A|Student B|Student C', 0, (i) => probs('Red|Green|Blue', [[0.6, 0.3, 0.1], [0.98, 0.01, 0.01], [0.6, 0.3, 0.1], [0.6, 0.1, 0.3]][i], ['The lesson', 'Far too sure', 'A perfect copy', 'Mixes up second and third'][i])),
+        swap('Teacher|Student A|Student B|Student C', 0, (i) =>
+          probs(
+            'Red|Green|Blue',
+            [
+              [0.6, 0.3, 0.1],
+              [0.98, 0.01, 0.01],
+              [0.6, 0.3, 0.1],
+              [0.6, 0.1, 0.3],
+            ][i],
+            ['The lesson', 'Far too sure', 'A perfect copy', 'Mixes up second and third'][i],
+          ),
+        ),
       ),
     ],
     [],
@@ -277,7 +345,9 @@ Some judges favor whichever reply they see first. Others like long answers, or a
         `The best check costs almost nothing. Show the same two replies in the opposite order. A fair judge picks the same reply both times. If the winner changes, the judge was reacting to the position.
 
 Pay attention to *how* it flips. "Always the first" and "always the second" are different problems, and an average can hide both.`,
-        steps('Ask about A, then B|Ask about B, then A|Same winner? Keep it|Different winner? Call it a tie'),
+        steps(
+          'Ask about A, then B|Ask about B, then A|Same winner? Keep it|Different winner? Call it a tie',
+        ),
       ),
     ],
     [
@@ -286,7 +356,13 @@ Pay attention to *how* it flips. "Always the first" and "always the second" are 
         `An automated judge is a tool for getting through volume, not a source of truth. Take a sample, have people judge it, and see how often they agree with the machine. Check again whenever you change the task or the judge.
 
 And read some of the cases where they disagree. Ten minutes with those will tell you more than another decimal place in the score.`,
-        bars('Judge agrees with people|People agree with each other', [81, 84], 'Example. The second number is the realistic ceiling', '%', 100),
+        bars(
+          'Judge agrees with people|People agree with each other',
+          [81, 84],
+          'Example. The second number is the realistic ceiling',
+          '%',
+          100,
+        ),
       ),
     ],
     [
@@ -295,7 +371,9 @@ And read some of the cases where they disagree. Ten minutes with those will tell
         `Preference training is why assistants feel polite, organized and willing to help. It works by nudging a model that already has the knowledge toward answers people like.
 
 What people like and what is true are close relatives, but not twins. Keep that in mind as we leave training behind and look at what happens when the model is put to work.`,
-        box('# Preference training teaches|What people tend to choose|# It does not guarantee|That the choice was right'),
+        box(
+          '# Preference training teaches|What people tend to choose|# It does not guarantee|That the choice was right',
+        ),
       ),
     ],
     [

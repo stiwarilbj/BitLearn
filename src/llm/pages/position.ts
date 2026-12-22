@@ -62,8 +62,21 @@ Add the two rows together. Now *cat* in third place starts from a different poin
 
 Adding has a practical bonus as well. The vector stays the same width, so nothing later in the network has to change.`,
         tune('Position', 4, 0, (x) => {
-          const at = [[0, 0], [0, 1], [1, 0], [3, 1], [2, 2]][x]
-          return plane('cat|cat at position ' + x, [[1, 1], [1 + at[0], 1 + at[1]]], 'Position ' + x + ' adds [' + at.join(', ') + ']')
+          const at = [
+            [0, 0],
+            [0, 1],
+            [1, 0],
+            [3, 1],
+            [2, 2],
+          ][x]
+          return plane(
+            'cat|cat at position ' + x,
+            [
+              [1, 1],
+              [1 + at[0], 1 + at[1]],
+            ],
+            'Position ' + x + ' adds [' + at.join(', ') + ']',
+          )
         }),
       ),
     ],
@@ -100,7 +113,11 @@ Add a minute hand and an hour hand and the confusion clears up. Slow hands say r
 
 Step along and watch two hands. The fast one makes a quarter turn each time, the slow one half as much. Look at where each has got to by step 4.`,
         tune('Position', 8, 0, (x) =>
-          plane('Fast|Slow', [turn(90 * x), turn(45 * x, 0.8)], 'Fast ' + ((90 * x) % 360) + '° · slow ' + ((45 * x) % 360) + '°'),
+          plane(
+            'Fast|Slow',
+            [turn(90 * x), turn(45 * x, 0.8)],
+            'Fast ' + ((90 * x) % 360) + '° · slow ' + ((45 * x) % 360) + '°',
+          ),
         ),
       ),
     ],
@@ -133,7 +150,11 @@ There is a catch. Being able to *compute* a vector does not mean that the model 
         `So far, position has been something you *add*. A newer idea is to use it as a *turn*. Take the vector for a word and rotate it by an angle that depends on where the word stands: a little for position 1, twice as much for position 2.
 
 This is called [[RoPE]], short for rotary position embedding, and many current models use it.`,
-        plane('Position 0|Position 1|Position 2', [turn(0), turn(40), turn(80)], 'The same vector, turned a bit further each time'),
+        plane(
+          'Position 0|Position 1|Position 2',
+          [turn(0), turn(40), turn(80)],
+          'The same vector, turned a bit further each time',
+        ),
       ),
       page(
         'What a turn leaves alone',
@@ -141,7 +162,11 @@ This is called [[RoPE]], short for rotary position embedding, and many current m
 
 What does change is how well it lines up with others. Slide the turn and watch the match score against a fixed vector. Facing the same way it is 1, at a right angle it is 0, and facing backward it is −1.`,
         tune('Turn (× 30°)', 12, 0, (x) =>
-          plane('Fixed|Turned', [turn(0), turn(30 * x)], 'Match ' + fmt(Math.cos((30 * x * Math.PI) / 180)) + ' · length still 1'),
+          plane(
+            'Fixed|Turned',
+            [turn(0), turn(30 * x)],
+            'Match ' + fmt(Math.cos((30 * x * Math.PI) / 180)) + ' · length still 1',
+          ),
         ),
       ),
     ],
@@ -175,7 +200,12 @@ Turning avoids that. The strength of a word's signal stays exactly as the model 
         `"The word two places back" is a more useful idea than "word number 4,017". Grammar works on gaps. An adjective sits just before its noun, whether that happens on page one or page ninety.
 
 RoPE has this built in. If both words move ten places later, both turn by the same extra angle, and the angle *between* them does not change.`,
-        ribbon('Two places apart, wherever they are', 'red|→|car|…|red|→|car', 'Same gap, same relationship', [0, 4]),
+        ribbon(
+          'Two places apart, wherever they are',
+          'red|→|car|…|red|→|car',
+          'Same gap, same relationship',
+          [0, 4],
+        ),
       ),
       page(
         'Turn both together',
@@ -183,7 +213,11 @@ RoPE has this built in. If both words move ten places later, both turn by the sa
 
 That is why RoPE is described as giving [[relative position]]. The model turns each word by its *absolute* place, yet the comparison only ever sees the difference.`,
         tune('Push both along by', 6, 0, (x) =>
-          plane('Query|Key', [turn(60 + 30 * x), turn(30 * x)], 'Positions ' + (2 + x) + ' and ' + x + ' · match 0.5'),
+          plane(
+            'Query|Key',
+            [turn(60 + 30 * x), turn(30 * x)],
+            'Positions ' + (2 + x) + ' and ' + x + ' · match 0.5',
+          ),
         ),
       ),
     ],
@@ -222,7 +256,12 @@ A [[causal mask]] is that hand. In training, the entire sentence is in front of 
         `The mask is usually drawn as a grid. Choose a row to say who is looking, then read across to see what it may look at. A 1 means yes and × means covered.
 
 Look at the diagonal. A position may see itself, because its own word is part of the question. The staircase shape is the whole rule: the present and the past, never the future.`,
-        heat('A|B|C|D', 'A|B|C|D', nums(4).map((i) => nums(4).map((j) => (j > i ? null : 1))), 'Row C can read A, B and C'),
+        heat(
+          'A|B|C|D',
+          'A|B|C|D',
+          nums(4).map((i) => nums(4).map((j) => (j > i ? null : 1))),
+          'Row C can read A, B and C',
+        ),
       ),
     ],
     [
@@ -231,7 +270,10 @@ Look at the diagonal. A position may see itself, because its own word is part of
         `Suppose a bug lets one future word through. Training looks wonderful. The loss drops faster than anyone expected, because the model has learned to copy the answer.
 
 Then you ask it to write, there is no future to copy from, and it produces nonsense. Results that seem too good are the classic sign of a leak, and the mask is the first place to check.`,
-        versus('Leaky mask, training: Loss near zero; Looks brilliant', 'Leaky mask, writing: Nothing to copy; Falls apart'),
+        versus(
+          'Leaky mask, training: Loss near zero; Looks brilliant',
+          'Leaky mask, writing: Nothing to copy; Falls apart',
+        ),
       ),
     ],
     [],
@@ -262,8 +304,17 @@ This is a [[sliding window]]. The work for each word stops growing, however long
         `Widen the window and more of the grid fills in. Narrow it and only a thin diagonal band is left. With a width of 3, a text of 1,000 words needs about 3,000 comparisons. Looking back at everything would take about 500,000.
 
 The saving is plain. The cost is that some words are simply out of sight.`,
-        tune('Window', 5, 1, (w) =>
-          heat(letters, letters, nums(5).map((i) => nums(5).map((j) => (j > i || j <= i - w ? null : 1))), 'Each row reads ' + w + (w === 1 ? ' position' : ' positions') + ' at most'),
+        tune(
+          'Window',
+          5,
+          1,
+          (w) =>
+            heat(
+              letters,
+              letters,
+              nums(5).map((i) => nums(5).map((j) => (j > i || j <= i - w ? null : 1))),
+              'Each row reads ' + w + (w === 1 ? ' position' : ' positions') + ' at most',
+            ),
           1,
         ),
       ),
@@ -299,7 +350,12 @@ Layers with short windows work like this. In the first layer, a word gathers fro
 Drag the slider and count how many layers it takes before I can hear anything at all from A.`,
         tune('Layers', 5, 0, (l) => {
           const w = 'A|B|C|D|E|F|G|H|I'.split('|')
-          return ribbon('What I can hear about', w, l ? 'Up to ' + Math.min(8, 2 * l) + ' places back' : 'Only itself', nums(9).filter((i) => i >= 8 - 2 * l))
+          return ribbon(
+            'What I can hear about',
+            w,
+            l ? 'Up to ' + Math.min(8, 2 * l) + ' places back' : 'Only itself',
+            nums(9).filter((i) => i >= 8 - 2 * l),
+          )
         }),
       ),
     ],

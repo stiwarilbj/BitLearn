@@ -11,14 +11,30 @@ export const inference = [
         `You have probably noticed the rhythm of a chat assistant. You press enter, there is a short wait, and then the words come at a steady pace. Those are two different kinds of work.
 
 First the model reads your entire prompt, which is called [[prefill]]. Then it writes, one token at a time, which is called [[decode]].`,
-        versus('Prefill: Reads the whole prompt; All tokens together; Causes the pause', 'Decode: Writes the reply; One token at a time; Sets the pace'),
+        versus(
+          'Prefill: Reads the whole prompt; All tokens together; Causes the pause',
+          'Decode: Writes the reply; One token at a time; Sets the pace',
+        ),
       ),
       page(
         'Why reading is quicker',
         `Your prompt is already complete. All its tokens are known, so the chip can work on them side by side, just as in training. A thousand tokens may take barely longer than a hundred.
 
 Writing has no such luck. Each token depends on the one before it, and nobody can work on word seven while word six is still unknown.`,
-        tune('Tokens written', 6, 1, (x) => bars('Prefill passes|Decode passes', [1, x - 1], 'The last step of reading already gives the first new token', '', 6), 1),
+        tune(
+          'Tokens written',
+          6,
+          1,
+          (x) =>
+            bars(
+              'Prefill passes|Decode passes',
+              [1, x - 1],
+              'The last step of reading already gives the first new token',
+              '',
+              6,
+            ),
+          1,
+        ),
       ),
     ],
     [
@@ -27,7 +43,12 @@ Writing has no such luck. Each token depends on the one before it, and nobody ca
         `Since there are two phases, one number won't describe the speed. People quote the [[time to first token]], which is mostly prefill, and the time per token after that, which is decode.
 
 Which one matters depends on the job. In a chat, the first word should come quickly. For summarizing ten thousand documents overnight, nobody is watching, and total throughput is what counts.`,
-        bars('Time to first token|Each token after', [600, 25], 'Example figures in milliseconds', ' ms'),
+        bars(
+          'Time to first token|Each token after',
+          [600, 25],
+          'Example figures in milliseconds',
+          ' ms',
+        ),
       ),
     ],
     [],
@@ -50,7 +71,12 @@ Which one matters depends on the job. In a chat, the first word should come quic
         `Imagine that after every word you wrote, you had to reread your letter from the beginning. By page two, you'd be spending nearly all your time reading.
 
 A naive model does exactly this. Each new token needs the keys and values of all earlier tokens, and it would work them out again every time. But they don't change. So why not write them down?`,
-        ribbon('To write token 8, the naive way', '1|2|3|4|5|6|7|8', 'All eight are computed again', nums(8)),
+        ribbon(
+          'To write token 8, the naive way',
+          '1|2|3|4|5|6|7|8',
+          'All eight are computed again',
+          nums(8),
+        ),
       ),
       page(
         'Keep the notes',
@@ -89,14 +115,28 @@ In long chats, fetching those notes from memory often takes longer than the arit
         `Those notes aren't free. For every token, every layer stores a key and a value for each head. Multiply it out and a single long chat can fill gigabytes.
 
 The 2 at the front is there because keys and values are both kept. Everything else is a matter of the model's design and the length of the text.`,
-        formula('2:key and value|×|layers:in the model|×|heads × width:in each layer|×|bytes:per number|×|tokens:in the text'),
+        formula(
+          '2:key and value|×|layers:in the model|×|heads × width:in each layer|×|bytes:per number|×|tokens:in the text',
+        ),
       ),
       page(
         'It grows with every word',
         `This small model needs 16 KiB per token. Lengthen the chat and see the memory fill up in a straight line. Double the text, double the cache.
 
 The weights, by contrast, take up the same space all day. In a busy service, it is often the caches and not the weights that decide how many people can chat at once.`,
-        tune('Thousands of tokens', 6, 1, (x) => budget('Cache', [memory(16, 4, 64, 2, 1024 * x, 1)], 64, fmt(memory(16, 4, 64, 2, 1024 * x, 1)) + ' MiB, with 64 MiB available'), 1),
+        tune(
+          'Thousands of tokens',
+          6,
+          1,
+          (x) =>
+            budget(
+              'Cache',
+              [memory(16, 4, 64, 2, 1024 * x, 1)],
+              64,
+              fmt(memory(16, 4, 64, 2, 1024 * x, 1)) + ' MiB, with 64 MiB available',
+            ),
+          1,
+        ),
       ),
     ],
     [
@@ -129,14 +169,29 @@ There is also a pleasant option. If a thousand chats begin with the same long in
         `If the cache is the problem, store less. In ordinary attention, each head keeps its own keys and values. But do eight heads really need eight separate notebooks?
 
 With [[grouped-query attention]], several heads share one. Each still asks its own question, but they look for the answer in the same notes.`,
-        ribbon('Which notebook each of the 8 heads uses', '1|1|1|1|2|2|2|2', 'Eight questions, two notebooks', []),
+        ribbon(
+          'Which notebook each of the 8 heads uses',
+          '1|1|1|1|2|2|2|2',
+          'Eight questions, two notebooks',
+          [],
+        ),
       ),
       page(
         'Choose how much to share',
         `Compare the options. With 8 notebooks there is no sharing. With 1, all heads read the same notes, which is known as multi-query attention. That saves the most and hurts quality a little.
 
 Most recent models choose something in between. The queries are never cut, so the model keeps asking just as many questions.`,
-        swap('8 notebooks|4|2|1', 0, (i) => bars('Questions asked|Cache size', [100, [100, 50, 25, 12.5][i]], ['No sharing', 'Two heads per notebook', 'Four heads per notebook', 'Everyone shares one'][i], '%', 100)),
+        swap('8 notebooks|4|2|1', 0, (i) =>
+          bars(
+            'Questions asked|Cache size',
+            [100, [100, 50, 25, 12.5][i]],
+            ['No sharing', 'Two heads per notebook', 'Four heads per notebook', 'Everyone shares one'][
+              i
+            ],
+            '%',
+            100,
+          ),
+        ),
       ),
     ],
     [
@@ -166,14 +221,40 @@ Keep this apart from the tricks that come later in this unit, some of which you 
         `Picture a restaurant that seats people in groups of eight and gives no table away until all eight have finished. One slow eater keeps seven empty chairs.
 
 Early AI services worked like this. Requests were processed in a [[batch]], which is efficient, but the batch ended only when its longest reply did.`,
-        heat('Seat 1|Seat 2|Seat 3', '1|2|3|4', [[1, 1, 1, 1], [1, 1, null, null], [1, null, null, null]], 'Five of twelve places stand empty'),
+        heat(
+          'Seat 1|Seat 2|Seat 3',
+          '1|2|3|4',
+          [
+            [1, 1, 1, 1],
+            [1, 1, null, null],
+            [1, null, null, null],
+          ],
+          'Five of twelve places stand empty',
+        ),
       ),
       page(
         'Seat people as chairs free up',
         `Since the model writes one token at a time, there is a natural moment to change places after every step. [[Continuous batching]] uses it. When one reply is done, a waiting request takes its slot straight away.
 
 Compare the two. The chip works through the same number of steps, but far more of it is useful.`,
-        swap('Wait for all|Fill as you go', 0, (i) => heat('Slot 1|Slot 2|Slot 3', '1|2|3|4', i ? [[1, 1, 1, 1], [1, 1, 2, 2], [1, 3, 3, 3]] : [[1, 1, 1, 1], [1, 1, null, null], [1, null, null, null]], i ? 'Every slot is busy. New requests are 2 and 3' : 'Finished replies leave gaps')),
+        swap('Wait for all|Fill as you go', 0, (i) =>
+          heat(
+            'Slot 1|Slot 2|Slot 3',
+            '1|2|3|4',
+            i
+              ? [
+                  [1, 1, 1, 1],
+                  [1, 1, 2, 2],
+                  [1, 3, 3, 3],
+                ]
+              : [
+                  [1, 1, 1, 1],
+                  [1, 1, null, null],
+                  [1, null, null, null],
+                ],
+            i ? 'Every slot is busy. New requests are 2 and 3' : 'Finished replies leave gaps',
+          ),
+        ),
       ),
     ],
     [
@@ -214,8 +295,15 @@ There is another wrinkle. When someone sends a huge prompt, reading it can hold 
 
 A single error is tiny. What matters is how billions of them add up. The surprising result of many experiments is that they mostly cancel, and models put up with rather coarse rounding.`,
         swap('Step 0.25|Step 0.5|Step 1', 0, (i) => {
-          const q = [0.25, 0.5, 1][i], r = Math.round(1.2 / q) * q
-          return bars('Original|Rounded|Error', [1.2, r, Math.abs(1.2 - r)], 'Off by ' + fmt(Math.abs(1.2 - r)), '', 1.5)
+          const q = [0.25, 0.5, 1][i],
+            r = Math.round(1.2 / q) * q
+          return bars(
+            'Original|Rounded|Error',
+            [1.2, r, Math.abs(1.2 - r)],
+            'Off by ' + fmt(Math.abs(1.2 - r)),
+            '',
+            1.5,
+          )
         }),
       ),
     ],
@@ -255,7 +343,14 @@ An 8 billion weight model at 16 bits comes to 16 GB. At 4 bits it is 4 GB, and s
         `Weights aren't the only thing in memory. The cache needs space, so do the working buffers, and your computer would like to go on running its other programs.
 
 Here 3 GB is set aside out of 8. Try each precision and see which one fits. A model that only just fits will fail as soon as the chat gets long.`,
-        swap('16 bits|8 bits|4 bits', 0, (i) => budget('Weights|Everything else', [[16, 8, 4][i], 3], 8, '8 billion weights at ' + [16, 8, 4][i] + ' bits, with 8 GB of memory')),
+        swap('16 bits|8 bits|4 bits', 0, (i) =>
+          budget(
+            'Weights|Everything else',
+            [[16, 8, 4][i], 3],
+            8,
+            '8 billion weights at ' + [16, 8, 4][i] + ' bits, with 8 GB of memory',
+          ),
+        ),
       ),
     ],
     [
@@ -293,7 +388,19 @@ Let in too few and an expensive chip sits idle. Let in too many and the memory r
         `A request starts small and grows as the reply is written. If you admit people based on how big they are *now*, they will all swell at once, and you are in trouble.
 
 The careful approach reserves space for the full length from the beginning. It is safe, but it wastes room on replies that turn out short. Real schedulers take a calculated risk and have a plan for when it goes wrong.`,
-        tune('Requests admitted', 6, 1, (x) => budget('Weights|Buffers|Caches', [256, 96, 32 * x], 512, x + (x === 1 ? ' request' : ' requests') + ' at full length, 32 MiB each'), 1),
+        tune(
+          'Requests admitted',
+          6,
+          1,
+          (x) =>
+            budget(
+              'Weights|Buffers|Caches',
+              [256, 96, 32 * x],
+              512,
+              x + (x === 1 ? ' request' : ' requests') + ' at full length, 32 MiB each',
+            ),
+          1,
+        ),
       ),
     ],
     [
@@ -302,7 +409,15 @@ The careful approach reserves space for the full length from the beginning. It i
         `Double the number of users and the caches double. Double the length each one may use and they double again. Do both and you need four times the memory.
 
 That is why offering very long contexts to everyone is so expensive. It isn't the odd long chat that hurts. It is having to be ready for all of them to be long at once.`,
-        heat('4K tokens|8K tokens', '10 users|20 users', [[1, 2], [2, 4]], 'Relative cache memory'),
+        heat(
+          '4K tokens|8K tokens',
+          '10 users|20 users',
+          [
+            [1, 2],
+            [2, 4],
+          ],
+          'Relative cache memory',
+        ),
       ),
     ],
     [

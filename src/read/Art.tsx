@@ -13,7 +13,10 @@ function wrap(s: string, limit = 13) {
   let best = [s]
   for (let i = 1; i < words.length; i++) {
     const pair = [words.slice(0, i).join(' '), words.slice(i).join(' ')]
-    if (best.length === 1 || Math.max(...pair.map((p) => p.length)) < Math.max(...best.map((p) => p.length)))
+    if (
+      best.length === 1 ||
+      Math.max(...pair.map((p) => p.length)) < Math.max(...best.map((p) => p.length))
+    )
       best = pair
   }
   return best
@@ -40,16 +43,39 @@ function Balance({ left, right, tilt }: { left: string; right: string; tilt: num
   const drop = tilt * 9
   const pan = (x: number, y: number, s: string, i: number) => (
     <g>
-      <path d={`M${x} ${y}L${x - 62} ${y + 74}M${x} ${y}L${x + 62} ${y + 74}`} stroke="var(--ink)" strokeWidth="3" />
-      <rect x={x - 84} y={y + 20} width="168" height="56" rx="12" fill={paint(i)} stroke={ink} strokeWidth="3" />
+      <path
+        d={`M${x} ${y}L${x - 62} ${y + 74}M${x} ${y}L${x + 62} ${y + 74}`}
+        stroke="var(--ink)"
+        strokeWidth="3"
+      />
+      <rect
+        x={x - 84}
+        y={y + 20}
+        width="168"
+        height="56"
+        rx="12"
+        fill={paint(i)}
+        stroke={ink}
+        strokeWidth="3"
+      />
       <Lines x={x} y={y + 48} s={s} />
-      <path d={`M${x - 88} ${y + 78}h176q-20 26 -88 26t-88 -26Z`} fill="#dfe5ee" stroke={ink} strokeWidth="3" />
+      <path
+        d={`M${x - 88} ${y + 78}h176q-20 26 -88 26t-88 -26Z`}
+        fill="#dfe5ee"
+        stroke={ink}
+        strokeWidth="3"
+      />
     </g>
   )
   return (
     <Drawing box="0 0 560 262" label={left + ' balanced against ' + right}>
       <path d="M280 48V236M220 240H340" stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
-      <path d={`M120 ${52 - drop}L440 ${52 + drop}`} stroke="var(--ink)" strokeWidth="7" strokeLinecap="round" />
+      <path
+        d={`M120 ${52 - drop}L440 ${52 + drop}`}
+        stroke="var(--ink)"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
       <circle cx="280" cy="52" r="13" fill={paint(0)} stroke={ink} strokeWidth="3" />
       {pan(120, 52 - drop, left, 1)}
       {pan(440, 52 + drop, right, 3)}
@@ -251,7 +277,11 @@ function Marks({ n }: { n: number }) {
         return (
           <path
             key={i}
-            d={i % 5 === 4 ? `M${x - 5} 27L${x + 38} 7` : `M${x + (i % 5) * 10} 4L${x + (i % 5) * 10 + 1} 30`}
+            d={
+              i % 5 === 4
+                ? `M${x - 5} 27L${x + 38} 7`
+                : `M${x + (i % 5) * 10} 4L${x + (i % 5) * 10 + 1} 30`
+            }
             stroke="#2466c9"
             strokeWidth="4"
             strokeLinecap="round"
@@ -271,7 +301,9 @@ export function Illustration({ a }: { a: Art }) {
             const bot = machines.test(who)
             return (
               <div key={i} className={bot ? 'bot' : ''}>
-                <span style={{ background: bot ? '#7fe5b4' : paint(i) }}>{bot ? <Bot /> : <UserRound />}</span>
+                <span style={{ background: bot ? '#7fe5b4' : paint(i) }}>
+                  {bot ? <Bot /> : <UserRound />}
+                </span>
                 <p>
                   <small>{who}</small>
                   {text}
@@ -290,7 +322,8 @@ export function Illustration({ a }: { a: Art }) {
               className={w === '?' ? 'blank' : a.hot.includes(i) ? 'hot' : ''}
               style={{
                 transform: `rotate(${((i * 37) % 9) - 4}deg) translateY(${((i * 23) % 17) - 8}px)`,
-                background: w === '?' ? undefined : a.hot.length && !a.hot.includes(i) ? undefined : paint(i),
+                background:
+                  w === '?' ? undefined : a.hot.length && !a.hot.includes(i) ? undefined : paint(i),
               }}
             >
               {w}
@@ -387,7 +420,10 @@ export function Illustration({ a }: { a: Art }) {
                 {Array.from({ length: +n }, (_, j) => (
                   <i
                     key={j}
-                    style={{ background: paint(i * 2 + j), height: 52 + ((i * 13 + j * 29) % 37) + 'px' }}
+                    style={{
+                      background: paint(i * 2 + j),
+                      height: 52 + ((i * 13 + j * 29) % 37) + 'px',
+                    }}
                   />
                 ))}
               </div>

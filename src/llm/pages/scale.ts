@@ -17,7 +17,14 @@ Building that mix is called [[data curation]], and it is unglamorous work: colle
         `Training reads text in batches, and you decide how often each source appears in them. Say that 10% of your text is code. You can stay with 10%, or show code more often because you want a better programmer.
 
 Every choice has a price. The slots you give to code are taken from something else. Watch the prose shrink as the code grows.`,
-        tune('Share of code, in tenths', 6, 1, (x) => budget('Prose|Code', [1000 - 100 * x, 100 * x], 1000, 'Out of 1,000 tokens read, ' + 100 * x + ' are code')),
+        tune('Share of code, in tenths', 6, 1, (x) =>
+          budget(
+            'Prose|Code',
+            [1000 - 100 * x, 100 * x],
+            1000,
+            'Out of 1,000 tokens read, ' + 100 * x + ' are code',
+          ),
+        ),
       ),
     ],
     [
@@ -48,7 +55,12 @@ So teams test several mixtures on small models first, compare the results, and o
         `The web repeats itself. A license text, a news agency story or a recipe intro can show up thousands of times. If you train on everything as it comes, those pages get thousands of votes.
 
 [[Deduplication]] gives each document one vote. In practice, it also removes near copies that differ by a date or a headline.`,
-        ribbon('Ten documents, one copied nine times', 'A|A|A|A|A|A|A|A|A|B', 'B hardly gets a word in', [9]),
+        ribbon(
+          'Ten documents, one copied nine times',
+          'A|A|A|A|A|A|A|A|A|B',
+          'B hardly gets a word in',
+          [9],
+        ),
       ),
       page(
         'Fingerprints for text',
@@ -87,7 +99,16 @@ And if a test question has a copy in the training text, a good score proves only
         `Chips like tidy rectangles of numbers. Texts are not tidy. If one text has six tokens and another has one, the short one gets filled up with blanks until they match. This is called [[padding]].
 
 The chip still does its sums on the blanks. A batch of very uneven texts can waste half of the work, like a bus making the trip with half its seats empty.`,
-        heat('Text 1|Text 2|Text 3', '1|2|3|4|5|6', [[1, 1, 1, 1, 1, 1], [1, 1, 1, null, null, null], [1, null, null, null, null, null]], '10 real tokens, 8 blanks'),
+        heat(
+          'Text 1|Text 2|Text 3',
+          '1|2|3|4|5|6',
+          [
+            [1, 1, 1, 1, 1, 1],
+            [1, 1, 1, null, null, null],
+            [1, null, null, null, null, null],
+          ],
+          '10 real tokens, 8 blanks',
+        ),
       ),
       page(
         'Pack them in',
@@ -103,7 +124,17 @@ The fix is a mask that keeps each text to itself.`,
         `You know the staircase shape of a causal mask. For a packed row, it breaks into smaller staircases, one for each text. Inside a text, words look back as usual. Across a border, they see nothing.
 
 Some teams skip this for ordinary pretraining, because the occasional peek does little harm. For conversations and for measuring quality, the borders matter.`,
-        heat('A₁|A₂|B₁|B₂', 'A₁|A₂|B₁|B₂', [[1, null, null, null], [1, 1, null, null], [null, null, 1, null], [null, null, 1, 1]], 'Two staircases, one per text'),
+        heat(
+          'A₁|A₂|B₁|B₂',
+          'A₁|A₂|B₁|B₂',
+          [
+            [1, null, null, null],
+            [1, 1, null, null],
+            [null, null, 1, null],
+            [null, null, 1, 1],
+          ],
+          'Two staircases, one per text',
+        ),
       ),
     ],
     [],
@@ -134,7 +165,20 @@ This is [[data parallelism]]. The copies start out identical, and since they all
         `The [[global batch]] is everything that goes into a single update. Multiply the number of chips, the texts per chip, the tokens per text, and the number of rounds before each update.
 
 Change the rounds and see the total climb. Memory use hardly moves, as each round reuses the space of the one before.`,
-        tune('Rounds before each update', 4, 1, (a) => bars('Per chip, per round|Global batch', [256, 1024 * a], '4 chips × 2 texts × 128 tokens × ' + a, '', 4096), 1),
+        tune(
+          'Rounds before each update',
+          4,
+          1,
+          (a) =>
+            bars(
+              'Per chip, per round|Global batch',
+              [256, 1024 * a],
+              '4 chips × 2 texts × 128 tokens × ' + a,
+              '',
+              4096,
+            ),
+          1,
+        ),
       ),
     ],
     [
@@ -166,7 +210,10 @@ Communication is the other limit. All those chips have to swap results every tim
         `Each batch of text gives a slightly different idea of which way is downhill. If you follow every hint, you zigzag. A feather does that. A rolling ball doesn't, because it carries some of its past motion with it.
 
 [[Momentum]] makes training behave like the ball. Every step blends the new hint with the direction it was already going.`,
-        versus('Without momentum: Reacts to each batch; Zigzags', 'With momentum: Remembers its direction; Smooths out the noise'),
+        versus(
+          'Without momentum: Reacts to each batch; Zigzags',
+          'With momentum: Remembers its direction; Smooths out the noise',
+        ),
       ),
       page(
         'Blend old and new',
@@ -174,7 +221,13 @@ Communication is the other limit. All those chips have to swap results every tim
 
 At 0, only the new hint counts, and the ball turns around at once. At 0.9, a common choice, one contrary hint barely slows it down. It takes several in a row to change its mind.`,
         tune('History weight, in tenths', 9, 0, (b) =>
-          bars('Old direction|New hint|Blend', [2, -3, (b * 2 - (10 - b) * 3) / 10], fmt(b / 10) + ' × 2 + ' + fmt(1 - b / 10) + ' × (−3)', '', 3),
+          bars(
+            'Old direction|New hint|Blend',
+            [2, -3, (b * 2 - (10 - b) * 3) / 10],
+            fmt(b / 10) + ' × 2 + ' + fmt(1 - b / 10) + ' × (−3)',
+            '',
+            3,
+          ),
         ),
       ),
     ],
@@ -184,7 +237,12 @@ At 0, only the new hint counts, and the ball turns around at once. At 0.9, a com
         `Remembering costs space. The Adam optimizer keeps two running averages for every weight in the model: the direction, and how bumpy it has been. A model with a billion weights needs two billion more numbers just for that.
 
 This is why training needs so much more memory than using a model. Remember it, because it comes back when we get to fine-tuning.`,
-        budget('Weights|Gradients|Direction|Bumpiness', [4, 4, 4, 4], 16, 'GB for a billion weights at 32 bits each'),
+        budget(
+          'Weights|Gradients|Direction|Bumpiness',
+          [4, 4, 4, 4],
+          16,
+          'GB for a billion weights at 32 bits each',
+        ),
       ),
     ],
     [],
@@ -237,14 +295,27 @@ A rule of thumb always answers a particular question. Before following one, chec
         `A student who has memorized last year's exam will score full marks on it. To find out what they understood, you need questions they have never seen.
 
 So a piece of the text is kept aside, and the model never trains on it. Its loss on that text is the [[validation loss]], and it is the number you should trust.`,
-        versus('Training loss: On text it has studied; Almost always falls', 'Validation loss: On text it has never seen; Falls, then may rise'),
+        versus(
+          'Training loss: On text it has studied; Almost always falls',
+          'Validation loss: On text it has never seen; Falls, then may rise',
+        ),
       ),
       page(
         'Watch for the turn',
         `Step through the checkpoints. For a while, both losses fall together. Then they part. Training loss goes on falling, while validation loss flattens out and starts to climb.
 
 From there on, the model is learning the quirks of its training text and not the language behind it. This is called [[overfitting]].`,
-        tune('Checkpoint', 6, 0, (i) => curve([2.9, 2.2, 1.9, 1.8, 1.85, 2, 2.2], i, 'Validation loss ' + [2.9, 2.2, 1.9, 1.8, 1.85, 2, 2.2][i] + ' · training loss ' + [3, 2.1, 1.7, 1.4, 1.2, 1, 0.8][i], 'Checkpoint')),
+        tune('Checkpoint', 6, 0, (i) =>
+          curve(
+            [2.9, 2.2, 1.9, 1.8, 1.85, 2, 2.2],
+            i,
+            'Validation loss ' +
+              [2.9, 2.2, 1.9, 1.8, 1.85, 2, 2.2][i] +
+              ' · training loss ' +
+              [3, 2.1, 1.7, 1.4, 1.2, 1, 0.8][i],
+            'Checkpoint',
+          ),
+        ),
       ),
     ],
     [
@@ -277,7 +348,9 @@ There is a subtle trap here. If you try fifty versions and pick the one with the
         `A big training run uses thousands of chips for months. At that scale, a failure somewhere is not a risk. It is part of the schedule. So the run saves itself regularly, and when something dies, it picks up from the last save.
 
 But what exactly should you save? "The model" is the obvious answer, and it isn't enough.`,
-        box('# Step 41,200|Saving checkpoint …|# Step 41,873|Chip 317 stopped responding.|Resuming from step 41,200'),
+        box(
+          '# Step 41,200|Saving checkpoint …|# Step 41,873|Chip 317 stopped responding.|Resuming from step 41,200',
+        ),
       ),
       page(
         'A run is more than its weights',
@@ -293,7 +366,11 @@ For training, that means the weights, the optimizer's running averages, the posi
         `Leave out the optimizer's averages and the loss jumps when you resume, then slowly recovers. Leave out the data position and the model reads the beginning again, while the rest may never get its turn.
 
 These bugs are quiet. The run continues and the chart looks almost normal. A good habit is to stop a small run on purpose, resume it, and check that the next few steps match.`,
-        curve([5, 4.4, 3.9, 3.5, 4.3, 3.8, 3.5, 3.2], 4, 'A bump after resuming without the optimizer’s averages'),
+        curve(
+          [5, 4.4, 3.9, 3.5, 4.3, 3.8, 3.5, 3.2],
+          4,
+          'A bump after resuming without the optimizer’s averages',
+        ),
       ),
     ],
     [

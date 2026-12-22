@@ -1,7 +1,20 @@
 import { useState } from 'react'
 import { Dices, Play, Plus, RotateCcw } from 'lucide-react'
 import { Figure, Slider, Switches } from '../llm/Visual'
-import { bars, bits, budget, curve, fan, fmt, nums, pct, probs, sample, softmax, sum } from '../llm/model'
+import {
+  bars,
+  bits,
+  budget,
+  curve,
+  fan,
+  fmt,
+  nums,
+  pct,
+  probs,
+  sample,
+  softmax,
+  sum,
+} from '../llm/model'
 import { bpe, fit, forward, memory, vocabulary } from '../llm/math'
 import type { Widget } from './model'
 import { follow, passage } from './tally'
@@ -31,13 +44,22 @@ function Tally() {
         ))}
       </p>
       <Field label="Type a word" value={word} set={type} />
-      <Chips items={['the', 'rain', 'cat', 'sat', 'umbrella']} on={-1} pick={(i) => type(['the', 'rain', 'cat', 'sat', 'umbrella'][i])} />
+      <Chips
+        items={['the', 'rain', 'cat', 'sat', 'umbrella']}
+        on={-1}
+        pick={(i) => type(['the', 'rain', 'cat', 'sat', 'umbrella'][i])}
+      />
       {rows.length ? (
         <Figure
           frame={probs(
             rows.map((r) => r[0]),
             rows.map((r) => r[1] / total),
-            '“' + key + '” was followed by another word ' + total + (total === 1 ? ' time' : ' times') + ' in this passage',
+            '“' +
+              key +
+              '” was followed by another word ' +
+              total +
+              (total === 1 ? ' time' : ' times') +
+              ' in this passage',
           )}
         />
       ) : (
@@ -66,7 +88,9 @@ function Tokenize() {
       </div>
       <p className="rd-readout" aria-live="polite">
         {pieces.length} {pieces.length === 1 ? 'token' : 'tokens'}.{' '}
-        {m.rules.length ? 'Last merge learned: ' + m.rules.at(-1) : 'No merges yet, so every letter stands alone.'}
+        {m.rules.length
+          ? 'Last merge learned: ' + m.rules.at(-1)
+          : 'No merges yet, so every letter stands alone.'}
       </p>
       <Slider label="Merges learned" max={7} value={steps} change={set} />
     </>
@@ -94,7 +118,8 @@ function Pieces() {
         ))}
       </div>
       <p className="rd-readout">
-        “{pieces[i][1]}” becomes {parts.length} {parts.length === 1 ? 'piece' : 'pieces'} in this example split.
+        “{pieces[i][1]}” becomes {parts.length} {parts.length === 1 ? 'piece' : 'pieces'} in this example
+        split.
       </p>
     </>
   )
@@ -139,7 +164,8 @@ function Draws() {
   const [t, set] = useState(1),
     [seen, add] = useState<number[]>([])
   const p = softmax([2.2, 1.6, 0.9, -1.4], t)
-  const draw = (n: number) => add((old) => [...old, ...nums(n).map(() => sample(p, Math.random()))].slice(-200))
+  const draw = (n: number) =>
+    add((old) => [...old, ...nums(n).map(() => sample(p, Math.random()))].slice(-200))
   return (
     <>
       <p className="rd-readout">Tomorrow will be…</p>
@@ -180,7 +206,9 @@ function Surprise() {
   return (
     <>
       <div className="rd-surprise" aria-live="polite">
-        <span style={{ fontSize: 1.6 + cost * 0.34 + 'em' }}>{cost < 1.01 ? '🙂' : cost < 3.4 ? '😯' : '😱'}</span>
+        <span style={{ fontSize: 1.6 + cost * 0.34 + 'em' }}>
+          {cost < 1.01 ? '🙂' : cost < 3.4 ? '😯' : '😱'}
+        </span>
         <b>
           {fmt(cost)} {cost === 1 ? 'bit' : 'bits'} of surprise
         </b>
@@ -214,8 +242,8 @@ function Cache() {
         ))}
       </div>
       <p className="rd-readout" aria-live="polite">
-        This step computed {keep ? 1 : n} {keep || n === 1 ? 'key and value pair' : 'key and value pairs'}. Total
-        so far: {work}.
+        This step computed {keep ? 1 : n}{' '}
+        {keep || n === 1 ? 'key and value pair' : 'key and value pairs'}. Total so far: {work}.
       </p>
       <div className="lm-lab-actions">
         <button className="primary" disabled={n === line.length} onClick={() => set(n + 1)}>
@@ -248,7 +276,13 @@ function Reader() {
       <div className="rd-box">
         <p className="typed">{ids.map((i) => vocabulary[i]).join(' ')} …</p>
       </div>
-      <Figure frame={probs(vocabulary, m.prob, 'Most likely next: ' + vocabulary[best] + ', at ' + pct(m.prob[best]))} />
+      <Figure
+        frame={probs(
+          vocabulary,
+          m.prob,
+          'Most likely next: ' + vocabulary[best] + ', at ' + pct(m.prob[best]),
+        )}
+      />
       <div className="lm-lab-actions">
         {vocabulary.slice(0, 5).map((w, i) => (
           <button key={w} disabled={ids.length > 6} onClick={() => set([...ids, i])}>
@@ -271,7 +305,11 @@ function Train() {
   return (
     <>
       <Figure
-        frame={probs(names, m.prob[0], 'What the model expects after “the”. The text says cat 75%, dog 25%.')}
+        frame={probs(
+          names,
+          m.prob[0],
+          'What the model expects after “the”. The text says cat 75%, dog 25%.',
+        )}
       />
       <div className="lm-lab-actions">
         <button className="primary" disabled={steps >= 60} onClick={() => set(steps + 1)}>
@@ -287,7 +325,11 @@ function Train() {
         </button>
       </div>
       <Figure
-        frame={bars('Loss at start|Loss now', [m.history[0], m.history[steps]], 'After ' + steps + ' updates. Lower is better.')}
+        frame={bars(
+          'Loss at start|Loss now',
+          [m.history[0], m.history[steps]],
+          'After ' + steps + ' updates. Lower is better.',
+        )}
       />
     </>
   )

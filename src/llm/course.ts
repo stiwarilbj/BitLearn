@@ -66,7 +66,7 @@ export const languageLessons: LanguageLesson[] = [
     id: i + 273,
     title,
     unit: Math.floor(i / 8),
-    minutes: [4, 5, 5, 6, 6, 7, 7, 9][i % 8],
+    minutes: [5, 6, 6, 7, 7, 8, 8, 10][i % 8],
     prompt,
     choices,
     hint,

@@ -2,11 +2,11 @@
 
 [Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons and **CS Concepts for Technical Interviews** in 112 lessons. Together these seven courses contain 816 lessons. Make a prediction, check your reasoning, then try a related experiment or challenge. The other 43 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons and **CS Concepts for Technical Interviews** in 112 lessons. Together these seven courses contain 816 lessons. Large Language Models teaches with 407 short explanation pages, and each question demonstrates something you just read. In the other courses, more than half of the lessons open with a short primer and a hands-on question: sort cards, sketch a curve, find the faulty line or build a total. A second experiment or challenge follows. The other 43 courses in the catalog are proposals for future parts.
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
 
-[Project documentation](docs/README.md) includes the roadmap, design specifications, and planning drafts.
+The [lesson guide](docs/lesson-guide.md) explains how lessons are written. [Project documentation](docs/README.md) includes the roadmap, design specifications, and planning drafts.
 
 ## CS Concepts for Technical Interviews
 
@@ -137,7 +137,7 @@ The material uses simplified Unix-like examples. [Operating Systems: Three Easy 
 
 ## Large Language Models
 
-[Make a first prediction](https://stiwarilbj.github.io/BitLearn/#lesson/273) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/large-language-models). Every lesson pairs a prediction with an experiment or challenge. Try moving a slider before answering, replay a change, or ask for a hint. The course ends with [Trace the Whole Answer](https://stiwarilbj.github.io/BitLearn/#lesson/400).
+[Make a first prediction](https://stiwarilbj.github.io/BitLearn/#lesson/273) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/large-language-models). This is the first course with full explanations. Each lesson alternates short pages of text with two questions, and about 60% of its screens are explanations. Tap an underlined term for a definition, move the figures around, and use the back arrow to reread. Reviews in Practice go straight to the questions and keep the explanation one tap away. The course ends with [Trace the Whole Answer](https://stiwarilbj.github.io/BitLearn/#lesson/400).
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -265,16 +265,16 @@ The app uses [Google Identity Services](https://developers.google.com/identity/o
 
 ## Development
 
-Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `npm test` for curriculum, numerical experiments, backup validation and simulated Drive tests. Run `npm run build` followed by `npm run preview` to serve a production build on port 4173. With the preview server running and Chrome installed, use a second terminal for browser checks.
+Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `npm test` for curriculum, numerical experiments, backup validation and simulated Drive tests. Run `npm run build` followed by `npm run preview` to serve a production build on port 4173. With the preview server running and Chrome installed, use a second terminal for browser checks. To use another Chromium build, set `BITLEARN_CHROMIUM` to its path.
 
 * `npm run test:browser` completes all 88 Machine Learning lessons, runs the labs and transfers an offline backup.
 * `npm run test:systems` completes all 96 Distributed Systems lessons offline and checks both course boundaries, practice, saved attempts and all three systems labs.
 * `npm run test:interviews` completes 88 DSA lessons offline, plays every trace, runs 264 Python cases and checks edits, reset, search, review, the concept map and the playground.
-* `npm run test:language` completes all 128 language lessons offline and checks seven labs, bookmarks, practice, progress and the concept map.
+* `npm run test:language` reads every explanation page, completes all 128 language lessons offline, reloads in the middle of an explanation and checks seven labs, bookmarks, practice, progress and the concept map.
 * `npm run test:os` walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
 * `npm run test:arch` completes all 160 Computer Architecture lessons offline, checks the pixel preview, resumes a partial eight-step challenge, then exercises all eleven labs and the course map.
 * `npm run test:concepts` completes 112 lessons and checks every follow-up offline, all six labs, the sketchpad, mock interview retries, practice, bookmarks, concept links and a partial final answer after reload.
-* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all seven courses, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all seven courses, an explanation continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 

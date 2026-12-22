@@ -17,7 +17,24 @@ import { training } from './training.ts'
 import { vectors } from './vectors.ts'
 
 const first = 273
-const units: Taught[][] = [prediction, tokens, vectors, position, attention, blocks, decoding, training, scale, adaptation, feedback, inference, advanced, retrieval, evaluation, cases]
+const units: Taught[][] = [
+  prediction,
+  tokens,
+  vectors,
+  position,
+  attention,
+  blocks,
+  decoding,
+  training,
+  scale,
+  adaptation,
+  feedback,
+  inference,
+  advanced,
+  retrieval,
+  evaluation,
+  cases,
+]
 export const taught: Record<number, Taught> = Object.fromEntries(
   units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t])),
 )

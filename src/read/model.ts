@@ -18,7 +18,8 @@ export type Art =
   | { art: 'map'; dots: string[][]; arrows: string[][] }
   | { art: 'box'; lines: string[] }
 export type Widget = {
-  widget: 'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'
+  widget:
+    'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'
 }
 export type Show = Art | Widget | Demo | Frame
 export type Page = { title: string; text: string; show?: Show }
@@ -94,8 +95,18 @@ export const note = (head: string, s: string): Art => ({ art: 'note', head, rows
 // Book sizes run from 1 to 10.
 export const shelf = (s: string): Art => ({ art: 'shelf', items: pairs(s) })
 // A positive tilt lowers the right side.
-export const balance = (left: string, right: string, tilt: number): Art => ({ art: 'balance', left, right, tilt })
-export const arcs = (s: string, from: number, to: number[]): Art => ({ art: 'arcs', words: list(s), from, to })
+export const balance = (left: string, right: string, tilt: number): Art => ({
+  art: 'balance',
+  left,
+  right,
+  tilt,
+})
+export const arcs = (s: string, from: number, to: number[]): Art => ({
+  art: 'arcs',
+  words: list(s),
+  from,
+  to,
+})
 // "cat:2:3|dog:3:3", with coordinates from 0 to 10. Arrows join two labels: "cat>dog".
 export const map = (s: string, arrows = ''): Art => ({
   art: 'map',

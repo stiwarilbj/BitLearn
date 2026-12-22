@@ -1,6 +1,20 @@
 import { curve, fmt, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import { arcs, box, chips, live, loop, machine, note, page, stack, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  box,
+  chips,
+  live,
+  loop,
+  machine,
+  note,
+  page,
+  stack,
+  steps,
+  talk,
+  teach,
+  versus,
+} from '../../read/model.ts'
 
 export const prediction = [
   teach(
@@ -56,7 +70,12 @@ It also tells you something about trust. A high chance means "this continuation 
         `Cover everything after *A* and guess the next word. Uncover *fox* and guess again. By the time you reach the period, one short sentence has quizzed you several times.
 
 Models train the same way. Nobody writes the questions or marks the answers, because the text already contains both. That is the quiet reason a model can learn from billions of pages.`,
-        ribbon('Each word is the answer to the words before it', 'A|fox|jumps|high|END', 'Four words and an ending', [1]),
+        ribbon(
+          'Each word is the answer to the words before it',
+          'A|fox|jumps|high|END',
+          'Four words and an ending',
+          [1],
+        ),
       ),
       page(
         'Shift by one',
@@ -65,7 +84,12 @@ Models train the same way. Nobody writes the questions or marks the answers, bec
 Step through the positions. Notice that the target is always the *next* word, never the one the model is looking at. Repeating the current word would be an easy game and would teach nothing.`,
         tune('Position', 3, 0, (x) => {
           const w = 'A fox jumps high END'.split(' ')
-          return ribbon('Reading “' + w.slice(0, x + 1).join(' ') + '”', w, 'The target here is ' + w[x + 1], [x + 1])
+          return ribbon(
+            'Reading “' + w.slice(0, x + 1).join(' ') + '”',
+            w,
+            'The target here is ' + w[x + 1],
+            [x + 1],
+          )
         }),
       ),
     ],
@@ -163,7 +187,9 @@ Hold on to one detail from the last question. Each new example changes the total
         `Both sentences end in *bank*. In one you could get wet, in the other you could get a loan. You sorted that out without trying, because you had read the words before it.
 
 The counting model from the last lesson can't. It looks at one word, sees *bank*, and gives the same answer both times.`,
-        talk('Ana: We rowed all morning, then rested on the bank|Raj: She signed for a loan at the bank'),
+        talk(
+          'Ana: We rowed all morning, then rested on the bank|Raj: She signed for a loan at the bank',
+        ),
       ),
       page(
         'Give it more to read',
@@ -178,7 +204,8 @@ With only the last word, water and money look equally likely. With the whole pre
               [0.86, 0.05, 0.09],
               [0.04, 0.88, 0.08],
             ][i],
-            ['One word leaves it undecided', 'Rowing points to a river', 'A loan points to money'][i] + ' · example numbers',
+            ['One word leaves it undecided', 'Rowing points to a river', 'A loan points to money'][i] +
+              ' · example numbers',
           ),
         ),
       ),
@@ -292,7 +319,12 @@ This is called [[autoregressive]] generation. The word looks heavier than the id
 The model has no separate plan stored away. Whatever it "decided" earlier exists for it only as words on the page and the calculations it makes from them.`,
         tune('Step', 4, 0, (x) => {
           const w = 'The cat sleeps on the mat'.split(' ').slice(0, 2 + x)
-          return ribbon(x ? 'After step ' + x : 'The prompt', w, w.length + ' tokens go into the next step', x ? [1 + x] : [])
+          return ribbon(
+            x ? 'After step ' + x : 'The prompt',
+            w,
+            w.length + ' tokens go into the next step',
+            x ? [1 + x] : [],
+          )
         }),
       ),
     ],
@@ -302,7 +334,9 @@ The model has no separate plan stored away. Whatever it "decided" earlier exists
         `Because the text is all it has, a model builds on its own words. If it writes *The capital of Australia is Sydney*, the next sentence will probably be about Sydney, told with a straight face.
 
 It can sometimes notice and correct itself, since the mistake is there to be read. Still, nothing goes back to erase it. That is one reason a second attempt from the same prompt may turn out better than a long argument with the first one.`,
-        box('> What is the capital of Australia?|Sydney. It is known for its harbor and …|# Each new word now has to follow “Sydney”.'),
+        box(
+          '> What is the capital of Australia?|Sydney. It is known for its harbor and …|# Each new word now has to follow “Sydney”.',
+        ),
       ),
     ],
     [
@@ -335,7 +369,9 @@ A model has the same split. Its [[weights]] hold what training left behind. Its 
         `Tell a model that a *blicket* is a small wooden spoon, and it will use the word correctly two lines later. It looks like learning. Inside, no weight has moved.
 
 Using facts and examples from the prompt is called [[in-context learning]]. The definition works because it is sitting in the text, where every later prediction can read it.`,
-        talk('You: A blicket is a small wooden spoon.|You: What should I stir the soup with?|Model: A blicket would do nicely.'),
+        talk(
+          'You: A blicket is a small wooden spoon.|You: What should I stir the soup with?|Model: A blicket would do nicely.',
+        ),
       ),
     ],
     [
@@ -399,7 +435,9 @@ The [[transformer]] layers are where they part ways. Each layer lets a token gat
         `Text, IDs, vectors, layers, scores, choice, repeat. That is a language model from end to end, and nothing in the rest of this course falls outside it.
 
 The next units open one box at a time. First comes the cutting: why *unhappiness* might be three tokens, why a space can change an ID, and why that affects what you pay.`,
-        steps('Cut the text into tokens|Look up their vectors|Mix in context, layer by layer|Score every token|Choose one and go again'),
+        steps(
+          'Cut the text into tokens|Look up their vectors|Mix in context, layer by layer|Score every token|Choose one and go again',
+        ),
       ),
     ],
     [

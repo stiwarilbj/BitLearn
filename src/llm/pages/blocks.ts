@@ -19,7 +19,16 @@ So models run many heads side by side. Each has its own query, key and value mat
 
 Researchers have found heads that look at the previous word, heads that link pronouns to nouns, and heads that spot repeats. Many others do nothing you could put a neat name to.`,
         swap('Head A|Head B|Head C', 0, (i) =>
-          fan(words, 4, [[0.04, 0.06, 0.12, 0.7, 0.08], [0.04, 0.78, 0.05, 0.03, 0.1], [0.2, 0.2, 0.2, 0.2, 0.2]][i], ['Mostly the previous word', 'Mostly the noun', 'Spread evenly'][i] + ' · example weights'),
+          fan(
+            words,
+            4,
+            [
+              [0.04, 0.06, 0.12, 0.7, 0.08],
+              [0.04, 0.78, 0.05, 0.03, 0.1],
+              [0.2, 0.2, 0.2, 0.2, 0.2],
+            ][i],
+            ['Mostly the previous word', 'Mostly the noun', 'Spread evenly'][i] + ' · example weights',
+          ),
         ),
       ),
     ],
@@ -51,7 +60,20 @@ First, they are laid end to end, which is called [[concatenation]]. No informati
         `Stapled notes are still separate notes. One more learned matrix, usually called the output projection, blends them into a single vector. Here, a finding from head 2 can finally be combined with one from head 7.
 
 It also sets the width, so the result fits back into the main stream of the model.`,
-        tune('Heads', 6, 1, (h) => bars('Joined width|Model width', [3 * h, 12], h + ' × 3 = ' + 3 * h + ' numbers, then projected to 12', '', 18), 1),
+        tune(
+          'Heads',
+          6,
+          1,
+          (h) =>
+            bars(
+              'Joined width|Model width',
+              [3 * h, 12],
+              h + ' × 3 = ' + 3 * h + ' numbers, then projected to 12',
+              '',
+              18,
+            ),
+          1,
+        ),
       ),
     ],
     [
@@ -91,7 +113,16 @@ Models do the second. A layer's output is *added* to what came in, and the layer
         `The arrow shows a word's vector. Turn up the strength of the update and it moves, starting from where it already was. With a strength of 0, the layer changes nothing and the vector goes straight through.
 
 That gives every layer a safe default. If it has nothing useful to add, it can stay quiet.`,
-        tune('Update strength', 4, 0, (x) => plane('Before|After', [[2, 1], [2 - x, 1 + x]], '[2, 1] + ' + x + ' × [−1, 1]')),
+        tune('Update strength', 4, 0, (x) =>
+          plane(
+            'Before|After',
+            [
+              [2, 1],
+              [2 - x, 1 + x],
+            ],
+            '[2, 1] + ' + x + ' × [−1, 1]',
+          ),
+        ),
       ),
     ],
     [
@@ -100,7 +131,9 @@ That gives every layer a safe default. If it has nothing useful to add, it can s
         `The shortcut helps in the other direction too. During training, the error signal travels from the last layer back to the first. If it had to pass through every layer's arithmetic, it could fade to nothing on the way, or blow up.
 
 Along the addition, it passes straight through. This is a big part of why networks with a hundred layers can be trained at all.`,
-        stack('Later layers|Layer 3 adds a change|Layer 2 adds a change|Layer 1 adds a change|The word’s vector'),
+        stack(
+          'Later layers|Layer 3 adds a change|Layer 2 adds a change|Layer 1 adds a change|The word’s vector',
+        ),
       ),
     ],
     [],
@@ -131,8 +164,19 @@ Along the addition, it passes straight through. This is a big part of why networ
 
 Compare them on [1, 2, 3]. One centers the values and the other keeps them all positive.`,
         swap('Original|LayerNorm|RMSNorm', 0, (i) => {
-          const r = Math.sqrt(14 / 3), s = Math.sqrt(2 / 3)
-          return bars('x|y|z', [[1, 2, 3], [-1 / s, 0, 1 / s], [1 / r, 2 / r, 3 / r]][i], ['As they came', 'Average 0, spread 1', 'Typical size 1, no centering'][i], '', 3)
+          const r = Math.sqrt(14 / 3),
+            s = Math.sqrt(2 / 3)
+          return bars(
+            'x|y|z',
+            [
+              [1, 2, 3],
+              [-1 / s, 0, 1 / s],
+              [1 / r, 2 / r, 3 / r],
+            ][i],
+            ['As they came', 'Average 0, spread 1', 'Typical size 1, no centering'][i],
+            '',
+            3,
+          )
         }),
       ),
     ],
@@ -174,7 +218,13 @@ That is the job of the [[feed-forward network]]. It takes one word's vector, spr
 
 Raise the threshold and see small signals go silent while strong ones get through. Without a kink like this, stacking layers would be pointless, since a chain of plain multiplications can always be collapsed into one.`,
         tune('Threshold', 5, 0, (t) =>
-          bars('A: −1|B: 1|C: 3|D: 5', [-1, 1, 3, 5].map((v) => Math.max(0, v - t)), 'What is left after subtracting ' + t + ' and dropping negatives', '', 5),
+          bars(
+            'A: −1|B: 1|C: 3|D: 5',
+            [-1, 1, 3, 5].map((v) => Math.max(0, v - t)),
+            'What is left after subtracting ' + t + ' and dropping negatives',
+            '',
+            5,
+          ),
         ),
       ),
     ],
@@ -184,7 +234,13 @@ Raise the threshold and see small signals go silent while strong ones get throug
         `These networks are bigger than they look. In a typical model they hold more of the weights than attention does. Studies suggest that much of a model's factual knowledge sits here: a certain pattern lights up a unit, and the unit adds something related.
 
 A rough way to remember the split is that attention moves information around, and the feed-forward network works on it.`,
-        bars('Feed-forward|Attention', [66, 34], 'A common split of the weights within one block', '%', 100),
+        bars(
+          'Feed-forward|Attention',
+          [66, 34],
+          'A common split of the weights within one block',
+          '%',
+          100,
+        ),
       ),
     ],
     [],
@@ -216,7 +272,13 @@ A gate of 0 shuts the signal off, a gate of 1 lets it through, and anything in b
 Slide the gate's input. This kind, called SiLU, is close to zero on the left, dips slightly below zero, then rises. It has no sharp corner. The combination of this curve with a gate is known as SwiGLU.`,
         tune('Gate input, plus 4', 8, 4, (x) => {
           const v = x - 4
-          return bars('Gate input|Gate|Signal of 2, gated', [v, v / (1 + Math.exp(-v)), (2 * v) / (1 + Math.exp(-v))], 'Gate input ' + v + ' gives a gate of ' + fmt(v / (1 + Math.exp(-v))), '', 8)
+          return bars(
+            'Gate input|Gate|Signal of 2, gated',
+            [v, v / (1 + Math.exp(-v)), (2 * v) / (1 + Math.exp(-v))],
+            'Gate input ' + v + ' gives a gate of ' + fmt(v / (1 + Math.exp(-v))),
+            '',
+            8,
+          )
         }),
       ),
     ],
@@ -254,7 +316,9 @@ In the original design, the sum was normalized *after* each step. This is called
         `Most current models normalize *before* the step, and only on the side branch. The copy that goes into attention is tidied up, while the x on the main road is left alone.
 
 That is pre-norm. The shortcut now runs from the first layer to the last without anything in its way, so signals travel freely in both directions.`,
-        steps('Take x from the main road|Normalize a copy|Run attention on the copy|Add the result back to x'),
+        steps(
+          'Take x from the main road|Normalize a copy|Run attention on the copy|Add the result back to x',
+        ),
       ),
     ],
     [],
@@ -294,7 +358,10 @@ Early blocks tend to handle nearby, concrete patterns. Later ones deal with broa
         `The block you have built is a [[decoder]]: it hides the future, so it can write. Leave out the mask and every word can see the whole sentence. You then have an encoder, which can't write text one word at a time but is very good at understanding it. Search and classification often use one.
 
 Translation systems sometimes join the two, with a decoder that also looks across at what the encoder read.`,
-        versus('Decoder: Sees only the past; Writes text', 'Encoder: Sees everything; Reads and labels text'),
+        versus(
+          'Decoder: Sees only the past; Writes text',
+          'Encoder: Sees everything; Reads and labels text',
+        ),
       ),
     ],
     [

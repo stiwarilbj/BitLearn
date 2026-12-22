@@ -26,10 +26,14 @@ export async function solve(page, d) {
     }
   if (d.kind === 'spot') for (const i of key) await board.locator('.play-spot button').nth(+i).click()
   if (d.kind === 'fill')
-    for (const i of digits(key.length)) await card(board.locator('.play-tray'), d.tiles[i]).and(board.locator(':enabled')).first().click()
+    for (const i of digits(key.length))
+      await card(board.locator('.play-tray'), d.tiles[i]).and(board.locator(':enabled')).first().click()
   if (d.kind === 'sketch')
     for (const [i, level] of d.target.slice(1).entries()) {
-      await board.locator('.play-levels input').nth(i).fill(level ? '0' : '9')
+      await board
+        .locator('.play-levels input')
+        .nth(i)
+        .fill(level ? '0' : '9')
       await board.locator('.play-levels input').nth(i).fill(String(level))
     }
   if (d.kind === 'build')
@@ -49,7 +53,14 @@ function mistaken(d) {
   if (d.kind === 'sort') return { ...d, key: [...d.key].map((k) => (+k + 1) % d.bins.length).join('') }
   if (d.kind === 'match') return { ...d, right: [...d.right.slice(1), d.right[0]] }
   if (d.kind === 'build') return { ...d, goal: d.values[0] }
-  if (d.kind === 'spot') return { ...d, key: digits(d.cells.length).filter((i) => !d.key.includes(i)).slice(0, d.key.length).join('') }
+  if (d.kind === 'spot')
+    return {
+      ...d,
+      key: digits(d.cells.length)
+        .filter((i) => !d.key.includes(i))
+        .slice(0, d.key.length)
+        .join(''),
+    }
   throw Error('No wrong attempt for ' + d.kind)
 }
 
@@ -72,7 +83,10 @@ export async function read(page, list) {
 export async function answerFirst(page, l) {
   await read(page, pages(l, 'before'))
   const d = opening(l)
-  await page.getByText(d?.ask ?? l.prompt, { exact: true }).first().waitFor()
+  await page
+    .getByText(d?.ask ?? l.prompt, { exact: true })
+    .first()
+    .waitFor()
   if (d) await solve(page, d)
   else
     await page

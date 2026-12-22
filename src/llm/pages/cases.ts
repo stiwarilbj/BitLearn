@@ -17,7 +17,13 @@ When something breaks, it is tempting to look at the most complicated part first
         `The prompt in your code and the prompt that reaches the model aren't always the same. Templates get added, sometimes twice. A library update might swap the tokenizer.
 
 Compare the three versions above. They all contain the same user message, and the model sees three different things. You would never notice by looking at the chat window.`,
-        swap('Friday|Header twice|Wrong tokenizer', 0, (i) => ribbon('What the model receives', ['USER|sunrise|END', 'USER|USER|sunrise|END', 'USER|s|un|ri|se|END'][i], ['3 tokens', '4 tokens, with a repeated marker', '6 tokens, and the word is in pieces'][i])),
+        swap('Friday|Header twice|Wrong tokenizer', 0, (i) =>
+          ribbon(
+            'What the model receives',
+            ['USER|sunrise|END', 'USER|USER|sunrise|END', 'USER|s|un|ri|se|END'][i],
+            ['3 tokens', '4 tokens, with a repeated marker', '6 tokens, and the word is in pieces'][i],
+          ),
+        ),
       ),
     ],
     [
@@ -49,14 +55,26 @@ A test like this takes minutes to write, and it catches a whole family of bugs t
         `Here is a rule that a model writing left to right must never break. Change a *later* word, and everything computed for the *earlier* words must stay exactly as it was. After all, those positions aren't supposed to know that the later word exists.
 
 A rule that must always hold is called an [[invariant]]. Invariants are a gift, because you can test them without knowing the right answer.`,
-        ribbon('Change only the last word', 'The|cat|sat|→ ran', 'The first three positions must not notice', [3]),
+        ribbon(
+          'Change only the last word',
+          'The|cat|sat|→ ran',
+          'The first three positions must not notice',
+          [3],
+        ),
       ),
       page(
         'Find the first crack',
         `Run the model twice, changing only a later word, and compare the earlier positions layer by layer. They should match everywhere.
 
 In this example they match up to layer 1, and at layer 2 they don't. The later layers differ even more, but they are only passing the problem along. The place to look is where the difference *first* appears.`,
-        tune('Layer', 5, 0, (i) => curve([0, 0, 0.24, 0.41, 0.4, 0.7], i, 'Difference at the earlier positions: ' + [0, 0, 0.24, 0.41, 0.4, 0.7][i], 'Layer')),
+        tune('Layer', 5, 0, (i) =>
+          curve(
+            [0, 0, 0.24, 0.41, 0.4, 0.7],
+            i,
+            'Difference at the earlier positions: ' + [0, 0, 0.24, 0.41, 0.4, 0.7][i],
+            'Layer',
+          ),
+        ),
       ),
     ],
     [
@@ -95,7 +113,20 @@ Researchers found small circuits in transformers that do just this. They look fo
         `The trick needs teamwork between layers. In an early layer, each word notes who stood before it. *Potter* now carries a little label saying "I came after Mrs."
 
 Later, a second head at the new *Mrs.* searches for that very label. It finds *Potter* and copies it. Compare the patterns above, where the current word is the second *red*.`,
-        swap('Looks at itself|Looks at the same word|Looks one past it', 0, (i) => fan('red|fox|blue|red', 3, softmax([[0, 0, 0, 4], [4, 0, 0, 0], [0, 4, 0, 0]][i]), ['No help here', 'Finds the match but not what followed', 'Finds what came next: fox'][i])),
+        swap('Looks at itself|Looks at the same word|Looks one past it', 0, (i) =>
+          fan(
+            'red|fox|blue|red',
+            3,
+            softmax(
+              [
+                [0, 0, 0, 4],
+                [4, 0, 0, 0],
+                [0, 4, 0, 0],
+              ][i],
+            ),
+            ['No help here', 'Finds the match but not what followed', 'Finds what came next: fox'][i],
+          ),
+        ),
       ),
     ],
     [
@@ -104,7 +135,11 @@ Later, a second head at the new *Mrs.* searches for that very label. It finds *P
         `Copying a pattern from earlier in the text is the simplest form of [[in-context learning]]. Follow a format, reuse a name, continue a list: all of them lean on it.
 
 During training, these heads tend to appear quite suddenly, and at around the same time models get noticeably better at using their context. It is one of the few places where we can point at a mechanism and say what it is doing.`,
-        curve([2, 2.1, 2.2, 2.3, 5.8, 8.2, 8.8, 9], 4, 'A sketch of how the ability arrives: slowly, then all at once'),
+        curve(
+          [2, 2.1, 2.2, 2.3, 5.8, 8.2, 8.8, 9],
+          4,
+          'A sketch of how the ability arrives: slowly, then all at once',
+        ),
       ),
     ],
     [],
@@ -135,7 +170,18 @@ Perhaps. Or the information may arrive by another route, and this head has nothi
         `If you want to know what a fuse does, you can pull it and see which light goes off. Switching off a part of a network to see what changes is called [[ablation]].
 
 Try removing one head at a time. Without A or C, the right answer hardly suffers. Without B, it collapses. Now you have evidence, and not just a picture.`,
-        swap('Nothing removed|Without A|Without B|Without C', 0, (i) => probs('Right country|Something else', [[0.9, 0.1], [0.86, 0.14], [0.33, 0.67], [0.84, 0.16]][i], 'Example experiment on one prompt')),
+        swap('Nothing removed|Without A|Without B|Without C', 0, (i) =>
+          probs(
+            'Right country|Something else',
+            [
+              [0.9, 0.1],
+              [0.86, 0.14],
+              [0.33, 0.67],
+              [0.84, 0.16],
+            ][i],
+            'Example experiment on one prompt',
+          ),
+        ),
       ),
     ],
     [
@@ -144,7 +190,10 @@ Try removing one head at a time. Without A or C, the right answer hardly suffers
         `Pulling a part out is a rough thing to do. The network was never trained with a hole in it, so some of the damage may come from the shock. The opposite can happen too: you remove an important part and a backup takes over, so it looks unimportant.
 
 A gentler method swaps in the part's output from another prompt, and leaves everything else alone. Try several prompts before you believe any single result.`,
-        versus('Remove it: Simple; Can break other things', 'Swap it: Gentler; Shows what the part carries'),
+        versus(
+          'Remove it: Simple; Can break other things',
+          'Swap it: Gentler; Shows what the part carries',
+        ),
       ),
     ],
     [],
@@ -174,7 +223,14 @@ A [[stale cache]] is one of the classic bugs of computing. The notes were right 
         `Each token's notes depend on everything *before* it. So when you change one token, its own notes are out of date, and so are the notes of all tokens after it, even though those words look the same.
 
 What you can keep is the stretch from the start up to the first change. Slide the reuse limit and see where it goes wrong.`,
-        tune('Tokens reused', 6, 1, (x) => ribbon('Old: A B C D E F · New: A B X D E F', 'A|B|X|D|E|F', x > 2 ? 'Too many: position 3 has changed' : 'Safe to reuse', Array.from({ length: x }, (_, i) => i))),
+        tune('Tokens reused', 6, 1, (x) =>
+          ribbon(
+            'Old: A B C D E F · New: A B X D E F',
+            'A|B|X|D|E|F',
+            x > 2 ? 'Too many: position 3 has changed' : 'Safe to reuse',
+            Array.from({ length: x }, (_, i) => i),
+          ),
+        ),
       ),
     ],
     [
@@ -183,7 +239,10 @@ What you can keep is the stretch from the start up to the first change. Slide th
         `This leads to a tip that saves money. Put what never changes at the *front*, such as the instructions and long documents, and what always changes at the *end*, such as today's date and the user's question.
 
 Put the date in the first line and nothing after it can ever be reused, because every new day changes the beginning.`,
-        versus('Easy to reuse: Rules; Documents; Date and question', 'Never reused: Date; Rules; Documents and question'),
+        versus(
+          'Easy to reuse: Rules; Documents; Date and question',
+          'Never reused: Date; Rules; Documents and question',
+        ),
       ),
     ],
     [],
@@ -214,7 +273,14 @@ Not so fast. Between the search and the model, there is a step that fits everyth
         `Pick the one thing you need, in this case the notice, and check for it at every stage. It is like tracking a lost parcel. You don't question every driver. You find the last scan that worked.
 
 Step through the stages and find the first one where the notice is missing.`,
-        swap('In the library|After search|After packing|In the answer', 0, (i) => ribbon('Is the notice here?', ['Guide|Notice|Map|Archive', 'Guide|Notice|Map', 'Guide|Map', 'Guide'][i], ['Yes', 'Yes, in second place', 'No', 'No, so the answer is wrong'][i], i < 2 ? [1] : [])),
+        swap('In the library|After search|After packing|In the answer', 0, (i) =>
+          ribbon(
+            'Is the notice here?',
+            ['Guide|Notice|Map|Archive', 'Guide|Notice|Map', 'Guide|Map', 'Guide'][i],
+            ['Yes', 'Yes, in second place', 'No', 'No, so the answer is wrong'][i],
+            i < 2 ? [1] : [],
+          ),
+        ),
       ),
     ],
     [],
@@ -224,7 +290,12 @@ Step through the stages and find the first one where the notice is missing.`,
         `You can only trace what was recorded. Save the final prompt, exactly as sent, with every request you may want to investigate. It is the most useful thing to have in the log, and the most often missing.
 
 Then fix the earliest broken stage. Here, that means reserving room for the top passages before adding anything optional. Changing the model would have cost far more and fixed nothing.`,
-        budget('Rules|Top passages|Question|Older chat', [6, 12, 4, 10], 32, 'Reserve the important parts first, then fill up'),
+        budget(
+          'Rules|Top passages|Question|Older chat',
+          [6, 12, 4, 10],
+          32,
+          'Reserve the important parts first, then fill up',
+        ),
       ),
     ],
     [
@@ -239,14 +310,26 @@ Then fix the earliest broken stage. Here, that means reserving room for the top 
         `The model keeps giving a wrong answer, and somebody suggests lowering the temperature to "make it more accurate". It sounds reasonable. What will it do?
 
 Temperature sharpens whatever preference is already there. If the wrong word is on top, a lower temperature puts it there *more often*. You get the same mistake, now with great consistency.`,
-        bars('At temperature 1|At temperature 0.5', [73, 98], 'How often the wrong word is picked', '%', 100),
+        bars(
+          'At temperature 1|At temperature 0.5',
+          [73, 98],
+          'How often the wrong word is picked',
+          '%',
+          100,
+        ),
       ),
       page(
         'What changes the ranking',
         `To get the right word on top, the *scores* have to change. New evidence in the prompt can do that. So can a clearer question, or more training. Settings that act after the scores can't.
 
 Compare the options and look at which word leads.`,
-        swap('As it is|Lower temperature|Higher temperature|Add the source', 0, (i) => probs('Wrong word|Right word', [softmax([3, 2]), softmax([3, 2], 0.25), softmax([3, 2], 3), softmax([3, 6])][i], ['The wrong word leads', 'It leads by more', 'It leads by less', 'The right word leads'][i])),
+        swap('As it is|Lower temperature|Higher temperature|Add the source', 0, (i) =>
+          probs(
+            'Wrong word|Right word',
+            [softmax([3, 2]), softmax([3, 2], 0.25), softmax([3, 2], 3), softmax([3, 6])][i],
+            ['The wrong word leads', 'It leads by more', 'It leads by less', 'The right word leads'][i],
+          ),
+        ),
       ),
     ],
     [
@@ -255,7 +338,9 @@ Compare the options and look at which word leads.`,
         `A model writes a false sentence with the same smooth grammar as a true one. There's no hesitation in its voice, because it has no voice. We are used to judging people by how certain they sound, and that habit works against us here.
 
 So judge the answer by its support and not its tone. Where does it come from? Can you check it? If it matters, do.`,
-        talk('Model: The bridge was opened in 1874.|You: Which source says so?|Model: I don’t have one for that date.'),
+        talk(
+          'Model: The bridge was opened in 1874.|You: Which source says so?|Model: I don’t have one for that date.',
+        ),
       ),
     ],
     [],
@@ -284,7 +369,10 @@ Trying fixes at random might work, eventually. A detective would do better, and 
         `Put the correct passage straight into the prompt, by hand, and ask again. This one test splits the case in two. If the answer is now right, the fault lies *before* the model, in searching or packing. If it is still wrong, the fault lies in the model or after it.
 
 Then split the remaining half again. A long chain can be searched in very few steps this way.`,
-        versus('Right with the passage: Check search and packing', 'Still wrong: Check template, model, settings, marking'),
+        versus(
+          'Right with the passage: Check search and packing',
+          'Still wrong: Check template, model, settings, marking',
+        ),
       ),
     ],
     [
@@ -302,7 +390,9 @@ One change, one measurement, one note about what happened. It feels slow, and it
         `You began with a tally of words that follow *rain*. Since then you've cut text into tokens, given them places, built attention from dot products, trained a model, put it to work and caught it making mistakes.
 
 There is no magic left in it, and it's no less remarkable for that. Next time a model surprises you, for better or worse, you'll have a good idea of where to look.`,
-        stack('Check|Choose a token|Scores|Many rounds of attention|Vectors with places|Tokens|Your text'),
+        stack(
+          'Check|Choose a token|Scores|Many rounds of attention|Vectors with places|Tokens|Your text',
+        ),
       ),
     ],
     [

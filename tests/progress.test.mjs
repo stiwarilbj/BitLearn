@@ -43,6 +43,32 @@ test('backup validation strips unknown data and rejects malformed entries', () =
   assert.ok(clientPattern.test('1234-abc.apps.googleusercontent.com'))
   assert.equal(clientPattern.test('not a client id'), false)
 })
+test('older backups load, and a reading place or draft survives a round trip', () => {
+  const old = {
+    v: 1,
+    work: { 273: { at: 5, step: 1, answer: '1' }, 5: { at: 6, step: 0, answer: '2' } },
+    stars: {},
+  }
+  assert.deepEqual(json(validate(old)), json(old))
+  const place = { at: 9, step: 0, page: 2, draft: '01_' }
+  assert.deepEqual(json(validate({ ...old, work: { 273: place } }).work[273]), place)
+  // A place that makes no sense is dropped, and the rest of the lesson is kept.
+  for (const bad of [
+    { page: -1 },
+    { page: 1.5 },
+    { page: 'x' },
+    { page: 99 },
+    { draft: '<b>' },
+    { draft: 7 },
+  ])
+    assert.deepEqual(json(validate({ ...old, work: { 273: { at: 9, step: 0, ...bad } } }).work[273]), {
+      at: 9,
+      step: 0,
+    })
+  const merged = merge(validate(old), validate({ ...old, work: { 273: place } }))
+  assert.equal(merged.work[273].page, 2)
+  assert.equal(merged.work[5].answer, '2')
+})
 test('two devices can create, read and update separate Drive backups without losing edits', async (t) => {
   const files = []
   t.mock.method(globalThis, 'fetch', async (url, init) => {

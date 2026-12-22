@@ -17,7 +17,16 @@ Token IDs work like that ticket. ID 41 points to row 41 in a table, and what mat
         `In this small table, *cat* and *kitten* have rows with similar numbers, and *engine* looks nothing like either. Their IDs happen to be 0, 1 and 2, which would tell you that kitten sits exactly halfway between a cat and an engine. It doesn't.
 
 A real table has many thousands of rows, each with hundreds or thousands of numbers. The idea is no different.`,
-        heat('0 cat|1 kitten|2 engine', 'x|y', [[1, 0], [0.8, 0.2], [-0.6, 0.7]], 'ID on the left, learned numbers on the right'),
+        heat(
+          '0 cat|1 kitten|2 engine',
+          'x|y',
+          [
+            [1, 0],
+            [0.8, 0.2],
+            [-0.6, 0.7],
+          ],
+          'ID on the left, learned numbers on the right',
+        ),
       ),
     ],
     [
@@ -55,8 +64,20 @@ It is honest but wasteful. With 50,000 words, you would write 49,999 zeros just 
         `Multiply a one-hot vector by the table. Every row gets multiplied by 0, apart from the one whose switch is on, which gets multiplied by 1. Add up the rows and that single row is all that survives.
 
 So "look up row 2" and "multiply by a one-hot vector" are the same operation. Software takes the shortcut and copies the row directly.`,
-        swap('1 0 0|0 1 0|0 0 1', 1, (i) =>
-          heat('cat|kitten|engine', 'x|y', [[1, 0], [0.8, 0.2], [-0.6, 0.7]].map((r, j) => (j === i ? r : [null, null])), 'Only row ' + (i + 1) + ' survives the zeros'),
+        swap(
+          '1 0 0|0 1 0|0 0 1',
+          1,
+          (i) =>
+            heat(
+              'cat|kitten|engine',
+              'x|y',
+              [
+                [1, 0],
+                [0.8, 0.2],
+                [-0.6, 0.7],
+              ].map((r, j) => (j === i ? r : [null, null])),
+              'Only row ' + (i + 1) + ' survives the zeros',
+            ),
           1,
         ),
       ),
@@ -98,7 +119,13 @@ If both love action, you get a big positive number. If one loves it and the othe
 
 The total can cross zero. A positive score means the vectors pull in broadly the same direction, a negative one means they pull apart, and zero means that they don't help or oppose each other.`,
         tune('x', 6, 0, (x) =>
-          bars('First: 2 × x|Second: 1 × −1|Dot product', [2 * x, -1, dot([2, 1], [x, -1])], '[2, 1] · [' + x + ', −1] = ' + (2 * x - 1), '', 12),
+          bars(
+            'First: 2 × x|Second: 1 × −1|Dot product',
+            [2 * x, -1, dot([2, 1], [x, -1])],
+            '[2, 1] · [' + x + ', −1] = ' + (2 * x - 1),
+            '',
+            12,
+          ),
         ),
       ),
     ],
@@ -142,7 +169,15 @@ Search engines for text often use cosine, so that a long document does not win j
           'Length of k',
           5,
           1,
-          (x) => plane('q|k', [[1, 1], [x, 0]], 'Dot product ' + x + ' · cosine ' + fmt(1 / Math.SQRT2)),
+          (x) =>
+            plane(
+              'q|k',
+              [
+                [1, 1],
+                [x, 0],
+              ],
+              'Dot product ' + x + ' · cosine ' + fmt(1 / Math.SQRT2),
+            ),
           1,
         ),
       ),
@@ -183,7 +218,11 @@ On a good map, words that get used in similar ways end up as neighbors: animals 
 
 Switch the starting word and every distance is measured again from there. "Close" only means something once you have said close to what.`,
         swap('From cat|From kitten|From engine', 0, (i) => {
-          const at = [[1, 0], [0.8, 0.2], [-0.6, 0.7]]
+          const at = [
+            [1, 0],
+            [0.8, 0.2],
+            [-0.6, 0.7],
+          ]
           return bars(
             'cat|kitten|engine',
             at.map((v) => Math.hypot(v[0] - at[i][0], v[1] - at[i][1])),
@@ -229,7 +268,16 @@ One recipe might be "add them". Another might be "take the difference". The matr
         `The matrix here turns [x, y] into [x + y, x − y]. The first output asks "how much in total?" and the second asks "how different are they?" Slide y until it equals x, and the difference vanishes while the total keeps growing.
 
 A trained model works out its own recipes. You can think of each output as a question the model found worth asking.`,
-        tune('y', 4, 0, (y) => plane('Input|Output', [[2, y], [2 + y, 2 - y]], '[2, ' + y + '] becomes [' + (2 + y) + ', ' + (2 - y) + ']')),
+        tune('y', 4, 0, (y) =>
+          plane(
+            'Input|Output',
+            [
+              [2, y],
+              [2 + y, 2 - y],
+            ],
+            '[2, ' + y + '] becomes [' + (2 + y) + ', ' + (2 - y) + ']',
+          ),
+        ),
       ),
     ],
     [
@@ -238,7 +286,10 @@ A trained model works out its own recipes. You can think of each output as a que
         `In the unit on attention, each token's vector will pass through three different matrices. One produces what the token is looking for, one what it offers, and one what it hands over. The input is the same each time. Only the recipe changes.
 
 Passing a vector through a learned matrix is called a [[projection]]. When you see the word, read "the same information, seen from a chosen angle".`,
-        stack('One token’s vector|Matrix 1: what I look for|Matrix 2: what I offer|Matrix 3: what I hand over', 0),
+        stack(
+          'One token’s vector|Matrix 1: what I look for|Matrix 2: what I offer|Matrix 3: what I hand over',
+          0,
+        ),
       ),
     ],
     [],
@@ -269,7 +320,22 @@ You would not call that understanding yet. The word needs its neighbors before i
 
 The vector after the layers is called the [[hidden state]], or a contextual embedding. It describes this word in this sentence, so a model may hold dozens of different vectors for one word in a single document.`,
         swap('just “bank”|river bank|central bank', 0, (i) =>
-          plane('From the table|After context', [[0, 1], [[0, 1], [-0.9, 0.9], [1, -0.4]][i]], ['No clues, so it stays put', 'Pulled toward water, on the left', 'Pulled toward money, on the right'][i] + ' · example values'),
+          plane(
+            'From the table|After context',
+            [
+              [0, 1],
+              [
+                [0, 1],
+                [-0.9, 0.9],
+                [1, -0.4],
+              ][i],
+            ],
+            [
+              'No clues, so it stays put',
+              'Pulled toward water, on the left',
+              'Pulled toward money, on the right',
+            ][i] + ' · example values',
+          ),
         ),
       ),
     ],
@@ -306,7 +372,17 @@ Search tools use the second kind, usually boiled down to one vector for a whole 
         `Read any model code and you will meet comments like \`(4, 3)\`. They give the shape of a block of numbers: 4 rows and 3 columns. In this course, the rows are tokens and the columns are the coordinates of each token's vector.
 
 Following the shapes is the quickest way to understand what a piece of code is doing, and the quickest way to find its bug.`,
-        heat('the|cat|sat|down', 'x|y|z', [[1, 0, 0.2], [0, 1, 0.4], [0.3, 0.6, 1], [0.5, 0.1, 0.7]], 'Four tokens, three numbers each: a 4 × 3 block'),
+        heat(
+          'the|cat|sat|down',
+          'x|y|z',
+          [
+            [1, 0, 0.2],
+            [0, 1, 0.4],
+            [0.3, 0.6, 1],
+            [0.5, 0.1, 0.7],
+          ],
+          'Four tokens, three numbers each: a 4 × 3 block',
+        ),
       ),
       page(
         'The inside numbers must match',
@@ -322,7 +398,11 @@ The 4 comes through untouched. It is a useful fact: a projection works on each t
         `Two very different kinds of number have turned up here. The matrix holds [[weights]]. There are 3 × 5 = 15 of them, and they stay the same whatever you type.
 
 The output holds [[activations|activation]], and there are 4 × 5 = 20 for this input. Type a longer sentence and there are more of them, while the weights don't budge. Mixing up the two is a common reason for memory estimates going wrong.`,
-        bars('Weights|Activations, 4 tokens|Activations, 8 tokens', [15, 20, 40], 'Longer text needs more activations, not more weights'),
+        bars(
+          'Weights|Activations, 4 tokens|Activations, 8 tokens',
+          [15, 20, 40],
+          'Longer text needs more activations, not more weights',
+        ),
       ),
     ],
     [],

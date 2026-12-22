@@ -5,6 +5,7 @@ The [BitLearn guide](../README.md) covers the live courses and how to run, test,
 | What you need | Where to look |
 | --- | --- |
 | BitLearn overview and the seven released courses | [Project overview](05-BitLearn.md) |
+| How to write explanations and questions | [Lesson guide](lesson-guide.md) |
 | Offline study, progress export and import | [Local use and privacy](../README.md#local-use-and-privacy) |
 | Sign-in, progress sync, and Google OAuth configuration | [Google sync](../README.md#google-sync) |
 | Local development and browser tests | [Development](../README.md#development) |
