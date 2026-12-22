@@ -10,7 +10,7 @@ A desktop learning website for computer science. Study **Machine Learning** in 8
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
 
-The [lesson guide](docs/lesson-guide.md) explains how lessons are written. [Project documentation](#bitlearn-project-documentation) includes the roadmap, design specifications, and planning drafts.
+The [lesson guide](docs/lesson-guide.md) explains how lessons are written, and the [change log](docs/changes/README.md) records every change. [Project documentation](#bitlearn-project-documentation) includes the roadmap, design specifications, and planning drafts.
 
 ## CS Concepts for Technical Interviews
 
@@ -384,6 +384,8 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 
 | What you need | Where to look |
 | --- | --- |
+| What changed, and why | [Change log](docs/changes/README.md) |
+| How to write explanations and questions | [Lesson guide](docs/lesson-guide.md) |
 | BitLearn overview and the seven released courses | [Project overview](#bitlearn--parts-17) |
 | Offline study, progress export and import | [Local use and privacy](#local-use-and-privacy) |
 | Sign-in, progress sync, and Google OAuth configuration | [Google sync](#google-sync) |
