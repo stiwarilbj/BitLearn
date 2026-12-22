@@ -1269,7 +1269,7 @@ const content: Entry[] = [
 export const lessons = content.map(([title, prompt, display, choices, hint, why, task], i) => ({
   id: i + 1,
   unit: Math.floor(i / 8),
-  minutes: [3, 2, 3, 4, 3, 4, 3, 5][i % 8],
+  minutes: [5, 4, 5, 6, 5, 6, 5, 7][i % 8],
   title,
   prompt,
   display,

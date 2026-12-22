@@ -897,7 +897,8 @@
 .rd-cards button {
   position: relative;
   display: grid;
-  min-height: 7.6em;
+  justify-content: start;
+  min-height: 5.6em;
   border: 2.5px solid #15171b;
   border-radius: 0.8em;
   background: var(--paint);
@@ -908,6 +909,8 @@
   grid-area: 1 / 1;
   display: block;
   align-self: center;
+  justify-self: start;
+  text-align: left;
   padding: 0.8em 0.9em 1.5em;
   line-height: 1.32;
 }
@@ -984,9 +987,6 @@
   }
   .rd-touch {
     padding: 0.9em 0.8em;
-  }
-  .rd-cards button {
-    min-height: 5.6em;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

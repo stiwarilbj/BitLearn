@@ -1,4 +1,4 @@
-import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
+import { answerFirst, launch, missFirst, pages, pictured, read } from './solve.mjs'
 import { systems } from '../src/courses.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
@@ -49,6 +49,7 @@ try {
       assert.equal(await loc('.hops button').count(), pictured(l) ? 3 : 0)
       await check()
       await submit()
+      await read(page, pages(l, 'between'))
       const d = l.drill
       counts[d.type] = (counts[d.type] || 0) + 1
       await page.getByText(d.goal, { exact: true }).waitFor()
@@ -98,6 +99,7 @@ try {
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
       await submit()
+      await read(page, pages(l, 'after'))
       if (l.id % 8 === 0) console.log('PASS', systems.units[l.unit])
     } catch (e) {
       console.log('FAIL', l.id, l.title, page.url(), (await loc('body').innerText()).slice(-450))

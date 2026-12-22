@@ -421,9 +421,9 @@ export function Venn({
       {part(a, 'l', 1)}
       {part(b, 'r', 3)}
       {part(c, 'b', 0)}
-      {label(158, left, 'l', 11)}
+      {label(184, left, 'l', 10)}
       {label(280, both, 'b', 7)}
-      {label(402, right, 'r', 11)}
+      {label(376, right, 'r', 10)}
     </Drawing>
   )
 }

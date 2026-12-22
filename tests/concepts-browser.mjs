@@ -1,4 +1,4 @@
-import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
+import { answerFirst, launch, missFirst, pages, pictured, read } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { concepts as course } from '../src/courses.ts'
 import { conceptLabs as labMenu } from '../src/concepts/course.ts'
@@ -46,15 +46,16 @@ try {
   for (const l of course.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
+      await answerFirst(page, l)
       if (l.id === 711) {
         await click('Play visualization')
         await button('Pause visualization').waitFor()
         await click('Reset visualization')
       }
-      await answerFirst(page, l)
       assert.equal(await loc('.lm-preview .lm-figure').count(), pictured(l) ? 1 : 0)
       await passed()
       await next()
+      await read(page, pages(l, 'between'))
       await page.getByText(l.task[0], { exact: true }).waitFor()
       await loc('.lm-work').waitFor()
       const d = l.demo
@@ -97,6 +98,7 @@ try {
       assert.ok((await loc('.cs-follow details').innerText()).includes(l.sample))
       assert.ok((await loc('.lm-work button:enabled,.lm-work input:enabled').count()) === 0)
       await next()
+      await read(page, pages(l, 'after'))
       if (l.id % 8 === 0) console.log('PASS', course.units[l.unit])
     } catch (e) {
       console.log(

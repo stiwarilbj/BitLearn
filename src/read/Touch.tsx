@@ -32,7 +32,7 @@ function Sentence({ a }: { a: Setting }) {
               <button aria-label={'Lower: ' + a.label} disabled={!i} onClick={() => set(i - 1)}>
                 <Minus />
               </button>
-              <b>{a.values[i]}</b>
+              <b>{a.values[i].replace(/^\d{5,}$/, (n) => (+n).toLocaleString('en-US'))}</b>
               <button
                 aria-label={'Raise: ' + a.label}
                 disabled={i === a.values.length - 1}

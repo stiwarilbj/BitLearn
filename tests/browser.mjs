@@ -1,4 +1,4 @@
-import { answerFirst, launch } from './solve.mjs'
+import { answerFirst, launch, pages, read } from './solve.mjs'
 import { lessons } from '../src/course.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
@@ -35,6 +35,7 @@ try {
   await page.waitForFunction(() => !!navigator.serviceWorker?.controller, null, { timeout: 25000 })
   await button('Start course').click()
   await button('Bookmark lesson').click()
+  await read(page, pages(lessons[0], 'before'))
   await button('Height').click()
   await button('Check answer').click()
   await page.getByText('Try again').waitFor()
@@ -49,6 +50,7 @@ try {
   )
   await shot('feedback')
   await button('Continue').click()
+  await read(page, pages(lessons[0], 'between'))
   const plot = await find('.draggable').boundingBox()
   await page.mouse.move(plot.x + plot.width * 0.24, plot.y + plot.height / 2)
   await page.mouse.down()
@@ -66,6 +68,7 @@ try {
   await page.getByRole('slider').fill('5')
   await check()
   await submit()
+  await read(page, pages(lessons[0], 'after'))
   console.log('PASS navigation, retry, explanation, bookmark, partial resume, offline reload')
   let charts = 0
   for (const l of lessons.slice(1)) {
@@ -83,6 +86,7 @@ try {
       }
       await check()
       await submit()
+      await read(page, pages(l, 'between'))
       await page.getByText(l.task[0], { exact: true }).waitFor()
       if (l.task[1].includes('|')) {
         if (l.id === 2) {
@@ -97,6 +101,7 @@ try {
       }
       await check()
       await submit()
+      await read(page, pages(l, 'after'))
       if (l.id % 8 === 0) console.log('PASS unit', l.id / 8)
     } catch (e) {
       console.log('failed lesson', l.id, page.url(), (await find('body').innerText()).slice(-450))

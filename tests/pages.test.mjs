@@ -145,6 +145,11 @@ test('every interactive part works at every setting', () => {
         assert(s && s.length > 3 && s.length < 330, at + ' text: ' + s)
         assert(!/undefined|NaN|Infinity|[—"]/.test(s), at + ' text: ' + s)
       }
+      if (p.show?.art === 'waffle')
+        assert(
+          p.show.groups.every((g) => /^[1-9]\d*$/.test(g[1])),
+          at + ' needs whole squares',
+        )
       if (p.show?.mode) for (let i = p.show.min ?? 0; i <= p.show.max; i++) assert(p.show.view(i), at)
       if (!a) continue
       if (a.touch === 'dial' || a.touch === 'choose') {

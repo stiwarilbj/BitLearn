@@ -1,4 +1,4 @@
-import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
+import { answerFirst, launch, missFirst, pages, pictured, read } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { dsa } from '../src/courses.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
@@ -43,6 +43,7 @@ try {
       assert.equal(await loc('.dsa-board').count(), pictured(l) ? 1 : 0)
       await passed()
       await next()
+      await read(page, pages(l, 'between'))
       await page.getByText(l.action.goal, { exact: true }).waitFor()
       const { mode, answer } = l.action
       const cells = loc('.dsa-task button.dsa-cell')
@@ -104,6 +105,7 @@ try {
       const results = await run('Run tests')
       assert.equal(results.match(/PASS/g)?.length, 3, results)
       await next()
+      await read(page, pages(l, 'after'))
       if (l.id % 8 === 0) console.log('PASS', dsa.units[l.unit])
     } catch (e) {
       console.log(
