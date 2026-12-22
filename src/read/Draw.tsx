@@ -376,6 +376,130 @@ export function Strip({ cells, hot, under }: { cells: string[]; hot: number[]; u
   )
 }
 
+export function Runs({
+  rows,
+  hot,
+  steps,
+}: {
+  rows: { name: string; cells: string[] }[]
+  hot: number[]
+  steps: boolean
+}) {
+  const names = [...new Set(rows.flatMap((r) => r.cells).filter((c) => c !== '-'))]
+  const n = Math.max(...rows.map((r) => r.cells.length))
+  return (
+    <div
+      className="rd-runs"
+      role="img"
+      aria-label={rows.map((r) => r.name + ': ' + r.cells.join(' ').replace(/-/g, 'idle')).join('. ')}
+      style={{ '--n': n } as CSSProperties}
+    >
+      {rows.map((r) => (
+        <div key={r.name}>
+          <strong>{r.name}</strong>
+          {Array.from({ length: n }, (_, i) => {
+            const c = r.cells[i] ?? '-'
+            return (
+              <b
+                key={i}
+                className={(c === '-' ? 'free ' : '') + (hot.includes(i) ? 'hot' : '')}
+                style={c === '-' ? undefined : { background: paint(names.indexOf(c)) }}
+              >
+                {c === '-' ? '' : c}
+              </b>
+            )
+          })}
+        </div>
+      ))}
+      <div className={steps ? 'steps' : 'times'}>
+        <strong />
+        {Array.from({ length: n + (steps ? 0 : 1) }, (_, i) => (
+          <small key={i}>{steps ? i + 1 : i}</small>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function Links({
+  sides,
+  joins,
+  heads,
+  hot,
+}: {
+  sides: string[][]
+  joins: number[][]
+  heads: string[]
+  hot: number[]
+}) {
+  const tall = Math.max(...sides.map((s) => s.length)),
+    top = heads.length ? 34 : 4
+  const Y = (side: number, i: number) => top + (tall - sides[side].length) * 27 + i * 54
+  // A box on the right takes the color of whatever leads to it.
+  const color = (side: number, i: number) => {
+    const j = joins.find((x) => x[side] === i)
+    return j ? paint(j[0]) : 'var(--shade)'
+  }
+  return (
+    <Drawing
+      box={`0 0 580 ${top + tall * 54 - 6}`}
+      label={
+        joins.map(([a, b]) => sides[0][a] + ' leads to ' + sides[1][b]).join('. ') ||
+        'Nothing is connected'
+      }
+    >
+      {heads.map((h, i) => (
+        <text key={h} x={i ? 465 : 115} y="20" textAnchor="middle" className="plain">
+          {h}
+        </text>
+      ))}
+      {sides.map((side, s) =>
+        side.map((name, i) => {
+          const used = joins.some((j) => j[s] === i)
+          return (
+            <g key={s + name + i}>
+              <rect
+                x={s ? 352 : 2}
+                y={Y(s, i)}
+                width="226"
+                height="44"
+                rx="9"
+                fill={color(s, i)}
+                stroke={used ? ink : 'var(--soft)'}
+                strokeWidth="3"
+                strokeDasharray={used ? undefined : '7 6'}
+              />
+              <text
+                x={s ? 465 : 115}
+                y={Y(s, i) + 29}
+                textAnchor="middle"
+                className={used ? '' : 'plain'}
+              >
+                {name}
+              </text>
+            </g>
+          )
+        }),
+      )}
+      {joins.map(([a, b], i) => {
+        const y = Y(0, a) + 22,
+          v = Y(1, b) + 22
+        return (
+          <g key={i} className="rd-pop" style={order(i)}>
+            <path
+              d={`M230 ${y}C288 ${y} 276 ${v} 338 ${v}`}
+              fill="none"
+              stroke={hot.includes(i) ? 'var(--accent)' : 'var(--ink)'}
+              strokeWidth={hot.includes(i) ? 7 : 4}
+            />
+            <Arrowhead x={349} y={v} turn={0} fill={hot.includes(i) ? 'var(--accent)' : 'var(--ink)'} />
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
 export function Venn({
   left,
   both,

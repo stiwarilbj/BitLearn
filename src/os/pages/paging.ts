@@ -1,0 +1,488 @@
+import {
+  balance,
+  choose,
+  cloud,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lesson,
+  lines,
+  page,
+  race,
+  runs,
+  shelf,
+  stack,
+  steps,
+  strip,
+  table,
+  versus,
+  walk,
+} from '../../read/model.ts'
+
+export const paging = [
+  lesson(
+    [
+      page(
+        'Something’s missing in the kitchen',
+        `You need salt. It’s in the other cupboard: two steps, and you go on cooking. Or there’s none left in the house, and you have to go to the store.
+
+*Something’s missing* can mean very different things. With [[page faults|page fault]], it’s the same. If the kernel can help right away, it’s a [[minor fault]]. If it needs the disk, it’s a [[major fault]].`,
+        balance('Minor: 0.5 μs', 'Major: 100 μs', 3),
+      ),
+      page(
+        'How big is the difference?',
+        `Numbers like these are hard to picture. So let’s race them.
+
+A program can have a million minor faults and still be quick. A few thousand major ones, and you’ll be drumming your fingers on the table.`,
+        race(
+          'Memory access:0.1|Minor fault:0.5|Major, fast disk:100|Major, old disk:8000',
+          'μs',
+          'With an old hard disk, a single fault takes as long as eighty thousand memory accesses.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'Laziness as a principle',
+        `You start a large program. Its file has 200 MB. Does the kernel read it all in first?
+
+That’s called *demand paging*. It makes starting quick, and it saves memory for everything you never use.`,
+        guess(
+          'What do you think?',
+          'Yes, otherwise it couldn’t run=It can. A missing page simply causes a fault.|*No, it fetches each page when it’s needed=Right. Many parts, such as rarely used menus, are never loaded.|It reads half of it=It doesn’t need a plan. The faults tell it what’s missing.',
+        ),
+      ),
+      page(
+        'Look at your own numbers',
+        `On Linux, you can have both kinds counted. Start a program twice in a row, and compare.
+
+The first time, the pages come from the disk. The second time, they’re still in memory, and there are only minor faults left. That’s why a program opens faster if you’ve just closed it.`,
+        table('Start,Minor,Major,Time/First,2100,340,1.8 s/Second,2440,0,0.2 s'),
+      ),
+    ],
+    [
+      page(
+        'When memory runs out',
+        `Where do pages go that don’t fit in memory anymore? If they come from a file, they can simply be dropped, since the file is still there.
+
+A computer without swap space isn’t faster. It just has fewer options when things get tight.`,
+        flip(
+          'A page from a file=It’s thrown away. If it’s needed again, it’s read from the file.',
+          'A page you’ve written=There’s no original. It has to be stored somewhere first: in the **swap** area on the disk.',
+        ),
+      ),
+    ],
+    [
+      '',
+      'Ask for each case: is the content already somewhere in memory, or does it have to come from outside?',
+    ],
+    [
+      'What counts isn’t whether there’s a fault, but whether the disk has to help.',
+      'Only content that exists nowhere in memory has to be read from storage.',
+    ],
+    'It’s just an empty frame full of zeros.|It’s already in memory. Only the entry is missing.|It was moved to the disk, so it has to come back.|Nobody has loaded it so far.',
+  ),
+  lesson(
+    [
+      page(
+        'You don’t read a book at random',
+        `You’re on page 80. What will you read next? Probably page 81. And if you look something up, then it’s likely something from this chapter.
+
+Programs are the same. What they’ve just used, they soon use again. And what’s right next to it, they’ll probably need as well. This habit is called [[locality]].`,
+        versus('In time: The same place, again soon', 'In space: The neighbors, next'),
+      ),
+      page(
+        'Why everything depends on it',
+        `A page has 4,096 bytes. If you need just one of them, the kernel brings the other 4,095 along.
+
+If programs jumped around at random, nothing in this course would work: no cache, no TLB, no paging.`,
+        flip(
+          'With locality=The other bytes were a gift. The next hundred accesses are free.',
+          'Without locality=The other bytes were ballast. The next access needs a different page.',
+          strip('used|used|used|used'),
+          strip('used|-|-|-'),
+        ),
+      ),
+    ],
+    [
+      page(
+        'The same sum, twenty times slower',
+        `You have a table with a thousand rows and columns, and you want to add everything up. In many languages, it’s stored row by row.
+
+The result is the same, and so is the number of additions. It’s only the order that’s different.`,
+        choose('row by row|column by column', [
+          'If you go {}, you read **neighbor after neighbor**. Every page is used up completely.',
+          'If you go {}, you **jump a whole row** with each step. Nearly every step lands on another page.',
+        ]),
+      ),
+      page(
+        'You can see it',
+        `If you plot which address a program uses at which moment, you don’t get a cloud of random dots. You get bands and lines.
+
+Horizontal bands are places that are used again and again. Slanted lines are lists that are gone through in order. The empty areas are the good news: this memory isn’t needed at the moment.`,
+        cloud(
+          '1 2 1|2 2 1|3 2 1|4 2 1|5 2 1|6 2 1|7 2 1|8 2 1|9 2 1|1 5 2|2 5.6 2|3 6.2 2|4 6.8 2|5 7.4 2|6 8 2|7 8.6 2',
+          [],
+          'Time',
+          'Address',
+        ),
+      ),
+    ],
+    [],
+    [
+      'If you’ve just read one item of a list, which one will you probably need next?',
+      'Four items fit on one page. How far does each step have to be so that you land on a new page every time?',
+    ],
+    [
+      'Neighbors are on the same page, so whoever goes in order needs few pages.',
+      'Large steps touch a new page each time and use hardly anything of it.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        'Who has to go?',
+        `The reading room is full, and somebody orders another book. One has to go back to the basement. Which one?
+
+The simplest answer: the one that’s been here the longest. That’s [[FIFO]], *first in, first out*. The page that has to leave is called the [[victim]].`,
+        strip('oldest|.|.|newest', [0], 'out|||in'),
+      ),
+      page(
+        'Watch it work',
+        `Three places. The books are ordered in this sequence: K, L, M, K, N, K.
+
+K was the most wanted book of all. FIFO never noticed.`,
+        walk(
+          'K, L, M=The three places fill up. Three trips to the basement.|K=It’s there. No trip.|N=Full! K has been here the longest, so it goes.|K=It’s just been taken away. Another trip, and now L has to leave.',
+          (i) => strip(['K|L|M', 'K|L|M', 'N|L|M', 'N|K|M'][i], [[0, 1, 2], [0], [0], [1]][i]),
+        ),
+      ),
+    ],
+    [
+      page(
+        'Why would anyone do this?',
+        `FIFO is a bad guesser. But it’s wonderfully simple: a list, with new ones at the back and old ones leaving at the front.
+
+It takes no notes while the pages are being used. For a rule that has to be applied millions of times, *doing nothing* is a strong argument. Better rules have to justify their cost.`,
+        versus(
+          'For it: A simple list; No work at each access',
+          'Against it: Blind to popularity; Throws out the best',
+        ),
+      ),
+      page(
+        'The perfect rule',
+        `What would the *best* rule be? Suppose you knew the future.
+
+No computer can do that. It’s still useful: you can record a program and calculate afterward how close your rule came to the optimum.`,
+        guess(
+          'Which page should leave?',
+          'The one used least so far=The past is only a hint. Now you know the future.|*The one needed last=Yes, the one that nobody will ask for in the longest time. That can be proven, and it’s called the optimal algorithm.|The smallest one=They’re all the same size.',
+        ),
+      ),
+    ],
+    [],
+    [
+      '',
+      'The first three misses fill the empty frames. After that, look for the next page that isn’t in memory yet.',
+    ],
+    [
+      'FIFO only looks at when something arrived, not at how popular it is.',
+      'Nothing has to leave until all frames are taken and something new arrives.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        'The pile on your desk',
+        `On your desk, there’s a pile of papers. Whatever you use goes back on *top*. After a month, you need space. What do you throw out? The bottom of the pile. You haven’t touched it for ages.
+
+This rule is called [[LRU]], *least recently used*. It assumes that the near future resembles the near past.`,
+        stack('Used just now|This morning|Last week|Can’t even remember', 3),
+      ),
+      page(
+        'FIFO against LRU',
+        `The same six orders as before: K, L, M, K, N, K. Again, there are three places.
+
+One trip less, only because the rule looks at the *last* use and not at the first.`,
+        flip(
+          'FIFO=When N arrives, K has to go, because it came first. Then it’s needed again. **5 trips.**',
+          'LRU=When N arrives, L has to go, because it hasn’t been used the longest. K stays. **4 trips.**',
+          strip('N|K|M', [1]),
+          strip('K|N|M', [1]),
+        ),
+      ),
+    ],
+    [
+      page(
+        'The catch',
+        `To know which page was used last, you’d have to note it at *every* access. That’s a billion notes per second.
+
+So real kernels only do *something like* LRU. In computing, *almost right and quick* often beats *exactly right and slow*.`,
+        guess(
+          'What would that mean?',
+          'A little extra work=An access takes less than a nanosecond. A note takes longer than that.|*The notes would cost more than the accesses=Yes. The cure would be worse than the disease.|The disk would have to help=Even main memory would be far too slow.',
+        ),
+      ),
+      page(
+        'When LRU goes completely wrong',
+        `Three places, and a program goes in circles through four pages: A, B, C, D, A, B, C, D.
+
+When D arrives, LRU throws out A. Which one is next? A. Then it throws out B, and so on. *Every single* access is a miss. A rule is only as good as its guess about the future. Here, the guess is exactly wrong.`,
+        runs(
+          'Order:A B C D A B C D|Place 1:A A A D D D C C|Place 2:- B B B A A A D|Place 3:- - C C C B B B',
+        ),
+      ),
+    ],
+    [],
+    [
+      '',
+      'Go through the sequence and note the *last* time that each page appears. The earliest of them is the first in line.',
+    ],
+    [
+      'Every use makes a page young again, whatever time it arrived.',
+      'Only the last visit counts, not the first and not the number of visits.',
+    ],
+    'Not touched since the second access.|Used at the start and then once more, in fourth place.|Used shortly before the end.|Used just now.',
+  ),
+  lesson(
+    [
+      page(
+        'One question instead of a list',
+        `Exact [[LRU]] is too expensive. So ask a simpler question: *has this page been used recently, yes or no?* For that, a single bit is enough.
+
+And the best part: the hardware sets this bit by itself, each time a page is accessed. The kernel only has to look at it now and then.`,
+        table('Page,Used?/A,1/B,1/C,0/D,1'),
+      ),
+      page(
+        'The hand goes around',
+        `Imagine the pages in a circle, with a clock hand. When space is needed, the hand moves on until it finds a [[victim]]. That’s the [[clock algorithm]].
+
+Whoever’s been used in the meantime has their bit set again, and survives the next round as well.`,
+        walk(
+          'A=The bit is 1. The hand sets it to 0 and moves on.|B=The bit is 1. Set to 0, move on.|C=The bit is 0. Nobody has used it since the last round. It has to go.',
+          (i) =>
+            strip(
+              'A|B|C|D',
+              [i],
+              [
+                ['0', '1', '0', '1'],
+                ['0', '0', '0', '1'],
+                ['0', '0', 'out', '1'],
+              ][i].join('|'),
+            ),
+        ),
+      ),
+    ],
+    [
+      page(
+        'What if all of them were used?',
+        `All the bits are 1. The hand goes around once and clears them all. Then it’s back at the start.
+
+In that case, the rule turns into plain [[FIFO]]. It never does worse than that, and mostly a lot better.`,
+        guess(
+          'What happens now?',
+          'It gives up=There’s always a victim, after one full round at the latest.|*It takes the first one=Yes. Its bit was cleared a moment ago, and nobody has set it again.|It goes around forever=After one round, there’s at least one 0.',
+        ),
+      ),
+      page(
+        'Good enough wins',
+        `Compare the three rules by what they need and what they deliver. The clock is almost as good as the exact list, for a tiny part of the price.
+
+Linux, Windows and macOS all use relatives of this idea. When you hear *second chance*, that’s what’s meant.`,
+        table('Rule,Work per access,Quality/FIFO,none,poor/Clock,one bit,good/LRU,a note,better'),
+      ),
+    ],
+    [],
+    [
+      'The bit is set, so the page has been used since the last visit. Should it leave right away?',
+      'The first two bits are set, and the third isn’t. Follow the hand and count its stops.',
+    ],
+    [
+      'A page that was used gets one more round before it has to leave.',
+      'The hand clears bits until it finds one that’s already clear. That one is the victim.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        'The borrowed book and your own notes',
+        `You’re clearing your desk. The library book can go back: there’s another copy. The page with your handwritten notes can’t just be thrown away. It exists only once.
+
+A page that was changed in memory is called a [[dirty page]]. Before its frame can be used by somebody else, it has to be written to the disk.`,
+        versus('Clean: Same as on the disk; Drop it', 'Dirty: Newer than the disk; Save it first'),
+      ),
+      page(
+        'Twice the trip',
+        `A program needs a page, and memory is full. What does the kernel have to do?
+
+So kernels like to choose clean pages as victims, if they have the choice.`,
+        flip(
+          'The victim is clean=Drop the old one, read the new one. **One** trip to the disk.',
+          'The victim is dirty=Write the old one, read the new one. **Two** trips, and the program waits for both.',
+          lanes('Kernel|Disk', '0 Drop it|0>1 Read|1>0 New page'),
+          lanes('Kernel|Disk', '0>1 Write old|1>0 Done|0>1 Read|1>0 New page'),
+        ),
+      ),
+    ],
+    [
+      page(
+        'Cleaning up in advance',
+        `A good restaurant doesn’t wash the dishes only when the last plate is gone. Somebody does it in the background, all the time.
+
+Kernels do this, too. Every few seconds, they write changed pages to the disk, although no one needs the space yet. That’s called [[writeback]]. If a victim is needed later, there are enough clean ones.`,
+        lines('Dirty pages:0 20 45 70 30 10 35 60 25 8', 'Seconds', 'Count'),
+      ),
+      page(
+        'The other side of the coin',
+        `As long as a page is dirty, the only up-to-date copy is in memory.
+
+Writing more often means more safety and more work. The usual compromise is a few seconds to half a minute.`,
+        dial(
+          'Seconds',
+          '1|5|*30|300',
+          (n) =>
+            'If dirty pages are written every {} seconds, a power cut can cost you up to **' +
+            (n < 60 ? n + ' second' + (n > 1 ? 's' : '') : n / 60 + ' minutes') +
+            ' of work**.',
+        ),
+      ),
+    ],
+    [],
+    [
+      'If there’s a perfect copy on the disk already, what would you lose by throwing the page away?',
+      'The six reads are fixed. How many units are left for writing, and how many pages is that?',
+    ],
+    [
+      'A clean page can go at once. A changed one has to be saved first.',
+      'Every dirty victim costs two trips instead of one: write the old, read the new.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        'The desk is too small',
+        `You’re working on a project and need five folders. Your desk has room for five. Perfect.
+
+Now you start a second project that also needs five folders. For every step, you have to put one away and fetch another. You’re busy all day and get nothing done. What a program needs at the moment is its [[working set]].`,
+        shelf('Folder:3|Folder:3|Folder:3|Folder:3|Folder:3'),
+      ),
+      page(
+        'The cliff',
+        `Up to a certain point, everything gets better with each program you add. Then it doesn’t get slowly worse. It crashes.
+
+This is [[thrashing]]: all that’s left is moving pages.`,
+        dial(
+          'Programs',
+          [1, 8, 3],
+          (n) =>
+            'With {} program' +
+            (n > 1 ? 's' : '') +
+            ' of 3 GB each and 16 GB of memory, the computer needs ' +
+            3 * n +
+            ' GB. ' +
+            (3 * n <= 16 ? '**All is well.**' : '**It’s thrashing.**'),
+        ),
+      ),
+    ],
+    [
+      page(
+        'A vicious circle',
+        `In old systems, something almost comical happened. The programs all waited for the disk, so the processor was idle. The scheduler thought: *not enough to do!* And it started another program.
+
+Each step makes the next one worse. Only one thing helps: do less at the same time.`,
+        walk(
+          'Tight=Memory is full. Many programs wait for their pages.|Idle=The processor has nothing to do.|Mistake=The system starts one more program to keep it busy.|Worse=The new one needs pages, too. Now even more are waiting.',
+        ),
+      ),
+      page(
+        'What can you do?',
+        `You notice that your computer has nearly stopped, and the disk light is always on.
+
+It’s odd, but true: by letting one program *wait*, you make all of them faster.`,
+        guess(
+          'What helps most, right now?',
+          'A faster processor=It’s bored anyway.|*Close a program=Yes. The others get back their working sets, and suddenly everything runs.|Start a program that tidies up=It would need memory itself.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'How do you know what a program needs?',
+        `Nobody tells the kernel how large a working set is. It can only watch: which pages have been used in the last few seconds?
+
+And the set changes. While a program is starting up, it needs other pages than later on. Between two phases, there’s a short burst of faults, and that’s perfectly normal.`,
+        lines('Faults:9 3 1 1 0 8 4 1 0 0 7 2 0', 'Time', 'Per second'),
+      ),
+    ],
+    [
+      '',
+      'Each job needs four frames to run properly. How many complete groups of four fit into fourteen?',
+    ],
+    [
+      'Beyond a certain point, more programs mean less work gets done.',
+      'A job with half its pages makes no progress, so only complete sets count.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        'More is better, isn’t it?',
+        `A larger desk, more room for folders, fewer trips to the shelf. That sounds so obvious that nobody checked it for a long time.
+
+In 1969, a researcher named László Belady did. And he found a sequence in which *more* memory led to *more* faults. Today it’s called [[Belady’s anomaly]].`,
+        lines('Faults:12 9 10 5', 'Two to five frames', 'Faults'),
+      ),
+      page(
+        'Your turn to be surprised',
+        `Here’s a different sequence from the famous one: A B C D A B E A B C D E. It’s the same pattern with letters.
+
+Look at the moment when E comes. With four frames, A has already been there for so long that it’s next to leave, although it’s about to be used.`,
+        choose('3|4', [
+          'With {} frames, there are **9 faults** under FIFO.',
+          'With {} frames, there are **10 faults**. One more frame, one more fault.',
+        ]),
+      ),
+    ],
+    [
+      page(
+        'How can that be?',
+        `With more frames, some early accesses become hits. That’s good. But under [[FIFO]], a hit doesn’t change anything about the order. The popular pages keep getting older.
+
+Then, just when they’re needed most, it’s their turn to go. With fewer frames, they’d been thrown out earlier and had come back, so they were *young* again.`,
+        versus(
+          'Fewer frames: A left early; Came back; Is young again',
+          'More frames: A stayed; Got old; Leaves at the wrong moment',
+        ),
+      ),
+      page(
+        'Not with LRU',
+        `With [[LRU]], this can’t happen. The reason is easy to see: what’s in memory with three frames is always also there with four.
+
+Rules with this property can be trusted: more memory never hurts.`,
+        guess(
+          'Why is that so?',
+          'LRU knows the future=It only knows the past, just like FIFO.|*It keeps the most recently used ones=Yes. The last three are always part of the last four.|It never throws anything out=It does, just like all the others.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'What you can learn from it',
+        `If a system behaves strangely, people like to buy more hardware. Sometimes that works. Sometimes it makes nothing better, and in rare cases it makes things worse.
+
+First understand the rule by which it’s working. Then you’ll know whether more helps. Measuring before and after doesn’t hurt either.`,
+        steps('Understand the rule|Predict|Measure|Then buy'),
+      ),
+    ],
+    [
+      '',
+      'Three frames cause nine faults. You’re looking for the setting that causes ten, so exactly one more than that.',
+    ],
+    [
+      'With FIFO, additional memory can change the order in such a way that things get worse.',
+      'The surprise doesn’t come from the memory. It comes from the rule.',
+    ],
+    'The base case.|One more frame, and one more fault.|Everything fits, so there are only the first visits.',
+  ),
+]

@@ -130,6 +130,7 @@ try {
   await page.getByLabel('Choose a concept').selectOption('6')
   await loc('.tree .pill').click()
   await page.waitForURL(url + '#lesson/753')
+  await read(page, pages(course.lessons[48], 'before'))
   await loc('.lm-link').click()
   await page.waitForURL(url + '#labs/query-plan')
   await click('All labs')

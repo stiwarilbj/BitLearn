@@ -282,7 +282,7 @@ An order that respects all of that is a [[topological order]]. University course
 
 Finishing a task lowers the number for everyone behind it. When a number drops to zero, that task joins the line.`,
         walk(
-          'Before we start=Only shopping is at zero.|Shopping is done=Dough and cream drop to zero.|Dough is done=The cake still waits for the cream.|Cream is done=Now the cake can go.',
+          'Start=Only shopping is at zero.|Shopping done=Dough and cream drop to zero.|Dough done=The cake still waits for the cream.|Cream done=Now the cake can go.',
           (i) =>
             note(
               'Waiting for',

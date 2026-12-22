@@ -135,6 +135,7 @@ try {
   await page.getByLabel('Choose a concept').selectOption('6')
   await loc('.tree .pill').click()
   await page.waitForURL(url + '#lesson/593')
+  await read(page, pages(course.lessons[48], 'before'))
   await loc('.lm-link').click()
   await page.waitForURL(url + '#labs/cpu')
   await click('All labs')

@@ -12,7 +12,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Distributed Systems | 96 | **Done**, 438 pages, 70% of screens | 57 |
 | DSA to Pass Interviews | 88 | **Done**, 422 pages, 71% of screens | 55 |
 | Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 109 |
-| Operating Systems | 144 | Not yet | 86 |
+| Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 86 |
 | Computer Architecture | 160 | Not yet | 100 |
 | CS Concepts for Technical Interviews | 112 | Not yet | 70 |
 
@@ -20,7 +20,7 @@ Where the project stands and what changed, updated with every change. For the de
 
 ## Still to do
 
-- [ ] Write explanation pages for the other three courses, aiming for 70% of each, with interactive parts in about half of the pages
+- [ ] Write explanation pages for the other two courses, aiming for 70% of each, with interactive parts in about half of the pages
 - [ ] Check the Large Language Models text against the research papers listed in the README
 - [ ] Test in Safari and on a real phone
 
@@ -30,6 +30,7 @@ Newest first.
 
 ### 2026-12-22
 
+- **Operating Systems.** Wrote 625 explanation pages for all 144 lessons, so 68% of the course explains. Added 160 terms, a text above all 288 questions, and two drawings for timelines and mappings. [Details](changes/2026-12-22-os-pages.md)
 - **DSA to Pass Interviews.** Wrote 422 explanation pages for all 88 lessons, so 71% of the course explains. Algorithms can be followed step by step, and there are 71 terms, a text above all 176 questions and reasons for the pieces of sorting and matching questions. [Details](changes/2026-12-22-dsa-pages.md)
 - **Distributed Systems.** Wrote 438 explanation pages for all 96 lessons, so 70% of the course explains. Added 121 terms, a text above all 192 questions and reasons for the pieces of sorting and matching questions. [Details](changes/2026-12-22-distributed-systems-pages.md)
 - **Machine Learning.** Wrote 411 explanation pages for all 88 lessons, so 70% of the course explains. Added 108 terms, a short text above all 176 questions, and a line under each one that says what it shows. [Details](changes/2026-12-22-machine-learning-pages.md)

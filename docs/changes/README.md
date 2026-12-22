@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-22 | [Explanations in Operating Systems](2026-12-22-os-pages.md) | 625 explanation pages, 160 terms, two new drawings, and a text above every question |
 | 2026-12-22 | [Explanations in DSA to Pass Interviews](2026-12-22-dsa-pages.md) | 422 explanation pages for all 88 lessons, with algorithms you can step through |
 | 2026-12-22 | [Explanations in Distributed Systems](2026-12-22-distributed-systems-pages.md) | 438 pages, so 70% of the course now teaches |
 | 2026-12-22 | [Explanations in Machine Learning](2026-12-22-machine-learning-pages.md) | 411 pages of text, pictures and small experiments, so 70% of the course now teaches |

@@ -27,6 +27,8 @@ export type Art =
   | { art: 'strip'; cells: string[]; hot: number[]; under: string[] }
   | { art: 'venn'; left: string; both: string; right: string; lit: string }
   | { art: 'cloud'; dots: string[][]; lines: number[][]; x: string; y: string }
+  | { art: 'runs'; rows: { name: string; cells: string[] }[]; hot: number[]; steps: boolean }
+  | { art: 'links'; sides: string[][]; joins: number[][]; heads: string[]; hot: number[] }
 // A message between two lanes. Without a destination it is work done in place.
 export type Send = { from: number; to?: number; lost: boolean; text: string }
 export type Twig = { name: string; edge: string; kids: Twig[] }
@@ -247,6 +249,31 @@ export const strip = (s: string, hot: number[] = [], under = ''): Art => ({
   cells: list(s),
   hot,
   under: under ? list(under) : [],
+})
+// Several rows over the same time: "Core 0:A A B -|Core 1:B B - -". Numbers mark the moments
+// between cells, or the cells themselves with `steps`. `hot` holds columns to point out.
+export const runs = (s: string, hot: number[] = [], steps = false): Art => ({
+  art: 'runs',
+  rows: list(s).map((r) => {
+    const [name, cells] = head(r)
+    return { name, cells: cells.split(/ +/) }
+  }),
+  hot,
+  steps,
+})
+// Boxes on the left lead to boxes on the right: links('Page 0|Page 1', 'Frame 4|Frame 7', '0>1|1>0').
+export const links = (
+  left: string,
+  right: string,
+  joins: string,
+  heads = '',
+  hot: number[] = [],
+): Art => ({
+  art: 'links',
+  sides: [list(left), list(right)],
+  joins: joins ? list(joins).map((j) => j.split('>').map(Number)) : [],
+  heads: heads ? list(heads) : [],
+  hot,
 })
 // `lit` names the shaded areas: l, b and r.
 export const venn = (left: string, both: string, right: string, lit = 'lbr'): Art => ({

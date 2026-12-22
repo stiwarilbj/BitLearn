@@ -66,7 +66,7 @@ export const osLessons: OperatingLesson[] = [
     id: i + 401,
     title,
     unit: Math.floor(i / 8),
-    minutes: [4, 5, 6, 5, 7, 6, 7, 9][i % 8],
+    minutes: [6, 7, 8, 7, 9, 8, 9, 11][i % 8],
     prompt,
     choices,
     hint,

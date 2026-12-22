@@ -642,6 +642,54 @@
   padding: 0 0.35em;
   color: var(--soft);
 }
+.rd-runs {
+  display: grid;
+  gap: 0.45em;
+  width: min(100%, calc(5.4em + var(--n) * 3em));
+  margin: auto;
+}
+.rd-runs > div {
+  display: grid;
+  grid-template-columns: 5em repeat(var(--n), minmax(0, 1fr));
+  align-items: center;
+}
+.rd-runs strong {
+  padding-right: 0.5em;
+  font-size: 0.95em;
+  line-height: 1.15;
+}
+.rd-runs b {
+  display: grid;
+  place-content: center;
+  height: 2.5em;
+  margin-right: -2.5px;
+  border: 2.5px solid #15171b;
+  color: #15171b;
+  overflow: hidden;
+}
+.rd-runs .free {
+  border-style: dashed;
+  border-color: var(--soft);
+  background: var(--shade);
+}
+.rd-runs .hot {
+  box-shadow:
+    0 0 0 3px var(--bg),
+    0 0 0 6px var(--accent);
+  overflow: visible;
+  z-index: 1;
+}
+.rd-runs small {
+  color: var(--soft);
+  text-align: center;
+}
+.rd-runs .times small {
+  width: 2em;
+  margin-left: -1em;
+}
+.rd-runs > .times {
+  grid-template-columns: 5em repeat(var(--n), minmax(0, 1fr)) 0;
+}
 /* Interactive parts between paragraphs */
 .rd-touch {
   margin: 1em 0;
