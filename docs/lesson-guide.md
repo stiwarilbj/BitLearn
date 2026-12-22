@@ -103,7 +103,7 @@ Things that trip up the builders:
 | Page layout, pictures and interactive parts | `src/read/` |
 | Which course loads which pages | `src/read/library.ts` |
 | Question formats | `src/play/model.ts` and `src/play/Play.tsx` |
-| New openers for the other six courses | `src/play/<course>.ts`, by lesson ID, with a short `primer` |
+| New openers for the other six courses | `src/play/<course>.ts`, by lesson ID. The text above a question comes from the lesson’s pages |
 
 To add pages to a course, write them with `lesson()` from `src/read/model.ts`, export `taught` and `terms` from the folder’s `index.ts`, and add one line to `src/read/library.ts`. The browser then loads those pages only when somebody opens a lesson of that course.
 

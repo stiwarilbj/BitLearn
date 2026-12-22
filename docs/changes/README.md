@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-22 | [Explanations in CS Concepts for Technical Interviews](2026-12-22-concepts-pages.md) | 463 explanation pages, 148 terms, and how to phrase an answer in an interview. All seven courses now teach |
 | 2026-12-22 | [Explanations in Computer Architecture](2026-12-22-arch-pages.md) | 673 explanation pages for the longest course, 190 terms, gate and clock drawings, and effects measured on a real processor |
 | 2026-12-22 | [Explanations in Operating Systems](2026-12-22-os-pages.md) | 625 explanation pages, 160 terms, two new drawings, and a text above every question |
 | 2026-12-22 | [Explanations in DSA to Pass Interviews](2026-12-22-dsa-pages.md) | 422 explanation pages for all 88 lessons, with algorithms you can step through |

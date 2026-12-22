@@ -1,0 +1,456 @@
+import {
+  balance,
+  cards,
+  choose,
+  code,
+  flip,
+  guess,
+  lanes,
+  lesson,
+  note,
+  page,
+  parts,
+  stack,
+  strip,
+  table,
+  walk,
+} from '../../read/model.ts'
+
+export const transactions = [
+  lesson(
+    [
+      page(
+        'Swapping keys',
+        `Two people swap apartments. If one of them hands over their key and the other suddenly runs off, someone’s out on the street. That’s why they do it at a notary’s: both keys on the table, and only then does each take the other one.
+
+A [[transaction]] is the table at the notary’s. Either both keys change hands, or neither does.`,
+        balance('Take $30', 'Give $30', 0),
+      ),
+      page(
+        'Four letters',
+        `Tap each one. And with each, think of a disaster it prevents.
+
+The *C* is a little out of place. It’s more your job than the database’s. You name the rules, and it enforces them.`,
+        parts(
+          'row',
+          'A=**Atomicity.** All or nothing. A crash in the middle leaves nothing half done.|C=**Consistency.** Your rules hold before and after.|I=**Isolation.** Others don’t see your half-finished work.|D=**Durability.** What’s been confirmed stays, even if the power goes out.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'What does it look like in code?',
+        `The frame is always the same: open, change, confirm. What happens if the program crashes in the middle?
+
+Between *BEGIN* and *COMMIT*, nothing’s final. That’s the entire idea, and it carries the financial system.`,
+        guess(
+          'The program dies after the first UPDATE. What’s in the database?',
+          'The money’s been taken=It would be without a transaction.|*Everything’s as it was before=Yes. Without a COMMIT, it’s undone. That’s called a rollback.|Half of it=That’s exactly what atomicity rules out.',
+        ),
+      ),
+      page(
+        'Keep it short',
+        `A transaction holds locks. As long as it’s open, others may have to wait.
+
+So never put a call to another service in there. If the payment provider takes ten seconds, your table is locked for ten seconds. Collect everything first, then open, change, and close. If you see an HTTP call between BEGIN and COMMIT in an interview, point it out. It’s a real problem in real companies.`,
+        code(
+          'BEGIN;\nUPDATE accounts SET money = money - 30\n  WHERE id = 1;\nUPDATE accounts SET money = money + 30\n  WHERE id = 2;\nCOMMIT;',
+          [0, 5],
+          'All or nothing',
+        ),
+      ),
+    ],
+    [],
+    [
+      'ACID is four promises in one word. In interviews, people want to know which one prevents which disaster. When does each thing go wrong: in the middle, afterward, or in parallel?',
+      'A crash between the two steps. Which grouping makes sure that no money is lost?',
+    ],
+    [
+      'In the middle, afterward, in parallel, against the rules: four disasters, four promises.',
+      'Whatever belongs together has to be in the same transaction.',
+    ],
+    'It crashed in the middle.|It was already confirmed.|The other one wasn’t finished.|A rule was broken.',
+  ),
+  lesson(
+    [
+      page(
+        'The rough draft',
+        `A colleague’s writing a letter: *you’re fired*. You see it over their shoulder and tell everyone. Then they delete the sentence. It was only a draft.
+
+What you’ve seen was real, and yet it never counted. In a database, that’s a [[dirty read]]: a value from a [[transaction]] that’s then taken back.`,
+        lanes('Colleague|You', '0 Writes a draft|1 Reads it|0 Deletes it|1 Tells everyone'),
+      ),
+      page(
+        'What’s the harm?',
+        `Someone’s changing a price and makes a typo: $9 instead of $900. A second later, they undo it.
+
+The real problem: the wrong value *continues to spread* after it’s long been undone.`,
+        walk(
+          'Typo=The price is $9, but it hasn’t been confirmed yet.|Order=Another process reads $9 and sends an invoice.|Undo=The price is $900 again. In the database, everything’s fine.|Invoice=The invoice for $9 has gone out, **and nobody can find where the 9 came from**.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'How does the database do it?',
+        `Does everyone have to wait until the other one is done?
+
+In PostgreSQL, a dirty read isn’t possible at all, even if you ask for it.`,
+        flip(
+          'With locks=Whoever reads **waits** until the writer has finished.',
+          'With versions=The old version’s still there. Whoever reads gets **the last confirmed one**, right away.',
+          lanes('Writer|Reader', '0 Changes it|1 Waits|0 Commits|1 Reads the new one'),
+          lanes('Writer|Reader', '0 Changes it|1 Reads the old one|0 Commits'),
+        ),
+      ),
+      page(
+        'The usual starting point',
+        `*Which isolation level does your database use?* You should have an answer to that. In PostgreSQL, Oracle and SQL Server, it’s *read committed*. In MySQL, it’s *repeatable read*.
+
+Read committed means: you only ever see what’s been confirmed. That sounds good, and usually it’s enough. But it has a gap, and that’s what the next lesson is about.`,
+        table(
+          'Database,Default/PostgreSQL,read committed/Oracle,read committed/SQL Server,read committed/MySQL,repeatable read',
+        ),
+      ),
+    ],
+    [],
+    [
+      'A dirty read sees something that never officially happened. Go through it from the end: what was undone, and who’d seen it before that?',
+      '“Read committed” means: only what’s been confirmed may be seen. Where does someone see something that hasn’t been yet?',
+    ],
+    [
+      'What’s been rolled back never happened, except for those who saw it.',
+      'Writing is allowed. Showing it to others too early isn’t.',
+    ],
+    'That’s still allowed.|It reads something unfinished.|Now it’s as if it had never been.|That’s the real value.',
+  ),
+  lesson(
+    [
+      page(
+        'Counting while people come and go',
+        `You count the visitors in a museum, room by room. While you’re in room 3, a group walks from room 5 to room 1. You’ve missed them. Someone else goes from 2 to 4, and you count them twice.
+
+Every number was right, and the total’s wrong. A long report in a database has the same problem. It needs a *photo* of the museum, and not a walk through it.`,
+        lanes('Report|Database|Somebody', '0>1 Room 1?|1>0 12|2>1 Moves 5 people|0>1 Room 5?|1>0 3'),
+      ),
+      page(
+        'The four levels',
+        `Each [[isolation level]] rules out one more surprise.
+
+Why not always take the strictest? It costs speed, and sometimes, transactions are aborted and have to be repeated.`,
+        choose('Read uncommitted|Read committed|Repeatable read|Serializable', [
+          'With {}, **anything** can happen.',
+          'With {}, you see **only what’s confirmed**. But it can change between two reads.',
+          'With {}, what you’ve read **stays the same**.',
+          'With {}, it’s as if everyone had taken turns, **one after the other**.',
+        ]),
+      ),
+    ],
+    [
+      page(
+        'A photo instead of a lock',
+        `How can a report run for ten minutes without stopping everybody?
+
+Many databases do it this way. It’s called *MVCC*, and that’s an abbreviation you should have heard of.`,
+        guess(
+          'What’s the trick?',
+          'Everyone has to wait=For ten minutes, nobody could buy anything.|*It keeps old versions of the rows=Yes. The report reads the versions from the time it began. New ones don’t bother it.|It copies the whole database first=For a large one, that would take longer than the report.',
+        ),
+      ),
+      page(
+        'Which one do I choose?',
+        `Think about what the transaction does. A single simple change? The default is enough. A report over many tables? You want a [[snapshot]], so *repeatable read*. Checking something and then acting on it? Then be careful, and think about *serializable* or a lock.
+
+Say in a sentence *which surprise* you want to prevent. That’s worth more than being able to recite the table.`,
+        table(
+          'What it does,Level/one change,read committed/long report,repeatable read/check and act,serializable',
+        ),
+      ),
+    ],
+    [],
+    [
+      'Even if you only see finished changes, the world can change between two of your reads. What exactly is different the second time?',
+      'The second question should get the same answer as the first. What does the transaction have to hold on to?',
+    ],
+    [
+      'Each surprise has its own name, and each level rules out one more.',
+      'A snapshot stays the same, no matter what happens outside.',
+    ],
+    'It never officially happened.|It’s the same row, with a new value.|It’s a row that wasn’t there before.',
+  ),
+  lesson(
+    [
+      page(
+        '“Is anyone else coming?”',
+        `You count the guests: 11. You put out 11 plates. When you come back from the kitchen, there are 12 people. Nobody’s changed. There’s just *one more*.
+
+You could have held on to all 11 guests, and it wouldn’t have helped. That’s a [[phantom]]. You can’t lock a row that doesn’t exist yet.`,
+        strip('guest|guest|guest|new!', [3]),
+      ),
+      page(
+        'Same row or new row?',
+        `The two are easy to mix up. Tap both.
+
+If you’re asked about the difference, say: *one’s about a row, and the other’s about a set.*`,
+        flip(
+          'Nonrepeatable read=Row 7 said 40, and now it says 55. **A known row has changed.**',
+          'Phantom=At first, there were 3 matching rows, and now there are 4. **A new one has been added.**',
+          strip('5: 20|7: 55|9: 30', [1]),
+          strip('5: 20|7: 40|8: 45|9: 30', [2]),
+        ),
+      ),
+    ],
+    [
+      page(
+        'Where does it hurt?',
+        `A meeting room may only be booked once per hour. You check: is anything there between 2 and 3? No. So you enter your booking.
+
+The solution’s usually a rule in the database itself, for example that periods in the same room may not overlap.`,
+        guess(
+          'Someone else does the same thing at the same moment. What happens?',
+          'One of them has to wait=For what? There’s no row that could be locked.|*The room’s booked twice=Yes. Neither saw the other one. You can’t lock an empty slot like a row.|Both are rejected=By default, nobody notices anything.',
+        ),
+      ),
+      page(
+        'It depends on the database',
+        `In the SQL standard, *repeatable read* may still show phantoms. In PostgreSQL, you won’t see any, since you’re working with a [[snapshot]]. MySQL locks the gaps between the rows.
+
+So the right answer often begins with *it depends on the database*. That’s not dodging the question. It’s simply true. You only have to go on to say what it depends on.`,
+        stack('Serializable|Repeatable read|Read committed', 1),
+      ),
+    ],
+    [],
+    [
+      'No row was changed. Still, the second answer is different from the first. So what’s different?',
+      'The old rows are all still there, and one has been added. Which of them match the filter?',
+    ],
+    [
+      'A phantom isn’t a changed row. It’s a new one.',
+      'The same question can suddenly have more answers.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        'Two people, one document',
+        `You and a colleague download the same file. Both of you change something, and both upload it again. Whoever’s second wins, and the other one’s work is gone. Nobody gets a message.
+
+It’s called a *lost update*, and it happens in every form with a *Save* button. The cure is one additional number.`,
+        lanes(
+          'You|File|Colleague',
+          '1>0 Version 3|1>2 Version 3|2>1 Saves|0>1 Saves, too|1 First one is gone',
+        ),
+      ),
+      page(
+        'The number does the work',
+        `Every row gets a column called *version*. When saving, you say which one you’ve seen.
+
+There’s no lock and no waiting. That’s why it’s called [[optimistic|optimistic locking]]: you assume it’ll be fine, and check at the end.`,
+        walk(
+          'Read=You get the text and *version 3*.|Change=You think about it for ten minutes. Nobody has to wait for you.|Save=“Save it, **if** it’s still version 3.”|Check=1 row changed? Great, it’s version 4 now. 0 rows? **Someone was faster.**',
+        ),
+      ),
+    ],
+    [
+      page(
+        'Optimistic or pessimistic?',
+        `The opposite is to lock right away, with *SELECT … FOR UPDATE*. When do you take which one?
+
+The question to ask yourself is always: *how often do two people really want the same thing?*`,
+        flip(
+          'Optimistic=Conflicts are **rare**. A form that one person edits. If it does happen, they have to do it again.',
+          'Pessimistic=Conflicts are **common**. The last concert tickets. It’s better to wait in line than to try ten times.',
+        ),
+      ),
+      page(
+        'And what do I show the user?',
+        `*Error 409* doesn’t help anyone. The person just spent ten minutes typing.
+
+So never throw away their text. Show what the other one has changed, and let them decide. A wiki does it like that. This is no longer a database question, but it’s a good sign if you think of it. Behind each conflict, there’s someone who’s about to lose their patience.`,
+        code(
+          "UPDATE pages\nSET text = '…', version = 4\nWHERE id = 12\n  AND version = 3;   -- 0 rows? conflict!",
+          [3],
+          'SQL',
+        ),
+      ),
+    ],
+    [],
+    [
+      'Optimistic locking doesn’t lock at all. It checks at the end whether anyone else has been there. Which version does each of the two expect?',
+      'The row has moved on in the meantime. Which version do you have to have seen to be allowed to change it?',
+    ],
+    [
+      'Whoever read an old version doesn’t get to overwrite the new one.',
+      'First look at the current state, then save.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        '“Someone will stay with the kids”',
+        `Two parents want to go out for a moment. Each looks: *the other one’s there, so it’s fine.* Both leave, through different doors. The kids are alone.
+
+Each of them checked, and each of them was right. The rule was broken anyway. This is [[write skew]], and it’s a favorite of interviewers because many good solutions don’t catch it.`,
+        lanes(
+          'Parent 1|House|Parent 2',
+          '1>0 Two are here|1>2 Two are here|0 Leaves|2 Leaves|1 Nobody’s here',
+        ),
+      ),
+      page(
+        'Why doesn’t the database notice?',
+        `It notices when two people change *the same* row. Is that the case here?
+
+That’s the difference from a lost update. There, they fight over a row. Here, they fight over a *rule*.`,
+        guess(
+          'Which rows were changed?',
+          'The same one=Each one changes only their own entry.|*Two different ones=Yes. One signs off Ann, and the other signs off Ben. To the database, those don’t have anything to do with each other.|None=Two entries were changed.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'Three ways out',
+        `All of them make sure that the two can’t miss each other, each in its own way.
+
+The second one’s often the simplest: give them something to fight over.`,
+        cards(
+          'Serializable=The database notices it **by itself** and aborts one of them. You have to repeat it.|Lock a shared row=Both have to go through **the same row**, such as the one for the shift.|Lock what you’ve read=**SELECT … FOR UPDATE** on all doctors on call. The second one waits.',
+        ),
+      ),
+      page(
+        'How to recognize it',
+        `There’s a pattern: *check something over several rows, and then change just one of them.*
+
+At least one admin has to remain. The total of all accounts mustn’t fall below zero. No more than 20 people per course. If you hear something like that, ask yourself: what if two do it at once? You’ll find this problem in nearly every system that has rules, and in many, it’s never been fixed.`,
+        note(
+          'Rules over several rows',
+          'Admins: at least 1|Course: at most 20|Accounts together: not below 0',
+        ),
+      ),
+    ],
+    [],
+    [
+      'Two transactions can each follow the rules, and break them together. For that, both have to look before either of them does something.',
+      'The second one should see what the first has done. When does it have to look?',
+    ],
+    [
+      'Each one was right on its own. Together, they weren’t.',
+      'If the second one looks after the first has acted, the rule holds.',
+    ],
+    'The rule’s still fine for Ann.|For Ben as well, and that’s the problem.|One left. Still allowed.|Now nobody’s left.',
+  ),
+  lesson(
+    [
+      page(
+        'The bartender’s notepad',
+        `It’s Friday night, and the bar’s full. The bartender doesn’t enter each beer in the books. They make a mark on a notepad. The books are done after closing. If the power goes out, the notepad’s still there.
+
+A database does the same. The change goes in the [[write-ahead log]] first. The table itself follows later.`,
+        note('Notepad', 'Table 4: 3|Table 7: 2|Table 9: 1'),
+      ),
+      page(
+        'Why is the list faster?',
+        `Both have to be saved to disk. Then where’s the difference?
+
+On old hard drives, it was a factor of a hundred. Even with an SSD, it’s well worth it.`,
+        flip(
+          'Straight into the table=Ten changes in ten different places. **Ten jumps.**',
+          'Into the log=Ten changes one after another, at the end of a file. **One go.**',
+          strip('x|·|x|·|·|x|·|x', [0, 2, 5, 7]),
+          strip('1|2|3|4|5|6|7|8', []),
+        ),
+      ),
+    ],
+    [
+      page(
+        'After a crash',
+        `The server restarts. In the table, there are old values, because it hadn’t gotten around to it yet.
+
+It takes a few seconds, and then everything’s as it should be. That’s what the *D* in ACID is made of.`,
+        walk(
+          'Read=The database opens the log at the last point where everything was saved.|Repeat=Everything after that’s done again, in the same order.|Undo=Whatever has no COMMIT doesn’t count.|Open=Now customers may come back in.',
+        ),
+      ),
+      page(
+        'The dangerous switch',
+        `*Turn off fsync, and it’s ten times faster!* You’ll find tips like this on the internet. It’s even true.
+
+But then “saved” only means: *it’s in the operating system’s memory*. If the power goes out, the last few seconds are gone, although the customers have already received a confirmation. For test data, that’s fine. For orders, it isn’t. Whoever asks you about it wants to know if you’ve understood what’s being traded here.`,
+        stack('In the program’s memory|In the system’s memory|On the disk: safe', 2),
+      ),
+    ],
+    [],
+    [
+      'Writing the change down in a list is quick. Putting it in the right place in the table takes longer. Which of the two is enough for a promise?',
+      'The customer only hears “done” when nothing can be lost any more. What has to be on the disk by then?',
+    ],
+    [
+      'It’s enough if it’s written down somewhere safe. It can be tidied up later.',
+      'First the log on disk, then the answer. The table can wait.',
+    ],
+  ),
+  lesson(
+    [
+      page(
+        '“Did you get my order?”',
+        `You order a pizza by phone, and the line goes dead. Did they get it? If you call again and just order, you might get two. If you don’t call, maybe none.
+
+So you say: *I’m the one with order number 4471. Is it there?* With this number, you can call as often as you like. In software, it’s the [[idempotency key]].`,
+        lanes(
+          'You|Pizzeria',
+          '0>1 4471: one pizza|1>0x Got it!|0>1 4471: one pizza|1>0 Already in the oven',
+        ),
+      ),
+      page(
+        'Where does the number come from?',
+        `A small decision with big consequences.
+
+It has to be made *before the first attempt* and be stored somewhere, so that even a restarted app uses the same one again.`,
+        guess(
+          'Who should make up the number?',
+          'The server, when the request comes in=Then the second request would get a new one, and look like a new order.|*The app, before it sends anything=Yes. Only then do both attempts have the same number.|The payment service=It’s only asked later.',
+        ),
+      ),
+    ],
+    [
+      page(
+        'Why in the same transaction?',
+        `You store the order and then, separately, the key. What if it crashes in between?
+
+Both together or neither. It’s what you learned about [[atomicity]], only in a new outfit.`,
+        flip(
+          'Separately=The order is stored, and the key isn’t. The next attempt **orders again**.',
+          'Together=Either both are there or neither. **Either way, the next attempt does the right thing.**',
+          table('Order,Key/saved,missing'),
+          table('Order,Key/saved,saved'),
+        ),
+      ),
+      page(
+        'What if two arrive at once?',
+        `An impatient person clicks twice. Both requests arrive at the same millisecond, on two different servers. Both look: *key not there yet*.
+
+Now a *unique constraint* helps. The database allows each key only once. One of them can insert it, and the other gets an error, waits a moment and returns the first one’s result. So it’s not your code that decides who wins. It’s the database, and it never overlooks anything.`,
+        lanes('Server A|Database|Server B', '0>1 Key 4471|2>1 Key 4471|1>0 Yours|1>2x Already taken'),
+      ),
+    ],
+    [
+      page(
+        'Transactions in one minute',
+        `Four disasters and what helps against them.
+
+Databases are correct, but not always fast. That’s why people put something in front of them: a cache.`,
+        cards(
+          'Crash in the middle=**Atomicity.** All or nothing.|Two edit the same thing=A **version number**.|Two break a rule together=**Serializable**, or a shared lock.|The answer got lost=An **idempotency key**.',
+        ),
+      ),
+    ],
+    [
+      'The order is in the database. Only the answer got lost. The same request comes again. What should happen?',
+      'Who’s allowed to order is decided at the very beginning. What has to be together in one transaction, and when does the customer get their answer?',
+    ],
+    [
+      'The second time, you give the answer, and don’t do the work.',
+      'First claim the key, then work, then confirm it all together.',
+    ],
+  ),
+]

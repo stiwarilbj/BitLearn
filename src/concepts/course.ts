@@ -40,7 +40,15 @@ export const conceptLinks = [
   [],
 ]
 export type ConceptLesson = Lesson & { demo: Demo; followup: string; sample: string }
-export const conceptLessons: ConceptLesson[] = [process, runtime, network, data, service, quality, rounds]
+export const conceptLessons: ConceptLesson[] = [
+  process,
+  runtime,
+  network,
+  data,
+  service,
+  quality,
+  rounds,
+]
   .flat()
   .map(({ title, prompt, choices, hint, why, demo, goal, reason, followup, sample }, i) => ({
     id: 705 + i,
@@ -53,7 +61,7 @@ export const conceptLessons: ConceptLesson[] = [process, runtime, network, data,
     demo,
     followup,
     sample,
-    minutes: [4, 4, 5, 5, 6, 5, 6, 8][i % 8],
+    minutes: [6, 6, 7, 7, 8, 7, 8, 10][i % 8],
     display: demo.label,
     task: [goal, 'concepts', demo.key, reason],
   }))
