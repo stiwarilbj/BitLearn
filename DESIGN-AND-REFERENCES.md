@@ -1,0 +1,504 @@
+# BitLearn design, reviews, and reference files
+
+[Back to the BitLearn guide](README.md) · [Planning documents](PLANS.md) · [Browse all screenshots on GitHub](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots)
+
+The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
+
+## Contents
+
+- [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
+- [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Visual reviews](#visual-reviews)
+- [GitHub Pages workflow](#github-pages-workflow)
+- [Third-party notices](#third-party-notices)
+
+<!-- Original file: docs/spec.md -->
+# BitLearn desktop design specification
+
+BitLearn desktop composition 1488x1058. Pure white, near-black ink, muted gray, gray 1px separator, emerald focus node. Figtree 500/750/850. Full-width 76px header, outlined cube, BitLearn, Learn/Courses/Practice/Labs, moon, Sign in. Main course overview x46-615, x670-1430, y130. Mint classifier on transparency, H1 66, intro 26, metadata 22, pill 424x66. Right unit title 36 and count 24, connector and 88px rows with 80px icons, 24/20px leading copy as in design. Scale to laptop. Keep exact labels from concept, with 8 per unit incl Unit 2. Narrow view stacks. Lesson header icon buttons and progress then centered question, reactive diagrams, answers, hint/check footer. Ancillary lists, settings, course map, editor and experiments share typography, row and rule, pill and heading hierarchy. No overlays on artwork.
+
+
+Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/BitLearn-design.png) · [BitLearn-lesson.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/BitLearn-lesson.png)
+
+---
+
+<!-- Original file: docs/distributed-spec.md -->
+# Distributed Systems design specification
+
+Use the BitLearn course and lesson layouts at 1487 × 1058 as the reference. The original design screenshots are included in the local documentation export. Retain the same header, controls, white page and black typography, two column proportions, timeline rhythm and 8 lessons per section. Swap the hero for a cutout of three networked cabinets, use distributed systems icons per row, and fit Distributed Systems on a single line. First unit Partial Failure, leading with A Missing Reply. 12 units, 96 lessons. Add course switching via Courses. Reuse the question frame, hint panel, validation and progress controls. Replace the scatter plot with a step-controlled packet trace and the model sliders with applicable distributed systems experiments. Keep all content readable at MacBook sizes. Both themes, pointer and keyboard, no phone-specific flow.
+
+
+Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/BitLearn-design.png) · [BitLearn-lesson.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/BitLearn-lesson.png)
+
+---
+
+## Visual reviews
+
+<!-- Original file: visual-reviews/design-review.md -->
+# Desktop visual review
+
+Compared the original BitLearn concept and the actual production screenshot side by side at 1487 × 1058.
+
+- Copy and navigation match the course title, intro, four navigation destinations, top-right controls, metadata and complete first unit. The second unit uses the actual title Data and Leakage and eight lessons to match the 11 × 8 course.
+- Layout matches the two columns, 76px header, 88px lesson rhythm, connector, low pill and bottom glimpse of the next heading. The left column center sits about 9px further left.
+- Figtree title weight and line breaks are close. The row text and brand are a few pixels narrower. The white background and black ink, pale separators, mint and blue accents are consistent.
+- The classifier and thumbnails are standalone artwork. Small differences in contours and details remain compared to the proposed design, particularly the first lesson icon.
+- The first question has live axes, three equal choices and a sticky footer. Check answer is intentionally dimmed until a choice is selected. No blank or obstructed controls observed.
+
+
+Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/BitLearn-design.png) · [BitLearn-lesson.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/BitLearn-lesson.png)
+
+---
+
+<!-- Original file: visual-reviews/systems-visual-review.md -->
+# Distributed Systems review
+
+Compared the original overview and question concept with Chrome renders at 1487 × 1058. Verified the application again at 1280 × 800 in both themes. The overview keeps the two columns, course timeline and eight-row rhythm. The server illustration, lesson names and packet trace are specific to this course. The longer course title uses slightly smaller type to stay on one line.
+
+The first pass had a missing envelope flap, timer hand and receipt lines because the fill covered the internal strokes. The second pass restores the strokes. The lesson view keeps the progress bar, three answers and fixed hint and check controls. Checked the alternate lost-packet states, version routing, sequence, quorum, latency and offset diagrams. Adjusted the offset view so the cursor is visible across the full slider range.
+
+
+---
+
+<!-- Original file: visual-reviews/dsa-review.md -->
+## DSA to Pass Interviews browser review
+
+Browser plugin not available. Use the project's Playwright suite with isolated Chrome profiles.
+The flow under test is Courses → DSA to Pass Interviews → predict and check → manipulate a structure → run, edit and test Python → resume progress in practice and in a fresh profile. Compare against the approved two-column BitLearn design, course player and existing course navigation at 1487 × 1058 and 1280 × 800. Check a narrow layout too. The only new hero is the generated board with a seven-node search tree. Show data as interactive diagrams and local Python traces. No timed or competition scoring.
+
+Visual review compared the original approved Machine Learning reference with the new overview and lesson pages. The first pass had generic icons, and numeric selections always displayed a sum, even when wall area was relevant. Replaced icons with colorful structure diagrams and added live costs, area, lengths and other task-specific observations. Final tree and graph routes highlight the traversed edges. The course title is set smaller to fit on one line in the wide overview. The DSA editor and case presets are optional, with feedback and credit determined by the prediction and follow-up.
+Chrome at 1487 × 1058, 1280 × 800 and 390 × 844 showed the expected page titles, complete root content, no failed assets, horizontal overflow, development overlays or console errors on the overview, graph, tree, calendar and playground pages. Dark-mode exercise and 1280 × 980 code replay also checked. Playwright tests use separate profiles, simulated Drive, and no user account data. The menu test now waits for route rendering. Manual regression exercise removed the monotone left boundary on lesson 206. Case 1 failed with 3 versus 2, Case 2 failed with 6 versus 4. Reset restored passing outputs 2, 4 and 0. Browser screenshot gallery outside Git, plus live job https://github.com/stiwarilbj/BitLearn/actions/runs/50924816301 for commit ea4f881. Upstream Pages artifact action produced a nonblocking Node 20 compatibility warning on the Node 24 runner.
+
+
+---
+
+<!-- Original file: visual-reviews/llm-review.md -->
+# BitLearn Part 4 browser review
+
+The reference is the existing desktop Machine Learning overview and two-step lesson player. Compare small-BitLearn-design.png and small-BitLearn-lesson.png with LLM-course.png and LLM-prediction.png.
+
+| Surface | Observed difference | Resolution |
+| --- | --- | --- |
+| Overview | Longer course title and custom purple neural speech bubble | Reuse the compact DSA title size. The first unit and first action remain visible on the 1487 × 1058 desktop. |
+| Lesson | Variable-width experiments and a lab shortcut replace the static example | Kept the existing progress, exit, bookmark, theme, hint and check controls. Original diagrams add numeric labels plus color. |
+| Sampling | Floating-point noise produced a red “0 over” label for probability mass totaling 100% | Apply a tolerance for the overage stripe and hide empty remainders. Checked in LLM-sampler.png. |
+| Token budget | A zero generation limit displayed a token | Empty output now displays ∅. |
+| Narrow width | The mask matrix and multiple-choice options need less horizontal space | Checked the first step of every lesson at 390 and 1280 CSS pixels, with no horizontal overflow. The 390 × 844 screenshot uses dark mode. All seven labs fit the width. |
+
+The local production build passed the 22 Node tests, a strict type check and all five Chrome suites. The language suite searched for LLM, checked both steps of every lesson after taking the profile offline, reloaded an unfinished sequence, checked the course completion and practice lists, then opened all seven labs. Separate profiles and simulated Google services kept the test independent of the personal Drive account.
+
+
+Screenshots · [LLM-course.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LLM-course.png) · [LLM-prediction.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LLM-prediction.png) · [LLM-sampler.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LLM-sampler.png) · [small-BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/small-BitLearn-design.png) · [small-BitLearn-lesson.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/small-BitLearn-lesson.png)
+
+---
+
+<!-- Original file: visual-reviews/os-review.md -->
+# Operating Systems visual review
+
+Compared the existing BitLearn LLM desktop course and lesson screens with the new OS course in Chrome.
+
+| Surface | Evidence | Review |
+| --- | --- | --- |
+| Overview | LLM-course.png and OS-course.png | Retained two-column hierarchy, illustrated hero, full active unit and bottom CTA. New orange and mint hardware art identifies this course. |
+| Player | LLM-prediction.png and OS-prediction.png | Preserved navigation, turn-based question flow and progress. Added an inspectable CPU diagram for each time slot. |
+| Race lab | OS-race.png | Two local registers now feed one shared memory box. An earlier drawing duplicated the shared value and could suggest two different memory locations. |
+| Page table | OS-address.png | Clarified the next lookup versus the last access. Cold miss and warm hit are displayed independently. |
+| Narrow width | OS-narrow.png | Options stack and timeline cells remain readable. Wide matrices scroll within their own region. All eight labs fit the 390 px viewport. |
+
+Chrome profiles were isolated. Network was disabled after the service worker took control. Flow under test was search OS → course → lesson and exercise → last challenge → reload progress → review → concept map → all labs. No live Drive data was used.
+
+
+Screenshots · [LLM-course.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LLM-course.png) · [LLM-prediction.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LLM-prediction.png) · [OS-address.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/OS-address.png) · [OS-course.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/OS-course.png) · [OS-narrow.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/OS-narrow.png) · [OS-prediction.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/OS-prediction.png) · [OS-race.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/OS-race.png)
+
+---
+
+<!-- Original file: visual-reviews/arch-review.md -->
+# Computer Architecture visual review
+
+Browser plugin not available. Playwright with isolated Chrome profiles, desktop and narrow widths.
+
+Flow under test runs from course search through predictions, exercises, a saved challenge, practice, map and linked labs. The earlier OS course provides the layout reference.
+
+| Surface | Reference and rendered evidence | Decision |
+| --- | --- | --- |
+| Course | OS-course.png and CA-course.png | Preserve the illustrated course summary, vertical progression and unit counts. A new four-core chip identifies Part 6. |
+| Lesson | CA-prediction.png and CA-pixel.png | Added a live color sample to make the packed byte visible. |
+| Pipeline | CA-pipeline.png | Corrected singular stall count and verified the held instructions at cycle 3. |
+| Timing | CA-clock.png and CA-dark.png | Colored waveform levels remain distinguishable in both themes. |
+| Narrow | CA-narrow.png | Checked horizontal fit across all lesson previews and lab pages at 390 CSS pixels. |
+
+
+Screenshots · [CA-clock.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-clock.png) · [CA-course.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-course.png) · [CA-dark.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-dark.png) · [CA-narrow.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-narrow.png) · [CA-pipeline.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-pipeline.png) · [CA-pixel.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-pixel.png) · [CA-prediction.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CA-prediction.png) · [OS-course.png](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/OS-course.png)
+
+---
+
+<!-- Original file: .github/workflows/pages.yml -->
+## GitHub Pages workflow
+
+[Open the maintained file on GitHub](https://github.com/stiwarilbj/BitLearn/blob/main/.github/workflows/pages.yml)
+
+~~~yaml
+name: Publish BitLearn
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+~~~
+
+
+---
+
+<!-- Original file: public/third-party-notices.txt -->
+## Third-party notices
+
+[Open the maintained file on GitHub](https://github.com/stiwarilbj/BitLearn/blob/main/public/third-party-notices.txt)
+
+~~~text
+react
+
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+react-dom
+
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+scheduler
+
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+lucide-react
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+@fontsource-variable/figtree
+
+Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree) Figtree-Italic[wght].ttf: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+MicroPython
+
+The MIT License (MIT)
+
+Copyright (c) 2013-2026 Damien P. George
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+Unless specified otherwise (see below), the above license and copyright applies
+to all files in this repository.
+
+Individual files may include additional copyright holders.
+
+The various ports of MicroPython may include third-party software that is
+licensed under different terms. These licenses are summarised in the tree
+below, please refer to these files and directories for further license and
+copyright information. Note that (L)GPL-licensed code listed below is only
+used during the build process and is not part of the compiled source code.
+
+/ (MIT)
+    /drivers
+        /cc3100 (BSD-3-clause)
+    /lib
+        /CMSIS_5 (Apache-2.0)
+        /CMSIS_6 (Apache-2.0)
+        /asf4 (Apache-2.0)
+        /axtls (BSD-3-clause)
+            /config
+                /scripts
+                    /config (GPL-2.0-or-later)
+                /Rules.mak (GPL-2.0)
+        /berkeley-db-1xx (BSD-4-clause)
+        /btstack (See btstack/LICENSE)
+        /crypto-algorithms (NONE)
+        /libhydrogen (ISC)
+        /libmetal (BSD-3-clause)
+        /littlefs (BSD-3-clause)
+        /lwip (BSD-3-clause)
+        /mynewt-nimble (Apache-2.0)
+        /nrfx (BSD-3-clause)
+        /nxp_driver (BSD-3-Clause)
+        /oofatfs (BSD-1-clause)
+        /open-amp (BSD-3-clause)
+        /pico-sdk (BSD-3-clause)
+        /re15 (BSD-3-clause)
+        /stm32lib (BSD-3-clause + Apache-2.0)
+        /tinyusb (MIT)
+        /uzlib (Zlib)
+        /wiznet5k (MIT)
+    /logo (uses OFL-1.1)
+    /ports
+        /cc3200
+            /hal (BSD-3-clause)
+            /simplelink (BSD-3-clause)
+            /FreeRTOS (GPL-2.0 with FreeRTOS exception)
+        /esp32
+            /ppp_set_auth.* (Apache-2.0)
+        /rp2
+            /mutex_extra.c (BSD-3-clause)
+            /clocks_extra.c (BSD-3-clause)
+        /stm32
+            /usbd_cdc_interface.* (MCD-ST Liberty SW License Agreement V2)
+            /usbd_conf.* (MCD-ST Liberty SW License Agreement V2)
+            /usbd_desc.c (MCD-ST Liberty SW License Agreement V2)
+            /stm32_it.* (MIT + BSD-3-clause)
+            /system_stm32*.c (MIT + BSD-3-clause)
+            /ulpi.c (BSD-3-clause)
+            /usbdev (MIT + MCD-ST Liberty SW License Agreement V2)
+            /usbhost (MCD-ST Liberty SW License Agreement V2)
+        /zephyr
+            /src (Apache-2.0)
+    /tools
+        /dfu.py (LGPL-3.0-only)
+~~~
