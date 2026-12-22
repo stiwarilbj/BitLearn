@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
 import { systems } from '../src/courses.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage(),
@@ -39,18 +39,14 @@ try {
   await page.getByText('Reply lost', { exact: true }).click()
   await page.getByText(/timeout · Bank added \$5/).waitFor()
   await click('Bookmark lesson')
-  await click('The deposit failed')
-  await click('Check answer')
-  await click('Show why')
-  await page.getByText('How it works').waitFor()
+  await missFirst(page, systems.lessons[0])
   await context.setOffline(true)
   const counts = {}
   for (const l of systems.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await page.getByText(l.prompt, { exact: true }).waitFor()
-      assert.equal(await loc('.hops button').count(), 3)
-      await tap(loc('.choices').getByText(l.choices[0], { exact: true }))
+      await answerFirst(page, l)
+      assert.equal(await loc('.hops button').count(), pictured(l) ? 3 : 0)
       await check()
       await submit()
       const d = l.drill

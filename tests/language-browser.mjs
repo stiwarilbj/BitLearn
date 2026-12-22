@@ -1,9 +1,10 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch, missFirst, pages, pictured, read, solve } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { language as course } from '../src/courses.ts'
+import { taught } from '../src/llm/pages/index.ts'
 import { labMenu } from '../src/llm/course.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage(),
@@ -39,22 +40,34 @@ try {
   await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await click('Play visualization')
-  await button('Pause visualization').waitFor()
-  await click('Reset visualization')
-  await click(course.lessons[0].choices[1])
-  await click('Check answer')
-  await click('Show why')
-  await page.getByText('How it works').waitFor()
+  await missFirst(page, course.lessons[0])
   const modes = {}
   for (const l of course.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await page.getByText(l.prompt, { exact: true }).waitFor()
-      await loc('.lm-preview .lm-figure').waitFor()
-      await tap(loc('.choices').getByText(l.choices[0], { exact: true }))
+      if (l.id === 274) {
+        // Reload in the middle of the explanation, then step back a page.
+        const [first, then] = pages(l, 'before')
+        await read(page, [first])
+        await page.getByRole('heading', { name: then.title, exact: true }).waitFor()
+        await page.reload()
+        await page.getByRole('heading', { name: then.title, exact: true }).waitFor()
+        await click('Previous page')
+      }
+      await answerFirst(page, l)
+      assert.equal(await loc('.lm-preview .lm-figure').count(), pictured(l) ? 1 : 0)
       await passed()
       await next()
+      await read(page, pages(l, 'between'))
+      const other = taught[l.id].two
+      if (other) {
+        await page.getByText(other.ask, { exact: true }).waitFor()
+        await solve(page, other)
+        await passed()
+        await next()
+        await read(page, pages(l, 'after'))
+        continue
+      }
       await page.getByText(l.task[0], { exact: true }).waitFor()
       await loc('.lm-work').waitFor()
       const d = l.demo
@@ -88,6 +101,7 @@ try {
       await passed()
       assert.ok((await loc('.lm-work button:enabled,.lm-work input:enabled').count()) === 0)
       await next()
+      await read(page, pages(l, 'after'))
       if (l.id % 8 === 0) console.log('PASS', course.units[l.unit])
     } catch (e) {
       console.log(
@@ -119,6 +133,7 @@ try {
   await page.getByLabel('Choose a concept').selectOption('4')
   await loc('.tree .pill').click()
   await page.waitForURL(url + '#lesson/305')
+  await read(page, pages(course.lessons[32], 'before'))
   await loc('.lm-link').click()
   await page.waitForURL(url + '#labs/heads')
   await click('All labs')

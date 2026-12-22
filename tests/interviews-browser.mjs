@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { dsa } from '../src/courses.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage()
@@ -35,16 +35,12 @@ try {
   await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await click(dsa.lessons[0].choices[1])
-  await click('Check answer')
-  await click('Show why')
-  await page.getByText('How it works').waitFor()
+  await missFirst(page, dsa.lessons[0])
   for (const l of dsa.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await page.getByText(l.prompt, { exact: true }).waitFor()
-      await loc('.dsa-board').waitFor()
-      await tap(loc('.choices').getByText(l.choices[0], { exact: true }))
+      await answerFirst(page, l)
+      assert.equal(await loc('.dsa-board').count(), pictured(l) ? 1 : 0)
       await passed()
       await next()
       await page.getByText(l.action.goal, { exact: true }).waitFor()

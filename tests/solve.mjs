@@ -1,4 +1,7 @@
+import { chromium } from 'playwright'
+import { taught } from '../src/llm/pages/index.ts'
 import { digits, solution, startRank } from '../src/play/model.ts'
+import { openers } from '../src/play/openers.ts'
 
 // Answers a question from src/play the way a person would, with clicks and sliders.
 export async function solve(page, d) {
@@ -40,4 +43,54 @@ export async function solve(page, d) {
         order.splice(at - 1, 0, ...order.splice(at, 1))
       }
   }
+}
+// The same question with a different answer key, for submitting a wrong attempt.
+function mistaken(d) {
+  if (d.kind === 'sort') return { ...d, key: [...d.key].map((k) => (+k + 1) % d.bins.length).join('') }
+  if (d.kind === 'match') return { ...d, right: [...d.right.slice(1), d.right[0]] }
+  if (d.kind === 'build') return { ...d, goal: d.values[0] }
+  if (d.kind === 'spot') return { ...d, key: digits(d.cells.length).filter((i) => !d.key.includes(i)).slice(0, d.key.length).join('') }
+  throw Error('No wrong attempt for ' + d.kind)
+}
+
+// Chrome by default. Set BITLEARN_CHROMIUM to the path of another Chromium build to use that.
+const path = process.env.BITLEARN_CHROMIUM
+export const launch = () => chromium.launch(path ? { executablePath: path } : { channel: 'chrome' })
+export const opening = (l) => taught[l.id]?.one ?? openers[l.id]
+export const pages = (l, part) => taught[l.id]?.[part] ?? []
+// Whether the first question still shows the diagram of its lesson.
+export const pictured = (l) => !opening(l) || !!opening(l).look
+
+// Read explanation pages, checking that each one appears in turn.
+export async function read(page, list) {
+  for (const p of list) {
+    await page.getByRole('heading', { name: p.title, exact: true }).waitFor()
+    await page.locator('.checkbar .pill:enabled').evaluate((e) => e.click())
+  }
+}
+// Read up to the first question of a lesson and answer it, leaving "Check answer" to the caller.
+export async function answerFirst(page, l) {
+  await read(page, pages(l, 'before'))
+  const d = opening(l)
+  await page.getByText(d?.ask ?? l.prompt, { exact: true }).first().waitFor()
+  if (d) await solve(page, d)
+  else
+    await page
+      .locator('.choices')
+      .getByText(l.choices[0], { exact: true })
+      .evaluate((e) => e.click())
+}
+// Get the first question wrong, read the explanation of the answer, and clear the attempt.
+export async function missFirst(page, l) {
+  const button = (name) => page.getByRole('button', { name, exact: true })
+  await read(page, pages(l, 'before'))
+  const d = opening(l)
+  if (d) await solve(page, mistaken(d))
+  else await button(l.choices[1]).click()
+  await button('Check answer').click()
+  await button('Show why').click()
+  await page.getByText('How it works').waitFor()
+  if (d) await button('Start over').click()
+  // Go back to the start of the lesson, the way a reader who wants to reread would.
+  for (const _ of pages(l, 'before')) await button('Previous page').click()
 }

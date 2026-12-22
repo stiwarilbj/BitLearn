@@ -10,7 +10,7 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "node --experimental-strip-types tests/browser.mjs",
     "test:systems": "node --experimental-strip-types tests/systems-browser.mjs",
-    "test:sync": "node tests/sync-browser.mjs",
+    "test:sync": "node --experimental-strip-types tests/sync-browser.mjs",
     "test:interviews": "node --experimental-strip-types tests/interviews-browser.mjs",
     "test:concepts": "node --experimental-strip-types tests/concepts-browser.mjs",
     "test:arch": "node --experimental-strip-types tests/arch-browser.mjs",

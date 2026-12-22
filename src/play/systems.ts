@@ -11,6 +11,7 @@ export const systems: Record<number, Play> = {
       'Which of these would look different from where you sit?',
       'Three different histories, one identical silence. A timeout tells you to stop waiting. It doesn’t tell you what happened.',
     ),
+    true,
   ),
   91: primer(
     'A timeout has to cover the whole round trip: there, the work itself, and back again.',

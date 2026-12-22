@@ -1,8 +1,8 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch } from './solve.mjs'
 import { lessons } from '../src/course.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage(),
@@ -71,15 +71,16 @@ try {
   for (const l of lessons.slice(1)) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await page.getByText(l.prompt, { exact: true }).first().waitFor()
-      if (await find('.swap').count()) charts++
+      await answerFirst(page, l)
       if ([2, 4, 7, 10, 31, 50, 70, 88].includes(l.id)) await shot('example' + l.id)
-      if (l.id === 7) {
-        await button('Show table').click()
-        await find('table').waitFor()
-        await button('Show chart').click()
+      if (await find('.swap').count()) {
+        if (!charts) {
+          await button('Show table').click()
+          await find('table').waitFor()
+          await button('Show chart').click()
+        }
+        charts++
       }
-      await tap(find('.choices').getByText(l.choices[0], { exact: true }))
       await check()
       await submit()
       await page.getByText(l.task[0], { exact: true }).waitFor()

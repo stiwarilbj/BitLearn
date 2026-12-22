@@ -5,12 +5,12 @@ export const architecture: Record<number, Play> = {
   545: primer(
     'Binary works with switches. Each one stands for a fixed amount, and a number is the sum of those that are on.',
     build(
-      'Flip the switches that make 13.',
+      'Flip the switches that make 11.',
       'Eight:8|Four:4|Two:2|One:1',
-      13,
+      11,
       '',
       'Start with the largest one that fits.',
-      '8 + 4 + 1, written 1101. There’s only one way to do it, and that is true for every number.',
+      '8 + 2 + 1, written 1011. There’s only one way to do it, and that is true for every number.',
     ),
   ),
   546: primer(
@@ -222,12 +222,12 @@ export const architecture: Record<number, Play> = {
   577: primer(
     'Behind the binary point, places are worth a half, a quarter, an eighth, and so on.',
     build(
-      'Make 0.625.',
+      'Make 0.6875.',
       'One half:0.5|One quarter:0.25|One eighth:0.125|One sixteenth:0.0625',
-      0.625,
+      0.6875,
       '',
       'Start with the half. How much is missing?',
-      'Half and an eighth make 0.101 in binary. A simple number like 0.1 can never be hit exactly this way, and that explains many odd rounding errors.',
+      'A half, an eighth and a sixteenth make 0.1011 in binary. A simple number like 0.1 can never be hit exactly this way, and that explains many odd rounding errors.',
     ),
   ),
   578: primer(

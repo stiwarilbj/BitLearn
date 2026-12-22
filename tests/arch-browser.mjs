@@ -1,9 +1,9 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { architecture as course } from '../src/courses.ts'
 import { archLabs as labMenu } from '../src/arch/course.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage(),
@@ -41,25 +41,18 @@ try {
   await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await click('Bit 3')
-  await click('Bit 1')
-  await page.getByText(/weights add up to 10/).waitFor()
-  await click('Reset visualization')
-  assert.equal(await button('Bit 3').getAttribute('aria-pressed'), 'false')
-  await click('Play visualization')
-  await button('Pause visualization').waitFor()
-  await click('Reset visualization')
-  await click(course.lessons[0].choices[1])
-  await click('Check answer')
-  await click('Show why')
-  await page.getByText('How it works').waitFor()
+  await missFirst(page, course.lessons[0])
   const modes = {}
   for (const l of course.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await page.getByText(l.prompt, { exact: true }).waitFor()
-      await loc('.lm-preview .lm-figure').waitFor()
-      await tap(loc('.choices').getByText(l.choices[0], { exact: true }))
+      if (l.id === 551) {
+        await click('Play visualization')
+        await button('Pause visualization').waitFor()
+        await click('Reset visualization')
+      }
+      await answerFirst(page, l)
+      assert.equal(await loc('.lm-preview .lm-figure').count(), pictured(l) ? 1 : 0)
       await passed()
       await next()
       await page.getByText(l.task[0], { exact: true }).waitFor()
@@ -67,6 +60,11 @@ try {
       const d = l.demo
       modes[d.mode] = (modes[d.mode] || 0) + 1
       if (l.id === 545) {
+        await click('Bit 3')
+        await click('Bit 1')
+        await page.getByText(/weights add up to 10/).waitFor()
+        await click('Reset visualization')
+        assert.equal(await button('Bit 3').getAttribute('aria-pressed'), 'false')
         await click('Bit 2')
         await click('Check answer')
         await click('Show why')

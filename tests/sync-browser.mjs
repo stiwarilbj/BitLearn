@@ -1,9 +1,10 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch, pages, read } from './solve.mjs'
+import { allLessons } from '../src/courses.ts'
 import assert from 'node:assert/strict'
 const files = new Map(),
   writes = [],
   errors = []
-const chrome = await chromium.launch({ channel: 'chrome' })
+const chrome = await launch()
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 try {
   async function openDevice(allowSignIn = Promise.resolve()) {
@@ -150,9 +151,31 @@ try {
   // Transfer the last language challenge in progress, then finish it on the other device.
   await click(a, 'Close')
   await a.goto(url + '#lesson/400')
-  await click(a, 'Compare ordinary retrieval with the correct passage supplied directly')
+  // First stop halfway through its explanation, and carry on reading on the other device.
+  const last = allLessons[399]
+  const [opened, following] = pages(last, 'before')
+  await read(a, [opened])
+  await a.getByRole('heading', { name: following.title, exact: true }).waitFor()
+  await click(a, 'Exit lesson')
+  await click(a, 'Sync')
+  await click(a, 'Sync now')
+  await a.getByText(/Synced with Google Drive/).waitFor()
+  await click(b, 'Sync now')
+  await b.getByText(/Synced with Google Drive/).waitFor()
+  await click(b, 'Close')
+  await b.goto(url + '#lesson/400')
+  await b.getByRole('heading', { name: following.title, exact: true }).waitFor()
+  await click(b, 'Previous page')
+  await b.getByRole('heading', { name: opened.title, exact: true }).waitFor()
+  await click(b, 'Exit lesson')
+  await click(b, 'Sync')
+  await click(a, 'Close')
+  await a.goto(url + '#lesson/400')
+  await click(a, 'Previous page')
+  await answerFirst(a, last)
   await click(a, 'Check answer')
   await click(a, 'Continue')
+  await read(a, pages(last, 'between'))
   for (const i of [2, 4, 5, 1, 3, 0]) await a.locator('.lm-piece').nth(i).click()
   await click(a, 'Bookmark lesson')
   await click(a, 'Exit lesson')
@@ -226,7 +249,7 @@ try {
   // Carry a partial concepts challenge across two profiles and a backup.
   await click(a, 'Close')
   await a.goto(url + '#lesson/816')
-  await click(a, 'At most one committed reservation for the seat')
+  await answerFirst(a, allLessons[815])
   await click(a, 'Check answer')
   await click(a, 'Continue')
   for (const i of [4, 1, 3, 5, 6]) await a.locator('.lm-piece').nth(i).click()

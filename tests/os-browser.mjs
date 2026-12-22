@@ -1,9 +1,9 @@
-import { chromium } from 'playwright'
+import { answerFirst, launch, missFirst, pictured } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { operating as course } from '../src/courses.ts'
 import { osLabs as labMenu } from '../src/os/course.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage(),
@@ -13,7 +13,7 @@ try {
     if (['warning', 'error'].includes(e.type())) errors.push(e.text().slice(0, 150))
   })
   page.on('response', (r) => {
-    if (r.status() >= 544) errors.push(r.status() + ' ' + r.url())
+    if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
   })
   page.setDefaultTimeout(7500)
   const loc = (s) => page.locator(s)
@@ -39,25 +39,18 @@ try {
   await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await click('Take turns')
-  await click('Inspect tick 2 · Play')
-  await page.getByRole('img', { name: 'Running Play on one CPU' }).waitFor()
-  await click('Reset visualization')
-  assert.equal(await button('Inspect tick 1 · Web').getAttribute('aria-pressed'), 'true')
-  await click('Play visualization')
-  await button('Pause visualization').waitFor()
-  await click('Reset visualization')
-  await click(course.lessons[0].choices[1])
-  await click('Check answer')
-  await click('Show why')
-  await page.getByText('How it works').waitFor()
+  await missFirst(page, course.lessons[0])
   const modes = {}
   for (const l of course.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await page.getByText(l.prompt, { exact: true }).waitFor()
-      await loc('.lm-preview .lm-figure').waitFor()
-      await tap(loc('.choices').getByText(l.choices[0], { exact: true }))
+      if (l.id === 404) {
+        await click('Play visualization')
+        await button('Pause visualization').waitFor()
+        await click('Reset visualization')
+      }
+      await answerFirst(page, l)
+      assert.equal(await loc('.lm-preview .lm-figure').count(), pictured(l) ? 1 : 0)
       await passed()
       await next()
       await page.getByText(l.task[0], { exact: true }).waitFor()
@@ -65,6 +58,11 @@ try {
       const d = l.demo
       modes[d.mode] = (modes[d.mode] || 0) + 1
       if (l.id === 401) {
+        await click('Take turns')
+        await click('Inspect tick 2 · Play')
+        await page.getByRole('img', { name: 'Running Play on one CPU' }).waitFor()
+        await click('Reset visualization')
+        assert.equal(await button('Inspect tick 1 · Web').getAttribute('aria-pressed'), 'true')
         await loc('.lm-work .lm-switches button').last().click()
         await click('Check answer')
         await click('Show why')
