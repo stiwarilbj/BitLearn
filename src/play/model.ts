@@ -321,3 +321,18 @@ export function answerText(d: Play): string {
       return d.items.join(' → ')
   }
 }
+
+// The things in a question that can each have a reason of their own.
+export function pieces(d: Play): string[] {
+  return d.kind === 'sort'
+    ? d.cards
+    : d.kind === 'match'
+      ? d.left
+      : d.kind === 'spot'
+        ? d.cells
+        : d.kind === 'rank'
+          ? d.items
+          : d.kind === 'build'
+            ? d.names
+            : []
+}

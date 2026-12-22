@@ -1,6 +1,24 @@
-import { bars, fan, fmt, plane, swap, tune } from '../model.ts'
+import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import { arcs, formula, machine, page, stack, steps, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  cards,
+  code,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  loop,
+  machine,
+  page,
+  parts,
+  stack,
+  steps,
+  teach,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const words = 'The|fox|ran|because|it'
 export const blocks = [
@@ -32,13 +50,34 @@ Researchers have found heads that look at the previous word, heads that link pro
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Heads that work as a team',
+        `Some of the most interesting heads work in pairs across layers. One notes, for every word, which word came before it. A later one uses those notes to find an earlier spot that looks like this one, and copies what came next.
+
+Together they can continue a pattern the model has never met. Give it *A B C A B* and they suggest *C*. This pair is called an induction head, and it explains part of how models pick things up from a prompt.`,
+        walk(
+          'Read the text=Mr Dursley went home. Then Mr …|Look back=An earlier *Mr* was followed by *Dursley*.|Copy forward=So *Dursley* gets a boost as the next word.',
+        ),
+      ),
+    ],
     [
       page(
         'Nobody assigns the jobs',
         `It would be tidy if an engineer decided that head 3 does pronouns. Nobody does. The heads start out random, and training pushes each toward whatever lowers the loss.
 
 They sometimes overlap. You can often remove a fair number of heads from a trained model and see little damage, which suggests that part of the crowd was repeating what others already did.`,
+      ),
+      page(
+        'How many is enough?',
+        `Models use anywhere from a handful of heads per layer to over a hundred. More heads means more separate questions, but each one gets a thinner slice of the vector to work with.
+
+At some point the slices are too thin to say anything useful. Most designs settle around 64 to 128 numbers per head and let the count follow from the width.`,
+        dial(
+          'Heads',
+          '4|*8|16|32|64',
+          (n) => `Split a width of 1,024 over {} heads and each one works with **${1024 / n}** numbers.`,
+        ),
       ),
     ],
     [
@@ -83,6 +122,17 @@ It also sets the width, so the result fits back into the main stream of the mode
 
 It is a bit like splitting a team into small groups. The number of people is unchanged, and you get several conversations in place of one.`,
         versus('1 head: One view; 512 numbers wide', '8 heads: Eight views; 64 numbers each'),
+        flip(
+          'One wide head=512 numbers, one set of shares. A single conversation with everybody in it.',
+          'Eight narrow heads=8 × 64 numbers, eight sets of shares. The bill is the same, and there are eight conversations.',
+        ),
+      ),
+      page(
+        'Without the last mix',
+        `What if you skipped the output projection and passed the stapled notes straight on? The next layer could still read them, but head 2 would always own the same slice of the vector.
+
+The mix lets a finding go wherever it's useful. It also lets the model turn a head down if what it says is mostly noise, simply by giving its slice small weights.`,
+        machine('Head 1|Head 2|Head 3', 'Output mix', 'One vector'),
       ),
     ],
     [],
@@ -134,9 +184,30 @@ Along the addition, it passes straight through. This is a big part of why networ
         stack(
           'Later layers|Layer 3 adds a change|Layer 2 adds a change|Layer 1 adds a change|The word’s vector',
         ),
+        dial(
+          'Layers',
+          '1|10|*50|100',
+          (n) =>
+            `If each of {} layers passed on only 90% of the learning signal, **${pct(0.9 ** n)}** would reach the first one. Along the addition, all of it does.`,
+        ),
+      ),
+      page(
+        'The road and the side streets',
+        `It helps to picture the vector as a road that runs through the whole model, with layers as side streets. Each side street reads what's on the road, works something out and adds a note.
+
+Nothing is ever erased, only added to. A layer that wants to undo an earlier note has to add its opposite. Researchers call this road the residual stream, and much of the work on understanding models consists of reading the notes on it.`,
+        loop('Read the road|Work it out|Add a note'),
       ),
     ],
-    [],
+    [
+      page(
+        'Why depth became possible',
+        `Before this trick, making a network deeper often made it worse, even on the examples it was trained on. That's strange, since the extra layers could simply have done nothing.
+
+Doing nothing turns out to be hard to learn if you have to rebuild your input from scratch. With a residual connection it's free: output zero, and the input passes through untouched.`,
+        lines('With shortcut:9 6 4 2.8 2|Without:9 6.4 5.4 5 5.2', 'Layers', 'Training error'),
+      ),
+    ],
     [
       'Each layer contributes a change, so doing nothing means passing the input on untouched.',
       'Repeating the same update moves the vector further along the same direction.',
@@ -186,9 +257,28 @@ Compare them on [1, 2, 3]. One centers the values and the other keeps them all p
         `An important detail: the average is taken over the numbers of *one word*. The other words in the sentence are not involved, and neither are the other texts in the batch.
 
 That is handy. A word is normalized the same way whether it is processed alone or alongside a thousand others, so the model behaves alike in training and in use.`,
+        guess(
+          'You run a sentence alone, then again in a batch with 99 others. What does LayerNorm do to its words?',
+          "*Exactly the same both times=Yes. It only ever looks at one word's own numbers.|It uses the average of the batch=Another method does that, called batch norm. It's common in image models.|It depends on the longest sentence=Other sentences are not involved at all.",
+        ),
+      ),
+      page(
+        'Two small numbers it learns',
+        `Forcing every vector to the same scale may be a bit strict. So the layer gets two adjustable numbers per coordinate, one to stretch and one to shift.
+
+If the model finds that some coordinate works better at double the size, it can learn that. The reset comes first, and then the model decides how loud each part should be. RMSNorm keeps the stretch and usually drops the shift.`,
+        formula('x:one feature|−|average:center it|÷|spread:shrink it|×|stretch:learned'),
       ),
     ],
-    [],
+    [
+      page(
+        'A knob nobody notices',
+        `Normalization never shows up in a demo, and no one has ever praised a chatbot for it. Take it out and training usually falls apart within a few hundred steps.
+
+It is one of those parts that let you use bigger learning steps and deeper stacks without watching every number. The next question is where in the block to put it, and that turns out to matter as well.`,
+        lines('With norm:9 5 3.4 2.6 2.1|Without:9 6 5 9 9', 'Training steps', 'Loss'),
+      ),
+    ],
     [
       'The statistics come from a single word’s own numbers and from nowhere else.',
       'Subtracting the average centers the numbers. Dividing by the spread sets their scale.',
@@ -242,8 +332,30 @@ A rough way to remember the split is that attention moves information around, an
           100,
         ),
       ),
+      page(
+        'A unit that wakes up',
+        `Think of each of those extra numbers as a tiny detector. Most stay at zero for most words. One might wake up for prices, another for the end of a list, another for words about the sea.
+
+When a detector fires, it adds its own bit to the vector. A few thousand of them per layer, over dozens of layers, make up a large part of what the model seems to know.`,
+        cards(
+          'Sees "Eiffel"=Adds something about Paris.|Sees "$"=Adds something about numbers to come.|Sees "Once upon"=Adds something about stories.',
+        ),
+      ),
     ],
-    [],
+    [
+      page(
+        'The wide part in the middle',
+        `The usual recipe spreads the vector to about four times its width and then squeezes it back. Both steps are plain matrices, and together they hold a lot of weights.
+
+It looks wasteful to widen something only to narrow it again. But the kink needs room. With more numbers in the middle, each detector can be pickier about when it wakes up.`,
+        dial(
+          'Width of the model',
+          '256|*1024|4096',
+          (n) =>
+            `At width {}, spreading to ${(4 * n).toLocaleString('en-US')} and back takes about **${((8 * n * n) / 1e6).toFixed(1)} million** weights in every block.`,
+        ),
+      ),
+    ],
     [
       'Attention is the only part where words exchange information. The feed-forward part treats each word alone.',
       'The kink lets a unit ignore weak signals and respond to strong ones.',
@@ -282,13 +394,34 @@ Slide the gate's input. This kind, called SiLU, is close to zero on the left, di
         }),
       ),
     ],
-    [],
+    [
+      page(
+        'Two copies, two jobs',
+        `To build a gate, the network makes two versions of the widened vector. One carries the content. The other goes through the curve and says how much of each number to let through.
+
+That costs a third matrix, so designers make the middle a bit narrower to keep the total about the same. With an equal number of weights, the gated version tends to win by a small margin.`,
+        parts(
+          'stack',
+          "Multiply=Content times gate, number by number.|Gate=A learned recipe followed by the SiLU curve.|Content=Another learned recipe, with no curve at all.|Input=One word's vector, tidied up.",
+        ),
+      ),
+    ],
     [
       page(
         'Why everyone switched',
         `Gated versions tend to give slightly better models for the same number of weights. Slightly better, multiplied by the cost of training a large model, is worth a lot.
 
 The honest explanation for *why* they do better is thin. The paper that made them popular says so openly, putting it down to "divine benevolence". Quite a lot in this field is known to work before anyone knows the reason.`,
+      ),
+      page(
+        'Known to work',
+        `Here is the state of the evidence. Several teams tried gated versions, kept the budget equal, and saw a small improvement again and again.
+
+That's enough to adopt it, and not enough to explain it. When you read that a design is "standard", it's fair to ask which of the two you are being told.`,
+        guess(
+          'A paper says a new layer beats the old one by 3%. What would you ask first?',
+          'Is it in fashion?=Fashion follows results, and sometimes it runs ahead of them.|*Did both have the same number of weights?=Good question. A bigger model usually wins, whatever is inside.|Does it have a good name?=SwiGLU did fine without one.',
+        ),
       ),
     ],
     [
@@ -321,13 +454,37 @@ That is pre-norm. The shortcut now runs from the first layer to the last without
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Reading it in code',
+        `Two lines are enough to tell which design you're looking at. Find the plus sign, then look at where the norm sits.
+
+If the norm wraps the whole sum, it's post-norm. If it's tucked inside the call to the layer, it's pre-norm. Once you know this, you can recognize the family of a model within seconds of opening its code.`,
+        code('# post-norm\nx = norm(x + attend(x))\n\n# pre-norm\nx = x + attend(norm(x))', [1, 4]),
+      ),
+      page(
+        'Look at the road itself',
+        `Trace the path of x in each design. In post-norm, it passes through a norm after every single step, so the original is rescaled again and again. In pre-norm it goes straight from the first layer to the last, with nothing but additions on the way.
+
+Signals in training travel the same road in reverse, and they benefit from the same clear run.`,
+        flip(
+          'Post-norm=x → add → norm → add → norm. The road itself is squeezed at every step.',
+          'Pre-norm=x → add → add → add. The norm sits on the side street, just before the work.',
+        ),
+      ),
+    ],
     [
       page(
         'Small change, big effect',
         `On paper the two versions differ by a pair of brackets. In practice, pre-norm lets you train deeper models with less fuss, while post-norm often needs a gentle start with tiny learning steps.
 
 Pre-norm has a loose end: since the main road is never normalized, the values on it can grow. That is why these models add one last normalization right before the final scores.`,
+        dial(
+          'Blocks',
+          '1|12|*48',
+          (n) =>
+            `After {} ${n === 1 ? 'block' : 'blocks'}, the road has collected **${2 * n}** additions and not one reset. That's why a last norm waits at the end.`,
+        ),
       ),
     ],
     [
@@ -361,6 +518,15 @@ Translation systems sometimes join the two, with a decoder that also looks acros
         versus(
           'Decoder: Sees only the past; Writes text',
           'Encoder: Sees everything; Reads and labels text',
+        ),
+      ),
+      page(
+        'One block, step by step',
+        `Try to say what happens in a block without looking back. If you can explain it to somebody, you understand it.
+
+Two halves, the same pattern in each: tidy up, do the work, add the result to the road.`,
+        walk(
+          'Tidy up=Normalize a copy of each vector.|Gather=Attention lets each word read the ones before it.|Add=The result joins the road.|Tidy up again=Normalize the new sum.|Think=The feed-forward network works on each word alone.|Add again=The block is done, and the next one starts.',
         ),
       ),
     ],

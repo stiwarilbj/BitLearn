@@ -1,6 +1,27 @@
-import { bars, fan, fmt, heat, probs, softmax, swap, tune } from '../model.ts'
+import { bars, curve, fan, fmt, heat, probs, softmax, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sketch, sort } from '../../play/model.ts'
-import { arcs, formula, live, page, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  cards,
+  choose,
+  code,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  live,
+  page,
+  parts,
+  race,
+  stack,
+  steps,
+  strip,
+  talk,
+  teach,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const attention = [
   teach(
@@ -28,8 +49,26 @@ These weights were picked for illustration. In a trained model they are worked o
 Attention gives these parts names. Your question is the [[query]], the title is the [[key]], and the contents are the [[value]]. Every word plays all three roles at once.`,
         steps('Query: what am I looking for?|Key: what do I offer?|Value: what do I hand over?'),
       ),
+      page(
+        'Listening by degrees',
+        `Attention is rarely all or nothing. A word doesn't pick a single neighbor and ignore the rest. It spreads 100% over everyone, giving most to a few and crumbs to many.
+
+That softness is what makes it trainable. If the model picked exactly one word, a tiny change in the numbers would do nothing until the choice suddenly flipped. With shares, every tiny change has a tiny effect, and training can follow it.`,
+        choose('Hard choice|Soft shares', [
+          '{}: *it* reads *ball* and nothing else. Nudge the scores and nothing happens, until it all happens at once.',
+          '{}: *it* takes 52% from *ball* and 18% from *dog*. Nudge the scores and the shares move a little.',
+        ]),
+      ),
     ],
-    [],
+    [
+      page(
+        'Look back at the arrows',
+        `You now have the idea that made these models work: every word asks a question, and the text answers it. No one tells the model which words are related.
+
+Still, "ask" and "answer" are only words so far. A computer needs numbers for them. Over the next lessons you'll build those numbers one step at a time, and by the end you could do the calculation by hand.`,
+        stack('Project|Score|Share out|Mix', 0),
+      ),
+    ],
     [
       'Looking for something, advertising something and handing something over are three separate jobs.',
       'A better-matched query puts most of its attention on the word that helps.',
@@ -70,7 +109,29 @@ A name might advertise "I am a person, singular", so that a later *she* can find
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Everybody asks at once',
+        `It's easy to picture one word looking around while the others sit still. In fact every word sends out a query, holds up a key and prepares a value, all in the same step.
+
+For a sentence of eight words, that makes eight queries, eight keys and eight values. They come out of three matrix multiplications, whatever the length of the sentence.`,
+        dial(
+          'Words in the text',
+          [1, 20, 8],
+          (n) =>
+            `With {} ${n === 1 ? 'word' : 'words'} there are **${3 * n}** vectors, made by the same **3** matrices.`,
+        ),
+      ),
+      page(
+        'One word advertises, another delivers',
+        `Take the name *Maria*. To be found, it should say something short, like "a person, female". To be useful, it should hand over much more, such as her job or what she just did.
+
+If both had to live in one vector, each would get in the way of the other. With two recipes, training can shape them separately.`,
+        cards(
+          'Key of Maria=A person. Singular. Mentioned recently.|Value of Maria=The surgeon from the first paragraph, now on her way home.|Query of "she"=Looking for a person, singular, female.',
+        ),
+      ),
+    ],
     [
       page(
         'Who multiplies whom',
@@ -118,6 +179,24 @@ A real model does this for all its words together. Stack the queries in one bloc
 
 This [[quadratic]] growth is the main reason that long inputs are slow and costly. Much of unit 13 is about ways to soften it.`,
         bars('1,000 words|2,000 words|4,000 words', [1, 4, 16], 'Pairs to score, in millions', 'M'),
+        dial(
+          'Words in the text',
+          '100|1000|*2000|10000',
+          (n) =>
+            `A text of {} words has **${(n * n).toLocaleString('en-US')}** pairs in its score table.`,
+        ),
+      ),
+      page(
+        'Scores are not shares yet',
+        `A row of scores can hold anything: 7, 0.3, −4. They tell you the order, and roughly how strong each match is. They don't tell you how much to take from each word.
+
+For that you need numbers that are all positive and add up to 1. You already know the tool for the job, because it's the one that turned logits into chances at the very start of the course.`,
+        flip(
+          'Scores=A 5, B 2, C −1. A is ahead, but "5" of what?',
+          'Shares=A 95%, B 5%, C 0.2%. Now you know how much to take from each.',
+          bars('A|B|C', [5, 2, -1], 'Raw scores'),
+          probs('A|B|C', softmax([5, 2, -1]), 'After softmax'),
+        ),
       ),
     ],
     [],
@@ -162,9 +241,29 @@ Try the settings. With no scaling, A takes everything. Divided by 8, A still lea
         `Think of each term as a random step, sometimes up and sometimes down. After 64 steps you are not usually 64 away from the start, since many steps cancel. You are typically about 8 away, which is √64.
 
 Dividing by that typical distance brings scores back to a normal size, whatever the width. It also keeps training healthy, because a softmax stuck near 100% passes back almost no signal for learning.`,
+        dial(
+          'Key width',
+          '4|16|*64|256',
+          (n) =>
+            `With {} coordinates, a typical score is about **${Math.sqrt(n)}** away from zero. Dividing by √${n} brings that back to **1**.`,
+        ),
+      ),
+      page(
+        'What happens when you forget',
+        `Leave the division out and the code still runs. Nothing crashes, and the first results may even look fine.
+
+But the shares are stuck near 0% and 100% from the start. Training works by nudging, and a share that's pinned to the ceiling hardly moves when you nudge it. The model learns at a crawl, and you're left wondering what is wrong with your data.`,
+        lines('Scaled:9 6 4 3 2.4 2|Not scaled:9 8.6 8.3 8.1 7.9 7.8', 'Training steps', 'Loss'),
       ),
     ],
-    [],
+    [
+      page(
+        'A detail that carries its weight',
+        `In the famous formula it's just a small √d in a corner. Without it, wide models would be hard to train at all.
+
+You'll meet this pattern again. A design works on a small scale, gets wider, and something quietly grows with the width. Then somebody finds the right number to divide by, and the design works again.`,
+      ),
+    ],
     [
       'Random contributions partly cancel, so the typical score grows with the square root of the width.',
       'Dividing by √d keeps a ranking visible without letting the winner take everything.',
@@ -207,13 +306,37 @@ Compare the three settings. Only one of them gives the future nothing at all.`,
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Cover first, then divide',
+        `Order matters here as much as the number does. Suppose you take the softmax first and wipe out the future shares afterward. The rest no longer add up to 100%, and worse, they were computed with the future in the room.
+
+Set the score to minus infinity *before* the softmax and both problems disappear.`,
+        steps('Compute all scores|Set the future to −∞|Take the softmax|Mix the values'),
+      ),
+      page(
+        'Why not just delete the word?',
+        `You could cut the future words out of the row and compute each position separately. It would give the right answer, and it would be painfully slow.
+
+A mask lets every position run in the same big multiplication, with the forbidden cells switched off afterward. The work on those cells is wasted. It's still far quicker than doing the rows one at a time, because chips love one large job.`,
+        race(
+          'One big job:1|Row by row:60',
+          'ms',
+          'Example times. The big job does twice the arithmetic and still wins easily.',
+        ),
+      ),
+    ],
     [
       page(
         'Same trick, other uses',
         `Masks turn up wherever something should be ignored. Sentences in a batch have different lengths, so the short ones are padded with blanks, and a mask keeps anyone from paying attention to those blanks.
 
 The recipe never changes. Put minus infinity where the score would be, do it before softmax, and let the rest share out the whole.`,
+        choose('padding|the future|another document', [
+          'With {} masked, short sentences can share a batch with long ones and nobody reads the blanks.',
+          'With {} masked, a model can train on whole sentences without copying the answers.',
+          'With {} masked, several texts can be packed into one row without reading each other.',
+        ]),
       ),
     ],
     [
@@ -246,9 +369,39 @@ So, before doing anything else, good code subtracts the largest score from the w
         `When a number gets too large to store, it turns into infinity. Infinity divided by infinity is recorded as \`NaN\`, short for "not a number". One NaN spreads to everything it touches, and within a step or two the entire model is full of them.
 
 If you ever see a training run suddenly report a loss of NaN, an unprotected exponential or division is a likely culprit.`,
+        dial(
+          'Largest score in the row',
+          '1|10|*100|1000',
+          (n) =>
+            `*e* to the power of {} is ${n === 1 ? '**2.7**' : n === 10 ? 'about **22,000**' : n === 100 ? 'a number with **44 digits**' : '**too large to store**, so it becomes infinity'}. Subtract the maximum first, and it's always **1**.`,
+        ),
+      ),
+      page(
+        'The other end of the scale',
+        `Very negative scores are harmless. *e* to the power of −1,000 is so close to zero that the computer simply writes 0, and a share of zero is a perfectly good share.
+
+So the danger is all on one side. Push everything below zero, and the worst that can happen is that a hopeless word gets exactly nothing, which is what it was going to get anyway.`,
+        curve(
+          [0.05, 0.14, 0.37, 1, 2.7, 7.4, 20],
+          3,
+          'e to the power of a score, from −3 to 3. After subtracting the largest one, you are never right of the dot.',
+          'Position',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Nobody writes this twice',
+        `In practice you'll rarely write this yourself. Every library has a softmax that subtracts the maximum for you, and a version that works with logarithms all the way through.
+
+It's still worth knowing. Custom code creeps in sooner or later, and "divide the exponentials by their sum" is what everyone types the first time.`,
+        code(
+          'def softmax(scores):\n    top = max(scores)\n    powers = [exp(s - top) for s in scores]\n    total = sum(powers)\n    return [p / total for p in powers]',
+          [1, 2],
+          'The safe version. The highlighted lines keep every power at 1 or below.',
+        ),
+      ),
+    ],
     [
       'Adding the same amount to every score leaves the shares exactly where they were.',
       'Moving the top score to zero makes the sum safe without changing its answer.',
@@ -294,9 +447,31 @@ Also notice how much a modest share of a big value matters. At one quarter, the 
         `Pictures of attention weights are appealing, and it is tempting to read them as reasons: the model looked *here*, so that must be *why* it said this.
 
 But a weight only tells you how much was taken, not what was taken, or whether anything used it later. A word can receive a large share and hand over next to nothing. Treat a heat map as a lead worth following, not as an explanation.`,
+        guess(
+          'A head gives 60% of its attention to a comma. What have you learned?',
+          "Commas matter a lot here=Maybe, but the share alone can't tell you that.|The model is confused=Also possible, and also not shown by the share.|*Where it looked, not what it took=Right. Heads often rest on a comma when they have nothing to do, and its value adds almost nothing.",
+        ),
+      ),
+      page(
+        'Reading several at once',
+        `A blend may sound like mush, as if you averaged a novel. With long vectors it holds up surprisingly well.
+
+Say one word contributes in the first fifty coordinates and another in the next fifty. Their sum keeps both, side by side. A later layer can still tell what came from where, because the two pieces landed in different places.`,
+        strip('subject|subject|-|-|verb|verb|-|tense', [], '1|2|3|4|5|6|7|8'),
       ),
     ],
-    [],
+    [
+      page(
+        'The step in one sentence',
+        `Compare, share out, collect. Those three words describe attention from start to finish, and every line of the formula belongs to one of them.
+
+What the word walks away with is new. It isn't its old vector and it isn't any neighbor's either. It is a summary of what this word needed from the text so far.`,
+        parts(
+          'row',
+          'Compare=The query meets every key and gives a score for each.|Share out=Softmax turns the scores into shares that add up to 1.|Collect=Each value is scaled by its share, and the results are added.',
+        ),
+      ),
+    ],
     [
       'The output is a weighted sum, so each word contributes its share times its value.',
       'Moving the weights slides the output anywhere between the values, and nowhere else.',
@@ -348,8 +523,24 @@ So a head does not remember *where to look*. It has learned *how to decide* wher
           'Curious reader: Where is the attention table kept?|Model: Nowhere. I make a new one every time.',
         ),
       ),
+      page(
+        'Do it once by hand',
+        `If you do this calculation once with tiny numbers, the formula stops being scary. Two words and vectors of length two are plenty.
+
+You need four dot products for the scores, one division each, a softmax per row and two weighted sums. It fits on the back of an envelope. A large model does the same with bigger blocks, billions of times over.`,
+        walk(
+          'Scores=q · k gives 2 for the first word and 0 for the second.|Scale=Divide by √2. That leaves 1.41 and 0.|Shares=Softmax gives about 80% and 20%.|Mix=Take 80% of one value and 20% of the other. Done.',
+        ),
+      ),
     ],
-    [],
+    [
+      page(
+        "What a single head can't do",
+        `One head gives you one set of shares per word, so it has to make up its mind. If *it* needs the noun it refers to *and* the verb that follows, both have to fit in the same 100%.
+
+That feels cramped, and there's an easy cure. Use more heads.`,
+      ),
+    ],
     [
       'Scores compare words with words, so they form a square. Everything else has one row per word.',
       'Each step uses the result of the one before, from projections to the final mix.',

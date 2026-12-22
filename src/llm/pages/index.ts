@@ -1,4 +1,5 @@
 import type { Taught } from '../../read/model.ts'
+import { notes } from './notes.ts'
 import { adaptation } from './adaptation.ts'
 import { advanced } from './advanced.ts'
 import { attention } from './attention.ts'
@@ -36,5 +37,11 @@ const units: Taught[][] = [
   cases,
 ]
 export const taught: Record<number, Taught> = Object.fromEntries(
-  units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t])),
+  units.flatMap((unit, u) =>
+    unit.map((t, i) => {
+      const id = first + u * 8 + i
+      return [id, { ...t, ...notes[id] }]
+    }),
+  ),
 )
+export { terms } from './terms.ts'

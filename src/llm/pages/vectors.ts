@@ -1,6 +1,23 @@
 import { bars, dot, fmt, heat, plane, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sort } from '../../play/model.ts'
-import { arcs, formula, machine, map, page, stack, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  machine,
+  map,
+  page,
+  parts,
+  race,
+  stack,
+  teach,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const vectors = [
   teach(
@@ -35,9 +52,23 @@ A real table has many thousands of rows, each with hundreds or thousands of numb
         `Nobody types these numbers in. The table starts out random, so at first *cat* is as close to *engine* as to anything else. Then training begins. Every wrong guess nudges the rows that were involved.
 
 Words that turn up in similar sentences get similar nudges, so their rows drift together. By the end, the table has absorbed a good deal about how words are used, although no one ever described a cat to it.`,
+        walk(
+          'Random start=*cat*, *kitten* and *engine* sit anywhere. The distances mean nothing.|After a little=*cat* and *kitten* both follow *the sleepy*, so both get nudged the same way.|After a lot=Thousands of shared sentences later, the two rows nearly match. *engine* went elsewhere.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'You can shuffle the tickets',
+        `Suppose someone reorders the whole list. *Cat* gets ID 900, *engine* gets ID 3, and each row of the table moves with its word.
+
+The model behaves exactly as before. Every lookup still finds the right numbers, and nothing downstream ever sees the ID. That's the clearest sign that an ID is only an address.`,
+        flip(
+          'Before=cat is ID 0, and row 0 holds [1.0, 0.0].',
+          'After=cat is ID 900, and row 900 holds [1.0, 0.0]. The network gets the same numbers.',
+        ),
+      ),
+    ],
     [
       'An ID only says where to look. Similarity lives in the row it points to.',
       'Asking for a row by its ID returns the learned vector stored there.',
@@ -89,9 +120,33 @@ So "look up row 2" and "multiply by a one-hot vector" are the same operation. So
 
 It also explains which rows learn. A row multiplied by zero had no influence on the output, so it gets no correction. Only the words that actually appeared in a batch have their input rows updated.`,
         bars('cat|kitten|engine', [0, 0.4, 0], 'Input rows changed after training on “kitten”', '', 1),
+        dial(
+          'Words in the list',
+          '3|1000|*50000|200000',
+          (n) =>
+            `With {} words, a one-hot vector holds one 1 and **${(n - 1).toLocaleString('en-US')}** zeros. Looking up a row skips all of them.`,
+        ),
+      ),
+      page(
+        'Dense means every number works',
+        `The row you get back is called a *dense* vector. In a one-hot vector nearly every number is zero, and the single 1 only says "this one". In a dense vector each number carries a little of the meaning.
+
+That's a much better use of space. A few hundred numbers can describe fifty thousand words, because words share them. One coordinate might help with *animal*, another with *plural*, and most with something no one has a name for.`,
+        versus(
+          'One-hot: 50,000 numbers; One is useful; No two words are alike',
+          'Dense: 300 numbers; All are useful; Similar words look similar',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Rows that never get called',
+        `Correction only reaches a row when its word shows up. A word that appears in one document out of a million gets very little practice.
+
+Such rows stay close to their random start. Now and then people find entries like that by accident: a strange token that makes a model stumble, because it was in the list but almost never in the text.`,
+        bars('the|cat|blorptastic', [100, 24, 1], 'How often each row is corrected. Example figures.'),
+      ),
+    ],
     [
       'Multiplying by zeros and a single one is just a way of selecting a row.',
       'The position of the 1 decides which word you get, and nothing else about the vector matters.',
@@ -135,9 +190,34 @@ The total can cross zero. A positive score means the vectors pull in broadly the
         `Two lists went in and one number came out. That is the whole attraction. However long the vectors are, their match boils down to a single score that you can compare with other scores.
 
 It is also something computer chips do extremely well. When people talk about the enormous arithmetic behind a language model, they mostly mean dot products, done by the trillion.`,
+        choose("agree|disagree|don't care", [
+          'When two vectors {} on most coordinates, the products are positive and the total is **high**.',
+          'When two vectors {} on most coordinates, the products are negative and the total is **low**.',
+          'When one of them seems to {}, its numbers are near zero and so is the total.',
+        ]),
+      ),
+      page(
+        'Why a big number can mislead',
+        `One coordinate can drown out the rest. Say two people agree a little on nine topics and clash badly on the tenth. The clash alone may push the total below zero.
+
+It works in the other direction too. A single huge number makes a vector look like a great match for almost anything. That's why models keep the size of their vectors under control, as you'll see in the unit on transformer blocks.`,
+        formula('9:nine small agreements|−|12:one big clash|=|−3:total score'),
       ),
     ],
-    [],
+    [
+      page(
+        'A trillion of these a second',
+        `Multiply, add, repeat. It's dull work, and that's exactly what makes it fast. No step depends on the one before, so a chip can do thousands side by side.
+
+Graphics cards were built for this kind of job, to color millions of pixels at once. It turned out that a neural network wants the same thing from a chip, which is how a part for video games ended up running language models.`,
+        dial(
+          'Numbers per vector',
+          '2|100|*4096',
+          (n) =>
+            `Two vectors of {} numbers need **${n.toLocaleString('en-US')}** multiplications and **${(n - 1).toLocaleString('en-US')}** additions.`,
+        ),
+      ),
+    ],
     [
       'A dot product is a sum of small agreements and disagreements, one for each coordinate.',
       'Moving one coordinate changes the score by an amount set by its partner in the other vector.',
@@ -188,6 +268,17 @@ Search engines for text often use cosine, so that a long document does not win j
         `A cosine of 0.9 sounds impressive, but there is no scale printed on it. In one model that could be a near match. In another, almost every pair may score above 0.8.
 
 Compare scores from the same model with each other, and try some pairs you already understand. *Hot* and *cold* often score high, by the way. They turn up in the same kinds of sentences, and that is mostly what these vectors record.`,
+        guess(
+          'In some model, "hot" and "cold" score a cosine of 0.86. What does that tell you?',
+          'The model thinks they mean the same=Not quite. They are opposites that keep the same company.|*They appear in similar sentences=Yes. "The soup is hot" and "the soup is cold" differ by one word.|The model is broken=This is normal, and it surprises almost everyone the first time.',
+        ),
+      ),
+      page(
+        'When length says something',
+        `Length isn't only noise. In many tables the rows of very common words end up shorter or longer than average, so a vector's size can hint at how often a word appears or how specific it is.
+
+Throw length away and that hint goes with it. Keep it and it may distort your ranking. Neither choice is wrong. You pick the one that fits the question, and you use the same one everywhere.`,
+        map('the:1.6:1.2|cat:5:4|otter:8:6.6', 'the>cat|cat>otter'),
       ),
     ],
     [],
@@ -211,6 +302,10 @@ Compare scores from the same model with each other, and try some pairs you alrea
 
 On a good map, words that get used in similar ways end up as neighbors: animals over here, tools over there.`,
         map('cat:2:7|kitten:3:8.2|dog:3.6:6|engine:8:2.4|wrench:9:4|the:5.5:0.6'),
+        guess(
+          'Where would you expect to find "puppy" on a good map?',
+          'Right on top of "dog"=Close, but they aren\'t used in identical ways. Nobody has a guard puppy.|*Near "dog" and "kitten"=Yes. It shares animals with one and youth with the other.|Between "dog" and "wrench"=Only if puppies turned up in toolboxes.',
+        ),
       ),
       page(
         'Measuring the gap',
@@ -233,7 +328,26 @@ Switch the starting word and every distance is measured again from there. "Close
         }),
       ),
     ],
-    [],
+    [
+      page(
+        'Searching the whole map',
+        `A search tool turns your question into a point and asks for the nearest stored points. With a thousand of them you can check every one.
+
+With a billion you can't, at least not while someone waits. Real systems group the points into neighborhoods first and only search the promising ones. Once in a while they miss the true nearest neighbor, and people accept that in return for the speed.`,
+        race(
+          'Check all:900|Check nearby groups:12',
+          'ms',
+          'An example with many millions of points. The quick search may miss one match in a hundred.',
+        ),
+      ),
+      page(
+        'Directions carry meaning too',
+        `Something odd happens on these maps. The step from *king* to *queen* points roughly the same way as the step from *uncle* to *aunt*.
+
+Nobody asked for that. The words differ in the same way inside their sentences, so the same difference ends up in their numbers. It isn't exact, and famous examples were often picked because they work nicely. Still, it shows that the space has some order to it.`,
+        map('king:2:3|queen:3:7.4|uncle:6.4:2.2|aunt:7.4:6.6', 'king>queen|uncle>aunt'),
+      ),
+    ],
     [
       page(
         'Read these maps with care',
@@ -290,9 +404,33 @@ Passing a vector through a learned matrix is called a [[projection]]. When you s
           'One token’s vector|Matrix 1: what I look for|Matrix 2: what I offer|Matrix 3: what I hand over',
           0,
         ),
+        parts(
+          'row',
+          'Query=What this word is looking for.|Key=What this word has to offer, so others can find it.|Value=What it hands over when somebody picks it.',
+        ),
+      ),
+      page(
+        'Mixing can throw things away',
+        `A recipe with two inputs and one output has to lose something. If all you keep is the sum, then [1, 3] and [2, 2] look identical from then on.
+
+That can be useful. A layer that needs to know *how much* and not *which kind* is better off without the distraction. It's also permanent. No later layer can bring back what an earlier one dropped, unless a copy was kept somewhere.`,
+        machine('1 and 3|2 and 2', 'Keep the sum', '4|4'),
       ),
     ],
-    [],
+    [
+      page(
+        'What the network really learns',
+        `When people say a model "learned" something, this is most of what they mean. The numbers on the recipe cards were adjusted, a little at a time, until the outputs became useful.
+
+A large model holds thousands of these cards, and some have millions of entries. No one can read them the way you read [x + y, x − y]. The idea is the same all the same: numbers in, a fixed blend, numbers out.`,
+        dial(
+          'Width of the vectors',
+          '2|64|*512|4096',
+          (n) =>
+            `A recipe that takes {} numbers and returns as many holds **${(n * n).toLocaleString('en-US')}** weights.`,
+        ),
+      ),
+    ],
     [
       'Each output of a matrix is its own weighted blend of the inputs.',
       'A blend can cancel out completely, which is how a projection can ignore whatever two inputs share.',
@@ -346,6 +484,19 @@ The vector after the layers is called the [[hidden state]], or a contextual embe
 
 That sounds like a serious flaw, but the later positions can still sort things out. By the time the model reaches *river*, it can look back at *bank* and combine the two there. The meaning is kept, just further along.`,
         arcs('the|bank|of|the|river', 4, [1]),
+        flip(
+          'The bank of the river=At *bank*, nothing has mentioned water yet. The point stays in the middle, and *river* sorts it out later.',
+          'The river bank=*river* has already gone by, so *bank* itself moves toward the water.',
+          arcs('The|bank|of|the|river', 4, [1]),
+          arcs('The|river|bank', 2, [1]),
+        ),
+      ),
+      page(
+        'Layers move it a little at a time',
+        `The jump from "any bank" to "this bank" doesn't happen in one go. Each layer shifts the point slightly, using whatever the neighbors have to offer at that stage.
+
+Researchers can look at the state after every layer and ask how well it predicts the next word. The answers start out vague and sharpen as you go up. Often the last few layers mostly polish a decision that was made earlier.`,
+        lines('How sure the model is:8 14 26 45 68 80 86', 'Layer', 'Sure of river'),
       ),
     ],
     [
@@ -403,9 +554,33 @@ The output holds [[activations|activation]], and there are 4 × 5 = 20 for this 
           [15, 20, 40],
           'Longer text needs more activations, not more weights',
         ),
+        dial(
+          'Tokens you type',
+          [1, 12, 4],
+          (n) =>
+            `With {} ${n === 1 ? 'token' : 'tokens'} there are **${5 * n}** activations. The matrix still has **15** weights.`,
+        ),
+      ),
+      page(
+        'Debugging by shape',
+        `Most mistakes in model code show up as a shape that doesn't fit. That's good news, because the program stops and tells you which numbers disagreed.
+
+The dangerous ones are those that fit by accident. A 4 × 4 block looks the same after you swap its rows and columns, and the code runs happily with every token and coordinate mixed up. So test with sizes that are all different, such as 3 tokens and width 5.`,
+        guess(
+          'Which test sizes would catch a swapped row and column?',
+          "4 tokens, width 4=The swapped block is still 4 × 4, so nothing complains.|*3 tokens, width 5=A 5 × 3 block can't pass for a 3 × 5 one. You get an error, and you'll be glad of it.|1 token, width 1=Everything fits everything at that size.",
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'From words to arithmetic',
+        `Look at how far you've come in one unit. A word became an address, the address became a row of numbers, and you learned to compare and remix those rows.
+
+One thing is still missing. Every token has been treated on its own, with no idea whether it came first or last. The next unit fixes that.`,
+        stack('Token|ID|Row of numbers|Mixed features', 3),
+      ),
+    ],
     [
       'Tokens stay in their rows. A projection changes how many numbers describe each one.',
       'The size of the output is the number of tokens times the new width, so either one can use up a budget.',

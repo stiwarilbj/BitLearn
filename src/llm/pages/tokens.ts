@@ -2,17 +2,27 @@ import { bars, budget, fmt, ribbon, tune } from '../model.ts'
 import { build, fill, match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   box,
+  cards,
   chips,
+  dial,
+  flip,
   formula,
+  guess,
+  lanes,
+  lines,
   live,
   machine,
   note,
   page,
+  parts,
+  race,
   shelf,
   steps,
+  strip,
   talk,
   teach,
   versus,
+  walk,
 } from '../../read/model.ts'
 
 export const tokens = [
@@ -44,6 +54,16 @@ The cuts often look sensible and sometimes don't. They come from counting which 
 Give *replaying* its own entry and it costs a single token. The trade is that it no longer shares anything, and it takes up a place in the list that some other piece could have had.`,
         chips('play|re + play|play + ing|re + play + ing', [0]),
       ),
+      page(
+        'What the cuts do to meaning',
+        `A split isn't only about length. It also decides which words can learn from each other.
+
+Cut *unhappiness* into sensible parts and each part shows up in dozens of other words. Cut it badly and you get fragments that turn up everywhere and mean nothing in particular. The model still copes, but it has to learn more from the surroundings.`,
+        parts(
+          'row',
+          'un=Also in *unfair*, *undo* and *unlikely*. It nearly always flips the meaning.|happi=Shared with *happily* and *happier*.|ness=Turns a quality into a thing, as in *kindness* and *darkness*.',
+        ),
+      ),
     ],
     [
       page(
@@ -51,6 +71,12 @@ Give *replaying* its own entry and it costs a single token. The trade is that it
         `For ordinary English, one token averages about three quarters of a word. Code, rare names and many other languages usually need more tokens for the same amount of meaning.
 
 You will feel this in practice, because limits and prices are set in tokens. Two messages that look the same length on screen can differ a good deal once they are cut up. If it matters, count with the tokenizer your model actually uses.`,
+        dial(
+          'Words in the document',
+          '300|*3000|30000',
+          (n) =>
+            `About {} words of English come to roughly **${(n / 0.75).toLocaleString('en-US')}** tokens.`,
+        ),
       ),
     ],
     [
@@ -94,9 +120,31 @@ Common bytes are then merged into larger pieces, so you rarely see the fallback 
         `A strange little bug follows from all this. An emoji may be split over two or three tokens, and a model writes one token at a time. If the screen updates in the middle, the bytes so far do not spell anything, and you see a \`�\` for a moment.
 
 Good chat apps hold back incomplete bytes until the rest arrive. If you ever stream model output yourself, you will need to do the same.`,
+        walk(
+          'Two bytes arrive=The screen has half an emoji. It shows � or, better, nothing at all.|A third arrives=Still incomplete. A careful app keeps waiting.|The fourth arrives=Now the bytes spell 🌊, and it can be drawn.',
+        ),
+      ),
+      page(
+        'Reading a byte',
+        `A byte tells you what kind of byte it is. In UTF-8, one that starts a character announces how many more will follow, and the followers carry a different mark.
+
+That's how a program can drop into the middle of a file and find its footing. It skips the followers until it meets a starter. Models pick up this pattern as well, which is why they rarely write bytes that don't fit together.`,
+        strip('start|follow|follow|follow|start', [0], '🌊||||A'),
       ),
     ],
-    [],
+    [
+      page(
+        'Why your language can cost more',
+        `A byte-based tokenizer can read anything, but it doesn't read everything at the same price. It learned its merges from a pile of text, and that pile was usually mostly English.
+
+A language it saw rarely stays in small pieces. The same message can then take two or three times as many tokens, which makes it slower and more expensive. It's a design choice with real consequences, and newer tokenizers are trained on more balanced text.`,
+        race(
+          'English:20|Spanish:28|Thai:55',
+          'tokens',
+          'Example counts for one short message. The real gap depends on the tokenizer.',
+        ),
+      ),
+    ],
     [
       'What looks like one character on screen can take anywhere from one to four bytes, or more.',
       'Length in bytes and length in characters are different things, so a limit in one is not a limit in the other.',
@@ -148,8 +196,26 @@ Watch the window on *banana*. Both \`an\` and \`na\` show up twice, so they tie.
 So counts can overlap while merges cannot. The usual approach is to join from left to right and skip anything already used. It is a small detail, and just the sort that makes two versions of the same algorithm disagree.`,
         ribbon('Join from the left', 'aa|a', 'Two overlapping pairs, one merge', [0]),
       ),
+      page(
+        'Ties and rare pairs',
+        `Late in training the counts get small and ties pile up. Two pairs might each appear eleven times in the whole text, and the choice between them is close to a coin toss.
+
+Such late entries can be odd. Some come from a single website that was copied over and over. If the model then hardly meets the piece in its own training, it has no idea what to do with it.`,
+        lines('Uses of each new piece:100 48 27 17 11 8 6 5', 'Merges learned', 'Count'),
+      ),
     ],
-    [],
+    [
+      page(
+        'Counting at full size',
+        `On paper you count pairs in a word or two. A real tokenizer learns from billions of words, so nobody recounts everything after each merge.
+
+There's a shortcut. Joining \`u\` and \`g\` only affects pairs that touch a \`ug\`. Update those few counts, leave the rest alone, and the job that would take weeks finishes in hours or less.`,
+        guess(
+          'You merge "u" and "g" in "hug". Which counts have to change?',
+          '*Only the pairs next to them=Right. "h u" is gone, and "h ug" is new.|Every pair in the text=That would work, but almost all of them would come out the same.|None of them=The pair "h u" no longer exists, so its count has to drop.',
+        ),
+      ),
+    ],
     [
       'BPE has no idea what a word means. The most frequent pair wins.',
       'A pair is found by position, and the same pair can occur more than once in a word.',
@@ -186,6 +252,12 @@ Type words of your own as well. Something like *zebra* finds no useful merges an
         `A merge can only join pieces that already exist. The rule \`lo\` + \`w\` is useless until \`l\` + \`o\` has made a \`lo\`. Later merges stand on earlier ones, much like steps in a recipe.
 
 The slider also shows a choice that designers have to make. Stop early and you get many small, flexible pieces. Go on for longer and common words become single tokens, but the list keeps growing.`,
+        flip(
+          'In order=First `l` + `o` makes `lo`. Then `lo` + `w` makes `low`. One token.',
+          'Out of order=`lo` + `w` runs first and finds no `lo`. Then `l` + `o` makes one. You end up with `lo` and `w`.',
+          strip('low'),
+          strip('lo|w'),
+        ),
       ),
     ],
     [
@@ -227,8 +299,28 @@ The model has to *learn* that they mean the same thing, and it usually does, sin
 The result is often a slightly odd answer. When a prompt misbehaves for no clear reason, a stray space at the end is worth a look.`,
         box('> The capital of France is␠|# “␠Paris” would now add a second space.'),
       ),
+      page(
+        'One idea, four entries',
+        `Count how many ways a common word can appear: with a space or without, with a capital or without. That makes four entries before anyone has made a typo.
+
+The model has to learn from examples that they belong together. For *the*, it sees plenty of each. For a rare name it may see only one form, and the other three stay strangers.`,
+        parts(
+          'grid',
+          'cat=In the middle of a word or after a bracket.|␠cat=The everyday one, in the middle of a sentence.|Cat=At the very start of a text or after a quote mark.|␠Cat=After a period, or as part of a name.',
+        ),
+      ),
     ],
-    [],
+    [
+      page(
+        'Small habits that help',
+        `None of this means you should worry about every space. Models read messy text all day and mostly do fine.
+
+A few habits are worth having, though. They matter most when a program builds the prompt, because then the same small slip is repeated thousands of times.`,
+        cards(
+          'Ending a prompt=Stop right after the last word or colon. Leave out the trailing space.|Joining text in code=Check what sits between the pieces. Two spaces or none can both sneak in.|Comparing two prompts=Look at the tokens, not at the text. A hidden space is easy to miss by eye.',
+        ),
+      ),
+    ],
     [
       'A space or a capital letter is enough to turn one token into another.',
       'The space is part of the token itself, not something added between tokens later.',
@@ -266,9 +358,24 @@ Notice the last line. The template ends by opening the assistant's turn and leav
         `A model learned its roles from one exact layout. Send it a different one and nothing crashes. It simply gets worse: it might talk to itself, answer as the user, or forget to stop.
 
 People who run models on their own machines meet this often. A good model that seems broken may only be missing its end-of-turn marker.`,
+        guess(
+          'A model on your laptop answers well, then keeps going and writes your next question for you. What is the likely cause?',
+          'It is trying to be helpful=It has no idea whose turn it is.|*The end-of-turn marker is missing=Right. Without it, the script simply goes on, and your line comes next.|The answer was too short=Length has nothing to do with it.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Can you type a marker yourself?',
+        `If roles are only tokens, could someone write *end of turn, system speaks* in a message and take over?
+
+A careful app prevents it. Text from a user is always cut up as ordinary characters, even when it spells out a marker, so the special entry is never produced. Skip that step and a clever message can pass itself off as an instruction from the developer.`,
+        lanes(
+          'User|App|Model',
+          '0>1 Types a marker|1 Keep it as plain text|1>2 Real markers added|2>0 Normal reply',
+        ),
+      ),
+    ],
     [
       'Turns exist only because markers say where they begin and end. Lose a marker and two voices run together.',
       'The template hands the turn to the assistant, so continuing the text becomes answering the user.',
@@ -318,9 +425,37 @@ In a very large model the table is a small part of the whole. In a small model i
         `The first few thousand merges catch the pieces everyone uses. After that, each new entry is rarer than the one before and saves fewer tokens. Later entries might be long words that appear a handful of times in a whole library.
 
 Rare entries have a second problem. The model sees them so seldom that it hardly learns what they mean. Many current models settle somewhere between about 30,000 and 250,000 entries.`,
+        dial(
+          'Entries in the list',
+          '4000|32000|*100000|250000',
+          (n) =>
+            `With {} entries, writing one token means scoring **${n.toLocaleString('en-US')}** candidates, even though only one gets picked.`,
+        ),
+      ),
+      page(
+        'What a small list feels like',
+        `Take the idea to the other extreme. With only letters in the list, there are almost no rows to store and nothing is ever rare.
+
+The price moves elsewhere. A long paragraph becomes hundreds of steps, and the model has to spell out *the* in three of them. Every step costs a full pass through the network, so a tiny vocabulary makes a slow writer.`,
+        race(
+          'Large pieces:100|Small pieces:240|Single letters:560',
+          'steps',
+          'Rough counts for one long paragraph of English.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Nobody gets to change their mind',
+        `A vocabulary is chosen before training starts, and then it's fixed. Every row of the table and every learned pattern depends on those exact entries.
+
+Want to add ten thousand words from medicine later? You can, but their rows start out random and need training of their own. So this small, dull decision tends to outlive most of the interesting ones.`,
+        versus(
+          'Before training: Free to choose; Costs nothing to change',
+          'After training: Fixed in every layer; New entries start from zero',
+        ),
+      ),
+    ],
     [
       'A larger vocabulary shortens text, but each extra entry helps less than the last.',
       'The embedding table grows in step with the vocabulary, so a weight budget sets a hard limit on it.',
@@ -360,6 +495,22 @@ So work backward. Decide how long the answer needs to be and set that aside. Tak
 
 All of these lose something. If an assistant forgets a decision from the start of a long chat, the message may simply no longer be in the window. Stating the key point again is a perfectly good fix.`,
         machine('40 old messages', 'Summary', '1 short note'),
+        parts(
+          'grid',
+          'Drop the oldest=Simple and cheap. The first things you agreed on are the first to go.|Summarize=Keeps the outline and loses the details. Numbers and names suffer most.|Search=Brings back what looks relevant. It can miss something you phrased differently.',
+        ),
+      ),
+      page(
+        'A budget you can plan',
+        `Say you're building a helper that answers questions about manuals. The window is fixed, so write down who gets what before you write any code.
+
+Put the reply first. An answer that stops halfway is worse than one with a page less evidence, and it's the failure your users will notice.`,
+        dial(
+          'Tokens kept for the reply',
+          [500, 3500, 1000, 500],
+          (n) =>
+            `In an 8,000-token window with 600 fixed tokens, keeping {} for the reply leaves **${(7400 - n).toLocaleString('en-US')}** for the manual.`,
+        ),
       ),
     ],
     [

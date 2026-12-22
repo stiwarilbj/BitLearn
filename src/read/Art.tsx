@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowRight, Bot, Search, UserRound } from 'lucide-react'
+import { Branch, Chart, Cloud, Code, Lanes, Ruler, Strip, Venn, Waffle } from './Draw'
 import type { Art } from './model'
 
-const palette = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee']
-const paint = (i: number) => palette[i % palette.length]
-const ink = '#15171b'
+export const palette = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee']
+export const paint = (i: number) => palette[i % palette.length]
+export const ink = '#15171b'
 const machines = /^(model|assistant|bot|judge|encoder|decoder|retriever|agent|draft|target)/i
 // Break a long label into two balanced lines.
-function wrap(s: string, limit = 13) {
+export function wrap(s: string, limit = 13) {
   const words = s.split(' ')
   if (s.length <= limit || words.length < 2) return [s]
   let best = [s]
@@ -21,7 +22,7 @@ function wrap(s: string, limit = 13) {
   }
   return best
 }
-const Lines = ({ x, y, s, limit }: { x: number; y: number; s: string; limit?: number }) => {
+export const Lines = ({ x, y, s, limit }: { x: number; y: number; s: string; limit?: number }) => {
   const rows = wrap(s, limit)
   return (
     <text x={x} y={y - (rows.length - 1) * 11 + 6} textAnchor="middle">
@@ -33,7 +34,15 @@ const Lines = ({ x, y, s, limit }: { x: number; y: number; s: string; limit?: nu
     </text>
   )
 }
-const Drawing = ({ box, label, children }: { box: string; label: string; children: ReactNode }) => (
+export const Drawing = ({
+  box,
+  label,
+  children,
+}: {
+  box: string
+  label: string
+  children: ReactNode
+}) => (
   <svg className="rd-svg" viewBox={box} role="img" aria-label={label}>
     {children}
   </svg>
@@ -452,5 +461,23 @@ export function Illustration({ a }: { a: Art }) {
       return <Stack {...a} />
     case 'map':
       return <Plot {...a} />
+    case 'lines':
+      return <Chart {...a} />
+    case 'lanes':
+      return <Lanes {...a} />
+    case 'code':
+      return <Code {...a} />
+    case 'waffle':
+      return <Waffle {...a} />
+    case 'branch':
+      return <Branch {...a} />
+    case 'ruler':
+      return <Ruler {...a} />
+    case 'strip':
+      return <Strip {...a} />
+    case 'venn':
+      return <Venn {...a} />
+    case 'cloud':
+      return <Cloud {...a} />
   }
 }

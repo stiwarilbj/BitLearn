@@ -1,6 +1,26 @@
-import { bars, budget, plane, probs, ribbon, tune } from '../model.ts'
+import { bars, budget, fmt, plane, probs, ribbon, tune } from '../model.ts'
 import { fill, match, place, rank, sort } from '../../play/model.ts'
-import { box, formula, machine, map, page, stack, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  box,
+  cards,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  machine,
+  map,
+  page,
+  parts,
+  race,
+  stack,
+  steps,
+  talk,
+  teach,
+  venn,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const adaptation = [
   teach(
@@ -29,9 +49,34 @@ The mechanism has not changed at all. It still predicts the next token. But now,
 
 Quality beats quantity here. A small set of careful examples can do better than a large set of sloppy ones, because the model copies sloppiness just as faithfully.`,
         bars('Pretraining|Fine-tuning', [100, 1], 'Not to scale. The real gap is far larger'),
+        race(
+          'Pretraining:10000000|SFT:10000',
+          'million tokens',
+          'Example sizes. The second stage is a rounding error next to the first, and it changes the behavior completely.',
+        ),
+      ),
+      page(
+        'Whose voice is it?',
+        `A base model can write as anyone: a professor, a troll, a cookbook. It doesn't have a voice of its own. It continues whichever voice the text suggests.
+
+Fine-tuning picks one of them and makes it the default. The other voices don't disappear. Ask for a pirate and you'll still get a pirate, but without the request you get the assistant.`,
+        cards(
+          'Base model, given "Dear Sir or Madam"=…I am writing to complain about the noise from your rooftop bar.|Assistant, given "Dear Sir or Madam"=It looks like you\'re starting a formal letter. What is it about?',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        "What examples can't give it",
+        `It's tempting to pack new facts into those examples. Be careful with that. If you train a model to answer questions it doesn't know the answer to, part of what it learns is the *habit* of answering confidently without knowing.
+
+Good example sets include some honest replies such as "I'm not sure" or "I can't see that file". The model copies those too.`,
+        guess(
+          'Which example would you add to a set that has only confident answers?',
+          'A longer confident answer=Now it learns to be confident at length.|*An honest "I don\'t know"=Yes. It shows that "I don\'t know" is an allowed move.|The same questions again=Repeats teach nothing new.',
+        ),
+      ),
+    ],
     [
       'A model continues whatever kind of text it was trained on, so the training examples decide how it responds.',
       'A complete demonstration shows both how to answer and where to stop.',
@@ -65,13 +110,34 @@ Think of an exam. You read the questions carefully, and nobody gives you marks f
         versus('Attention mask: Text cannot be read', 'Loss mask: Text is read but not graded'),
       ),
     ],
-    [],
+    [
+      page(
+        'The question still teaches',
+        `Even without marks, the question shapes the update. The model wrote its reply *because of* the question, so the correction flows back through the parts that read it.
+
+Change the question and keep the reply, and the weights would move in a different way. All that's missing is the pressure to predict the question itself.`,
+        walk(
+          'Read=The model reads *Add 2+3* in full.|Guess=It gives *5* a chance of 60%.|Correct=The push starts at *5* and flows back.|Reach=It also adjusts how the model read *Add*, *2* and *3*.',
+        ),
+      ),
+      page(
+        'Grading by the token',
+        `A long reply has more graded tokens than a short one, so it pulls harder on the weights. Mix a few essays with many one-line answers and the essays will do most of the teaching.
+
+That may be fine, or it may be why your model has become so talkative. Some teams balance it out by averaging within each reply first.`,
+        bars('Essay|Answer 1|Answer 2|Answer 3', [400, 12, 8, 15], 'Graded tokens in one small batch.'),
+      ),
+    ],
     [
       page(
         'Don’t forget the ending',
         `Look at the end marker in that example. It is graded too, and that matters more than you might guess. Leave it out and the model never learns when to stop. It gives a fine answer and then cheerfully carries on, sometimes inventing your next question for you.
 
 If a fine-tuned model rambles, check whether the end marker was part of what it was graded on.`,
+        flip(
+          'End marker graded="The answer is 5." And then it stops.',
+          'End marker left out="The answer is 5. USER: Add 7+1. ASSISTANT: 8. USER: Add …"',
+        ),
       ),
     ],
     [
@@ -111,9 +177,34 @@ Add examples and watch the free space vanish. The first one or two usually help 
         `A model picks up everything your examples have in common, including things you didn't mean. If all three are positive reviews, it may decide that everything is positive. If all your replies are short, expect short replies.
 
 Order can matter as well, with the last example often counting for more. When results look odd, shuffle the examples and see if the answers change.`,
+        guess(
+          'Your three examples are all complaints, labeled "negative". The fourth review is glowing. What might the model say?',
+          '"Positive", every time=Often, but you gave it a reason to doubt.|*"Negative" more often than it should=Yes. "Everything is negative" also fits your examples.|Nothing=It will certainly say something.',
+        ),
+      ),
+      page(
+        "Examples say what rules can't",
+        `Try to write down how your team likes its summaries. *Short, but not too short. Friendly, but professional.* Such instructions leave the model guessing.
+
+Two good summaries settle it at once. They show the length, the tone, where the numbers go and what gets left out. When you catch yourself adding a fifth rule, try an example.`,
+        versus(
+          'Rule: Be concise and friendly; Means something else to everyone',
+          'Example: Shows the length; Shows the tone; Shows the format',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Learning without learning',
+        `It's a bit odd when you think about it. The model seems to learn a task from three lines, and yet nothing inside it has changed.
+
+What happens is closer to recognition. Somewhere in training it met many lists that go *input, output, input, output*. Your examples tell it which pattern it is looking at, and it carries on.`,
+        choose('No examples|Three examples', [
+          '{}: the model has to guess your labels. It might say *good*, *5 stars* or *The customer seems happy*.',
+          '{}: it sees that you use *positive* and *negative*, in lower case, and nothing else.',
+        ]),
+      ),
+    ],
     [
       'A pattern in the prompt is enough to steer the answer, with no training involved.',
       'Examples compete with the question and the reply for the same limited space.',
@@ -145,7 +236,30 @@ Choose how many of the four blocks to train. The weights always take 60 units. O
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'A full copy for every task',
+        `There's a cost after training too. Each fully tuned model is as large as the original. Ten customers with their own versions means ten complete copies to store, load and keep up to date.
+
+And if the original gets a new version, you start again with all ten.`,
+        dial(
+          'Customers',
+          '1|*10|100',
+          (n) =>
+            `With {} fully tuned ${n === 1 ? 'copy' : 'copies'} of a 16 GB model, you store **${(16 * n).toLocaleString('en-US')} GB**.`,
+        ),
+      ),
+      page(
+        'Which blocks would you train?',
+        `If you can only afford a few blocks, the usual choice is the last ones. The early blocks do general work that every task needs, such as sorting out grammar. The late ones are closer to the answer and to its style.
+
+It's a rule of thumb, and you can test it cheaply: train the last two, then the first two, and compare.`,
+        parts(
+          'stack',
+          'Output=Turns the final vector into scores.|Block 4=Closest to the answer. A common choice for training.|Block 3=Next in line if you have the memory.|Block 2=General work. Usually left frozen.|Block 1=Basic patterns that every task needs.',
+        ),
+      ),
+    ],
     [
       page(
         'Is it worth it?',
@@ -208,9 +322,36 @@ For many tasks, two sliders are plenty. Adapting to a new style or format turns 
           'Fits LoRA: New tone; New format; A narrow task',
           'May need more: A new language; A big new field',
         ),
+        choose('two sliders|every pixel', [
+          'With {}, you can make the photo warmer or brighter. That covers most of what people want.',
+          'With {}, you can repaint the sky. You also need far more examples and memory to do it well.',
+        ]),
+      ),
+      page(
+        'The saving at real size',
+        `The 8 × 8 grid is a toy, and it makes LoRA look like a modest trick. Real grids are thousands of numbers wide, and there the difference is enormous.
+
+This is why you can adapt a large model on a single graphics card, and why the result fits in an email attachment.`,
+        dial(
+          'Width of the grid',
+          '8|512|*4096',
+          (n) =>
+            `For a grid of {} × ${n.toLocaleString('en-US')}, rank 8 trains **${(16 * n).toLocaleString('en-US')}** numbers in place of ${(n * n).toLocaleString('en-US')}. That is **${fmt(1600 / n)}%**.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Where do the notes go?',
+        `You don't have to put notes on every page. The common choice is to add them to the attention grids, where the model decides what to look at, and often to the feed-forward grids too.
+
+More notes in more places can do more. If a small adapter doesn't get you there, try adding it to more layers before you raise the rank.`,
+        parts(
+          'stack',
+          'Feed-forward=A good second place. Helpful when the content itself has to change.|Attention=The usual first place. A small change here shifts what the model pays attention to.|Embedding table=Usually left alone, unless you add new tokens.',
+        ),
+      ),
+    ],
     [
       'Two thin grids can describe a change with far fewer numbers, as long as the rank stays low.',
       'The saving disappears once the rank gets close to half the width of the grid.',
@@ -255,9 +396,37 @@ This makes LoRA easy to undo, and easy to compare. If the adapted model misbehav
         `Once you are happy with an adapter, you can fold it in. Multiply the two thin grids, add the result to the frozen weights, and throw the side road away. The model runs as fast as it did before.
 
 If you serve many customers, you may prefer to keep the notes separate. One copy of the big model stays in memory, and each request brings its own small file.`,
+        flip(
+          'Side road=Two extra multiplications for each layer. You can switch the notes for every request.',
+          "Folded in=No extra work at all. You can't easily take the notes out again.",
+          machine('x', 'Frozen W|Thin × thin', 'Sum'),
+          machine('x', 'New W', 'Output'),
+        ),
+      ),
+      page(
+        'It starts as nothing',
+        `At the beginning of training, one of the two thin grids is filled with zeros. Multiply anything by zero and you get zero, so the side road adds nothing at first.
+
+That's on purpose. The adapted model begins as an exact copy of the original and moves away from it step by step. You never start from something broken.`,
+        walk(
+          'Step 0=The side road adds [0, 0]. This is the original model.|Step 100=It adds something small. The tone starts to shift.|Step 2,000=The notes are complete, and the frozen weights have not moved at all.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'One model, many hats',
+        `Think of a service with a hundred customers, each with their own tone and format. With adapters you load one big model and keep a hundred small files next to it.
+
+Requests from different customers can even share a batch. Everyone uses the same main road, and each takes their own side road.`,
+        dial(
+          'Customers',
+          '1|10|*100',
+          (n) =>
+            `With {} ${n === 1 ? 'adapter' : 'adapters'} of 50 MB each on one 16 GB model, you store **${(16 + n * 0.05).toFixed(1)} GB**. Full copies would take ${(16 * n).toLocaleString('en-US')} GB.`,
+        ),
+      ),
+    ],
     [
       'The adapter’s result is added to the frozen layer’s result, so the original is always recoverable.',
       'Changing the strength slides the output along the one direction the adapter learned.',
@@ -296,8 +465,25 @@ You can't have the maximum of both. What you can do is decide how much writing q
 So measure the things you *didn't* mean to change. A short list of everyday tasks, scored before and after, will catch most of these surprises.`,
         versus('Before: Code 70%; Writing 82%', 'After: Code 94%; Writing 64%'),
       ),
+      page(
+        'Why does it forget?',
+        `The model has no drawer marked *letters* and another marked *code*. The same weights take part in both. When training on code nudges them, letters get nudged as well, and nobody checks in which direction.
+
+If some letters are in the mix, any nudge that hurts them gets pushed back in the next batch. Without them, nothing pushes back.`,
+        venn('Letters', 'Shared weights', 'Code', 'b'),
+      ),
     ],
-    [],
+    [
+      page(
+        'Other ways to hold on',
+        `Mixing in old examples isn't the only remedy. You can take smaller steps, so nothing moves far. You can stop earlier. You can use an adapter, which leaves the original weights untouched.
+
+They all do the same thing in the end: they limit how far the model can move from where it started. That's also their price, because sometimes you *want* it to move.`,
+        cards(
+          'Smaller learning rate=Everything shifts a little less. Cheap to try.|Fewer steps=Stop when the new skill is good enough.|An adapter=The old model is still there underneath, and you can switch back.',
+        ),
+      ),
+    ],
     [
       'Damage to an old skill is invisible unless you test that skill.',
       'Mixing in general text buys back the old skill at some cost to the new one.',
@@ -339,6 +525,19 @@ Without the first number, you'll be left with "it feels better". That feeling is
         map(
           'Before:1.5:3|After prompt:5:5.6|After training:8.5:8',
           'Before>After prompt|After prompt>After training',
+        ),
+        walk(
+          'Measure=The format breaks in 18 of 100 test replies.|Train=Use 2,000 good examples, none of them from the test.|Measure again=It breaks in 3 of the same 100.|Check the rest=Everyday tasks score the same as before. Now you can say it helped.',
+        ),
+      ),
+      page(
+        'The ladder',
+        `Think of these tools as a ladder. Every rung costs more, takes longer and is harder to undo. You climb only when the rung you're on has clearly failed.
+
+People often skip to the top, because training sounds like the serious option. Many weeks have been spent on tuning a model that needed one better sentence.`,
+        parts(
+          'stack',
+          'Full fine-tuning=Weeks and many examples. For a large and lasting change.|LoRA=Days. For a steady habit or style.|Lookup=Hours or days. For facts that change.|Examples in the prompt=Minutes. For a format that is hard to describe.|A clearer instruction=Seconds. Always try this first.',
         ),
       ),
     ],

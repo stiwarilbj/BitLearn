@@ -1,6 +1,6 @@
 import { VisualDemo, LabLink } from './llm/Visual'
 import { advice, showKey } from './llm/model'
-import { useState, useEffect, useRef } from 'react'
+import { Fragment, use, useState, useEffect, useRef } from 'react'
 import { Bookmark, CheckCircle2, Lightbulb, X, ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Lesson } from './course'
 import type { Attempt } from './progress'
@@ -22,16 +22,19 @@ import {
   isLanguage,
   isInterview,
   isLast,
+  courseOf,
   isSystem,
 } from './courses'
 import { RelatedLab } from './SystemLabs'
 import { Trace, SystemExperiment } from './Systems'
 import { coach, describe } from './drills'
-import { answerText, complete, correct as solved, nudge } from './play/model'
+import { answerText, complete, correct as solved, nudge, pieces } from './play/model'
 import { openers } from './play/openers'
 import { PlayBoard } from './play/Play'
-import { taught } from './llm/pages'
-import { Prose, Reading } from './read/Read'
+import { shelf } from './read/library'
+import { Own } from './read/Picture'
+import { Reading } from './read/Read'
+import { Prose, Terms } from './read/Text'
 import { position, screens } from './read/screens'
 export function Player({
   lesson,
@@ -54,6 +57,7 @@ export function Player({
 }) {
   const { id, prompt, title, task, choices, why, hint } = lesson
   const [status, say] = useState<'idle' | 'hint' | 'retry' | 'explain'>('idle')
+  const { taught, terms } = use(shelf(courseOf(id).path))
   const lessonPages = taught[id]
   const list = screens(lessonPages, practice)
   const paged = !!lessonPages && !practice
@@ -79,6 +83,9 @@ export function Player({
   const answer = earlier ? correct : (w.answer ?? '')
   const draft = earlier ? undefined : w.draft
   const claim = lessonPages?.claims[second ? 1 : 0]
+  const primer = lessonPages?.notes?.[second ? 1 : 0] || play?.idea
+  const reasons = !second && play && ok ? lessonPages?.reasons : undefined
+  const [reread, open] = useState(false)
   const feedback = play
     ? status === 'retry'
       ? nudge(play, draft)
@@ -149,7 +156,16 @@ export function Player({
     save({ help: true })
     say(status === 'hint' || status === 'retry' ? 'explain' : 'hint')
   }
-  return (
+  const diagram = visual ? (
+    <VisualDemo d={lesson.demo} key="explore" />
+  ) : interview ? (
+    <BoardView board={lesson.board} />
+  ) : system ? (
+    <Trace lesson={lesson} />
+  ) : (
+    <Example lesson={lesson} selected={reading ? undefined : options[Number(w.answer)]} />
+  )
+  const body = (
     <main className="player">
       <div className="runner">
         <button aria-label="Exit lesson" onClick={exit}>
@@ -186,34 +202,22 @@ export function Player({
         ) : (
           <>
             <h1>{title}</h1>
-            {play?.idea && (
+            {primer && (
               <div className="primer">
-                <Prose text={play.idea} />
+                <Prose text={primer} />
               </div>
             )}
             {practice && lessonPages && !second && (
-              <details className="recap reread">
+              <details className="recap reread" onToggle={(e) => open(e.currentTarget.open)}>
                 <summary>Reread the explanation</summary>
-                {[...lessonPages.before, ...lessonPages.between].map((p) => (
-                  <section key={p.title}>
-                    <h2>{p.title}</h2>
-                    <Prose text={p.text} />
-                  </section>
-                ))}
+                {reread &&
+                  [...lessonPages.before, ...lessonPages.between].map((p) => (
+                    <Reading key={p.title} page={p} level={2} />
+                  ))}
               </details>
             )}
             <p>{ask}</p>
-            {!second &&
-              (!play || play.look) &&
-              (visual ? (
-                <VisualDemo d={lesson.demo} key="explore" />
-              ) : interview ? (
-                <BoardView board={lesson.board} />
-              ) : system ? (
-                <Trace lesson={lesson} />
-              ) : (
-                <Example lesson={lesson} selected={options[Number(w.answer)]} />
-              ))}
+            {!second && (!play || play.look) && diagram}
             {play ? (
               <PlayBoard
                 key={second ? 'two' : 'one'}
@@ -315,6 +319,16 @@ export function Player({
                       </div>
                     )}
                     {result}
+                    {reasons && play && (
+                      <dl className="play-reasons">
+                        {pieces(play).map((name, i) => (
+                          <Fragment key={i}>
+                            <dt>{name}</dt>
+                            <dd>{reasons[i]}</dd>
+                          </Fragment>
+                        ))}
+                      </dl>
+                    )}
                     {ok && claim && (
                       <p className="proves">
                         <b>What this shows</b> {claim}
@@ -367,5 +381,10 @@ export function Player({
         </div>
       </footer>
     </main>
+  )
+  return (
+    <Terms value={terms}>
+      <Own value={diagram}>{body}</Own>
+    </Terms>
   )
 }

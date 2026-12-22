@@ -11,7 +11,7 @@ These are the project’s writing guidelines. They apply to every page, question
 In practice:
 
 - Start with something the reader already knows, such as a coat check, a foggy hill or a restaurant table. Then name the idea.
-- Explain a term the first time it appears, and add it to `src/read/glossary.ts` so it can be tapped later.
+- Explain a term the first time it appears, and add it to the `terms.ts` of your course so it can be tapped later.
 - Go one step deeper than feels necessary. Say why it works, where it breaks and what people get wrong.
 - Use American spelling.
 - Read the page aloud. If two neighboring pages open the same way, change one.
@@ -24,12 +24,37 @@ In practice:
 | Page | How it works, often with a figure to touch |
 | Question | Predict something, using those pages |
 | Page | Why it happened, a little deeper |
+| Page | Another side of it: a real case, a cost, a common mistake |
 | Question | The same idea under different conditions |
 | Page | What to keep, its limits, or a link to the next lesson |
 
-- **Explanation pages make up 50 to 70% of a course.** Large Language Models is at 61%.
-- A page has a title and 25 to 120 words, usually in two or three short paragraphs. About 60 words is typical.
-- A lesson can have three pages or four. Leave one out when it has nothing to add.
+- **About 70% of the screens in a course are explanations.** The tests accept 66 to 72%, and at least 60% in each lesson.
+- A page has a title and 25 to 130 words, usually in two or three short paragraphs. About 60 words is typical.
+- Most lessons have five pages, some have four. Leave one out when it has nothing to add.
+- A page before a question teaches with a different example from the question, so it doesn’t give away the answer.
+
+## Mix the two
+
+Explanations have something to touch, and questions have something to read.
+
+**On explanation pages.** About half of them (40 to 60%) hold an interactive part. It sits between two paragraphs: the first one sets it up, and the next one says what it means. It is always optional, nothing is saved, and Continue is never locked. Builders are in `src/read/model.ts`.
+
+| Part | Use it to | Write |
+| --- | --- | --- |
+| `dial` | Change a number and see the consequence | `dial('Servers', '3\|*5\|7', (n) => 'With {} servers, a majority is **…**')` |
+| `choose` | Compare two to five cases in one sentence | `choose('TCP\|UDP', ['With {}, …', 'With {}, …'])` |
+| `guess` | Commit before reading on | `guess('Which finishes first?', '*B=Right, because …\|A=…')` |
+| `walk` | Follow a process, one sentence per step | `walk('Trap=…\|Load=…\|Retry=…')` |
+| `parts` | Name the pieces of a row, stack or grid | `parts('stack', 'Cache=…\|Memory=…')` |
+| `flip` | Compare before and after, with a picture each | `flip('Before=…', 'After=…', show, show)` |
+| `cards` | Turn over a myth, a symptom or a case | `cards('More threads are faster=…\|…')` |
+| `race` | Feel a difference in time or size | `race('Memory:100\|Disk:9000', 'ns', '…')` |
+
+- Neighboring pages in a lesson never use the same part, and a unit uses at least five kinds.
+- At most 15% of the pages have text and nothing else. Give the others a picture: `lines`, `lanes`, `code`, `waffle`, `branch`, `ruler`, `strip`, `venn`, `cloud`, `board`, `table`, a figure from the course, or `own` for the lesson’s own diagram.
+- The example numbers have to be right at every setting. If they are made up, say so on the page.
+
+**On questions.** Each question has 15 to 48 words above it that say what to look at and why, without giving the answer away. After the answer comes the reason. When a sort, match, spot or rank needs it, add a short reason for each piece.
 
 ## Prove the text
 
@@ -73,15 +98,17 @@ Things that trip up the builders:
 
 | What | Where |
 | --- | --- |
-| Explanation pages | `src/llm/pages/`, one file per unit, collected in `index.ts` |
-| Page layout, live figures and glossary | `src/read/` |
+| Explanation pages | `src/<course>/pages/`, one file per unit, collected in `index.ts` |
+| Terms with a definition | `terms.ts` in the same folder |
+| Page layout, pictures and interactive parts | `src/read/` |
+| Which course loads which pages | `src/read/library.ts` |
 | Question formats | `src/play/model.ts` and `src/play/Play.tsx` |
 | New openers for the other six courses | `src/play/<course>.ts`, by lesson ID, with a short `primer` |
 
-The six other courses have primers and new openers, and no explanation pages so far. To teach one of them, write its pages in the same format and add them to the lookup in `src/Player.tsx`.
+To add pages to a course, write them with `lesson()` from `src/read/model.ts`, export `taught` and `terms` from the folder’s `index.ts`, and add one line to `src/read/library.ts`. The browser then loads those pages only when somebody opens a lesson of that course.
 
 **Never change** a lesson ID, an existing `demo` or the storage key `bitlearn.ml.1`. Saved progress on people’s devices depends on them. To replace a question, add an opener or a `two`.
 
 ## Before you publish
 
-Run `npm test` and `npm run build`, then the browser suite of the course you changed. `tests/pages.test.mjs` checks the page ratio, page lengths, defined terms, claims, answers and variety. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
+Run `npm test` and `npm run build`, then the browser suite of the course you changed. `tests/pages.test.mjs` checks the page ratio, page lengths, defined terms, claims, answers, variety, and each interactive part at every setting. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.

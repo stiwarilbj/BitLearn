@@ -1,5 +1,6 @@
+import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { taught } from '../src/llm/pages/index.ts'
+import { taught } from './lessons.mjs'
 import { digits, solution, startRank } from '../src/play/model.ts'
 import { openers } from '../src/play/openers.ts'
 
@@ -72,10 +73,21 @@ export const pages = (l, part) => taught[l.id]?.[part] ?? []
 // Whether the first question still shows the diagram of its lesson.
 export const pictured = (l) => !opening(l) || !!opening(l).look
 
+// Use the interactive part of a page once and make sure that it reacts.
+const touch = (page) =>
+  page.locator('.rd-touch').evaluate(async (box) => {
+    const before = box.innerHTML
+    const all = [...box.querySelectorAll('button:enabled')]
+    const last = all[all.length - 1]
+    ;(last.getAttribute('aria-pressed') === 'true' ? all[0] : last).click()
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+    return box.innerHTML !== before && !/undefined|NaN/.test(box.textContent)
+  })
 // Read explanation pages, checking that each one appears in turn.
 export async function read(page, list) {
   for (const p of list) {
     await page.getByRole('heading', { name: p.title, exact: true }).waitFor()
+    if (p.act) assert(await touch(page), p.title + ' does not react')
     await page.locator('.checkbar .pill:enabled').evaluate((e) => e.click())
   }
 }

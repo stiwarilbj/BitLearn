@@ -1,9 +1,14 @@
-import { curve, fmt, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
+import { curve, fmt, heat, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   arcs,
   box,
+  cards,
   chips,
+  choose,
+  dial,
+  flip,
+  guess,
   live,
   loop,
   machine,
@@ -14,6 +19,7 @@ import {
   talk,
   teach,
   versus,
+  walk,
 } from '../../read/model.ts'
 
 export const prediction = [
@@ -41,6 +47,16 @@ The model above is real, only very small. It knows six tokens, counting *END*, w
 
 The split matters. The network's job ends with the scores. Choosing a token is a separate step with its own rules, which is why the same model can sound careful in one app and playful in another.`,
         machine('The sky is', 'Model', 'blue 4.1|gray 3.6|falling 1.2'),
+      ),
+      page(
+        'Who does the picking?',
+        `The list is ready, and nothing has been written yet. A short piece of ordinary code now has to pick a token, and it has choices of its own.
+
+Always taking the top token gives you the same answer every time. Rolling a weighted die gives you variety, and now and then a surprise. Neither one touches the network.`,
+        choose('Take the top|Roll the die', [
+          '{} and you get *blue*, today and every day after.',
+          '{} and you usually get *blue*, sometimes *gray*, and once in a while *falling*.',
+        ]),
       ),
     ],
     [
@@ -101,6 +117,23 @@ Step through the positions. Notice that the target is always the *next* word, ne
 A [[causal mask]] does. When the model works on a position, the mask hides everything to its right. Every position can then be graded at once, in a single pass, and none of them gets to cheat. It is like marking a whole class together while each student sees only their own part of the page.`,
         arcs('A|fox|jumps|high', 1, [0]),
       ),
+      page(
+        'What a mask looks like',
+        `Picture a grid. Each row is one position doing its work, and each column is a word it might look at. The mask blanks out the upper right corner.
+
+Row three can see words one to three. Row one can see only itself. During training all the rows run at the same moment, and that is where the speed comes from.`,
+        heat(
+          'A|fox|jumps|high',
+          'A|fox|jumps|high',
+          [
+            [1, null, null, null],
+            [1, 1, null, null],
+            [1, 1, 1, null],
+            [1, 1, 1, 1],
+          ],
+          'A cross marks a word that is hidden from that row.',
+        ),
+      ),
     ],
     [
       page(
@@ -108,6 +141,12 @@ A [[causal mask]] does. When the model works on a position, the mask hides every
         `A page of 500 tokens holds about 500 small prediction problems, all with free answers. That is a remarkable bargain, and it is why this kind of training is called [[self-supervised]].
 
 The habit is learned one word ahead. Yet to guess the next word well in a proof, a recipe or an argument, a model has to pick up something about proofs, recipes and arguments. Much of what it knows arrives by that side door.`,
+        dial(
+          'Tokens in the text',
+          '10|100|*500|2000|100000',
+          (n) =>
+            `A text of {} tokens sets **${(n - 1).toLocaleString('en-US')}** quizzes, and nobody had to write a single one.`,
+        ),
       ),
     ],
     [
@@ -147,6 +186,12 @@ Longer memories make this worse. Count what follows every five-word phrase and m
         versus(
           'Counting: Exact pairs only; Unseen means zero; Simple to check',
           'Neural network: Shares across similar words; Unseen gets a guess; Harder to inspect',
+        ),
+        dial(
+          'Words in the phrase',
+          [1, 4, 2],
+          (n) =>
+            `With 10,000 words to choose from, there are **${['10,000', '100 million', '1 trillion', '10 quadrillion'][n - 1]}** possible phrases of {} ${n === 1 ? 'word' : 'words'}. No library covers them all.`,
         ),
       ),
     ],
@@ -218,6 +263,16 @@ With only the last word, water and money look equally likely. With the whole pre
 This is the pressure that shaped modern designs. You want each word to look back over everything before it and take what it needs, however far away it is. The mechanism that does so is called [[attention]], and it gets a whole unit later on.`,
         arcs('rowing|all|day|we|reached|the|bank', 6, [0]),
       ),
+      page(
+        'More words, or better words?',
+        `It's tempting to think that a longer prompt is a stronger prompt. Length only helps when the extra words carry evidence.
+
+Ten polite words tell the model nothing about which bank you mean. One word, *loan*, settles it. When you edit a prompt, look for the line that would change the answer if you removed it. Those are the lines that work.`,
+        guess(
+          'Which addition helps most with "Tell me about the bank"?',
+          '"Please be detailed and accurate"=Polite, but it fits either bank, so nothing is decided.|*"I want to open an account"=One clue, and the river is out of the picture.|"This is very important to me"=The model still has to guess what "this" is.',
+        ),
+      ),
     ],
     [
       page(
@@ -225,6 +280,9 @@ This is the pressure that shaped modern designs. You want each word to look back
         `Think of the prefix as the evidence on the table. Some words decide the case, and many barely matter. *River*, *loan* and *fishing* each settle what *bank* means, while *the* settles nothing.
 
 It explains a practical habit too. When a model misreads you, adding one telling detail usually helps more than asking again in a louder voice.`,
+        cards(
+          'A prompt that gets misread=Add the one detail that rules out the wrong reading. "Bank, as in the river" is plenty.|A pronoun with two owners=Repeat the name. "It" could be the printer or the laptop.|A word with a local meaning=Say which one. "Chips" depends on the country.',
+        ),
       ),
     ],
     [
@@ -275,6 +333,12 @@ Multiplying [[conditional|conditional probability]] chances is called the [[chai
         `So every long sentence is unlikely, including the one you are reading. That is no reason to distrust it. There are simply a great many good ways to say something, and they share the total between them.
 
 It does cause trouble when you compare. A three-word reply has fewer factors to multiply than a thirty-word one, so raw probability favors whatever is short. Fair comparisons adjust for length, often by looking at the average per token.`,
+        dial(
+          'Words in the reply',
+          [1, 12, 3],
+          (n) =>
+            `A reply of {} words at 80% each has a **${pct(0.8 ** n)}** chance of coming out exactly like that. The average per word stays at 80%.`,
+        ),
       ),
     ],
     [
@@ -337,6 +401,9 @@ It can sometimes notice and correct itself, since the mistake is there to be rea
         box(
           '> What is the capital of Australia?|Sydney. It is known for its harbor and …|# Each new word now has to follow “Sydney”.',
         ),
+        walk(
+          'First token=The model writes *Sydney*. It was the second most likely word, and the dice landed on it.|Next sentence=The text now says Sydney is the capital, so the model writes about its *parliament*.|A question=You ask about the famous harbor. Everything on the page agrees that Sydney is the topic.|A correction=You write "Isn\'t it Canberra?" Now there is evidence against the slip, and the model can use it.',
+        ),
       ),
     ],
     [
@@ -345,6 +412,18 @@ It can sometimes notice and correct itself, since the mistake is there to be rea
         `Two things end the loop. The model may choose an [[end token]], a special piece that means "finished", which it learned from the ends of real documents. Or the app may cut it off at a length limit, sometimes in the middle of a sentence.
 
 Through all of this, the model itself has not changed. The loop makes the text longer. It does not teach the model anything.`,
+      ),
+      page(
+        'Why the reply types itself out',
+        `When a chatbot's answer appears word by word, that isn't a show put on for you. You are watching the loop turn.
+
+Each token appears once it has been chosen, because there is nothing else to show yet. The rest of the sentence does not exist. A long answer takes longer for the same reason: twice the tokens means about twice the turns.`,
+        dial(
+          'Tokens in the answer',
+          '50|*200|1000',
+          (n) =>
+            `At 50 tokens a second, {} tokens take about **${n / 50} ${n === 50 ? 'second' : 'seconds'}**.`,
+        ),
       ),
     ],
     [
@@ -382,6 +461,16 @@ Using facts and examples from the prompt is called [[in-context learning]]. The 
 From the model's side the note is just more text to read. Changing the weights is possible as well, but that means training again, a separate and slower job called [[fine-tuning]]. An ordinary chat does not do it.`,
         machine('Saved note: “Name is Sam”|Your new message', 'Model', 'Hi Sam!'),
       ),
+      page(
+        'A quick way to tell them apart',
+        `Here's a test you can run yourself. Tell a model a made-up fact, then open a fresh chat and ask about it.
+
+If the fact is gone, it lived in the context. If some app feature brings it back, a note was saved and pasted in for you. Only facts from training survive with no help at all.`,
+        guess(
+          "You taught a chatbot a card game yesterday. Today, in a new chat with no memory feature, it doesn't know the rules. Why?",
+          'It forgot overnight=Nothing faded. The rules were never stored in the model.|*The rules were only in that chat=Right. They were text in the context, and this chat starts empty.|The weights were reset=They never changed in the first place.',
+        ),
+      ),
     ],
     [
       page(
@@ -389,6 +478,10 @@ From the model's side the note is just more text to read. Changing the weights i
         `When a model knows something, ask where it is keeping it. If the fact is in the weights, it is there in every chat, though it may be blurry or out of date. If it is in the context, the model can quote it exactly, but only while it stays in view.
 
 You can often move a fact from one place to the other. Pasting in a document is the everyday example: you swap a vague memory for text the model can read.`,
+        flip(
+          'In the weights=Always there, in every chat. It may be blurry, and it stops at the date training ended.',
+          'In the context=Exact and up to date. It lasts only as long as the text stays in view.',
+        ),
       ),
     ],
     [
@@ -427,6 +520,15 @@ Meaning starts at the [[embedding]] table. Row 1 holds the numbers learned for *
 
 The [[transformer]] layers are where they part ways. Each layer lets a token gather something from the tokens before it, so its numbers come to stand for *this* bank, in *this* sentence. By the last layer, the final position holds a summary good enough to score what comes next.`,
         arcs('we|rowed|to|the|bank', 4, [1]),
+      ),
+      page(
+        'Same start, different finish',
+        `Take one word and follow it through the layers in two different sentences. The path is the same, and so are the weights. The company it keeps is not.
+
+This is why people speak of a token's *representation* at a certain layer. It isn't fixed. It is what the model has made of that word so far.`,
+        walk(
+          'Table=Both copies of *bank* get exactly the same list of numbers.|Early layers=Each one picks up its nearest neighbors, such as *river* or *loan*.|Middle layers=The lists have drifted apart. One leans toward water, the other toward money.|Last layer=Each list now scores a different set of next words.',
+        ),
       ),
     ],
     [

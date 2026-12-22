@@ -26,6 +26,7 @@ import { Account } from './Account'
 import { Learn, Courses, Practice } from './Library'
 import { Labs, ConceptMap } from './Labs'
 import { Studio } from './Studio'
+import { shelf } from './read/library'
 import { type Progress, type Attempt, merge, storageKey, read } from './progress'
 // Explanation text loads with the first lesson, not with the home page.
 const Player = lazy(() => import('./Player').then((m) => ({ default: m.Player })))
@@ -65,6 +66,8 @@ function App() {
                   : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
                     ? systems
                     : courseOf(p.last?.id))
+  // Fetch the pages of the course together with the player.
+  if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path
   const onCourse = page === 'home' || !!direct
   useEffect(() => {

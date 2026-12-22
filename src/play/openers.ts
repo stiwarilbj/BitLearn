@@ -6,7 +6,7 @@ import type { Play } from './model.ts'
 import { operating } from './operating.ts'
 import { systems } from './systems.ts'
 
-// New first questions for the courses without explanation pages, keyed by lesson ID.
+// New first questions for every course except Large Language Models, keyed by lesson ID.
 export const openers: Record<number, Play> = {
   ...machine,
   ...systems,

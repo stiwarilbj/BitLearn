@@ -2,15 +2,24 @@ import { bars, curve, fmt, nums, ribbon, sigmoid, swap, tune } from '../model.ts
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   balance,
+  cards,
+  choose,
+  code,
+  dial,
+  flip,
   formula,
+  guess,
+  lines,
   live,
   loop,
   machine,
   page,
+  race,
   stack,
   steps,
   teach,
   versus,
+  walk,
 } from '../../read/model.ts'
 
 const drop = (() => {
@@ -57,9 +66,32 @@ So a model spends its training reading good text and then has to live with its o
         `Partly because it is kinder, but mainly because it is fast. If every position reads the real text, no position has to wait for another one's guess. A passage with a thousand words gives a thousand lessons in a single pass.
 
 Writing can't work that way. Each word depends on the last, so they come one at a time. That difference will matter a great deal when we get to speed.`,
+        race(
+          'Training pass:1|Writing it out:1000',
+          'passes',
+          'For a text of 1,000 words. Training handles every position in one go, and writing needs a pass for each.',
+        ),
+      ),
+      page(
+        'Learning only from good company',
+        `There's a cost to this kindness. The model has seen a huge amount of clean text, and almost none that starts from its own mistakes.
+
+So when it slips, it's in unfamiliar territory. Some of that heals by itself, because the web is full of messy text too. Later training stages help more. There the model writes complete answers and gets judged on the result, mistakes included.`,
+        lines(
+          'Real text ahead:1 1 1 1 1 1|Own text ahead:1 1.2 1.6 2.3 3.2 4.4',
+          'Words written',
+          'Errors',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Wrong, and still useful',
+        `A wrong guess in training isn't a failure. It's the whole point. If the model guessed everything right, there would be nothing to correct and nothing to learn.
+
+What's needed now is a way to say *how* wrong. *Dog* instead of *cat* is a better miss than *seventeen*. The next lesson puts a number on that.`,
+      ),
+    ],
     [
       'In training, the input is always the original text, whatever the model guessed along the way.',
       'When a model writes, its own mistakes become part of what it reads next.',
@@ -97,9 +129,38 @@ There is a neat side to this. The model is never told to be right. It is told no
 
 [[Cross-entropy]], the technical name for this loss, sees the difference. It gives credit for coming close, and that gives training something to improve bit by bit.`,
         formula('loss:in bits|=|−log₂(p):p is the chance given to the real word'),
+        choose('B at 45%|Z at 99%', [
+          'The answer was B. A student who gave {} pays **1.2 bits**. They were close, and it shows.',
+          'The answer was B. A student who gave {} left B with almost nothing, and pays around **10 bits**.',
+        ]),
+      ),
+      page(
+        'Honest odds win',
+        `Could a model cheat by always saying 100%? Try it. When it's right it pays nothing. When it's wrong, even once, the price is infinite.
+
+Playing it safe with 50% on everything is no good either. Over many guesses, the lowest average price goes to whoever states the odds as they are. If something happens 7 times out of 10, the best thing to say is 70%.`,
+        dial(
+          'Chance you state, in %',
+          [10, 90, 70, 10],
+          (n) =>
+            `Something happens 7 times out of 10, and you say {}%. Your average price is **${(-(0.7 * Math.log2(n / 100) + 0.3 * Math.log2(1 - n / 100))).toFixed(2)} bits**.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Confidence has to be earned',
+        `Every word a model learns to predict well makes its loss smaller, and every overconfident mistake makes it larger. Over billions of tokens, that pressure teaches it something subtle: when to be sure.
+
+After *The sky was*, it should be fairly open. After *Once upon a*, it should be close to certain. A model with good loss has learned the difference, although nobody ever explained it.`,
+        flip(
+          'The sky was=Many good endings. Spread your bets.',
+          'Once upon a=One ending. Bet nearly everything.',
+          bars('blue|dark|gray|clear', [30, 22, 20, 12], 'After “The sky was”. Example shares.', '%'),
+          bars('time|hill|dream|star', [98, 1, 0.5, 0.5], 'After “Once upon a”. Example shares.', '%'),
+        ),
+      ),
+    ],
     [
       'Loss is small when the real word was given a good chance, and it climbs steeply as that chance nears zero.',
       'Each halving of the chance adds one more bit of loss.',
@@ -145,9 +206,36 @@ Move the last loss and see both numbers respond. Perplexity is 2 raised to the a
         `A perplexity of 12 is better than 20, *provided* both models were tested on the same text and cut it into tokens the same way. A model with longer tokens has fewer, harder guesses to make, so its number is not on the same scale.
 
 The text matters as well. Legal documents are predictable and poetry is not. Without knowing what was tested, a perplexity figure says very little.`,
+        guess(
+          'Model A has a perplexity of 12 on news. Model B has 9 on legal contracts. Which is better?',
+          "B, because 9 is lower=Contracts repeat themselves a lot. Anyone would score lower there.|A, because news is harder=It might be, but these two numbers can't show it.|*You can't tell=Right. Test both on the same text, cut into tokens the same way, and then compare.",
+        ),
+      ),
+      page(
+        'Averages hide the hard parts',
+        `Take a page of simple prose with one phone number in it. Most tokens cost next to nothing, and the ten digits cost a lot, because nobody can guess a phone number.
+
+The average looks fine either way. If you want to know where a model struggles, look at the losses one by one. The peaks tend to sit on names, numbers and the first word of a new idea.`,
+        bars(
+          'Call|me|at|5|5|5|0|1|4',
+          [2, 1, 0.5, 3.3, 3.2, 3.1, 3.3, 3.3, 3.3],
+          'Surprise per token, in bits. Example values.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'How low can it go?',
+        `Perplexity can never reach 1 on real text. Some of the surprise belongs to the text and not to the model. Nobody can know in advance which name a novelist will pick for the dog.
+
+So the curve flattens out over the course of training. Part of what remains is ignorance that more training could fix, and part of it is just what makes language worth reading.`,
+        lines(
+          'Perplexity:90 40 22 15 12 10.5 9.8 9.5|What nobody could guess:7 7 7 7 7 7 7 7',
+          'Text read',
+          'Doors',
+        ),
+      ),
+    ],
     [
       'Perplexity is the number of equally likely choices that would feel just as uncertain.',
       'You average the losses first and convert afterward, so one hard token can lift the whole result.',
@@ -192,8 +280,28 @@ Change the right answer and watch. The correct word always gets the only negativ
 The words that lose most are those the model was most wrongly sure about. *Tea* had 50%, so it takes the biggest hit. Unlikely words barely move, which is only fair, as they weren't causing trouble.`,
         balance('water +0.8', 'tea and juice −0.8', 0),
       ),
+      page(
+        'The better it gets, the softer the push',
+        `Say the model gave the right word 20%. The push is 0.8. At 90%, it is only 0.1. At 99%, you'd hardly notice it.
+
+So training settles down by itself. Easy lessons stop having any influence once they've been learned, and the effort goes to whatever is still going wrong.`,
+        dial(
+          'Chance of the right word, in %',
+          [10, 90, 20, 10],
+          (n) =>
+            `The model gave it {}%. The push upward is **${((100 - n) / 100).toFixed(1)}**, and the others share the same amount downward.`,
+        ),
+      ),
     ],
-    [],
+    [
+      page(
+        'From scores to weights',
+        `You now know which way every *score* should move. But a score isn't something you can adjust. It's the result of a long calculation, and the only things you can change are the weights that went into it.
+
+So the question has to travel backward, through every layer, until it reaches the numbers you can actually touch.`,
+        stack('Weights|Layers|Scores|Loss', 0),
+      ),
+    ],
     [
       'The right word is pushed up and all others are pushed down, each in line with its error.',
       'The label decides which score has the negative gradient, and so which one rises.',
@@ -240,9 +348,35 @@ Backpropagation gets every weight's share of the blame in a single backward swee
           'Relative cost for a model with just 1,000 weights',
           '×',
         ),
+        dial(
+          'Weights',
+          '1000|1000000|*1000000000',
+          (n) =>
+            `Nudging {} weights one at a time takes **${n.toLocaleString('en-US')}** runs. One backward sweep costs about as much as **2 or 3**.`,
+        ),
+      ),
+      page(
+        'Follow the complaint',
+        `Here is the same idea as a story. The restaurant gets a bad review for a salty soup. The manager asks the chef, the chef asks the cook, and the cook looks at the spoon.
+
+At each step the complaint gets translated into something the next person can act on. "Bad review" is useless to the cook. "Half a spoon less" is not.`,
+        walk(
+          'Loss=The guess was bad: too much *tea*, too little *water*.|Last layer=The vector should lean a bit more toward *water*.|Middle layer=This feature should have been weaker.|One weight=Go down by 0.0003.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'You have to remember the way',
+        `To go backward, each layer needs to know what it did on the way forward. How big was the signal? Which units were switched off? So training keeps all those values in memory until the sweep comes back.
+
+That's one of the reasons training takes far more memory than using a model. When you only want an answer, each layer can forget its input as soon as it has passed the result on.`,
+        versus(
+          "Training: Keep every layer's values; Then go back through them",
+          'Using the model: Keep nothing extra; Only go forward',
+        ),
+      ),
+    ],
     [
       'Along a single path, the effects multiply.',
       'Separate paths add up, so two strong effects can still cancel out.',
@@ -286,9 +420,35 @@ Optimizers such as [[Adam]] keep a running record for each weight: which way it 
           'Plain descent: One stride for all; No memory',
           'Adam: A stride for each weight; Remembers recent slopes',
         ),
+        cards(
+          'Steady slope=Every batch says "down". The optimizer grows confident and takes a proper step.|Bumpy slope=One batch says "up", the next "down". They cancel out, and the step stays small.|Rare feature=It hardly ever gets a signal, so the few it gets are taken seriously.',
+        ),
+      ),
+      page(
+        'A million dimensions at once',
+        `The hillside has two directions you can walk in. A real model has one for every weight, so billions of them. Nobody can picture that, and nobody has to. The slope still tells you which way is down in each of them.
+
+Strangely, all those directions seem to help. In a small landscape you can get stuck in a hollow. With so many ways to turn, there's nearly always one that still leads down.`,
+        curve(
+          [9, 6, 4.4, 3.6, 3.2, 3.6, 4.6],
+          4,
+          'One slice through the landscape. A real one has a direction for every weight.',
+          'One weight',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'One batch is a rough guide',
+        `The slope you feel isn't the true one. It comes from a small batch of text, maybe a few hundred pages out of billions. The next batch would point somewhat elsewhere.
+
+That sounds like a flaw, and it does make the path wobbly. But a thousand rough steps beat one perfect step, because reading everything before you move would take months.`,
+        guess(
+          'Why not use all the text for every step?',
+          "It would give a worse direction=It would give a better one, just far too slowly.|*Each step would take months=Right. Rough and often wins over perfect and rare.|The text doesn't fit on disk=It does. Time is the problem here.",
+        ),
+      ),
+    ],
     [
       'Each update moves a weight against its gradient, by the gradient times the learning rate.',
       'Repeated steps keep improving the prediction, but each one helps less as the error shrinks.',
@@ -333,9 +493,34 @@ When training suddenly goes wrong, the learning rate is the first thing most peo
           3,
           'A typical shape: warm up, then ease off',
         ),
+        walk(
+          'Warm-up=Tiny steps while everything is random. One wild jump here can ruin the run.|Full stride=Most of the learning happens now.|Easing off=Smaller and smaller steps, so it can settle into place.|Done=The rate is close to zero, and the weights hardly move.',
+        ),
+      ),
+      page(
+        'Signs that the stride is wrong',
+        `You can read most of it from the loss curve. If it falls, but painfully slowly, your steps are too small. If it bounces up and down without getting anywhere, they're too big. If it shoots up and turns into NaN, they were *far* too big.
+
+The tricky case is the first one. A run with timid steps looks healthy, and you only notice when somebody else's run finishes in half the time.`,
+        lines(
+          'Too small:9 8.5 8 7.6 7.2 6.9|About right:9 6 4 3 2.5 2.2|Too big:9 6 8 5 9 7',
+          'Steps',
+          'Loss',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Finding a good rate cheaply',
+        `Nobody can work out the right rate on paper. So people try a few on a small model for a short time and look at the curves. The best one usually sits just below the point where things start to blow up.
+
+Small models have one more use here. If you scale the design carefully, the best rate for the small one also works for the large one, and that saves you some very expensive guessing.`,
+        guess(
+          'Rates of 0.001 and 0.003 both train well. 0.01 blows up. Which would you use for the long run?',
+          "0.001, to be safe=It would work, and take longer than it needs to.|*0.003=Good choice. It's quick, and there is still some room before trouble starts.|0.009=One rough batch and you're over the edge.",
+        ),
+      ),
+    ],
     [
       'The same slope can lead to progress, endless bouncing or runaway growth, depending on the stride.',
       'In this bowl, one particular rate cancels the distance exactly, which real problems never allow.',
@@ -372,6 +557,20 @@ The model must not move between the pieces. If it did, the later pieces would be
 Forget to clear them and every step gets dragged along by old complaints. The run won't crash. It will just learn poorly, and you may spend a day looking for the reason. So a training step starts by wiping the slate.`,
         steps(
           'Clear the old gradients|Run the model forward|Work out the loss|Run backward|Update the weights',
+        ),
+        choose('clear|forget to clear', [
+          'If you {} the gradients, this step answers only for this batch.',
+          'If you {} the gradients, this step also answers for every batch before it, and learning gets sluggish.',
+        ]),
+      ),
+      page(
+        'Read it as code',
+        `Written down, a training step is five lines long. The hard work hides inside the calls, but the order is all there.
+
+Whenever you meet a training script, find these five first. Everything around them is bookkeeping: loading text, saving copies, printing numbers.`,
+        code(
+          'for batch in text:\n    optimizer.zero_grad()\n    scores = model(batch)\n    loss = surprise(scores, batch)\n    loss.backward()\n    optimizer.step()',
+          [1, 2, 3, 4, 5],
         ),
       ),
     ],

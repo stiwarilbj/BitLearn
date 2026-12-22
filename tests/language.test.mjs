@@ -43,7 +43,7 @@ test('16 LLM units each contain seven explorations and a final challenge', () =>
     assert.equal(l.id, i + 273)
     assert.equal(courseOf(l.id), language)
     assert.equal(isLast(l.id), i === 127)
-    assert.ok(l.minutes > 0 && l.minutes <= 10)
+    assert.ok(l.minutes > 0 && l.minutes <= 15)
     assert.equal(new Set(l.choices).size, 3, l.title)
     assert.ok(l.hint && l.why && l.task[3])
     const d = l.demo

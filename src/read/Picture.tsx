@@ -1,0 +1,41 @@
+import { createContext, use, useState, type ReactNode } from 'react'
+import { Example } from '../Example'
+import { ModelView } from '../Plot'
+import type { Lesson } from '../course'
+import { BoardView } from '../dsa/Board'
+import { Figure, VisualDemo } from '../llm/Visual'
+import { Illustration } from './Art'
+import { Live } from './Live'
+import type { Show } from './model'
+
+// The diagram that belongs to the open lesson, for pages that ask for it.
+export const Own = createContext<ReactNode>(null)
+function Fit({ code }: { code: string }) {
+  const [v, set] = useState<number>()
+  return <ModelView code={code} value={v} onChange={set} />
+}
+export function Picture({ show }: { show: Show }) {
+  const own = use(Own)
+  if ('art' in show)
+    return (
+      <div className={'rd-art rd-' + show.art + '-wrap'}>
+        <Illustration a={show} />
+      </div>
+    )
+  if ('widget' in show) return <Live w={show} />
+  if ('own' in show) return own
+  if ('fit' in show) return <Fit code={show.fit} />
+  if ('table' in show) return <Example lesson={{ id: 0, display: show.table } as Lesson} />
+  if ('board' in show)
+    return (
+      <div className="rd-board">
+        <BoardView board={show.board} marked={show.lit} order={show.order} />
+      </div>
+    )
+  if ('mode' in show) return <VisualDemo d={show} />
+  return (
+    <div className="lm-demo">
+      <Figure frame={show} />
+    </div>
+  )
+}

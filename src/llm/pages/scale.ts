@@ -1,6 +1,28 @@
 import { bars, budget, curve, fmt, heat, ribbon, swap, tune } from '../model.ts'
 import { fill, match, place, sketch, sort, spot } from '../../play/model.ts'
-import { balance, box, formula, machine, page, shelf, steps, teach, versus } from '../../read/model.ts'
+import {
+  balance,
+  box,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  machine,
+  map,
+  page,
+  parts,
+  race,
+  shelf,
+  steps,
+  strip,
+  teach,
+  venn,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const scale = [
   teach(
@@ -33,9 +55,35 @@ Every choice has a price. The slots you give to code are taken from something el
         `If your code collection is small, showing it often means showing the *same* code again and again. The model starts to memorize it. A few repeats are fine and even helpful. After that, you are paying for very little.
 
 So teams test several mixtures on small models first, compare the results, and only then commit to the expensive run.`,
+        dial('Times you repeat the same code', '1|*4|50', (n) =>
+          n === 1
+            ? 'Shown {} time, every page is new. That is the best kind of page.'
+            : n === 4
+              ? 'Shown {} times, it still helps. The model picks up what it missed.'
+              : 'Shown {} times, it starts reciting. You pay fifty times for a page it knew after five.',
+        ),
+      ),
+      page(
+        'What "clean" throws away',
+        `Most of the web is not prose. It's menus, prices, spam, half-loaded pages and text written for search engines. After filtering, often less than a tenth of what was collected is left.
+
+Every filter has an opinion, though. A rule that keeps "well-written" text may quietly drop forums, dialects and small languages. The people who set the rules shape the model, whether they mean to or not.`,
+        waffle('Kept:9|Copies:31|Spam and menus:44|Too short or broken:16'),
       ),
     ],
-    [],
+    [
+      page(
+        'Good text beats more text',
+        `A few years ago the recipe was simply to collect as much as possible. Since then, several teams have trained small models on carefully chosen text and beaten much larger ones.
+
+It makes sense if you think of a student. A hundred good textbooks will take you further than a million random web pages, and you'll be done sooner.`,
+        race(
+          'Chosen text:30|Everything:100',
+          'days',
+          'Example: how long two models train before they reach the same score.',
+        ),
+      ),
+    ],
     [
       'What goes into the mix, and what is left out, is decided long before the first training step.',
       'Raising one source’s share lowers another’s, because the total number of tokens is fixed.',
@@ -76,9 +124,33 @@ Near copies need a gentler method, which compares many small overlapping snippet
         `There are two more reasons to care. Text that a model has seen hundreds of times is much more likely to be repeated word for word, including things that should have stayed private.
 
 And if a test question has a copy in the training text, a good score proves only that the model remembered it. This is known as [[contamination]], and it has embarrassed plenty of impressive results.`,
+        guess(
+          'A model scores 96% on a famous test and 61% on a new one of the same difficulty. What would you suspect?',
+          "The new test is unfair=It is just as hard, so that can't explain a gap this big.|*It has seen the famous one before=Very likely. Popular tests get copied all over the web.|It had a bad day=Models don't have those.",
+        ),
+      ),
+      page(
+        'Almost the same is the hard part',
+        `Exact copies are easy. The trouble comes from near copies: the same article with another headline, a new date, or a different set of ads around it.
+
+One solution is to cut each page into overlapping snippets of a few words and compare the sets. If two pages share 80% of their snippets, treat them as one. Where to draw that line is a judgment call.`,
+        venn('New headline', 'Same article', 'Other ads', 'b'),
       ),
     ],
-    [],
+    [
+      page(
+        'How many votes should a page get?',
+        `Not every repeat is junk. A famous poem appears often because people care about it, and a model should probably know it well.
+
+So some teams don't remove all copies. They tone them down: a page that appears a thousand times gets two or three votes in place of a thousand. Popular things still count for more, only not absurdly more.`,
+        dial(
+          'Copies on the web',
+          '1|10|*1000|100000',
+          (n) =>
+            `A page with {} ${n === 1 ? 'copy' : 'copies'} might get **${1 + Math.round(Math.log10(n))}** ${n === 1 ? 'vote' : 'votes'} in training.`,
+        ),
+      ),
+    ],
     [
       'Without cleaning, a document’s influence grows with the number of its copies.',
       'Matching fingerprints reveal exact copies without comparing the full texts.',
@@ -135,9 +207,55 @@ Some teams skip this for ordinary pretraining, because the occasional peek does 
           ],
           'Two staircases, one per text',
         ),
+        flip(
+          'One text=A single staircase. Every word sees all the words before it.',
+          "Two texts, one row=Two small staircases. The second text can't see the first.",
+          heat(
+            'A1|A2|A3|A4',
+            'A1|A2|A3|A4',
+            [
+              [1, null, null, null],
+              [1, 1, null, null],
+              [1, 1, 1, null],
+              [1, 1, 1, 1],
+            ],
+            'One text of four words.',
+          ),
+          heat(
+            'A1|A2|B1|B2',
+            'A1|A2|B1|B2',
+            [
+              [1, null, null, null],
+              [1, 1, null, null],
+              [null, null, 1, null],
+              [null, null, 1, 1],
+            ],
+            'Two texts of two words each.',
+          ),
+        ),
+      ),
+      page(
+        'Sort them first',
+        `There's a simpler trick you can use before packing. Put texts of similar length into the same batch. A row of 90 next to a row of 100 wastes little. A row of 5 next to a row of 100 wastes nearly everything.
+
+It has a side effect, as always. If all the short texts come together, the model reads nothing but tweets for an hour. So you shuffle the batches afterward.`,
+        dial(
+          'Shortest text, when the longest has 100 tokens',
+          '5|50|*90',
+          (n) =>
+            `Two texts of {} and 100 tokens waste **${Math.round((100 - n) / 2)}%** of the batch on blanks.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Seams that matter',
+        `When two texts share a row, positions need care as well as the mask. The second text should start counting at 1 again. Otherwise its first word believes it is word 812 of something.
+
+It's the kind of detail that never causes an error. The program runs, the loss goes down, and the model is a little worse than it should have been.`,
+        strip('cat|sat|END|once|upon|a|time', [3], '1|2|3|1|2|3|4'),
+      ),
+    ],
     [
       'Padding costs as much computing as real text but teaches the model nothing.',
       'Packing needs a mask with borders. The ordinary causal mask would let one text read another.',
@@ -187,9 +305,35 @@ Change the rounds and see the total climb. Memory use hardly moves, as each roun
         `A larger batch gives a steadier estimate of the right direction, up to a point. If ten thousand examples already agree on which way to go, asking another ten thousand adds little. You have doubled the cost of the step without a better step.
 
 Communication is the other limit. All those chips have to swap results every time, and a chip that is waiting is an expensive heater.`,
+        lines(
+          'Useful:10 19 34 52 63 67 68|Cost:5 10 20 40 80 160 320',
+          'Batch size, doubling',
+          'Per step',
+        ),
+      ),
+      page(
+        'Averaging is a conversation',
+        `For all copies to take the same step, the chips have to combine their results. If each one sent everything to a single boss chip, that chip would drown.
+
+So they pass numbers around in a ring. Every chip adds its part and hands the total to its neighbor. After two laps, everybody has the full sum, and no one ever had to handle more than their share.`,
+        walk(
+          'Work alone=Each chip computes gradients on its own slice of text.|First lap=Partial sums travel around the ring and grow at each stop.|Second lap=The finished sums travel around once more.|Step=Every chip applies the same update. The copies still match.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'The slowest one sets the pace',
+        `Everybody waits until the last chip has finished. If one of a thousand is a bit slow, because it's warm or its cable is bad, the other 999 stand around.
+
+That's why people who run large clusters are so interested in boring things like cooling. A single tired machine can cost more than it's worth.`,
+        race(
+          'Typical chip:100|One slow chip:140',
+          'ms',
+          'Every step takes 140 ms, because the step ends when the last chip is done.',
+        ),
+      ),
+    ],
     [
       'The size of an update is the product of chips, texts, length and rounds.',
       'Extra rounds enlarge the update without adding chips or needing much more memory.',
@@ -243,9 +387,39 @@ This is why training needs so much more memory than using a model. Remember it, 
           16,
           'GB for a billion weights at 32 bits each',
         ),
+        dial(
+          'Billions of weights',
+          '1|*7|70',
+          (n) =>
+            `A model with {} billion weights needs **${2 * n} billion** extra numbers for the averages. That is **${8 * n} GB** at 4 bytes each.`,
+        ),
+      ),
+      page(
+        'Why zigzags are wasteful',
+        `Picture a long, narrow valley. The sides are steep and the floor slopes gently toward the sea. Follow the steepest direction and you bounce from wall to wall, and make almost no progress along the valley.
+
+With momentum, the bounces cancel out because they keep changing sign. The gentle pull along the floor always points the same way, so it builds up.`,
+        flip(
+          'Without momentum=Left wall, right wall, left wall. A long walk for a short distance.',
+          'With momentum=The sideways moves cancel. What remains is the way to the sea.',
+          map('a:0.8:1|b:2:7|c:3.2:1.4|d:4.4:6.8|e:5.6:1.8|sea:9:4', 'a>b|b>c|c>d|d>e'),
+          map('a:0.8:1|b:3:4.6|c:5.5:4.1|d:8:4|sea:9:4', 'a>b|b>c|c>d'),
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Too much of a good thing',
+        `Give the past too much weight and the ball becomes a freight train. It rolls through the lowest point, up the other side, and takes its time coming back.
+
+The common setting of 0.9 means that the last ten hints or so shape each step. It's a habit more than a law, and one of the first numbers you can leave alone.`,
+        choose('0|0.9|0.999', [
+          'A history weight of {} listens only to the latest hint. It zigzags.',
+          'A history weight of {} averages over about **10** hints. It is steady and still quick to turn.',
+          'A history weight of {} averages over about **1,000** hints. It is very smooth and slow to notice a bend.',
+        ]),
+      ),
+    ],
     [
       'An optimizer with momentum follows a running average, so a single odd batch cannot turn it around.',
       'The history weight sets how strongly the past counts, and some value makes past and present cancel exactly.',
@@ -274,9 +448,37 @@ Then a 2022 study called [[Chinchilla]] compared many combinations and found tha
         `The study looked for the best model per dollar of *training*. But a popular model is used billions of times, and every use costs less if the model is small. So many teams now train small models on far more text than the study suggests.
 
 A rule of thumb always answers a particular question. Before following one, check that it was *your* question.`,
+        guess(
+          'You will answer a billion questions a month with this model. What does that do to your choice of size?',
+          'Nothing. Training cost is what counts=Training is paid once. You pay for every single answer.|*It favors a smaller model, trained longer=Yes. A little more spent on training saves money on every answer.|It favors a bigger model=Bigger models are often better, but now you pay for the size a billion times a month.',
+        ),
+      ),
+      page(
+        'Operations are not dollars',
+        `The formula gives you a number of operations. To get from there to a bill, you need to know how many your chips really manage per second. It's usually around half of what the box says, sometimes less.
+
+The rest goes into waiting: for memory, for other chips, for data. Improving that share can save as much as a better design would.`,
+        dial(
+          'How busy the chips really are, in %',
+          '20|*40|60',
+          (n) =>
+            `A run that needs 1,000 perfect hours takes **${Math.round(100000 / n).toLocaleString('en-US')}** hours when the chips are {}% busy.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'What a curve can promise',
+        `Why would anyone bet millions on a run that nobody has done before? Because the loss follows a surprisingly smooth curve as you scale up. Train a few small models, draw the line, and you can predict the large one quite well.
+
+The curve predicts *loss*. It doesn't tell you which skills will show up along the way, and that part still surprises people.`,
+        lines(
+          'Measured:9 7.2 5.9 4.9|Predicted:9 7.2 5.9 4.9 4.1 3.5 3',
+          'Compute, ×10 per step',
+          'Loss',
+        ),
+      ),
+    ],
     [
       'Cost is a product, so doubling both weights and text makes training four times as expensive.',
       'With the budget and the text fixed, the largest affordable model follows directly.',
@@ -324,9 +526,33 @@ From there on, the model is learning the quirks of its training text and not the
         `Because you can only see the turn after you have passed it, training runs save copies along the way, called [[checkpoints|checkpoint]]. When it is over, you go back and pick the best.
 
 There is a subtle trap here. If you try fifty versions and pick the one with the best validation score, that score is a little flattering, since you chose it for being high. Keep one last test that you look at only once.`,
+        walk(
+          "Checkpoint 1=Both losses are high. Save a copy.|Checkpoint 3=Validation is at its lowest. You don't know that yet, so save a copy.|Checkpoint 5=Validation has gone up twice in a row. Now you know.|Go back=Load the copy from checkpoint 3. That is your model.",
+        ),
+      ),
+      page(
+        'Giants overfit differently',
+        `A small model that reads the same thousand pages over and over will memorize them. A large language model usually reads each page about once, so this kind of overfitting is less of a problem in the first stage.
+
+It comes back in fine-tuning. There you have a small set of examples and an enormous model, and three rounds can be one too many.`,
+        versus(
+          'Pretraining: Trillions of tokens; Each is read about once',
+          'Fine-tuning: A few thousand examples; Easily memorized',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Three piles of text',
+        `The habit that comes out of this is simple. Divide your text into three piles before you start, and be strict about what each is for.
+
+The strictness is the hard part. The third pile is always tempting. As soon as you use it to make a decision, it turns into another second pile, and you have nothing left to check with.`,
+        parts(
+          'row',
+          'Training=The model learns from it. Use it as often as you like.|Validation=You learn from it. It helps you choose a checkpoint or a setting.|Test=Nobody learns from it. You open it once, at the very end.',
+        ),
+      ),
+    ],
     [
       'Validation loss turns upward when a model starts to memorize, even though training loss still looks great.',
       'The best checkpoint is the one with the lowest validation loss, which may not be the last.',
@@ -371,6 +597,19 @@ These bugs are quiet. The run continues and the chart looks almost normal. A goo
           4,
           'A bump after resuming without the optimizer’s averages',
         ),
+        dial(
+          'Minutes between saves',
+          '10|*60|240',
+          (n) =>
+            `Saving every {} minutes means a crash costs you **${n / 2}** minutes of work on average, on every chip you have.`,
+        ),
+      ),
+      page(
+        'Saving costs time too',
+        `If losing work is bad, why not save after every step? Because a full save of a large run can take minutes and fill terabytes, and training may have to wait.
+
+So there's a balance. Save too rarely and each crash hurts. Save too often and you spend your time saving. The more machines you have, the more often something breaks, and the more often you need to save.`,
+        balance('Time lost to crashes', 'Time spent saving', 0),
       ),
     ],
     [

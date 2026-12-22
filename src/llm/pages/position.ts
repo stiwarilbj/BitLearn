@@ -1,6 +1,26 @@
 import { fmt, heat, nums, plane, ribbon, rotate, swap, tune } from '../model.ts'
 import { place, sketch, sort, spot } from '../../play/model.ts'
-import { arcs, chips, formula, page, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  cards,
+  chips,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  machine,
+  page,
+  parts,
+  ruler,
+  steps,
+  talk,
+  teach,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 const letters = 'A|B|C|D|E'
 const turn = (deg: number, r = 1) => rotate(r, 0, (deg * Math.PI) / 180)
@@ -32,9 +52,30 @@ It is hopeless for working out who did what to whom. A language model needs to k
         `This matters more than it may seem. The attention step you will meet in the next unit compares every word with every other word, and those comparisons don't include *where* a word is. Shuffle the earlier words and each one gets the same score as before.
 
 So position has to be added on purpose. This unit covers the main ways of doing it.`,
+        guess(
+          'Without positions, how would attention score "dog" in "the dog bit the man"?',
+          'Higher than in "the man bit the dog"=It has no way to know which one came first.|*The same in both=Right. The words match, so the scores do too.|It couldn\'t score it=Scores work fine. They just don\'t say where.',
+        ),
+      ),
+      page(
+        'Where a bag is good enough',
+        `Don't throw the bag away just yet. A filter that sorts mail into *invoices* and *newsletters* barely needs word order. The words themselves give it away.
+
+Bags are also tiny and quick, and it's easy to see why they chose what they chose. A good habit is to try the simple method first. If it already gets 97 out of 100 right, you know how much a language model has to add to be worth it.`,
+        waffle('Sorted correctly:97|Wrong pile:3'),
       ),
     ],
-    [],
+    [
+      page(
+        'What we want from a position',
+        `Before looking at solutions, write the wish list. Each place in the text should look different from the others. Places close together should look similar. And it would be nice if text longer than anything seen in training didn't break it.
+
+The three methods in this unit each do well on some of these and less well on others. Keep the list in mind as you meet them.`,
+        cards(
+          'Different=Position 3 and position 7 must not look the same.|Smooth=Position 3 should resemble position 4 more than position 90.|Open-ended=Position 10,000 should still mean something.',
+        ),
+      ),
+    ],
     [
       'A sum throws order away, so sentences with the same words become identical.',
       'Two sentences can share an average and still mean opposite things.',
@@ -87,6 +128,25 @@ Adding has a practical bonus as well. The vector stays the same width, so nothin
 
 That limit is a good reason to look for something smoother: a rule that gives *any* position a sensible vector, including positions the model has rarely seen.`,
         ribbon('Rows in the table', '1022|1023|1024|?', 'Nothing was learned past the end', [3]),
+        walk(
+          'Position 1,022=Seen in many training texts. The row is well tuned.|Position 1,024=The last row. Few texts were this long, so it got less practice.|Position 1,025=There is no row. The program stops with an error, or uses random numbers.',
+        ),
+      ),
+      page(
+        'Tags that turn out similar',
+        `Nothing tells the table that seat 5 is next to seat 6. Each row starts out random and is trained on its own.
+
+Look at a trained one, though, and neighbors resemble each other. Texts can start with an extra word or lose one, so the job of seat 5 and the job of seat 6 are nearly the same. The table discovered the order of the seats from the text alone.`,
+        heat(
+          '5|6|50',
+          '5|6|50',
+          [
+            [1, 0.9, 0.1],
+            [0.9, 1, 0.1],
+            [0.1, 0.1, 1],
+          ],
+          'How alike the rows are. Example values.',
+        ),
       ),
     ],
     [],
@@ -127,9 +187,30 @@ Step along and watch two hands. The fast one makes a quarter turn each time, the
         `Because the hands follow a formula, position 5,000 is as easy to compute as position 5. No table, no last row.
 
 There is a catch. Being able to *compute* a vector does not mean that the model has learned what to do with it. A model trained on short texts can still lose its way in long ones, even though its position vectors look perfectly fine.`,
+        dial(
+          'Position',
+          [0, 12, 5],
+          (n) =>
+            `At position {}, the fast hand points at **${(n * 90) % 360}°**, the slow one at **${(n * 45) % 360}°** and a very slow one at **${Math.round(n * 4.5)}°**.`,
+        ),
+      ),
+      page(
+        'Why speeds spread so widely',
+        `The original recipe uses hands that range from a turn every six positions or so to one every sixty thousand. Each hand is slower than the last by the same factor.
+
+The fast hands separate neighbors: word 12 from word 13. The slow ones separate the beginning of a long document from its end. With only fast hands, position 12 and position 1,212 could look alike. With only slow ones, 12 and 13 would.`,
+        ruler('6:Fast hand|600:Middle|60000:Slow hand', 'positions', true),
       ),
     ],
-    [],
+    [
+      page(
+        'Three questions to ask a method',
+        `Position tables and clock hands both do the job, and both end up *added* to the word. That leaves a question open. Is adding the best thing to do with a position?
+
+The next lesson says no, or at least not always. It keeps the clock hands and changes what they are for: they stop being numbers you add and become an angle you turn by.`,
+        versus('Table: Learned; Has a last row', 'Clock hands: Computed; Never runs out'),
+      ),
+    ],
     [
       'A single fast hand gives the same reading again and again, so it cannot tell far-apart positions apart.',
       'Two positions that match on one hand usually differ on another.',
@@ -176,9 +257,31 @@ What does change is how well it lines up with others. Slide the turn and watch t
         `Recall that a dot product rises when a vector gets longer. If position changed the lengths, then words late in a text could score higher just for being late.
 
 Turning avoids that. The strength of a word's signal stays exactly as the model set it, and position only affects the angle. In practice, the numbers in a vector are paired up, and each pair turns at its own speed, like the clock hands you just saw.`,
+        choose('add|turn', [
+          'If you {} the position, the vector gets longer or shorter as a side effect, and so do its scores.',
+          'If you {} by the position, the length stays put. Only the direction says where the word stood.',
+        ]),
+      ),
+      page(
+        'Many small clocks in one vector',
+        `A real vector has far more than two numbers. RoPE splits it into pairs, and every pair becomes a little dial of its own.
+
+The first pairs spin quickly, so they notice whether two words are one or two places apart. The last pairs barely move, so they notice whether two words are in the same chapter. The comparison adds up the votes from all of them.`,
+        parts(
+          'grid',
+          'Pair 1=A large turn for every word. It tells neighbors apart.|Pair 2=A smaller turn. Good for distances within a sentence.|Pair 16=Slower again. It follows paragraphs.|Pair 32=Almost still. It only changes over thousands of words.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Only queries and keys turn',
+        `RoPE doesn't rotate everything. It turns the queries and the keys, the two vectors that decide *where to look*. The values, which hold the actual content, are left alone.
+
+It's a neat division of labor. Position helps to choose what to read, and it leaves no mark on what you take away from it.`,
+        machine('Query|Key', 'Turn by position', 'Score'),
+      ),
+    ],
     [
       'Rotation changes how well two vectors line up while leaving their lengths alone.',
       'A half turn flips the match from its best to its worst without stretching anything.',
@@ -227,9 +330,37 @@ That is why RoPE is described as giving [[relative position]]. The model turns e
         `This does not make a model indifferent to position. It still learns from texts of certain lengths, and gaps far larger than any it trained on can confuse it.
 
 People stretch models to longer texts by slowing the rotation down, so that new positions land on familiar angles, and then training a little more. You will see long contexts again in unit 13.`,
+        lines(
+          'Trained range:1 1 1 1 1|Beyond it:1 0.95 0.8 0.55 0.3',
+          'Gap between words',
+          'Reliability',
+        ),
+      ),
+      page(
+        'Test it on your own text',
+        `Copy a paragraph, put ten blank lines in front of it, and ask a model the same question about it. With relative positions, very little should change. Every word moved by the same amount, so every gap is what it was.
+
+Now move the *question* a hundred pages away from the paragraph. The gap has grown, and that's a real change. This kind of quick test tells you more about a model than its list of features.`,
+        guess(
+          'You add a title above an essay. What happens to the gaps between words inside the essay?',
+          'They all grow=Each word moved, but by the same amount as its neighbors.|*They stay the same=Yes. Both ends of every gap moved together.|The first ones shrink=Nothing moved closer to anything.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Slow the clocks, read further',
+        `Here's the trick for stretching a model to longer text. Suppose it trained on 4,000 positions and you want 16,000. Turn every hand four times more slowly, and position 16,000 lands on an angle that the model already knows.
+
+The price is that neighbors are now closer together on the dial, so fine detail gets blurry. A little extra training usually brings most of it back.`,
+        dial(
+          'Slow down by',
+          '1|2|*4|8',
+          (n) =>
+            `With {}× slower hands, position ${(4000 * n).toLocaleString('en-US')} points where position 4,000 used to. Neighbors sit **${fmt(100 / n)}%** as far apart.`,
+        ),
+      ),
+    ],
     [
       'Under rotation, the match between two words depends on the distance between them, not on where they are.',
       'Moving both words by the same amount turns both arrows equally, so their score survives.',
@@ -273,6 +404,40 @@ Then you ask it to write, there is no future to copy from, and it produces nonse
         versus(
           'Leaky mask, training: Loss near zero; Looks brilliant',
           'Leaky mask, writing: Nothing to copy; Falls apart',
+        ),
+        guess(
+          'Your new model reaches near-perfect training scores in an hour, then writes gibberish. What do you check first?',
+          "Whether it needs more data=More data won't help a model that has the answers in front of it.|*Whether it can see the future=Yes. A leak explains both the great score and the useless writing.|Whether the text is too easy=Possible, but gibberish points to something worse.",
+        ),
+      ),
+      page(
+        'Not every model covers its eyes',
+        `Hiding the future is a choice, and it's the right one if you want to write. If the job is to *understand* a finished text, such as deciding whether a review is positive, you may as well read the whole thing.
+
+Models of that kind drop the mask and look both ways. They are good at judging and poor at writing, because they've never practiced with the future hidden.`,
+        flip(
+          'Masked=Each word sees only what came before it. The model can write.',
+          "Open=Each word sees the whole sentence. The model understands well, and it can't write one word at a time.",
+          heat(
+            'A|B|C',
+            'A|B|C',
+            [
+              [1, null, null],
+              [1, 1, null],
+              [1, 1, 1],
+            ],
+            'A cross means hidden.',
+          ),
+          heat(
+            'A|B|C',
+            'A|B|C',
+            [
+              [1, 1, 1],
+              [1, 1, 1],
+              [1, 1, 1],
+            ],
+            'Nothing is hidden.',
+          ),
         ),
       ),
     ],
@@ -319,7 +484,20 @@ The saving is plain. The cost is that some words are simply out of sight.`,
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'The price of a narrow slot',
+        `Imagine reading a mystery novel through a slot three words wide. You'd follow each sentence and forget the butler by page two.
+
+A short window is fine for grammar, where most clues are close by. It's a poor fit for a name that was introduced ten pages ago. So designers rarely use short windows everywhere, and mix them with a few layers that can see the whole text.`,
+        dial(
+          'Words in the text',
+          '100|*1000|10000',
+          (n) =>
+            `For a text of {} words, a window of 3 needs about **${(3 * n).toLocaleString('en-US')}** comparisons. Looking back at everything needs about **${((n * n) / 2).toLocaleString('en-US')}**.`,
+        ),
+      ),
+    ],
     [
       page(
         'Out of sight, not out of reach',
@@ -365,6 +543,9 @@ Drag the slider and count how many layers it takes before I can hear anything at
         `Telephone has a well-known flaw, of course. By the time the message reaches the end of the line, it can be about something else entirely.
 
 The same goes for layers. The sums tell you that a clue *could* arrive, not that it will arrive in good shape. At each step it competes for space with everything else. That is why many designs mix in some layers that can look all the way back.`,
+        walk(
+          'Layer 1=C picks up a trace of A.|Layer 2=E reads C, and gets some of that trace along with everything else.|Layer 3=G reads E. A is now a trace of a trace.|Layer 4=I hears about A at last, faintly.',
+        ),
       ),
     ],
     [

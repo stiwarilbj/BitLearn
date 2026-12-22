@@ -1,6 +1,39 @@
-import { bars, budget, fmt, probs, ribbon, sample, softmax, swap, truncate, tune } from '../model.ts'
+import {
+  bars,
+  budget,
+  fmt,
+  pct,
+  probs,
+  ribbon,
+  sample,
+  softmax,
+  swap,
+  truncate,
+  tune,
+} from '../model.ts'
 import { match, place, rank, sort, spot } from '../../play/model.ts'
-import { box, formula, live, machine, map, page, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  box,
+  cards,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  lanes,
+  lines,
+  live,
+  machine,
+  map,
+  page,
+  race,
+  steps,
+  talk,
+  teach,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 const drinks = 'tea|juice|water|soda'
 const menu = [0.5, 0.3, 0.15, 0.05]
@@ -40,9 +73,35 @@ It saves a lot of memory in a small model. It also has a pleasant logic: the dir
           'Going in: Word to vector; Pick one row',
           'Coming out: Vector to words; Compare with all rows',
         ),
+        choose('Two tables|One shared table', [
+          'With {}, a model with 50,000 words and a width of 768 stores **77 million** numbers for reading and writing.',
+          "With {}, the same model stores **38 million**. The other half simply isn't needed.",
+        ]),
+      ),
+      page(
+        'Every word is compared, every time',
+        `This last step is more work than it looks. To write a single token, the model compares the final vector with the row of *every* word it knows, including thousands it would never consider.
+
+That's one large matrix multiplication per token. In small models with a big vocabulary it can be a sizable part of the whole bill.`,
+        dial(
+          'Words in the list',
+          '10000|*50000|200000',
+          (n) =>
+            `With {} words and a width of 1,000, one step of writing costs **${(n / 1000).toLocaleString('en-US')} million** multiplications here alone.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Peeking in early',
+        `Since the output table can read any vector of the right width, you can point it at a vector from the *middle* of the model. It tells you which word the model would choose if it had to stop there.
+
+Early on, the guesses are vague or silly. They get sharper from layer to layer, and you can watch the answer take shape. Researchers call this trick the logit lens.`,
+        walk(
+          'Layer 2=*The capital of France is* … the, a, not|Layer 12=… a, located, city|Layer 20=… city, Paris, London|Layer 32=… Paris',
+        ),
+      ),
+    ],
     [
       'A word’s score measures how well the final vector lines up with that word’s row.',
       'Moving the final vector changes every score at once, and at some point the winner changes.',
@@ -87,9 +146,33 @@ This makes scores easy to adjust. An app can add a small bonus to one word, or s
           '%',
           100,
         ),
+        guess(
+          'Tea is 7.4 times as likely as coffee. An app then bans the word "lemonade", which had 40%. What happens to the ratio?',
+          'Tea pulls further ahead=Both grow by the same factor, so neither gains on the other.|*It stays at 7.4 to 1=Right. The gap between tea and coffee never moved.|They end up equal=Only a change to one of their scores could do that.',
+        ),
+      ),
+      page(
+        'Nudging a score on purpose',
+        `Because the effect is so predictable, many services let you add a bonus to a word's score before the choice is made. Add 2 and its odds rise about sevenfold. Subtract 100 and it will never be seen again.
+
+People use this to ban a word, to force *yes* or *no*, or to discourage repeats. It's a blunt tool. Ban *cheap* and the model will simply reach for *inexpensive*.`,
+        dial(
+          'Bonus',
+          [-3, 3, 1],
+          (n) =>
+            `Adding {} multiplies the odds of that word by **${n < 0 ? Math.exp(n).toFixed(2) : fmt(Math.exp(n))}**.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Why scores and not shares',
+        `You might ask why the network doesn't produce shares directly. Shares come with a rule attached: they must be positive and add up to 1. A layer of plain multiplications can't promise that.
+
+Scores have no rules. The network can push any of them up or down freely, and softmax tidies up at the end. The messy part and the strict part each stay simple that way.`,
+        versus('Scores: Any number; Easy to nudge', 'Shares: Between 0 and 1; Must add up to 1'),
+      ),
+    ],
     [
       'The gap between two scores fixes their odds, and each extra point multiplies the odds by about 2.7.',
       'Odds grow by multiplying, so even a gap of 2 gives a clear favorite.',
@@ -128,8 +211,32 @@ Nothing about the model has changed. Temperature only divides the scores before 
 
 People often expect it to give exactly the same answer every time. It mostly does, though not always. Large systems split work differently from one run to the next, and tiny rounding differences can flip a near tie.`,
       ),
+      page(
+        'Which setting for which job?',
+        `There's no best temperature, only a fitting one. If you're pulling dates out of invoices, you want the same dull answer every time. If you want ten names for a bakery, dull is the enemy.
+
+A sensible way to choose is to run the same prompt twenty times at two or three settings and read what comes out. Your eyes will tell you quickly when it's too stiff or too wild.`,
+        choose('extracting data|chatting|brainstorming', [
+          'For {}, stay near **0**. Surprise has no value here.',
+          'For {}, something around **0.7** keeps it natural.',
+          'For {}, try **1** or a little higher, and throw away the odd ones.',
+        ]),
+      ),
     ],
-    [],
+    [
+      page(
+        "It doesn't make a model smarter",
+        `People sometimes lower the temperature to stop a model from making things up. It rarely helps the way they hope.
+
+If the model gives the wrong date a 60% chance, a low temperature picks the wrong date *every* time. You've removed the variety and kept the mistake. Temperature decides how boldly the model picks from its list. It can't fix the list.`,
+        flip(
+          'Temperature 1=The wrong year comes up 6 times out of 10.',
+          'Temperature 0=The wrong year comes up every time, very consistently.',
+          waffle('1912, wrong:60|1914, right:40'),
+          waffle('1912, wrong:100'),
+        ),
+      ),
+    ],
     [
       'Temperature changes the size of the gaps, never the order of the words.',
       'A higher temperature takes share from the leader and hands it to the rest.',
@@ -172,9 +279,35 @@ Notice where the chance comes in. The model gave you fixed shares. The luck belo
         `Computers make their "random" numbers from a starting number called a [[seed]]. Use the same seed with the same shares and you get the same darts, and therefore the same text.
 
 It is a handy thing to know when you are testing. If you change a prompt and the answer changes, you want to know whether your edit did it or whether the dart just landed somewhere else.`,
+        guess(
+          'You fix the seed and change one word in the prompt. The answer comes out different. What did it?',
+          "Luck=The darts were the same this time. Luck is off the table.|*Your edit=Right. With the same darts, only the shares can have changed, and your word changed them.|You can't tell=Without the fixed seed, you couldn't.",
+        ),
+      ),
+      page(
+        'Twenty draws are not many',
+        `Flip a coin ten times and you may well see seven heads. It says nothing about the coin. Samples from a model wobble in the same way.
+
+So one good answer doesn't prove that a prompt works, and one bad answer doesn't prove that it fails. If you want to know how often something goes wrong, draw many times and count.`,
+        dial(
+          'Draws',
+          '10|*100|1000',
+          (n) =>
+            `If a word has a true share of 30%, then {} draws will usually show between **${Math.round(30 - 200 * Math.sqrt(0.21 / n))}%** and **${Math.round(30 + 200 * Math.sqrt(0.21 / n))}%**.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'One dart per token',
+        `A reply of 300 tokens takes 300 darts. Each one slightly changes what comes next, because the chosen word joins the text and the shares are worked out again.
+
+That's why two replies often start the same and then drift apart completely. All it takes is one dart that landed on the other side of a line. From there on, they are different texts.`,
+        walk(
+          'Word 1=Both replies start with *The*.|Word 2=Still the same: *best*.|Word 3=One dart lands on *way*, the other on *time*.|Word 40=One explains a method, and the other talks about spring.',
+        ),
+      ),
+    ],
     [
       'Over many draws, each word turns up about as often as its share says it should.',
       'Each word owns a stretch as wide as its chance, and the dart’s position decides which one you get.',
@@ -218,7 +351,31 @@ Lower k and see the survivors grow. Note that dropping *soda* does not hand its 
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Choosing k',
+        `A k of 1 is just greedy decoding under another name. A k of 50,000 does nothing at all. Between them, 40 or 50 has been a popular middle for years, mostly because it worked well enough and nobody complained.
+
+The filter is rarely the thing you notice in good output. You notice it when it's missing.`,
+        race(
+          'k = 1:1|k = 40:40|No filter:50000',
+          'candidates',
+          'What each setting leaves in the running.',
+        ),
+      ),
+      page(
+        'A tail made of dust',
+        `It's hard to feel how much a crowd of tiny chances adds up to. Say the 200 sensible words share 97% between them, and the other 49,800 share the remaining 3%.
+
+None of those words has a real chance by itself. Together they win once in every 33 draws. In a reply of 300 tokens, that's about nine odd words, and one is enough to derail a sentence.`,
+        dial(
+          'Tokens in the reply',
+          '10|*100|300',
+          (n) =>
+            `With a 3% tail, a reply of {} tokens will contain at least one odd word **${pct(1 - 0.97 ** n)}** of the time.`,
+        ),
+      ),
+    ],
     [
       page(
         'The trouble with a fixed number',
@@ -274,9 +431,30 @@ A fixed top-k would treat both the same way. This is why top-p has become a comm
         `One detail trips people up. The word that takes you *past* the target is included. With shares of 50, 30, 15 and 5 and a target of 90%, two words give you only 80%, so *water* comes in as well, for a total of 95%.
 
 You usually set top-p together with temperature. Changing both at once makes it hard to tell which one did what, so adjust one at a time.`,
+        walk(
+          "Start with tea=50% covered. That's not 90 yet, so go on.|Add juice=80%. Still short.|Add water=95%. The line has been crossed, and water stays in.|Drop soda=Everything after the crossing is out. The three survivors are scaled up to 100%.",
+        ),
+      ),
+      page(
+        'Two filters at once',
+        `Many services offer temperature, top-k and top-p side by side. They're applied one after the other, so they can hide each other's effect.
+
+With k at 5 and p at 99%, the first filter does all the work and the second never gets a turn. If you change a setting and nothing happens, another one is probably stricter.`,
+        machine('All scores', 'Temperature|Top-k|Top-p', 'Survivors'),
       ),
     ],
-    [],
+    [
+      page(
+        'What the filters protect you from',
+        `Ask a model for a story with the filters off and it usually starts well. Then one strange word slips in. The model does its best to make sense of it, the next words get stranger, and within a paragraph the story is about a tax on lighthouses.
+
+Trimming the tail doesn't make a model wiser. It only stops that first strange word from getting in, which turns out to be most of the battle.`,
+        lanes(
+          'Text|Model',
+          '1>0 A sensible word|1>0 One strange word|0>1 Reads it back|1>0 Stranger still',
+        ),
+      ),
+    ],
     [
       'Top-p keeps adding words until the target is covered, and the word that crosses the line stays.',
       'A tiny change in the target can bring in a whole new word.',
@@ -313,9 +491,33 @@ Multiply along each path to compare the finished sentences.`,
         `[[Beam search]] hedges its bets. It keeps the best few partial sentences at every step, extends them all, and prunes back to the best few again. With two beams, it would have kept B alive long enough to win.
 
 It shines when there is roughly one right answer, as in translation. For open-ended writing it tends to be dull, because the single most likely sentence is usually the blandest one.`,
+        dial(
+          'Beams',
+          [1, 5, 2],
+          (n) =>
+            `Keeping {} ${n === 1 ? 'path' : 'paths'} means running the model on **${n}** ${n === 1 ? 'sentence' : 'sentences'} at every step.${n === 1 ? ' That is greedy decoding.' : ` That is about ${n} times the work.`}`,
+        ),
+      ),
+      page(
+        'The likeliest sentence is dull',
+        `Look for the single most likely reply to almost any message and you get something like *I don't know.* It fits everywhere, so it scores well everywhere.
+
+People don't write that way. We keep choosing words that are a little less expected than they could be, and that's where the interest comes from. A search for the highest score sands all of it off.`,
+        lines('People:3 7 2 8 4 9 3 6|Beam search:2 1 2 1 1 2 1 1', 'Words', 'Surprise'),
       ),
     ],
-    [],
+    [
+      page(
+        'Short answers cheat',
+        `There's one more trap. Every extra word multiplies the chance by something below 1, so longer sentences always score lower. Left alone, a search will favor the shortest answer it can get away with.
+
+The usual cure is to divide by the length, more or less, and compare the *average* per word. It's a patch, and it needs tuning. That's another reason beam search stays close to tasks like translation.`,
+        flip(
+          'Raw score="Yes." has a chance of 20%. A careful two-line answer has 0.001%. The short one wins.',
+          'Per word="Yes." averages 20% a word. The careful answer averages 62%. Now it wins.',
+        ),
+      ),
+    ],
     [
       'The path that starts worse can finish better, because the whole path is what gets multiplied.',
       'The lead changes only once the second step is counted, which is too late for a greedy choice.',
@@ -365,6 +567,19 @@ If you build on a model, check *why* it stopped. Most services report a reason. 
 
 Two habits help. Leave more room than you think you need, and check that the output is complete before you use it. The model can't warn you. From its side, it was simply never asked for the next token.`,
         box('> Give me the list as JSON.|["tea", "juice", "wat|# Stopped at the token limit'),
+        flip(
+          'Limit too low=`{"items": ["tea", "milk", "br` and then nothing. No program can read this.',
+          'Enough room=`{"items": ["tea", "milk", "bread"]}` followed by the end token.',
+        ),
+      ),
+      page(
+        'Read the reason it stopped',
+        `Services usually return a short label with each reply. It takes one line of code to check, and it saves hours of puzzling over answers that end in the middle of a
+
+Treat *length* as an error unless you expected it. Treat *stop* as normal. If you set your own stop sequence, pick something that can't turn up inside a good answer.`,
+        cards(
+          'Reason: stop=The model finished, or it met your stop sequence. All good.|Reason: length=The limit cut it off. Raise the limit, or ask for something shorter.',
+        ),
       ),
     ],
     [

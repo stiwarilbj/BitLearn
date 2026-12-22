@@ -1,5 +1,5 @@
 // One plain sentence per term. Keys are lower case.
-export const glossary: Record<string, string> = {
+export const terms: Record<string, string> = {
   'language model':
     'is a program that reads text and gives a chance to each piece of text that could come next.',
   token:

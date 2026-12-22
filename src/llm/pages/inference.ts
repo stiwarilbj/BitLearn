@@ -1,7 +1,23 @@
 import { bars, budget, fmt, heat, nums, ribbon, swap, tune } from '../model.ts'
 import { memory } from '../math.ts'
 import { build, match, place, rank, sort, spot } from '../../play/model.ts'
-import { formula, live, machine, page, talk, teach, versus } from '../../read/model.ts'
+import {
+  cards,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  live,
+  machine,
+  page,
+  parts,
+  race,
+  talk,
+  teach,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const inference = [
   teach(
@@ -49,9 +65,38 @@ Which one matters depends on the job. In a chat, the first word should come quic
           'Example figures in milliseconds',
           ' ms',
         ),
+        choose('chatting|summarizing overnight|autocompleting code', [
+          'For {}, watch the **first word**. A pause of two seconds feels long.',
+          'For {}, watch the **total**. Nobody is waiting for the first word.',
+          "For {}, watch **both**. A suggestion that arrives after you've typed the line is worthless.",
+        ]),
+      ),
+      page(
+        'Why the stream has a steady beat',
+        `Every step of the writing loop does roughly the same amount of work: read all the weights once, look at the notes, choose a token. So the tokens arrive like the ticks of a clock.
+
+A person reads around five tokens a second. Anything beyond ten feels quick enough in a chat. If a program is reading, faster is always better, and it's rarely fast enough.`,
+        race(
+          'You reading:200|Slow model:80|Fast model:15',
+          'ms per token',
+          'Typical figures. The slow model already writes faster than you read.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Where the time goes',
+        `Put numbers on it and you can predict how long a request will take. Reading 2,000 tokens at 5,000 per second takes 0.4 seconds. Writing 300 tokens at 50 per second takes 6 seconds.
+
+So the *answer* costs far more time than the question, although it's much shorter. If you want speed, ask for a shorter answer. Trimming the prompt won't help nearly as much.`,
+        dial(
+          'Tokens in the answer',
+          '50|*300|1000',
+          (n) =>
+            `Reading takes 0.4 seconds. Writing {} tokens takes **${n / 50}** ${n === 50 ? 'second' : 'seconds'}. Together that makes **${(n / 50 + 0.4).toFixed(1)}**.`,
+        ),
+      ),
+    ],
     [
       'Reading a prompt can be done in parallel because all of its tokens are known. Writing cannot.',
       'The first new token comes out of prefill, so later tokens need one decode pass each.',
@@ -93,9 +138,36 @@ Step through both modes. After eight tokens, the naive way has done 36 pieces of
 
 In long chats, fetching those notes from memory often takes longer than the arithmetic. The chip ends up waiting for data.`,
         versus('Saved: Making old keys and values', 'Still needed: Comparing with every old key'),
+        parts(
+          'row',
+          'Prepare=Make one new query, key and value. The cache keeps this small and constant.|Compare=Check the new query against every saved key. This grows with the text.|Collect=Fetch the values and mix them. This grows too.',
+        ),
+      ),
+      page(
+        'Why the notes never go stale',
+        `This trick only works because of a rule you already know. A token can't see the future. So its key and value depend on what came before it, and nothing that you add later can change them.
+
+In a model that looks both ways, every new word could change the notes of every earlier word. There would be nothing worth saving. The mask that seemed like a restriction turns out to be what makes writing affordable.`,
+        guess(
+          'Which model could NOT use a KV cache while its text grows?',
+          'One that looks only backward=This is the one that can. Old notes stay valid.|*One that looks both ways=Right. A new word at the end could change every note before it.|One with a sliding window=It can. It even gets to throw old notes away.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'What it saves over a whole reply',
+        `The gap looks small at eight tokens and becomes absurd over a real reply. Without the notes, the thousandth token means preparing a thousand keys again, all of them known already.
+
+Add it all up and you get about half a million preparations where a thousand would do. Practically every service uses this cache. The only question is how to find room for it.`,
+        dial(
+          'Tokens in the reply',
+          '8|100|*1000',
+          (n) =>
+            `For {} tokens: **${((n * (n + 1)) / 2).toLocaleString('en-US')}** preparations without the cache, **${n.toLocaleString('en-US')}** with it.`,
+        ),
+      ),
+    ],
     [
       'Without a cache, the work adds up like 1 + 2 + 3 and so on. With one, each token is prepared once.',
       'A cache cuts the keys and values computed per step to one, while all earlier keys are still read.',
@@ -146,9 +218,36 @@ The weights, by contrast, take up the same space all day. In a busy service, it 
 
 There is also a pleasant option. If a thousand chats begin with the same long instructions, they can share one copy of that part. This is called [[prefix caching]], and it is why repeated prompts are often cheaper.`,
         machine('Same instructions', 'One shared cache', 'chat 1|chat 2|chat 3'),
+        cards(
+          "Make people wait=Simple and fair. Nobody's chat breaks, but the queue grows.|Move a sleeping chat=Its notes go to slower memory and come back when needed.|Drop and redo=Frees space at once. If the person returns, the prompt is read again.|Share the beginning=The best kind of saving. Everyone with the same instructions uses the same notes.",
+        ),
+      ),
+      page(
+        'Work it out for a real model',
+        `Take a model with 32 layers and a width of 4,096, storing 2 bytes per number. One token needs 2 × 32 × 4,096 × 2 bytes. That's half a megabyte. For *one* token.
+
+A chat of 8,000 tokens then takes 4 GB, which is as much as all the weights of a small model rounded to 4 bits. Now imagine a hundred people chatting at once.`,
+        dial(
+          'People chatting',
+          '1|10|*100',
+          (n) =>
+            `With {} ${n === 1 ? 'chat' : 'chats'} of 8,000 tokens each, the caches take **${4 * n} GB**.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'The conversation is the cost',
+        `This is why a long chat gets more expensive with every message, even if you only add *thanks*. The whole history is still there, and its notes take up memory for as long as the chat is active.
+
+Starting a new chat for a new topic is good for more than tidiness. It's faster and cheaper, and the model has less old material to trip over.`,
+        bars(
+          'Message 1|Message 5|Message 20',
+          [0.3, 2, 9],
+          'Thousands of tokens carried along. Example values.',
+        ),
+      ),
+    ],
     [
       'Cache memory depends on the total number of live tokens, however they are divided among chats.',
       'The memory per token is fixed by the design, so a limit on memory is a limit on length.',
@@ -200,9 +299,37 @@ Most recent models choose something in between. The queries are never cut, so th
         `You can't take a finished model and simply tell its heads to share. They were trained with their own notes, and mixing them up would be like swapping the labels in a filing cabinet. The sharing has to be part of the design, or be followed by more training.
 
 Keep this apart from the tricks that come later in this unit, some of which you *can* apply to a model that is already done.`,
+        guess(
+          'You download a finished model with 32 key heads. Can you set it to 8 to save memory?',
+          "Yes, it is just a setting=The numbers would no longer fit together, and the output would be nonsense.|*Not without more training=Right. The heads would have to learn to share their notes.|Yes, but only for short texts=The length doesn't matter here. The heads never learned to share.",
+        ),
+      ),
+      page(
+        'Why sharing hurts so little',
+        `You'd expect a loss from cutting the notes to a quarter, and tests show surprisingly little of it. The heads were storing many similar things anyway.
+
+Think of eight people taking notes in the same meeting. Two good notebooks between them would cover nearly everything. What they each need is the freedom to ask their own questions afterward.`,
+        bars(
+          '8 notebooks|4|2|1',
+          [100, 99.6, 99.1, 97.4],
+          'Quality compared with no sharing. Example values.',
+          '%',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'What the savings buy',
+        `A cache that is four times smaller can be spent in several ways. You could serve four times as many people, or let each chat be four times longer. Or the chip spends less time fetching notes, and everyone's words come faster.
+
+Which one you pick is a business decision. The trick itself doesn't care.`,
+        choose('More people|Longer chats|Faster words', [
+          '{}: 40 chats at once in place of 10, each as long as before.',
+          '{}: the same 10 chats, now with 32,000 tokens in place of 8,000.',
+          '{}: the same 10 chats, and a quarter of the notes to fetch for every token.',
+        ]),
+      ),
+    ],
     [
       'The cache shrinks in proportion to the number of key and value heads, whatever the number of query heads.',
       'Sharing notes cuts the cache while all eight heads go on asking their own questions.',
@@ -263,9 +390,34 @@ Compare the two. The chip works through the same number of steps, but far more o
         `A larger batch gets more done per second in total, but each person's words arrive a little more slowly, because the chip is shared among more of them. It is a trade between the crowd and the individual.
 
 There is another wrinkle. When someone sends a huge prompt, reading it can hold up everybody else's stream. Good servers read such prompts in slices, between the writing steps.`,
+        dial('Replies in the batch', '1|8|*32|64', (n) => {
+          const each = Math.round(60 / (1 + n / 40))
+          return `With {} at a time, this chip gives each person **${each}** tokens per second and produces **${(each * n).toLocaleString('en-US')}** in total.`
+        }),
+      ),
+      page(
+        'Why batches exist at all',
+        `To write one token, the chip has to drag all of its weights out of memory. That's the slow part. Once they're there, using them for one person or for thirty makes little difference.
+
+It's like a bus. The trip costs almost the same whether it carries one passenger or thirty, so you'd rather not drive it empty.`,
+        race(
+          'One person:20|Thirty people:26',
+          'ms per step',
+          'Example times. The second step serves thirty times as many people.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'One step at a time',
+        `Follow the same three seats through a few steps and you'll see the difference. Nobody is thrown out and nobody waits for a stranger to finish.
+
+The scheduler only has to answer one small question after every step: *who's done, and who's next?*`,
+        walk(
+          "Step 1=A, B and C each get a token.|Step 2=B is done. Its seat is free.|Step 3=D sits down in B's seat. A and C never noticed.|Step 4=C is done, and E takes over. The chip has been full the whole time.",
+        ),
+      ),
+    ],
     [
       'In a fixed batch, a finished reply leaves its slot idle until the longest one is done.',
       'Admitting new work after every step keeps the slots full.',
@@ -314,9 +466,34 @@ A single error is tiny. What matters is how billions of them add up. The surpris
 
 So better methods use separate scales for small groups of weights, or treat the giants separately. That is most of what sets one quantization method apart from another.`,
         bars('A typical weight|An outlier', [0.1, 6], 'One scale has to cover both'),
+        flip(
+          'One scale for all=An outlier at 6 stretches the ruler. With 16 marks, each step is 0.8 wide, and a weight of 0.1 becomes 0.',
+          'Small groups=The outlier only spoils its own group. Everyone else gets steps of 0.01.',
+        ),
+      ),
+      page(
+        'Counting the marks',
+        `The number of bits decides how many marks fit on the ruler. Each extra bit doubles them.
+
+At 16 bits the marks are so close that nobody notices the rounding. At 4 bits there are only sixteen marks for all weights in a group, and it's a small miracle that it works at all. At 2 bits there are four, and by then most models start to stumble.`,
+        dial(
+          'Bits per weight',
+          '2|*4|8|16',
+          (n) => `With {} bits you get **${(2 ** n).toLocaleString('en-US')}** marks to round to.`,
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Test it on your own task',
+        `Averages can hide what rounding does. A model may lose half a percent on a general test and still become noticeably worse at one thing, often long calculations or rare languages.
+
+So take twenty examples from your own work, run them on the full and the rounded model, and compare the answers side by side. It takes half an hour, and then you know.`,
+        cards(
+          'Usually fine at 4 bits=Chat, summaries, rewriting, simple questions.|Check carefully=Math with many steps, code, rare languages, and anything with long numbers.',
+        ),
+      ),
+    ],
     [
       'The rounding error depends on how far the value lies from the nearest step, and wide steps can miss by a lot.',
       'Finer steps allow a closer match, at the cost of more digits per weight.',
@@ -360,9 +537,36 @@ Here 3 GB is set aside out of 8. Try each precision and see which one fits. A mo
 
 So halving the bits can almost double the speed, as well as halving the space. For running a model at home, memory speed is usually the number to look at.`,
         formula('40 GB/s:memory speed|÷|4 GB:weights|=|10:tokens per second, at most'),
+        choose('16 bits|8 bits|4 bits', [
+          'At {}, 8 billion weights take 16 GB. A memory of 40 GB per second allows **2.5** tokens per second.',
+          'At {}, they take 8 GB, and the limit is **5** tokens per second.',
+          'At {}, they take 4 GB, and the limit is **10** tokens per second.',
+        ]),
+      ),
+      page(
+        'Read the name on the label',
+        `Files for home use carry all of this in their names. *8B* means 8 billion weights. *Q4* means about 4 bits each. *Instruct* means it has been trained to follow requests.
+
+So before you click download, you can do the sum in your head: 8 times 4 divided by 8 is 4 GB, plus something for the cache. If your computer has 8 GB in total, that's tight. With 16 it's comfortable.`,
+        parts(
+          'row',
+          'model-8B=8 billion weights.|Instruct=Trained to answer, not only to continue text.|Q4=About 4 bits per weight.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Not every bit is equal',
+        `Two files can both say 4 bits and still differ in quality. One may round everything the same way. Another keeps the most sensitive layers at 8 bits and pays for it with a slightly larger file.
+
+If you have a choice, compare file sizes. The slightly bigger one of the two has usually spent its extra bits where they help the most.`,
+        bars(
+          'Plain 4-bit|Mixed 4-bit|8-bit',
+          [4, 4.7, 8],
+          'File size in GB for 8 billion weights. Example values.',
+        ),
+      ),
+    ],
     [
       'The size of a model is its number of weights times the bits for each, divided by eight.',
       'The largest precision that fits is limited by what else has to share the memory.',
@@ -417,6 +621,21 @@ That is why offering very long contexts to everyone is so expensive. It isn't th
             [2, 4],
           ],
           'Relative cache memory',
+        ),
+        dial(
+          'Length limit, in thousands of tokens',
+          '4|*8|32|128',
+          (n) =>
+            `If 20 people may each use {} thousand tokens, you must be ready for **${(20 * n * 0.5).toLocaleString('en-US')} GB** of caches.`,
+        ),
+      ),
+      page(
+        'What to do when you guessed wrong',
+        `Say you let in one request too many, and the memory fills up halfway through. You can't just stop someone in the middle of a word.
+
+The usual way out is to pause the request that arrived last. Its notes are thrown away or moved, and it continues once there's room. The person sees a longer pause and nothing worse. It's a bit unfair, and much better than a crash.`,
+        walk(
+          'Full=Memory is at 100%, and five replies want to grow.|Pick one=The newest request is paused. It has the least to lose.|Free=Its notes are dropped, and the other four carry on.|Resume=When somebody finishes, the paused request reads its text again and goes on.',
         ),
       ),
     ],

@@ -1,0 +1,509 @@
+import type { CSSProperties } from 'react'
+import { Drawing, Lines, ink, paint, wrap } from './Art'
+import type { Send, Twig } from './model'
+
+const Arrowhead = ({ x, y, turn, fill }: { x: number; y: number; turn: number; fill: string }) => (
+  <path d="M-13 -8L2 0L-13 8Z" fill={fill} transform={`translate(${x} ${y}) rotate(${turn})`} />
+)
+const angle = (x: number, y: number, u: number, v: number) => (Math.atan2(v - y, u - x) * 180) / Math.PI
+const order = (i: number) => ({ '--i': i }) as CSSProperties
+
+// Curves over time or size, scaled to the largest value.
+export function Chart({
+  series,
+  x,
+  y,
+}: {
+  series: { name: string; v: number[] }[]
+  x: string
+  y: string
+}) {
+  const all = series.flatMap((s) => s.v)
+  const key = series.length > 1
+  const edge = key ? 356 : 372
+  const top = Math.max(...all),
+    low = Math.min(0, ...all)
+  const at = (v: number[], i: number) => [
+    64 + (i / (v.length - 1)) * edge,
+    208 - ((v[i] - low) / (top - low || 1)) * 178,
+  ]
+  // Keep the labels at the right edge from covering each other.
+  const names = series.map((s) => wrap(s.name))
+  const ends = series.map((s, i) => ({ i, y: at(s.v, s.v.length - 1)[1] + 6 })).sort((a, b) => a.y - b.y)
+  ends.forEach((e, i) => {
+    if (i) e.y = Math.max(e.y, ends[i - 1].y + 22 * names[ends[i - 1].i].length + 3)
+  })
+  const last = ends[ends.length - 1]
+  const over = last ? Math.max(0, last.y + 22 * names[last.i].length - 236) : 0
+  return (
+    <Drawing
+      box="0 0 580 258"
+      label={y + ' against ' + x + '. ' + series.map((s) => s.name + ': ' + s.v.join(', ')).join('. ')}
+    >
+      {[0, 1, 2, 3].map((i) => (
+        <path key={i} d={`M64 ${30 + i * 59.3}H436`} stroke="var(--grid)" strokeWidth="2" />
+      ))}
+      <path d="M64 24V208H444" fill="none" stroke="var(--ink)" strokeWidth="3" />
+      {series.map((s, i) => (
+        <g key={s.name}>
+          <polyline
+            className="rd-draw"
+            pathLength="1"
+            points={s.v.map((_, k) => at(s.v, k).join(',')).join(' ')}
+            fill="none"
+            stroke="var(--ink)"
+            strokeWidth="9"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <polyline
+            className="rd-draw"
+            pathLength="1"
+            points={s.v.map((_, k) => at(s.v, k).join(',')).join(' ')}
+            fill="none"
+            stroke={paint(i + 1)}
+            strokeWidth="5"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+      {ends.map((e) =>
+        names[e.i].map((s, k) => (
+          <g key={e.i + s}>
+            {key && !k && (
+              <circle
+                cx="437"
+                cy={e.y - over - 6}
+                r="6"
+                fill={paint(e.i + 1)}
+                stroke={ink}
+                strokeWidth="2.5"
+              />
+            )}
+            <text x="450" y={e.y - over + 22 * k} className="plain">
+              {s}
+            </text>
+          </g>
+        )),
+      )}
+      <text x="250" y="244" textAnchor="middle" className="plain">
+        {x}
+      </text>
+      <text transform="translate(36 118) rotate(-90)" textAnchor="middle" className="plain">
+        {y}
+      </text>
+    </Drawing>
+  )
+}
+
+export function Lanes({ names, sends }: { names: string[]; sends: Send[] }) {
+  const gap = 560 / names.length
+  const X = (i: number) => gap * (i + 0.5)
+  const row = 50,
+    height = 62 + sends.length * row + 8
+  return (
+    <Drawing
+      box={`0 0 560 ${height}`}
+      label={sends
+        .map((s) =>
+          s.to === undefined
+            ? names[s.from] + ': ' + s.text
+            : names[s.from] + ' to ' + names[s.to] + (s.lost ? ', lost: ' : ': ') + s.text,
+        )
+        .join('. ')}
+    >
+      {names.map((n, i) => (
+        <g key={i}>
+          <path
+            d={`M${X(i)} 44V${height}`}
+            stroke="var(--line)"
+            strokeWidth="5"
+            strokeDasharray="2 9"
+            strokeLinecap="round"
+          />
+          <rect
+            x={X(i) - Math.min(gap - 10, n.length * 12 + 34) / 2}
+            y="4"
+            width={Math.min(gap - 10, n.length * 12 + 34)}
+            height="42"
+            rx="12"
+            fill={paint(i)}
+            stroke={ink}
+            strokeWidth="3"
+          />
+          <text x={X(i)} y="32" textAnchor="middle">
+            {n}
+          </text>
+        </g>
+      ))}
+      {sends.map((s, i) => {
+        const y = 74 + i * row,
+          a = X(s.from)
+        if (s.to === undefined) {
+          const w = Math.max(60, s.text.length * 10.4 + 24)
+          const x = Math.min(556 - w / 2, Math.max(4 + w / 2, a))
+          return (
+            <g key={i} className="rd-pop" style={order(i)}>
+              <rect
+                x={x - w / 2}
+                y={y - 9}
+                width={w}
+                height="36"
+                rx="9"
+                fill="var(--bg)"
+                stroke="var(--ink)"
+                strokeWidth="2.5"
+              />
+              <text x={x} y={y + 16} textAnchor="middle" className="plain">
+                {s.text}
+              </text>
+            </g>
+          )
+        }
+        const b = X(s.to),
+          way = Math.sign(b - a),
+          end = s.lost ? a + (b - a) * 0.62 : b - way * 6
+        return (
+          <g key={i} className="rd-pop" style={order(i)}>
+            <path
+              d={`M${a + way * 5} ${y + 18}H${end - way * 6}`}
+              stroke="var(--ink)"
+              strokeWidth="4"
+              strokeDasharray={s.lost ? '9 7' : undefined}
+            />
+            {s.lost ? (
+              <path
+                d={`M${end - 8} ${y + 10}l16 16m0 -16l-16 16`}
+                stroke="#e4473f"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+            ) : (
+              <Arrowhead x={end} y={y + 18} turn={way > 0 ? 0 : 180} fill="var(--ink)" />
+            )}
+            <text
+              x={(a + b) / 2}
+              y={y + 7}
+              textAnchor="middle"
+              className="plain"
+              paintOrder="stroke"
+              stroke="var(--bg)"
+              strokeWidth="6"
+            >
+              {s.text}
+            </text>
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
+export const Code = ({ lines, hot, caption }: { lines: string[]; hot: number[]; caption: string }) => (
+  <figure className="rd-code">
+    <ol>
+      {lines.map((l, i) => (
+        <li key={i} className={hot.includes(i) ? 'hot' : ''}>
+          <code>{l || ' '}</code>
+        </li>
+      ))}
+    </ol>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+)
+
+export function Waffle({ groups }: { groups: string[][] }) {
+  const cells = groups.flatMap(([, n], i) => Array<number>(+n).fill(i))
+  return (
+    <div className="rd-waffle">
+      <div aria-hidden style={{ '--cols': cells.length > 50 ? 20 : 10 } as CSSProperties}>
+        {cells.map((g, i) => (
+          <i key={i} className="rd-pop" style={{ background: paint(g), ...order(i / 12) }} />
+        ))}
+      </div>
+      <p>
+        {groups.map(([name, n], i) => (
+          <span key={name}>
+            <i style={{ background: paint(i) }} />
+            {name} <b>{n}</b>
+          </span>
+        ))}
+      </p>
+    </div>
+  )
+}
+
+type Placed = { t: Twig; x: number; y: number; kids: Placed[] }
+export function Branch({ root }: { root: Twig }) {
+  const measure = (t: Twig): number =>
+    Math.max(
+      Math.max(...wrap(t.name, 11).map((r) => r.length)) * 11 + 38,
+      t.kids.reduce((s, k) => s + measure(k), 0),
+    )
+  const depth = (t: Twig): number => 1 + Math.max(0, ...t.kids.map(depth))
+  const total = measure(root)
+  const width = Math.max(460, total)
+  const place = (t: Twig, left: number, room: number, level: number): Placed => {
+    const need = t.kids.reduce((s, k) => s + measure(k), 0)
+    let x = left + (room - need) / 2
+    const kids = t.kids.map((k) => {
+      const w = measure(k)
+      x += w
+      return place(k, x - w, w, level + 1)
+    })
+    const middle = kids.length ? (kids[0].x + kids[kids.length - 1].x) / 2 : left + room / 2
+    return { t, x: middle, y: 34 + level * 92, kids }
+  }
+  const tree = place(root, (width - total) / 2, total, 0)
+  const speak = (t: Twig): string =>
+    t.name + (t.kids.length ? ' leads to ' + t.kids.map((k) => k.name).join(' and ') + '. ' : '. ')
+  const all: Placed[] = []
+  const collect = (p: Placed) => {
+    all.push(p)
+    p.kids.forEach(collect)
+  }
+  collect(tree)
+  return (
+    <Drawing
+      box={`0 0 ${width} ${depth(root) * 92 - 22}`}
+      label={all
+        .filter((p) => p.kids.length)
+        .map((p) => speak(p.t))
+        .join('')}
+    >
+      {all.flatMap((p) =>
+        p.kids.map((k, i) => (
+          <g key={p.x + '-' + p.y + '-' + i}>
+            <path
+              d={`M${p.x} ${p.y + 20}C${p.x} ${p.y + 56},${k.x} ${k.y - 56},${k.x} ${k.y - 24}`}
+              fill="none"
+              stroke="var(--ink)"
+              strokeWidth="3.5"
+            />
+            {k.t.edge && (
+              <text
+                x={(p.x + k.x) / 2 + (k.x < p.x ? -14 : 14)}
+                y={(p.y + k.y) / 2 + 5}
+                textAnchor={k.x < p.x ? 'end' : 'start'}
+                className="plain"
+                paintOrder="stroke"
+                stroke="var(--bg)"
+                strokeWidth="6"
+              >
+                {k.t.edge}
+              </text>
+            )}
+          </g>
+        )),
+      )}
+      {all.map((p, i) => {
+        const rows = wrap(p.t.name, 11)
+        const w = Math.max(...rows.map((r) => r.length)) * 11 + 26,
+          h = rows.length * 21 + 18
+        return (
+          <g key={i} className="rd-pop" style={order(i)}>
+            <rect
+              x={p.x - w / 2}
+              y={p.y - h / 2}
+              width={w}
+              height={h}
+              rx="11"
+              fill={paint(Math.round((p.y - 34) / 92))}
+              stroke={ink}
+              strokeWidth="3"
+            />
+            <Lines x={p.x} y={p.y} s={p.t.name} limit={11} />
+          </g>
+        )
+      })}
+    </Drawing>
+  )
+}
+
+export function Ruler({ marks, unit, log }: { marks: string[][]; unit: string; log: boolean }) {
+  const f = (n: number) => (log ? Math.log10(n) : n)
+  const v = marks.map((m) => f(+m[0]))
+  const low = Math.min(...v),
+    span = Math.max(...v) - low || 1
+  const spots = marks.map((m, i) => ({ m, i, x: 70 + ((v[i] - low) / span) * 440 }))
+  return (
+    <Drawing
+      box="0 0 580 196"
+      label={marks.map(([n, name]) => name + ' at ' + n + (unit ? ' ' + unit : '')).join(', ')}
+    >
+      <path d="M40 98H540" stroke="var(--ink)" strokeWidth="5" strokeLinecap="round" />
+      {Array.from({ length: 21 }, (_, i) => (
+        <path key={i} d={`M${70 + i * 22} 98v${i % 5 ? 7 : 12}`} stroke="var(--ink)" strokeWidth="2.5" />
+      ))}
+      {spots
+        .sort((a, b) => a.x - b.x)
+        .map(({ m: [n, name], i, x }, k) => {
+          const up = k % 2 === 0
+          const size = (+n).toLocaleString('en-US') + ' ' + unit
+          const half = Math.max(name.length, size.length) * 5.4
+          const mid = Math.min(576 - half, Math.max(4 + half, x))
+          return (
+            <g key={i} className="rd-pop" style={order(k)}>
+              <path d={`M${x} 98V${up ? 64 : 132}`} stroke="var(--ink)" strokeWidth="3" />
+              <circle cx={x} cy="98" r="11" fill={paint(i)} stroke={ink} strokeWidth="3" />
+              <text x={mid} y={up ? 30 : 154} textAnchor="middle" className="plain">
+                {name}
+              </text>
+              <text x={mid} y={up ? 54 : 178} textAnchor="middle" className="plain soft">
+                {size}
+              </text>
+            </g>
+          )
+        })}
+    </Drawing>
+  )
+}
+
+export function Strip({ cells, hot, under }: { cells: string[]; hot: number[]; under: string[] }) {
+  const names = [...new Set(cells.filter((c) => c !== '-'))]
+  return (
+    <div className="rd-strip">
+      {cells.map((c, i) => (
+        <span key={i} className={(c === '-' ? 'free ' : '') + (hot.includes(i) ? 'hot' : '')}>
+          <b style={c === '-' ? undefined : { background: paint(names.indexOf(c)) }}>
+            {c === '-' ? '' : c}
+          </b>
+          {under[i] && <small>{under[i]}</small>}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+export function Venn({
+  left,
+  both,
+  right,
+  lit,
+}: {
+  left: string
+  both: string
+  right: string
+  lit: string
+}) {
+  const a = 'M280 40A100 100 0 1 0 280 200A124 124 0 0 1 280 40Z',
+    b = 'M280 40A100 100 0 1 1 280 200A124 124 0 0 0 280 40Z',
+    c = 'M280 40A124 124 0 0 1 280 200A124 124 0 0 1 280 40Z'
+  const part = (d: string, key: string, i: number) => (
+    <path
+      d={d}
+      fill={lit.includes(key) ? paint(i) : 'var(--shade)'}
+      stroke="var(--ink)"
+      strokeWidth="3.5"
+      strokeLinejoin="round"
+    />
+  )
+  const label = (x: number, s: string, key: string, limit: number) => {
+    const rows = wrap(s, limit)
+    return (
+      <text
+        x={x}
+        y={128 - (rows.length - 1) * 11}
+        textAnchor="middle"
+        className={lit.includes(key) ? '' : 'plain'}
+      >
+        {rows.map((r, i) => (
+          <tspan key={i} x={x} dy={i ? 22 : 0}>
+            {r}
+          </tspan>
+        ))}
+      </text>
+    )
+  }
+  return (
+    <Drawing box="10 6 540 230" label={`Two overlapping groups: ${left}, ${both} and ${right}`}>
+      {part(a, 'l', 1)}
+      {part(b, 'r', 3)}
+      {part(c, 'b', 0)}
+      {label(158, left, 'l', 11)}
+      {label(280, both, 'b', 7)}
+      {label(402, right, 'r', 11)}
+    </Drawing>
+  )
+}
+
+// Circles, triangles, squares and an outlined question mark for a new point.
+export function Cloud({
+  dots,
+  lines,
+  x,
+  y,
+}: {
+  dots: string[][]
+  lines: number[][]
+  x: string
+  y: string
+}) {
+  const X = (n: number) => 62 + n * 44,
+    Y = (n: number) => 226 - n * 21
+  const kinds = [...new Set(dots.map((d) => d[2] ?? 'a').filter((k) => k !== '?'))].sort()
+  return (
+    <Drawing
+      box="0 0 560 266"
+      label={`${dots.length} points, ${x || 'left to right'} against ${y || 'bottom to top'}`}
+    >
+      <rect x="54" y="8" width="452" height="226" rx="14" fill="var(--shade)" />
+      {[2, 4, 6, 8].map((n) => (
+        <path
+          key={n}
+          d={`M${X(n)} 8v226M54 ${Y(n)}h452`}
+          stroke="var(--grid)"
+          strokeWidth="2"
+          fill="none"
+        />
+      ))}
+      {lines.map(([a, b, c, d], i) => (
+        <path
+          key={i}
+          className="rd-draw"
+          pathLength="1"
+          d={`M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}`}
+          stroke={i ? '#e4473f' : 'var(--accent)'}
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+      ))}
+      {dots.map(([a, b, k = 'a', name], i) => {
+        const u = X(+a),
+          v = Y(+b),
+          n = kinds.indexOf(k)
+        const look = { fill: paint(n + 1), stroke: ink, strokeWidth: 3 }
+        return (
+          <g key={i} className="rd-pop" style={order(i / 2)}>
+            {k === '?' ? (
+              <>
+                <circle cx={u} cy={v} r="15" fill="var(--bg)" stroke="var(--ink)" strokeWidth="3" />
+                <text x={u} y={v + 7} textAnchor="middle" className="plain">
+                  ?
+                </text>
+              </>
+            ) : n === 0 ? (
+              <circle cx={u} cy={v} r="10" {...look} />
+            ) : n === 1 ? (
+              <path d={`M${u} ${v - 12}l12 21h-24Z`} strokeLinejoin="round" {...look} fill={paint(3)} />
+            ) : (
+              <rect x={u - 9} y={v - 9} width="18" height="18" rx="3" {...look} fill={paint(2)} />
+            )}
+            {name && (
+              <text x={u} y={v - 17} textAnchor="middle" className="plain">
+                {name.replaceAll('_', ' ')}
+              </text>
+            )}
+          </g>
+        )
+      })}
+      <text x="280" y="259" textAnchor="middle" className="plain">
+        {x}
+      </text>
+      <text transform="translate(38 120) rotate(-90)" textAnchor="middle" className="plain">
+        {y}
+      </text>
+    </Drawing>
+  )
+}

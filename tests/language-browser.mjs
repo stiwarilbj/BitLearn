@@ -1,7 +1,7 @@
 import { answerFirst, launch, missFirst, pages, pictured, read, solve } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { language as course } from '../src/courses.ts'
-import { taught } from '../src/llm/pages/index.ts'
+import { taught } from './lessons.mjs'
 import { labMenu } from '../src/llm/course.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await launch()

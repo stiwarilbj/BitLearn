@@ -11,7 +11,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Machine Learning | 88 | Not yet | 56 |
 | Distributed Systems | 96 | Not yet | 57 |
 | DSA to Pass Interviews | 88 | Not yet | 55 |
-| Large Language Models | 128 | **Done**, 407 pages, 61% of screens | 109 |
+| Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 109 |
 | Operating Systems | 144 | Not yet | 86 |
 | Computer Architecture | 160 | Not yet | 100 |
 | CS Concepts for Technical Interviews | 112 | Not yet | 70 |
@@ -20,7 +20,7 @@ Where the project stands and what changed, updated with every change. For the de
 
 ## Still to do
 
-- [ ] Write explanation pages for the other six courses, aiming for 50 to 70% of each
+- [ ] Write explanation pages for the other six courses, aiming for 70% of each, with interactive parts in about half of the pages
 - [ ] Check the Large Language Models text against the research papers listed in the README
 - [ ] Test in Safari and on a real phone
 
@@ -30,6 +30,7 @@ Newest first.
 
 ### 2026-12-22
 
+- **Large Language Models, reworked.** Added 221 pages, so 71% of the course explains. About half of all pages now have an interactive part between the paragraphs, and every question has a short text above it. [Details](changes/2026-12-22-mixed-lessons.md)
 - **Progress tracker.** Added this file. [Details](changes/2026-12-22-progress-tracker.md)
 - **Change log.** Started a file for every change, and merged all the work so far into `main`, which published the live site.
 - **Large Language Models.** Wrote 407 explanation pages with pictures and live figures, tied each question to the text and added a glossary of 145 terms. [Details](changes/2026-12-22-language-model-explanations.md)

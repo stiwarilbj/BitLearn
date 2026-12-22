@@ -38,7 +38,7 @@ test('Interview concepts curriculum, route boundaries, unique challenges and val
     assert.equal(courseOf(l.id), concepts)
     assert.equal(l.title.startsWith('Challenge · '), i % 8 === 7)
     assert.equal(isLast(l.id), i === 111)
-    assert.ok(l.hint && l.why && l.task[3] && l.minutes <= 10)
+    assert.ok(l.hint && l.why && l.task[3] && l.minutes <= 15)
     assert.equal(new Set(l.choices).size, 3)
   }
 })

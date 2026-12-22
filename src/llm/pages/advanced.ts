@@ -1,6 +1,24 @@
 import { bars, curve, heat, nums, probs, ribbon, swap, tune } from '../model.ts'
 import { build, fill, match, place, sketch, spot } from '../../play/model.ts'
-import { formula, machine, page, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  balance,
+  cards,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  machine,
+  page,
+  race,
+  steps,
+  talk,
+  teach,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const rows = 'A|B|C|D|E|F'
 const mask = (see: (i: number, j: number) => boolean) =>
@@ -48,9 +66,35 @@ Drag the length and compare. The two bars keep roughly the same proportion, whil
 
 Even so, the total over a long reply adds up to the same shape. In this unit, you'll meet two families of remedies: do the same sums more cleverly, or do fewer of them.`,
         versus('Same sums, smarter: Tiles; Caches; Drafts', 'Fewer sums: Windows; Anchors; Experts'),
+        choose('Reading a prompt|Writing one token', [
+          '{} of 10,000 tokens compares about **50 million** pairs in one go.',
+          '{} after a prompt of 10,000 tokens compares about **10,000** pairs, as long as you kept the notes.',
+        ]),
+      ),
+      page(
+        'When it starts to hurt',
+        `At a few hundred tokens nobody notices. The comparisons are so fast that other work takes longer. At a few thousand, attention becomes a visible part of the bill. At a hundred thousand it *is* the bill.
+
+This is typical of anything that grows with the square. It hides for a long time, and then it's everywhere.`,
+        bars(
+          '1K tokens|10K|100K',
+          [5, 34, 84],
+          "Attention's share of the time spent on reading. Example values.",
+          '%',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Two families of remedies',
+        `Everything in this unit falls into one of two groups, and it's worth keeping them apart in your head.
+
+The first group does *exactly* the same calculation, only arranged better. The second skips part of the work and accepts that the answer may change. You'll be asked which is which more than once.`,
+        cards(
+          'Same answer, better arranged=Tiles, running totals, saved notes, checked drafts.|Less work, new answer=Short windows, fewer links, routing to a few experts.',
+        ),
+      ),
+    ],
     [
       'The number of pairs grows with the square of the length, so long texts cost far more than their size suggests.',
       'Looking back only cuts the count about in half but still adds a longer row for every new token.',
@@ -96,9 +140,37 @@ That memory is the point. Arithmetic is quick, and moving data is slow. Keeping 
         `Many speedups for attention give you an approximation. This one doesn't. Every pair is still compared, and the result matches the ordinary method apart from tiny rounding differences.
 
 So there is hardly a reason not to use it, and today it is the default in most software. It doesn't cure the quadratic growth, though. Twice the text is still four times the sums. They are just much cheaper sums.`,
+        guess(
+          'Someone says their new method makes attention "ten times faster and just as good". What would you ask first?',
+          'How much does it cost?=Good question, but not the first.|*Does it compute the same thing?=Yes. "The same result" and "about as good on our tests" are very different promises.|Which chip does it use?=That matters later. First find out what is being computed.',
+        ),
+      ),
+      page(
+        'A kitchen with a tiny counter',
+        `A chip has two kinds of memory. One is large and slow, like the pantry down the hall. The other is tiny and extremely fast, like the counter in front of you.
+
+A cook who fetches one egg at a time from the pantry spends the evening walking. FlashAttention brings what it needs for one tile to the counter, does everything it can with it, and only then goes back.`,
+        race(
+          'Counter:1|Pantry:25',
+          'ns',
+          'Rough times for fetching a number. Most of the speedup comes from walking less.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Memory that grows more gently',
+        `There's a second benefit, and for long texts it's the bigger one. The full score table grows with the *square* of the length. If you never store it, memory grows only in a straight line.
+
+The sums still grow with the square, so long texts still take time. But they no longer fail with *out of memory* before they've even started.`,
+        dial(
+          'Tokens',
+          '1000|*10000|100000',
+          (n) =>
+            `Storing the full table for {} tokens takes **${n === 1000 ? '4 MB' : n === 10000 ? '400 MB' : '40 GB'}** for every head. With tiles, you never store it.`,
+        ),
+      ),
+    ],
     [
       'Tiling saves memory and time without dropping a single comparison.',
       'The tile size trades the space needed at one time against the number of trips.',
@@ -138,7 +210,29 @@ No need to go back. Multiplying the old tally by one number puts it right. Raise
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Why the correction is only one number',
+        `It seems too good to be true. The old total was built from many scores, so why does a single factor repair it?
+
+Because every one of those scores was measured against the same old maximum. They're all off by the same amount, so they can all be fixed by the same factor. Had each used its own yardstick, you'd have to start over.`,
+        flip(
+          'Measured against 2=Scores of 2 and 1 count as 1 and 0.37. Together, that makes 1.37.',
+          'Measured against 4=Both shrink by the same factor, 0.135. Together, that makes 0.19.',
+          bars('Score 2|Score 1', [1, 0.37], 'Old yardstick', '', 1),
+          bars('Score 2|Score 1', [0.135, 0.05], 'New yardstick', '', 1),
+        ),
+      ),
+      page(
+        'Three numbers to remember',
+        `Say you're tasting your way through a buffet, one table at a time, and want to share out points at the end. You don't need to remember each dish. You need the best score so far, the total so far, and the mixture so far.
+
+That is the whole memory of the running version: a maximum, a sum and a blend of values. Each tile updates the three and is then forgotten.`,
+        walk(
+          'Tile 1=Scores 2 and 1. The maximum is 2, and the total is 1 + 0.37 = 1.37.|Tile 2=A score of 4 arrives. The new maximum is 4, so the old total shrinks to 0.19.|Add=The new score counts as 1. The total is now 1.19.|End=Divide the blend by 1.19. It is the same result as looking at everything at once.',
+        ),
+      ),
+    ],
     [
       page(
         'A trick worth keeping',
@@ -189,9 +283,30 @@ Compare the grids. The window alone loses the beginning of the text. Adding an a
         `If a fact sits in the middle, outside the window and away from the anchor, the last word can't read it directly. It may still arrive by way of other words, layer by layer, as you saw in the game of telephone. It may also get lost.
 
 Many models hedge by mixing the two. Most layers use a window, and every few layers one of them looks at everything.`,
+        dial(
+          'Look at everything every … layers',
+          '2|*4|8',
+          (n) =>
+            `If one layer in {} looks at everything, a fact in the middle reaches the end within **${n}** ${n === 1 ? 'layer' : 'layers'}, and attention costs a little over **${Math.round(100 / n)}%** of the full price.`,
+        ),
+      ),
+      page(
+        'The counting gets much kinder',
+        `With full attention, each new token has more to look at than the last. With a window and an anchor, every token looks at the same small number of places, no matter how long the text gets.
+
+Then the total grows in a straight line. Twice the text, twice the work, which is what most people expected from the start.`,
+        lines('Everything:1 4 9 16 25 36|Window and anchor:1 2 3 4 5 6', 'Length', 'Work'),
       ),
     ],
-    [],
+    [
+      page(
+        'Why the first token gets so much attention',
+        `Researchers noticed something strange when they removed the beginning of a text. The models fell apart, even when nothing important had been there.
+
+It turned out that heads with nothing to do tend to rest their attention on the first token. The shares have to add up to 100%, and they have to go *somewhere*. Take away that resting place and the surplus lands on words that don't deserve it. So keep the first token, even if it says nothing.`,
+        arcs('BEGIN|and|then|she|left', 4, [0]),
+      ),
+    ],
     [
       'A window with an anchor keeps the neighborhood and the start of the text, and drops the middle.',
       'Adding an anchor restores a link that the window had cut, without bringing back all the others.',
@@ -243,9 +358,33 @@ Change how many experts are consulted. The scores of those chosen are scaled up 
 
 One more thing to know: all experts must sit in memory, even if they are idle. So these models are fast for their size, but you still need room for the whole hospital.`,
         versus('Counts for memory: Every expert', 'Counts for speed: The chosen few'),
+        flip(
+          'What people imagine=Expert 1 knows chemistry. Expert 2 writes poetry. Expert 3 does your taxes.',
+          'What is usually found=Expert 1 likes commas. Expert 2 sees many verbs in the past tense. Expert 3 is hard to describe.',
+        ),
+      ),
+      page(
+        'Each token gets its own route',
+        `The router doesn't decide once for the whole question. It decides again for every token, in every layer of this kind.
+
+So a single sentence spreads out over many experts, and the next word may take a completely different path from the last one. With 30 layers and 2 experts out of 8 in each, there are more possible routes than there are atoms in your body.`,
+        walk(
+          '"The"=Layer 1 sends it to experts 2 and 7.|"price"=The same layer picks 1 and 4.|"rose"=Now it is 4 and 6. Expert 4 has seen two of these words.|Next layer=New router, new experts, new choice for every word.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Reading the label',
+        `Models like this come with two numbers, and people mix them up all the time. One is the *total* number of weights. The other is how many are *active* for each token.
+
+The total tells you how much memory you need. The active number tells you roughly how fast it runs. An advertisement will mention whichever sounds better.`,
+        choose('total|active', [
+          'A model with 400 billion {} weights needs around **200 GB**, even at 4 bits each.',
+          'With 17 billion {} weights, it runs about as fast as an ordinary **17 billion** model.',
+        ]),
+      ),
+    ],
     [
       'Only the chosen experts compute, so the work per token is a small part of the total size.',
       'The chosen experts’ scores are rescaled to 100%, and everyone else contributes nothing.',
@@ -284,7 +423,31 @@ Move tokens from the crowded expert to the idle one and find the point where nob
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'What about the ones left over?',
+        `If a token finds its expert full, there are several ways to handle it. You can send it to the second choice. You can let it skip the layer, since the residual road carries it through unchanged. Or you can give each expert a few spare seats.
+
+Skipping sounds brutal, but it's only one layer of many. A few skipped tokens hardly show. If a lot of them are skipped, you'll see it in the quality.`,
+        dial(
+          'Spare seats, in %',
+          '0|*25|100',
+          (n) =>
+            `With {}% spare seats, each expert has room for **${125 * (1 + n / 100)}** tokens in place of 125. ${n === 0 ? 'Any imbalance means skipped tokens.' : n === 25 ? 'Small bumps are absorbed.' : 'Almost nothing is skipped, and half of the seats stay empty.'}`,
+        ),
+      ),
+      page(
+        'One busy chip, seven idle ones',
+        `Why is this such a problem? Because nobody can move on alone. The layer is finished only when its slowest expert is finished, and all the others wait.
+
+If one expert gets half of all tokens, the layer takes about as long as if you had only two experts. You've paid for eight chips and you're getting the speed of two.`,
+        race(
+          'Even load:125|One gets half:500',
+          'tokens',
+          'What the busiest of eight experts has to process out of 1,000 tokens.',
+        ),
+      ),
+    ],
     [
       page(
         'Fairness as part of the lesson',
@@ -342,9 +505,32 @@ A poor draft only costs time. That makes the method popular for predictable text
           'Average tokens gained per pass when half of all guesses are right',
           'Draft length',
         ),
+        dial(
+          'Draft tokens accepted, on average',
+          '0|1|*3|5',
+          (n) =>
+            `With {} accepted, every pass of the big model produces **${n + 1}** ${n ? 'tokens' : 'token'}. ${n ? 'That can be close to **' + (n + 1) + '×** faster, less the time for drafting.' : 'You did the drafting for nothing.'}`,
+        ),
+      ),
+      page(
+        'Where do good drafts come from?',
+        `The writer of the draft doesn't have to be a model. Some systems simply look back in the prompt for the last place where the current words appeared, and copy what came next.
+
+That works wonders when you ask for small changes to a long document. Most of the answer is already in the prompt, word for word, and copying it costs nothing.`,
+        cards(
+          'A small model=Good guesses for ordinary text. Needs its own memory.|Copying from the prompt=Free. Excellent for edits and code, useless for new ideas.|Extra heads=The big model guesses a few tokens ahead by itself. It needs some extra training.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'How long should a draft be?',
+        `A longer draft can save more, and it can waste more. If the small model is right 80% of the time, then a draft of 4 survives in full in about 4 cases out of 10. A draft of 12 does so about once in 15.
+
+So the best length depends on how predictable the text is. Clever systems adjust it as they go: longer after a success, shorter after a failure.`,
+        lines('Speedup:1 1.6 2.1 2.4 2.5 2.45 2.3', 'Draft length', 'Times faster'),
+      ),
+    ],
     [
       'Everything before the first disagreement can be kept. Everything after it was built on a wrong word.',
       'Only the matching beginning of a draft is reusable, whatever comes later.',
@@ -387,9 +573,30 @@ Neither kind is better in principle. But if you've promised that nothing will ch
 
 Because each one touches a different cost, the savings multiply. Add them one at a time, though, and measure as you go. If three changes go in together and quality drops, you won't know which to blame.`,
         formula('2×:smaller cache|×|4×:smaller weights|×|1.5×:drafting|→|cheap:to run'),
+        walk(
+          'Start=100 seconds. Everything is plain.|Tiled attention=60 seconds. The answers are identical.|4-bit weights=35 seconds. Check the quality before you go on.|Checked drafts=15 seconds. The answers match the step before.',
+        ),
+      ),
+      page(
+        'Measure first, then choose',
+        `Guessing at the bottleneck is popular and mostly wrong. Ten minutes of measuring will tell you whether your system waits for the first token, for the stream, or for free memory.
+
+Each of those has its own shelf of tools. Take one from the wrong shelf and you'll do a week of careful work, and nobody will notice any difference.`,
+        guess(
+          'Words stream quickly, but people wait eight seconds for the first one. Where would you look?',
+          "A small model that writes drafts=That speeds up the stream, and the stream is fine.|*Reading the prompt=Yes. Tiled attention or saved notes for shared instructions would help here.|Fewer bits per weight=It may help a little everywhere. It isn't aimed at the problem.",
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'What you give away',
+        `Every tool in the second family asks for something in return. A short window forgets the middle. Rounded weights blur fine distinctions. Fewer notebooks make the heads share.
+
+None of that is a reason to avoid them. It's a reason to write the price down next to the benefit, so that six months later somebody still knows why the model misses the footnotes.`,
+        balance('Speed and memory', 'What the model can see', 0),
+      ),
+    ],
     [
       'Every optimization targets one cost, so it only helps if that cost is the one holding you back.',
       'Exact methods change the order or reuse of the work, while others change the model’s answers.',

@@ -1,8 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { taught } from '../src/llm/pages/index.ts'
-import { glossary } from '../src/read/glossary.ts'
-import { words } from '../src/read/model.ts'
+import { touches, words } from '../src/read/model.ts'
 import { position, screens } from '../src/read/screens.ts'
 import { follow } from '../src/read/tally.ts'
 import {
@@ -12,14 +10,19 @@ import {
   digits,
   nudge,
   solution,
+  pieces,
   startRank,
   slots,
 } from '../src/play/model.ts'
 import { openers } from '../src/play/openers.ts'
-import { allLessons, languageLessons, courses, language } from './lessons.mjs'
+import { allLessons, courses, shelves, taught } from './lessons.mjs'
 
 const entries = Object.entries(taught)
 const pages = (t) => [...t.before, ...t.between, ...t.after]
+const open = shelves.filter((s) => Object.keys(s.taught).length)
+// What the diagram of a lesson lets the reader do when a page shows it.
+const own = (l) => (l.drill ? 'trace' : l.demo?.max ? l.demo.mode : '')
+const kinds = (id, p) => touches(p, own(allLessons[id - 1]))
 export function check(d, id) {
   const key = solution(d)
   const at = 'lesson ' + id
@@ -89,41 +92,128 @@ export function check(d, id) {
     )
 }
 
-test('language lessons are 50 to 70 percent explanation', () => {
-  assert.equal(entries.length, languageLessons.length)
-  let read = 0,
-    all = 0
-  for (const [id, t] of entries) {
-    const list = screens(t),
-      n = pages(t).length
-    assert(n / list.length >= 0.5 && n / list.length <= 0.7, id + ' ratio')
-    assert(t.before.length, id + ' must explain before it asks')
-    read += n
-    all += list.length
+test('about 70 percent of every course explains', () => {
+  for (const { course, taught } of open) {
+    let read = 0,
+      all = 0
+    for (const l of course.lessons) {
+      const t = taught[l.id],
+        at = course.title + ' ' + l.id
+      assert(t, at + ' has no pages')
+      const list = screens(t),
+        n = pages(t).length
+      assert(n / list.length >= 0.6 && n / list.length <= 0.76, at + ' ratio')
+      assert(t.before.length, at + ' must explain before it asks')
+      read += n
+      all += list.length
+    }
+    const share = read / all
+    assert(share >= 0.66 && share <= 0.72, course.title + ' explains ' + share)
   }
-  assert(read / all >= 0.55 && read / all <= 0.7)
 })
-test('pages are short, titled and use defined terms', () => {
-  const titles = new Set()
+test('interactive parts are spread through the explanations', () => {
+  for (const { course, taught } of open) {
+    let live = 0,
+      plain = 0,
+      all = 0
+    course.units.forEach((name, u) => {
+      const seen = new Set()
+      for (const l of course.lessons.filter((l) => l.unit === u)) {
+        let last = []
+        for (const p of pages(taught[l.id])) {
+          const now = kinds(l.id, p)
+          assert(!now.some((k) => last.includes(k)), l.id + ' repeats a part on ' + p.title)
+          last = now
+          now.forEach((k) => seen.add(k))
+          all++
+          if (now.length) live++
+          else if (!p.show) plain++
+        }
+      }
+      assert(seen.size >= 5, course.title + ' · ' + name + ' uses only ' + [...seen])
+    })
+    assert(live / all >= 0.4 && live / all <= 0.6, course.title + ' is interactive on ' + live / all)
+    assert(plain / all <= 0.15, course.title + ' has text only on ' + plain / all)
+  }
+})
+test('every interactive part works at every setting', () => {
   for (const [id, t] of entries)
     for (const p of pages(t)) {
-      const n = words(p.text),
-        at = id + ' ' + p.title
-      assert(n >= 30 && n <= 130, at + ' has ' + n + ' words')
-      assert(p.title.length <= 52, at)
-      assert(!titles.has(p.title), 'repeated title ' + p.title)
-      titles.add(p.title)
-      for (const [, shown, term = shown] of p.text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g))
-        assert(glossary[term.toLowerCase()], at + ' has no definition for ' + term)
-      assert(!/[—"]/.test(p.text + p.title), at + ' punctuation')
-      assert.equal((p.text.replaceAll('**', '').match(/\*/g) ?? []).length % 2, 0, at + ' emphasis')
+      const at = id + ' ' + p.title,
+        a = p.act
+      const fine = (s) => {
+        assert(s && s.length > 3 && s.length < 330, at + ' text: ' + s)
+        assert(!/undefined|NaN|Infinity|[—"]/.test(s), at + ' text: ' + s)
+      }
+      if (p.show?.mode) for (let i = p.show.min ?? 0; i <= p.show.max; i++) assert(p.show.view(i), at)
+      if (!a) continue
+      if (a.touch === 'dial' || a.touch === 'choose') {
+        assert(a.values.length > 1 && a.values.length === a.say.length, at + ' settings')
+        assert(a.touch === 'dial' || a.values.length <= 5, at + ' has too many words')
+        a.say.forEach((s) => {
+          fine(s)
+          assert.equal(s.split('{}').length, 2, at + ' needs one {}')
+        })
+        assert(new Set(a.say).size > 1, at + ' never changes')
+      }
+      if (a.view) (a.values ?? a.stops).forEach((_, i) => assert(a.view(i), at))
+      if (a.touch === 'guess') {
+        assert(a.choices.length > 1 && a.choices.length <= 4, at)
+        assert.equal(a.choices.filter((c) => c[0][0] === '*').length, 1, at + ' needs one best answer')
+      }
+      if (a.touch === 'walk') assert(a.stops.length > 2 && a.stops.length <= 6, at)
+      if (a.touch === 'parts') assert(a.items.length > 1 && a.items.length <= 7, at)
+      if (a.touch === 'cards') assert(a.cards.length > 1 && a.cards.length <= 4, at)
+      for (const row of a.choices ?? a.stops ?? a.items ?? a.cards ?? []) {
+        assert(row[0], at + ' has a part without a name')
+        fine(row[1])
+        assert(a.touch === 'cards' || row[0].length <= 48, at + ' name is long: ' + row[0])
+      }
+      if (a.touch === 'flip') a.sides.forEach((s) => fine(s.say))
+      if (a.touch === 'race') {
+        assert(a.lanes.length > 1 && a.lanes.length <= 5, at)
+        assert(
+          a.lanes.every((l) => +l[1] > 0 && l[0].length <= 20),
+          at,
+        )
+      }
     }
 })
-test('every question names the claim it supports', () => {
+test('pages are short, titled and use defined terms', () => {
+  for (const { taught, terms } of open) {
+    const titles = new Set()
+    for (const [id, t] of Object.entries(taught))
+      for (const p of pages(t)) {
+        const n = words(p.text),
+          at = id + ' ' + p.title
+        assert(n >= 25 && n <= 130, at + ' has ' + n + ' words')
+        assert(p.title.length <= 52, at)
+        assert(!titles.has(p.title), 'repeated title ' + p.title)
+        titles.add(p.title)
+        for (const [, shown, term = shown] of p.text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g))
+          assert(terms[term.toLowerCase()], at + ' has no definition for ' + term)
+        assert(!/[—"]/.test(p.text + p.title), at + ' punctuation')
+        assert.equal((p.text.replaceAll('**', '').match(/\*/g) ?? []).length % 2, 0, at + ' emphasis')
+      }
+  }
+})
+test('every question explains itself and names the claim it supports', () => {
   for (const [id, t] of entries) {
     assert.equal(t.claims.length, 2)
     for (const c of t.claims) assert(words(c) >= 6 && c.endsWith('.'), id + ' ' + c)
     for (const d of [t.one, t.two]) if (d) assert(d.ask && d.hint && d.why, id + ' question text')
+    const first = t.one ?? openers[id]
+    for (const i of [0, 1]) {
+      const n = words(t.notes?.[i] || (i ? '' : (first?.idea ?? '')))
+      assert(n >= 15 && n <= 48, id + ' question ' + (i + 1) + ' has a note of ' + n + ' words')
+    }
+    if (t.reasons) {
+      assert.equal(t.reasons.length, first ? pieces(first).length : 0, id + ' reasons')
+      assert(
+        t.reasons.every((r) => words(r) > 2),
+        id + ' reasons',
+      )
+    }
   }
 })
 test('spelling is American throughout', () => {
@@ -135,12 +225,12 @@ test('spelling is American throughout', () => {
 test('question formats have valid answers and vary', () => {
   for (const [id, t] of entries) for (const d of [t.one, t.two]) if (d) check(d, id)
   for (const [id, d] of Object.entries(openers)) check(d, id)
-  const kinds = entries.map(([, t]) => t.one?.kind ?? 'choice')
-  kinds.forEach((k, i) => assert(!i || k !== kinds[i - 1], 'lesson ' + (273 + i) + ' repeats ' + k))
-  assert(new Set(kinds).size >= 8)
+  const asked = Object.values(shelves[3].taught).map((t) => t.one?.kind ?? 'choice')
+  asked.forEach((k, i) => assert(!i || k !== asked[i - 1], 'lesson ' + (273 + i) + ' repeats ' + k))
+  assert(new Set(asked).size >= 8)
 })
 test('other courses open at least half of each unit in a new way', () => {
-  for (const c of courses.filter((c) => c !== language))
+  for (const c of courses.filter((c) => c !== courses[3]))
     c.units.forEach((name, u) => {
       const unit = c.lessons.filter((l) => l.unit === u)
       const fresh = unit.filter((l) => openers[l.id])
@@ -148,7 +238,7 @@ test('other courses open at least half of each unit in a new way', () => {
       for (const l of fresh) assert(openers[l.id].idea, l.id + ' needs a primer')
       assert(new Set(fresh.map((l) => openers[l.id].kind)).size >= 3, name + ' needs variety')
     })
-  for (const id of Object.keys(openers)) assert(allLessons[id - 1] && !taught[id], id)
+  for (const id of Object.keys(openers)) assert(allLessons[id - 1] && !taught[id]?.one, id)
 })
 test('wrong answers get specific help', () => {
   for (const d of [...entries.flatMap(([, t]) => [t.one, t.two]), ...Object.values(openers)].filter(

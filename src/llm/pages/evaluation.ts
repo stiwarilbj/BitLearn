@@ -1,6 +1,26 @@
-import { bars, curve, fmt, heat, swap, tune } from '../model.ts'
+import { bars, curve, fmt, heat, pct, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import { balance, box, formula, machine, page, steps, talk, teach, versus } from '../../read/model.ts'
+import {
+  balance,
+  box,
+  cards,
+  choose,
+  dial,
+  flip,
+  formula,
+  guess,
+  lines,
+  machine,
+  page,
+  race,
+  steps,
+  strip,
+  talk,
+  teach,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 const lost = [0.96, 0.88, 0.7, 0.52, 0.65, 0.82, 0.94]
 export const evaluation = [
@@ -37,9 +57,37 @@ Fifty questions that look like your actual problems will tell you more than a fa
           'Public benchmark: Easy to compare; May have leaked',
           'Your own test: Fits your work; Stays secret',
         ),
+        dial(
+          'Test questions of your own',
+          '10|*50|200',
+          (n) =>
+            `With {} questions, one lucky answer moves your score by **${100 / n}** ${100 / n === 1 ? 'point' : 'points'}. ${n === 10 ? 'That is too coarse for close calls.' : n === 50 ? 'Good enough to see real differences.' : 'Now small improvements become visible.'}`,
+        ),
+      ),
+      page(
+        'How leaks happen',
+        `Nobody has to cheat for this to go wrong. A teacher posts a test online. A student posts the solutions. A blog quotes both. A year later all three are in the training text, and no one involved ever thought about a language model.
+
+The more popular a test is, the faster it wears out. That's a bit sad, because the good ones are the ones that get popular.`,
+        walk(
+          'Published=A new test appears, and models score 40%.|Discussed=Blogs and forums quote the questions with their answers.|Collected=The next models train on those pages.|Solved=Scores hit 90%. How much of that is skill, nobody knows.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Read the small print',
+        `When a score looks impressive, two questions help. When was the test published, and when did the model stop reading? If the test is older, some doubt remains.
+
+It doesn't make the score worthless. It means you should look for a second, fresher test. If the two agree, fine. If the new one is far lower, you have learned something about the old one.`,
+        flip(
+          'Test from 2021=The model scores 94%. It may have read the answers.',
+          'Similar test from last month=The same model scores 71%. This is closer to the truth.',
+          waffle('Right:94|Wrong:6'),
+          waffle('Right:71|Wrong:29'),
+        ),
+      ),
+    ],
     [
       'A reworded copy leaks the answer just as an exact copy does.',
       'A similarity threshold picks out the items that need a second look.',
@@ -89,9 +137,30 @@ Every automatic score has a definition of "correct" built in. If the definition 
 
 It's dull work, and it is the best use of an hour in the whole process. A team that skips it can spend weeks improving a model on mistakes that it never made.`,
         steps('Collect the failures|Read twenty of them|Fix the checker if it was unfair|Score again'),
+        guess(
+          'You read 20 answers that were marked wrong, and 7 of them are fine. What should you fix first?',
+          "The model=It did nothing wrong in those 7 cases.|*The checker=Right. As long as it's off by a third, no score means much.|The questions=They may be fine. The marking isn't.",
+        ),
+      ),
+      page(
+        'Let a program check a program',
+        `Some tasks come with a perfect marker. For code, run it against a set of tests. For arithmetic, compute the answer. For a chess move, ask whether it's legal.
+
+Wherever you have a check like that, use it. It doesn't care about style, it can't be flattered, and it can mark ten thousand answers while you get a coffee. The hard part starts with everything else.`,
+        cards(
+          'Code=Run the tests. Passing or failing leaves little to argue about.|A date=Convert both to the same format, then compare.|A summary=No exact check exists. Use a checklist, a careful judge, and some human eyes.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Ask for answers you can check',
+        `Often the easiest way to better marking is a better question. *When was the bridge built?* may get you a paragraph. *Give only the year* gets you four digits that any program can compare.
+
+If you want the reasoning too, ask for it, followed by the final answer on a line of its own. You mark the last line and keep the rest for reading.`,
+        box('The foundation was laid in 1928.|Work took about four years.|> ANSWER: 1932'),
+      ),
+    ],
     [
       'Every rule for marking accepts some variations and rejects others, so the rule is part of the result.',
       'An approved list accepts a known abbreviation while keeping the check strict.',
@@ -139,9 +208,34 @@ Slide the number of correct answers and watch the gap. Too few and the model is 
 
 You also can't take a token's chance as confidence in the whole answer. Both can be useful signals. But treat them as claims, and check them against results before you rely on them.`,
         talk('You: How sure are you?|Model: 95% sure.|You: Based on what?'),
+        choose('"I\'m 95% sure."|A token\'s chance of 95%|Ten tries, nine agree', [
+          '{} is a sentence the model wrote. Sentences like that are common, and they cost nothing.',
+          '{} is about one word and not about the whole answer.',
+          "{} is often the best of the three. If it keeps giving the same answer, that means something. It still isn't proof.",
+        ]),
+      ),
+      page(
+        'Right and calibrated are different things',
+        `Imagine a forecaster in the desert who says *2% chance of rain* every single day. They're almost never wrong, and nearly perfectly calibrated. They're also useless on the one day you wanted a warning.
+
+The reverse exists as well: somebody who is right 90% of the time and claims to be certain every time. You'd do well to listen to that person, just not to their confidence.`,
+        lines('Says:10 10 10 10 10|Is right:9 9 8 7 6', 'Harder and harder questions', 'Out of 10'),
       ),
     ],
-    [],
+    [
+      page(
+        'Turning the dial back',
+        `Overconfidence often follows a pattern, and patterns can be corrected. If the model says 90% and turns out to be right 75% of the time, you can simply translate: whenever it says 90, read 75.
+
+You need a set of answers you've checked to work out the translation, and it only holds for similar questions. Move from trivia to tax law and you'll have to check again.`,
+        dial(
+          'The model says, in %',
+          '60|80|*90|99',
+          (n) =>
+            `When it says {}%, this example model is right **${{ 60: 55, 80: 68, 90: 75, 99: 83 }[n]}%** of the time. Read it that way.`,
+        ),
+      ),
+    ],
     [
       'For a calibrated model, stated confidence and actual accuracy rise together, step for step.',
       'Calibration for one group means that its share of correct answers matches the confidence it stated.',
@@ -195,9 +289,37 @@ Quote one without the other and you can make any model look good. A model that a
 
 Set the bar with one group of questions and test it with another. If you choose and test on the same questions, the result will look better than it is.`,
         balance('Cost of asking a person', 'Cost of being wrong', 1),
+        dial(
+          'A wrong answer costs … times as much as passing',
+          '2|*10|100',
+          (n) =>
+            `At {} times the cost, the model should only answer when it is right more than **${pct(1 - 1 / n)}** of the time.`,
+        ),
+      ),
+      page(
+        'What a pass looks like',
+        `Passing doesn't have to mean *I can't help you*. A good pass tells the person what's missing and where to go next. *I couldn't find the closing date. The city office will know, and here is the number.*
+
+People forgive that easily. What they don't forgive is the confident wrong answer they acted on.`,
+        flip(
+          'A bad pass="I am unable to assist with that request."',
+          'A good pass="The notice doesn\'t give a closing date. The city office would know."',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'A curve in place of a number',
+        `Since the bar can sit anywhere, a single pair of numbers never tells the full story. It's better to draw the whole curve: for every level of coverage, how accurate is it?
+
+A good model has a line that stays high for a long time. A model that doesn't know when it's unsure has a flat one. Skipping questions doesn't help it, because it skips the wrong ones.`,
+        lines(
+          "Knows its limits:10 10 9.8 9.4 8.8 7.6|Doesn't:7.6 7.6 7.6 7.6 7.6 7.6",
+          'Coverage',
+          'Accuracy',
+        ),
+      ),
+    ],
     [
       'Skipped questions don’t count against accuracy, so accuracy alone hides how much was skipped.',
       'Answering more cases raises coverage, and at some point accuracy falls below what you can accept.',
@@ -240,7 +362,27 @@ Look at the rows, though. Two of the four flipped, in opposite directions. When 
         ),
       ),
     ],
-    [],
+    [
+      page(
+        'Small change, big swing',
+        `How large is the effect? In some published tests, merely changing the order of the answer options moved scores by several points. That's as much as the gap between two generations of a model.
+
+So a result with a single wording is one draw from a hat. Use five wordings and report the average along with the spread. If the spread is wider than the gap you're excited about, calm down a little.`,
+        guess(
+          'Model A beats B by 2 points. Rewording the prompt moves either of them by up to 5. What can you say?',
+          'A is better=The wording alone could turn that around.|*Nobody knows yet=Right. Test both with several wordings and compare the averages.|The prompt is bad=Every prompt has some effect. That is why you use more than one.',
+        ),
+      ),
+      page(
+        'Real people type like this',
+        `Test questions are clean. Real ones come with typos, missing question marks, three questions in one and a story about the weekend. *hi so my thing doesnt work again, same as last time??*
+
+If your test only has tidy questions, you're measuring how your system does with users you don't have. Take a few hundred real messages, with permission and without names, and test on those.`,
+        cards(
+          'In the test=How do I reset my password?|In real life=cant log in AGAIN|Also in real life=pasword reset pls, its for my moms account',
+        ),
+      ),
+    ],
     [
       page(
         'What to vary',
@@ -291,9 +433,35 @@ This is the needle in a haystack test. Slide the needle along and see where this
 
 Put the most important material near the beginning or the end. Repeat the question after a long document. And if you only need two pages of a book, send two pages.`,
         box('> Question first|… 80 pages of report …|> Question again, at the end'),
+        cards(
+          'Put it at the edge=Key facts go first or last, never buried in the middle.|Say it twice=Repeat the question after a long document.|Send less=Two relevant pages beat a complete book.|Ask for a quote=Have the model copy the relevant line first and answer after that.',
+        ),
+      ),
+      page(
+        'One needle is the easy version',
+        `Finding a single odd sentence is a fairly kind test. *The secret color is teal* stands out in a history book. Real questions are harder. They need two or three facts from different places, put together.
+
+Many models that find one needle nearly every time do much worse at that. So if your task needs several facts at once, test exactly that.`,
+        race(
+          'One fact:97|Two facts together:81|Three facts:62',
+          '%',
+          'Found in a long text. Example values for one model.',
+        ),
       ),
     ],
-    [],
+    [
+      page(
+        'Why the ends do better',
+        `Part of the reason lies in the text these models learn from. Beginnings and endings carry more: a title, a summary, a conclusion, the question being asked. The middle is where digressions live.
+
+There's also the mask. The first words can be seen from everywhere, and the last ones are closest to the answer. Something in the middle has neither advantage.`,
+        strip(
+          'title|main point|detail|detail|KEY FACT|detail|detail|question',
+          [0, 7],
+          'easy|easy|·|·|hard|·|·|easy',
+        ),
+      ),
+    ],
     [
       'Fitting in the window doesn’t mean being used. Position can decide whether a fact gets noticed.',
       'Moving one fact while everything else stays the same shows where the model is weakest.',
@@ -351,9 +519,33 @@ Add attempts and see the failures shrink by half each time. The gains are large 
 
 "One of its answers was right" and "it gave me the right answer" are far apart. Ask which one was measured.`,
         versus('Easy to check: Code with tests; A sudoku', 'Hard to check: Advice; A summary'),
+        choose('code|a math answer|legal advice', [
+          'For {}, run the tests and keep whatever passes. Many attempts pay off.',
+          'For {}, let the attempts vote. The most common result is often the right one.',
+          'For {}, you need an expert to pick. Extra attempts mostly mean extra reading.',
+        ]),
+      ),
+      page(
+        'Letting the answers vote',
+        `Here is a way to use many attempts without a perfect checker. Ask ten times and count the final answers. Wrong answers tend to be wrong in different ways, and right ones all agree.
+
+It works well for questions with one short answer. It fails when the model is consistently wrong, because then the mistake wins the vote.`,
+        bars('42|41|44|24', [6, 2, 1, 1], 'Ten attempts at the same problem. The vote goes to 42.'),
       ),
     ],
-    [],
+    [
+      page(
+        "Tries that aren't independent",
+        `The coin flip assumes that each attempt is a fresh start. In reality they share the same model with the same blind spots. If it misunderstands the question, it will misunderstand it all ten times.
+
+So real gains are smaller than the simple sum suggests. For some problems a hundred attempts won't help, because not one of them starts out in the right direction.`,
+        lines(
+          'If tries were independent:5 7.5 8.75 9.4 9.7 9.8|In practice:5 6.4 7 7.3 7.5 7.6',
+          'Attempts',
+          'At least one right',
+        ),
+      ),
+    ],
     [
       'More attempts raise the chance of at least one success without making any single attempt better.',
       'Failures shrink by the same factor with each attempt, so reaching 90% takes several.',
@@ -408,6 +600,24 @@ If B wins 12 of those and A wins 11, you have a tie. If B wins 20 and A wins 3, 
           'Both right|Only A right|Only B right|Both wrong',
           [69, 11, 12, 8],
           '100 questions, and only 23 of them can tell the models apart',
+        ),
+        dial(
+          'Questions in the test',
+          '100|*1000|10000',
+          (n) =>
+            `With {} questions, a score near 80% wobbles by about **±${(196 * Math.sqrt(0.16 / n)).toFixed(1)}** points. A gap smaller than that means little.`,
+        ),
+      ),
+      page(
+        'The average has more than one story',
+        `Two models can share an average and have almost nothing else in common. One is steady everywhere. The other is brilliant at code and hopeless at letters.
+
+So cut the results into groups that mean something to you: short and long questions, each language, each kind of customer. It takes minutes, and it's often where the actual decision hides.`,
+        flip(
+          'Overall=A scores 80 and B scores 80. It is a tie.',
+          'By group=A gets 80 on both. B gets 95 on code and 65 on letters. Which do you write more of?',
+          bars('A|B', [80, 80], 'All questions', '%', 100),
+          bars('A · code|A · letters|B · code|B · letters', [80, 80, 95, 65], 'Split by kind', '%', 100),
         ),
       ),
     ],

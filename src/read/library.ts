@@ -1,0 +1,20 @@
+import type { Taught } from './model.ts'
+
+// The explanation pages of one course, and definitions for the terms marked in them.
+export type Shelf = { taught: Record<number, Taught>; terms: Record<string, string> }
+// Courses by path. Each one downloads when its first lesson opens.
+const shelves: Record<string, () => Promise<Shelf>> = {
+  'large-language-models': () => import('../llm/pages/index.ts'),
+}
+const none: Promise<Shelf> = Promise.resolve({ taught: {}, terms: {} })
+const opened = new Map<string, Promise<Shelf>>()
+export function shelf(path: string) {
+  let books = opened.get(path)
+  if (!books) {
+    books = shelves[path]?.() ?? none
+    opened.set(path, books)
+    // A failed download is tried again the next time.
+    books.catch(() => opened.delete(path))
+  }
+  return books
+}
