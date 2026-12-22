@@ -6,6 +6,8 @@ A desktop learning website for computer science. Study **Machine Learning** in 8
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
 
+[Project documentation](docs/README.md) includes the roadmap, design specifications, and planning drafts.
+
 ## CS Concepts for Technical Interviews
 
 [Start the first lesson](https://stiwarilbj.github.io/BitLearn/#lesson/705) · [Open the concept map](https://stiwarilbj.github.io/BitLearn/#map/cs-concepts-for-technical-interviews) · [Review saved questions](https://stiwarilbj.github.io/BitLearn/#practice/cs-concepts-for-technical-interviews)
