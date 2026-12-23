@@ -1,4 +1,6 @@
-import { answerFirst, launch, missFirst, pages, pictured, read } from './solve.mjs'
+import { cross, launch, walk } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import assert from 'node:assert/strict'
 import { dsa } from '../src/courses.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
@@ -7,120 +9,78 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
   const page = await context.newPage()
   const errors = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  page.on('console', (e) => {
-    if (['warning', 'error'].includes(e.type())) errors.push(e.text().slice(0, 160))
-  })
-  page.setDefaultTimeout(7000)
+  const listen = (page) => {
+    page.on('pageerror', (e) => errors.push(e.message))
+    page.on('console', (e) => {
+      if (['warning', 'error'].includes(e.type())) errors.push(e.text().slice(0, 160))
+    })
+    page.setDefaultTimeout(9000)
+  }
+  listen(page)
   const loc = (s) => page.locator(s)
   const button = (name) => page.getByRole('button', { name, exact: true })
   const click = (name) => button(name).click()
-  const tap = (l) => l.evaluate((e) => e.click())
-  const next = () => tap(loc('.checkbar .pill:enabled'))
-  const passed = async () => {
-    await next()
-    await loc('.feedback.good').waitFor()
+  const runIn = async (page, name) => {
+    await page.getByRole('button', { name, exact: true }).evaluate((e) => e.click())
+    await page.locator('.python textarea:enabled').waitFor()
+    return page.locator('.python pre').innerText()
   }
-  const run = async (name) => {
-    await tap(button(name))
-    await loc('.python textarea:enabled').waitFor()
-    return loc('.python pre').innerText()
-  }
+  const run = (name) => runIn(page, name)
+  // Someone else runs all 88 algorithms and their cases in the playground at the same time.
+  const playground = (async () => {
+    const room = await (await browser.newContext()).newPage()
+    listen(room)
+    await room.goto(url + '#labs/interviews')
+    for (const [i, l] of dsa.lessons.entries()) {
+      await room.getByLabel('Choose a Python example').selectOption(String(i))
+      assert.equal(await room.getByLabel('Python code').inputValue(), l.code)
+      const output = await runIn(room, 'Run Python')
+      assert.doesNotMatch(output, /Error|Stopped|could not/i, l.title)
+      assert.ok(await room.locator('.dsa-playback').count(), output)
+      const results = await runIn(room, 'Run tests')
+      assert.equal(results.match(/PASS/g)?.length, 3, l.title + ' ' + results)
+    }
+    console.log('PASS 88 traces and 264 cases')
+  })()
+  playground.catch(() => {})
   await page.goto(url + '#courses')
   await loc('.ready').getByText(dsa.title).click()
   await page.waitForURL(url + '#' + dsa.path)
   await loc('.machine').evaluate((img) => img.decode())
   assert.equal(await loc('.unit').count(), 11)
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 45000 })
-  await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await missFirst(page, dsa.lessons[0])
-  for (const l of dsa.lessons) {
-    try {
-      await page.waitForURL(url + '#lesson/' + l.id)
-      await answerFirst(page, l)
-      assert.equal(await loc('.dsa-board').count(), pictured(l) ? 1 : 0)
-      await passed()
-      await next()
-      await read(page, pages(l, 'between'))
-      await page.getByText(l.action.goal, { exact: true }).waitFor()
-      const { mode, answer } = l.action
-      const cells = loc('.dsa-task button.dsa-cell')
-      if (mode === 'dial') {
-        await page.getByLabel('Adjust value').fill(answer)
-      } else {
-        if (l.id === 185) {
-          await cells.nth(1).click()
-          await click('Check answer')
-          await click('Show why')
-          await page.getByText('How it works').waitFor()
-          await click('Clear')
-        }
-        for (const [i, digit] of Array.from(answer).entries()) {
-          await tap(cells.nth(+digit))
-          if (l.id === 185 && i === 0) {
-            await page.reload()
-            await loc('.dsa-cell[aria-pressed=true]').waitFor()
-          }
-          if (l.id === 189 && i === 0) {
-            await click('Undo')
-            assert.equal(await loc('.dsa-cell[aria-pressed=true]').count(), 0)
-            await tap(cells.nth(+digit))
-          }
-        }
-      }
-      if (l.id === 208) await page.getByText(/Area 4 × 6 = 24/).waitFor()
-      if (l.id === 247) await page.getByText(/Cost 6/).waitFor()
-      if (l.id === 272) await page.getByText(/Payout 19/).waitFor()
-      await passed()
-      await tap(button('Explore Python'))
-      const code = page.getByLabel('Python code')
-      assert.equal(await code.inputValue(), l.code)
+  await cross(page, url, dsa, async (page, l) => {
+    const last = pagesOf(taught[l.id]).findLastIndex((p) => p.hands)
+    await walk(page, l, 0, last)
+    await page.getByRole('button', { name: 'Explore Python' }).evaluate((e) => e.click())
+    const code = page.locator('.python').getByLabel('Python code')
+    assert.equal(await code.inputValue(), l.code)
+    if (l.id === 185) {
       const output = await run('Run Python')
-      assert.doesNotMatch(output, /Error|Stopped|could not/i)
-      assert.ok(await loc('.dsa-playback').count(), output)
-      if (l.id === 185) {
-        assert.equal(output, '[0, 3]')
-        await click('Next step')
-        await page.getByText(/Step 2 of/).waitFor()
-        await click('Previous step')
-        await click('Play trace')
-        await page.getByText(/Step 4 of 4/).waitFor()
-        await page.getByLabel('Trace step').fill('2')
-        await page.getByLabel('Python arguments').fill('[2,3],5')
-        assert.equal(await run('Run Python'), '[0, 1]')
-        await code.fill('def solve(a, target):\n    return [42]')
-        assert.equal(await run('Run Python'), '[42]')
-        assert.match(await run('Run tests'), /FAIL/)
-        await page.reload()
-        await click('Explore Python')
-        assert.ok((await code.inputValue()).includes('42'))
-        assert.equal(await page.getByLabel('Python arguments').inputValue(), '[2,3],5')
-        await code.fill('def solve(')
-        assert.match(await run('Run Python'), /SyntaxError/)
-        await click('Reset')
-        assert.equal(await code.inputValue(), l.code)
-      }
-      const results = await run('Run tests')
-      assert.equal(results.match(/PASS/g)?.length, 3, results)
-      await next()
-      await read(page, pages(l, 'after'))
-      if (l.id % 8 === 0) console.log('PASS', dsa.units[l.unit])
-    } catch (e) {
-      console.log(
-        'FAIL',
-        l.id,
-        l.title,
-        page.url(),
-        (await loc('body').innerText()).slice(-620),
-        errors.slice(-2),
-      )
-      throw e
+      assert.equal(output, '[0, 3]')
+      await click('Next step')
+      await page.getByText(/Step 2 of/).waitFor()
+      await click('Previous step')
+      await click('Play trace')
+      await page.getByText(/Step 4 of 4/).waitFor()
+      await page.getByLabel('Trace step').fill('2')
+      await page.getByLabel('Python arguments').fill('[2,3],5')
+      assert.equal(await run('Run Python'), '[0, 1]')
+      await code.fill('def solve(a, target):\n    return [42]')
+      assert.equal(await run('Run Python'), '[42]')
+      assert.match(await run('Run tests'), /FAIL/)
+      await page.reload()
+      await click('Explore Python')
+      assert.ok((await code.inputValue()).includes('42'))
+      assert.equal(await page.getByLabel('Python arguments').inputValue(), '[2,3],5')
+      await code.fill('def solve(')
+      assert.match(await run('Run Python'), /SyntaxError/)
+      await click('Reset')
+      assert.equal(await code.inputValue(), l.code)
     }
-  }
-  await page.waitForURL(url + '#' + dsa.path)
-  await button('Review course').waitFor()
+    await walk(page, l, last)
+  })
   await page.getByRole('link', { name: 'Practice' }).click()
   await page.getByText(/88 of 88/).waitFor()
   await click('Bookmarks')
@@ -151,9 +111,10 @@ try {
   assert.equal(await run('Run Python'), '19')
   await page.getByRole('link', { name: 'Learn', exact: true }).click()
   await page.waitForURL(url + '#' + dsa.path)
+  await playground
   assert.deepEqual(errors, [])
   console.log(
-    'PASS 88 lessons and traces, 264 cases offline, editing, errors, reset, resume, practice, search, map, lab and dark mode',
+    'PASS 88 lessons offline, editing, errors, reset, resume, practice, search, map, lab and dark mode',
   )
 } finally {
   await browser.close()

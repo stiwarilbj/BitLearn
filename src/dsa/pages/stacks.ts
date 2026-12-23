@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { chain, net, row, tall } from './boards.ts'
 import {
   code,
   compare,
   dial,
   formula,
-  guess,
   labels,
   lengths,
   lesson,
@@ -124,9 +124,22 @@ Here’s a trick: read *backward*. A backspace tells you to skip the next letter
         `You press backspace on an empty page. What happens? Nothing, of course. In code, somebody has to say so.
 
 Reading from an empty pile is the most common crash with stacks. Before every pop, ask whether there’s anything to pop.`,
-        guess(
-          'Your code calls pop() on an empty list in Python. What do you get?',
-          'Nothing happens=That’s what a text field does. Python isn’t that relaxed.|None=Some languages do that. Python doesn’t.|*An error=Yes, an IndexError. So check that the list isn’t empty.',
+        python(
+          `careful = False  # try True
+pile = ["a"]
+
+for press in range(2):
+    if careful and not pile:
+        print("nothing to undo")
+        break
+    try:
+        print("removed", pile.pop())
+    except IndexError as problem:
+        # The second pop finds an empty list.
+        print("crash:", problem)`,
+          'Check first: set `careful` to `True`.',
+          'careful = False ~> careful = True',
+          'nothing to undo',
         ),
       ),
     ],
@@ -267,9 +280,26 @@ If you turned it earlier, the newcomers would land on top of people who’ve bee
         `Usually, serving takes one step. Now and then, it turns over a whole pile.
 
 Nobody gets moved twice. So the price per customer is small and fixed, although single customers notice a pause.`,
-        guess(
-          'A thousand customers go through the system. How often is each one moved to the other pile?',
-          'Up to a thousand times=The pile is turned over only when the other one is empty.|*Once=Exactly. In, over, out. That’s all that ever happens to an item.|It depends on the order=Sooner or later, everyone is moved exactly once.',
+        python(
+          `people = 8  # try 1000
+inbox, outbox, moves = list(range(people)), [], people
+
+slowest = 0
+while inbox or outbox:
+    before = moves
+    if not outbox:
+        while inbox:
+            outbox.append(inbox.pop())
+            moves += 1
+    outbox.pop()
+    moves += 1
+    slowest = max(slowest, moves - before)
+# One customer waits long, but the total stays small.
+print("slowest customer:", slowest, "moves")
+print("moves for each person:", moves // people)`,
+          'Serve more people: set `people` to `1000`.',
+          'people = 8 ~> people = 1000',
+          'slowest customer: 1001 moves',
         ),
       ),
     ],
@@ -407,9 +437,19 @@ print("nodes left:", count)`,
         `You could also put all the nodes in an array and link them in reverse. It would work.
 
 Interviewers like this problem because it’s small and unforgiving. Draw three boxes, move your fingers, and you’ll get it right.`,
-        guess(
-          'How much extra memory does the version with fingers need?',
-          'As much as the list=That’s the version with the array.|*Three variables=Yes, for three nodes or three million.|None at all=Almost. You do need to remember where you are.',
+        python(
+          `way = "fingers"  # try "array"
+chain = [1, 2, 3, 4, 5]
+
+if way == "array":
+    # Everything is written down a second time.
+    extra = len(list(reversed(chain)))
+else:
+    extra = len(["previous", "here", "rest"])
+print(len(chain), "nodes, extra places:", extra)`,
+          'Turn it with an array: set `way` to `"array"`.',
+          'way = "fingers" ~> way = "array"',
+          'extra places: 5',
         ),
       ),
     ],
@@ -457,9 +497,18 @@ If the fast one starts together with the slow one, you end up on the second midd
         `There’s a more obvious way: go through once to count, then again to the middle.
 
 In interviews, say the simple version first. Then add that one pass is possible, and show how.`,
-        guess(
-          'What’s wrong with counting first?',
-          'It gives the wrong node=It’s just as correct.|*Nothing, it’s just two passes=Right. It’s one and a half walks through the list, and perfectly fine.|It needs a lot of memory=One counter is all it takes.',
+        python(
+          `way = "count"  # try "two walkers"
+nodes = 11
+
+if way == "count":
+    # Once to the end, then again to the middle.
+    print("node", nodes // 2 + 1, "after", nodes + nodes // 2, "steps")
+else:
+    print("node", nodes // 2 + 1, "after", nodes // 2, "rounds")`,
+          'Use two walkers: set `way` to `"two walkers"`.',
+          'way = "count" ~> way = "two walkers"',
+          'node 6 after 5 rounds',
         ),
       ),
     ],
@@ -534,9 +583,18 @@ They arrive at the entrance at the same moment. The arithmetic said they would.`
         `There’s a way to do this without any arithmetic.
 
 Mention it first. The version with two walkers is the answer to *and now without extra memory*.`,
-        guess(
-          'How would you find the entrance with a set?',
-          '*Save each node, stop at the first repeat=Right. The first node you see twice is the entrance. It costs memory for every node.|Count the nodes=In a loop, you’d never finish counting.|Sort the nodes=Nodes don’t have an order. Only the arrows do.',
+        python(
+          `after = {"A": "B", "B": "C", "C": "D", "D": "E", "E": "C"}
+
+seen, here = set(), "A"
+while here not in seen:
+    seen.add(here)  # one entry for every node
+    here = after[here]
+print("entrance:", here)
+print("nodes remembered:", len(seen))`,
+          'Close the loop somewhere else: let E point to `"B"`.',
+          '"E": "C" ~> "E": "B"',
+          'entrance: B',
         ),
       ),
     ],

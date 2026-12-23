@@ -189,3 +189,71 @@ test('goals look at the output of the program only', () => {
   assert(!reached('27', [out('$ echo 27', 'note'), out('nothing')]))
   assert(reached('/^\\d+ ms$/', [out('start'), out('12 ms')]))
 })
+test('Python has the parts of the standard library that people reach for', async () => {
+  const code = `
+from bisect import bisect_left, bisect_right, insort
+from collections import Counter, defaultdict, deque, namedtuple, OrderedDict
+from functools import cache, cmp_to_key, lru_cache, partial, reduce
+from heapq import heapify, heappop, heappush, heapreplace, merge, nlargest, nsmallest
+from itertools import accumulate, batched, chain, combinations, count, groupby, islice
+from itertools import pairwise, permutations, product, takewhile, zip_longest
+from statistics import mean, median, mode, pstdev, stdev
+from typing import Dict, List, Optional
+
+a = [1, 3, 3, 5]
+print(bisect_left(a, 3), bisect_right(a, 3), bisect_right(a, 9))
+insort(a, 4)
+print(a)
+c = Counter("banana")
+c["b"] += 2
+print(c, c["x"], c.most_common(1), len(c), c.total(), Counter("ab") + Counter("bc"))
+d = defaultdict(list)
+d["x"].append(1)
+print(d["x"], d["y"], len(d), "z" in d)
+q = deque([1, 2, 3])
+q.appendleft(0)
+q.append(4)
+print(q.popleft(), q.pop(), q, q[0], q[-1], len(q), bool(deque()), 2 in q)
+q.rotate(1)
+print(list(q), list(deque(range(9), maxlen=3)))
+line = deque()
+for i in range(500):
+    line.append(i)
+    line.append(-i)
+    line.popleft()
+print(len(line), line[0], line[-1])
+@lru_cache(maxsize=None)
+def fib(n: int) -> int:
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+print(fib(60), fib.cache_info())
+print(reduce(lambda x, y: x * y, [1, 2, 3, 4]), partial(pow, 2)(5))
+print(sorted([3, 1, 2], key=cmp_to_key(lambda x, y: y - x)))
+print(nlargest(2, [5, 1, 9]), nsmallest(2, [5, 1, 9]), list(merge([1, 4], [2, 3])))
+print(list(combinations("abc", 2)), list(permutations([1, 2, 3]))[-1], len(list(product("ab", repeat=3))))
+print(list(accumulate([1, 2, 3])), list(chain([1], [2])), list(islice(count(5), 2)))
+print([(k, list(g)) for k, g in groupby("aab")], list(pairwise([1, 2, 3])), list(batched("abc", 2)))
+print(list(zip_longest([1, 2], "a")), list(takewhile(lambda x: x < 3, [1, 2, 3, 1])))
+print(mean([1, 2, 3]), mean([1, 2]), median([3, 1, 2, 4]), mode("abb"), stdev([2, 4]), pstdev([2, 4]))
+chart(Counter("aab"))`
+  const events = await run({ lang: 'python', code })
+  assert.equal(events.find((e) => e.error)?.error.text, undefined)
+  assert.deepEqual(
+    printed(events).split('\n').slice(0, 24),
+    `1 3 4
+[1, 3, 3, 4, 5]
+Counter({'b': 3, 'a': 3, 'n': 2}) 0 [('b', 3)] 3 8 Counter({'b': 2, 'a': 1, 'c': 1})
+[1] [] 2 False
+0 4 deque([1, 2, 3]) 1 3 3 False True
+[3, 1, 2] [6, 7, 8]
+500 250 -499
+1548008755920 CacheInfo(hits=58, misses=61, maxsize=None, currsize=61)
+24 32
+[3, 2, 1]
+[9, 5] [1, 5] [1, 2, 3, 4]
+[('a', 'b'), ('a', 'c'), ('b', 'c')] (3, 2, 1) 8
+[1, 3, 6] [1, 2] [5, 6]
+[('a', ['a', 'a']), ('b', ['b'])] [(1, 2), (2, 3)] [('a', 'b'), ('c',)]
+[(1, 'a'), (2, None)] [1, 2]
+2 1.5 2.5 b 1.4142135623730951 1.0`.split('\n'),
+  )
+})

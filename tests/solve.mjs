@@ -136,8 +136,59 @@ export async function read(page, list) {
   }
 }
 // Go through a whole lesson, using everything there is to use.
-export async function walk(page, l, from = 0) {
-  await read(page, pagesOf(taught[l.id]).slice(from))
+export async function walk(page, l, from = 0, to = undefined) {
+  await read(page, pagesOf(taught[l.id]).slice(from, to))
+}
+// Go through a whole course offline, in three sessions side by side because the courses are long.
+// `page` takes the first third. Its saved work ends up with everything the others finished.
+export async function cross(page, url, course, extra = async (page, l) => walk(page, l)) {
+  const { lessons, units, path } = course
+  const size = Math.ceil(lessons.length / 24) * 8
+  const store = 'bitlearn.ml.1'
+  const work = await Promise.all(
+    [0, 1, 2].map(async (n) => {
+      const list = lessons.slice(n * size, (n + 1) * size)
+      const own = n ? await (await page.context().browser().newContext()).newPage() : page
+      const wrong = []
+      if (n) {
+        own.setDefaultTimeout(9000)
+        own.on('pageerror', (e) => wrong.push(e.message))
+        own.on('console', (e) => {
+          if (['warning', 'error'].includes(e.type())) wrong.push(e.text().slice(0, 200))
+        })
+      }
+      await own.goto(url + '#lesson/' + list[0].id)
+      await own.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 45000 })
+      await own.context().setOffline(true)
+      for (const [i, l] of list.entries()) {
+        try {
+          await own.waitForURL(url + '#lesson/' + l.id)
+          await extra(own, l)
+          if (i % 8 === 7) console.log('PASS', units[l.unit])
+        } catch (e) {
+          const text = (await own.locator('body').innerText()).slice(-600)
+          console.log('FAIL', l.id, l.title, own.url(), text, wrong.slice(-2))
+          throw e
+        }
+      }
+      const after = lessons[(n + 1) * size]
+      await own.waitForURL(url + '#' + (after ? 'lesson/' + after.id : path))
+      assert.deepEqual(wrong, [])
+      const saved = await own.evaluate((key) => JSON.parse(localStorage.getItem(key)).work, store)
+      if (n) await own.context().close()
+      return saved
+    }),
+  )
+  await page.evaluate(
+    ([key, work]) => {
+      const saved = JSON.parse(localStorage.getItem(key))
+      localStorage.setItem(key, JSON.stringify({ ...saved, work: Object.assign({}, ...work) }))
+    },
+    [store, work],
+  )
+  await page.reload()
+  await page.goto(url + '#' + path)
+  await page.getByRole('button', { name: 'Review course', exact: true }).waitFor()
 }
 // Read up to the first question of a lesson and answer it, leaving "Check answer" to the caller.
 export async function answerFirst(page, l) {

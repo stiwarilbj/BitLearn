@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { sum } from '../../llm/model.ts'
 import { row } from './boards.ts'
 import {
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -64,9 +64,17 @@ Now count a million visitors by name, and you might need a million lines. The me
         `Finding the highest [[frequency]] takes one more look at the sheet. Then comes the small print.
 
 Ties are one of those things you can’t see in the example you were given. They show up in the tests.`,
-        guess(
-          'Cheese and salami both have 5 votes. What should your function return?',
-          '*Ask, then decide=Right. All of these are possible, and only the interviewer knows which one is wanted.|The first one on the sheet=Possible, but say it out loud. Somebody may expect something else.|Both of them=Possible. Then the function has to return a list.',
+        python(
+          `on_tie = "first"  # try "all"
+votes = {"cheese": 5, "salami": 5, "olives": 2}
+
+most = max(votes.values())
+winners = [name for name, n in votes.items() if n == most]
+# The task has to say which of these it wants.
+print(winners if on_tie == "all" else winners[0])`,
+          'Return everyone who ties: set `on_tie` to `"all"`.',
+          'on_tie = "first" ~> on_tie = "all"',
+          "['cheese', 'salami']",
         ),
       ),
     ],
@@ -116,9 +124,20 @@ People often work hard to squeeze two loops into one. It rarely makes the progra
         `After the first walk, the sheet knows all the counts. Why walk through the word again?
 
 If the text is long and the alphabet is small, going through the sheet is even quicker. Just know what you’re relying on.`,
-        guess(
-          'Could you go through the dictionary and take the first entry with a 1?',
-          'No, it’s always wrong=It depends on whether the dictionary remembers the order.|*It depends on the language=Yes. Python keeps the order in which entries were added. Others don’t promise that.|Yes, in every language=Many dictionaries hand out their entries in any order they like.',
+        python(
+          `order = "arrival"  # try "alphabet"
+word = "xxbca"
+
+counts = {}
+for letter in word:
+    counts[letter] = counts.get(letter, 0) + 1
+
+# Python keeps the order of arrival. Not every language does.
+keys = sorted(counts) if order == "alphabet" else list(counts)
+print("first loner:", [k for k in keys if counts[k] == 1][0])`,
+          'Hand out the entries by `"alphabet"` instead.',
+          'order = "arrival" ~> order = "alphabet"',
+          'first loner: a',
         ),
       ),
     ],
@@ -251,9 +270,18 @@ The length is simply 5 − 2. The next piece starts at 5, with no gap and no ove
         `Sliding windows get confused by negative numbers. Is it the same here?
 
 Odometers only go up, but bank balances don’t. Subtracting two balances still tells you what happened in between.`,
-        guess(
-          'The list is 5, −2, 4. Can you still use running totals?',
-          '*Yes, without any change=The totals are 0, 5, 3, 7. The last two items: 7 − 5 = 2. Correct.|No, totals must increase=Nothing in the subtraction needs that. The shared part cancels anyway.|Only for the whole list=Any stretch works, since each is the difference of two totals.',
+        python(
+          `changes = [5, -2, 4]  # a bank account, try -20
+
+balance = [0]
+for c in changes:
+    balance.append(balance[-1] + c)
+print(balance)
+# Going down is fine. The difference still tells the story.
+print("last two changes:", balance[3] - balance[1])`,
+          'Lose even more: change the `-2` to `-20`.',
+          'changes = [5, -2, 4] ~> changes = [5, -20, 4]',
+          '[0, 5, -15, -11]',
         ),
       ),
     ],
@@ -387,9 +415,19 @@ You never compare two words. With a thousand words, you compute a thousand label
         `Sorting is quick for short words. Is there anything better for very long ones?
 
 For everyday words, sorting is fine and shorter to write. Mention the other one, and choose the simple one.`,
-        guess(
-          'Each “word” has a million letters from a to z. What’s a cheaper label?',
-          '*26 counts, one per letter=Yes. One pass through the word, and no sorting.|The first and last letter=Cheap, but “live” and “lime” would share a box.|The sum of the letters=“ad” and “bc” have the same sum and different letters.',
+        python(
+          `def tally(word):  # how often each letter appears
+    return [word.count(c) for c in "abcd"]
+
+def total(word):  # a=1, b=2, c=3, d=4, all added up
+    return sum(ord(c) - 96 for c in word)
+
+label = tally  # try total
+print("ad and bc:", "same box" if label("ad") == label("bc")
+      else "different boxes")`,
+          'Use a cheaper label that fails: set `label` to `total`.',
+          'label = tally ~> label = total',
+          'same box',
         ),
       ),
     ],

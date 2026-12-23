@@ -490,6 +490,11 @@
     border-left: 2px solid var(--line);
   }
 }
+@container (min-width: 960px) {
+  .run-panes {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  }
+}
 @container (max-width: 480px) {
   .run-task {
     display: grid;

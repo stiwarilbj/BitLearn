@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { row, spans, squares, tree } from './boards.ts'
 import {
   branch,
   choose,
   code,
   dial,
-  guess,
   labels,
   lesson,
   note,
@@ -124,9 +124,21 @@ Don’t hurry to do it. It’s the part of the interview where silence is fine, 
         `Check whether your new sentence still works at the edges.
 
 If a solution handles the extreme case without extra code, that’s a good sign. You’ve probably understood the problem.`,
-        guess(
-          'You may repair nothing. What does the method compute then?',
-          '*The longest run of good samples=Yes. “At most zero zeros” is a perfectly normal window.|Always 0=Good samples are fine as they are. They don’t need a repair.|The whole recording=Only if nothing is damaged.',
+        python(
+          `repairs = 0  # try 1
+samples = [1, 1, 0, 1, 1, 0]
+
+left = bad = longest = 0
+for right, sample in enumerate(samples):
+    bad += sample == 0
+    while bad > repairs:  # works for zero without any extra code
+        bad -= samples[left] == 0
+        left += 1
+    longest = max(longest, right - left + 1)
+print("longest:", longest)`,
+          'Allow one repair: set `repairs` to `1`.',
+          'repairs = 0 ~> repairs = 1',
+          'longest: 5',
         ),
       ),
     ],
@@ -277,9 +289,20 @@ The bookings have to be sorted by start, but the results should come back in the
         `A follow-up you should expect: after each booking, the room is cleaned for an hour.
 
 Good solutions take changes like that in stride. If a small new wish forces you to start over, something was in the wrong place.`,
-        guess(
-          'What’s the smallest change to your code?',
-          '*Store end + 1 in the heap=Right. The room isn’t free until it’s clean. Nothing else changes.|Add a cleaning booking for each room=It works, but doubles the number of bookings.|Subtract 1 from each start=Then new bookings collide with their own rooms.',
+        python(
+          `from heapq import heappop, heappush
+cleaning = 0  # hours after each booking, try 1
+
+free_at = []
+for start, end in [(1, 3), (3, 5), (5, 7)]:
+    if free_at and free_at[0] <= start:
+        heappop(free_at)
+    # The room isn't free before it's clean.
+    heappush(free_at, end + cleaning)
+print("rooms:", len(free_at))`,
+          'Clean for an hour: set `cleaning` to `1`.',
+          'cleaning = 0 ~> cleaning = 1',
+          'rooms: 2',
         ),
       ),
     ],
@@ -410,9 +433,18 @@ The text has three days of slack. If the author gets sick for two days, nobody w
         `All of this assumes that several people work at the same time.
 
 With two or three workers, it gets really hard. If an interviewer goes there, say that you know it’s a difficult problem, and ask what kind of answer is good enough.`,
-        guess(
-          'You do everything on the flyer yourself. How long does it take?',
-          'Still 9 days=Then the text and the design would have to happen at the same time.|*10 days=Right: 2 + 4 + 1 + 3. With one worker, everything adds up.|It depends on the order=Any valid order takes the same time, since you’re never idle.',
+        python(
+          `workers = 2  # try 1
+text, design, layout, printing = 2, 4, 1, 3
+
+if workers == 1:
+    first = text + design  # one after the other
+else:
+    first = max(text, design)  # side by side
+print("finished after", first + layout + printing, "days")`,
+          'Do it all yourself: set `workers` to `1`.',
+          'workers = 2 ~> workers = 1',
+          'finished after 10 days',
         ),
       ),
     ],

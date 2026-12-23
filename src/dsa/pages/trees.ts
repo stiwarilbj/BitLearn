@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { tree } from './boards.ts'
 import {
   choose,
   code,
   compare,
   dial,
-  guess,
   lesson,
   page,
   sim,
@@ -69,9 +69,21 @@ But the shape isn't a gift. In a search tree, it depends on the order in which t
         `There’s a small trap in the word *height*. Some people count nodes, and others count the steps between them.
 
 Your formula stays the same. Only the value for the empty tree changes: 0 if you count nodes, −1 if you count edges.`,
-        guess(
-          'A tree has only one node. How high is it?',
-          '1=If you count nodes, yes.|0=If you count edges, yes.|*It depends on the definition=Right. Both are common, so ask which one is meant.',
+        python(
+          `empty = 0  # height of an empty tree, try -1
+
+def height(node):
+    if node is None:
+        return empty
+    left, right = node
+    return 1 + max(height(left), height(right))
+
+leaf = (None, None)
+print("one node:", height(leaf))
+print("a parent with a child:", height((leaf, None)))`,
+          'Count the edges: set `empty` to `-1`.',
+          'empty = 0 ~> empty = -1',
+          'one node: 0',
         ),
       ),
     ],
@@ -264,9 +276,24 @@ So count before you start. If three people are waiting *now*, then the next thre
         `Somebody writes \`while line:\` for the inner loop as well.
 
 The code still visits everyone, in the right order. That’s why this bug is easy to overlook until you see the output.`,
-        guess(
-          'What happens to the levels?',
-          'They come out in reverse=The order isn’t affected. The grouping is.|*They all end up in one list=Right. The line isn’t empty until the whole tree is done.|The loop never ends=It does end. A tree has only so many nodes.',
+        python(
+          `freeze = False  # try True
+children = {5: [2, 7], 2: [1, 3], 7: [], 1: [], 3: []}
+
+line, levels = [5], []
+while line:
+    level = []
+    size = len(line)
+    while line and (not freeze or size > 0):
+        node = line.pop(0)
+        level.append(node)
+        line += children[node]
+        size -= 1  # without this, it eats the next floor, too
+    levels.append(level)
+print(levels)`,
+          'Freeze the size: set `freeze` to `True`.',
+          'freeze = False ~> freeze = True',
+          '[[5], [2, 7], [1, 3]]',
         ),
       ),
     ],
@@ -337,9 +364,19 @@ At the root, there are no limits, so start with minus and plus infinity. Notice 
         `You already know what a search tree looks like when you squash it flat.
 
 Both solutions take one walk through the tree. Choose the one you can explain without stumbling.`,
-        guess(
-          'You read the tree in inorder. What do you have to check?',
-          '*Each key is larger than the one before=Yes. One comparison per node, with the previous key as your only memory.|The first key is the smallest=That’s necessary, but the rest could still be mixed up.|The root is in the middle=It doesn’t have to be. The tree may be lopsided.',
+        python(
+          `inorder = [1, 3, 6, 8]  # the squashed tree, try 2 for 6
+
+for a, b in zip(inorder, inorder[1:]):
+    # Each key has to be larger than the one before.
+    if a >= b:
+        print(a, "then", str(b) + ": not a search tree")
+        break
+else:
+    print("a search tree")`,
+          'Hide a mistake: change the `6` to `2`.',
+          'inorder = [1, 3, 6, 8] ~> inorder = [1, 3, 2, 8]',
+          '3 then 2: not a search tree',
         ),
       ),
     ],
@@ -444,9 +481,24 @@ If both sides say yes, the paths split right here. If only one does, pass its an
         `If the tree is sorted, you don’t need to search both sides.
 
 Whenever a task mentions that a tree is a [[binary search tree]], use it. It’s never mentioned by accident.`,
-        guess(
-          'You’re at 50 and looking for the common ancestor of 20 and 40. Where is it?',
-          '50=50 is above both, but there may be a closer one.|*Somewhere on the left=Right, both are smaller. Go left until they’re on different sides.|Somewhere on the right=Everything there is larger than 50.',
+        python(
+          `tree = {50: (30, 70), 30: (20, 40), 70: (60, 80)}
+a, b = 20, 40  # try 20, 60
+
+here = 50
+while True:
+    left, right = tree[here]
+    # Both on the same side? Then follow them.
+    if a < here and b < here:
+        here = left
+    elif a > here and b > here:
+        here = right
+    else:
+        break
+print("they split at", here)`,
+          'Look for the ancestor of 20 and `60`.',
+          'a, b = 20, 40 ~> a, b = 20, 60',
+          'they split at 50',
         ),
       ),
     ],
@@ -530,9 +582,20 @@ This pattern is common with trees: *return* one thing, and *remember* another.`,
         `You might think the longest walk has to pass through the root. It’s the obvious guess.
 
 So the best score has to be collected at *every* node. If you only look at the root, a lopsided tree will prove you wrong.`,
-        guess(
-          'When does the longest walk stay away from the root?',
-          'Never, the root connects both sides=It connects them, but one side might be tiny.|*When one side has two long arms=Yes. Then the longest walk turns around further down.|When the tree is small=Size has nothing to do with it. Shape does.',
+        python(
+          `only_root = True  # try False
+# how far each node reaches on its left and right side
+arms = {"root": (3, 0), "B": (2, 2), "leaf": (0, 0)}
+
+best = 0
+for node, (left, right) in arms.items():
+    if only_root and node != "root":
+        continue
+    best = max(best, left + right)  # a walk that turns here
+print("longest walk:", best)`,
+          'Look at every node: set `only_root` to `False`.',
+          'only_root = True ~> only_root = False',
+          'longest walk: 4',
         ),
       ),
     ],

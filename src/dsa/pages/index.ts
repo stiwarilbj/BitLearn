@@ -1,6 +1,7 @@
+import { withHands, type Taught } from '../../read/model.ts'
 import { withExamples } from '../../run/lessons.ts'
+import { tries } from '../hands/index.ts'
 import { examples } from './examples.ts'
-import type { Taught } from '../../read/model.ts'
 import { foundations } from './foundations.ts'
 import { arrays } from './arrays.ts'
 import { pointers } from './pointers.ts'
@@ -27,8 +28,11 @@ const units: Taught[][] = [
   dynamic,
   rounds,
 ]
-export const taught: Record<number, Taught> = withExamples(
-  Object.fromEntries(units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t]))),
-  examples,
+export const taught: Record<number, Taught> = withHands(
+  withExamples(
+    Object.fromEntries(units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t]))),
+    examples,
+  ),
+  tries,
 )
 export { terms } from './terms.ts'

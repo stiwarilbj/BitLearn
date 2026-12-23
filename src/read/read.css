@@ -707,6 +707,14 @@
   border: 0;
   background: none;
 }
+/* Code may be wider than the text around it, so that a line stays on one line. */
+@media (min-width: 900px) {
+  .rd-touch[data-touch='run'] {
+    --wide: min(1120px, 100vw - 96px);
+    width: var(--wide);
+    margin-left: calc(50% - var(--wide) / 2);
+  }
+}
 .rd-touch + p {
   margin-top: 0.75em;
 }

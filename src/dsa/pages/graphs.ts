@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { net, squares } from './boards.ts'
 import {
   branch,
@@ -6,7 +7,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   lesson,
   loop,
   map,
@@ -60,9 +60,24 @@ The dictionary does two jobs. It holds the result, and it prevents you from walk
         `You can mark a node when you *discover* it or when you take it out of the queue.
 
 In a dense graph, that small difference can fill your memory. The rule is short: *mark it when you add it.*`,
-        guess(
-          'You mark nodes only when you take them out. What goes wrong?',
-          'The distances are wrong=They can still be right, if you check again. It just gets wasteful.|*The same node waits in line several times=Yes. Everyone who knows it adds it again, since nobody has marked it yet.|The search never ends=It ends. It just takes a detour.',
+        python(
+          `mark = "leave"  # try "join"
+friends = {"A": "BC", "B": "AD", "C": "AD", "D": "BC"}
+
+line, seen, joined = ["A"], {"A"}, 1
+while line:
+    person = line.pop(0)
+    seen.add(person)
+    for friend in friends[person]:
+        if friend not in seen:
+            line.append(friend)
+            joined += 1
+            if mark == "join":
+                seen.add(friend)  # nobody can add them again
+print("joined the line:", joined, "for", len(friends), "people")`,
+          'Mark them when they join: set `mark` to `"join"`.',
+          'mark = "leave" ~> mark = "join"',
+          'joined the line: 4',
         ),
       ),
     ],
@@ -190,9 +205,18 @@ So loop over the *people*, not over the list. It’s one line, and it’s the mo
         `There’s a loop, and inside it, there’s a whole search. Time for the usual question.
 
 For graphs, the cost has two parts, since a graph can have few nodes and many connections, or the other way around. Always name both.`,
-        guess(
-          'n people and m friendships. How much work is it?',
-          'About n × m=The search doesn’t start over for everyone. It skips those who are marked.|*About n + m=Yes. Each person is visited once, and each friendship is looked at twice, once from each side.|About n²=Only if everybody knows everybody.',
+        python(
+          `people = 100
+friendships = 150  # try 4950
+
+# Each person is visited once.
+# Each friendship is seen from both of its ends.
+looks = people + 2 * friendships
+print("looks:", looks)
+print("not", people * friendships)`,
+          'Everybody knows everybody: set `friendships` to `4950`.',
+          'friendships = 150 ~> friendships = 4950',
+          'looks: 10000',
         ),
       ),
     ],
@@ -271,9 +295,25 @@ In Python, a missing check is especially nasty. Row −1 isn’t an error, it’
         `Turning visited land into water saves you a separate list of visited squares.
 
 It’s a small question, and it shows that you think about the person who calls your function.`,
-        guess(
-          'Is it all right to overwrite the grid?',
-          'Always, it’s faster=The caller may still need the map. Then you’ve just drowned it.|Never=If the grid is yours, it’s a neat way to save memory.|*Only if they agree=Right. Otherwise, use a set, or restore the map at the end.',
+        python(
+          `make_copy = False  # try True
+row = ["x", "x", "."]
+
+def count_land(cells):
+    if make_copy:
+        cells = list(cells)
+    count = 0
+    for i, cell in enumerate(cells):
+        if cell == "x":
+            cells[i] = "."  # flooded, so it isn't counted twice
+            count += 1
+    return count
+
+print("land:", count_land(row))
+print("caller still has:", row)`,
+          'Work on a copy: set `make_copy` to `True`.',
+          'make_copy = False ~> make_copy = True',
+          "caller still has: ['x', 'x', '.']",
         ),
       ),
     ],
@@ -332,9 +372,20 @@ Many graph algorithms are variations on that one program. Learn it well, and the
         `The line is empty, but two tasks haven’t been done.
 
 So this method comes with a free test for circles. Compare the number of finished tasks with the number of all tasks.`,
-        guess(
-          'What happened?',
-          'The program is too slow=It’s finished. Nobody is left in line.|*They’re waiting for each other=Yes, there’s a circle. No order in the world can solve that.|They weren’t important=Every task is supposed to be done, important or not.',
+        python(
+          `rules = [("A", "B"), ("B", "C"), ("C", "B")]  # B and C wait
+tasks, done = ["A", "B", "C"], []
+
+while True:
+    ready = [t for t in tasks if t not in done
+             and all(a in done for a, b in rules if b == t)]
+    if not ready:
+        break  # everybody left is waiting for someone
+    done.append(ready[0])
+print("done:", len(done), "of", len(tasks), done)`,
+          'Drop the last rule: remove `("C", "B")`.',
+          '("B", "C"), ("C", "B")] ~> ("B", "C")]',
+          'done: 3 of 3',
         ),
       ),
     ],
@@ -417,9 +468,16 @@ There’s a second trick: let the smaller club follow the larger one. With both 
         `It’s a wonderful structure with one clear limit.
 
 If groups only ever grow, use it. If they also fall apart, you need to search the graph again.`,
-        guess(
-          'Ana and Ben fall out, and their connection is deleted. Can the clubs be separated?',
-          'Yes, just reset Ben=Others may follow Ben, or have been moved because of him.|*Not easily=Right. It has forgotten *why* people are together.|Only for small clubs=The size doesn’t matter. The information is gone.',
+        python(
+          `joins = [("Ana", "Ben"), ("Ana", "Cy")]  # try ("Ben", "Cy")
+print("remembered: one club, speaker Ana")  # in both cases
+
+# What if Ben leaves? You need the old joins to find out.
+left = [pair for pair in joins if "Ben" not in pair]
+print("without Ben:", 2 - len(left), "clubs")`,
+          'Try another history: join Ana and Cy through Ben, `("Ben", "Cy")`.',
+          'joins = [("Ana", "Ben"), ("Ana", "Cy")] ~> joins = [("Ana", "Ben"), ("Ben", "Cy")]',
+          'without Ben: 2 clubs',
         ),
       ),
     ],

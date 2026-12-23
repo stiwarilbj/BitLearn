@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { row, spans, tree } from './boards.ts'
 import {
   choose,
   code,
   compare,
   dial,
-  guess,
   lengths,
   lesson,
   lines,
@@ -75,9 +75,17 @@ A million items, and at most nineteen swaps. That’s why heaps are used whereve
         `Be careful with what a heap promises. It’s easy to read more into it than there is.
 
 If you need everything in order, take the top away again and again. That’s called heapsort.`,
-        guess(
-          'In a min-heap stored as a list, is the second item the second smallest?',
-          'Yes, always=Only the first place is certain.|*Not necessarily=Right. The second smallest is one of the two children, and it could be the other one.|Only in small heaps=Even with three items, it can go either way.',
+        python(
+          `heap = [1, 2, 7]  # try 1, 7, 2
+
+ok = heap[0] <= heap[1] and heap[0] <= heap[2]
+print("a valid heap:", ok)
+# Parents before children, but children in any order
+print("second item:", heap[1])
+print("second smallest:", sorted(heap)[1])`,
+          'Swap the two small ones: use `[1, 7, 2]`.',
+          'heap = [1, 2, 7] ~> heap = [1, 7, 2]',
+          'second item: 7',
         ),
       ),
     ],
@@ -199,9 +207,18 @@ On average, the work is linear, because the part you continue with keeps getting
         `Finally, the edge case for this one.
 
 You’ll have noticed the pattern by now. Half of the interview is code, and the other half is asking what should happen when things get odd.`,
-        guess(
-          'The list is 7, 7, 7, and you want the second largest distinct value. What now?',
-          'Return 7=There’s only one different value, so 7 is the largest.|Return 0=An invented number is the worst option. Nobody will notice that it’s wrong.|*Ask what they expect=Right. It could be “nothing”, an error, or the largest one.',
+        python(
+          `k = 2  # try 1
+values = sorted(set([7, 7, 7]), reverse=True)
+
+if k <= len(values):
+    print("number", k, "is", values[k - 1])
+else:
+    # Say so. An invented number would go unnoticed.
+    print("there are only", len(values), "different values")`,
+          'Ask for the largest one: set `k` to `1`.',
+          'k = 2 ~> k = 1',
+          'number 1 is 7',
         ),
       ),
     ],
@@ -287,9 +304,23 @@ Search engines and databases do this all the time. Each part of the data is sort
         `There’s a trap in Python that has cost many people their nerves.
 
 Put the number of the line between the two: value, line, node. The line numbers differ, so nobody ever compares the nodes.`,
-        guess(
-          'The heap holds pairs of a value and a node, and two values are equal. What does Python do?',
-          'It picks one at random=Python doesn’t guess. It compares the next part of the pair.|*It compares the nodes=Exactly. And if nodes can’t be compared, your program crashes.|It keeps the older one=Only if you store the age as well.',
+        python(
+          `with_row = False  # try True
+class Node:
+    pass
+
+a, b = (5, Node()), (5, Node())
+if with_row:
+    a, b = (5, 0, Node()), (5, 1, Node())
+try:
+    # Equal numbers? Then Python compares the next part.
+    print("a first:", a < b)
+    print("no problem")
+except TypeError as problem:
+    print("crash:", problem)`,
+          'Put the row number in between: set `with_row` to `True`.',
+          'with_row = False ~> with_row = True',
+          'no problem',
         ),
       ),
     ],
@@ -365,9 +396,17 @@ print("busy:", sum(b - a for a, b in blocks))`,
         `One meeting ends at 3, and the next one begins at 3.
 
 In code, the whole difference is one character: \`<=\` or \`<\`. In a calendar, it’s the difference between a free moment and none.`,
-        guess(
-          'Are 1–3 and 3–5 one block or two?',
-          'One, obviously=For “busy or free”, that makes sense.|Two, obviously=For “which meetings collide”, that makes sense.|*It depends on the question=Yes. So ask, and write the answer next to your code.',
+        python(
+          `last_end = 3  # the first meeting ends at 3
+start = 3  # and the next one begins
+
+if start <= last_end:  # try <
+    print("one block, I'm busy all the time")
+else:
+    print("two blocks, they don't collide")`,
+          'Ask for collisions: change `<=` to `<`.',
+          'start <= last_end ~> start < last_end',
+          'two blocks',
         ),
       ),
     ],
@@ -513,9 +552,17 @@ One pass, and only one number to remember: when you’re free again. Nobody had 
         `Change one detail: some concerts are worth more to you than others.
 
 A small change in the task can destroy a beautiful solution. You’ll see how to handle this one in the last lesson of the course.`,
-        guess(
-          'Does the rule still give you the best day?',
-          'Yes, more concerts are always better=Not if one of them is worth more than two others together.|*No=Right. A long concert you love may beat two short ones you don’t care about.|Only if they don’t overlap=Then there’s nothing to choose. You’d simply see them all.',
+        python(
+          `joy = {"headliner": 1, "opener": 1, "duo": 1}  # try 10
+
+# The headliner plays all evening, the others fit one after another.
+both = joy["opener"] + joy["duo"]
+print("two short ones:", both, " headliner:", joy["headliner"])
+print("better:", "two short ones" if both > joy["headliner"]
+      else "only the headliner")`,
+          'You love the headliner: set its `joy` to `10`.',
+          'joy = {"headliner": 1, ~> joy = {"headliner": 10,',
+          'better: only the headliner',
         ),
       ),
     ],

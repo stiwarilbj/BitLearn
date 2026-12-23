@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { sum } from '../../llm/model.ts'
 import { row, tall } from './boards.ts'
 import {
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   lengths,
   lesson,
   lines,
@@ -90,9 +90,26 @@ print("left stopped at", left)`,
         `Half of all searches look for something that doesn’t exist. How does the loop find out?
 
 It’s a pleasant side effect that \`left\` now stands exactly where the missing value would belong. The next lessons make use of that.`,
-        guess(
-          'What does the range look like when the value is missing?',
-          '*Left has passed right=Yes. There’s nothing left between them, so the loop ends.|It covers the whole list=The range shrinks at every step, whether or not the value exists.|It has one item left=That item gets checked, too. Then it’s gone.',
+        python(
+          `numbers = [3, 6, 9, 12]
+target = 8  # try 9
+
+left, right = 0, len(numbers) - 1
+while left <= right:
+    middle = (left + right) // 2
+    if numbers[middle] == target:
+        print("found at", middle)
+        break
+    if numbers[middle] < target:
+        left = middle + 1
+    else:
+        right = middle - 1
+else:
+    # The two edges have crossed, so nothing is left.
+    print("not here, it would belong at", left)`,
+          'Look for `9`, which is there.',
+          'target = 8 ~> target = 9',
+          'found at 2',
         ),
       ),
     ],
@@ -218,9 +235,20 @@ Python has both ready to use, called \`bisect_left\` and \`bisect_right\`.`,
         `Sometimes you need the last equal item itself, not the place behind it. That’s one step back, if it exists.
 
 Every boundary search can end outside the list or next to something else. A look at the actual value settles it.`,
-        guess(
-          'The upper bound of 7 is position 5. Is there a 7 at position 4?',
-          'Yes, always=Position 4 holds the last value that’s 7 *or less*. It could be a 6.|*Only if you check=Right. The upper bound exists even if there’s no 7 at all.|No, never=If there’s a 7 in the list, that’s exactly where the last one is.',
+        python(
+          `from bisect import bisect_right
+numbers = [2, 4, 6, 9]
+value = 7  # try 6
+
+last = bisect_right(numbers, value) - 1
+# The place exists either way, so look at what's there.
+if last >= 0 and numbers[last] == value:
+    print("last one at", last)
+else:
+    print("there is no", value, "- found", numbers[last])`,
+          'Look for `6`, which exists.',
+          'value = 7 ~> value = 6',
+          'last one at 2',
         ),
       ),
     ],
@@ -248,9 +276,19 @@ Or you look up two positions: the first person born in May, at 338, and the firs
         `The nice thing is that empty groups need no special treatment.
 
 Compare that with the search that finds *some* match and then walks left and right. It has to handle *not found* separately, and it can be terribly slow.`,
-        guess(
-          'Both searches return position 5. How many matches are there?',
-          'One, at position 5=If there were one, the end of the group would be at 6.|*None=Yes. 5 − 5 = 0. The value would belong there, but it isn’t.|You can’t tell=You can. The difference is the number of matches, always.',
+        python(
+          `from bisect import bisect_left, bisect_right
+months = [2, 4, 5, 5, 5, 9]
+month = 6  # try 5
+
+start = bisect_left(months, month)
+end = bisect_right(months, month)
+print("both searches:", start, "and", end)
+# No special case: an empty group simply has the size 0.
+print("people:", end - start)`,
+          'Ask for `5`, which exists.',
+          'month = 6 ~> month = 5',
+          'people: 3',
         ),
       ),
     ],
@@ -357,9 +395,23 @@ Three looks for six items. If the middle is smaller, it might be the minimum its
         `It would seem just as good to compare with the *left* end. Try that on a list that hasn’t been rotated at all.
 
 It’s a good example of why the boring case belongs in your tests. A rotation by zero is still a rotation.`,
-        guess(
-          'The list is 2, 4, 6, 8. The middle, 4, is larger than the left end. What would you conclude?',
-          'The drop is on the right=That’s what the comparison suggests, and it’s wrong. The smallest is in front.|*Nothing certain=Right. The left end can’t tell “not rotated” from “drop on the right”.|The list isn’t sorted=It is, from start to end.',
+        python(
+          `against = 0  # 0 is the left end, try -1 for the right end
+numbers = [2, 4, 6, 8]  # not rotated at all
+
+left, right = 0, len(numbers) - 1
+while left < right:
+    middle = (left + right) // 2
+    end = numbers[left] if against == 0 else numbers[right]
+    # A larger middle means: the drop is on the right.
+    if numbers[middle] > end or (against == 0 and middle == left):
+        left = middle + 1
+    else:
+        right = middle
+print("smallest:", numbers[left])`,
+          'Compare with the right end: set `against` to `-1`.',
+          'against = 0 ~> against = -1',
+          'smallest: 2',
         ),
       ),
     ],
@@ -427,9 +479,21 @@ Did you notice the 5 near the beginning? It’s a peak as well, and the search n
         `Be careful with what you promise.
 
 Read the task twice. *Find a peak* and *find the maximum* differ by one word and by a factor of thousands.`,
-        guess(
-          'Does this method find the highest peak?',
-          'Yes, it always climbs=It climbs to the nearest top it’s led to. A higher one may be behind it.|*Not necessarily=Right. For the highest one, you’d have to look at every item.|Yes, if the list is long=The length doesn’t change what it promises.',
+        python(
+          `look_at_all = False  # try True
+heights = [1, 20, 3, 4, 9, 2, 1]
+
+left, right = 0, len(heights) - 1
+while left < right:
+    middle = (left + right) // 2
+    if heights[middle] < heights[middle + 1]:
+        left = middle + 1  # up is good enough
+    else:
+        right = middle
+print("found:", max(heights) if look_at_all else heights[left])`,
+          'Search every item: set `look_at_all` to `True`.',
+          'look_at_all = False ~> look_at_all = True',
+          'found: 20',
         ),
       ),
     ],
@@ -582,9 +646,21 @@ Seven tries out of two hundred. And you know that 60 is right because 59 isn’t
         `Before you search an answer this way, make sure that there’s a single turning point.
 
 Phrases like *the smallest … that still* or *the largest … that fits* are a strong hint. Then look for the check that answers yes or no.`,
-        guess(
-          'Which of these can’t you find with this method?',
-          'The smallest bag that fits it all=You can. Every bigger bag fits as well.|*The price that earns the most=Right. Profit goes up and then down again, so there’s no single switch.|The first version with a bug=You can. It’s broken from then on.',
+        python(
+          `ask = "fits"  # try "profit"
+sizes = [1, 2, 3, 4, 5, 6]
+
+if ask == "fits":
+    row = [size >= 4 for size in sizes]  # is the bag big enough?
+else:
+    row = [size * (7 - size) >= 12 for size in sizes]
+print(row)
+
+switches = sum(a != b for a, b in zip(row, row[1:]))
+print("one switch" if switches == 1 else "can't search this")`,
+          'Look at the profit: set `ask` to `"profit"`.',
+          'ask = "fits" ~> ask = "profit"',
+          "can't search this",
         ),
       ),
     ],

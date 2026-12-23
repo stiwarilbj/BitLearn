@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import { net, row, squares, tall } from './boards.ts'
 import {
@@ -5,7 +6,6 @@ import {
   code,
   dial,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -115,9 +115,15 @@ Inputs like this are called [[edge cases|edge case]]. They look like nitpicking,
         `Not every calculation is helpless without data. Try this one.
 
 A sum starts at 0, and a product starts at 1. Those are numbers that change nothing. For the *largest* item, no such number exists among ordinary integers, so you need another plan.`,
-        guess(
-          'What’s the sum of an empty list?',
-          '*0=Right. Adding nothing leaves you at zero, and every language agrees.|None=You could do that, but then every caller has to handle it.|An error=Unusual. Zero is a perfectly good total for nothing.',
+        python(
+          `nothing = []
+
+print("sum:", sum(nothing))  # try max
+print("all fine:", all(nothing))
+# A sum has a natural start value. A maximum doesn't.`,
+          'Ask for the largest: change `sum` to `max`.',
+          'print("sum:", sum(nothing)) ~> print("max:", max(nothing))',
+          'ValueError',
         ),
       ),
     ],
@@ -292,9 +298,19 @@ A computer does very roughly a hundred million simple steps in a second. So look
         `Work isn’t the only thing that grows. If you copy the input, you need as much space again.
 
 Say both when you describe a solution: *linear time, linear space*. It takes three seconds and shows that you’ve thought about it.`,
-        guess(
-          'You put every item of a list into a set. How much extra memory is that?',
-          'O(1), it’s one set=One set, but it holds everything you put in.|*O(n)=Yes. In the worst case, all items are different and all of them are stored.|O(n²)=It would need a place for every pair. It only stores items.',
+        python(
+          `keep = "everything"  # try "largest"
+memory = set()
+
+for value in range(1000):
+    if keep == "everything":
+        memory.add(value)  # grows with the input
+    else:
+        memory = {max(memory | {value})}  # never more than one
+print("values in memory:", len(memory))`,
+          'Remember only the best: set `keep` to `"largest"`.',
+          'keep = "everything" ~> keep = "largest"',
+          '/in memory: 1$/',
         ),
       ),
     ],

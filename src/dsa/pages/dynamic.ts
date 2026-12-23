@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { row, squares, tall } from './boards.ts'
 import {
   branch,
   choose,
   code,
   dial,
-  guess,
   lengths,
   lesson,
   page,
@@ -217,9 +217,19 @@ Three lookups for each amount, one per coin. For 10,000 cents, that’s 30,000 s
         `With coins of 2 and 4, you can’t pay 3. The table needs a way to say so.
 
 Then *one more coin than impossible* stays impossible, and no special case is needed.`,
-        guess(
-          'Which value should an impossible amount get?',
-          '0=Zero means “no coins needed”. Others would build on it and get wonderful, wrong results.|−1=It’s often what you return at the end. Inside the table, −1 looks like the best deal ever.|*Something huge=Right. An endlessly large number never wins a comparison, so it takes care of itself.',
+        python(
+          `mark = 0  # what impossible amounts get, try 99
+coins = [2, 4]
+
+need = [0]
+for n in range(1, 8):
+    options = [need[n - c] + 1 for c in coins if c <= n]
+    # With no option at all, only the mark is left.
+    need.append(min(options + [99]) if options else mark)
+print("pay 7:", need[7] if need[7] < 99 else "not possible")`,
+          'Mark impossible amounts with a huge number: set `mark` to `99`.',
+          'mark = 0 ~> mark = 99',
+          'pay 7: not possible',
         ),
       ),
     ],
@@ -359,9 +369,19 @@ It’s a nice reunion. The [[lower bound]] from an earlier unit turns up inside 
         `Does 2, 2, 3 count as a rise of three, or only of two?
 
 One word in the task, *strictly* or *not strictly*, decides between two library functions.`,
-        guess(
-          'Equal neighbors are allowed. What changes in the code?',
-          'Nothing=Then the second 2 would replace the first one, and the length would stay the same.|*Search for the upper bound=Yes. An equal number then goes behind the old one and makes the sequence longer.|Sort the input=Then you’d lose the order, and that’s the whole point.',
+        python(
+          `from bisect import bisect_left, bisect_right
+equal_ok = False  # try True
+
+find = bisect_right if equal_ok else bisect_left
+endings = []
+for n in [2, 2, 3]:
+    # Behind the old 2, or in its place?
+    endings[find(endings, n):find(endings, n) + 1] = [n]
+print("longest:", len(endings))`,
+          'Allow equal neighbors: set `equal_ok` to `True`.',
+          'equal_ok = False ~> equal_ok = True',
+          'longest: 3',
         ),
       ),
     ],
@@ -455,9 +475,22 @@ This is the [[knapsack]] problem. It shows up wherever something is limited: mon
         `The camera gives you 5 points per kilo, and the others only 4.8. So the camera goes in first, right?
 
 A good ratio doesn’t help if it leaves a gap that nothing fits into. If you could cut items into pieces, the rule would work. With whole items, it doesn’t.`,
-        guess(
-          'What’s the most valuable suitcase with 10 kilos?',
-          'The camera, 30=It leaves 4 kilos empty, and nothing else fits.|*Boots and coat, 48=Yes. Two “worse” items use the space completely.|All three, 78=That would be 16 kilos.',
+        python(
+          `rule = "try everything"  # try "points per kilo"
+things = {"camera": (6, 30), "boots": (5, 24), "coat": (5, 24)}
+limit = 10
+
+if rule == "points per kilo":
+    # The camera gives 5 per kilo, but leaves 4 kilos empty.
+    best = things["camera"][1]
+else:
+    pairs = [(things[a], things[b]) for a in things for b in things
+             if a < b]
+    best = max(a[1] + b[1] for a, b in pairs if a[0] + b[0] <= limit)
+print("points:", best)`,
+          'Take the best deal first: set `rule` to `"points per kilo"`.',
+          'rule = "try everything" ~> rule = "points per kilo"',
+          'points: 30',
         ),
       ),
     ],
@@ -556,9 +589,20 @@ If the task asks for *any* best plan, it doesn’t matter. If it wants the short
         `You’ve been praised for saving memory by keeping only the last two totals.
 
 So ask early: *do you need just the value, or the choices as well?* It decides how much you may throw away.`,
-        guess(
-          'Can you still find out which days were chosen?',
-          'Yes, from the last two totals=They only tell you about the last step.|*No, not from two numbers=Right. To walk back, you need the whole row, or your notes.|Only by sorting=Sorting would mix up the days.',
+        python(
+          `keep = 2  # how many totals you keep, try 99
+totals = [0, 5, 5, 9][-keep:]
+print("still there:", totals)
+
+if len(totals) == 4:
+    # A change in the totals means: this day was taken.
+    days = [i for i in range(1, 4) if totals[i] != totals[i - 1]]
+    print("days", " and ".join(str(d) for d in days))
+else:
+    print("nobody knows which days they were")`,
+          'Keep the whole row: set `keep` to `99`.',
+          'keep = 2 ~> keep = 99',
+          'days 1 and 3',
         ),
       ),
     ],

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { row, squares } from './boards.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   choose,
   code,
   dial,
-  guess,
   lengths,
   lesson,
   lines,
@@ -80,9 +80,19 @@ Ten more items mean a thousand times the work. A faster computer hardly helps, s
         `Interview tasks come with limits, and those limits talk to you.
 
 If it said 100,000, you’d know that there must be a cleverer way. Read the limits before you think about the solution.`,
-        guess(
-          'The task says: at most 20 items. What does that suggest?',
-          '*Trying all subsets is fine=Yes. Twenty items make about a million subsets, and a computer can handle that.|The solution must be linear=For 20 items, nearly anything would be fast enough.|Nothing, it’s just a number=Somebody chose it on purpose.',
+        python(
+          `items = 20  # the limit in the task, try 60
+per_second = 10_000_000
+
+seconds = 2 ** items / per_second
+if seconds < 60:
+    print("trying everything takes", round(seconds, 1), "seconds")
+else:
+    # Now you need a better idea.
+    print("trying everything takes", seconds // 31_536_000, "years")`,
+          'Raise the limit: set `items` to `60`.',
+          'items = 20 ~> items = 60',
+          'years',
         ),
       ),
     ],
@@ -137,9 +147,17 @@ If the order matters, you’re arranging. If it doesn’t, you’re selecting. T
         `Identical items make things more interesting.
 
 Swapping two identical letters gives you the same word. If you don’t want it twice in your list, you have to prevent it. That’s coming up in this unit.`,
-        guess(
-          'How many different words can you make from the letters E, E and L?',
-          '6=That would be right for three different letters.|*3=Yes: EEL, ELE and LEE. Each of them would come up twice.|2=You’ve missed one. The L can stand in three places.',
+        python(
+          `from itertools import permutations
+word = "EEL"  # try "ELF"
+
+every = ["".join(p) for p in permutations(word)]
+print("all:", *every)
+# A set keeps only one of each.
+print("different:", len(set(every)))`,
+          'Use three different letters: `"ELF"`.',
+          'word = "EEL" ~> word = "ELF"',
+          'different: 6',
         ),
       ),
     ],
@@ -233,9 +251,19 @@ print("steps:", sum(len(p) for p in found))`,
         `There’s a way to avoid the undo. Hand each call a *new* notebook: \`explore(next, path + [next])\`.
 
 For short paths, it’s perfectly acceptable and harder to get wrong. Say what it costs, and use it if it’s allowed.`,
-        guess(
-          'What’s the price of that?',
-          'It gives wrong results=No, it’s correct. Nobody can ruin your notes if everybody has their own.|*Copying at every step=Right. With a path of length 1,000, that’s a lot of copying.|It can’t be used in recursion=It’s made for recursion. Each call simply gets its own list.',
+        python(
+          `length = 10  # try 1000
+
+copied = 0
+path = []
+for step in range(length):
+    copied += len(path)  # a new notebook gets all the old notes
+    path = path + ["L"]
+print("path:", len(path))
+print("copied letters:", copied)`,
+          'Take a longer path: set `length` to `1000`.',
+          'length = 10 ~> length = 1000',
+          'copied letters: 499500',
         ),
       ),
     ],
@@ -291,9 +319,20 @@ When a box says 0, you’ve found a combination. When a number no longer fits, t
         `Look at the picture again. After taking the 4, only a 2 is left to fill. Why doesn’t the search take a 2 there?
 
 In code, that’s a start index passed along to the next call. If each number may be used only once, pass the *next* index.`,
-        guess(
-          'What’s the reason?',
-          'It’s a mistake in the drawing=It’s intended. 2 + 4 has already been found on the left.|*It only looks at the same or later numbers=Yes. That way, each combination shows up in one order only.|Because 2 doesn’t fit=It would fit. It just gives you a combination you already have.',
+        python(
+          `numbers = [2, 4]
+found = []
+
+for i, first in enumerate(numbers):
+    start = i  # try 0
+    for second in numbers[start:]:
+        # Only pairs that spend exactly 6
+        if first + second == 6:
+            found.append((first, second))
+print(found)`,
+          'Start from the beginning every time: set `start` to `0`.',
+          'start = i ~> start = 0',
+          '[(2, 4), (4, 2)]',
         ),
       ),
     ],
@@ -408,9 +447,21 @@ There’s no check at the end. If the text is long enough, it *is* valid, becaus
         `Some starts can’t be saved.
 
 The earlier you notice, the better. With a wrong first character, you’d otherwise go on to build half of all possible texts for nothing.`,
-        guess(
-          'The text begins with a closing bracket. What could you add to fix it?',
-          'An opening one=It would come too late. The first bracket has already closed something that wasn’t there.|*Nothing=Right. It went below the ground, and nothing that comes later changes that.|Two opening ones=Then even more would be left open at the end.',
+        python(
+          `from itertools import product
+start = ")"  # try "("
+
+good = 0
+for rest in product("()", repeat=5):
+    height, fine = 0, True
+    for sign in start + "".join(rest):
+        height += 1 if sign == "(" else -1
+        fine = fine and height >= 0  # never below the ground
+    good += fine and height == 0
+print("can be completed:", good, "of 32 ways")`,
+          'Start with an opening one: set `start` to `"("`.',
+          'start = ")" ~> start = "("',
+          'can be completed: 5',
         ),
       ),
     ],
@@ -462,9 +513,20 @@ When you leave, put the letter back. If you return early after a success, put it
         `Sometimes, you can say *no* without taking a single step.
 
 It’s a cheap check with a large effect, and it’s a kind of [[pruning]], too.`,
-        guess(
-          'The word has two Ps, but the grid has only one. What do you do?',
-          'Search anyway, just to be sure=It’ll fail, after trying every path to the only P.|*Return false right away=Yes. Count the letters once, and save yourself the search.|Use the P twice=The rules don’t allow it.',
+        python(
+          `letters = "APESTREE"  # everything in the grid
+word = "PEPPER"  # try "APE"
+
+for letter in set(word):
+    if word.count(letter) > letters.count(letter):
+        # Not enough of this letter, so no path can work.
+        print("return False, not enough of", letter)
+        break
+else:
+    print("start the search")`,
+          'Look for a word that could be there: `"APE"`.',
+          'word = "PEPPER" ~> word = "APE"',
+          'start the search',
         ),
       ),
     ],

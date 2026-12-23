@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { sum } from '../../llm/model.ts'
 import { row, tall } from './boards.ts'
 import {
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -86,9 +86,22 @@ A position that remembers where you are in a list is called a [[pointer]]. Two o
         `You won’t always be handed a sorted list. Then you have a decision to make.
 
 There’s a catch: sorting moves the numbers around. If they want the original *positions*, you have to carry those along.`,
-        guess(
-          'The list isn’t sorted, and you need one pair with a given sum. What do you do?',
-          'Two fingers anyway=Without order, a sum that’s too small tells you nothing about the other pairs.|*Sort it, or use a set=Both work. Sorting costs n log n. A set costs memory.|Give up on speed=No need. A set solves it in one pass.',
+        python(
+          `numbers = [9, 1, 7, 3]
+target = 12
+row = numbers  # try sorted(numbers)
+
+left, right = 0, len(row) - 1
+while left < right and row[left] + row[right] != target:
+    # Moving a finger only makes sense in a sorted list.
+    if row[left] + row[right] < target:
+        left += 1
+    else:
+        right -= 1
+print("pair:", row[left], "and", row[right] if left < right else "nobody")`,
+          'Sort first: use `sorted(numbers)` instead of `numbers`.',
+          'row = numbers ~> row = sorted(numbers)',
+          'pair: 3 and 9',
         ),
       ),
     ],
@@ -159,9 +172,19 @@ One small trap: a text with nothing but commas. The inner loops need to stop whe
         `A popular follow-up: may the word become a palindrome if you *delete one letter*?
 
 Try both, and you’re done. After that one repair, the rest has to match without any help.`,
-        guess(
-          'In “abcda”, the outer a’s match. Then b meets d. What now?',
-          'It’s hopeless=Not yet. You’re allowed to delete one letter.|*Skip the b, or skip the d=Right. Check “cd” and “bc”. If either were a palindrome, the answer would be yes. Here, it’s no.|Skip the first a=It matched. The trouble is further inside.',
+        python(
+          `word = "abcda"  # try "abxcba"
+
+for i, letter in enumerate(word):
+    rest = word[:i] + word[i + 1:]  # leave this one out
+    if list(rest) == list(reversed(rest)):
+        print("yes, without", letter)
+        break
+else:
+    print("no single letter saves it")`,
+          'Try a word that can be saved: `"abcba"` with an extra letter, `"abxcba"`.',
+          'word = "abcda" ~> word = "abxcba"',
+          'yes, without x',
         ),
       ),
     ],
@@ -212,9 +235,17 @@ That’s normal. The function returns the number 3, which means: *look at the fi
         `You’re writing into the same list that you’re still reading. It sounds dangerous.
 
 If you ever fill a list from the *back*, the same question comes up again with the roles reversed. Always check who’s ahead.`,
-        guess(
-          'Can the writing hand destroy a value the reading hand still needs?',
-          'Yes, make a copy=It would be safe, but you’d need the second shelf after all.|*No, it’s never ahead=Right. You write at most once for every read, so the writer stays behind or level.|Only in long lists=The length doesn’t matter. The order of the hands does.',
+        python(
+          `ahead = 0  # how far the writer is in front, try 2
+values = [1, 2, 3, 4, 5, 6]
+
+for read in range(len(values) - ahead):
+    # Behind or level is safe. In front, it overwrites the future.
+    values[read + ahead] = values[read]
+print(values)`,
+          'Let the writer run ahead: set `ahead` to `2`.',
+          'ahead = 0 ~> ahead = 2',
+          '[1, 2, 1, 2, 1, 2]',
         ),
       ),
     ],
@@ -354,9 +385,17 @@ The same idea works for other things you can take back: counts of letters, for e
         `A typical slip hides in the start value, and you’ve met it before.
 
 Also check the width. If the window is wider than the list, there’s no window at all, and you should have agreed on what happens then.`,
-        guess(
-          'All numbers are negative, and best starts at 0. What do you get?',
-          'The best window=Every real sum is below zero, so none of them can beat the start value.|*0, which isn’t a real sum=Right. Start with the sum of the first window.|An error=Unfortunately not. You get a wrong answer that looks fine.',
+        python(
+          `numbers = [-5, -3, -1, -8]
+best = 0  # try sum(numbers[:2])
+
+for start in range(len(numbers) - 1):
+    best = max(best, sum(numbers[start:start + 2]))
+# Zero isn't the sum of any window here.
+print("best:", best)`,
+          'Start with a real window: set `best` to `sum(numbers[:2])`.',
+          'best = 0 ~> best = sum(numbers[:2])',
+          'best: -4',
         ),
       ),
     ],
@@ -484,9 +523,23 @@ That’s true as long as no number is negative. With a −4 in the list, the sum
         `The code has a \`while\` inside a \`for\`. By now, you know what to ask.
 
 If the numbers can be negative, this problem gets much harder, and the solution uses running totals. In an interview, it’s enough to notice it and say so.`,
-        guess(
-          'n numbers, a growing right edge, a shrinking left edge. How many steps in total?',
-          'About n²=The left edge doesn’t start over for each right edge.|*At most 2n=Yes. Each number enters once and leaves once.|About n log n=Nothing is sorted and nothing is halved.',
+        python(
+          `size = 10  # try 1000
+numbers = [1 + i % 4 for i in range(size)]
+
+left = total = steps = 0
+for n in numbers:
+    total += n
+    steps += 1  # the right edge moves
+    while total >= 7:
+        total -= numbers[left]
+        left += 1
+        steps += 1  # the left edge moves, never back
+print("numbers:", size)
+print("steps:", steps, "- never more than", 2 * size)`,
+          'Use a longer list: set `size` to `1000`.',
+          'size = 10 ~> size = 1000',
+          'numbers: 1000',
         ),
       ),
     ],
