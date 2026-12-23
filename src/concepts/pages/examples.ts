@@ -335,7 +335,7 @@ print("same list?", ann is bo)`,
       'A variable is a name, not a box. Two names can stand for the same object, and `is` tells you whether they do.',
     ),
     between(
-      'The default that remembers',
+      'Watch the default list grow',
       `The empty list in the first line is created only once, when Python reads the function. Every call without a list gets the same one. It's a classic interview question.`,
       python(
         `
@@ -432,7 +432,7 @@ console.log(lamp.describe())`,
   ],
   733: [
     between(
-      'The door that closes by itself',
+      'Close it, even after an error',
       `Something goes wrong in the middle, and the last line never runs. \`with\` closes the door in any case, even if there's an error.`,
       python(
         `
@@ -649,7 +649,7 @@ console.log('charged in total:', charged)`,
   ],
   747: [
     between(
-      'Who should try again?',
+      'Retry only what’s worth it',
       `The first digit tells you who has to do something. With 5xx, the server has a problem, and waiting may help. With 4xx, the same request will fail again.`,
       js(
         `

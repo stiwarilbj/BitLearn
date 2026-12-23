@@ -322,6 +322,9 @@ export function compile(src: string): string {
   }
   const constant = () => {
     const x = binary(0)
+    // Only plain arithmetic is worked out here, before the program runs.
+    const other = x.v.replace(/\b(BigInt|asIntN|asUintN|Number|Math|trunc|imul|safe|\d\w*)\b/g, '')
+    if (/[^\s\d()+\-*/%<>=!&|^~?:.,]/.test(other)) wrong('expected a fixed number here')
     const n = Number(new Function('BigInt', 'safe', 'return ' + x.v)(BigInt, (y: number) => y))
     return Number.isInteger(n) ? n : wrong('expected a whole number')
   }

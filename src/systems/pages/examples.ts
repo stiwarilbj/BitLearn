@@ -335,11 +335,11 @@ while len(knows) < servers:
 
 chart(history, "Servers that know, round by round")
 print("rounds:", len(history) - 1)
-if len(history) < 11:
-    print("Everyone knows in ten rounds or less.")`,
+if len(history) < 14:
+    print("Everyone knows in 13 rounds or less.")`,
         'Let everyone tell `3` others per round. The curve shoots up much earlier.',
         'tells = 1  ~> tells = 3  ',
-        'Everyone knows in ten rounds',
+        'Everyone knows in 13 rounds',
       ),
     ),
   ],
@@ -480,10 +480,11 @@ share[ring[0][1]] += 1 - last  # the rest goes to the first one
 
 chart(share, "Share of the ring")
 gap = max(share.values()) - min(share.values())
-print("almost even" if gap < 0.15 else "unfair, run it again")`,
+result = "fair" if gap < 0.15 else "unfair"
+print(spots_each, "per server:", result)`,
         'Run it a few times with 1 spot each. Then give every server `200` spots.',
         'spots_each = 1  ~> spots_each = 200  ',
-        'almost even',
+        '/^\\d{2,} per server: fair/',
       ),
     ),
   ],

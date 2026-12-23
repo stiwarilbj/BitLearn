@@ -351,7 +351,7 @@ int main() {
   ],
   658: [
     between(
-      'A bucket with a hole',
+      'Watch a charge leak away',
       `The charge leaks away, a little every millisecond. If nobody refreshes it in time, a 1 turns into a 0. Find out how long you can wait.`,
       python(
         `
@@ -667,7 +667,7 @@ else:
   ],
   689: [
     between(
-      'One order for the whole class',
+      'One instruction, many numbers',
       `A vector instruction does the same thing to several numbers at once. The program counts how many instructions it takes, with one lane and with more.`,
       python(
         `
@@ -737,7 +737,7 @@ print("rounds:", rounds)`,
   ],
   692: [
     between(
-      'When the crew disagrees',
+      'Lanes that take turns',
       `All lanes of a GPU row together. If some want the first branch and others the second, everyone sits through both. The program counts the time.`,
       python(
         `
@@ -846,7 +846,7 @@ int main() {
   ],
   702: [
     between(
-      'More people, more meetings',
+      'Add cores and measure',
       `Splitting the work helps, but every core also has to talk to the others. At some point, one more core makes everything slower.`,
       python(
         `

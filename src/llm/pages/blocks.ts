@@ -1,25 +1,6 @@
 import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import {
-  arcs,
-  code,
-  compare,
-  dial,
-  formula,
-  guess,
-  labels,
-  lines,
-  loop,
-  machine,
-  page,
-  sim,
-  stack,
-  steps,
-  story,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, code, compare, dial, formula, guess, labels, lines, loop, machine, page, sim, stack, steps, story, teach, tiles, versus, walk } from '../../read/model.ts'
 
 const words = 'The|fox|ran|because|it'
 export const blocks = [
@@ -68,8 +49,7 @@ Together they can continue a pattern the model has never met. Give it *A B C A B
         `It would be tidy if an engineer decided that head 3 does pronouns. Nobody does. The heads start out random, and training pushes each toward whatever lowers the loss.
 
 They sometimes overlap. You can often remove a fair number of heads from a trained model and see little damage, which suggests that part of the crowd was repeating what others already did.`,
-        story(
-          'Start=All heads are random.|Training=Each one drifts toward whatever lowers the loss.|Result=Some look for nouns, some for the previous word, and a few do the same job twice.',
+        labels('row', 'Start=All heads are random.|Training=Each one drifts toward whatever lowers the loss.|Result=Some look for nouns, some for the previous word, and a few do the same job twice.',
         ),
       ),
       page(
@@ -420,9 +400,7 @@ That costs a third matrix, so designers make the middle a bit narrower to keep t
         `Gated versions tend to give slightly better models for the same number of weights. Slightly better, multiplied by the cost of training a large model, is worth a lot.
 
 The honest explanation for *why* they do better is thin. The paper that made them popular says so openly, putting it down to "divine benevolence". Quite a lot in this field is known to work before anyone knows the reason.`,
-        labels(
-          'stack',
-          'It works=Measured again and again.|It’s worth it=A small gain on an expensive training run is a lot of money.|We know why=Not really.',
+        tiles('It works=Measured again and again.|It’s worth it=A small gain on an expensive training run is a lot of money.|We know why=Not really.',
         ),
       ),
       page(

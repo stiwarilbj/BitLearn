@@ -348,6 +348,7 @@ home    = {"rooms": 3, "balcony": 1, "km to center": 4}
 weights = {"rooms": 200, "balcony": 90, "km to center": -50}
 base = 300
 
+# each feature adds weight * value to the rent
 parts = {}
 for name in home:
     parts[name] = weights[name] * home[name]
@@ -562,6 +563,7 @@ print("sum of all shares:", round(sum(shares.values()), 2))`,
 import math
 chance_of_rain = {"Ann": 0.9, "Bo": 0.6, "Cy": 0.2}
 
+# it did rain, so a low chance costs a lot
 def surprise(p):
     return -math.log(p)
 

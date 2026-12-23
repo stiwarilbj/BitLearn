@@ -433,7 +433,7 @@ console.log('main: I found', box[0] ?? 'nothing')`,
   ],
   442: [
     between(
-      'Only if nothing has changed',
+      'Swap only if it’s still the same',
       `Read the number, compute a new one, and then ask: is it still what I read? If not, someone was faster, and you start over. No lock needed.`,
       python(
         `
@@ -587,7 +587,7 @@ print("finished:", done)`,
   ],
   453: [
     between(
-      'Waiting makes you more important',
+      'Let the waiting threads age',
       `New, important jobs keep arriving. The small print job never gets its turn, unless every minute of waiting raises its priority a little.`,
       python(
         `
@@ -731,7 +731,7 @@ else:
   ],
   462: [
     between(
-      'A pass with stamps',
+      'Check the permission bits yourself',
       `The same letters protect your files. A script is only text until someone stamps it with an x. Without the stamp, the kernel refuses to run it.`,
       shell(
         `
@@ -1100,7 +1100,7 @@ cut -d ' ' -f 1 visits.txt |
   ],
   492: [
     between(
-      'The sink with a slow drain',
+      'Fill a pipe until it’s full',
       `The writer is twice as fast as the reader. The pipe fills up, and from then on the writer has to wait. In the end, both run at the reader's speed.`,
       python(
         `
@@ -1150,7 +1150,7 @@ print("faster by", round(one_bucket / two_buckets, 2), "times")`,
   ],
   503: [
     between(
-      'The truck full of disks',
+      'Truck against cable, in numbers',
       `Sending data takes a fixed delay plus the time for the bytes. For small things, the delay decides. For huge things, only the width of the road matters.`,
       python(
         `
@@ -1252,7 +1252,7 @@ stat -c 'inode %i: %n' final.txt
   ],
   514: [
     between(
-      'From here or from the top?',
+      'Follow a path, step by step',
       `A path that starts with \`/\` begins at the top. Every other path begins where you stand. The same short path can lead to different files.`,
       shell(
         `
@@ -1425,7 +1425,7 @@ stat -c '%a = %A' diary.txt
   ],
   533: [
     between(
-      'The mysterious pause',
+      'Use up the budget',
       `A container may use 50 ms of processor time per 100 ms. Several threads burn that budget at the same time. Then everything stands still until the next period.`,
       python(
         `

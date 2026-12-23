@@ -158,7 +158,7 @@ HAVING COUNT(*) >= 1;      -- after: try >= 2`,
   ],
   757: [
     between(
-      'The address in four places',
+      'Update one copy, forget the rest',
       `Every order carries its own copy of the address. Someone updates one row and forgets the others. From now on, the database has two truths.`,
       sql(
         `
@@ -311,7 +311,7 @@ print("average answer:", round(average, 2), "ms")`,
   ],
   770: [
     between(
-      'The assistant and the archive',
+      'A cache in front of the archive',
       `First look on the desk. If it isn't there, go to the archive and leave a copy on the desk. The second question for the same thing is quick.`,
       js(
         `
@@ -338,7 +338,7 @@ console.log('trips to the archive:', trips)`,
   ],
   773: [
     between(
-      'The empty coffee pot',
+      'One refill for everybody',
       `The cached value expires, and a hundred people ask at the same moment. All of them go to the database. If the first one says "I'm on it", the others can wait for that result.`,
       js(
         `
@@ -452,7 +452,7 @@ print("reads that miss the news:", missed)`,
   ],
   781: [
     between(
-      'The delivery person rings twice',
+      'Handle a message that comes twice',
       `Messages can arrive more than once. The receiver keeps a list of the numbers it has already handled. A double is accepted politely and then ignored.`,
       python(
         `
@@ -554,7 +554,7 @@ print("5 of 100 wait at least", percentile(95))`,
   ],
   787: [
     between(
-      'The group photo',
+      'Wait for everyone, or not',
       `A page asks many services and has to wait for the slowest. Each one is slow in only 1% of cases. For the whole page, that adds up.`,
       python(
         `
@@ -580,7 +580,7 @@ print("formula:", round(100 * formula), "%")`,
   ],
   788: [
     between(
-      'A rush or a flood?',
+      'Limit the rush',
       `More comes in than goes out, so the line grows. If that ends soon, the line disappears again. If it doesn't, no line is long enough.`,
       python(
         `
@@ -632,7 +632,7 @@ print("the server survives" if busiest < 50 else "down again")`,
   ],
   790: [
     between(
-      'The fuse in the basement',
+      'A circuit breaker in a few lines',
       `The other service is dead. Asking it anyway costs ten seconds each time. After three failures, the fuse blows, and everyone gets a quick answer instead of a long wait.`,
       python(
         `
@@ -658,7 +658,7 @@ print("asked the dead service", failures, "times")`,
   ],
   791: [
     between(
-      'What do the nines mean?',
+      'Turn nines into minutes',
       `99.9% sounds almost perfect. Turn it into minutes per month and you know how much may go wrong. If you depend on other services, their failures count as yours.`,
       python(
         `
@@ -918,7 +918,7 @@ CREATE TABLE outbox (id, text, status);`,
   ],
   814: [
     between(
-      'Everyone gets their own line',
+      'Take turns between customers',
       `One customer sends a thousand jobs, and another sends two. With a single line, the small one waits behind all of them. Taking turns between customers solves it.`,
       python(
         `

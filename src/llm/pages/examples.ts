@@ -209,7 +209,7 @@ for left, right in merges:
   ],
   286: [
     between(
-      'A chat is one long text',
+      'Glue the messages together',
       `The app shows bubbles, but the model gets a single string with markers inside. The last marker is open, and that tells the model whose turn it is.`,
       js(
         `
@@ -922,7 +922,7 @@ print("cost:", round(cost), "dollars")`,
   ],
   346: [
     between(
-      'Grade the reply, not the question',
+      'Mask the question in code',
       `Each token has a loss, but only some of them count. The mask is a list of zeros and ones. Multiply with it, and the question disappears from the grade.`,
       python(
         `
@@ -1174,7 +1174,7 @@ print("words from one check:", words)`,
   ],
   378: [
     between(
-      'The cut in the wrong place',
+      'Move the cut and search again',
       `The library gets cut into pieces before the search. A fact that sits right on the edge ends up in two halves, and neither of them answers the question.`,
       python(
         `
@@ -1339,7 +1339,7 @@ console.log('score:', right, 'of', answers.length)`,
   ],
   387: [
     between(
-      'Sort by confidence, then check',
+      'Check the confidence, bucket by bucket',
       `Put all answers with the same confidence into one bucket and see how many were right. A calibrated model gets about 9 of 10 right in its 90% bucket.`,
       sql(
         `

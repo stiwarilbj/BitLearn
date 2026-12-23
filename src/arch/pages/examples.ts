@@ -142,7 +142,7 @@ int main() {
   ],
   550: [
     between(
-      'One pattern, two readings',
+      'Read eight bits in two ways',
       `The byte \`11111011\` can mean 251 or -5. Only the type of the variable decides. Copy it from one type to the other and no bit changes.`,
       c(
         `
@@ -340,7 +340,7 @@ console.log(a + b === carry * 2 + sum ? 'correct' : 'wrong')`,
   ],
   562: [
     between(
-      'Door or camera?',
+      'Run a latch and a flip-flop',
       `A latch lets everything through while the clock is 1. A flip-flop looks only at the moment when the clock jumps from 0 to 1. Compare what both of them remember.`,
       python(
         `
@@ -783,7 +783,7 @@ while True:
   ],
   596: [
     between(
-      'Around in a circle',
+      'A running total in a loop',
       `The running total goes into the adder, and the result comes back to the same place. One register is enough for a list of any length.`,
       c(
         `
@@ -890,7 +890,7 @@ print("now:", round(now, 2), "seconds")`,
   ],
   614: [
     between(
-      'Fast food, slow line',
+      'Speed up one part only',
       `You make one part of the work much faster. The rest stays as slow as before, and soon it's nearly everything that's left.`,
       python(
         `

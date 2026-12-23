@@ -448,7 +448,7 @@ print("found" if found else "not in the list")`,
   ],
   210: [
     between(
-      'Which version broke it?',
+      'Run the search for the bad version',
       `Somewhere among 100 versions, a bug crept in. Testing takes ten minutes each, so count the tests. The program never tests more than it has to.`,
       python(
         `

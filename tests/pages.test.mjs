@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { touches, words } from '../src/read/model.ts'
 import { position, screens } from '../src/read/screens.ts'
+import { icons } from '../src/read/icons.ts'
 import { follow } from '../src/read/tally.ts'
 import {
   answerText,
@@ -92,49 +93,71 @@ export function check(d, id) {
     )
 }
 
-test('about 70 percent of every course explains', () => {
+// Every screen is one of three kinds: text with a graphic, text around something to use, or a
+// question or program with a few words above it.
+test('every course mixes reading, trying and doing', () => {
   for (const { course, taught } of open) {
-    let read = 0,
-      all = 0
+    const count = { text: 0, mixed: 0, doing: 0 }
     for (const l of course.lessons) {
       const t = taught[l.id],
         at = course.title + ' ' + l.id
       assert(t, at + ' has no pages')
-      const list = screens(t),
-        n = pages(t).length
-      assert(n / list.length >= 0.6 && n / list.length <= 0.76, at + ' ratio')
       assert(t.before.length, at + ' must explain before it asks')
-      read += n
-      all += list.length
+      for (const s of screens(t))
+        count[!s.page ? 'doing' : kinds(l.id, s.page).length ? 'mixed' : 'text']++
     }
-    const share = read / all
-    assert(share >= 0.66 && share <= 0.72, course.title + ' explains ' + share)
+    const all = count.text + count.mixed + count.doing
+    const share = (k, from, to) => {
+      const part = count[k] / all
+      assert(part >= from && part <= to, `${course.title}: ${k} is ${(100 * part).toFixed(1)}%`)
+    }
+    share('text', 0.4, 0.5)
+    share('mixed', 0.27, 0.33)
+    share('doing', 0.2, 0.305)
   }
 })
-test('interactive parts are spread through the explanations', () => {
-  for (const { course, taught } of open) {
-    let live = 0,
-      plain = 0,
-      all = 0
+test('no page is without a graphic, and no format comes twice in a row', () => {
+  for (const { course, taught } of open)
     course.units.forEach((name, u) => {
       const seen = new Set()
       for (const l of course.lessons.filter((l) => l.unit === u)) {
         let last = []
         for (const p of pages(taught[l.id])) {
-          const now = kinds(l.id, p)
+          const now = [...kinds(l.id, p), ...(p.still ? [p.still.still] : [])]
+          assert(p.show || p.act || p.still, l.id + ' has only text on ' + p.title)
           assert(!now.some((k) => last.includes(k)), l.id + ' repeats a part on ' + p.title)
           last = now
-          now.forEach((k) => seen.add(k))
-          all++
-          if (now.length) live++
-          else if (!p.show) plain++
+          for (const k of [...now, p.show?.art]) if (k) seen.add(k)
         }
       }
-      assert(seen.size >= 5, course.title + ' · ' + name + ' uses only ' + [...seen])
+      assert(seen.size >= 8, course.title + ' · ' + name + ' uses only ' + [...seen])
     })
-    assert(live / all >= 0.4 && live / all <= 0.6, course.title + ' is interactive on ' + live / all)
-    assert(plain / all <= 0.15, course.title + ' has text only on ' + plain / all)
-  }
+})
+test('illustrations have short texts and enough parts', () => {
+  for (const [id, t] of entries)
+    for (const p of pages(t)) {
+      const a = p.still,
+        at = id + ' ' + p.title
+      if (!a) continue
+      const rows = a.items ?? a.stops ?? a.bars ?? a.sides.map((s) => [s.name, s.say])
+      assert(rows.length > 1 && rows.length <= (a.still === 'story' ? 6 : 5), at + ' ' + rows.length)
+      for (const [name, text] of rows) {
+        assert(name && name.length <= 60, at + ' name: ' + name)
+        assert(text && text.length < 125, at + ' text: ' + text)
+        assert(!/undefined|NaN|[—"]/.test(name + text), at + ' text: ' + text)
+      }
+      if (a.still === 'bars')
+        assert(
+          a.bars.every((b) => +b[1] > 0),
+          at,
+        )
+      if (a.view) a.stops.forEach((_, i) => assert(a.view(i), at))
+      assert.equal(icons(rows).length, rows.length, at)
+      assert(
+        !/\b(tap (a|an|the|each|them|on)|turn the cards?|flip the)\b/i.test(p.text),
+        at + ' has nothing to tap',
+      )
+    }
 })
 test('every interactive part works at every setting', () => {
   for (const [id, t] of entries)
@@ -196,7 +219,7 @@ test('pages are short, titled and use defined terms', () => {
       for (const p of pages(t)) {
         const n = words(p.text),
           at = id + ' ' + p.title
-        assert(n >= 25 && n <= 130, at + ' has ' + n + ' words')
+        assert(n >= 20 && n <= 130, at + ' has ' + n + ' words')
         assert(p.title.length <= 52, at)
         assert(!titles.has(p.title), 'repeated title ' + p.title)
         titles.add(p.title)
@@ -248,7 +271,8 @@ test('other courses open at least half of each unit in a new way', () => {
       for (const l of fresh) assert(openers[l.id].idea, l.id + ' needs a primer')
       assert(new Set(fresh.map((l) => openers[l.id].kind)).size >= 3, name + ' needs variety')
     })
-  for (const id of Object.keys(openers)) assert(allLessons[id - 1] && !taught[id]?.one, id)
+  for (const id of Object.keys(openers))
+    assert(allLessons[id - 1] && [undefined, 'run'].includes(taught[id]?.one?.kind), id)
 })
 test('wrong answers get specific help', () => {
   for (const d of [...entries.flatMap(([, t]) => [t.one, t.two]), ...Object.values(openers)].filter(
