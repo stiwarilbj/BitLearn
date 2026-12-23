@@ -151,4 +151,36 @@ export const moves = {
   '363 Work it out for a real model': 'Chats at the same time=10',
   '364 What the savings buy': 'Heads that share one memory=2',
   '367 Smaller is often faster': '4',
+  '418 Who pays for the order?': 'Arrives at=4',
+  '420 Step by step': 'Shortest time left',
+  '421 The size of the slice': 'Time slice=3',
+  '422 A journey downward': 'Levels',
+  '424 Measure both sides': 'Shortest time left',
+  '435 Two people, one note':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A*2 > Run the next line of thread B*2',
+  '437 Half a lock is none':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A*2 > Run the next line of thread B*2',
+  '441 Help from the hardware':
+    'Run the next line of thread A*5 > Run the next line of thread B*5 > Start over > Run the next line of thread B*5 > Run the next line of thread A*5',
+  '449 Two locks are enough': 'Run the next line of thread A > Run the next line of thread B',
+  '450 Which one can you do without?': 'Guest 1 > Guest 2 > Guest 3 > Guest 4 > Guest 5',
+  '451 Which order?': 'Lower number first > Start dinner',
+  '460 Pieces of equal size': 'Bit 7 of > Bit 6 of > Bit 4 of > Look it up',
+  '461 If there’s no entry': 'Bit 4 of > Look it up',
+  '465 What can you change?': 'Table in two levels > Page 7 is in frame > Page 10 is in frame',
+  '468 Hit or miss': 'Look it up > Five further*6',
+  '475 Watch it work':
+    'Ask for page 4 > Ask for page 1 > Ask for page 2 > Ask for page 3 > Ask for page 4',
+  '476 FIFO against LRU': 'Longest unused',
+  '479 The cliff': 'Frames=4',
+  '480 Your turn to be surprised': 'Frames=4',
+  '481 How do holes appear?':
+    'Free block 1 > Free block 3 > Free block 5 > Cells to ask for=16 > Ask for 16',
+  '482 Three strategies':
+    'Smallest that fits > Cells to ask for=7 > Ask for 7 > Cells to ask for=12 > Ask for 12 > Cells to ask for=14 > Ask for 14',
+  '483 Take out the wall': 'Free block 1 > Free block 2',
+  '484 A request for 3':
+    'Cells to ask for=3 > Ask for 3 > Cells to ask for=5 > Ask for 5 > Cells to ask for=9 > Ask for 9',
+  '506 Not quite the best': 'Up, then down',
+  '507 Ride along': 'Up, then down',
 }

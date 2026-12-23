@@ -58,7 +58,7 @@ export type Sims = {
   hash: { buckets?: number; how?: 'length' | 'letter' | 'good'; keys?: string; grow?: boolean }
   calls: { kind?: 'fib' | 'stairs' | 'coins'; n?: number; memo?: boolean }
   queens: { n?: number }
-  sched: { jobs: number[][]; policy?: Policy; slice?: number; cost?: number }
+  sched: { jobs: number[][]; policy?: Policy; slice?: number; cost?: number; edit?: boolean }
   paging: { refs: string; frames?: number; policy?: Evict }
   threads: { program: Program; buffer?: boolean }
   dine: { n?: number; rule?: 'left' | 'order' | 'waiter' }
@@ -279,7 +279,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'Address translator',
     about: 'Flip the bits of an address and follow it through the page table.',
     course: 'Operating Systems',
-    numbers: 'fault hits asked frame',
+    numbers: 'fault hits asked frame stored',
   },
   gates: {
     name: 'Circuit board',

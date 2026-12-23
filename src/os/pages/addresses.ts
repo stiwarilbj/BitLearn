@@ -13,6 +13,7 @@ import {
   page,
   parts,
   shelf,
+  sim,
   stack,
   steps,
   strip,
@@ -213,17 +214,12 @@ Both name the same place. Computers use the second kind and the hardware turns i
         'Pieces of equal size',
         `The memory of a program is cut into [[pages|page]], all of the same size. Real memory is cut into [[frames|frame]] of the same size. So any page fits into any frame.
 
-Without equal sizes, you’d always have gaps to fill. Like this, it’s a set of building blocks.`,
-        dial(
-          'Address',
-          [0, 39, 13],
-          (n) =>
-            'With 10 bytes per page, address {} is on **page ' +
-            Math.floor(n / 10) +
-            '**, offset **' +
-            (n % 10) +
-            '**.',
-          (n) => strip('page 0|page 1|page 2|page 3', [Math.floor(n / 10)]),
+Here, an address has eight bits. The four on the left say which page it is, and only those get translated. The four on the right are the place on the page, and they stay as they are. Flip a few of them and see what changes.`,
+        sim(
+          'translate',
+          { address: 0x35 },
+          'Flip bits until the address lands in frame 7, and look it up.',
+          'frame=7 asked>=1',
         ),
       ),
     ],
@@ -277,12 +273,15 @@ It happens for *every* access, billions of times per second. We’ll soon see ho
     ],
     [
       page(
-        'If there’s no entry',
-        `The table can also say: *there’s nothing here*. Then the hardware can’t go on. It triggers a [[page fault]], and the kernel takes a look.
+        "If there's no entry",
+        `The table can also say: *there's nothing here*. Then the hardware can't go on. It triggers a [[page fault]], and the kernel takes a look.
 
-So a page fault isn’t necessarily bad. It’s a question for the kernel.`,
-        cards(
-          'The page is on the disk=The kernel gets it, adds the entry and lets the program go on.|The page was only promised=The kernel looks for an empty frame and hands it over.|The address makes no sense=The program is ended. “Segmentation fault.”',
+Perhaps the page is on the disk, and the kernel gets it. Perhaps it was only promised, and now it needs a real frame. Or perhaps the address is simply wrong, and the program is stopped. So a page fault isn't necessarily bad. It's a question for the kernel.`,
+        sim(
+          'translate',
+          { address: 0x37 },
+          'Find an address that causes a page fault. Then tap its page in the table, which loads it.',
+          'fault=1',
         ),
       ),
       page(

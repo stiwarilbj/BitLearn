@@ -1058,9 +1058,16 @@ export function execute(code: string, limit = 700): Run {
   return { steps, out, error, cut }
 }
 // Which numbers are used as places in which lists: "nums[i]" gives ["nums", "i"].
+const ends = new Set(['left', 'right', 'mid', 'read', 'write'])
 export function pointers(code: string): [string, string][] {
   const found = new Map<string, [string, string]>()
   for (const m of code.matchAll(/([A-Za-z_]\w*)\[([A-Za-z_]\w*)(?: *[+-] *\d+)?\]/g))
     found.set(m[1] + m[2], [m[1], m[2]])
+  // The ends of a range belong to the list, too, even if the code never looks at those places.
+  const lists = new Set([...found.values()].filter((p) => ends.has(p[1])).map((p) => p[0]))
+  if (lists.size === 1)
+    for (const [list] of [[...lists]])
+      for (const end of ends)
+        if (new RegExp('\\b' + end + '\\b').test(code)) found.set(list + end, [list, end])
   return [...found.values()]
 }

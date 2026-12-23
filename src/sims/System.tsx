@@ -173,7 +173,7 @@ export function Sched({ set }: { set: Sims['sched'] }) {
             <Slide label="Ticks lost per switch" max={3} value={cost} set={(v) => (pay(v), move(0))} />,
           ],
           [
-            ' jobs',
+            'edit',
             <div className="sim-tray">
               <b>
                 Job {'ABCDEF'[h]}, {jobs[h][2] ? 'which keeps pausing' : 'which only computes'}
@@ -972,6 +972,7 @@ export function Translate({ set }: { set: Sims['translate'] }) {
           hits: tally.hits,
           asked: tally.asked,
           frame: frame ?? -1,
+          stored: levels === 2 ? 4 + alive.length * 4 : 16,
         }}
       />
       <Stage h={levels === 2 ? 306 : 276} live label="The eight bits of an address and the page table">

@@ -14,6 +14,7 @@ import {
   page,
   parts,
   runs,
+  sim,
   strip,
   table,
   versus,
@@ -36,11 +37,14 @@ Do you see the problem? It’s the cookie jar again. Two threads look, both see 
       ),
       page(
         'Help from the hardware',
-        `This can’t be solved with ordinary instructions alone, at least not nicely. So processors have a special one: [[test-and-set]].
+        `A lock can't be built with ordinary instructions alone, at least not nicely. So processors have a special one: [[test-and-set]]. It looks at the lock and takes it in a single step. If both cores do this in the same nanosecond, the hardware puts them in some order.
 
-Even if two cores do this in the same nanosecond, the hardware puts them in some order. One of them is always first.`,
-        walk(
-          'Arrive=The variable is 0. A and B run the instruction at the same time.|A=It writes a 1 and gets back the old value: 0. It’s in.|B=It writes a 1, too. But it gets back a 1. So somebody else was faster.|Again=B tries again until it gets a 0.',
+Try to break it. As soon as one thread is in, the other one can't take another step. Out of twenty possible orders without the lock, only two are left, and both are right.`,
+        sim(
+          'threads',
+          { program: 'locked' },
+          "Try every order that's still possible.",
+          'tried>=2 broken=0',
         ),
       ),
     ],

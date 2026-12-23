@@ -4,7 +4,6 @@ import {
   cards,
   choose,
   dial,
-  flip,
   guess,
   lesson,
   lines,
@@ -14,6 +13,7 @@ import {
   parts,
   ruler,
   runs,
+  sim,
   stack,
   steps,
   strip,
@@ -90,14 +90,21 @@ You both got in line fairly, one after the other. Nobody did anything wrong. And
       ),
       page(
         'Who pays for the order?',
-        `Three jobs of 8, 2 and 2 ticks. Try both orders and add up the waiting.
+        `A needs 8 ticks, B and C need only 2 each. All three arrive at the same time, A happens to be first, and the other two wait behind it. On average, they wait 6 ticks.
 
-The core works for 12 ticks both times. It isn’t about speed. It’s about who has to look at whose back.`,
-        flip(
-          'Long one first=Waiting: 0, 8 and 10. That’s 18 ticks altogether.',
-          'Long one last=Waiting: 0, 2 and 4. That’s 6 ticks altogether.',
-          strip('A|A|A|A|A|A|A|A|B|B|C|C'),
-          strip('B|B|C|C|A|A|A|A|A|A|A|A'),
+The core works for 12 ticks, whatever the order. It isn't about speed. It's about who has to look at whose back. If the long job comes a little later, almost nobody waits.`,
+        sim(
+          'sched',
+          {
+            jobs: [
+              [0, 8],
+              [0, 2],
+              [0, 2],
+            ],
+            policy: 'fifo',
+          },
+          'Keep the rule. Let job A arrive later until the average wait is below 1 tick.',
+          'wait<1',
         ),
       ),
     ],
@@ -217,21 +224,21 @@ The running job started with 8 ticks. The closer it gets to its end, the more re
     [
       page(
         'Step by step',
-        `Job A needs 5 ticks and is alone at first. At time 1 comes B with 2, and at time 2 comes C with 1.
+        `Job A needs 5 ticks and is alone at first. At time 1 comes B with 2, and at time 2 comes C with 1. Under this rule, A runs to its end, and the two short ones have to wait for it.
 
-A was first and is last. The average is excellent, and still you wouldn’t want to be A.`,
-        walk(
-          'Time 0=Only A is there. It runs.|Time 1=A needs 4 more, B needs 2. B takes over.|Time 2=B needs 1 more, C needs 1. A tie, so B goes on.|Time 3=C needs 1, A needs 4. C runs.|Time 4=Only A is left. It finishes at 8.',
-          (i) =>
-            runs(
-              [
-                'A:A|B:-|C:-',
-                'A:A -|B:- B|C:- -',
-                'A:A - -|B:- B B|C:- - -',
-                'A:A - - -|B:- B B -|C:- - - C',
-                'A:A - - - A A A A|B:- B B - - - - -|C:- - - C - - - -',
-              ][i],
-            ),
+With *shortest time left*, A is interrupted right away. It was first and is last. The average is excellent, and still you wouldn't want to be A.`,
+        sim(
+          'sched',
+          {
+            jobs: [
+              [0, 5],
+              [1, 2],
+              [2, 1],
+            ],
+            policy: 'fifo',
+          },
+          'Find a rule with an average wait below 1.5 ticks.',
+          'wait<1.5',
         ),
       ),
       page(
@@ -293,14 +300,25 @@ Everybody was served within three slices, even the last one. Compare that with t
     [
       page(
         'The size of the slice',
-        `The rule has a single knob: how long is a slice? Turn it, and the character changes completely.
+        `The rule has a single knob: how long is a slice? Turn it, and the character changes completely. Here, four jobs need 6 ticks each, and every switch costs one tick. Those are the dark squares.
 
-Both ends are bad. In between lies the range that real systems use.`,
-        choose('tiny|medium|huge', [
-          'With a {} slice, everyone reacts at once, but the core is **busy switching**.',
-          'With a {} slice, you get quick reactions and **little waste**.',
-          'With a {} slice, most jobs finish in one go. It’s **first come, first served** again.',
-        ]),
+With tiny slices, everyone gets an answer at once, but the core is busy switching. With huge ones, it's first come, first served again. In between lies the range that real systems use.`,
+        sim(
+          'sched',
+          {
+            jobs: [
+              [0, 6],
+              [0, 6],
+              [0, 6],
+              [0, 6],
+            ],
+            policy: 'turns',
+            slice: 1,
+            cost: 1,
+          },
+          'Find a slice with first answers within 6 ticks and finished jobs within 25, both on average.',
+          'response<=6 turnaround<=25',
+        ),
       ),
       page(
         'Good for the first turn, bad for the last',
@@ -331,12 +349,22 @@ So start by treating everyone as if they were quick. Whoever turns out to be a l
       ),
       page(
         'A journey downward',
-        `A newcomer starts in the top queue. If it uses up its time there, it drops one level.
+        `A newcomer starts in the top queue. If it uses up its time there, it drops one level. Here, A and B compute without a break. C is an editor: it does one tick of work and then waits for the next key.
 
-An editor stays at the top, as it always finishes within a moment. A long calculation sinks, and nobody had to say what it was.`,
-        walk(
-          'Arrival=The job is new. It gets the benefit of the doubt and starts at the top.|Used up=It took its full time. So it isn’t that quick: one level down.|Used up again=Down to the lowest level, with the other long ones.|Up again=After a while, everyone is lifted to the top. A new chance for all.',
-          (i) => stack('High|Middle|Low', [0, 1, 2, 0][i]),
+With levels, A and B sink, and C stays at the top because it always finishes within a moment. So it gets an answer almost immediately. Nobody had to tell the [[scheduler]] which job was which.`,
+        sim(
+          'sched',
+          {
+            jobs: [
+              [0, 12],
+              [0, 12],
+              [3, 5, 3],
+            ],
+            policy: 'turns',
+            slice: 2,
+          },
+          'Find the rule that gets the average first answer down to 1 tick.',
+          'response<=1',
         ),
       ),
     ],
@@ -458,16 +486,25 @@ If you know the goal, the choice is often surprisingly easy. The hard part is to
     [
       page(
         'Measure both sides',
-        `Four jobs of 2 ticks each arrive together. Try different slices.
+        `Five jobs of very different lengths, and every switch costs a tick. At the moment, they take turns, and nobody is really happy with the result.
 
-When you make one number better, look at what the other one is doing.`,
-        choose(
-          'one tick|two ticks',
-          [
-            'With slices of {}, the last job starts at **3**, and the core switches seven times.',
-            'With slices of {}, the last job starts at **6**, and the core switches three times.',
-          ],
-          (i) => strip(['A|B|C|D|A|B|C|D', 'A|A|B|B|C|C|D|D'][i], [[3], [6]][i]),
+When you make one number better, look at what the other one is doing. The rule that wins here has two flaws. It must know how long each job takes, and job A pays for everyone else.`,
+        sim(
+          'sched',
+          {
+            jobs: [
+              [0, 12],
+              [1, 2],
+              [2, 4],
+              [3, 2],
+              [5, 6],
+            ],
+            policy: 'turns',
+            slice: 2,
+            cost: 1,
+          },
+          'Get the average wait below 8 ticks *and* the first answer below 4.',
+          'wait<8 response<4',
         ),
       ),
       page(
