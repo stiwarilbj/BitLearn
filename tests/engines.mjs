@@ -1,14 +1,27 @@
 // Runs programs in Node with the same code that the site uses in its sandbox.
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { Worker } from 'node:worker_threads'
 import { createRequire } from 'node:module'
 import { loadMicroPython } from '@micropython/micropython-webassembly-pyscript/micropython.mjs'
 import { compile } from '../src/run/c.ts'
 import { schema } from '../src/run/model.ts'
+import { ordered } from '../src/run/ordered.ts'
 import { terminal } from '../src/run/shell.ts'
 
 const glue = readFileSync(new URL('../src/run/glue.js', import.meta.url), 'utf8')
-const init = createRequire(import.meta.url)('sql.js')
+const need = createRequire(import.meta.url)
+const init = need('sql.js')
+// The interpreter with ordered dictionaries, as in the browser
+const file = join(mkdtempSync(join(tmpdir(), 'bitlearn-')), 'python.wasm')
+const plain = readFileSync(
+  new URL('../node_modules/@micropython/micropython-webassembly-pyscript/micropython.wasm', import.meta.url),
+)
+export const wasm = ordered(
+  plain.buffer.slice(plain.byteOffset, plain.byteOffset + plain.byteLength),
+)
+writeFileSync(file, new Uint8Array(wasm))
 // One copy of the shared code for each program, with its own list of events.
 const kit = () => {
   const list = []
@@ -44,7 +57,7 @@ runJs(__main, ${glue.split('\n').length + 4 + ahead.split('\n').length - 1})`
 export async function run({ lang, code, before = '' }) {
   if (lang === 'python') {
     const { list, runPython } = kit()
-    await runPython(loadMicroPython, { before, code, seed: 1 + Math.floor(Math.random() * 1e6) })
+    await runPython((o) => loadMicroPython({ ...o, url: file }), { before, code, seed: 1 + Math.floor(Math.random() * 1e6) })
     return list
   }
   if (lang === 'sql') {

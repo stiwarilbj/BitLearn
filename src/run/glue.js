@@ -170,12 +170,28 @@ function runJs(main, skip) {
 const helpers = `
 import json as _json, random as _random
 _random.seed(SEED)
+_sorted = sorted
+# The built-in sorted() may swap equal items. Python never does.
+def sorted(items, key=None, reverse=False):
+    items = list(items)
+    n = -1 if reverse else 1
+    order = _sorted([(key(x) if key else x, n * i) for i, x in enumerate(items)], reverse=reverse)
+    return [items[n * i] for _, i in order]
 def chart(data, title=""):
     print("\\x01" + _json.dumps([data, title]))
 `
+// MicroPython prints 0.6899999999999999 for 0.69. Both are the same number, so take the short one.
+const short = (line) =>
+  line.replace(/(?<![\w.])\d+\.\d+(?![\w.])/g, (s) => {
+    const digits = s.replace('.', '').replace(/^0+/, ''),
+      n = String(Number(s))
+    return digits.length === 16 && !s.endsWith('0') && !n.includes('e')
+      ? n + (n.includes('.') ? '' : '.0')
+      : s
+  })
 async function runPython(load, { before, code, seed }) {
   const write = (line) => {
-    if (line[0] !== '\x01') return say(line)
+    if (line[0] !== '\x01') return say(short(line))
     const [data, title] = JSON.parse(line.slice(1))
     draw(data, title)
   }

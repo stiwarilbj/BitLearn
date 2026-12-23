@@ -1,5 +1,6 @@
 import type { Event, Lang } from './model'
 import { schema } from './model'
+import { ordered } from './ordered'
 import glue from './glue.js?raw'
 
 // Every run gets its own hidden frame. The frame has no access to the site, to storage or to the
@@ -42,7 +43,7 @@ const pythonParts = keep(async () => {
     .replace('export default _createMicroPythonModule;', '')
     .replace('export async function loadMicroPython', 'async function loadMicroPython')
     .replaceAll('import.meta.url', 'self.location.href')
-  return { lib, wasm: await bytes(b.default) }
+  return { lib, wasm: ordered(await bytes(b.default)) }
 })
 const sqlParts = keep(async () => {
   const [a, b] = await Promise.all([
