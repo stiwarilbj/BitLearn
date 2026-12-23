@@ -1,3 +1,4 @@
+import { sims } from './sims/model'
 import { DesignArt } from './design/Art'
 import { rounds, designLinks, labIndex } from './design/cases'
 import { conceptLabs, conceptLinks } from './concepts/course'
@@ -18,6 +19,8 @@ import {
   architecture,
   concepts,
   design,
+  agents,
+  databases,
   type Course,
 } from './courses'
 import { SystemIcon } from './Systems'
@@ -27,6 +30,12 @@ import { Sandbox } from './Plot'
 import { Neural } from './Neural'
 import { Gallery, isSim } from './sims/Gallery'
 import './read/read.css'
+import { agentLinks } from './agents/course'
+import { AgentIcon } from './agents/Art'
+import { databaseLinks } from './db/course'
+import { DbIcon } from './db/Art'
+const DatabaseStudio = lazy(() => import('./db/Studio'))
+const AgentStudio = lazy(() => import('./agents/Studio'))
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
@@ -89,14 +98,26 @@ export function Labs({ slug }: { slug?: string }) {
     lab = labs[index]
   const sim = systemLabs.find((s) => s.slug === slug)
   const [exercise, pickExercise] = useState(0)
-  if (slug === 'simulators' || isSim(slug)) return <Gallery slug={slug} />
   const unit = labIndex(slug)
+  if (slug && /^db-[0-9]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening database…</p>}>
+        <DatabaseStudio key={slug} unit={Number(slug.slice(-1))} />
+      </Suspense>
+    )
+  if (slug && /^agent-[0-7]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <AgentStudio key={slug} unit={Number(slug.slice(-1))} />
+      </Suspense>
+    )
   if (unit >= 0)
     return (
       <Suspense fallback={<p>Opening studio…</p>}>
         <Studio unit={unit} key={slug} />
       </Suspense>
     )
+  if (slug === 'simulators' || isSim(slug)) return <Gallery slug={slug} />
   const conceptLab = conceptLabs.findIndex((l) => l[0] === slug)
   if (conceptLab >= 0)
     return (
@@ -201,8 +222,22 @@ export function Labs({ slug }: { slug?: string }) {
       </p>
       <button className="listitem" onClick={() => (location.hash = 'labs/simulators')}>
         <SystemIcon index={2} icon={SlidersHorizontal} />
-        42 simulators to build, run and break
+        Explore all {Object.keys(sims).length} simulators
         <ChevronRight />
+      </button>
+      <h2>{databases.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/db-0')}>
+        <DbIcon unit={0} /> Database interviews and SQL <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
+        <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{agents.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/agent-0')}>
+        <AgentIcon unit={0} /> Agent interview room <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + agents.path)}>
+        <Network /> Agent concept map <ArrowRight />
       </button>
       <h2>{design.title}</h2>
       {rounds.map((r, unit) => (
@@ -356,21 +391,25 @@ const systemsLinks = [
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
   const { units, lessons } = course
   const links =
-    course === design
-      ? designLinks
-      : course === concepts
-        ? conceptLinks
-        : course === architecture
-          ? archLinks
-          : course === operating
-            ? osLinks
-            : course === language
-              ? languageLinks
-              : course === dsa
-                ? interviewLinks
-                : course === systems
-                  ? systemsLinks
-                  : machineLinks
+    course === databases
+      ? databaseLinks
+      : course === agents
+        ? agentLinks
+        : course === design
+          ? designLinks
+          : course === concepts
+            ? conceptLinks
+            : course === architecture
+              ? archLinks
+              : course === operating
+                ? osLinks
+                : course === language
+                  ? languageLinks
+                  : course === dsa
+                    ? interviewLinks
+                    : course === systems
+                      ? systemsLinks
+                      : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

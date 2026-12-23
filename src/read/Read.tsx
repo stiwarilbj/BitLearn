@@ -8,7 +8,9 @@ import './read.css'
 import './still.css'
 
 export function Reading({ page, level = 1 }: { page: Page; level?: 1 | 2 }) {
-  const below = page.show && 'design' in page.show && page.show.design !== 'path'
+  const below =
+    (page.show && 'database' in page.show && page.show.database === 'sql') ||
+    (page.show && 'design' in page.show && page.show.design !== 'path')
   const Title = level === 1 ? 'h1' : 'h2'
   const text = paragraphs(page.text)
   const after = Math.min(page.at ?? 1, text.length)

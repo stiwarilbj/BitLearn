@@ -1,3 +1,5 @@
+import { sim } from '../../read/model.ts'
+import { replay } from '../experiments.ts'
 import { scenes } from './scenes.ts'
 import { cards, designLessons } from '../course.ts'
 import { rounds } from '../cases.ts'
@@ -56,7 +58,8 @@ function explain([title, prompt, how, points, challenge, m, basis, trade, follow
     ordered: challenge === 'r' || i === 0,
   })
   const howPage = page('Inside · ' + stem, how.replace(/\. /, '.\n\n'), interactive)
-  howPage.show = group === 7 ? { design: 'incident', unit: l.unit } : { design: 'trace', unit: l.unit }
+  if (group === 7) howPage.act = sim('incident', { unit: l.unit }, replay(l.unit, []).goal, 'resolved=1')
+  else howPage.show = { design: 'trace', unit: l.unit }
   const numbers = page('Estimate · ' + stem, `${basis}\n\n${worked}`, meter(m, 2, false))
   const code = page(
     'Try it · ' + stem,

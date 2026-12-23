@@ -15,9 +15,11 @@ Where the project stands and what changed, updated with every change. For the de
 | Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 25 | 86 |
 | Computer Architecture | 160 | **Done**, 673 pages, 68% of screens | 42 | 100 |
 | CS Concepts for Technical Interviews | 112 | **Done**, 463 pages, 67% of screens | 28 | 70 |
-| System Design Interviews | 64 | **Done**, 320 pages, 71% of screens | – | 64 |
+| System Design Interviews | 64 | **Done**, 320 pages, 71% of screens | 8 | 64 |
+| AI Agents and Agentic Systems | 64 | **Done**, 320 pages, 71% of screens | 32 | 64 |
+| Databases & Management | 80 | **Done**, 400 pages, 71% of screens | 10 | 80 |
 
-Eight courses now have 880 lessons and 3,980 explanation pages. Part 8 has 192 illustrated information screens, 128 mixed screens and 128 hands-on tasks.
+Ten courses now have 1,024 lessons and 4,700 explanation pages. The gallery contains 61 simulators with goals on 262 pages. Each of Parts 8 and 9 has 192 illustrated information screens, 128 mixed screens and 128 hands-on tasks. Part 10 has 240 illustrated information screens, 160 mixed screens and 160 hands-on tasks. Its 80 runnable SQL examples appear on mixed screens.
 
 ## Still to do
 
@@ -29,6 +31,9 @@ Eight courses now have 880 lessons and 3,980 explanation pages. Part 8 has 192 i
 Newest first.
 
 ### 2026-12-23
+
+- **Databases & Management.** Added 80 lessons, 80 editable SQL examples, ten visual models, ten optional experiments and ten interview cases. [Details](changes/2026-12-23-databases.md)
+- **AI Agents and Agentic Systems and the Part 8 update.** Added 64 lessons, 32 editable Python examples, 32 optional simulator experiments and eight interview cases. Integrated the eight System Design incidents with the shared gallery, kept keyboard controls and tested recovery of an agent challenge on another device. [Details](changes/2026-12-23-agentic-systems.md)
 
 - **Oversized icons fixed.** Labs icons filled the screen when Labs was the first page you opened, and some course titles wrapped. [Details](changes/2026-12-23-first-visit-styles.md)
 - **Simulators in seven courses.** Built 42 of them and put them on 212 pages, in place of quiz-like parts. You can add layers to a neural network, step through Python, crash servers, schedule threads, wire up gates or run a query in slow motion. Each page sets a task that a browser test proves can be done. All of them are also in a gallery under Labs. [Details](changes/2026-12-23-simulators.md)

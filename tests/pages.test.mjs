@@ -127,7 +127,7 @@ test('no page is without a graphic, and no format comes twice in a row', () => {
           assert(p.show || p.act || p.still, l.id + ' has only text on ' + p.title)
           assert(!now.some((k) => last.includes(k)), l.id + ' repeats a part on ' + p.title)
           last = now
-          for (const k of [...now, p.show?.art]) if (k) seen.add(k)
+          for (const k of [...now, p.show?.art, p.show?.agent, p.show?.database]) if (k) seen.add(k)
         }
       }
       assert(seen.size >= 8, course.title + ' · ' + name + ' uses only ' + [...seen])

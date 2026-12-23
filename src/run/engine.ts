@@ -48,7 +48,7 @@ const pythonParts = keep(async () => {
 const sqlParts = keep(async () => {
   const [a, b] = await Promise.all([
     import('sql.js/dist/sql-wasm-browser.js?raw'),
-    import('sql.js/dist/sql-wasm-browser.wasm?url'),
+    import('sql.js/dist/sql-wasm.wasm?url'),
   ])
   return { lib: a.default, wasm: await bytes(b.default) }
 })

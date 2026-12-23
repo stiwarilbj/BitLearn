@@ -55,7 +55,9 @@ Explanations have something to touch, and questions have something to read.
 - At most 15% of the pages have text and nothing else. Give the others a picture: `lines`, `lanes`, `code`, `waffle`, `branch`, `ruler`, `strip`, `venn`, `cloud`, `board`, `table`, a figure from the course, or `own` for the lesson’s own diagram.
 - The example numbers have to be right at every setting. If they are made up, say so on the page.
 
-**Simulators come first.** If the idea can be run, use `sim` and not a card or a quiz. A reader who adds three neurons and sees the border bend has understood more than one who picked the right answer. There are 42 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Database lessons** pair one editable SQLite example with every concept. Introduce a specific change above the query, such as moving a filter from ON to WHERE. Keep the starter short. Include a final SELECT after a write so the effect is visible. Use the six seeded tables or create temporary data in the same script. Keep concurrent sessions, remote replicas and hardware costs in the visual models. Each experiment should name its assumptions and accept any setting that meets its stated goal. Run the database browser suite after editing a card.
+
+**Simulators come first.** If the idea can be run, use `sim` and not a card or a quiz. A reader who adds three neurons and sees the border bend has understood more than one who picked the right answer. There are 61 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”

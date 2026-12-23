@@ -5,7 +5,7 @@ import { SimView } from './Sim'
 import { starts } from './starts'
 
 export const isSim = (slug?: string): slug is string =>
-  !!slug?.startsWith('sim-') && slug.slice(4) in sims
+  !!slug?.startsWith('sim-') && Object.hasOwn(sims, slug.slice(4))
 // The simulators on their own: a list, and one page for each.
 export function Gallery({ slug }: { slug?: string }) {
   const name = slug?.slice(4) as SimName

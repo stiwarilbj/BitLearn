@@ -92,7 +92,46 @@ export const design = {
 export function isDesign(l: Lesson): l is DesignLesson {
   return 'design' in l
 }
-export const courses = [machine, systems, dsa, language, operating, architecture, concepts, design]
+import { agentLessons, agentUnits, type AgentLesson } from './agents/course.ts'
+export const agents = {
+  path: 'ai-agents-and-agentic-systems',
+  title: 'AI Agents and Agentic Systems',
+  lessons: agentLessons,
+  units: agentUnits,
+  art: './agents.webp',
+  alt: 'A mint robot with a gold wrench and a purple checklist',
+  intro:
+    'Build an agent loop, choose tools and trace decisions. Test your design in eight interview scenarios.',
+}
+export function isAgent(l: Lesson): l is AgentLesson {
+  return 'agent' in l
+}
+import { databaseLessons, databaseUnits, type DatabaseLesson } from './db/course.ts'
+export const databases = {
+  path: 'databases-and-management',
+  title: 'Databases & Management',
+  lessons: databaseLessons,
+  units: databaseUnits,
+  art: './database.webp',
+  alt: 'Three blue and mint database pages with a golden key and a violet table',
+  intro:
+    'Query a real shop database. Follow a lookup through an index, race two buyers and restore a ledger after a crash.',
+}
+export function isDatabase(l: Lesson): l is DatabaseLesson {
+  return 'database' in l
+}
+export const courses = [
+  machine,
+  systems,
+  dsa,
+  language,
+  operating,
+  architecture,
+  concepts,
+  design,
+  agents,
+  databases,
+]
 export type Course = (typeof courses)[number]
 export const allLessons = [
   ...lessons,
@@ -103,6 +142,8 @@ export const allLessons = [
   ...archLessons,
   ...conceptLessons,
   ...designLessons,
+  ...agentLessons,
+  ...databaseLessons,
 ]
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
@@ -125,6 +166,8 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isDatabase(lesson)) return databases
+  if (isAgent(lesson)) return agents
   return isDesign(lesson)
     ? design
     : isConcept(lesson)

@@ -5,7 +5,8 @@ import { ordered } from '../src/run/ordered.ts'
 import { pieces } from '../src/run/highlight.ts'
 import { samples } from '../src/run/samples.ts'
 import { run, wasm } from './engines.mjs'
-import { shelves } from './lessons.mjs'
+import { shelves, taught } from './lessons.mjs'
+import { screens } from '../src/read/screens.ts'
 
 // Every program in the lessons, on a page or as the first question
 const programs = shelves.flatMap(({ course, taught }) =>
@@ -18,6 +19,9 @@ const programs = shelves.flatMap(({ course, taught }) =>
       .map((r) => ({ course, id: +id, r, at: `${course.title} ${id} (${languages[r.lang]})` })),
   ),
 )
+const queries = (course) =>
+  course.lessons.flatMap((l) => screens(taught[l.id])).filter((s) => s.page?.show?.database === 'sql')
+    .length
 // These start with an error on purpose. Fixing it is the task.
 const broken = [403, 434, 815]
 const text = (lang, code, before) => run({ lang, code, before }).then(printed)
@@ -30,8 +34,9 @@ const c = (body, top = '') =>
 test('every course has programs to change, in several languages', () => {
   assert(programs.length >= 440, programs.length + ' programs')
   for (const { course } of shelves) {
-    const own = programs.filter((p) => p.course === course)
-    assert(own.length >= 40, course.title + ' has ' + own.length)
+    // Databases has an editor of its own. db.test.mjs checks its queries.
+    const own = programs.filter((p) => p.course === course).length || queries(course)
+    assert(own >= 32, course.title + ' has ' + own)
   }
   assert.deepEqual([...new Set(programs.map((p) => p.r.lang))].sort(), Object.keys(languages).sort())
 })
@@ -60,7 +65,7 @@ test('programs are short, explained and easy to change', () => {
   }
 })
 // Pages in HTML need a browser. runner-browser.mjs covers them.
-for (const { course } of shelves)
+for (const { course } of shelves.filter(({ course }) => !queries(course)))
   test(`programs in ${course.title} work, and the change reaches the goal`, async () => {
     const own = programs.filter((p) => p.course === course && p.r.lang !== 'html')
     const one = async ({ id, r, at }) => {

@@ -3,7 +3,8 @@ import { python } from '../run/model'
 import { Runner } from '../run/Runner'
 import { programs } from './programs'
 import { Trace } from './Trace'
-import { useState } from 'react'
+import { use, useState } from 'react'
+import { Task, Goal } from '../sims/kit'
 import { ArrowLeft, ArrowRight, RotateCcw, Undo2, CheckCircle2 } from 'lucide-react'
 import { Slider } from '../llm/Visual'
 import { Route } from './Art'
@@ -11,9 +12,36 @@ import { replay } from './experiments'
 import { rounds, traffic } from './cases'
 import { fmt } from './model'
 
+export function IncidentSim({ set }: { set: { unit: number } }) {
+  const { open } = use(Task)
+  const [unit, pick] = useState(set.unit)
+  return (
+    <>
+      {open && (
+        <label>
+          Choose an incident{' '}
+          <select aria-label="Choose an incident" value={unit} onChange={(e) => pick(+e.target.value)}>
+            {rounds.map((r, i) => (
+              <option key={r.slug} value={i}>
+                {r.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      <Incident unit={unit} key={unit} />
+      {open && (
+        <a className="lm-link" href={'#labs/' + rounds[unit].slug}>
+          Open the full studio <ArrowRight />
+        </a>
+      )}
+    </>
+  )
+}
 export function Incident({ unit }: { unit: number }) {
   const [events, record] = useState<number[]>([])
   const state = replay(unit, events)
+  const { text } = use(Task)
   return (
     <section className="sd-panel sd-incident">
       <div className="sd-head">
@@ -23,7 +51,7 @@ export function Incident({ unit }: { unit: number }) {
           Restart
         </button>
       </div>
-      <p>{state.goal}</p>
+      {text ? <Goal now={{ resolved: Number(state.success) }} /> : <p>{state.goal}</p>}
       <Route
         unit={unit}
         ordered={false}

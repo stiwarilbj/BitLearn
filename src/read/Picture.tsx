@@ -8,8 +8,9 @@ import { Illustration } from './Art'
 import { Live } from './Live'
 import type { Show } from './model'
 
+import { DatabasePicture } from '../db/Bench'
+import { AgentPicture } from '../agents/Bench'
 import { Route } from '../design/Art'
-const Incident = lazy(() => import('../design/Studio').then((m) => ({ default: m.Incident })))
 const Trace = lazy(() => import('../design/Trace').then((m) => ({ default: m.Trace })))
 
 // The diagram that belongs to the open lesson, for pages that ask for it.
@@ -20,13 +21,9 @@ function Fit({ code }: { code: string }) {
 }
 export function Picture({ show }: { show: Show }) {
   const own = use(Own)
+  if ('database' in show) return <DatabasePicture {...show} />
+  if ('agent' in show) return <AgentPicture {...show} />
   if ('design' in show) {
-    if (show.design === 'incident')
-      return (
-        <Suspense fallback={<p>Opening incident…</p>}>
-          <Incident unit={show.unit} />
-        </Suspense>
-      )
     if (show.design === 'trace')
       return (
         <details className="sd-more">

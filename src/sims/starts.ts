@@ -2,6 +2,25 @@ import type { Sims } from './model.ts'
 
 // How each simulator opens in the gallery, away from any lesson.
 export const starts: Sims = {
+  dispatch: { index: 0 },
+  contract: { index: 8 },
+  planner: { index: 16 },
+  pack: { index: 24 },
+  approval: { index: 32 },
+  retry: { index: 40 },
+  council: { index: 48 },
+  evaluator: { index: 56 },
+  enroll: { index: 0 },
+  pipelineRows: { index: 8 },
+  pairing: { index: 16 },
+  report: { index: 24 },
+  pool: { index: 32 },
+  leaves: { index: 40 },
+  costs: { index: 48 },
+  checkout: { index: 56 },
+  restore: { index: 64 },
+  routing: { index: 72 },
+  incident: { unit: 0 },
   net: { data: 'circle', layers: [3] },
   code: {
     code: `nums = [7, 3, 9, 4]

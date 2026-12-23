@@ -8,6 +8,8 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Databases & Management review](#databases--management-review)
+- [AI Agents and Agentic Systems review](#ai-agents-and-agentic-systems-review)
 - [System Design Interviews review](#system-design-interviews-review)
 - [Visual reviews](#visual-reviews)
 - [GitHub Pages workflow](#github-pages-workflow)
@@ -34,6 +36,41 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Databases & Management review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-course.png) uses a database, key and table as recurring symbols. Each lesson starts with a three-part reference graphic and a concrete problem. The prediction asks the learner to organize facts or compute an outcome. A worked trace leads into the SQL editor, a goal with adjustable inputs and an interview follow-up.
+
+| View | How to read it |
+| --- | --- |
+| [SQL editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-sql.png) | Inspect the starting data, modify the highlighted query and compare the returned columns. Raw SQLite errors appear with the statement still editable. |
+| [Join diagram](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-join.png) and [interview room](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-interview.png) | Lines show matching pairs. Unconnected records identify the buyer and receipt that an inner join loses. The trace separates pairing, filtering and projection. **Show matching SQL** lets you run the same choices on the actual data. |
+| [Buffer pool](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-buffer.png) | Each request reveals frame contents in replacement order. A star marks a modified page and an arrow marks a writeback. Change FIFO to LRU and find the first different eviction. |
+| [B+ tree](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-tree.png) | A check marks each visited leaf. Green keys match the range. Pin a baseline to separate the cost of reaching leaves from the cost of fetching table pages. |
+| [Checkout race](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-checkout.png) | Align the two buyers with the remaining stock. A version conflict can lead to a retry that finds the product sold out. |
+| [Regional outage in dark mode](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DB-dark.png) | The version and availability label for each site explain which replicas qualify. The chart measures versions behind the source. |
+
+### Database references
+
+The editor uses the [sql.js Database API](https://sql.js.org/documentation/Database.html). For the behavior of the examples, see SQLite’s [SELECT processing](https://www.sqlite.org/lang_select.html), [window functions](https://www.sqlite.org/windowfunctions.html), [foreign keys](https://www.sqlite.org/foreignkeys.html) and [query planner](https://www.sqlite.org/queryplanner.html). Examples use fictional records that reset between runs.
+
+For a production-engine comparison, PostgreSQL documents [plan interpretation](https://www.postgresql.org/docs/current/using-explain.html), [transaction isolation](https://www.postgresql.org/docs/current/transaction-iso.html), [write-ahead logging](https://www.postgresql.org/docs/current/wal-intro.html) and [standby recovery](https://www.postgresql.org/docs/current/warm-standby.html). The visual exercises use their own small cost and scheduling models. A result from the two-level tree or replica router is specific to the parameters shown on screen.
+
+## AI Agents and Agentic Systems review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-course.png) uses a mint robot, a tool and a checklist to introduce the model, its actions and the verification step. Unit badges follow the same motif. The question pages retain the shared lesson navigation, hints, bookmarks, review and retries.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-python.png) | The prompt explains which line to change. Output comes from running the edited snippet in a sandboxed worker. |
+| [Interview room](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-interview.png) | Worker lanes distinguish wall time from total work. An optional follow-up and self-review turn the schedule into a design discussion. |
+| [Context budget](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-context.png) | The dashed line marks capacity. Text labels identify current evidence, private content, superseded information and response space. |
+| [Payment timeline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-retry.png) | One cell per second distinguishes waits from writes and receipt replays. Pinning preserves a baseline for comparison. |
+| [Evaluation](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-release.png) and [dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-dark.png) | Each ticket shows its score and disposition. Compare precision, recall, mistakes and the human queue. |
+
+### Technical reading
+
+The course draws on [Anthropic’s agent patterns](https://www.anthropic.com/engineering/building-effective-agents) for workflows and routing and the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) for hosts, clients and servers. The [AWS Builders’ Library on retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) explains backoff and jitter. For evaluation, see [Anthropic’s agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [OpenAI’s agent evaluations](https://platform.openai.com/docs/guides/agent-evals). BitLearn supplies its own scenarios, synthetic records and calculations.
 
 ## System Design Interviews review
 
@@ -522,4 +559,54 @@ used during the build process and is not part of the compiled source code.
             /src (Apache-2.0)
     /tools
         /dfu.py (LGPL-3.0-only)
+
+
+sql.js (SQLite WebAssembly wrapper)
+https://github.com/sql-js/sql.js
+
+MIT license
+===========
+
+Copyright (c) 2017 sql.js authors (see AUTHORS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+
+# Some portions of the Makefile taken from:
+Copyright 2017 Ryusei Yamaguchi
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+SQLite is in the public domain. https://www.sqlite.org/copyright.html
 ~~~
