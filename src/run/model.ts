@@ -53,7 +53,7 @@ const make =
           .trim()
           .split('\n')
           .map((f) => {
-            const [from, to] = f.split(' ~> ')
+            const [from, to] = f.split(/ ~>(?: |$)/)
             return [from.replaceAll('\\n', '\n'), (to ?? '').replaceAll('\\n', '\n')]
           })
       : [],

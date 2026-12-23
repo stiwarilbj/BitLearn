@@ -168,8 +168,35 @@ function runJs(main, skip) {
   settle()
 }
 const helpers = `
-import json as _json, random as _random
+import json as _json, random as _random, sys as _sys, math as _math
 _random.seed(SEED)
+class _Random:
+    def __getattr__(self, name):
+        return getattr(_random, name)
+    def choices(self, items, weights=None, k=1):
+        items = list(items)
+        weights = list(weights) if weights else [1] * len(items)
+        out = []
+        for i in range(k):
+            dart = _random.random() * sum(weights)
+            for item, weight in zip(items, weights):
+                dart -= weight
+                if dart < 0:
+                    break
+            out.append(item)
+        return out
+    def sample(self, items, k):
+        items = list(items)
+        self.shuffle(items)
+        return items[:k]
+    def shuffle(self, items):
+        for i in range(len(items) - 1, 0, -1):
+            j = _random.randrange(i + 1)
+            items[i], items[j] = items[j], items[i]
+    def gauss(self, mean=0, spread=1):
+        far = _math.sqrt(-2 * _math.log(1 - _random.random()))
+        return mean + spread * far * _math.cos(2 * _math.pi * _random.random())
+_sys.modules["random"] = _Random()
 _sorted = sorted
 # The built-in sorted() may swap equal items. Python never does.
 def sorted(items, key=None, reverse=False):
