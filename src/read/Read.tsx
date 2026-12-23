@@ -1,9 +1,11 @@
 import { Fragment } from 'react'
 import { Picture } from './Picture'
 import { Paragraph, paragraphs } from './Text'
+import { StillPart } from './Still'
 import { TouchPart } from './Touch'
 import type { Page } from './model'
 import './read.css'
+import './still.css'
 
 export function Reading({ page, level = 1 }: { page: Page; level?: 1 | 2 }) {
   const below = page.show && 'design' in page.show && page.show.design !== 'path'
@@ -19,6 +21,7 @@ export function Reading({ page, level = 1 }: { page: Page; level?: 1 | 2 }) {
           <Fragment key={i}>
             <Paragraph text={t} />
             {page.act && i === after - 1 && <TouchPart a={page.act} />}
+            {page.still && i === after - 1 && <StillPart a={page.still} />}
           </Fragment>
         ))}
       </div>

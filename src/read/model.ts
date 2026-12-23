@@ -58,6 +58,13 @@ export type Touch =
   | Sim
   // A program to run and change
   | Run
+// Illustrations between two paragraphs. Everything is visible at once, so there's nothing to tap.
+export type Still =
+  | { still: 'tiles'; items: string[][] }
+  | { still: 'compare'; sides: { name: string; say: string; show?: Show }[] }
+  | { still: 'story'; stops: string[][]; view?: (i: number) => Show }
+  | { still: 'bars'; bars: string[][]; unit: string; say: string }
+  | { still: 'labels'; shape: 'row' | 'stack' | 'grid' | 'nest'; items: string[][] }
 export type Widget = {
   widget:
     'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'
@@ -83,7 +90,15 @@ export type Show =
   | { own: true }
   | { table: string }
   | { fit: string }
-export type Page = { title: string; text: string; show?: Show; act?: Touch; at?: number }
+export type Page = {
+  title: string
+  text: string
+  show?: Show
+  act?: Touch
+  still?: Still
+  // How many paragraphs come before the interactive part or the second picture
+  at?: number
+}
 export type Taught = {
   before: Page[]
   between: Page[]
@@ -104,16 +119,17 @@ export const curly = (s: string) =>
     .replace(/((?:^|[\s([|=])\*{0,2})"/g, '$1“')
     .replace(/"/g, '”')
     .replace(/'/g, '’')
-// Takes a picture, an interactive part and the number of paragraphs before that part.
+// Takes a picture, an interactive part or a second picture, and the number of paragraphs before it.
 export function page(
   title: string,
   text: string,
-  ...extra: (Show | Touch | number | undefined)[]
+  ...extra: (Show | Touch | Still | number | undefined)[]
 ): Page {
   const made: Page = { title: curly(title), text: curly(text.trim()), at: 1 }
   for (const x of extra)
     if (typeof x === 'number') made.at = x
     else if (x && 'touch' in x) made.act = x
+    else if (x && 'still' in x) made.still = x
     else if (x) made.show = x
   return made
 }
@@ -399,6 +415,35 @@ export const race = (s: string, unit: string, say = ''): Touch => ({
 // sim('net', { layers: [2] }, 'Split the circle.', 'accuracy>=95').
 export const sim = <K extends SimName>(name: K, set: Sims[K], task = '', reach = ''): Touch =>
   ({ touch: 'sim', sim: name, set, task: task && curly(task), reach }) as Sim
+// Small cards with an icon for each: tiles('Fast=Answers at once.|Cheap=Costs little.')
+export const tiles = (s: string): Still => ({ still: 'tiles', items: facts(s) })
+// Two sides next to each other, with a picture for each if there is one
+export const compare = (one: string, two: string, first?: Show, second?: Show): Still => ({
+  still: 'compare',
+  sides: [one, two].map((s, i) => {
+    const [[name, say]] = facts(s)
+    return { name, say, show: i ? second : first }
+  }),
+})
+// Stations along a line. With a view, each one has a picture, like in a comic.
+export const story = (s: string, view?: (i: number) => Show): Still => ({
+  still: 'story',
+  stops: facts(s),
+  view,
+})
+// "Memory:100|Disk:9000" as bars in their true proportion
+export const bars = (s: string, unit: string, say = ''): Still => ({
+  still: 'bars',
+  bars: pairs(s),
+  unit,
+  say: curly(say),
+})
+// A thing made of parts, with the meaning of each part next to it
+export const labels = (shape: 'row' | 'stack' | 'grid' | 'nest', s: string): Still => ({
+  still: 'labels',
+  shape,
+  items: facts(s),
+})
 export const live = (widget: Widget['widget']): Widget => ({ widget })
 
 // What a page offers to touch, if anything. The lesson decides for its own diagram.
