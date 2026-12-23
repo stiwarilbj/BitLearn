@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt, pct, probs, sigmoid, softmax, swap, tune } from '../model.ts'
 import { fill, match, rank, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lines,
   loop,
@@ -107,9 +107,15 @@ Slide A's score past B's, which is fixed at 3. A tie gives 50%. With a lead of 2
         `If you have come across chess ratings, you know this idea. A rating of 1,600 means nothing alone. Compared with 1,400, it predicts who will probably win and how often.
 
 Public rankings of chat models are often built the same way: people compare two anonymous replies, and the ratings are worked out from thousands of these little matches.`,
-        guess(
-          'In a public ranking, model A leads model B by 5 points. What does that tell you?',
-          "A is clearly better=With a gap this small, A wins about 51 matches out of 100.|*They are nearly even=Right. A 5-point gap is close to a coin flip. A gap of 200 would say something.|A is 5% better=The points aren't percentages. They only turn into a chance of winning.",
+        python(
+          `gap = 5  # rating points between A and B, try 200
+
+# The formula behind chess ratings and many model rankings
+chance = 1 / (1 + 10 ** (-gap / 400))
+print("A wins", round(100 * chance), "of 100")`,
+          'Make the gap much larger: `200` points.',
+          'gap = 5 ~> gap = 200',
+          'A wins 76 of 100',
         ),
       ),
       page(

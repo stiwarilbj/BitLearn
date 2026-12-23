@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, budget, fmt, heat, nums, ribbon, swap, tune } from '../model.ts'
 import { memory } from '../math.ts'
 import { build, match, place, rank, sort, spot } from '../../play/model.ts'
@@ -6,11 +7,11 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lengths,
   live,
   machine,
+  note,
   page,
   sim,
   story,
@@ -149,9 +150,22 @@ In long chats, fetching those notes from memory often takes longer than the arit
         `This trick only works because of a rule you already know. A token can't see the future. So its key and value depend on what came before it, and nothing that you add later can change them.
 
 In a model that looks both ways, every new word could change the notes of every earlier word. There would be nothing worth saving. The mask that seemed like a restriction turns out to be what makes writing affordable.`,
-        guess(
-          'Which model could NOT use a KV cache while its text grows?',
-          'One that looks only backward=This is the one that can. Old notes stay valid.|*One that looks both ways=Right. A new word at the end could change every note before it.|One with a sliding window=It can. It even gets to throw old notes away.',
+        python(
+          `looks = "back"  # try "both ways"
+text = ["the", "bank", "of"]
+
+def note(i, words):
+    # What this word knows about the others
+    return words[:i + 1] if looks == "back" else list(words)
+
+old = [note(i, text) for i in range(3)]
+text = text + ["Scotland"]
+new = [note(i, text) for i in range(3)]
+changed = sum(a != b for a, b in zip(old, new))
+print("notes to throw away:", changed)`,
+          'Let it look both ways: set `looks` to `"both ways"`.',
+          'looks = "back" ~> looks = "both ways"',
+          'notes to throw away: 3',
         ),
       ),
     ],
@@ -300,9 +314,19 @@ Most recent models choose something in between. The queries are never cut, so th
         `You can't take a finished model and simply tell its heads to share. They were trained with their own notes, and mixing them up would be like swapping the labels in a filing cabinet. The sharing has to be part of the design, or be followed by more training.
 
 Keep this apart from the tricks that come later in this unit, some of which you *can* apply to a model that is already done.`,
-        guess(
-          'You download a finished model with 32 key heads. Can you set it to 8 to save memory?',
-          "Yes, it is just a setting=The numbers would no longer fit together, and the output would be nonsense.|*Not without more training=Right. The heads would have to learn to share their notes.|Yes, but only for short texts=The length doesn't matter here. The heads never learned to share.",
+        python(
+          `rounds = 0  # extra training after sharing, try 30
+notes = [1.0, 5.0]  # two heads, each used to its own number
+wanted = 6.0  # what both together should give
+
+shared = sum(notes) / 2 + 2  # now they have to share one
+for _ in range(rounds):
+    error = 2 * shared - wanted
+    shared -= 0.2 * error  # learn to live with it
+print("error:", abs(round(2 * shared - wanted, 2)))`,
+          'Train on after the change: set `rounds` to `30`.',
+          'rounds = 0 ~> rounds = 30',
+          'error: 0.0',
         ),
       ),
       page(

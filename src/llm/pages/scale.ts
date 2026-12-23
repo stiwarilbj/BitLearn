@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, budget, curve, fmt, heat, ribbon, swap, tune } from '../model.ts'
 import { fill, match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lengths,
   lines,
@@ -124,9 +124,16 @@ Near copies need a gentler method, which compares many small overlapping snippet
         `There are two more reasons to care. Text that a model has seen hundreds of times is much more likely to be repeated word for word, including things that should have stayed private.
 
 And if a test question has a copy in the training text, a good score proves only that the model remembered it. This is known as [[contamination]], and it has embarrassed plenty of impressive results.`,
-        guess(
-          'A model scores 96% on a famous test and 61% on a new one of the same difficulty. What would you suspect?',
-          "The new test is unfair=It is just as hard, so that can't explain a gap this big.|*It has seen the famous one before=Very likely. Popular tests get copied all over the web.|It had a bad day=Models don't have those.",
+        python(
+          `training_text = ["What is 17 x 24? It's 408.", "Cats sleep a lot."]
+test = "What is 17 x 24?"  # try "What is 18 x 23?"
+
+seen = any(test in text for text in training_text)
+# A right answer proves nothing if it was in the book.
+print("it may just remember" if seen else "it had to work it out")`,
+          'Test with a new question: use `"What is 18 x 23?"`.',
+          'test = "What is 17 x 24?" ~> test = "What is 18 x 23?"',
+          'it had to work it out',
         ),
       ),
       page(
@@ -448,9 +455,20 @@ Then a 2022 study called [[Chinchilla]] compared many combinations and found tha
         `The study looked for the best model per dollar of *training*. But a popular model is used billions of times, and every use costs less if the model is small. So many teams now train small models on far more text than the study suggests.
 
 A rule of thumb always answers a particular question. Before following one, check that it was *your* question.`,
-        guess(
-          'You will answer a billion questions a month with this model. What does that do to your choice of size?',
-          'Nothing. Training cost is what counts=Training is paid once. You pay for every single answer.|*It favors a smaller model, trained longer=Yes. A little more spent on training saves money on every answer.|It favors a bigger model=Bigger models are often better, but now you pay for the size a billion times a month.',
+        python(
+          `answers = 1e5  # try 1e9
+models = {  # cost of training, cost of a single answer
+    "large": (1_000_000, 0.01),
+    "small": (1_500_000, 0.001),  # it read a lot more text
+}
+
+total = {name: train + answers * each
+         for name, (train, each) in models.items()}
+# Training is paid once, answers are paid every time.
+print("cheaper:", min(total, key=total.get))`,
+          'You’ll answer far more questions: set `answers` to `1e9`.',
+          'answers = 1e5 ~> answers = 1e9',
+          'cheaper: small',
         ),
       ),
       page(

@@ -1,6 +1,26 @@
+import { python } from '../../run/model.ts'
 import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import { arcs, code, compare, dial, formula, guess, labels, lines, loop, machine, page, sim, stack, steps, story, teach, tiles, versus, walk } from '../../read/model.ts'
+import {
+  arcs,
+  code,
+  compare,
+  dial,
+  formula,
+  labels,
+  lines,
+  loop,
+  machine,
+  page,
+  sim,
+  stack,
+  steps,
+  story,
+  teach,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const words = 'The|fox|ran|because|it'
 export const blocks = [
@@ -49,7 +69,9 @@ Together they can continue a pattern the model has never met. Give it *A B C A B
         `It would be tidy if an engineer decided that head 3 does pronouns. Nobody does. The heads start out random, and training pushes each toward whatever lowers the loss.
 
 They sometimes overlap. You can often remove a fair number of heads from a trained model and see little damage, which suggests that part of the crowd was repeating what others already did.`,
-        labels('row', 'Start=All heads are random.|Training=Each one drifts toward whatever lowers the loss.|Result=Some look for nouns, some for the previous word, and a few do the same job twice.',
+        labels(
+          'row',
+          'Start=All heads are random.|Training=Each one drifts toward whatever lowers the loss.|Result=Some look for nouns, some for the previous word, and a few do the same job twice.',
         ),
       ),
       page(
@@ -242,9 +264,20 @@ Compare them on [1, 2, 3]. One centers the values and the other keeps them all p
         `An important detail: the average is taken over the numbers of *one word*. The other words in the sentence are not involved, and neither are the other texts in the batch.
 
 That is handy. A word is normalized the same way whether it is processed alone or alongside a thousand others, so the model behaves alike in training and in use.`,
-        guess(
-          'You run a sentence alone, then again in a batch with 99 others. What does LayerNorm do to its words?',
-          "*Exactly the same both times=Yes. It only ever looks at one word's own numbers.|It uses the average of the batch=Another method does that, called batch norm. It's common in image models.|It depends on the longest sentence=Other sentences are not involved at all.",
+        python(
+          `word = [1, 3]
+neighbor = [2, 4]  # try [900, 100]
+
+def center(numbers, around):
+    m = sum(around) / len(around)
+    return [round(x - m, 1) for x in numbers]
+
+# LayerNorm only looks at the word itself.
+print("layer:", center(word, word))
+print("batch:", center(word, word + neighbor))`,
+          'Put a very loud neighbor into the batch: `[900, 100]`.',
+          'neighbor = [2, 4] ~> neighbor = [900, 100]',
+          'batch: [-250.0',
         ),
       ),
       page(
@@ -400,7 +433,8 @@ That costs a third matrix, so designers make the middle a bit narrower to keep t
         `Gated versions tend to give slightly better models for the same number of weights. Slightly better, multiplied by the cost of training a large model, is worth a lot.
 
 The honest explanation for *why* they do better is thin. The paper that made them popular says so openly, putting it down to "divine benevolence". Quite a lot in this field is known to work before anyone knows the reason.`,
-        tiles('It works=Measured again and again.|It’s worth it=A small gain on an expensive training run is a lot of money.|We know why=Not really.',
+        tiles(
+          'It works=Measured again and again.|It’s worth it=A small gain on an expensive training run is a lot of money.|We know why=Not really.',
         ),
       ),
       page(
@@ -408,9 +442,17 @@ The honest explanation for *why* they do better is thin. The paper that made the
         `Here is the state of the evidence. Several teams tried gated versions, kept the budget equal, and saw a small improvement again and again.
 
 That's enough to adopt it, and not enough to explain it. When you read that a design is "standard", it's fair to ask which of the two you are being told.`,
-        guess(
-          'A paper says a new layer beats the old one by 3%. What would you ask first?',
-          'Is it in fashion?=Fashion follows results, and sometimes it runs ahead of them.|*Did both have the same number of weights?=Good question. A bigger model usually wins, whatever is inside.|Does it have a good name?=SwiGLU did fine without one.',
+        python(
+          `old = 100  # millions of weights
+new = 130  # try 100
+
+score_old = 60 + 0.1 * old
+score_new = 60 + 0.1 * new  # the larger one wins anyway
+print("old:", score_old, "new:", score_new)
+print("gain that's left:", score_new - score_old)`,
+          'Compare fairly: give the new one `100` million weights as well.',
+          'new = 130 ~> new = 100',
+          "gain that's left: 0.0",
         ),
       ),
     ],

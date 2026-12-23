@@ -97,7 +97,7 @@ const touch = async (page) => {
     return page
       .locator('.lab .sim-goal.done')
       .waitFor()
-      .then(() => page.locator('.rd-touch').textContent())
+      .then(() => page.locator('.rd-touch .lab > :first-child').textContent())
       .then((text) => !/undefined|NaN/.test(text))
   }
   return page.locator('.rd-touch').evaluate(async (box) => {

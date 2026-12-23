@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import {
   bars,
   budget,
@@ -18,7 +19,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lanes,
   lengths,
   lines,
@@ -146,9 +146,20 @@ This makes scores easy to adjust. An app can add a small bonus to one word, or s
           '%',
           100,
         ),
-        guess(
-          'Tea is 7.4 times as likely as coffee. An app then bans the word "lemonade", which had 40%. What happens to the ratio?',
-          'Tea pulls further ahead=Both grow by the same factor, so neither gains on the other.|*It stays at 7.4 to 1=Right. The gap between tea and coffee never moved.|They end up equal=Only a change to one of their scores could do that.',
+        python(
+          `from math import exp
+scores = {"tea": 5, "coffee": 3, "lemonade": 6}  # try -99
+
+total = sum(exp(s) for s in scores.values())
+tea = exp(scores["tea"]) / total
+coffee = exp(scores["coffee"]) / total
+print("tea has", round(100 * tea), "%")
+print("coffee has", round(100 * coffee), "%")
+# Compare only these two.
+print("tea is", round(tea / coffee, 1), "times as likely as coffee")`,
+          'Ban lemonade: set its score to `-99`.',
+          '"lemonade": 6 ~> "lemonade": -99',
+          'tea has 88 %',
         ),
       ),
       page(
@@ -283,9 +294,19 @@ Notice where the chance comes in. The model gave you fixed shares. The luck belo
         `Computers make their "random" numbers from a starting number called a [[seed]]. Use the same seed with the same shares and you get the same darts, and therefore the same text.
 
 It is a handy thing to know when you are testing. If you change a prompt and the answer changes, you want to know whether your edit did it or whether the dart just landed somewhere else.`,
-        guess(
-          'You fix the seed and change one word in the prompt. The answer comes out different. What did it?',
-          "Luck=The darts were the same this time. Luck is off the table.|*Your edit=Right. With the same darts, only the shares can have changed, and your word changed them.|You can't tell=Without the fixed seed, you couldn't.",
+        python(
+          `from random import randint, seed
+prompt = "a drink"  # try "a cold drink"
+seed(7)  # the same luck every time
+
+tea = 20 if "cold" in prompt else 70  # share of tea
+dart = randint(0, 99)
+word = "tea" if dart < tea else "juice"
+# If the word changes, it was your edit.
+print("the dart was at", dart, "->", word)`,
+          'Edit the prompt: make it `"a cold drink"`.',
+          'prompt = "a drink" ~> prompt = "a cold drink"',
+          '-> juice',
         ),
       ),
       page(

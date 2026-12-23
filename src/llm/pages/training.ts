@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, curve, fmt, nums, ribbon, sigmoid, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lines,
   live,
@@ -209,9 +209,19 @@ Move the last loss and see both numbers respond. Perplexity is 2 raised to the a
         `A perplexity of 12 is better than 20, *provided* both models were tested on the same text and cut it into tokens the same way. A model with longer tokens has fewer, harder guesses to make, so its number is not on the same scale.
 
 The text matters as well. Legal documents are predictable and poetry is not. Without knowing what was tested, a perplexity figure says very little.`,
-        guess(
-          'Model A has a perplexity of 12 on news. Model B has 9 on legal contracts. Which is better?',
-          "B, because 9 is lower=Contracts repeat themselves a lot. Anyone would score lower there.|A, because news is harder=It might be, but these two numbers can't show it.|*You can't tell=Right. Test both on the same text, cut into tokens the same way, and then compare.",
+        python(
+          `scores = {("A", "news"): 12, ("B", "news"): 14,
+          ("A", "contracts"): 7, ("B", "contracts"): 9}
+test_a = "news"
+test_b = "contracts"  # try "news"
+
+print("A:", scores["A", test_a])
+print("B:", scores["B", test_b])
+# Lower is better, but only on the same text.
+print("fair" if test_a == test_b else "you can't compare these")`,
+          'Test B on the news as well: `test_b = "news"`.',
+          'test_b = "contracts" ~> test_b = "news"',
+          'B: 14',
         ),
       ),
       page(

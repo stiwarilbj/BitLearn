@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, budget, fmt, ribbon, tune } from '../model.ts'
 import { build, fill, match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lanes,
   lengths,
@@ -210,9 +210,19 @@ Such late entries can be odd. Some come from a single website that was copied ov
         `On paper you count pairs in a word or two. A real tokenizer learns from billions of words, so nobody recounts everything after each merge.
 
 There's a shortcut. Joining \`u\` and \`g\` only affects pairs that touch a \`ug\`. Update those few counts, leave the rest alone, and the job that would take weeks finishes in hours or less.`,
-        guess(
-          'You merge "u" and "g" in "hug". Which counts have to change?',
-          '*Only the pairs next to them=Right. "h u" is gone, and "h ug" is new.|Every pair in the text=That would work, but almost all of them would come out the same.|None of them=The pair "h u" no longer exists, so its count has to drop.',
+        python(
+          `words = ["h u g s", "p u g", "t h e", "b u g"]
+pair = "u g"  # try "t h"
+
+touched = 0
+for word in words:
+    if pair in word:  # everything else keeps its counts
+        touched += 1
+        print(word, "->", word.replace(pair, pair.replace(" ", "")))
+print("words to recount:", touched, "of", len(words))`,
+          'Merge another pair: set it to `"t h"`.',
+          'pair = "u g" ~> pair = "t h"',
+          'words to recount: 1 of 4',
         ),
       ),
     ],
@@ -358,9 +368,19 @@ Notice the last line. The template ends by opening the assistant's turn and leav
         `A model learned its roles from one exact layout. Send it a different one and nothing crashes. It simply gets worse: it might talk to itself, answer as the user, or forget to stop.
 
 People who run models on their own machines meet this often. A good model that seems broken may only be missing its end-of-turn marker.`,
-        guess(
-          'A model on your laptop answers well, then keeps going and writes your next question for you. What is the likely cause?',
-          'It is trying to be helpful=It has no idea whose turn it is.|*The end-of-turn marker is missing=Right. Without it, the script simply goes on, and your line comes next.|The answer was too short=Length has nothing to do with it.',
+        python(
+          `stop = "<end>"  # what the app waits for, try "</s>"
+stream = ["It's", "noon.", "</s>", "Next", "question:", "why?"]
+
+reply = []
+for token in stream:
+    if token == stop:
+        break  # never happens if the markers don't match
+    reply.append(token)
+print(" ".join(reply))`,
+          'This model ends a turn with `</s>`. Tell the app.',
+          'stop = "<end>" ~> stop = "</s>"',
+          "/^It's noon\\.$/",
         ),
       ),
     ],

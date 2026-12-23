@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, curve, fan, fmt, heat, probs, softmax, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sketch, sort } from '../../play/model.ts'
 import {
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lines,
   live,
@@ -466,9 +466,18 @@ Also notice how much a modest share of a big value matters. At one quarter, the 
         `Pictures of attention weights are appealing, and it is tempting to read them as reasons: the model looked *here*, so that must be *why* it said this.
 
 But a weight only tells you how much was taken, not what was taken, or whether anything used it later. A word can receive a large share and hand over next to nothing. Treat a heat map as a lead worth following, not as an explanation.`,
-        guess(
-          'A head gives 60% of its attention to a comma. What have you learned?',
-          "Commas matter a lot here=Maybe, but the share alone can't tell you that.|The model is confused=Also possible, and also not shown by the share.|*Where it looked, not what it took=Right. Heads often rest on a comma when they have nothing to do, and its value adds almost nothing.",
+        python(
+          `words = {  # (share of the attention, value)
+    "comma": (0.6, 0),  # try 9
+    "fox": (0.3, 8),
+    "red": (0.1, 5),
+}
+for word, (share, value) in words.items():
+    # A big share of nothing is still nothing.
+    print(word, "gave", round(share * value, 1))`,
+          'Let the comma offer something: set its value to `9`.',
+          '"comma": (0.6, 0) ~> "comma": (0.6, 9)',
+          'comma gave 5.4',
         ),
       ),
       page(

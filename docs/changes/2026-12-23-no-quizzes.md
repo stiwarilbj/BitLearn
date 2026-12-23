@@ -15,7 +15,7 @@
 | Machine Learning                     | 209      | 75                    | 41%  | 31%   | 28%      | gone    |
 | Distributed Systems                  | 232      | 57                    | 41%  | 30%   | 29%      | gone    |
 | DSA to Pass Interviews               | 262      | 45                    | 42%  | 31%   | 28%      | gone    |
-| Large Language Models                | 57       | 19                    | 43%  | 30%   | 27%      | next    |
+| Large Language Models                | 233      | 121                   | 43%  | 30%   | 27%      | gone    |
 | Operating Systems                    | 55       | 25                    | 43%  | 28%   | 30%      | next    |
 | Computer Architecture                | 69       | 42                    | 41%  | 28%   | 30%      | next    |
 | CS Concepts for Technical Interviews | 66       | 28                    | 42%  | 28%   | 30%      | next    |

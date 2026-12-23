@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, budget, curve, fan, probs, ribbon, softmax, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
 import {
@@ -5,7 +6,6 @@ import {
   choose,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   lines,
@@ -52,9 +52,20 @@ Compare the three versions above. They all contain the same user message, and th
         `Save a few requests from when everything worked, along with their exact token IDs. After each change, run them again and compare. If the IDs differ, stop there. Nothing further down the line can be trusted until they match.
 
 A test like this takes minutes to write, and it catches a whole family of bugs that otherwise look like "the model got worse".`,
-        guess(
-          'After a library update, your saved example gives 212 IDs where it used to give 180. What now?',
-          "Ask people whether the answers seem worse=You already have hard evidence. Use it.|*Stop and compare the first ID that differs=Right. It will show you where the text or the splitting changed.|Lower the temperature=That can't undo a change in the input.",
+        python(
+          `version = 2  # of the tokenizer, try 1
+saved = [7, 12, 3, 9]  # from the day everything worked
+now = [7, 12, 3, 9] if version == 1 else [7, 5, 6, 3, 9]
+
+if now == saved:
+    print("nothing changed")
+else:
+    # Stop here. Everything after this depends on it.
+    first = [a == b for a, b in zip(saved, now)].index(False)
+    print("first difference at", first, saved[first], now[first])`,
+          'Undo the update: use version `1`.',
+          'version = 2 ~> version = 1',
+          'nothing changed',
         ),
       ),
       page(
@@ -216,9 +227,17 @@ During training, these heads tend to appear quite suddenly, and at around the sa
         `Copying looks like the least impressive thing a model could do. Think about what it takes, though. The model has to notice that the current word appeared before, find that place among thousands, step one word ahead, and bring back what it finds.
 
 And it has to work for words it has never seen in training. Make up a name, use it once, and the model will spell it correctly the next time.`,
-        guess(
-          'You mention "Blenkinthorpe" once in a prompt. Can the model write it again correctly?',
-          'Only if it was in the training text=It has probably never seen it.|*Yes, by copying from the prompt=Right. The spelling is there in the text, and these heads fetch it piece by piece.|Only the first letter=It copies all the pieces, one after the other.',
+        python(
+          `name = "Smith"  # try "Zorbel"
+memory = {"Smith", "Jones"}  # names from the training text
+prompt = "Ask for " + name + " at the desk."
+
+# Copying doesn't need to know the word at all.
+print("from memory:", name if name in memory else "?")
+print("from the prompt:", prompt.split()[2])`,
+          'Change the name to one it can’t know: `"Zorbel"`.',
+          'name = "Smith" ~> name = "Zorbel"',
+          'from memory: ?',
         ),
       ),
     ],
@@ -432,9 +451,21 @@ Step through the stages and find the first one where the notice is missing.`,
         `The fix is to decide in advance who gets a reserved seat. Instructions, the user's question and the best two passages are always in. Whatever is left goes to history, starting with the newest messages.
 
 Write that order down in one place in the code. If it's scattered over several functions, somebody will change one of them, and you'll be back here next month.`,
-        guess(
-          'The window is full. What should go first?',
-          "The best passage=That is what the answer depends on.|The user's question=Then there is nothing to answer.|*The oldest chat messages=Yes. They are the least likely to matter now, and you can summarize them.",
+        python(
+          `size = {"chat": 700, "question": 100, "page": 300}
+order = ["chat", "question", "page"]  # who sits down first?
+
+free = 1000
+for part in order:
+    if size[part] <= free:
+        free -= size[part]
+        print(part, "is in")
+    else:
+        # Whoever comes last may find no seat.
+        print("left out:", part)`,
+          'Let the old chat go last in line: `order = ["question", "page", "chat"]`.',
+          'order = ["chat", "question", "page"] ~> order = ["question", "page", "chat"]',
+          'left out: chat',
         ),
       ),
       page(

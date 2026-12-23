@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, curve, fmt, heat, pct, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -6,7 +7,6 @@ import {
   choose,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   lines,
@@ -137,9 +137,20 @@ Every automatic score has a definition of "correct" built in. If the definition 
 
 It's dull work, and it is the best use of an hour in the whole process. A team that skips it can spend weeks improving a model on mistakes that it never made.`,
         steps('Collect the failures|Read twenty of them|Fix the checker if it was unfair|Score again'),
-        guess(
-          'You read 20 answers that were marked wrong, and 7 of them are fine. What should you fix first?',
-          "The model=It did nothing wrong in those 7 cases.|*The checker=Right. As long as it's off by a third, no score means much.|The questions=They may be fine. The marking isn't.",
+        python(
+          `answers = [("4", "4"), ("4.", "4"), ("Paris.", "Paris")]
+
+points = 0
+for reply, right in answers:
+    ok = reply == right  # try reply.strip(".") == right
+    points += ok
+    if not ok:
+        # Always look at these before you blame the model.
+        print("marked wrong:", reply)
+print("score:", round(100 * points / len(answers)), "%")`,
+          'Fix the checker: let it ignore the final dot.',
+          'reply == right ~> reply.strip(".") == right',
+          'score: 100 %',
         ),
       ),
       page(
@@ -368,9 +379,18 @@ Look at the rows, though. Two of the four flipped, in opposite directions. When 
         `How large is the effect? In some published tests, merely changing the order of the answer options moved scores by several points. That's as much as the gap between two generations of a model.
 
 So a result with a single wording is one draw from a hat. Use five wordings and report the average along with the spread. If the spread is wider than the gap you're excited about, calm down a little.`,
-        guess(
-          'Model A beats B by 2 points. Rewording the prompt moves either of them by up to 5. What can you say?',
-          'A is better=The wording alone could turn that around.|*Nobody knows yet=Right. Test both with several wordings and compare the averages.|The prompt is bad=Every prompt has some effect. That is why you use more than one.',
+        python(
+          `used = 1  # how many wordings you try, try 5
+a = [74, 70, 69, 72, 68]  # one score for each wording
+b = [72, 73, 71, 74, 70]
+
+mean_a, mean_b = sum(a[:used]) / used, sum(b[:used]) / used
+# One wording is one draw from a hat.
+print("A:", round(mean_a, 1), "B:", round(mean_b, 1))
+print("ahead:", "A" if mean_a > mean_b else "B")`,
+          'Test with every wording: set `used` to `5`.',
+          'used = 1 ~> used = 5',
+          'ahead: B',
         ),
       ),
       page(

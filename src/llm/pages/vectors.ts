@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, dot, fmt, heat, plane, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sort } from '../../play/model.ts'
 import {
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lengths,
   lines,
@@ -269,9 +269,20 @@ Search engines for text often use cosine, so that a long document does not win j
         `A cosine of 0.9 sounds impressive, but there is no scale printed on it. In one model that could be a near match. In another, almost every pair may score above 0.8.
 
 Compare scores from the same model with each other, and try some pairs you already understand. *Hot* and *cold* often score high, by the way. They turn up in the same kinds of sentences, and that is mostly what these vectors record.`,
-        guess(
-          'In some model, "hot" and "cold" score a cosine of 0.86. What does that tell you?',
-          'The model thinks they mean the same=Not quite. They are opposites that keep the same company.|*They appear in similar sentences=Yes. "The soup is hot" and "the soup is cold" differ by one word.|The model is broken=This is normal, and it surprises almost everyone the first time.',
+        python(
+          `seen_in = {  # which sentences did each word turn up in?
+    "hot": {"the soup is", "the water is", "a day so"},
+    "cold": {"the soup is", "the water is", "a day so"},
+    "wrench": {"hand me the", "the rusty"},
+}
+word = "cold"  # try "wrench"
+
+# Opposites keep the same company, so they look alike.
+shared = seen_in["hot"] & seen_in[word]
+print("hot and", word, "- shared places:", len(shared))`,
+          'Compare the cold soup with a `"wrench"`.',
+          'word = "cold" ~> word = "wrench"',
+          'shared places: 0',
         ),
       ),
       page(
@@ -303,9 +314,22 @@ Throw length away and that hint goes with it. Keep it and it may distort your ra
 
 On a good map, words that get used in similar ways end up as neighbors: animals over here, tools over there.`,
         map('cat:2:7|kitten:3:8.2|dog:3.6:6|engine:8:2.4|wrench:9:4|the:5.5:0.6'),
-        guess(
-          'Where would you expect to find "puppy" on a good map?',
-          'Right on top of "dog"=Close, but they aren\'t used in identical ways. Nobody has a guard puppy.|*Near "dog" and "kitten"=Yes. It shares animals with one and youth with the other.|Between "dog" and "wrench"=Only if puppies turned up in toolboxes.',
+        python(
+          `places = {"dog": (0.9, 0.6), "kitten": (0.4, 0.9),
+          "wrench": (0.1, 0.0),
+          "puppy": (0.1, 0.1)}  # try (0.8, 0.8)
+
+def gap(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+# The first number says how much of a dog it is,
+# the second one how young.
+near = min(["dog", "kitten", "wrench"],
+           key=lambda w: gap(places[w], places["puppy"]))
+print("next to puppy:", near)`,
+          'Give puppy a better place: `(0.8, 0.8)`.',
+          '"puppy": (0.1, 0.1) ~> "puppy": (0.8, 0.8)',
+          'next to puppy: dog',
         ),
       ),
       page(
@@ -578,9 +602,20 @@ The output holds [[activations|activation]], and there are 4 × 5 = 20 for this 
         `Most mistakes in model code show up as a shape that doesn't fit. That's good news, because the program stops and tells you which numbers disagreed.
 
 The dangerous ones are those that fit by accident. A 4 × 4 block looks the same after you swap its rows and columns, and the code runs happily with every token and coordinate mixed up. So test with sizes that are all different, such as 3 tokens and width 5.`,
-        guess(
-          'Which test sizes would catch a swapped row and column?',
-          "4 tokens, width 4=The swapped block is still 4 × 4, so nothing complains.|*3 tokens, width 5=A 5 × 3 block can't pass for a 3 × 5 one. You get an error, and you'll be glad of it.|1 token, width 1=Everything fits everything at that size.",
+        python(
+          `tokens = 3
+width = 3  # try 5
+
+table = [[0] * width for _ in range(tokens)]
+# A bug: rows and columns got swapped.
+swapped = [list(column) for column in zip(*table)]
+
+print("expected", (tokens, width), "got", (len(swapped), len(swapped[0])))
+same = len(swapped) == tokens
+print("looks fine, but it's wrong" if same else "caught it")`,
+          'Test with sizes that differ: set `width` to `5`.',
+          'width = 3 ~> width = 5',
+          'caught it',
         ),
       ),
     ],

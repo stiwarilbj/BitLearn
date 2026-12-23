@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt, heat, nums, plane, ribbon, rotate, swap, tune } from '../model.ts'
 import { place, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lines,
   machine,
@@ -53,9 +53,20 @@ It is hopeless for working out who did what to whom. A language model needs to k
         `This matters more than it may seem. The attention step you will meet in the next unit compares every word with every other word, and those comparisons don't include *where* a word is. Shuffle the earlier words and each one gets the same score as before.
 
 So position has to be added on purpose. This unit covers the main ways of doing it.`,
-        guess(
-          'Without positions, how would attention score "dog" in "the dog bit the man"?',
-          'Higher than in "the man bit the dog"=It has no way to know which one came first.|*The same in both=Right. The words match, so the scores do too.|It couldn\'t score it=Scores work fine. They just don\'t say where.',
+        python(
+          `positions = False  # try True
+match = {"dog": 6, "bit": 1, "man": 4}  # with "the", as question
+
+def score(text, word):
+    place = text.split().index(word)
+    # Without a place, only the word itself counts.
+    return match[word] + (place if positions else 0)
+
+print("score for dog:", score("dog bit the man", "dog"),
+      "and", score("man bit the dog", "dog"))`,
+          'Give each word its place: set `positions` to `True`.',
+          'positions = False ~> positions = True',
+          'score for dog: 6 and 9',
         ),
       ),
       page(

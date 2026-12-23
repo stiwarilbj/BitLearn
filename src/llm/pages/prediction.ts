@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { curve, fmt, heat, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
@@ -6,7 +7,6 @@ import {
   choose,
   compare,
   dial,
-  guess,
   live,
   loop,
   machine,
@@ -265,9 +265,19 @@ This is the pressure that shaped modern designs. You want each word to look back
         `It's tempting to think that a longer prompt is a stronger prompt. Length only helps when the extra words carry evidence.
 
 Ten polite words tell the model nothing about which bank you mean. One word, *loan*, settles it. When you edit a prompt, look for the line that would change the answer if you removed it. Those are the lines that work.`,
-        guess(
-          'Which addition helps most with "Tell me about the bank"?',
-          '"Please be detailed and accurate"=Polite, but it fits either bank, so nothing is decided.|*"I want to open an account"=One clue, and the river is out of the picture.|"This is very important to me"=The model still has to guess what "this" is.',
+        python(
+          `extra = "please be detailed and accurate"
+# try "i want to open an account"
+clues = {"account": 3, "loan": 3, "river": -3, "fish": -3}
+
+evidence = 0
+for word in extra.split():
+    evidence += clues.get(word, 0)  # polite words weigh nothing
+print("words added:", len(extra.split()))
+print("evidence added:", evidence)`,
+          'Add a clue instead: `i want to open an account`.',
+          '"please be detailed and accurate" ~> "i want to open an account"',
+          'evidence added: 3',
         ),
       ),
     ],

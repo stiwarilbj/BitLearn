@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt, pct, plane, ribbon, swap, tune } from '../model.ts'
 import { place, rank, sort, spot } from '../../play/model.ts'
 import {
@@ -6,7 +7,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   loop,
@@ -151,9 +151,19 @@ Some systems do both. They search with small pieces, and when one matches, they 
         `Plain text is forgiving. Tables aren't. Cut one in the middle and the lower half has numbers without column names. A list may lose the sentence that said *do NOT do any of the following*.
 
 So look at your own documents before you choose a method. Print fifty random chunks and read them. If you can't tell what a chunk is about, neither can the search.`,
-        guess(
-          'A price table was cut after row 10. What goes wrong with the second half?',
-          "Nothing, the prices are all there=They are, but which column is which?|*The numbers lose their headings=Right. A row like 14, 22, 9 could mean anything. Repeat the header row in every piece.|The search can't read numbers=It can read them. It just can't know what they stand for.",
+        python(
+          `repeat = False  # try True
+table = ["size, price", "S, 14", "M, 18", "L, 22", "XL, 26"]
+
+pieces = [table[:3], table[3:]]
+if repeat:
+    # Numbers without a heading could mean anything.
+    pieces[1] = [table[0]] + pieces[1]
+for piece in pieces:
+    print(" | ".join(piece))`,
+          'Repeat the heading in each piece: set `repeat` to `True`.',
+          'repeat = False ~> repeat = True',
+          'size, price | L, 22',
         ),
       ),
     ],
@@ -211,9 +221,17 @@ The score says "this is on topic". It does not say "this is true" or "this answe
           '',
           1,
         ),
-        guess(
-          'Which question do meaning vectors handle worst?',
-          '"cheap places to sleep"=They do this well. It lands close to budget hotels.|*"hotels without a pool"=Yes. "With a pool" and "without a pool" sit almost on top of each other.|"where can my dog stay"=No trouble. It lands close to pet-friendly hotels.',
+        python(
+          `question = "hotel with a pool"  # try "hotel without a pool"
+page = "a hotel with a pool"
+
+# On topic isn't the same as a yes.
+shared = set(question.split()) & set(page.split())
+print("shared words:", len(shared), sorted(shared))
+print("still the best match for both questions")`,
+          'Search for the opposite: `"hotel without a pool"`.',
+          'question = "hotel with a pool" ~> question = "hotel without a pool"',
+          'shared words: 3',
         ),
       ),
       page(
@@ -572,9 +590,19 @@ Also give the model a way out. If it is told that "I couldn't find this in the d
         `Two pages from the same company, two different opening times. It happens all the time, because old pages never die. A model may pick one at random, or blend the two into something that neither page says.
 
 Good systems pass along the date of each page and ask the model to prefer the newest one, and to *mention* the conflict. The reader can then check, and somebody may finally delete the old page.`,
-        guess(
-          "One page says 9 o'clock, a newer one says 10. What is the best reply?",
-          '"It opens at 9:30."=That is a blend, and no page says it.|"It opens at 10."=Probably right, but the reader won\'t know there is some doubt.|*"10. An older page says 9."=Best. It gives the answer, the reason and the doubt.',
+        python(
+          `show_doubt = False  # try True
+pages = [(2021, 9), (2026, 10)]  # year, and when it opens
+
+pages.sort(reverse=True)  # the newest first
+newest, older = pages[0][1], pages[1][1]
+reply = "It opens at " + str(newest) + "."
+if show_doubt and older != newest:
+    reply += " An older page says " + str(older) + "."
+print(reply)`,
+          'Mention the doubt: set `show_doubt` to `True`.',
+          'show_doubt = False ~> show_doubt = True',
+          'An older page says 9.',
         ),
       ),
     ],

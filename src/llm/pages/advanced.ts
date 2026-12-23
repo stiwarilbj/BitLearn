@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, curve, heat, nums, probs, ribbon, swap, tune } from '../model.ts'
 import { build, fill, match, place, sketch, spot } from '../../play/model.ts'
 import {
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lines,
   machine,
@@ -140,9 +140,23 @@ That memory is the point. Arithmetic is quick, and moving data is slow. Keeping 
         `Many speedups for attention give you an approximation. This one doesn't. Every pair is still compared, and the result matches the ordinary method apart from tiny rounding differences.
 
 So there is hardly a reason not to use it, and today it is the default in most software. It doesn't cure the quadratic growth, though. Twice the text is still four times the sums. They are just much cheaper sums.`,
-        guess(
-          'Someone says their new method makes attention "ten times faster and just as good". What would you ask first?',
-          'How much does it cost?=Good question, but not the first.|*Does it compute the same thing?=Yes. "The same result" and "about as good on our tests" are very different promises.|Which chip does it use?=That matters later. First find out what is being computed.',
+        python(
+          `from math import exp
+method = "tiles"  # try "skip"
+scores = [0.5, 3, 1, 2]
+
+exact = sum(exp(s) for s in scores)
+if method == "tiles":
+    fast = sum(exp(s) for s in scores[:2]) + sum(
+        exp(s) for s in scores[2:])
+else:
+    # Leaves out what looks unimportant
+    fast = sum(exp(s) for s in scores if s > 1)
+print("exact:", round(exact, 2), "fast:", round(fast, 2))
+print("same result:", abs(exact - fast) < 0.001)`,
+          'Check the method that skips small scores: set `method` to `"skip"`.',
+          'method = "tiles" ~> method = "skip"',
+          'same result: False',
         ),
       ),
       page(
@@ -585,9 +599,18 @@ Because each one touches a different cost, the savings multiply. Add them one at
         `Guessing at the bottleneck is popular and mostly wrong. Ten minutes of measuring will tell you whether your system waits for the first token, for the stream, or for free memory.
 
 Each of those has its own shelf of tools. Take one from the wrong shelf and you'll do a week of careful work, and nobody will notice any difference.`,
-        guess(
-          'Words stream quickly, but people wait eight seconds for the first one. Where would you look?',
-          "A small model that writes drafts=That speeds up the stream, and the stream is fine.|*Reading the prompt=Yes. Tiled attention or saved notes for shared instructions would help here.|Fewer bits per weight=It may help a little everywhere. It isn't aimed at the problem.",
+        python(
+          `prompt = 8000  # tokens, try 100
+reply = 200
+
+reading = prompt * 1.0  # milliseconds
+writing = reply * 5.0
+print("reading:", reading, "writing:", writing)
+# Speed up the larger one. The other barely matters.
+print("look at:", "the prompt" if reading > writing else "the stream")`,
+          'The prompt is short now: set it to `100`.',
+          'prompt = 8000 ~> prompt = 100',
+          'look at: the stream',
         ),
       ),
     ],

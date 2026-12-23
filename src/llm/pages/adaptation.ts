@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, budget, fmt, plane, probs, ribbon, tune } from '../model.ts'
 import { fill, match, place, rank, sort } from '../../play/model.ts'
 import {
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lengths,
   machine,
@@ -72,9 +72,17 @@ Fine-tuning picks one of them and makes it the default. The other voices don't d
         `It's tempting to pack new facts into those examples. Be careful with that. If you train a model to answer questions it doesn't know the answer to, part of what it learns is the *habit* of answering confidently without knowing.
 
 Good example sets include some honest replies such as "I'm not sure" or "I can't see that file". The model copies those too.`,
-        guess(
-          'Which example would you add to a set that has only confident answers?',
-          'A longer confident answer=Now it learns to be confident at length.|*An honest "I don\'t know"=Yes. It shows that "I don\'t know" is an allowed move.|The same questions again=Repeats teach nothing new.',
+        python(
+          `replies = ["It's Paris.", "It was 1969.",
+           "Definitely Tuesday."]  # try "I don't know"
+
+honest = [r for r in replies if "don't know" in r]
+# It copies the tone of the examples, not just the facts.
+print("honest replies:", len(honest))
+print("it learned to admit it" if honest else "it always sounds sure")`,
+          'Add an honest reply: use `"I don\'t know"` as the last one.',
+          '"Definitely Tuesday." ~> "I don\'t know"',
+          'it learned to admit it',
         ),
       ),
     ],
@@ -178,9 +186,16 @@ Add examples and watch the free space vanish. The first one or two usually help 
         `A model picks up everything your examples have in common, including things you didn't mean. If all three are positive reviews, it may decide that everything is positive. If all your replies are short, expect short replies.
 
 Order can matter as well, with the last example often counting for more. When results look odd, shuffle the examples and see if the answers change.`,
-        guess(
-          'Your three examples are all complaints, labeled "negative". The fourth review is glowing. What might the model say?',
-          '"Positive", every time=Often, but you gave it a reason to doubt.|*"Negative" more often than it should=Yes. "Everything is negative" also fits your examples.|Nothing=It will certainly say something.',
+        python(
+          `labels = ["negative", "negative", "negative"]  # change the last one
+
+# The model notices what your examples have in common,
+# even if you didn't mean it.
+pull = 100 * labels.count("negative") / len(labels)
+print("pull toward negative:", round(pull), "%")`,
+          'Mix them: change the last label to `"positive"`.',
+          '"negative", "negative", "negative"] ~> "negative", "negative", "positive"]',
+          'pull toward negative: 67 %',
         ),
       ),
       page(
