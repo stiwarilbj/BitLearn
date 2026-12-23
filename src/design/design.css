@@ -157,18 +157,6 @@
   font-weight: 900;
   text-decoration: underline;
 }
-.sd-py {
-  margin: 1.3em 0 0.65em;
-}
-.rd-page .python {
-  max-width: 100%;
-  margin-top: 1em;
-}
-.rd-page .python textarea {
-  padding: 0.85em;
-  font-size: clamp(13px, 1.2vw, 16px);
-  line-height: 1.48;
-}
 @media (max-width: 560px) {
   .sd-plot small {
     font-size: 10px;

@@ -39,7 +39,7 @@ test('system design has eight original interviews and exactly 192 illustrated, 1
         count[0]++
       }
     }
-    assert.equal(list[4].page.show.program, python(cards[i][5]))
+    assert.equal(list[4].page.act.code, python(cards[i][5]))
     assert.ok(designLinks[l.unit].every((j) => j > l.unit && j < 8))
   }
   assert.deepEqual(count, [192, 128, 128])

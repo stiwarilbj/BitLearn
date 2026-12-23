@@ -56,8 +56,7 @@ export function readTrace(text: string) {
   }
   return { steps, output: lines.join('\n') }
 }
-export function draft(lesson?: Interview) {
-  if (!lesson) return
+export function draft(lesson: Interview) {
   try {
     const stored = JSON.parse(localStorage.getItem('bitlearn.python.' + lesson.id) ?? 'null')
     if (

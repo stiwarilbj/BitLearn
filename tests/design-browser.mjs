@@ -1,12 +1,12 @@
 import { briefs } from '../src/design/briefs.ts'
 import { programs } from '../src/design/programs.ts'
 import { diagrams } from '../src/design/routes.ts'
-import { answerFirst, launch, missFirst, pages, read } from './solve.mjs'
+import { answerFirst, launch, missFirst, pages, reach, read } from './solve.mjs'
 import assert from 'node:assert/strict'
 import { design as course } from '../src/courses.ts'
 import { rounds } from '../src/design/cases.ts'
 import { cards } from '../src/design/course.ts'
-import { compute, python } from '../src/design/model.ts'
+import { compute, other, python } from '../src/design/model.ts'
 import { solutions } from './design-events.mjs'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await launch()
@@ -54,8 +54,8 @@ try {
       page.url() + ' too wide',
     )
   const run = async (expected) => {
-    await click('Run Python')
-    await loc('.python pre').filter({ hasText: expected }).waitFor()
+    await page.locator('.run-go').click()
+    await loc('.run-screen').filter({ hasText: expected }).waitFor()
   }
   for (const [i, l] of course.lessons.entries()) {
     try {
@@ -92,6 +92,11 @@ try {
       assert.equal(await box.inputValue(), example)
       await checkWidth()
       await run(compute(m, 2) + ' ' + m[5])
+      assert.equal(await loc('.run[data-won]').count(), 0)
+      await reach(page.locator('.rd-page'))
+      await loc('.run-screen')
+        .filter({ hasText: compute(m, other(m)) + ' ' + m[5] })
+        .waitFor()
       await box.fill(
         example.replace(/= \d+/, m[0] === 'miss' ? '= 40' : '= 4') + '\nprint("edited",result + 7)',
       )

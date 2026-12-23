@@ -1,7 +1,7 @@
 import { scenes } from './scenes.ts'
 import { cards, designLessons } from '../course.ts'
 import { rounds } from '../cases.ts'
-import { compute, fmt, setting, meter, python, increasing, type Card } from '../model.ts'
+import { compute, experiment, fmt, setting, meter, increasing, type Card } from '../model.ts'
 import {
   cards as reveal,
   choose,
@@ -23,7 +23,6 @@ function explain([title, prompt, how, points, challenge, m, basis, trade, follow
   const [first, ...rest] = how.split(/(?<=\.) /)
   const x = m[1] === 5 ? 3 : rule === 'power' ? 4 : 5
   const worked = `At a setting of **${setting(m, 2)}**, the estimate is **${fmt(compute(m, 2))} ${measure}**. Move to **${setting(m, x)}** and it becomes **${fmt(compute(m, x))} ${measure}**.`
-  const program = python(m)
   const effect = {
     miss: 'Subtract the share that skips this stage before sizing the remaining work.',
     times: 'Hold the cost of one unit fixed and see how the total scales.',
@@ -62,7 +61,7 @@ function explain([title, prompt, how, points, challenge, m, basis, trade, follow
   const code = page(
     'Try it · ' + stem,
     `${effect} Change **${control.toLowerCase()}** in the first line to test another estimate for ${r.name}. ${rule === 'miss' ? 'Enter a percentage from 0 to 100.' : 'Use a positive whole number.'}`,
-    { design: 'python', program },
+    experiment(m, r.name),
   )
   const defense = page(
     'Defend · ' + stem,

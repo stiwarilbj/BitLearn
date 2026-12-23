@@ -11,7 +11,6 @@ import type { Show } from './model'
 import { Route } from '../design/Art'
 const Incident = lazy(() => import('../design/Studio').then((m) => ({ default: m.Incident })))
 const Trace = lazy(() => import('../design/Trace').then((m) => ({ default: m.Trace })))
-const Program = lazy(() => import('../Python').then((m) => ({ default: m.Python })))
 
 // The diagram that belongs to the open lesson, for pages that ask for it.
 export const Own = createContext<ReactNode>(null)
@@ -37,13 +36,7 @@ export function Picture({ show }: { show: Show }) {
           </Suspense>
         </details>
       )
-    return show.design === 'path' ? (
-      <Route {...show} />
-    ) : (
-      <Suspense fallback={<p>Loading Python…</p>}>
-        <Program snippet={show.program} />
-      </Suspense>
-    )
+    return <Route {...show} />
   }
   if ('art' in show)
     return (

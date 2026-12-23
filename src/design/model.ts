@@ -1,3 +1,5 @@
+import { python as program } from '../run/model.ts'
+
 export type Rule = 'times' | 'miss' | 'queue' | 'per' | 'power' | 'plus'
 export type Model = [
   rule: Rule,
@@ -35,9 +37,13 @@ export function compute([rule, , base, step]: Model, x: number) {
       return base + step * x
   }
 }
+// A setting that gives a different estimate than the one in the program
+export const other = (m: Model) => [4, 5, 3, 1].find((x) => compute(m, x) !== compute(m, 2)) ?? 4
+const variable = (m: Model) => m[4].toLowerCase().replaceAll(' ', '_')
+const scale = (m: Model, x: number) => (m[0] === 'miss' ? x * 10 : x)
 export function python(m: Model) {
-  const [rule, , base, step, control, measure] = m
-  const name = control.toLowerCase().replaceAll(' ', '_')
+  const [rule, , base, step, , measure] = m
+  const name = variable(m)
   const lines = {
     times: ['Scale one unit to the full workload.', `per_unit = ${base}`, `per_unit * ${name}`],
     miss: [
@@ -51,9 +57,9 @@ export function python(m: Model) {
       `max(0, waiting - per_worker * ${name})`,
     ],
     per: [
-      'Round up so a partial group still counts.',
+      'Round up, because the last group may be smaller.',
       `total = ${base}`,
-      `(total + ${name} - 1) // ${name}`,
+      `total // ${name}\nif total % ${name}:\n    result += 1`,
     ],
     power: ['Each step multiplies the previous value.', `factor = ${base}`, `factor ** ${name}`],
     plus: [
@@ -62,7 +68,17 @@ export function python(m: Model) {
       `initial + per_step * ${name}`,
     ],
   }[rule]
-  return `${name} = ${rule === 'miss' ? 20 : 2}\n${lines[1]}\n\n# ${lines[0]}\nresult = ${lines[2]}\nprint(result, "${measure}")`
+  return `${name} = ${scale(m, 2)}  # try ${scale(m, other(m))}\n${lines[1]}\n\n# ${lines[0]}\nresult = ${lines[2]}\nprint(result, "${measure}")`
+}
+// The same program with a small task: change the first line and read the new estimate.
+export const experiment = (m: Model, product: string) => {
+  const [name, from, to] = [variable(m), scale(m, 2), scale(m, other(m))]
+  return program(
+    python(m),
+    `Set \`${name}\` to \`${to}\`. How does the estimate for ${product} change?`,
+    `${name} = ${from}  ~> ${name} = ${to}  `,
+    `/^${compute(m, other(m))} /`,
+  )
 }
 export const fmt = (n: number) => n.toLocaleString('en-US')
 export const setting = (m: Model, x: number) => (m[0] === 'miss' ? x * 10 + '%' : String(x))

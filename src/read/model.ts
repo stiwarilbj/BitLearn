@@ -78,7 +78,6 @@ export type Show =
       ordered: boolean
       details: string[]
     }
-  | { design: 'python'; program: string }
   | { design: 'trace'; unit: number }
   | { design: 'incident'; unit: number }
   | Art

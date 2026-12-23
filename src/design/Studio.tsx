@@ -1,5 +1,6 @@
 import { briefs } from './briefs'
-import { Python } from '../Python'
+import { python } from '../run/model'
+import { Runner } from '../run/Runner'
 import { programs } from './programs'
 import { Trace } from './Trace'
 import { useState } from 'react'
@@ -177,7 +178,7 @@ export default function Studio({ unit }: { unit: number }) {
         <details className="sd-panel sd-code">
           <summary>Python · {programs[unit].title}</summary>
           <p>{programs[unit].intro}</p>
-          <Python snippet={programs[unit].code} />
+          <Runner r={python(programs[unit].code)} />
         </details>
         <section className="sd-panel">
           <h3>Defend your design</h3>

@@ -6,35 +6,6 @@ import { useEffect, useRef, useState } from 'react'
 import runtime from '@micropython/micropython-webassembly-pyscript/micropython.mjs?raw'
 import binary from '@micropython/micropython-webassembly-pyscript/micropython.wasm?url'
 
-const samples = [
-  [
-    'Linear regression',
-    `slope = 4
-intercept = 8
-
-for week in range(1, 5):
-    sales = slope * week + intercept
-    print("Week", week, "→", sales)`,
-  ],
-  [
-    'Squared loss',
-    `data = [2, 6, 10]
-prediction = 4
-errors = [(x - prediction) ** 2 for x in data]
-print("Squared errors", errors)
-print("Mean loss", sum(errors) / len(errors))`,
-  ],
-  [
-    'Precision and recall',
-    `scores = [2, 5, 6, 7, 8, 9]
-labels = [0, 0, 1, 0, 1, 1]
-cutoff = 6
-selected = [y for x, y in zip(scores, labels) if x >= cutoff]
-print("Recall", sum(selected) / sum(labels))
-if selected:
-    print("Precision", sum(selected) / len(selected))`,
-  ],
-]
 // The owner page passes the interpreter bytes to a sandbox with an opaque origin.
 // The Python source is only sent as data to a fresh, time-limited worker.
 const workerSource =
@@ -139,9 +110,10 @@ function Playback({ steps }: { steps: Step[] }) {
   )
 }
 
-export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: string }) {
+// The editor for DSA problems, with their inputs, tests and a replay of the steps.
+export function Python({ lesson }: { lesson: Interview }) {
   const [initial] = useState(() => draft(lesson))
-  const [args, setArgs] = useState(initial?.args ?? '')
+  const [args, setArgs] = useState(initial.args)
   const [local, setLocal] = useState(true)
   const [steps, setSteps] = useState<Step[]>([])
   const panel = useRef<HTMLDivElement>(null)
@@ -150,7 +122,6 @@ export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: stri
     setArgs(params)
     result('')
     setSteps([])
-    if (!lesson) return
     try {
       const key = 'bitlearn.python.' + lesson.id
       if (source === lesson.code && params === lesson.examples[0].args) localStorage.removeItem(key)
@@ -160,18 +131,17 @@ export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: stri
       setLocal(false)
     }
   }
-  const [index, select] = useState(0),
-    [code, edit] = useState(initial?.code ?? snippet ?? samples[0][1])
+  const [code, edit] = useState(initial.code)
   const [output, result] = useState(''),
     [busy, running] = useState(false)
   useEffect(() => {
-    if (lesson && output && !busy) panel.current?.scrollIntoView({ block: 'nearest' })
-  }, [busy, lesson, output])
+    if (output && !busy) panel.current?.scrollIntoView({ block: 'nearest' })
+  }, [busy, output])
   const stop = useRef(() => {})
   useEffect(() => () => stop.current(), [])
   async function run(tests = false) {
     setSteps([])
-    const source = lesson ? program(lesson, code, args, tests) : code
+    const source = program(lesson, code, args, tests)
     running(true)
     result('Running…')
     const frame = document.createElement('iframe')
@@ -190,11 +160,9 @@ export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: stri
     }
     function finish(message: string) {
       stop.current()
-      if (lesson) {
-        const data = readTrace(message)
-        result(data.output || 'Finished.')
-        setSteps(data.steps)
-      } else result(message)
+      const data = readTrace(message)
+      result(data.output || 'Finished.')
+      setSteps(data.steps)
       running(false)
     }
     try {
@@ -211,64 +179,47 @@ export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: stri
       if (active) finish('Could not load the local Python runtime. Reopen BitLearn online once.')
     }
   }
-  function reset(i: number) {
-    select(i)
-    edit(snippet ?? samples[i][1])
-    result('')
-  }
   return (
     <div className="python">
-      {lesson ? (
-        <div className="dsa-settings">
-          <strong>{lesson.cost}</strong>
-          <p>{experiments[lesson.id]}</p>
-          <details>
-            <summary>How to experiment</summary>
-            <p>
-              Edit the function or its arguments. Run Python to replay up to 48 calls to{' '}
-              <code>trace(values, indices, note)</code>, showing the first 20 cells. Complexity estimates
-              exclude tracing. Use Run tests to check the three original inputs.
-            </p>
-          </details>
-          <div className="tabs">
-            {lesson.examples.map(({ args: a }, i) => (
-              <button
-                disabled={busy}
-                key={i}
-                title={a}
-                aria-pressed={args === a}
-                onClick={() => change(code, a)}
-              >
-                Case {i + 1}
-              </button>
-            ))}
-          </div>
-          <label>
-            solve(
-            <input
-              aria-label="Python arguments"
-              spellCheck={false}
-              value={args}
-              disabled={busy}
-              onChange={(e) => change(code, e.target.value)}
-            />
-            )
-          </label>
-        </div>
-      ) : snippet ? (
-        <div className="sd-py">Python · Local sandbox</div>
-      ) : (
+      <div className="dsa-settings">
+        <strong>{lesson.cost}</strong>
+        <p>{experiments[lesson.id]}</p>
+        <details>
+          <summary>How to experiment</summary>
+          <p>
+            Edit the function or its arguments. Run Python to replay up to 48 calls to{' '}
+            <code>trace(values, indices, note)</code>, showing the first 20 cells. Complexity estimates
+            exclude tracing. Use Run tests to check the three original inputs.
+          </p>
+        </details>
         <div className="tabs">
-          {samples.map(([name], i) => (
-            <button disabled={busy} key={name} aria-pressed={index === i} onClick={() => reset(i)}>
-              {name}
+          {lesson.examples.map(({ args: a }, i) => (
+            <button
+              disabled={busy}
+              key={i}
+              title={a}
+              aria-pressed={args === a}
+              onClick={() => change(code, a)}
+            >
+              Case {i + 1}
             </button>
           ))}
         </div>
-      )}
+        <label>
+          solve(
+          <input
+            aria-label="Python arguments"
+            spellCheck={false}
+            value={args}
+            disabled={busy}
+            onChange={(e) => change(code, e.target.value)}
+          />
+          )
+        </label>
+      </div>
       <textarea
         aria-label="Python code"
-        rows={lesson || snippet ? Math.min(code.split('\n').length + 1, 16) : 10}
+        rows={Math.min(code.split('\n').length + 1, 16)}
         spellCheck={false}
         value={code}
         disabled={busy}
@@ -289,15 +240,10 @@ export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: stri
         <button disabled={busy} onClick={() => run()}>
           Run Python
         </button>
-        {lesson && (
-          <button disabled={busy} onClick={() => run(true)}>
-            Run tests
-          </button>
-        )}
-        <button
-          disabled={busy}
-          onClick={() => (lesson ? change(lesson.code, lesson.examples[0].args) : reset(index))}
-        >
+        <button disabled={busy} onClick={() => run(true)}>
+          Run tests
+        </button>
+        <button disabled={busy} onClick={() => change(lesson.code, lesson.examples[0].args)}>
           Reset
         </button>
       </div>
@@ -305,13 +251,11 @@ export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: stri
         <pre role="status">{output || 'Output appears here.'}</pre>
         {steps.length > 0 && <Playback steps={steps} />}
       </div>
-      {lesson && (
-        <small>
-          {local
-            ? 'Edits stay in this browser. Reset restores the example.'
-            : 'Storage unavailable. Your edits will be lost when you close the editor.'}
-        </small>
-      )}
+      <small>
+        {local
+          ? 'Edits stay in this browser. Reset restores the example.'
+          : 'Storage unavailable. Your edits will be lost when you close the editor.'}
+      </small>
     </div>
   )
 }

@@ -28,8 +28,8 @@ const c = (body, top = '') =>
   )
 
 test('every course has programs to change, in several languages', () => {
-  assert(programs.length >= 380, programs.length + ' programs')
-  for (const { course } of shelves.slice(0, 7)) {
+  assert(programs.length >= 440, programs.length + ' programs')
+  for (const { course } of shelves) {
     const own = programs.filter((p) => p.course === course)
     assert(own.length >= 40, course.title + ' has ' + own.length)
   }
@@ -60,7 +60,7 @@ test('programs are short, explained and easy to change', () => {
   }
 })
 // Pages in HTML need a browser. runner-browser.mjs covers them.
-for (const { course } of shelves.slice(0, 7))
+for (const { course } of shelves)
   test(`programs in ${course.title} work, and the change reaches the goal`, async () => {
     const own = programs.filter((p) => p.course === course && p.r.lang !== 'html')
     const one = async ({ id, r, at }) => {
