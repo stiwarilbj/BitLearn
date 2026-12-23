@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [AI Agents and Agentic Systems review](#ai-agents-and-agentic-systems-review)
 - [System Design Interviews review](#system-design-interviews-review)
 - [Visual reviews](#visual-reviews)
 - [GitHub Pages workflow](#github-pages-workflow)
@@ -34,6 +35,22 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## AI Agents and Agentic Systems review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-course.png) uses a mint robot, a tool and a checklist to introduce the model, its actions and the verification step. Unit badges follow the same motif. The question pages retain the shared lesson navigation, hints, bookmarks, review and retries.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-python.png) | The prompt explains which line to change. Output comes from running the edited snippet in a sandboxed worker. |
+| [Interview room](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-interview.png) | Worker lanes distinguish wall time from total work. An optional follow-up and self-review turn the schedule into a design discussion. |
+| [Context budget](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-context.png) | The dashed line marks capacity. Text labels identify current evidence, private content, superseded information and response space. |
+| [Payment timeline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-retry.png) | One cell per second distinguishes waits from writes and receipt replays. Pinning preserves a baseline for comparison. |
+| [Evaluation](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-release.png) and [dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-dark.png) | Each ticket shows its score and disposition. Compare precision, recall, mistakes and the human queue. |
+
+### Technical reading
+
+The course draws on [Anthropic’s agent patterns](https://www.anthropic.com/engineering/building-effective-agents) for workflows and routing and the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) for hosts, clients and servers. The [AWS Builders’ Library on retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) explains backoff and jitter. For evaluation, see [Anthropic’s agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [OpenAI’s agent evaluations](https://platform.openai.com/docs/guides/agent-evals). BitLearn supplies its own scenarios, synthetic records and calculations.
 
 ## System Design Interviews review
 

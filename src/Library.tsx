@@ -1,3 +1,4 @@
+import { AgentIcon } from './agents/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
 import { ArchArt } from './arch/Art'
@@ -29,6 +30,8 @@ import {
   architecture,
   isArchitecture,
   design,
+  agents,
+  isAgent,
   isDesign,
   isConcept,
   concepts,
@@ -65,7 +68,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isDesign(l) && l.id % 8 !== 0 ? (
+      {isAgent(l) && l.id % 8 !== 0 ? (
+        <AgentIcon unit={l.unit} step={(l.id - 881) % 8} />
+      ) : isDesign(l) && l.id % 8 !== 0 ? (
         <DesignArt unit={l.unit} step={(l.id - 817) % 8} />
       ) : isConcept(l) && l.id % 8 !== 0 ? (
         <ConceptArt index={l.id - 705} />
@@ -114,7 +119,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
     <div className="overview">
       <section
         className={
-          course === concepts || course === design
+          course === concepts || course === agents || course === design
             ? 'summary concepts'
             : course === systems
               ? 'summary systems'
@@ -145,6 +150,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         <button className="pill" onClick={() => begin(target)}>
           {!next ? 'Review course' : last ? 'Continue course' : 'Start course'} <ArrowRight />
         </button>
+        {course === agents && (
+          <a className="mock-start" href="#labs/agent-0">
+            Open interview room <ArrowRight size={18} />
+          </a>
+        )}
         {course === design && (
           <a className="mock-start" href="#labs/short-links">
             Open design studio <ArrowRight size={18} />
@@ -332,6 +342,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
         </p>
       ) : (
         list.map((l) => <Row key={l.id} l={l} p={p} run={() => begin(l.id, true)} />)
+      )}
+      {course === agents && (
+        <a className="mock-start" href="#labs/agent-0">
+          Open interview room <ArrowRight size={18} />
+        </a>
       )}
       {course === design && (
         <a className="mock-start" href="#labs/short-links">

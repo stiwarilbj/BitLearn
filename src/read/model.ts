@@ -60,6 +60,7 @@ export type Widget = {
     'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'
 }
 export type Show =
+  | { agent: 'flow' | 'snapshot'; index: number }
   | {
       design: 'path'
       unit: number

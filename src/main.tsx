@@ -20,6 +20,7 @@ import {
   operating,
   architecture,
   design,
+  agents,
   concepts,
 } from './courses'
 import { systemLabs } from './SystemLabs'
@@ -57,23 +58,25 @@ function App() {
       ? courseOf(lesson.id)
       : page === 'map' || page === 'practice'
         ? (courses.find((c) => c.path === slug) ?? machine)
-        : page === 'labs' && labIndex(slug) >= 0
-          ? design
-          : page === 'labs' && isSim(slug)
-            ? courses.find((c) => c.title === sims[slug.slice(4) as SimName].course)!
-            : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
-              ? concepts
-              : page === 'labs' && archLabs.some((l) => l[0] === slug)
-                ? architecture
-                : page === 'labs' && osLabs.some((l) => l[0] === slug)
-                  ? operating
-                  : page === 'labs' && labMenu.some((l) => l[0] === slug)
-                    ? language
-                    : page === 'labs' && slug === 'interviews'
-                      ? dsa
-                      : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
-                        ? systems
-                        : courseOf(p.last?.id))
+        : page === 'labs' && /^agent-[0-7]$/.test(slug)
+          ? agents
+          : page === 'labs' && labIndex(slug) >= 0
+            ? design
+            : page === 'labs' && isSim(slug)
+              ? courses.find((c) => c.title === sims[slug.slice(4) as SimName].course)!
+              : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
+                ? concepts
+                : page === 'labs' && archLabs.some((l) => l[0] === slug)
+                  ? architecture
+                  : page === 'labs' && osLabs.some((l) => l[0] === slug)
+                    ? operating
+                    : page === 'labs' && labMenu.some((l) => l[0] === slug)
+                      ? language
+                      : page === 'labs' && slug === 'interviews'
+                        ? dsa
+                        : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+                          ? systems
+                          : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

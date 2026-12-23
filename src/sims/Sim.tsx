@@ -6,6 +6,14 @@ import './sims.css'
 type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
 // Every group downloads when one of its simulators is opened for the first time.
 const views: { [K in SimName]: View<K> } = {
+  dispatch: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  contract: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  planner: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  pack: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  approval: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  retry: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  council: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
+  evaluator: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
   incident: lazy(() => import('../design/Studio.tsx').then((m) => ({ default: m.IncidentSim }))),
   net: lazy(() => import('./Net.tsx').then((m) => ({ default: m.NetSim }))),
   code: lazy(() => import('./Code.tsx').then((m) => ({ default: m.CodeSim }))),

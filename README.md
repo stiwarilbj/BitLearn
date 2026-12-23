@@ -2,17 +2,40 @@
 <!-- Original Markdown link targets, in order: docs/README.md, public/third-party-notices.txt -->
 # BitLearn
 
-[Project overview](#bitlearn--parts-18) · [Planning documents](PLANS.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md) · [Screenshots on GitHub](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots)
+[Project overview](#bitlearn--parts-19) · [Planning documents](PLANS.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md) · [Screenshots on GitHub](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots)
 
-[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Start System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
+[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Start System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Start AI Agents and Agentic Systems](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons, **CS Concepts for Technical Interviews** in 112 lessons and **System Design Interviews** in 64 lessons. Together these eight courses contain 880 lessons. Machine Learning (411 pages), Distributed Systems (438 pages), DSA to Pass Interviews (422 pages), Large Language Models (628 pages), Operating Systems (625 pages), Computer Architecture (673 pages), CS Concepts for Technical Interviews (463 pages) and System Design Interviews (320 pages) teach with short explanations that fill about 70% of their screens. About half of those pages have something to touch between the paragraphs, and each question demonstrates something you just read. The other 42 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons, **CS Concepts for Technical Interviews** in 112 lessons, **System Design Interviews** in 64 lessons and **AI Agents and Agentic Systems** in 64 lessons. Together these nine courses contain 944 lessons. Machine Learning (411 pages), Distributed Systems (438 pages), DSA to Pass Interviews (422 pages), Large Language Models (628 pages), Operating Systems (625 pages), Computer Architecture (673 pages), CS Concepts for Technical Interviews (463 pages), System Design Interviews (320 pages) and AI Agents and Agentic Systems (320 pages) teach with short explanations that fill about 70% of their screens. About half of those pages have something to touch between the paragraphs, and each question demonstrates something you just read. The other 41 courses in the catalog are proposals for future parts.
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
 
-Many pages hold a simulator: add layers to a neural network, step through Python in both directions, crash a server, decide which thread runs next, wire up logic gates or run a SQL query one stage at a time. [Open all 42 simulators](https://stiwarilbj.github.io/BitLearn/#labs/simulators) to try them without a lesson.
+Many pages hold a simulator: add layers to a neural network, step through Python in both directions, crash a server, decide which thread runs next, wire up logic gates or run a SQL query one stage at a time. [Open all 51 simulators](https://stiwarilbj.github.io/BitLearn/#labs/simulators) to try them without a lesson.
 
 The [lesson guide](docs/lesson-guide.md) explains how lessons are written, and the [change log](docs/changes/README.md) records every change. [Project documentation](#bitlearn-project-documentation) includes the roadmap, design specifications, and planning drafts.
+
+## AI Agents and Agentic Systems
+
+[Open Part 9](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Start lesson 881](https://stiwarilbj.github.io/BitLearn/#lesson/881) · [Interview room](https://stiwarilbj.github.io/BitLearn/#labs/agent-0) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/ai-agents-and-agentic-systems)
+
+An order tracker asks for an ID, gets a live scan and decides when to stop. Follow that loop into planning, memory, delegation and production decisions. Each of the **64 lessons** starts with a concrete problem, introduces a mechanism, asks for a prediction, traces a run and gives you a new goal. Finish by defending the design against an interview follow-up.
+
+| Lessons | Start the unit | Interview scenario | Gallery |
+| --- | --- | --- | --- |
+| 881–888 | [Inside the agent loop](https://stiwarilbj.github.io/BitLearn/#lesson/881) | [Ask for a missing parcel ID, get a fresh scan and stop within budget](https://stiwarilbj.github.io/BitLearn/#labs/agent-0) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-dispatch) |
+| 889–896 | [Tools, schemas and MCP](https://stiwarilbj.github.io/BitLearn/#lesson/889) | [Recover a room booking when a calendar slot changes](https://stiwarilbj.github.io/BitLearn/#labs/agent-1) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-contract) |
+| 897–904 | [Planning and scheduling](https://stiwarilbj.github.io/BitLearn/#lesson/897) | [Fit travel searches onto two workers and inspect the critical path](https://stiwarilbj.github.io/BitLearn/#labs/agent-2) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-planner) |
+| 905–912 | [Context, retrieval and memory](https://stiwarilbj.github.io/BitLearn/#lesson/905) | [Pack a fare and its cancellation terms into a 100-token window](https://stiwarilbj.github.io/BitLearn/#labs/agent-3) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-pack) |
+| 913–920 | [Authority and human review](https://stiwarilbj.github.io/BitLearn/#lesson/913) | [Block a transfer after the approved recipient changes](https://stiwarilbj.github.io/BitLearn/#labs/agent-4) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-approval) |
+| 921–928 | [Retries and durable execution](https://stiwarilbj.github.io/BitLearn/#lesson/921) | [Recover one receipt after three responses disappear](https://stiwarilbj.github.io/BitLearn/#labs/agent-5) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-retry) |
+| 929–936 | [Multi-agent coordination](https://stiwarilbj.github.io/BitLearn/#lesson/929) | [Separate three reviewers from the number of independent sources](https://stiwarilbj.github.io/BitLearn/#labs/agent-6) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-council) |
+| 937–944 | [Evaluation and rollout](https://stiwarilbj.github.io/BitLearn/#lesson/937) | [Measure false closures and review load under distribution shift](https://stiwarilbj.github.io/BitLearn/#labs/agent-7) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-evaluator) |
+
+**Try an experiment.** Open [payment recovery](https://stiwarilbj.github.io/BitLearn/#labs/agent-5). Choose a failure after the write, two attempts and one lost reply. Turn off the stable key and pin the result. Turn the key on. The charge drops from $40 to $20 while both runs return a receipt. Explain why a success message alone misses the fault.
+
+The eight environments run deterministic examples on your device. Their model decisions, tools, credentials, ticket scores and charges are simulated. No model account or paid API is needed. All 32 editable Python examples execute in the existing local MicroPython sandbox. Run an edit, inspect the result or exception, and use Reset to recover the example. Programming is optional.
+
+The graded challenges save the selected controls, accept any settings that satisfy the goal and support normal bookmarks, practice and progress sync. Optional experiments, pinned comparisons, code edits and interview notes stay out of progress. Leaving an interview clears its scratchpad. See the [rehearsal plan](PLANS.md#part-9--ai-agents-and-agentic-systems) and [visual review](DESIGN-AND-REFERENCES.md#ai-agents-and-agentic-systems-review).
 
 ## System Design Interviews
 
@@ -277,7 +300,7 @@ The course uses simplified models. Replica routing assumes one ordered version h
 
 ## Local use and privacy
 
-* Visit once online and allow the service worker to install. The production build caches all eight courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+* Visit once online and allow the service worker to install. The production build caches all nine courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
 * Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and Lesson Studio drafts stay on each device.
 * Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional Python playground. Its editable examples run in a fresh MicroPython worker with a five-second limit. The interpreter supports a subset of Python. Use your own code and keep private data out of examples.
 * Hints and worked explanations are built into every lesson. If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong and never grades your work.
@@ -289,7 +312,7 @@ The personal GitHub Pages deployment is configured for the owner’s Google test
 
 On each computer, use **Sign in → Continue with Google** with the same authorized account. **Sync now** checks for changes before you change devices. Keep the page open until sync succeeds. BitLearn also syncs after a short pause in activity, on reconnect and when you return to the tab during a session. Google may ask you to sign in again after a reload or when a token expires.
 
-All eight courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. CS Concepts for Technical Interviews uses 705–816. System Design Interviews uses 817–880. The local storage key and Drive filename prefix retain their original names for compatibility.
+All nine courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. CS Concepts for Technical Interviews uses 705–816. System Design Interviews uses 817–880. AI Agents and Agentic Systems uses 881–944. The local storage key and Drive filename prefix retain their original names for compatibility.
 
 The app uses [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and only the [Drive app data folder](https://developers.google.com/workspace/drive/api/guides/appdata) scope. It stores a separate progress file per browser. The most recently updated attempt and bookmark decisions win. Previously earned completions are retained. The access token lives in memory. Signing out ends sync for this tab and keeps local work. Use a separate browser profile for each person. Remove the connection in your Google account settings to revoke access.
 
@@ -311,9 +334,10 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 * `npm run test:os` reads every explanation page and walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
 * `npm run test:arch` reads every explanation page and completes all 160 Computer Architecture lessons offline, checks the pixel preview, resumes a partial eight-step challenge, then exercises all eleven labs and the course map.
 * `npm run test:concepts` reads every explanation page, completes 112 lessons and checks every follow-up offline, all six labs, the sketchpad, mock interview retries, practice, bookmarks, concept links and a partial final answer after reload.
-* `npm run test:sims` opens all 212 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
+* `npm run test:sims` opens all 252 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
+* `npm run test:agents` completes all 448 screens offline, edits and runs 32 Python examples, solves 64 challenges, and checks the interview room, simulator gallery, saved answers and practice.
 * `npm run test:design` completes all 448 screens offline and checks 18 request paths, eight incident simulators, the load controls, 72 original and edited Python programs, bookmarks, practice, reloads and the concept map.
-* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all eight courses, an explanation continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all nine courses, an explanation continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 
@@ -326,7 +350,7 @@ See [third-party notices](DESIGN-AND-REFERENCES.md#third-party-notices) for bund
 
 <!-- Original file: docs/05-BitLearn.md -->
 <!-- Original Markdown link targets, in order: ../README.md, ../README.md#distributed-systems, ../README.md#dsa-to-pass-interviews, ../README.md#large-language-models, ../README.md#operating-systems, ../README.md#computer-architecture, ../README.md#cs-concepts-for-technical-interviews, 02-Course-menu.md, 04-Decisions.md -->
-# BitLearn · Parts 1–8
+# BitLearn · Parts 1–9
 
 [Open the website](https://stiwarilbj.github.io/BitLearn/) · [Source and Google setup](https://github.com/stiwarilbj/BitLearn) · [Browse the catalog](https://stiwarilbj.github.io/BitLearn/#courses)
 
@@ -349,7 +373,7 @@ Start by drawing a boundary between two groups. Continue from choosing a predict
 
 Try losing a receipt in [Retry a deposit](https://stiwarilbj.github.io/BitLearn/#labs/delivery), moving a read between servers in [Replica routing](https://stiwarilbj.github.io/BitLearn/#labs/replicas) or changing the quorum in [Split a cluster](https://stiwarilbj.github.io/BitLearn/#labs/quorums). Each experiment works offline. The [practice page](https://stiwarilbj.github.io/BitLearn/#practice/distributed-systems) keeps the course’s bookmarks and review schedule separate.
 
-Google sign-in is configured for the owner's test account. Progress and bookmarks for all eight courses can sync through the same private Drive folder.
+Google sign-in is configured for the owner's test account. Progress and bookmarks for all nine courses can sync through the same private Drive folder.
 
 ## Part 3 · DSA to Pass Interviews
 
@@ -381,13 +405,17 @@ Try [CPU scheduling studio](https://stiwarilbj.github.io/BitLearn/#labs/schedule
 
 [Open System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) to practice eight design rounds from short links to telemetry. The [interview guide](#system-design-interviews) links each case to its incident simulator, and the [rehearsal plan](PLANS.md#part-8--system-design-interviews) gives a format for a 45-minute mock interview.
 
+## Part 9 · AI Agents and Agentic Systems
+
+[Open the agent course](#ai-agents-and-agentic-systems) for eight units and their rehearsal cases. The historical proposal below is retained for reference.
+
 ## Course order
 
 The remaining order is open. Each new course should be fully playable before it is marked ready. Programming stays optional except where an interview skill requires it.
 
 ## Expanded course proposals
 
-The [earlier course menu](PLANS.md#the-cs-curriculum) describes the original 33 subjects. Terminal Commands takes the place of Terminal Use. The 17 additional courses bring the total to 50. The following examples are proposals for future releases.
+The [earlier course menu](PLANS.md#the-cs-curriculum) describes the original 33 subjects. Terminal Commands takes the place of Terminal Use. The 17 additional courses bring the total to 50. The following examples preserve the original proposals. AI Agents and Agentic Systems shipped in Part 9.
 
 | Course | Topics in order | First hands-on problem |
 | --- | --- | --- |
@@ -426,7 +454,7 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 | Where each course stands and what is left | [Progress](docs/Progress.md) |
 | What changed, and why | [Change log](docs/changes/README.md) |
 | How to write explanations and questions | [Lesson guide](docs/lesson-guide.md) |
-| BitLearn overview and the eight released courses | [Project overview](#bitlearn--parts-18) |
+| BitLearn overview and the nine released courses | [Project overview](#bitlearn--parts-19) |
 | Offline study, progress export and import | [Local use and privacy](#local-use-and-privacy) |
 | Sign-in, progress sync, and Google OAuth configuration | [Google sync](#google-sync) |
 | Local development and browser tests | [Development](#development) |
@@ -440,7 +468,7 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 
 ## Planning history
 
-These files record earlier proposals. For the courses and features available today, use the [project overview](#bitlearn--parts-18).
+These files record earlier proposals. For the courses and features available today, use the [project overview](#bitlearn--parts-19).
 
 | Draft | Revised plan | First draft |
 | --- | --- | --- |
@@ -456,7 +484,7 @@ These files record earlier proposals. For the courses and features available tod
 <!-- Original Markdown link targets, in order: docs/README.md, visual-reviews, screenshots, https://github.com/stiwarilbj/BitLearn/tree/main/docs, .github/workflows/pages.yml, public/third-party-notices.txt -->
 # BitLearn documentation export
 
-- [BitLearn guide](README.md) covers all eight released courses, labs, offline use, Google sync, local development, and deployment.
+- [BitLearn guide](README.md) covers all nine released courses, labs, offline use, Google sync, local development, and deployment.
 - [Project documentation](#bitlearn-project-documentation) links to the project overview, course plans, sample lessons, design specifications, and earlier drafts.
 - [Visual reviews](DESIGN-AND-REFERENCES.md#visual-reviews) contain the notes from testing the course and lesson designs. Find the images by filename in [screenshots](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots).
 - [Browse the live site](https://stiwarilbj.github.io/BitLearn/#courses) or [read the project documentation on GitHub](https://github.com/stiwarilbj/BitLearn/blob/main/README.md#bitlearn-project-documentation).

@@ -1,4 +1,5 @@
-import { allLessons as lessons, isInterview, isVisual } from './courses.ts'
+import { valid } from './agents/missions.ts'
+import { isAgent, allLessons as lessons, isInterview, isVisual } from './courses.ts'
 export type Attempt = {
   at: number
   step: number
@@ -38,11 +39,12 @@ export function validate(data: unknown): Progress {
     if (
       answer !== undefined &&
       (typeof answer !== 'string' ||
-        (isInterview(lesson) || isVisual(lesson)
+        (isAgent(lesson) || isInterview(lesson) || isVisual(lesson)
           ? !/^\d{0,10}$/.test(answer)
           : !/^\d{0,5}$/.test(answer) || Number(answer) > 9999))
     )
       invalid()
+    if (isAgent(lesson) && step === 1 && answer && !valid(id - 881, answer)) invalid()
     if (isVisual(lesson) && answer) {
       const { max, items } = lesson.demo
       if (step === 0 || max > 0) {

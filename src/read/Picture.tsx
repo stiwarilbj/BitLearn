@@ -8,6 +8,7 @@ import { Illustration } from './Art'
 import { Live } from './Live'
 import type { Show } from './model'
 
+import { AgentPicture } from '../agents/Bench'
 import { Route } from '../design/Art'
 const Trace = lazy(() => import('../design/Trace').then((m) => ({ default: m.Trace })))
 const Program = lazy(() => import('../Python').then((m) => ({ default: m.Python })))
@@ -20,6 +21,7 @@ function Fit({ code }: { code: string }) {
 }
 export function Picture({ show }: { show: Show }) {
   const own = use(Own)
+  if ('agent' in show) return <AgentPicture {...show} />
   if ('design' in show) {
     if (show.design === 'trace')
       return (

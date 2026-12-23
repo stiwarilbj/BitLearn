@@ -12,6 +12,9 @@ import { Example } from './Example'
 import { BoardView, InterviewTask, Explore } from './dsa/Board'
 import { guide, solutionText } from './dsa/model'
 import { OSLink } from './os/Art'
+import { Bench } from './agents/Bench'
+import { passes, recipe, run } from './agents/missions'
+import { isAgent } from './courses'
 import { rounds } from './design/cases'
 import { ConceptLink, Followup } from './concepts/Art'
 import { ArchLink } from './arch/Art'
@@ -68,6 +71,7 @@ export function Player({
   const reading = 'page' in screen
   const second = 'ask' in screen && screen.ask === 1
   const play = second ? lessonPages?.two : (lessonPages?.one ?? openers[id])
+  const agent = isAgent(lesson)
   const visual = isVisual(lesson)
   const interview = isInterview(lesson)
   const system = isSystem(lesson)
@@ -83,6 +87,7 @@ export function Player({
   const ask = play?.ask ?? (second ? task[0] : prompt)
   const result = play?.why ?? (second ? task[3] : why)
   const answer = earlier ? correct : (w.answer ?? '')
+  const accepted = second && agent ? passes(id - 881, answer) : answer === correct
   const draft = earlier ? undefined : w.draft
   const claim = lessonPages?.claims[second ? 1 : 0]
   const primer = lessonPages?.notes?.[second ? 1 : 0] || play?.idea
@@ -94,15 +99,17 @@ export function Player({
       : (play.hint ?? (second ? 'Look back at the explanation before this question.' : hint))
     : second
       ? lab
-        ? answer === correct
+        ? accepted
           ? 'This setting meets the goal. Check your answer to see why.'
-          : visual
-            ? advice(lesson.demo, answer)
-            : interview
-              ? guide(lesson.action, answer)
-              : system
-                ? coach(lesson.drill, answer)
-                : coaching(task[1], Number(answer || scenario(task[1]).seed))
+          : agent
+            ? run(id - 881, answer).note
+            : visual
+              ? advice(lesson.demo, answer)
+              : interview
+                ? guide(lesson.action, answer)
+                : system
+                  ? coach(lesson.drill, answer)
+                  : coaching(task[1], Number(answer || scenario(task[1]).seed))
         : status === 'retry'
           ? [...answer].some((n) => !correct.includes(n))
             ? 'At least one selected answer does not fit. Test each selection against the question.'
@@ -140,7 +147,7 @@ export function Player({
       )
       return
     }
-    if (play ? !solved(play, draft) : answer !== correct) {
+    if (play ? !solved(play, draft) : !accepted) {
       save({ help: true })
       say('retry')
       return
@@ -192,7 +199,7 @@ export function Player({
         className={
           reading
             ? 'question reading'
-            : visual
+            : visual || agent
               ? 'question dsquestion lm-question'
               : system || interview
                 ? 'question dsquestion'
@@ -231,6 +238,8 @@ export function Player({
                   save({ draft })
                 }}
               />
+            ) : second && agent ? (
+              <Bench index={id - 881} answer={answer} change={choose} locked={ok} />
             ) : second && visual ? (
               <VisualDemo key="apply" d={lesson.demo} choose={choose} answer={answer} locked={ok} />
             ) : second && interview ? (
@@ -306,15 +315,17 @@ export function Player({
                         {play
                           ? answerText(play)
                           : lab
-                            ? visual
-                              ? showKey(lesson.demo)
-                              : interview
-                                ? solutionText(lesson.action)
-                                : system
-                                  ? describe(lesson.drill)
-                                  : scenario(task[1]).label +
-                                    ' = ' +
-                                    (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
+                            ? agent
+                              ? recipe(id - 881)
+                              : visual
+                                ? showKey(lesson.demo)
+                                : interview
+                                  ? solutionText(lesson.action)
+                                  : system
+                                    ? describe(lesson.drill)
+                                    : scenario(task[1]).label +
+                                      ' = ' +
+                                      (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
                             : second
                               ? [...correct].map((n) => options[+n]).join(' • ')
                               : choices[0]}
@@ -343,6 +354,11 @@ export function Player({
                 {second && ok && isConcept(lesson) && <Followup lesson={lesson} />}
                 {(ok || status === 'explain') && <Tutor key={w.step} question={ask} why={result} />}
               </aside>
+            )}
+            {agent && (
+              <a className="lm-link" href={'#labs/agent-' + lesson.unit}>
+                Open interview room →
+              </a>
             )}
             {isDesign(lesson) && (
               <a className="lm-link" href={'#labs/' + rounds[lesson.unit].slug}>

@@ -1,3 +1,4 @@
+import { sims } from './sims/model'
 import { DesignArt } from './design/Art'
 import { rounds, designLinks, labIndex } from './design/cases'
 import { conceptLabs, conceptLinks } from './concepts/course'
@@ -18,6 +19,7 @@ import {
   architecture,
   concepts,
   design,
+  agents,
   type Course,
 } from './courses'
 import { SystemIcon } from './Systems'
@@ -27,6 +29,9 @@ import { Sandbox } from './Plot'
 import { Neural } from './Neural'
 import { Gallery, isSim } from './sims/Gallery'
 import './read/read.css'
+import { agentLinks } from './agents/course'
+import { AgentIcon } from './agents/Art'
+const AgentStudio = lazy(() => import('./agents/Studio'))
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
@@ -89,6 +94,12 @@ export function Labs({ slug }: { slug?: string }) {
   const sim = systemLabs.find((s) => s.slug === slug)
   const [exercise, pickExercise] = useState(0)
   const unit = labIndex(slug)
+  if (slug && /^agent-[0-7]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <AgentStudio key={slug} unit={Number(slug.slice(-1))} />
+      </Suspense>
+    )
   if (unit >= 0)
     return (
       <Suspense fallback={<p>Opening studio…</p>}>
@@ -200,8 +211,15 @@ export function Labs({ slug }: { slug?: string }) {
       </p>
       <button className="listitem" onClick={() => (location.hash = 'labs/simulators')}>
         <SystemIcon index={2} icon={SlidersHorizontal} />
-        Explore all simulators
+        Explore all {Object.keys(sims).length} simulators
         <ChevronRight />
+      </button>
+      <h2>{agents.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/agent-0')}>
+        <AgentIcon unit={0} /> Agent interview room <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + agents.path)}>
+        <Network /> Agent concept map <ArrowRight />
       </button>
       <h2>{design.title}</h2>
       {rounds.map((r, unit) => (
@@ -355,21 +373,23 @@ const systemsLinks = [
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
   const { units, lessons } = course
   const links =
-    course === design
-      ? designLinks
-      : course === concepts
-        ? conceptLinks
-        : course === architecture
-          ? archLinks
-          : course === operating
-            ? osLinks
-            : course === language
-              ? languageLinks
-              : course === dsa
-                ? interviewLinks
-                : course === systems
-                  ? systemsLinks
-                  : machineLinks
+    course === agents
+      ? agentLinks
+      : course === design
+        ? designLinks
+        : course === concepts
+          ? conceptLinks
+          : course === architecture
+            ? archLinks
+            : course === operating
+              ? osLinks
+              : course === language
+                ? languageLinks
+                : course === dsa
+                  ? interviewLinks
+                  : course === systems
+                    ? systemsLinks
+                    : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

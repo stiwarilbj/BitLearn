@@ -92,7 +92,31 @@ export const design = {
 export function isDesign(l: Lesson): l is DesignLesson {
   return 'design' in l
 }
-export const courses = [machine, systems, dsa, language, operating, architecture, concepts, design]
+import { agentLessons, agentUnits, type AgentLesson } from './agents/course.ts'
+export const agents = {
+  path: 'ai-agents-and-agentic-systems',
+  title: 'AI Agents and Agentic Systems',
+  lessons: agentLessons,
+  units: agentUnits,
+  art: './agents.webp',
+  alt: 'A mint robot with a gold wrench and a purple checklist',
+  intro:
+    'Build an agent loop, choose tools and trace decisions. Test your design in eight interview scenarios.',
+}
+export function isAgent(l: Lesson): l is AgentLesson {
+  return 'agent' in l
+}
+export const courses = [
+  machine,
+  systems,
+  dsa,
+  language,
+  operating,
+  architecture,
+  concepts,
+  design,
+  agents,
+]
 export type Course = (typeof courses)[number]
 export const allLessons = [
   ...lessons,
@@ -103,6 +127,7 @@ export const allLessons = [
   ...archLessons,
   ...conceptLessons,
   ...designLessons,
+  ...agentLessons,
 ]
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
@@ -125,6 +150,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isAgent(lesson)) return agents
   return isDesign(lesson)
     ? design
     : isConcept(lesson)
