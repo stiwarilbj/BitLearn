@@ -1,4 +1,4 @@
-import {designQuestions} from '../design/questions.ts'
+import { designQuestions } from '../design/questions.ts'
 import { architecture } from './architecture.ts'
 import { concepts } from './concepts.ts'
 import { dsa } from './dsa.ts'

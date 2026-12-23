@@ -33,6 +33,7 @@ const ArchitectureLabs = lazy(() => import('./arch/Labs'))
 const OperatingLabs = lazy(() => import('./os/Labs'))
 const LanguageLabs = lazy(() => import('./llm/Labs'))
 const Python = lazy(() => import('./Python').then((m) => ({ default: m.Python })))
+const Playground = lazy(() => import('./run/Playground'))
 const labs = [
   [
     'Linear regression',
@@ -77,9 +78,9 @@ const labs = [
     0,
   ],
   [
-    'Python playground',
-    'python',
-    'Edit a worked example and run it locally with MicroPython. No code is needed to complete the course.',
+    'Code playground',
+    'code',
+    'Run Python, JavaScript, SQL, HTML, C or shell commands, change anything you like and see what happens.',
     8,
   ],
 ] as const
@@ -180,9 +181,9 @@ export function Labs({ slug }: { slug?: string }) {
         </button>
         <h1>{lab[0]}</h1>
         <p>{lab[2]}</p>
-        {lab[1] === 'python' ? (
-          <Suspense fallback={<p>Preparing Python…</p>}>
-            <Python />
+        {lab[1] === 'code' ? (
+          <Suspense fallback={<p>Preparing the editor…</p>}>
+            <Playground />
           </Suspense>
         ) : lab[1] === 'network' ? (
           <Neural />

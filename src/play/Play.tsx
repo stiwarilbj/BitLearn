@@ -17,6 +17,7 @@ import {
   type Sort,
   type Spot,
 } from './model'
+import { Runner } from '../run/Runner'
 import './play.css'
 
 const colors = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee']
@@ -475,6 +476,7 @@ export function PlayBoard({
       {d.kind === 'sketch' && <SketchBoard d={d} {...shared} />}
       {d.kind === 'build' && <BuildBoard d={d} {...shared} />}
       {d.kind === 'rank' && <RankBoard d={d} {...shared} />}
+      {d.kind === 'run' && <Runner r={d.run} solved={() => !locked && shared.set('1')} />}
       {locked ? (
         <span className="play-done">
           <Check /> Solved

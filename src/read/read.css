@@ -698,6 +698,11 @@
   border-radius: 0.9em;
   background: color-mix(in srgb, var(--shade) 70%, var(--bg));
 }
+.rd-touch[data-touch='run'] {
+  padding: 0;
+  border: 0;
+  background: none;
+}
 .rd-touch + p {
   margin-top: 0.75em;
 }
@@ -706,7 +711,7 @@
 .rd-touch .lm-demo {
   margin: 0 auto 0.9em;
 }
-.rd-touch button {
+.rd-touch:not([data-touch='run']) button {
   min-height: 2.5em;
   cursor: pointer;
 }

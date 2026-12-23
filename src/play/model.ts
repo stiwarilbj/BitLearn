@@ -1,3 +1,5 @@
+import { repaired, type Run } from '../run/model.ts'
+
 // Question formats shared by every course. A draft is a short string so that it can be
 // saved, synced and restored without a separate schema for each format.
 type Base = {
@@ -45,7 +47,9 @@ export type Build = Base & {
   unit: string
 }
 export type Rank = Base & { kind: 'rank'; items: string[]; low: string; high: string }
-export type Play = Sort | Place | Match | Spot | Fill | Sketch | Build | Rank
+// A program that has to be run or changed until it reaches a goal.
+export type Program = Base & { kind: 'run'; run: Run }
+export type Play = Sort | Place | Match | Spot | Fill | Sketch | Build | Rank | Program
 
 const split = (s: string) => s.split('|')
 // Cards are written as "label>bin".
@@ -147,6 +151,13 @@ export function rank(
 ): Rank {
   return { kind: 'rank', ask, items: split(items), low, high, hint, why }
 }
+export const program = (ask: string, run: Run, hint?: string, why?: string): Program => ({
+  kind: 'run',
+  ask,
+  run,
+  hint,
+  why,
+})
 // Add a primer, and optionally keep the lesson's diagram.
 export const primer = <T extends Play>(idea: string, play: T, look = false): T => ({
   ...play,
@@ -183,6 +194,8 @@ export function shuffled(n: number, seed: string) {
 export const startRank = (d: Rank) => shuffled(d.items.length, d.items.join())
 export function solution(d: Play): string {
   switch (d.kind) {
+    case 'run':
+      return '1'
     case 'sort':
     case 'spot':
       return d.key
@@ -234,6 +247,8 @@ const round = (n: number) => String(+n.toFixed(3))
 // Points at the first thing worth another look, without giving the answer away.
 export function nudge(d: Play, draft = ''): string {
   switch (d.kind) {
+    case 'run':
+      return 'Change the code and run it again.'
     case 'sort': {
       const wrong = d.cards.findIndex((_, i) => draft[i] !== d.key[i])
       const right = d.cards.filter((_, i) => draft[i] === d.key[i]).length
@@ -299,6 +314,8 @@ export function nudge(d: Play, draft = ''): string {
 }
 export function answerText(d: Play): string {
   switch (d.kind) {
+    case 'run':
+      return repaired(d.run)
     case 'sort':
       return d.bins
         .map((b, i) => b + ': ' + d.cards.filter((_, j) => d.key[j] === String(i)).join(', '))

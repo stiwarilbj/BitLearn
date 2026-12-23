@@ -303,21 +303,29 @@ export function Player({
                   <>
                     {!ok && (
                       <div>
-                        {play
-                          ? answerText(play)
-                          : lab
-                            ? visual
-                              ? showKey(lesson.demo)
-                              : interview
-                                ? solutionText(lesson.action)
-                                : system
-                                  ? describe(lesson.drill)
-                                  : scenario(task[1]).label +
-                                    ' = ' +
-                                    (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
-                            : second
-                              ? [...correct].map((n) => options[+n]).join(' • ')
-                              : choices[0]}
+                        {play ? (
+                          play.kind === 'run' ? (
+                            <pre className="run-answer">{answerText(play)}</pre>
+                          ) : (
+                            answerText(play)
+                          )
+                        ) : lab ? (
+                          visual ? (
+                            showKey(lesson.demo)
+                          ) : interview ? (
+                            solutionText(lesson.action)
+                          ) : system ? (
+                            describe(lesson.drill)
+                          ) : (
+                            scenario(task[1]).label +
+                            ' = ' +
+                            (task[1].startsWith('rate') ? Number(correct) / 10 : correct)
+                          )
+                        ) : second ? (
+                          [...correct].map((n) => options[+n]).join(' • ')
+                        ) : (
+                          choices[0]
+                        )}
                       </div>
                     )}
                     {result}

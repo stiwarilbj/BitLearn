@@ -1,6 +1,7 @@
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
 import type { Play } from '../play/model.ts'
+import type { Run } from '../run/model.ts'
 import type { Sim, SimName, Sims } from '../sims/model.ts'
 
 // Illustrations are plain data, so lesson text stays readable and tests can load it in Node.
@@ -55,6 +56,8 @@ export type Touch =
   | { touch: 'cards'; cards: string[][] }
   | { touch: 'race'; lanes: string[][]; unit: string; say: string }
   | Sim
+  // A program to run and change
+  | Run
 export type Widget = {
   widget:
     'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'

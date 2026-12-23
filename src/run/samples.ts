@@ -1,0 +1,151 @@
+import { c, html, js, python, shell, sql, type Run } from './model.ts'
+
+// Starting points for the playground. The lessons have their own examples.
+export const samples: [title: string, run: Run][] = [
+  [
+    'Money that grows',
+    python(
+      `
+savings = 100
+interest = 0.05  # try 0.10
+history = []
+
+for year in range(20):
+    savings = savings * (1 + interest)
+    history.append(savings)
+
+print("After 20 years:", round(savings))
+chart(history, "Savings per year")`,
+      'Double the interest to `0.10`. Does the money double too?',
+      '0.05 ~> 0.10',
+      'After 20 years: 673',
+    ),
+  ],
+  [
+    'Count words',
+    python(
+      `
+text = "the cat saw the dog and the bird"
+
+counts = {}
+for word in text.split():
+    counts[word] = counts.get(word, 0) + 1
+
+chart(counts, "How often each word appears")
+print("Most common:", max(counts, key=counts.get))`,
+      'Change the text so that `cat` becomes the most common word.',
+      'saw the dog ~> cat cat cat',
+      'Most common: cat',
+    ),
+  ],
+  [
+    'Sort a shopping cart',
+    js(
+      `
+const cart = [
+  { item: 'bread', price: 3 },
+  { item: 'cheese', price: 9 },
+  { item: 'apples', price: 4 },
+]
+
+// a - b puts the smallest first. Try b - a.
+cart.sort((a, b) => a.price - b.price)
+
+console.table(cart)
+const total = cart.reduce((sum, x) => sum + x.price, 0)
+console.log('Total:', total)`,
+      'Put the most expensive item first.',
+      'a.price - b.price ~> b.price - a.price',
+      '0 | cheese | 9',
+    ),
+  ],
+  [
+    'Who finishes first?',
+    js(
+      `
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+
+async function cook(dish, ms) {
+  await wait(ms) // the others keep cooking meanwhile
+  console.log(dish, 'is ready')
+}
+
+cook('pasta', 600) // try 100
+cook('salad', 200)
+cook('soup', 400)
+console.log('Everything is on the stove')`,
+      'Make the pasta the first dish that is ready.',
+      "'pasta', 600 ~> 'pasta', 100",
+      '/stove\npasta/',
+    ),
+  ],
+  [
+    'Ask a database',
+    sql(
+      `
+SELECT city, COUNT(*) AS orders, SUM(price) AS income
+FROM orders
+WHERE price > 10   -- try 0
+GROUP BY city
+ORDER BY income DESC;`,
+      'Count every order, including the cheap ones.',
+      'price > 10 ~> price > 0',
+      'Lima | 3 | 57',
+      `orders(id, city, price): 1, Lima, 12; 2, Oslo, 30; 3, Lima, 5; 4, Oslo, 8; 5, Lima, 40; 6, Rome, 25`,
+    ),
+  ],
+  [
+    'A counter on a page',
+    html(
+      `
+<style>
+  button { padding: 12px 20px; border-radius: 10px }
+</style>
+<p>You pressed it <b id="count">0</b> times.</p>
+<button id="more">Press me</button>
+
+<script>
+  let presses = 0
+  more.onclick = () => {
+    presses += 1 // try += 5
+    count.textContent = presses
+  }
+</script>`,
+      'Run it and press the button. Then make every press count five times.',
+      'presses += 1 // try += 5 ~> presses += 5',
+      '',
+    ),
+  ],
+  [
+    'A number that overflows',
+    c(
+      `
+#include <stdio.h>
+
+int main() {
+  unsigned char score = 250; // one byte holds 0 to 255
+  for (int i = 0; i < 4; i++) {
+    score += 2; // try 1
+    printf("score = %d\\n", score);
+  }
+  return 0;
+}`,
+      'After 254 the byte starts over at 0. Add less, so that it never does.',
+      '+= 2; // try 1 ~> += 1;',
+      'score = 253',
+    ),
+  ],
+  [
+    'Search a log file',
+    shell(
+      `
+# Which pages failed most often?
+grep ERROR server.log
+grep ERROR server.log | cut -d ' ' -f 2 | sort | uniq -c`,
+      'Look for the pages that worked instead, with `OK`.',
+      'grep ERROR server.log | cut ~> grep OK server.log | cut',
+      '      3 /home',
+      `server.log=OK /home 12ms\\nERROR /cart 90ms\\nOK /home 15ms\\nERROR /pay 88ms\\nERROR /cart 97ms\\nOK /home 11ms`,
+    ),
+  ],
+]

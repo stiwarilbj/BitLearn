@@ -1,0 +1,67 @@
+import type { Lang } from './model'
+
+// Splits code into colored pieces, line by line.
+export type Piece = [kind: '' | 'c' | 's' | 'n' | 'k' | 'f' | 'v', text: string]
+const words = (s: string) => new Set(s.split(' '))
+const keys: Record<Lang, Set<string>> = {
+  python: words(
+    'and as assert async await break class continue def del elif else except finally for from global if import in is lambda None nonlocal not or pass raise return True False try while with yield',
+  ),
+  js: words(
+    'async await break case catch class const continue default delete do else export extends false finally for from function if import in instanceof let new null of return static super switch this throw true try typeof undefined var void while yield',
+  ),
+  sql: words(
+    'select from where and or not in is null join left right inner outer on group by order having limit offset as distinct insert into values update set delete create table index unique primary key references begin commit rollback transaction union all exists between like case when then else end asc desc with recursive over partition explain query plan check default view trigger savepoint to release integer text real',
+  ),
+  c: words(
+    'int char long short float double void unsigned signed struct const static bool size_t uint8_t uint16_t uint32_t uint64_t int8_t int16_t int32_t int64_t typedef enum if else for while do switch case default break continue return sizeof NULL true false',
+  ),
+  shell: words('for in do done if then else fi while exit export cd'),
+  html: words(''),
+}
+const rules: Record<Lang, RegExp> = {
+  python:
+    /(#.*)|([fr]?"""[^]*?"""|[fr]?"(?:\\.|[^"\\\n])*"?|[fr]?'(?:\\.|[^'\\\n])*'?)|(\b\d[\d_.]*(?:e[-+]?\d+)?\b)|([A-Za-z_]\w*)/g,
+  js: /(\/\/.*|\/\*[^]*?(?:\*\/|$))|(`(?:\\.|[^`\\])*`?|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b(?:0x[\da-f]+|\d[\d_.]*(?:e[-+]?\d+)?)n?\b)|([A-Za-z_$][\w$]*)/gi,
+  sql: /(--.*|\/\*[^]*?(?:\*\/|$))|('(?:''|[^'])*'?)|(\b\d[\d.]*\b)|([A-Za-z_]\w*)/g,
+  c: /(\/\/.*|\/\*[^]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b(?:0x[\da-f]+|\d[\d.]*(?:e[-+]?\d+)?)[ulf]*\b)|(#\s*\w+|[A-Za-z_]\w*)/gi,
+  shell:
+    /((?<=^|\s)#.*)|("(?:\\.|[^"\\])*"?|'[^']*'?)|((?<![\w.-])\d+(?![\w.-]))|(\$\{?\w+\}?|[A-Za-z_][\w-]*)/gm,
+  html: /(<!--[^]*?(?:-->|$)|\/\*[^]*?(?:\*\/|$)|(?<=^|\s)\/\/.*)|("[^"\n]*"?|'[^'\n]*'?)|((?<![\w-])\d[\d.]*(?:px|em|rem|%|fr|ms|s|vw|vh)?(?![\w-]))|(<\/?[\w-]+|\/?>|[A-Za-z][\w-]*(?=\s*[:=]))/gm,
+}
+export function pieces(code: string, lang: Lang): Piece[][] {
+  const out: Piece[][] = [[]]
+  const push = (kind: Piece[0], text: string) =>
+    text.split('\n').forEach((s, i) => {
+      if (i) out.push([])
+      if (s) out.at(-1)!.push([kind, s])
+    })
+  let at = 0
+  for (const m of code.matchAll(rules[lang])) {
+    push('', code.slice(at, m.index))
+    at = m.index + m[0].length
+    const w = m[4]
+    push(
+      m[1]
+        ? 'c'
+        : m[2]
+          ? 's'
+          : m[3]
+            ? 'n'
+            : lang === 'html'
+              ? w[0] === '<' || w.endsWith('>')
+                ? 'k'
+                : 'f'
+              : w[0] === '$' && lang === 'shell'
+                ? 'v'
+                : w[0] === '#' || keys[lang].has(lang === 'sql' ? w.toLowerCase() : w)
+                  ? 'k'
+                  : /^\s*\(/.test(code.slice(at, at + 3))
+                    ? 'f'
+                    : '',
+      m[0],
+    )
+  }
+  push('', code.slice(at))
+  return out
+}

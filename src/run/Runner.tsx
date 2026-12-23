@@ -1,0 +1,471 @@
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Check, ChevronRight, FileText, Play, RotateCcw, Square, WandSparkles } from 'lucide-react'
+import { Inline } from '../read/Text'
+import {
+  inviting,
+  languages,
+  reached,
+  repaired,
+  tables,
+  type Chart,
+  type Event,
+  type Fault,
+  type Lang,
+  type Run,
+  type Table,
+} from './model'
+import { start, webpage } from './engine'
+import { pieces } from './highlight'
+import './run.css'
+
+const colors = ['#3f7de8', '#e0702f', '#12a66a', '#a35be0', '#d9a514', '#e0528b']
+const tidy = (n: number) =>
+  Math.abs(n) >= 1e6 || (n && Math.abs(n) < 0.001)
+    ? n.toExponential(1)
+    : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
+
+function Editor({
+  lang,
+  code,
+  original,
+  wrong,
+  change,
+  run,
+  out,
+}: {
+  lang: Lang
+  code: string
+  original: string
+  wrong?: number
+  change: (s: string) => void
+  run: () => void
+  out: () => void
+}) {
+  const help = useId()
+  const lines = useMemo(() => pieces(code, lang), [code, lang]),
+    text = code.split('\n'),
+    was = useMemo(() => new Set(original.split('\n')), [original])
+  // The browser's own way to insert text keeps undo working.
+  const insert = (s: string) => document.execCommand('insertText', false, s)
+  return (
+    <div className="run-editor">
+      <pre aria-hidden="true">
+        {lines.map((l, i) => (
+          <span
+            key={i}
+            className={
+              'run-line' +
+              (wrong === i + 1 ? ' wrong' : inviting(text[i]) ? ' try' : !was.has(text[i]) ? ' own' : '')
+            }
+            data-n={i + 1}
+          >
+            {l.map(([k, s], j) => (k ? <i key={j} className={'run-' + k} children={s} /> : s))}
+            {'\n'}
+          </span>
+        ))}
+      </pre>
+      <textarea
+        aria-label={languages[lang] + ' code'}
+        aria-describedby={help}
+        value={code}
+        spellCheck={false}
+        autoCapitalize="off"
+        autoComplete="off"
+        autoCorrect="off"
+        onChange={(e) => change(e.target.value)}
+        onKeyDown={(e) => {
+          const box = e.currentTarget,
+            { selectionStart: a, selectionEnd: b } = box
+          const line = code.slice(0, a).split('\n').at(-1)!
+          if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault()
+            run()
+          } else if (e.key === 'Escape') {
+            e.stopPropagation()
+            out()
+          } else if (e.key === 'Tab') {
+            e.preventDefault()
+            const step = lang === 'python' ? 4 : 2
+            if (!e.shiftKey) insert(' '.repeat(step - (line.length % step)))
+            else {
+              const from = a - line.length,
+                n = Math.min(step, code.slice(from).match(/^ */)![0].length)
+              if (!n) return
+              box.setSelectionRange(from, from + n)
+              document.execCommand('delete')
+              box.setSelectionRange(Math.max(from, a - n), Math.max(from, b - n))
+            }
+          } else if (e.key === 'Enter' && a === b) {
+            const pad = line.match(/^ */)![0]
+            if (!pad && !/[:{([]\s*$/.test(line)) return
+            e.preventDefault()
+            insert('\n' + pad + (/[:{([]\s*$/.test(line) ? (lang === 'python' ? '    ' : '  ') : ''))
+          }
+        }}
+      />
+      <span id={help} hidden>
+        Tab indents. Press Escape to leave the editor.
+      </span>
+    </div>
+  )
+}
+
+function Grid({ t }: { t: Table }) {
+  return (
+    <div className="run-table" tabIndex={0} role="group" aria-label="Table">
+      <table>
+        <thead>
+          <tr>
+            {t.columns.map((c, i) => (
+              <th key={i} children={c} />
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((x, j) => (
+                <td key={j} className={x === null ? 'none' : typeof x === 'number' ? 'num' : ''}>
+                  {x === null ? 'NULL' : String(x)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!t.rows.length && <p>No rows</p>}
+      {!!t.more && <p>and {t.more.toLocaleString('en-US')} more rows</p>}
+    </div>
+  )
+}
+
+function Plot({ c, old }: { c: Chart; old?: Chart }) {
+  if (c.kind === 'bars') {
+    const rows = c.rows as [string, number][],
+      top = Math.max(...rows.map((r) => Math.abs(r[1])), 1e-9)
+    return (
+      <figure className="run-chart">
+        {c.title && <figcaption>{c.title}</figcaption>}
+        {rows.map(([name, v], i) => (
+          <div key={i} className="run-bar">
+            <span>{name}</span>
+            <i>
+              <i
+                style={{
+                  width: (100 * Math.abs(v)) / top + '%',
+                  background: v < 0 ? colors[1] : colors[0],
+                }}
+              />
+            </i>
+            <b>{tidy(v)}</b>
+          </div>
+        ))}
+      </figure>
+    )
+  }
+  const rows = c.rows as [string, number[]][],
+    past =
+      old?.kind === 'line' && old.rows.length === rows.length ? (old.rows as [string, number[]][]) : []
+  const all = [...rows, ...past].flatMap((r) => r[1])
+  let low = Math.min(...all),
+    high = Math.max(...all)
+  if (low > 0 && low < high * 0.6) low = 0
+  if (low === high) high = low + 1
+  const W = 420,
+    H = 190,
+    left = 46,
+    longest = Math.max(...[...rows, ...past].map((r) => r[1].length)) - 1
+  const x = (i: number) => left + (i / longest) * (W - left - 10),
+    y = (v: number) => 12 + (1 - (v - low) / (high - low)) * (H - 40)
+  const line = (v: number[]) =>
+    v.map((n, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(n).toFixed(1)).join('')
+  const same = JSON.stringify(past) === JSON.stringify(rows)
+  return (
+    <figure className="run-chart">
+      {c.title && <figcaption>{c.title}</figcaption>}
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        role="img"
+        aria-label={
+          (c.title || 'Chart') +
+          ': ' +
+          rows.map(([n, v]) => `${n} from ${tidy(v[0])} to ${tidy(v.at(-1)!)}`.trim()).join(', ')
+        }
+      >
+        {[low, (low + high) / 2, high].map((v) => (
+          <g key={v}>
+            <path className="rule" d={`M${left} ${y(v)}H${W - 10}`} />
+            <text x={left - 6} y={y(v) + 5} textAnchor="end" children={tidy(v)} />
+          </g>
+        ))}
+        <text x={left} y={H - 6} children="0" />
+        <text x={W - 10} y={H - 6} textAnchor="end" children={longest} />
+        {!same && past.map((r, i) => <path key={i} className="old" d={line(r[1])} />)}
+        {rows.map((r, i) => (
+          <path key={i} className="now" d={line(r[1])} stroke={colors[i % colors.length]} />
+        ))}
+        {longest < 24 &&
+          rows.map((r, i) =>
+            r[1].map((v, j) => (
+              <circle key={i + '.' + j} cx={x(j)} cy={y(v)} r="3" fill={colors[i % colors.length]} />
+            )),
+          )}
+      </svg>
+      {(rows.length > 1 || (past.length > 0 && !same)) && (
+        <p className="run-legend">
+          {rows.length > 1 &&
+            rows.map(([n], i) => (
+              <span
+                key={n}
+                style={{ '--dot': colors[i % colors.length] } as CSSProperties}
+                children={n}
+              />
+            ))}
+          {past.length > 0 && !same && (
+            <span style={{ '--dot': 'var(--run-old)' } as CSSProperties}>your last run</span>
+          )}
+        </p>
+      )}
+    </figure>
+  )
+}
+
+// What runs before the visible code: more code, tables or files.
+function Ahead({ r }: { r: Run }) {
+  if (!r.before || r.lang === 'html') return null
+  if (r.lang === 'sql') {
+    const all = tables(r.before)
+    return (
+      <details className="run-ahead" open>
+        <summary>
+          <ChevronRight />
+          The tables
+        </summary>
+        <div className="run-tables">
+          {all.map((t) => (
+            <figure key={t.name}>
+              <figcaption>{t.name}</figcaption>
+              <Grid t={{ ...t, rows: t.rows.slice(0, 6), more: Math.max(0, t.rows.length - 6) }} />
+            </figure>
+          ))}
+        </div>
+      </details>
+    )
+  }
+  if (r.lang === 'shell') {
+    const files = r.before.split('\n').filter((l) => l && !l.startsWith('$ '))
+    if (!files.length) return null
+    return (
+      <p className="run-files">
+        <span>In this folder:</span>
+        {files.map((l) => (
+          <span key={l}>
+            <FileText />
+            {l.split('=')[0]}
+          </span>
+        ))}
+      </p>
+    )
+  }
+  return (
+    <details className="run-ahead">
+      <summary>
+        <ChevronRight />
+        Code that runs first
+      </summary>
+      <pre>
+        {pieces(r.before, r.lang).map((l, i) => (
+          <span key={i}>
+            {l.map(([k, s], j) => (k ? <i key={j} className={'run-' + k} children={s} /> : s))}
+            {'\n'}
+          </span>
+        ))}
+      </pre>
+    </details>
+  )
+}
+
+const flat = (list: Event[]) => new Set(list.flatMap((e) => e.out?.split('\n') ?? []))
+
+export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
+  const [code, write] = useState(r.code),
+    [events, set] = useState<Event[]>([]),
+    [past, keep] = useState<Event[]>([]),
+    [ran, mark] = useState<string | null>(null),
+    [state, go] = useState<'idle' | 'busy' | 'done'>('idle'),
+    [height, grow] = useState(120)
+  const stop = useRef<(() => void) | null>(null),
+    main = useRef<HTMLButtonElement>(null),
+    list = useRef<Event[]>([]),
+    view = useRef<HTMLIFrameElement>(null)
+  const [page, open] = useState('')
+  const [won, win] = useState(false)
+  useEffect(() => () => stop.current?.(), [])
+  const web = r.lang === 'html'
+  const add = (e: Event) => {
+    list.current = [...list.current, e]
+    set(list.current)
+    if (r.want && reached(r.want, list.current)) win(true)
+  }
+  useEffect(() => {
+    if (won) solved?.()
+  }, [won])
+  useEffect(() => {
+    if (!web) return
+    const hear = (e: MessageEvent) => {
+      if (e.source !== view.current?.contentWindow || !e.data?.page) return
+      if (e.data.height) grow(Math.min(420, Math.max(60, Math.ceil(e.data.height))))
+      else add(e.data)
+    }
+    addEventListener('message', hear)
+    return () => removeEventListener('message', hear)
+  }, [web])
+  const run = (what = code) => {
+    stop.current?.()
+    if (ran !== null) keep(list.current)
+    list.current = []
+    set([])
+    mark(what)
+    if (web) {
+      // A comment makes every run a new document, even for the same code.
+      open(
+        webpage(what, r.before, document.documentElement.classList.contains('dark')) +
+          `<!-- ${Date.now()} -->`,
+      )
+      return go('done')
+    }
+    go('busy')
+    let over = false
+    const end = start({ lang: r.lang, code: what, before: r.before }, (e) => {
+      if (over) return
+      if (e.done) {
+        over = true
+        stop.current = null
+        go('done')
+      } else if (!e.started) add(e)
+    })
+    stop.current = () => {
+      over = true
+      stop.current = null
+      end()
+      go('done')
+    }
+    if (over) stop.current = null
+  }
+  const fault: Fault | undefined = events.find((e) => e.error)?.error,
+    stale = ran !== null && ran !== code,
+    repeat = ran === code && state !== 'idle'
+  const seen = useMemo(() => flat(past), [past])
+  const old = past.filter((e) => e.chart)
+  let charts = 0
+  const body: ReactNode[] = events.map((e, i) =>
+    e.table ? (
+      <Grid key={i} t={e.table} />
+    ) : e.chart ? (
+      <Plot key={i} c={e.chart} old={old[charts++]?.chart} />
+    ) : e.out !== undefined ? (
+      <span
+        key={i}
+        className={'run-out' + (e.tone ? ' ' + e.tone : past.length && !seen.has(e.out) ? ' new' : '')}
+        children={e.out || ' '}
+      />
+    ) : null,
+  )
+  return (
+    <div className="run" data-lang={r.lang} data-state={state} data-won={won || undefined}>
+      <Ahead r={r} />
+      <div className="run-panes">
+        <div className="run-code">
+          <div className="run-bar-top">
+            <b>{languages[r.lang]}</b>
+            {code !== r.code && (
+              <button
+                onClick={() => {
+                  write(r.code)
+                  main.current?.focus()
+                }}
+              >
+                <RotateCcw />
+                Reset
+              </button>
+            )}
+          </div>
+          <Editor
+            lang={r.lang}
+            code={code}
+            original={r.code}
+            wrong={stale ? undefined : fault?.line}
+            change={write}
+            run={() => run()}
+            out={() => main.current?.focus()}
+          />
+        </div>
+        <div className="run-result">
+          <div className="run-bar-top">
+            <b>{web ? 'Page' : 'Output'}</b>
+            {state === 'busy' ? (
+              <button className="run-go stop" onClick={() => stop.current?.()}>
+                <Square />
+                Stop
+              </button>
+            ) : (
+              <button ref={main} className="run-go" onClick={() => run()}>
+                <Play />
+                {repeat ? 'Run again' : 'Run'}
+              </button>
+            )}
+          </div>
+          <div className={'run-screen' + (stale ? ' stale' : '')} role="log" aria-live="polite">
+            {web && page && (
+              <iframe
+                ref={view}
+                title="The page"
+                sandbox="allow-scripts"
+                srcDoc={page}
+                style={{ height }}
+              />
+            )}
+            {ran === null && <p className="run-hint">Press Run to see what it does.</p>}
+            {body}
+            {fault && (
+              <p className="run-fault">
+                {fault.line! > 0 && fault.line! <= code.split('\n').length && !stale && (
+                  <b>Line {fault.line}: </b>
+                )}
+                {fault.text}
+              </p>
+            )}
+            {state === 'done' && !web && !events.length && (
+              <p className="run-hint">It ran, but it didn’t print anything.</p>
+            )}
+          </div>
+          {stale && <p className="run-stale">You changed the code. Run it again to see what happens.</p>}
+        </div>
+      </div>
+      {r.task && (
+        <div className="run-task" data-done={won || undefined}>
+          <p>
+            {won && <Check aria-label="Done" />}
+            <span>
+              <Inline text={r.task} />
+            </span>
+          </p>
+          {r.fix.length > 0 && !won && (
+            <button
+              onClick={() => {
+                const next = r.fix.every(([from]) => code.includes(from))
+                  ? repaired({ ...r, code })
+                  : repaired(r)
+                write(next)
+                run(next)
+              }}
+            >
+              <WandSparkles />
+              Change it for me
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
