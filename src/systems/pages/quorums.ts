@@ -12,6 +12,7 @@ import {
   page,
   parts,
   race,
+  sim,
   steps,
   strip,
   table,
@@ -98,14 +99,14 @@ That simple fact is behind most of the storage systems you use.`,
       ),
       page(
         'The rule',
-        `Let *N* be the number of copies, *W* the number that store each write and *R* the number you ask when reading. If W + R is more than N, every read meets at least one copy that has the latest write.
+        `Let *N* be the number of copies, *W* the number that store each write and *R* the number you ask when reading. Here, N is 5 and the other two are 2. Write and read, and you'll meet only old copies.
 
-Why? The writers leave N − W copies without the new value. If you ask more than that, they can’t all be from the wrong group.`,
-        dial(
-          'Copies you read (R)',
-          [1, 5, 2],
-          (n) =>
-            `N is 5 and W is 3. If you read {}, ${n + 3 > 5 ? `at least **${n + 3 - 5}** of them ${n === 3 ? 'has' : 'have'} the write` : 'you might meet **only old copies**'}.`,
+If W + R is more than N, every read meets at least one copy that has the latest write. Why? The writers leave N − W copies without the new value. If you ask more than that, they can't all be from the wrong group.`,
+        sim(
+          'quorum',
+          { n: 5, w: 2, r: 2 },
+          'Keep all five copies. Change W or R until three writes and three reads go by without an old answer.',
+          'n=5 writes>=3 reads>=3 old=0',
         ),
       ),
     ],
@@ -493,11 +494,14 @@ Five machines in one rack are one machine with five screens.`,
       ),
       page(
         'Put it to the test',
-        `Before you trust your setup, walk through the bad days on paper. For each of them, ask two questions: can we still read, and can we still write?
+        `Before you trust your setup, walk through the bad days. This one has five copies, and both reads and writes need three. Switch copies off by tapping them, and after each one, ask two questions: can we still read, and can we still write?
 
-Here’s a setup with N = 5, W = 3 and R = 3.`,
-        walk(
-          'One crash=Four left. Reads and writes work.|Two crashes=Three left. Both still work, with nothing to spare.|Split 3 and 2=The side with three works. The other side waits.|Three crashes=Two left. Everything stops, and nothing is lost.',
+With two copies gone, everything still works. The third one stops it all. You've lost no data at that point. The system just refuses to answer, because it can't be sure anymore.`,
+        sim(
+          'quorum',
+          { n: 5, w: 3, r: 3 },
+          'Find out how many copies can fail before a write fails, too.',
+          'failed>=1',
         ),
       ),
     ],

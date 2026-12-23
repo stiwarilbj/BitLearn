@@ -17,6 +17,7 @@ import {
   parts,
   race,
   ruler,
+  sim,
   stack,
   strip,
   table,
@@ -178,14 +179,14 @@ For your bank balance, *fast* isn’t enough. The router would have to know what
     [
       page(
         'The same question, two answers',
-        `Load a page twice, and the router may send you to two different copies. If one is behind, the page seems to jump back in time.
+        `Load a page twice, and the router may send you to two different copies. If one is behind, the page seems to jump back in time. Here, a write is done as soon as *one* copy has it, and a read asks only one as well.
 
-The data is fine, and nobody changed anything. You just asked two people, and one of them hadn’t heard the news yet.`,
-        flip(
-          'First visit=Berlin answers in 8 ms: 12 comments.',
-          'Second visit=Berlin is busy. Paris answers in 15 ms: 9 comments.',
-          strip('12|9|14', [0], 'Berlin|Paris|Leader'),
-          strip('12|9|14', [1], 'Berlin|Paris|Leader'),
+The data is fine, and the write has really happened. You just asked somebody who hadn't heard the news yet. A moment later, the same question gets the right answer.`,
+        sim(
+          'quorum',
+          { n: 3, w: 1, r: 1 },
+          'Write once and read the old value. Then let the copies catch up and read again.',
+          'old>=1 reads>=2 old<=1',
         ),
       ),
       page(
@@ -420,11 +421,14 @@ If you accept version 16 now, your own save has disappeared. If you insist on 17
     [
       page(
         'Making a follower the leader',
-        `If the leader stays away, somebody has to take over. That’s a [[failover]]. You pick the follower that’s furthest along, and from now on the writes go there.
+        `If the leader stays away, somebody has to take over. That's a [[failover]]. These three servers can do it by themselves, and a later unit shows you how. The green one is in charge now. Tap it to crash it.
 
-Whatever only the old leader had is lost, or at least in question. That’s the real price of confirming early.`,
-        walk(
-          'Before=Leader at 17. Followers at 16 and 15.|Leader gone=Nobody accepts writes anymore.|Promote=The follower at 16 becomes the leader.|Consequence=Its next write is a *new* version 17. The old one was confirmed and is gone.',
+There's a pause in which nobody accepts writes, and then the work goes on. Whatever only the old leader had is lost, or at least in question. That's the real price of confirming early.`,
+        sim(
+          'raft',
+          { nodes: 3, ready: true },
+          'Crash the leader and keep the clock running until another server has taken over.',
+          'leader=1 down>=1',
         ),
       ),
       page(

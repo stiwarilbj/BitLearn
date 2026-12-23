@@ -13,6 +13,7 @@ import {
   page,
   race,
   shelf,
+  sim,
   steps,
   strip,
   table,
@@ -123,14 +124,14 @@ So choose the method by the questions you expect. *This one thing* loves hashing
       ),
       page(
         'The trouble with the remainder',
-        `You have 4 shards and add a fifth. Now you divide by 5, and nearly every remainder changes. Key 27 was in bucket 3 and is suddenly in bucket 2.
+        `You have 4 shards and add a fifth. Now you divide by 5, and nearly every remainder changes. Key 27 was in bucket 3 and is suddenly in bucket 2. Each dot below is a key, and its color shows where it lives.
 
-Almost all the data has to move, just because you bought one machine. We’ll fix that in a few lessons.`,
-        dial(
-          'Shards before adding one',
-          [2, 20, 4],
-          (n) =>
-            `Going from {} to ${n + 1} shards by remainder moves about **${Math.round((100 * n) / (n + 1))}%** of all keys. The new shard only needed ${Math.round(100 / (n + 1))}%.`,
+Almost all the data has to move, just because you bought one machine. While it's moving, every shard is busy, and that's the moment when you needed help. We'll fix that in a few lessons.`,
+        sim(
+          'ring',
+          { servers: 4, plain: true },
+          'Add a fifth server and see how many of the keys have to move.',
+          'servers>=5 moved>=50',
         ),
       ),
     ],
@@ -363,14 +364,14 @@ The more servers you have, the bigger the difference.`,
       ),
       page(
         'And when one leaves',
-        `If a server dies, its stretch goes to the next one clockwise. Nothing else changes, and nobody has to work out a new plan.
+        `If a server dies, its stretch goes to the next one clockwise. Nothing else changes, and nobody has to work out a new plan. Tap a server on the ring to take it away.
 
-There’s a flaw, though. The unlucky neighbor suddenly has twice the work, while the others are as relaxed as before. Keep that in mind for the next lesson.`,
-        flip(
-          'All alive=Three servers with about a third each.',
-          'One gone=B’s third went to C, which now has two thirds.',
-          bars('A|B|C', [33, 33, 34], 'Share of keys', '%', 100),
-          bars('A|B|C', [33, 0, 67], 'Share of keys', '%', 100),
+There's a flaw, though. Look at the bar below the ring. The unlucky neighbor suddenly has much more to do, while the others are as relaxed as before. Keep that in mind for the next lesson.`,
+        sim(
+          'ring',
+          { servers: 4, copies: 1 },
+          'Take one server away. Who gets its keys, and who gets nothing?',
+          'servers<=3',
         ),
       ),
     ],
@@ -406,14 +407,15 @@ With only a few positions, chance is unfair. With many, it evens out.`,
       ),
       page(
         'Many small positions',
-        `So give every machine not one position but a hundred. Each of these is a [[virtual node]]. The machine owns a hundred small stretches spread all over the ring.
+        `Four servers with one place each share this ring rather badly. One of them has nearly half of the keys. So give every machine not one position but many. Each of these is a [[virtual node]].
 
-Long and short pieces cancel out. The more you use, the more even it gets.`,
-        choose('1|10|100', [
-          'With {} position each, the busiest of 10 servers has about **2.9 times** the average.',
-          'With {} positions each, the busiest of 10 servers has about **1.5 times** the average.',
-          'With {} positions each, the busiest of 10 servers has about **1.15 times** the average.',
-        ]),
+A machine now owns many small stretches, spread all over the ring. Long and short pieces cancel out, so the shares get closer to a quarter each. It never gets perfect, and it doesn't have to.`,
+        sim(
+          'ring',
+          { servers: 4, copies: 1 },
+          'Give the servers more places until the busiest one has at most 31% of the keys.',
+          'most<=31 servers>=4',
+        ),
       ),
     ],
     [

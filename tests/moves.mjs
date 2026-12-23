@@ -1,6 +1,7 @@
 // One way to reach the goal of every simulator in a lesson, by lesson ID and page title. Steps are
 // separated by " > ". "Train" presses a button, "Next*3" presses it three times, "Rate=2" sets a
-// slider, menu or text, "Code~old~new" changes part of a text, and "@0.2,0.7" taps the drawing there.
+// slider, menu or text, "Code~old~new" changes part of a text, "@0.2,0.7" taps the drawing there,
+// and "Right phone/milk" presses the button in the part with that name.
 export const moves = {
   '20 See it as area': 'Slope=0.5 > Start=2.5',
   '21 The middle doesn’t care about extremes': 'As they are',
@@ -39,6 +40,30 @@ export const moves = {
   '76 How to cheat at recall': 'Cutoff=20',
   '77 Is equal weight what you want?': 'Cutoff=45',
   '78 One curve for every threshold': 'Distance between the piles=60',
+  '95 Break the rhythm': 'A random time up to that',
+  '98 Follow the arrows': 'A > Send a message',
+  '99 It isn’t about the same moment': 'Event on C*2',
+  '100 Watch it catch up': 'Event on A*2 > B > Send a message',
+  '102 Watch the lists grow': 'Send a message*2',
+  '107 The same question, two answers': 'Write > Read > Let them catch up > Read',
+  '111 Making a follower the leader': 'leader. Switch it off > Run',
+  '122 The trouble with the remainder': 'Add a server',
+  '126 And when one leaves': 'Take one away',
+  '127 Many small positions': 'Places per server=40',
+  '130 The rule': 'A write waits for=3 > A read asks=3 > Write > Read > Write > Read > Write > Read',
+  '136 Put it to the test': 'Copy 1 > Copy 2 > Copy 3 > Write',
+  '137 Three roles and how they change': 'Step*32',
+  '142 Watch an entry become final': 'Send command 1 > Send command 2 > Run',
+  '144 Life goes on elsewhere': 'Cut the network > Run',
+  '161 Say what you want, not the result':
+    'A count per phone > Left phone/one lap > Right phone/one lap > Let them meet',
+  '164 What’s thrown away': 'Left phone/new note > Right phone/new note > Let them meet',
+  '166 Why you can’t just add':
+    'Left phone/one lap > Right phone/one lap*2 > Let them meet > Left phone/one lap > Let them meet',
+  '167 Give every addition a name tag': 'Left phone/milk > Right phone/milk*2 > Let them meet',
+  '171 Near the limit, it gets ugly': 'Requests per second=9',
+  '173 Spread by chance or by plan': 'A random time up to that',
+  '174 The curve that falls off': 'Room in the line=3',
   '275 Where counting breaks': 'Words it looks back=4 > Keep writing',
   '278 An early slip travels': 'Next word*12',
   '279 A quick way to tell them apart': 'Detective > Keep writing',

@@ -42,7 +42,8 @@ async function one({ id, page, a, title }) {
       const names = (e) => [e.getAttribute('aria-label'), e.textContent].map(plain)
       const pick = (all, name) =>
         all.find((e) => names(e).includes(name)) ??
-        all.find((e) => names(e).some((n) => n.startsWith(name)))
+        all.find((e) => names(e).some((n) => n.startsWith(name))) ??
+        all.find((e) => names(e).some((n) => n.includes(name)))
       box.querySelectorAll('details').forEach((d) => (d.open = true))
       if (step[0] === '@') {
         const [x, y] = step.slice(1).split(',').map(Number),
@@ -72,11 +73,13 @@ async function one({ id, page, a, title }) {
         )
         return ''
       }
-      const [, label, times = 1] = step.match(/^(.*?)(?:\*(\d+))?$/)
+      const [, scope, label, times = 1] = step.match(/^(?:([^/]+)\/)?(.*?)(?:\*(\d+))?$/)
+      const root = scope ? box.querySelector(`[aria-label="${scope}"]`) : box
+      if (!root) return scope
       return new Promise((done) => {
         const press = (k) => {
           if (k >= +times) return done('')
-          const e = pick([...box.querySelectorAll('button:enabled, [role=button]')], label)
+          const e = pick([...root.querySelectorAll('button:enabled, [role=button]')], label)
           // A button may switch itself off when there is nothing left to do.
           if (!e) return done(k ? '' : label)
           e.dispatchEvent(new MouseEvent('click', { bubbles: true }))

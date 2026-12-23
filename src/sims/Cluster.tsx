@@ -396,6 +396,13 @@ export function Quorum({ set }: { set: Sims['quorum'] }) {
     add({ writes: 0, reads: 0, old: 0, failed: 0 })
     say('All copies hold version 1.')
   }
+  // New rules start with a clean slate, and with copies that agree.
+  const restart = () => {
+    store(Array(n).fill(1))
+    touch(undefined)
+    add({ writes: 0, reads: 0, old: 0, failed: 0 })
+    say('New rules. All copies hold version 1 again.')
+  }
   const latest = Math.max(...data, tally.writes + 1),
     alive = range(n).filter((i) => up[i])
   const write = () => {
@@ -488,8 +495,8 @@ export function Quorum({ set }: { set: Sims['quorum'] }) {
         </Do>
       </Row>
       <Slide label="Copies" min={1} max={7} value={n} set={fresh} />
-      <Slide label="A write waits for" min={1} max={n} value={w} set={b} />
-      <Slide label="A read asks" min={1} max={n} value={r} set={c} />
+      <Slide label="A write waits for" min={1} max={n} value={w} set={(v) => (b(v), restart())} />
+      <Slide label="A read asks" min={1} max={n} value={r} set={(v) => (c(v), restart())} />
       <Stats
         items={[
           ['Overlap', w + r > n ? plural(w + r - n, 'copy', 'copies') : 'none'],
