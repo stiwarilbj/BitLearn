@@ -1,0 +1,61 @@
+import { Component, lazy, Suspense, type ComponentType, type ReactNode } from 'react'
+import { Task } from './kit'
+import type { Sim, SimName, Sims } from './model'
+import './sims.css'
+
+type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
+// Every group downloads when one of its simulators is opened for the first time.
+const views: { [K in SimName]?: View<K> } = {
+  net: lazy(() => import('./Net').then((m) => ({ default: m.NetSim }))),
+  code: lazy(() => import('./Code').then((m) => ({ default: m.CodeSim }))),
+  hill: lazy(() => import('./Learning').then((m) => ({ default: m.Hill }))),
+  curve: lazy(() => import('./Learning').then((m) => ({ default: m.Curve }))),
+  groups: lazy(() => import('./Learning').then((m) => ({ default: m.Groups }))),
+  cuts: lazy(() => import('./Learning').then((m) => ({ default: m.Cuts }))),
+  piles: lazy(() => import('./Learning').then((m) => ({ default: m.Piles }))),
+  shadow: lazy(() => import('./Learning').then((m) => ({ default: m.Shadow }))),
+  attend: lazy(() => import('./Language').then((m) => ({ default: m.Attend }))),
+  babble: lazy(() => import('./Language').then((m) => ({ default: m.Babble }))),
+  build: lazy(() => import('./Language').then((m) => ({ default: m.Build }))),
+  vectors: lazy(() => import('./Language').then((m) => ({ default: m.Vectors }))),
+  raft: lazy(() => import('./Cluster').then((m) => ({ default: m.Raft }))),
+  ring: lazy(() => import('./Cluster').then((m) => ({ default: m.Ring }))),
+  quorum: lazy(() => import('./Cluster').then((m) => ({ default: m.Quorum }))),
+  clocks: lazy(() => import('./Cluster').then((m) => ({ default: m.Clocks }))),
+  queue: lazy(() => import('./Cluster').then((m) => ({ default: m.Queue }))),
+  merge: lazy(() => import('./Cluster').then((m) => ({ default: m.Merge }))),
+  storm: lazy(() => import('./Cluster').then((m) => ({ default: m.Storm }))),
+  sorts: lazy(() => import('./Algorithms').then((m) => ({ default: m.Sorts }))),
+  maze: lazy(() => import('./Algorithms').then((m) => ({ default: m.Maze }))),
+  tree: lazy(() => import('./Algorithms').then((m) => ({ default: m.Tree }))),
+  hash: lazy(() => import('./Algorithms').then((m) => ({ default: m.Hash }))),
+  calls: lazy(() => import('./Algorithms').then((m) => ({ default: m.Calls }))),
+  queens: lazy(() => import('./Algorithms').then((m) => ({ default: m.Queens }))),
+}
+class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? (
+      <p className="sim-note">This simulator couldn’t load. Reload the page to try again.</p>
+    ) : (
+      this.props.children
+    )
+  }
+}
+export function SimView({ a }: { a: Sim }) {
+  const View = views[a.sim] as ComponentType<{ set: Sims[SimName] }>
+  return (
+    <Guard>
+      <Suspense fallback={<p className="sim-wait">Setting up…</p>}>
+        <Task value={{ text: a.task, reach: a.reach }}>
+          <div className="sim" data-sim={a.sim}>
+            <View set={a.set} />
+          </div>
+        </Task>
+      </Suspense>
+    </Guard>
+  )
+}

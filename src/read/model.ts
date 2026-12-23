@@ -1,6 +1,7 @@
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
 import type { Play } from '../play/model.ts'
+import type { Sim, SimName, Sims } from '../sims/model.ts'
 
 // Illustrations are plain data, so lesson text stays readable and tests can load it in Node.
 export type Art =
@@ -53,6 +54,7 @@ export type Touch =
   | { touch: 'flip'; sides: { name: string; say: string; show?: Show }[] }
   | { touch: 'cards'; cards: string[][] }
   | { touch: 'race'; lanes: string[][]; unit: string; say: string }
+  | Sim
 export type Widget = {
   widget:
     'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'
@@ -379,12 +381,16 @@ export const race = (s: string, unit: string, say = ''): Touch => ({
   unit,
   say: curly(say),
 })
+// A simulator from src/sims, with its starting point, a task to try and the numbers that solve it:
+// sim('net', { layers: [2] }, 'Split the circle.', 'accuracy>=95').
+export const sim = <K extends SimName>(name: K, set: Sims[K], task = '', reach = ''): Touch =>
+  ({ touch: 'sim', sim: name, set, task: task && curly(task), reach }) as Sim
 export const live = (widget: Widget['widget']): Widget => ({ widget })
 
 // What a page offers to touch, if anything. The lesson decides for its own diagram.
 export function touches(p: Page, own = ''): string[] {
   const { show, act } = p
-  const kinds: string[] = act ? [act.touch] : []
+  const kinds: string[] = act ? [act.touch === 'sim' ? 'sim-' + act.sim : act.touch] : []
   if (!show) return kinds
   if ('widget' in show) kinds.push(show.widget)
   else if ('fit' in show) kinds.push('fit')

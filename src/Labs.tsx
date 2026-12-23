@@ -7,13 +7,15 @@ import { OSArt } from './os/Art'
 import { labMenu, labPath, languageLinks } from './llm/course'
 import { LanguageArt } from './llm/Art'
 import { useState, lazy, Suspense } from 'react'
-import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
+import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight, SlidersHorizontal } from 'lucide-react'
 import { systems, dsa, language, operating, architecture, concepts, type Course } from './courses'
 import { SystemIcon } from './Systems'
 import { systemLabs } from './SystemLabs'
 import { Art } from './Library'
 import { Sandbox } from './Plot'
 import { Neural } from './Neural'
+import { Gallery, isSim } from './sims/Gallery'
+import './read/read.css'
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
 const OperatingLabs = lazy(() => import('./os/Labs'))
@@ -74,6 +76,7 @@ export function Labs({ slug }: { slug?: string }) {
     lab = labs[index]
   const sim = systemLabs.find((s) => s.slug === slug)
   const [exercise, pickExercise] = useState(0)
+  if (slug === 'simulators' || isSim(slug)) return <Gallery slug={slug} />
   const conceptLab = conceptLabs.findIndex((l) => l[0] === slug)
   if (conceptLab >= 0)
     return (
@@ -173,8 +176,14 @@ export function Labs({ slug }: { slug?: string }) {
     <section className="page">
       <h1>Labs</h1>
       <p>
-        Try a different input, inspect the result and rewind. Experiments leave course progress unchanged.
+        Try a different input, inspect the result and rewind. Experiments leave course progress
+        unchanged.
       </p>
+      <button className="listitem" onClick={() => (location.hash = 'labs/simulators')}>
+        <SystemIcon index={2} icon={SlidersHorizontal} />
+        Simulators for all seven courses
+        <ChevronRight />
+      </button>
       <h2>{concepts.title}</h2>
       {conceptLabs.map(([slug, name], i) => (
         <button key={slug} className="listitem" onClick={() => (location.hash = 'labs/' + slug)}>
