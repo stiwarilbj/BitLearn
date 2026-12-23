@@ -2,6 +2,35 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 8 · System Design Interviews
+
+The earlier curriculum listed System Design Interviews as proposal 19 with a target of 60 lessons. The released course uses **64 lessons** so each of eight interviews has seven focused lessons and a final challenge. The original proposal remains below for context. See the [unit guide and studios](README.md#system-design-interviews) and the [visual review](DESIGN-AND-REFERENCES.md#system-design-interviews-review).
+
+### A 45-minute rehearsal
+
+| Time | Candidate activity | Evidence to leave on the board |
+| --- | --- | --- |
+| 0–5 min | Clarify the product and agree on scope. Ask the three interviewer questions in the studio. | One user action, a correctness rule and an acceptable degraded outcome. |
+| 5–10 min | Estimate a peak and check units. Vary one assumption in a lesson calculator. | Requests per second, bytes or outstanding work, plus a reason the mean may mislead. |
+| 10–20 min | Trace a write and a read. Name the owner of each mutable record. | A request, a storage key and the point where success can safely be acknowledged. |
+| 20–30 min | Replay the incident and undo an action. | A counterexample, a revised design and the cost of enforcing its guarantee. |
+| 30–40 min | Double demand and lose a node. Try a different operating point. | The limiting component, a recovery estimate and a user-visible sign of trouble. |
+| 40–45 min | Answer the changed requirement out loud. Then reveal the sample. | A choice, a rejected alternative, an assumption that could change the answer and a metric to watch. |
+
+### Lesson balance
+
+| Screen type | Per lesson | Total | Share |
+| --- | ---: | ---: | ---: |
+| Information | 3 | 192 | 42.9% |
+| Explanation with optional interaction | 2 | 128 | 28.6% |
+| Hands-on exploration | 2 | 128 | 28.6% |
+
+Each lesson opens with an illustrated interview situation. An explanatory page with an optional walkthrough precedes a sequencing, matching, fault-finding or calculation task. A worked estimate leads into an editable Python model and a second hands-on task that asks for a feasible boundary. The final page pairs a tradeoff card with an interview follow-up. The two guided pages also count toward the project’s explanation-page convention, giving 320 explanation pages across 448 screens. Percentages above are rounded independently.
+
+### Self-assessment
+
+After each round, choose one part to try again. A complete answer names the component responsible for the guarantee, shows what happens on a retry, sizes the limiting resource, explains the cost of the design and says how a user would experience a failure. The automatic checks cover concrete decisions and numerical bounds. Open-ended interview answers are for self-review.
+
 ## Revised plans
 
 - [Bitflip · A personal computer science lab](#bitflip--a-personal-computer-science-lab)
@@ -20,7 +49,7 @@
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-18) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -165,7 +194,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-18) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -387,7 +416,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-18) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -565,7 +594,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-17) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-18) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

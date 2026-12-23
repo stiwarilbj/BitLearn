@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [System Design Interviews review](#system-design-interviews-review)
 - [Visual reviews](#visual-reviews)
 - [GitHub Pages workflow](#github-pages-workflow)
 - [Third-party notices](#third-party-notices)
@@ -33,6 +34,26 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## System Design Interviews review
+
+[Course guide](README.md#system-design-interviews) · [Practice plan](PLANS.md#part-8--system-design-interviews) · [Live design studio](https://stiwarilbj.github.io/BitLearn/#labs/ticket-sales)
+
+The course uses an original whiteboard illustration and a different product symbol in each unit. The lesson boards label each component, and arrows identify ordered steps. In a studio, a yellow node shows the current operation and blue nodes mark visited components. The text below the board names the current request or record. Each walkthrough is reversible. The capacity graph shows a numerical value, a dashed threshold and a labeled control so the comparison is available without color.
+
+| Check | Result and visual evidence |
+| --- | --- |
+| Find Part 8 | [Course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-course.png) shows the new art, eight units, 64 lessons and a direct link to the studio. |
+| Trace a decision | [Ticketing walkthrough](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-trace.png) follows a seat reservation to payment authorization. [Dark mode](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-dark.png) keeps the active node and API record visible. |
+| Simulate a failure | [Late payment](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-incident.png) preserves B’s hold when A is charged. [Capacity drill](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-load.png) shows 600 excess attempts per second after a failure. |
+| Execute Python | [An editable example](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-python.png) adds two 9 ms calls to 35 ms of fixed work. The browser suite runs the supplied and edited code in each of 64 lessons and eight studios. |
+| Test the boundary | [Capacity task](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-capacity.png) shows six calls taking 89 ms against an 80 ms budget. Five calls meet the limit. [Narrow layout](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SD-mobile.png) keeps the slider, bar targets and feedback inside the page. |
+
+### Verification and limits
+
+The production preview passed 67 automated tests and all nine browser suites in Chrome. The Part 8 suite checked all 448 screens offline, all 18 request paths, the 24 optional clarifications, eight incidents, under-capacity and over-capacity states, Python output and errors, bookmarks, lesson recovery, practice, search and the concept map. The browser checks cover 1280 × 800 and 390 × 844 viewports. Desktop captures use 1360 × 900. The Google suite uses simulated Identity and Drive responses and an exported backup across three isolated profiles. These checks do not establish compatibility with every browser or live provider behavior.
+
+The fictional products use simplified arithmetic to isolate the effect of one change. Load is divided evenly unless an example explicitly discusses skew. The capacity drill calculates unserved work per second. A real queue also needs a time horizon, a size limit and a policy for expired work. Scratch answers stay on the current screen, and the interpreter starts a fresh, time-limited worker for each run.
 
 <!-- Original file: visual-reviews/design-review.md -->
 # Desktop visual review

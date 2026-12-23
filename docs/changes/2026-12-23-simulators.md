@@ -1,4 +1,4 @@
-# Simulators in every course
+# Simulators in seven courses
 
 **Date:** 2026-12-23
 
@@ -25,6 +25,8 @@ There are 42 simulators, and 212 explanation pages in 209 lessons use one. They 
 - **A gallery** under Labs opens all 42 with every control and no task: `#labs/simulators`.
 - **The boards work with the keyboard.** On a map, a chessboard or a grid of memory cells, Tab enters the board and the arrow keys move from square to square.
 
+System Design Interviews was added while this was being built. It has its own design studios, so its lessons are unchanged.
+
 Lesson IDs, answers and saved progress are unchanged.
 
 ## Where it is
@@ -45,7 +47,7 @@ Lessons load a simulator only when a page needs it. After the first visit, they 
 - **The models are right.** `tests/sims.test.mjs` compares them with known results: truth tables, Belady’s anomaly, sorted lists, shortest paths, hit rates and every possible order of two transactions.
 - **The Python runner matches Python 3.** All 66 lesson programs were run in both, and none printed anything different. One of them never ends, on purpose.
 - **The SQL engine matches SQLite** on the join and `NULL` queries it was compared on.
-- `npm test`, the build and all eight course suites pass.
+- `npm test`, the build and all nine course and sync suites pass, with System Design Interviews included.
 - Every simulator page was looked at on a wide screen or at phone width in dark mode, and none scrolls sideways. All 42 react to the keyboard.
 
 ## Limits

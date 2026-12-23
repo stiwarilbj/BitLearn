@@ -15,6 +15,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 25 | 86 |
 | Computer Architecture | 160 | **Done**, 673 pages, 68% of screens | 42 | 100 |
 | CS Concepts for Technical Interviews | 112 | **Done**, 463 pages, 67% of screens | 28 | 70 |
+| System Design Interviews | 64 | **Done**, 320 pages, 71% of screens | – | 64 |
+
+Eight courses now have 880 lessons and 3,980 explanation pages. Part 8 has 192 illustrated information screens, 128 mixed screens and 128 hands-on tasks.
 
 ## Still to do
 
@@ -27,10 +30,11 @@ Newest first.
 
 ### 2026-12-23
 
-- **Simulators in every course.** Built 42 of them and put them on 212 pages, in place of quiz-like parts. You can add layers to a neural network, step through Python, crash servers, schedule threads, wire up gates or run a query in slow motion. Each page sets a task that a browser test proves can be done. All of them are also in a gallery under Labs. [Details](changes/2026-12-23-simulators.md)
+- **Simulators in seven courses.** Built 42 of them and put them on 212 pages, in place of quiz-like parts. You can add layers to a neural network, step through Python, crash servers, schedule threads, wire up gates or run a query in slow motion. Each page sets a task that a browser test proves can be done. All of them are also in a gallery under Labs. [Details](changes/2026-12-23-simulators.md)
 
 ### 2026-12-22
 
+- **System Design Interviews.** Added 64 lessons, eight optional design studios and 72 editable Python examples. Included lesson 880 in the sync and backup test. [Details](changes/2026-12-22-system-design-interviews.md)
 - **CS Concepts for Technical Interviews.** Wrote 463 explanation pages for all 112 lessons, so 67% of the course explains. Added 148 terms, a text above all 224 questions, and a way to phrase each idea in an interview. With it, all seven courses have explanations: 3,660 pages, or 69% of all screens. [Details](changes/2026-12-22-concepts-pages.md)
 - **Computer Architecture.** Wrote 673 explanation pages for all 160 lessons, so 68% of the course explains. Added 190 terms, a text above all 320 questions, drawings for gates and signals, and numbers measured on a real processor. [Details](changes/2026-12-22-arch-pages.md)
 - **Operating Systems.** Wrote 625 explanation pages for all 144 lessons, so 68% of the course explains. Added 160 terms, a text above all 288 questions, and two drawings for timelines and mappings. [Details](changes/2026-12-22-os-pages.md)

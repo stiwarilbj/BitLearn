@@ -4,6 +4,7 @@ import type { Taught } from './model.ts'
 export type Shelf = { taught: Record<number, Taught>; terms: Record<string, string> }
 // Courses by path. Each one downloads when its first lesson opens.
 const shelves: Record<string, () => Promise<Shelf>> = {
+  'system-design-interviews': () => import('../design/pages/index.ts'),
   learn: () => import('../ml/pages/index.ts'),
   'distributed-systems': () => import('../systems/pages/index.ts'),
   'dsa-to-pass-interviews': () => import('../dsa/pages/index.ts'),

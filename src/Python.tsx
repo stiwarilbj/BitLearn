@@ -139,7 +139,7 @@ function Playback({ steps }: { steps: Step[] }) {
   )
 }
 
-export function Python({ lesson }: { lesson?: Interview }) {
+export function Python({ lesson, snippet }: { lesson?: Interview; snippet?: string }) {
   const [initial] = useState(() => draft(lesson))
   const [args, setArgs] = useState(initial?.args ?? '')
   const [local, setLocal] = useState(true)
@@ -161,7 +161,7 @@ export function Python({ lesson }: { lesson?: Interview }) {
     }
   }
   const [index, select] = useState(0),
-    [code, edit] = useState(initial?.code ?? samples[0][1])
+    [code, edit] = useState(initial?.code ?? snippet ?? samples[0][1])
   const [output, result] = useState(''),
     [busy, running] = useState(false)
   useEffect(() => {
@@ -213,7 +213,7 @@ export function Python({ lesson }: { lesson?: Interview }) {
   }
   function reset(i: number) {
     select(i)
-    edit(samples[i][1])
+    edit(snippet ?? samples[i][1])
     result('')
   }
   return (
@@ -255,6 +255,8 @@ export function Python({ lesson }: { lesson?: Interview }) {
             )
           </label>
         </div>
+      ) : snippet ? (
+        <div className="sd-py">Python · Local sandbox</div>
       ) : (
         <div className="tabs">
           {samples.map(([name], i) => (
@@ -266,7 +268,7 @@ export function Python({ lesson }: { lesson?: Interview }) {
       )}
       <textarea
         aria-label="Python code"
-        rows={lesson ? Math.min(code.split('\n').length + 1, 16) : 10}
+        rows={lesson || snippet ? Math.min(code.split('\n').length + 1, 16) : 10}
         spellCheck={false}
         value={code}
         disabled={busy}
