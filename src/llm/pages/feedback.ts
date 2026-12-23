@@ -70,6 +70,7 @@ Comparing two is steadier. You don't need a scale in your head, only an opinion.
         `Ask a hundred people and they won't agree. Some like short answers, some like detail, some mark down a joke that others enjoy. The model learns a kind of average of whoever was asked, following whatever instructions they were given.
 
 It is worth remembering when you hear that a model was "aligned with human preferences". There were particular humans, and somebody wrote them a guide.`,
+        waffle('Prefer the short answer:46|Prefer the long one:38|Can’t decide:16'),
       ),
     ],
     [
@@ -497,6 +498,7 @@ So the teacher's temperature is raised during these lessons. The order stays the
         `A student copies what the teacher does, mistakes included. If the teacher is confidently wrong about something, so is the student, and now there are two of them.
 
 Distilling from someone else's model also raises a question of permission, since many licenses forbid it. The method is simple. Whether you're allowed to use it is something to check first.`,
+        machine('Question', 'Teacher', 'A good answer|A confident mistake'),
       ),
     ],
     [

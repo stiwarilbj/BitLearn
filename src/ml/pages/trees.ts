@@ -342,6 +342,7 @@ With a thousand rows, a tree ten levels deep has more leaves than data. Each row
         `A pruned tree predicts better, and you can read it as well. You can show it to a doctor or a farmer, and they’ll say, “That third question makes no sense.” They’re often right.
 
 That kind of feedback is worth a lot, and you’ll never get it from a tree with four hundred leaves.`,
+        branch('Fever?{yes~Cough?{yes~Flu;no~Rest};no~Healthy}'),
       ),
     ],
     [

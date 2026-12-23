@@ -74,6 +74,7 @@ Neural networks give you a mountain range, with ridges, valleys and flat plains.
         `So trying everything is out. What we need is a way to stand at one spot and know which way to go, without seeing the rest.
 
 There is such a way, and it’s the same thing you’d use on a hill at night. You feel which way the ground tilts.`,
+        lines('Loss:9 7 5.4 4 2.8 1.9 1.3 1', 'Steps downhill', 'Height'),
       ),
     ],
     ['', 'The curve is drawn for you now. Move along it until no direction takes you lower.'],
@@ -184,6 +185,12 @@ It’s the same line of arithmetic, repeated a million times. That sounds like a
         `In the exercise you could jump straight to the bottom. That worked because the bowl was perfect and you knew its shape.
 
 Real landscapes change under your feet, and the slope only describes the spot where you’re standing. So we take many modest steps and check again after each one. How modest? That’s the next question.`,
+        compare(
+          'One big jump=Works on a perfect bowl whose shape you know.',
+          'Many small steps=Works on a landscape that you only see one spot at a time.',
+          lines('Loss:9 1', 'Step', 'Loss'),
+          lines('Loss:9 6.6 4.8 3.5 2.5 1.8 1.3 1', 'Step', 'Loss'),
+        ),
       ),
     ],
     [
@@ -308,6 +315,12 @@ The shuffling matters. If all cats come first and all dogs second, the model for
         `You’d think that a noisy path is only a price you pay. Often it helps. A bit of shaking can knock the model out of a narrow little valley, and it tends to settle in a wide one.
 
 Wide valleys are good news. They mean that the model still works if things are slightly different, and with new data, things always are.`,
+        compare(
+          'A narrow valley=A small change in the data, and the loss shoots up.',
+          'A wide valley=A small change in the data hardly matters.',
+          lines('Loss:9 8.8 8.5 1 8.5 8.8 9', 'Weight', 'Loss'),
+          lines('Loss:9 5 2 1 2 5 9', 'Weight', 'Loss'),
+        ),
       ),
     ],
     [

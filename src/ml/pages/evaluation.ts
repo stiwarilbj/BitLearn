@@ -212,6 +212,9 @@ Among 100,000 people, you’ll find nearly all of the 100 sick ones. You’ll al
         `Go for precision when an alarm is expensive or unpleasant. Blocking a customer’s card. Deleting a file. Accusing somebody of cheating.
 
 If you’re going to act on a yes, you want the yes to be right. If a yes only means *have a closer look*, you can afford to be wrong more often.`,
+        tiles(
+          'Blocking a card=The customer stands at the checkout without money.|Deleting a file=It may be gone for good.|Accusing somebody=An apology won’t undo it.',
+        ),
       ),
     ],
     [

@@ -7,6 +7,7 @@ import {
   compare,
   dial,
   guess,
+  labels,
   lengths,
   lines,
   machine,
@@ -626,6 +627,10 @@ So cut the results into groups that mean something to you: short and long questi
         `Fresh questions, a fair marker, stated confidence that means something, coverage beside accuracy, rewordings, positions, attempts and uncertainty. That's a long list, and any one of them can turn a good score into a misleading one.
 
 In the last unit you'll put this to use. Something is broken, and you have to find out where.`,
+        labels(
+          'grid',
+          'The questions=Fresh, and asked in more than one wording.|The marker=Fair, and checked against people.|The confidence=Matches how often it’s right.|The number=Comes with its uncertainty.',
+        ),
       ),
     ],
     [

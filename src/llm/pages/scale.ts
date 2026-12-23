@@ -618,6 +618,9 @@ So there's a balance. Save too rarely and each crash hurts. Save too often and y
         `You have now seen the whole factory: curate the text, remove the copies, pack it, share the work, budget the run, watch the validation loss, and save everything.
 
 What comes out is a [[base model]]. It has read an enormous amount and can continue nearly any text. Oddly enough, it is not yet much good at answering a question. Fixing that is what comes next.`,
+        story(
+          'Curate=Choose good text and remove the copies.|Pack=Cut it into equal pieces.|Train=Share the work and stay within the budget.|Watch=Follow the validation loss and save everything.',
+        ),
       ),
     ],
     [

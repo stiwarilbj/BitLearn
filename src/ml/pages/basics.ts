@@ -141,6 +141,9 @@ And that somebody can be wrong, or tired, or in disagreement with a colleague. A
         `Take one table of homes. Ask *what will it sell for?* and price is the label. Ask *how many rooms does it have?* and rooms is the label, while price becomes a clue. Ask *which street is it in?* and everything shifts again.
 
 So don’t look for the label in the data. Look for it in the question.`,
+        tiles(
+          'What will it sell for?=The label is the **price**.|How many rooms does it have?=The label is **rooms**, and the price is a clue.|Which street is it in?=The label is the **street**.',
+        ),
       ),
     ],
     [
@@ -268,6 +271,9 @@ The range should also get wider the further ahead you look. Weather forecasts do
         `Every prediction is a bet that tomorrow works like yesterday. Often that’s a fine bet. Now and then the world changes: a competitor opens next door, a holiday falls on a Tuesday, a virus shuts the city.
 
 The model can’t know. It has never seen such a thing, so it goes on drawing its line. It’s your job to ask whether the bet still makes sense.`,
+        story(
+          'Yesterday=The bus was late whenever it rained.|Today=It rains, so the model says **late**.|Tomorrow=The city builds a bus lane. The model still says **late**.',
+        ),
       ),
     ],
     [

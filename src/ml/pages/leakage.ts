@@ -187,6 +187,10 @@ If the score crashes, you’ve either found the most valuable column in the comp
         `It hurts to throw out a column that makes your score look great. But the leaky model would fail on its first day, in front of everybody, because at that point the column is still empty.
 
 A model that’s right 71% of the time with information you really have is worth more than one that’s right 99% of the time with information from the future.`,
+        compare(
+          'With the leak=**99%** on paper. On the first day, the column is empty.',
+          'Without it=**71%** on paper, and 71% on the first day as well.',
+        ),
       ),
     ],
     ['', 'You’re standing in today and predicting tomorrow. Take only what is already on the table.'],

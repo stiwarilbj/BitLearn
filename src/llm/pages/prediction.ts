@@ -65,6 +65,10 @@ Always taking the top token gives you the same answer every time. Rolling a weig
         `A language model maps text to a [[distribution]]: one chance for every token it could write next. Change the text and the distribution changes, even though the model itself has not moved at all.
 
 It also tells you something about trust. A high chance means "this continuation is common after text like that". It does not mean "this is true". The two often agree, and the gap between them is where confident mistakes come from.`,
+        compare(
+          'A high chance=“This continuation is **common** after text like that.”',
+          'What it doesn’t say=“This is **true**.”',
+        ),
       ),
     ],
     [
@@ -408,6 +412,12 @@ If a real model writes *The capital of Australia is Sydney*, the next sentence w
         `Two things end the loop. The model may choose an [[end token]], a special piece that means "finished", which it learned from the ends of real documents. Or the app may cut it off at a length limit, sometimes in the middle of a sentence.
 
 Through all of this, the model itself has not changed. The loop makes the text longer. It does not teach the model anything.`,
+        compare(
+          'End token=The model says it’s finished.',
+          'Length limit=The app cuts it off, finished or not.',
+          chips('It|is|sunny|END', [3]),
+          chips('It|is|sunny|and', [3]),
+        ),
       ),
       page(
         'Why the reply types itself out',

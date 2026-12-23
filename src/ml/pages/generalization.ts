@@ -137,6 +137,12 @@ A single good column can do more than a hundred times the capacity.`,
         `An underfit model has one good side. It’s predictable. Train it again on other data, and you’ll get almost the same model.
 
 Sometimes that’s worth a lot. For ten rows of data, a constant or a line may be the best you can responsibly do. Being a little wrong everywhere can beat being wildly wrong somewhere.`,
+        compare(
+          'A simple model=Three trainings give three similar lines.',
+          'A flexible model=Three trainings give three different curves.',
+          lines('A:3 4 5 6 7|B:3.5 4.4 5.3 6.2 7|C:2.6 3.7 4.8 5.9 7', 'Input', 'Prediction'),
+          lines('A:3 7 2 8 5|B:6 2 7 4 9|C:1 5 8 3 6', 'Input', 'Prediction'),
+        ),
       ),
     ],
     [

@@ -454,6 +454,9 @@ If one expert gets half of all tokens, the layer takes about as long as if you h
         `Training can include a small penalty for uneven loads. It nudges the router to spread tokens around, which also gives every expert a chance to become good at something.
 
 Too strong a penalty and tokens are sent to the wrong expert just to keep the numbers even. As with most knobs in this field, somewhere in the middle works best, and you find it by trying.`,
+        tiles(
+          'No penalty=Two experts do everything, and the rest never learn.|In the middle=Every expert gets enough work to become good at something.|Too strong=Tokens go to the wrong expert, just to keep the numbers even.',
+        ),
       ),
     ],
     [

@@ -360,6 +360,12 @@ It works best for pairs that come up a lot, and it often fails for others. Still
         `You will see beautiful pictures of word maps with tidy clusters. Keep in mind that somebody had to squash a thousand dimensions onto a flat page. Some neighbors on the page are not real neighbors, and some real neighbors have been pulled apart.
 
 The full vectors are the evidence. The picture is a sketch of it.`,
+        compare(
+          'On the page=*Bank* looks like a close neighbor of *river*.',
+          'In the full space=They’re far apart in a direction that the page can’t show.',
+          map('river:4:5|bank:5:5|lake:3:6'),
+          map('river:2:3|bank:8:7|lake:2:5'),
+        ),
       ),
     ],
     [

@@ -81,6 +81,7 @@ Until then, be honest about where the model works. *Not tested in snow* is a per
         `Your data starts aging the day you collect it. New products, new slang, new cameras, new habits. The model keeps answering as if nothing had happened.
 
 So a model isn’t a building that you finish and leave standing. It’s more like a garden. If you can’t say who will look after it next year, think twice before planting it.`,
+        lines('Right answers:9 8.8 8.4 7.9 7.2 6.4 5.5', 'Months after launch', 'Score'),
       ),
     ],
     [
@@ -457,6 +458,9 @@ After a week, you compare. You learn how fast it is under real load and where th
         `Before you launch, practice going back. A [[rollback]] should be one command that anyone on the team can run at three in the morning.
 
 If going back needs a meeting, you’ll wait too long before you do it. And decide *in advance* what would make you go back, because in the heat of the moment everyone hopes that it’ll get better by itself.`,
+        story(
+          'Launch=Version 8 goes live.|Watch=Complaints go over the limit you set.|Go back=One command, and version 7 is live again.|Find out=Now there’s time to look for the reason.',
+        ),
       ),
     ],
     [

@@ -21,6 +21,7 @@ import {
   teach,
   tiles,
   versus,
+  waffle,
 } from '../../read/model.ts'
 
 export const attention = [
@@ -277,6 +278,9 @@ But the shares are stuck near 0% and 100% from the start. Training works by nudg
         `In the famous formula it's just a small √d in a corner. Without it, wide models would be hard to train at all.
 
 You'll meet this pattern again. A design works on a small scale, gets wider, and something quietly grows with the width. Then somebody finds the right number to divide by, and the design works again.`,
+        story(
+          'Small=The design works.|Wider=Some number grows along with the width.|Trouble=Training stalls.|Divided=Divide by the right number, and it works again.',
+        ),
       ),
     ],
     [
@@ -567,6 +571,7 @@ You need four dot products for the scores, one division each, a softmax per row 
         `One head gives you one set of shares per word, so it has to make up its mind. If *it* needs the noun it refers to *and* the verb that follows, both have to fit in the same 100%.
 
 That feels cramped, and there's an easy cure. Use more heads.`,
+        waffle('The noun:55|The verb:45'),
       ),
     ],
     [

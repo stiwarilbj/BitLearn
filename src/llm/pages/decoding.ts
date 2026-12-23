@@ -210,6 +210,10 @@ Nothing about the model has changed. Temperature only divides the scores before 
         `You can't divide by zero, so a temperature of 0 is handled as a special case: always take the top word. This is called [[greedy decoding]].
 
 People often expect it to give exactly the same answer every time. It mostly does, though not always. Large systems split work differently from one run to the next, and tiny rounding differences can flip a near tie.`,
+        compare(
+          'Temperature 1=A lottery. Mostly *sunny*, sometimes something else.',
+          'Temperature 0=No lottery. The top word wins every time.',
+        ),
       ),
       page(
         'Which setting for which job?',
