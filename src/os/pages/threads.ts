@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import {
   choose,
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lengths,
@@ -68,9 +68,18 @@ The rule is simple: if it’s on the table, everyone can see it. If it’s in yo
           [0, 3],
           'One is on the table, one in the head',
         ),
-        guess(
-          'What’s in the list at the end?',
-          'Only 9=Both threads write into the same list.|Only 16=Both threads write into the same list.|*9 and 16, in either order=Yes. You can’t know who’s first.',
+        python(
+          `a_gets = 3
+b_gets = 4  # try 5
+
+shared = []  # one table for both
+for number in [a_gets, b_gets]:
+    shared.append(number * number)
+# In real life, B may be faster.
+print(shared, "or", list(reversed(shared)))`,
+          'Give B another number: `5`.',
+          'b_gets = 4 ~> b_gets = 5',
+          '25',
         ),
       ),
     ],
@@ -141,9 +150,17 @@ If you give another thread the address of one of your notes, it can read and cha
         `Every thread needs room for its stack. How many can you afford?
 
 There’s a second limit: more threads than cores can’t run at the same moment anyway.`,
-        guess(
-          '10,000 connections, one thread each with an 8 MB stack. Does that work?',
-          'No, that’s 80 GB=It’s 80 GB of *reserved* space. Only what’s touched needs real memory.|*Yes, but it isn’t cheap=Right. Most stacks stay nearly empty. But the switching and the records add up.|Yes, threads are free=They’re light, but not free.',
+        python(
+          `threads = 10_000
+stack_kb = 8192  # try 64
+touched_kb = 16
+
+# Reserved is only a promise. Touched needs real memory.
+print("reserved:", round(threads * stack_kb / 1024**2, 1), "GB")
+print("really used:", round(threads * touched_kb / 1024**2, 2), "GB")`,
+          'Use small ones: set `stack_kb` to `64`.',
+          'stack_kb = 8192 ~> stack_kb = 64',
+          'reserved: 0.6 GB',
         ),
       ),
     ],
@@ -190,9 +207,16 @@ With more steps, it explodes. That’s why you can’t test such bugs away. You 
         `When the result depends on who’s faster, it’s a [[race condition]]. The word fits: two threads are racing, and your data is at the finish line.
 
 Many languages don’t even tell you when it happens. There’s no error message, just a wrong number.`,
-        guess(
-          'When does such an error show up most often?',
-          'While you’re testing=There’s little going on then, and the threads rarely meet.|*Under heavy load=Yes. Many threads, many switches, many meetings.|On old computers=On the contrary. More cores mean more meetings.',
+        python(
+          `per_second = 10  # try 5000
+window = 0.00001  # both steps take ten microseconds
+
+# How often does somebody arrive inside that window?
+per_day = per_second * per_second * window * 86400
+print("about", round(per_day), "times a day")`,
+          'Make it busier: set `per_second` to `5000`.',
+          'per_second = 10 ~> per_second = 5000',
+          '21600000',
         ),
       ),
     ],
@@ -251,9 +275,23 @@ The mistake wasn’t at the end. It was made when B read an old value.`,
         `Two threads each count to 1,000, on the same number. Without a race, the result is 2,000. What’s the *worst* it can be?
 
 In practice, you’ll see values like 1,412 or 1,873, different each time. A result that changes from run to run is the best clue there is.`,
-        guess(
-          'What do you think?',
-          '1,000=That’s what many people guess. It gets worse.|*2=Really. If a thread holds on to an old value for a very long time, it can wipe out nearly everything.|0=At least the last write always leaves something behind.',
+        python(
+          `times = 3  # try 10, each of two threads adds this often
+
+counter = 0
+a = counter  # A reads 0 and falls asleep
+for _ in range(times - 1):
+    counter += 1  # B adds almost all of its own
+counter = a + 1  # A wakes up, and B's work is gone
+b = counter  # now B reads, and falls asleep
+for _ in range(times - 1):
+    counter += 1  # A does the rest
+counter = b + 1  # and B wipes that out, too
+print("should be", 2 * times, end=", ")
+print("is", counter)`,
+          'Let each add ten times: `10`.',
+          'times = 3 ~> times = 10',
+          'should be 20, is 2',
         ),
       ),
       page(
@@ -373,9 +411,17 @@ A join settles that too. Everything the worker wrote before its end is guarantee
         `You start four workers. Then you join them one after the other. The first takes 5 seconds, the others 2.
 
 The order in which you wait makes no difference. You need them all anyway.`,
-        guess(
-          'How long do you wait in total?',
-          '11 seconds=That would be so if they ran one after another.|*5 seconds=Right. While you’re waiting for the first, the others finish as well.|2 seconds=The slowest one decides, and it takes 5.',
+        python(
+          `workers = [3, 5, 1]  # seconds each one needs, try 2 for the 5
+
+done_at = 0
+for seconds in workers:
+    # They all started together, so only the slowest counts.
+    done_at = max(done_at, seconds)
+print("everything is there after", done_at, "s")`,
+          'Make the slowest one faster: `2` instead of 5.',
+          '[3, 5, 1] ~> [3, 2, 1]',
+          'after 3 s',
         ),
       ),
     ],

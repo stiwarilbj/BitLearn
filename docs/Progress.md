@@ -12,14 +12,14 @@ Where the project stands and what changed, updated with every change. For the de
 | Distributed Systems                  | 96      | 666   | 41%                 | 30%   | 29%      | 232             | 57                     |
 | DSA to Pass Interviews               | 88      | 640   | 42%                 | 31%   | 28%      | 262             | 45                     |
 | Large Language Models                | 128     | 933   | 43%                 | 30%   | 27%      | 233             | 121                    |
-| Operating Systems                    | 144     | 674   | 43%                 | 28%   | 30%      | 55              | 25                     |
+| Operating Systems                    | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
 | Computer Architecture                | 160     | 734   | 41%                 | 28%   | 30%      | 69              | 42                     |
 | CS Concepts for Technical Interviews | 112     | 518   | 42%                 | 28%   | 30%      | 66              | 28                     |
 | System Design Interviews             | 64      | 320   | 43%                 | 29%   | 29%      | 64              | 8                      |
 | AI Agents and Agentic Systems        | 64      | 320   | 43%                 | 29%   | 29%      | 32              | 32                     |
 | Databases & Management               | 80      | 400   | 43%                 | 29%   | 29%      | 80              | 10                     |
 
-All ten courses are complete: 1,024 lessons, 5,837 pages, 1,302 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All ten courses are complete: 1,024 lessons, 6,125 pages, 1,576 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 

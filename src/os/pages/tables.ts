@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lanes,
   lesson,
@@ -112,9 +112,17 @@ You pay for what you use, plus one page for the directory.`,
         `Look at the last setting once more: 1,025 in place of 1,024. If *everything* is in use, the levels even cost a little extra.
 
 It’s a bet on programs being mostly empty, and the bet has been won for decades.`,
-        guess(
-          'Is that a problem?',
-          'Yes, it’s a flaw=It’s a tenth of a percent, in a case that hardly ever occurs.|*No, that almost never happens=Right. No program uses its whole address space.|It can’t happen=It could, in principle.',
+        python(
+          `regions = 3  # in use, out of 512, try 512
+flat = 512  # tables without a list of contents
+
+mine = 1 + regions
+print("mine:", mine, " flat:", flat)
+# Real programs use a few regions, and leave the rest empty.
+print("more than flat" if mine > flat else "a lot smaller")`,
+          'Use every single region: `512`.',
+          'regions = 3 ~> regions = 512',
+          'more than flat',
         ),
       ),
       page(
@@ -247,9 +255,21 @@ It works because programs stay in one place for a while. If they jumped around a
         `The notebook says: *page 6 is in frame 8*. Then another process gets the core. Its page 6 is somewhere else entirely.
 
 Emptying it is safe, but then every switch starts with a blank notebook. So today, there’s usually a small number next to each entry that says whose it is.`,
-        guess(
-          'What must happen?',
-          'Nothing, the hardware notices=It only compares numbers. It would read someone else’s memory.|*Empty the notebook, or label the entries=Yes, one of the two. Otherwise the wall between processes would have a hole.|The process has to wait=It can go on, once the notebook is right.',
+        python(
+          `names = False  # try True
+notebook = {("A", 5): "frame 9"}  # written while A was running
+now = "B"
+
+for who, page in notebook:
+    # Without the name, B would take A's note for its own.
+    if page == 5 and (who == now or not names):
+        print("B uses", notebook[who, page], "- that's A's!")
+        break
+else:
+    print("no note for B, so look it up")`,
+          'Write a name on each note: set `names` to `True`.',
+          'names = False ~> names = True',
+          'look it up',
         ),
       ),
     ],
@@ -317,9 +337,16 @@ Databases and scientific programs gain up to a third in speed this way, without 
         `If large pages are so good, why don’t we use only those?
 
 That’s how it is with all sizes in this course: no value is right for everyone.`,
-        guess(
-          'What speaks against it?',
-          'They’re slower to read=An access takes just as long.|*A lot of space is wasted=Yes. If a program needs 5 KiB, it still gets 2 MiB. And the kernel has to find 2 MiB in one piece.|The hardware can’t do it=It has been able to for decades.',
+        python(
+          `page_kb = 2048  # try 4
+needs_kb = 10
+
+pages = (needs_kb + page_kb - 1) // page_kb  # rounded up
+# You always get whole pages, even for a tiny file.
+print(pages, "pages,", pages * page_kb - needs_kb, "KB wasted")`,
+          'Use small pages: `4`.',
+          'page_kb = 2048 ~> page_kb = 4',
+          '2 KB wasted',
         ),
       ),
     ],
@@ -398,9 +425,18 @@ It’s the same with the [[TLB]]. Each core has its own. If the kernel changes t
         `Imagine that the kernel takes frame 5 away from a program and gives it to another one, which stores its passwords there.
 
 It wouldn’t be a slow computer. It would be a security hole.`,
-        guess(
-          'Core 1 still has the old entry. What can happen?',
-          'It gets an error=The core doesn’t ask anyone. The notebook says frame 5, so it goes there.|*It reads someone else’s passwords=Yes. For the hardware, everything looks right.|It reads zeros=Only if nothing new was written yet.',
+        python(
+          `note = 5  # core 1 still remembers this frame, try None
+frames = {5: "someone's password", 8: "my text"}
+
+if note is not None:
+    # The hardware has no reason to doubt its own note.
+    print("reads:", frames[note])
+else:
+    print("asks the table, then reads:", frames[8])`,
+          'Cross out the old note: use `note = None`.',
+          'note = 5 ~> note = None',
+          'asks the table',
         ),
       ),
     ],
@@ -462,9 +498,15 @@ It’s all in one unit now: page table, permissions, faults, frames. Each piece 
         `A program uses 500 MB, that’s 128,000 pages. It forks, and the child immediately becomes another program.
 
 That’s why a shell can start a command in a millisecond, no matter how large the shell itself is.`,
-        guess(
-          'How many pages have to be copied?',
-          'All 128,000=That’s how it was in the 1970s.|*Only a handful=Yes. The child touches perhaps its stack and a few variables before exec throws everything away.|None at all=Nearly. A few writes happen between fork and exec.',
+        python(
+          `lazy = True  # try False
+pages, changed = 128_000, 6
+
+# exec throws the pages away a moment later.
+print("copied:", changed if lazy else pages)`,
+          'Copy everything right away: set `lazy` to `False`.',
+          'lazy = True ~> lazy = False',
+          'copied: 128000',
         ),
       ),
       page(

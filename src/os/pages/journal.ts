@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   lesson,
@@ -90,9 +90,19 @@ Changing a file means changing several places on the disk. If the power goes out
         `A disk writes one block completely or not at all. That’s usually guaranteed. But the map, the inode and the data are in *three* blocks.
 
 You could wait after each one to make sure of the order. But then every little write would take three trips.`,
-        guess(
-          'In which order do they reach the disk?',
-          'In the order in which the program wrote them=The kernel and the disk both rearrange them to save time.|*In any order=Yes. So after a crash, any combination is possible.|All at the same time=If only! Then we wouldn’t need this unit.',
+        python(
+          `in_order = False  # try True
+writes = ["text", "taken", "belongs"]
+
+if in_order:
+    # None, the first one, the first two, or all of them
+    states = len(writes) + 1
+else:
+    states = 2 ** len(writes)  # any mix of them
+print(states, "states after a crash")`,
+          'Force the order: set `in_order` to `True`.',
+          'in_order = False ~> in_order = True',
+          '4 states',
         ),
       ),
     ],
@@ -153,9 +163,16 @@ For the check, the files are right. It rebuilds the map from what it finds.`,
         `The check makes sure that everything fits together again. Does that mean your text is back?
 
 *Consistent* doesn’t mean *correct*. It only means: there’s no contradiction.`,
-        guess(
-          'A block belongs to a file but contains old garbage. Does the check notice?',
-          'Yes, it reads all the contents=It couldn’t know what should be in there.|*No, for the check everything’s fine=Yes. Map and inode agree. Nobody knows what you wanted to write.|Only for text files=For the file system, all files are just bytes.',
+        python(
+          `text = "%#x!"  # garbage from before, try "hello"
+belongs, taken = True, True
+
+# Only the notes are compared. Nobody looks at the text.
+print("check:", "all good" if belongs == taken else "problem")
+print("file:", text)`,
+          'Let the text arrive, too: set `text` to `"hello"`.',
+          'text = "%#x!" ~> text = "hello"',
+          'file: hello',
         ),
       ),
       page(
@@ -230,9 +247,16 @@ Only the bookkeeping goes into the journal by default, not your movie. It’s sm
         `Nearly every file system you’ll meet has something like this. NTFS on Windows, ext4 on Linux. Databases call it a *write-ahead log*.
 
 If you know the rule *first write down, then do*, you’ll recognize it everywhere.`,
-        guess(
-          'How long does it take to start after a power cut?',
-          'As long as a full check=That’s exactly what the journal saves you.|*A few seconds=Yes. Only the journal has to be read, no matter how large the disk is.|It depends on the number of files=The files don’t play a role anymore.',
+        python(
+          `diary_mb = 128  # try 0
+disk_gb = 1000
+
+# Read only the diary, or check the whole disk
+look_at = diary_mb if diary_mb else disk_gb * 1000
+print("ready after", look_at / 200, "s")`,
+          'Go without a diary: set `diary_mb` to `0`.',
+          'diary_mb = 128 ~> diary_mb = 0',
+          '5000.0 s',
         ),
       ),
     ],
@@ -281,9 +305,18 @@ This is called [[replay]]. It’s surprisingly simple, because the difficult dec
         `Somebody saved a file, and the change wasn’t recorded in time. It’s lost.
 
 That’s an honest deal. *All or nothing* is worth more than *a bit of everything*.`,
-        guess(
-          'Is that a mistake in the system?',
-          'Yes, nothing may get lost=Nobody had promised it yet. No “saved for good” had been reported.|*No, the promise hadn’t been given=Yes. If the program had called fsync, it would have waited for the mark.|It can be restored=Half of a plan isn’t a plan.',
+        python(
+          `answered = False  # did the program hear "saved"? try True
+in_diary = False
+
+if answered and not in_diary:
+    # That's why the answer only comes after "done".
+    print("broken promise")
+else:
+    print("fine, nobody was told it was saved")`,
+          'Let the program hear back: set `answered` to `True`.',
+          'answered = False ~> answered = True',
+          'broken promise',
         ),
       ),
       page(
@@ -345,9 +378,20 @@ Nobody has to remember how far they got. *Start again from the beginning* is alw
         `A website sends an order, and the answer gets lost. The browser sends it again. Did you just buy two washing machines?
 
 In the course on distributed systems, this is one of the main characters. A good idea is at home in many places.`,
-        guess(
-          'How can the store protect itself?',
-          'By forbidding repeated orders=Perhaps you really want two.|*Each order gets a number=Yes. If the same number comes a second time, it’s recognized and not carried out again.|By answering faster=Answers can always get lost.',
+        python(
+          `check = False  # try True
+clicks = ["order 7", "order 7"]  # you clicked twice
+
+known, sent = set(), 0
+for order in clicks:
+    if check and order in known:
+        continue  # had that one already
+    known.add(order)
+    sent += 1
+print("shoes sent:", sent)`,
+          'Give the order a number: set `check` to `True`.',
+          'check = False ~> check = True',
+          'shoes sent: 1',
         ),
       ),
     ],
@@ -398,9 +442,18 @@ Whoever opens the file gets either the old one or the new one. Never half of eac
         `Now the power cut comes into play. The disk likes to rearrange things. What if it stores the rename *before* the new content?
 
 This isn’t a made-up story. Around 2009, many people lost their settings like this after a crash.`,
-        guess(
-          'What would you find after the crash?',
-          'The old file=The name already leads to the new one.|*An empty file=Yes. The name leads to the new version, and its content never made it.|Both files=The old name is taken. It leads to the new one.',
+        python(
+          `text_first = False  # try True
+
+on_disk = ["new name"]  # small, so it arrives early
+if text_first:
+    on_disk = ["the text"] + on_disk
+# The crash comes before the rest arrives.
+print("you find:", "the new text" if "the text" in on_disk
+      else "an empty file")`,
+          'Save the text first: set `text_first` to `True`.',
+          'text_first = False ~> text_first = True',
+          'the new text',
         ),
       ),
       page(
@@ -458,9 +511,17 @@ There’s not a single position in which you’re left with a mixture.`,
         `The journal has limited space. At some point, old entries have to go. When’s the right time?
 
 Remember the main rule of this unit: at every moment, there has to be at least one complete version.`,
-        guess(
-          'What do you think?',
-          'Right after the commit=If the power fails during the copying, you’ll need it.|After the copying has started=Then half of it could be lost.|*When all the originals are safely on the disk=Yes. Only then is the plan superfluous.',
+        python(
+          `planned = {"A", "B"}
+safe = {"A"}  # really on the disk, try {"A", "B"}
+
+# As long as one is missing, the plan is all you have.
+missing = planned - safe
+print("you can throw it away" if not missing
+      else "keep it, still missing: " + ", ".join(missing))`,
+          'Wait until both are there: use `{"A", "B"}`.',
+          'safe = {"A"} ~> safe = {"A", "B"}',
+          'you can throw it away',
         ),
       ),
       page(

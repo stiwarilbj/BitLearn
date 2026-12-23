@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
   choose,
   compare,
   dial,
-  guess,
   labels,
   lesson,
   lines,
@@ -50,9 +50,17 @@ Nobody did anything wrong. Holes appear all by themselves, like in a parking lot
         `Look at the last step once more. A and B were neighbors. So there’s one gap of *four* now, not two gaps of two.
 
 What happens to neighbors isn’t a detail. It gets its own lesson soon.`,
-        guess(
-          'Would a block of four fit there?',
-          'No, those are two gaps=For a careless allocator, yes. It would remember two gaps of two.|*Yes, if the gaps are merged=Exactly. Somebody has to notice that they’re next to each other.|No, C is in the way=C is behind the gap, not in it.',
+        python(
+          `merge = False  # try True
+gaps = [2, 2]  # side by side, with nothing between them
+
+if merge:
+    gaps = [sum(gaps)]
+# Two notes saying "2 free" don't add up by themselves.
+print("a block of 4:", "yes" if max(gaps) >= 4 else "no")`,
+          'Merge the gaps: set `merge` to `True`.',
+          'merge = False ~> merge = True',
+          'a block of 4: yes',
         ),
       ),
       page(
@@ -118,9 +126,20 @@ Here, the tightest hole wins, because the large ones stay whole. Don't conclude 
         `With a name like *best fit*, you’d expect it to be the best. It’s been tested with many programs.
 
 Never judge a method by its name.`,
-        guess(
-          'What did they find?',
-          'Best fit is clearly ahead=It leaves behind many tiny scraps that nobody can use.|Worst fit is clearly ahead=It breaks up all the large holes. In most tests, it comes last.|*First fit does about as well, and it’s faster=Yes. It doesn’t have to look at all the holes.',
+        python(
+          `rule = "first"  # try "best"
+gaps = [n % 9 + 1 for n in range(1000)]
+needs = 6
+
+looks = 0
+for gap in gaps:
+    looks += 1
+    if rule == "first" and gap >= needs:
+        break  # good enough
+print("looked at", looks, "gaps")`,
+          'Look at every gap: set `rule` to `"best"`.',
+          'rule = "first" ~> rule = "best"',
+          'looked at 1000',
         ),
       ),
       page(
@@ -228,9 +247,17 @@ What's left over are blocks in neat sizes, ready for the next request. The price
         `When a block is returned, the allocator checks: is its buddy free, too? If so, both become one again. And perhaps the next larger pair as well.
 
 That’s the reward for the rigid sizes: no searching, no lists of neighbors.`,
-        guess(
-          'How does it find the buddy?',
-          'By searching a list=It doesn’t have to. That’s the beauty of it.|*By flipping one bit in the address=Yes. The buddy of the block of 4 at 8 is at 12. In binary: 1000 and 1100.|Each block remembers its buddy=The address already says it.',
+        python(
+          `start = 8  # try 12
+size = 4
+
+# Flip the one bit that stands for the size.
+buddy = start ^ size
+print("start: ", bin(start))
+print("buddy starts at", buddy, bin(buddy))`,
+          'Look for the buddy of `12`.',
+          'start = 8 ~> start = 12',
+          'buddy starts at 8',
         ),
       ),
       page(
@@ -405,9 +432,17 @@ If you want to know whether a program is eating up your computer, look at the se
         `Airlines sell more tickets than there are seats, because somebody always stays home. The kernel does the same with memory. It’s called [[overcommit]].
 
 Without this, a large program couldn’t even fork: for a moment, twice the memory would be promised.`,
-        guess(
-          'What if everyone shows up after all?',
-          'The computer simply gets more memory=If only.|The program gets an error when it asks=It asked long ago and was told yes. Now it’s just writing.|*The kernel has to end a program=Yes. On Linux, the “OOM killer” does it. It chooses one that brings back a lot of memory.',
+        python(
+          `used = 30  # percent of its promise that each one uses, try 100
+have, promised = 16, [8, 8, 8]  # GB
+
+needed = sum(promised) * used / 100
+print("needed:", needed, "of", have)
+# It only works as long as they don't all come at once.
+print("fine" if needed <= have else "one has to go")`,
+          'Let everyone show up: set `used` to `100` percent.',
+          'used = 30 ~> used = 100',
+          'one has to go',
         ),
       ),
       page(
@@ -473,9 +508,19 @@ So modern allocators give each thread its own small supply. Only when it’s emp
         `In Python, Java or JavaScript, you never ask for memory yourself, and you never give it back.
 
 Now you know what’s going on underneath. If a program is slow because it creates millions of tiny objects, you know where the time goes.`,
-        guess(
-          'Who takes care of it there?',
-          'Nobody, memory is large enough=Even the largest memory is full at some point.|*The runtime of the language=Yes. It has its own allocator and looks for objects that nobody can reach anymore.|The kernel cleans up=Only when the program ends. Then everything goes at once.',
+        python(
+          `import gc
+
+box = {"text": "a long letter"}
+second = box  # another name for the same thing
+box = None
+second = None
+
+# Python cleans up what has no name left.
+print("cleaned up" if second is None else "still needed: " + str(second))`,
+          'Keep a second name for it: remove `second = None`.',
+          'second = None ~>',
+          'still needed',
         ),
       ),
     ],

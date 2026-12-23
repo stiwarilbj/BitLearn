@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import {
   branch,
   choose,
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -66,9 +66,16 @@ Notice how B overwrites a 1 with a 1. That changes nothing, so B may do it as of
         `Three threads are waiting at the door. Who’s next?
 
 There are fairer locks, in which everyone pulls a number like at the bakery. They cost a little more.`,
-        guess(
-          'What do you think?',
-          'The one who’s been waiting longest=This simple lock doesn’t keep a list.|*Whoever happens to ask first=Yes. An unlucky thread can wait for a long time.|The one with the lowest number=Numbers don’t matter here.',
+        python(
+          `asks = {"A": 1, "B": 1}  # tries per moment, try 10 for A
+
+# There's no line. Whoever asks right after the release wins.
+total = sum(asks.values())
+for name in asks:
+    print(name, round(100 * asks[name] / total), "% of the wins")`,
+          'Let A ask more often: set its speed to `10`.',
+          '"A": 1 ~> "A": 10',
+          'A 91',
         ),
       ),
     ],
@@ -120,9 +127,18 @@ So the whole group always moves forward, even if a single thread is unlucky. Exp
         `You read an A. Then someone changes it to B and back to A. Your attempt succeeds, as it’s still an A. Is everything all right?
 
 The usual cure is a version number next to the value. It only ever goes up.`,
-        guess(
-          'Is that a problem?',
-          'Never, A is A=For a counter, that’s true. For an address, it isn’t.|*Sometimes=Yes. If A was the address of something that has been thrown away and replaced, you’re now holding the wrong thing.|Always=For simple numbers, it usually does no harm.',
+        python(
+          `count = False  # try True
+history = ["A", "B", "A"]  # changed, and changed back
+
+seen = (history[0], 0)
+now = (history[-1], len(history) - 1)
+# The letter is the same. The number of changes isn't.
+same = seen == now if count else seen[0] == now[0]
+print("looks untouched" if same else "noticed, it was changed twice")`,
+          'Count the changes as well: set `count` to `True`.',
+          'count = False ~> count = True',
+          'noticed',
         ),
       ),
     ],
@@ -169,9 +185,19 @@ If the lock is free again after 0.1 microseconds, the trip was fifty times longe
         `The annoying part: you can’t see how long it’s going to take. So how do you decide?
 
 This is how most modern locks work. In the best case, you save the trip. In the worst case, you’ve paid double, but never more.`,
-        guess(
-          'What would be a good compromise?',
-          'Always sleep=Then the short waits, which are the most common, get expensive.|*Spin briefly, then sleep=Yes. If it wasn’t a short wait, it’ll probably be a long one.|Always spin=If the one inside is waiting for a disk, you’ll burn millions of instructions.',
+        python(
+          `wait = 4  # try 900
+sleep_cost = 5
+
+best = min(wait, sleep_cost)  # if you knew it beforehand
+# Stand for as long as a nap costs, and only then lie down.
+mine = wait if wait <= sleep_cost else 2 * sleep_cost
+print("best", best, "mine", mine)
+if mine > best:
+    print("never more than twice as bad")`,
+          'Let it take very long: `900`.',
+          'wait = 4 ~> wait = 900',
+          'never more than twice',
         ),
       ),
       page(
@@ -277,9 +303,15 @@ That’s why it says \`while\` and not \`if\` in the program. It’s a single wo
           [1],
           'Look again after every wake-up',
         ),
-        guess(
-          'Why could the shelf be empty again?',
-          'The baker lied=The baker was honest. There was bread.|*Someone was there before you=Yes. Between the call and your turn, another guest took it.|You slept too long=You can’t choose that. The scheduler decides when you’re up.',
+        python(
+          `wake = 3  # sleepers who hear the bell, try 1
+loaves = 1
+
+# Everyone who wakes up runs to the shelf.
+print("empty-handed:", max(0, wake - loaves))`,
+          'Wake up only one: set `wake` to `1`.',
+          'wake = 3 ~> wake = 1',
+          'empty-handed: 0',
         ),
       ),
       page(
@@ -354,9 +386,19 @@ But it doesn’t cure a kitchen that’s *always* too slow. Then every counter w
         `A full counter isn’t an accident. It’s a message: *slow down, please*.
 
 Without a limit, the plates would pile up to the ceiling. In a computer, this means that the memory fills up until something crashes.`,
-        guess(
-          'A program collects messages in a list without a limit. What’s the danger?',
-          'It becomes slow at once=For a long time, you notice nothing at all.|*It works until the memory is full=Yes. That usually happens at night, when nobody’s looking.|Messages are lost=Not at first. They’re all in there. That’s the problem.',
+        python(
+          `limit = None  # try 100
+in_memory = 0
+
+for second in range(3600):
+    in_memory += 5  # new messages
+    in_memory -= 3  # messages dealt with
+    if limit and in_memory > limit:
+        in_memory = limit  # the sender has to wait
+print("in memory:", in_memory)`,
+          'Set a limit: `limit = 100`.',
+          'limit = None ~> limit = 100',
+          'in memory: 100',
         ),
       ),
     ],
@@ -400,9 +442,21 @@ There’s only one combination that’s allowed. But it’s by far the most comm
         `Visitors keep coming. Whenever one leaves, two more have come in. The painter is standing outside with the brush. When’s their turn?
 
 The other way around, a constant stream of writers could lock out the readers. A good lock lets both sides have a turn.`,
-        guess(
-          'What’s a fair rule?',
-          'Visitors always first=Then the painter waits until the museum closes. That’s starvation.|*Once a painter is waiting, no new visitors=Yes. Those inside finish looking, then the painter goes in.|Painter always first=Then nobody sees the painting if there are many painters.',
+        python(
+          `painter_next = False  # try True
+stay = 5  # minutes each visitor stays, one comes every minute
+
+minute = 0
+visitors = [stay]
+while visitors and minute < 60:
+    minute += 1
+    visitors = [v - 1 for v in visitors if v > 1]
+    if not painter_next:
+        visitors.append(stay)
+print("gets in after", minute if not visitors else "more than an hour")`,
+          'Close the door for new visitors: set `painter_next` to `True`.',
+          'painter_next = False ~> painter_next = True',
+          'gets in after 5',
         ),
       ),
       page(

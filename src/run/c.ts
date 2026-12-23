@@ -550,7 +550,14 @@ export function compile(src: string): string {
     }
   }
   const line = () => `L=${list[at].line};`
+  // A static variable lives with the global ones and gets its first value only once.
+  const kept = (t: Type) => {
+    data = round(data, align(t))
+    data += t.size
+    return String(data - t.size)
+  }
   function variables(): string {
+    const lasts = is('static') || (is('const') && list[at + 1].s === 'static')
     const b = base(),
       out: string[] = []
     if (is(';')) {
@@ -562,9 +569,9 @@ export function compile(src: string): string {
       if (scopes.at(-1)!.has(n)) wrong(`“${n}” exists already`)
       const set = take('=')
       if (set) t = measure(t)
-      const a = local(t)
+      const a = lasts ? kept(t) : local(t)
       scopes.at(-1)!.set(n, { t, a })
-      if (set) out.push(initial(t, a))
+      if (set) (lasts ? start : out).push(initial(t, a))
     } while (take(','))
     need(';')
     return out.join(';') + ';'
@@ -714,9 +721,7 @@ export function compile(src: string): string {
       }
       const set = take('=')
       if (set) t = measure(t)
-      data = round(data, align(t))
-      const a = String(data)
-      data += t.size
+      const a = kept(t)
       scopes[0].set(n, { t, a })
       if (set) start.push(initial(t, a))
       if (!take(',')) break

@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   balance,
   choose,
   dial,
-  guess,
   labels,
   lesson,
   lines,
@@ -168,9 +168,19 @@ Swap two neighbors of which the longer one stands in front. The average always g
         `It’s provably the best. So why doesn’t your computer do it?
 
 Often the past is a decent guide. If a program has only needed short moments so far, it’ll probably stay that way.`,
-        guess(
-          'What’s missing in practice?',
-          'The sorting takes too long=Sorting a few dozen jobs is nothing.|*Nobody knows how long a job will take=Exactly. A program doesn’t announce when it’ll be done. You have to guess.|It wastes processor time=It wastes none. The core is always busy.',
+        python(
+          `jobs = {  # (what we guessed, how long it really takes)
+    "report": (3, 3),  # try (3, 20)
+    "mail": (5, 5),
+}
+time = 0
+# We can only sort by the guess.
+for name in sorted(jobs, key=lambda n: jobs[n][0]):
+    print("wait for", name + ":", time)
+    time += jobs[name][1]`,
+          'Let the guess be wrong: change its real length to `20`.',
+          '"report": (3, 3) ~> "report": (3, 20)',
+          'wait for mail: 20',
         ),
       ),
       page(
@@ -257,9 +267,21 @@ That’s why real systems don’t interrupt for tiny differences. A task gets a 
         `You’ve now seen three rules that prefer short jobs. They share one weakness.
 
 In the next lessons, we’ll look for a rule that forgets nobody.`,
-        guess(
-          'Short jobs keep arriving. What happens to a long one?',
-          'It slowly moves up=In this rule, waiting doesn’t count.|*It may wait forever=Yes. There’s always somebody with less left to do.|It gets the second core=Perhaps, if there is one. But the rule doesn’t promise it.',
+        python(
+          `every = 2  # a short job arrives every 2 ticks, try 99
+long_left, short_left = 5, 0
+
+for t in range(40):
+    if t % every == 0:
+        short_left += 2
+    if short_left:
+        short_left -= 1  # short ones always go first
+    elif long_left:
+        long_left -= 1
+print("the long job", "finished" if not long_left else "is still waiting")`,
+          'Stop the short ones from coming: set `every` to `99`.',
+          'every = 2 ~> every = 99',
+          'the long job finished',
         ),
       ),
     ],
@@ -376,9 +398,20 @@ With levels, A and B sink, and C stays at the top because it always finishes wit
         `Suppose the rule were: *whoever uses the full slice drops*. A clever programmer stops at 99% of the slice, does something tiny, and stays at the top forever.
 
 Rules for schedulers are like rules for people. Whatever you reward, you’ll get.`,
-        guess(
-          'How do you close the gap?',
-          'Forbid breaks=Breaks are useful. Everybody who waits for a key takes one.|*Add up all the time used at a level=Yes. Three times 33% is a full slice, too.|Make the slices secret=Somebody would measure them.',
+        python(
+          `add_up = False  # try True
+allowance, used = 10, 0
+
+for turn in range(5):
+    ran = 9  # stops just before the limit, every time
+    used = used + ran if add_up else ran
+
+# Counting only the last turn is easy to trick.
+print("used:", used, "of", allowance)
+print("level:", "low" if used >= allowance else "still at the top")`,
+          'Add up the time: set `add_up` to `True`.',
+          'add_up = False ~> add_up = True',
+          'level: low',
         ),
       ),
       page(

@@ -1,10 +1,10 @@
+import { python, c } from '../../run/model.ts'
 import {
   choose,
   code,
   compare,
   dial,
   formula,
-  guess,
   labels,
   lesson,
   links,
@@ -68,9 +68,17 @@ It’s one of the best ideas in the history of computing: a small detour that so
         `You start the same program twice. Both print the address of a variable. You see the same number twice. Then one of them changes the variable.
 
 In the early days, without translation, every program had to know in advance where in memory it would be. Two programs at the same place? You had to choose one.`,
-        guess(
-          'What does the other one see?',
-          'The new value, it’s the same address=The same number, but in a different hotel.|*Its own old value=Right. The two addresses lead to different places.|An error=Everything here is perfectly legal.',
+        python(
+          `private = True  # try False
+first = {"number": 5}
+# Each program gets a memory of its own.
+second = dict(first) if private else first
+
+first["number"] = 99  # one of them changes it
+print("the other one sees", second["number"])`,
+          'Turn off the private memory: set `private` to `False`.',
+          'private = True ~> private = False',
+          'the other one sees 99',
         ),
       ),
     ],
@@ -118,9 +126,25 @@ Such errors have a name of their own: *off by one*. You’ll make some, too. Eve
           [0],
           'The last round touches seat 50',
         ),
-        guess(
-          'What happens here, if nobody checks?',
-          'Nothing, seat 50 is empty=There is no seat 50. Something else is stored there.|*Someone else’s data is overwritten=Yes. And you’ll notice it much later, somewhere else entirely.|The program stops=Only if something checks: the language or the hardware.',
+        c(
+          `#include <stdio.h>
+
+struct { char name[4]; int pin; } m = {"", 4711};
+
+int main() {
+  int check = 0; // try 1
+  char *typed = "abcdef"; // longer than the name may be
+  char *to = m.name;
+
+  for (int i = 0; typed[i]; i++) {
+    if (check && i >= 3) break;
+    to[i] = typed[i]; // without a check, it writes on and on
+  }
+  printf("pin: %d\\n", m.pin);
+}`,
+          'Check the length first: set `check` to `1`.',
+          'int check = 0; ~> int check = 1;',
+          'pin: 4711',
         ),
       ),
       page(
@@ -167,9 +191,18 @@ It protects a program from itself as well. If you overwrite your own code by acc
         table(
           'Area,Read,Write,Run/Code,yes,no,yes/Constants,yes,no,no/Heap,yes,yes,no/Stack,yes,yes,no',
         ),
-        guess(
-          'A bug writes the number 7 into the code area. What happens?',
-          'The program gets a new instruction=That’s exactly what the rule prevents.|*The hardware refuses, and the program ends=Yes. You’ll see “segmentation fault” or something like it.|Nothing at all=The hardware checks every access.',
+        python(
+          `area = "code"  # try "data"
+allowed = {"code": "read, run", "data": "read, write"}
+
+# The hardware looks at the rule before every access.
+if "write" in allowed[area]:
+    print("fine, 7 is written")
+else:
+    print("refused, the program ends here")`,
+          'Write into the area for data: use `"data"`.',
+          'area = "code" ~> area = "data"',
+          'fine',
         ),
       ),
       page(
@@ -289,9 +322,18 @@ Perhaps the page is on the disk, and the kernel gets it. Perhaps it was only pro
         `The table is in ordinary memory. Could a program simply change its own entries and point them at somebody else’s frames?
 
 The kernel fills in the table, and the hardware reads it. The program stands in the middle and can’t touch it.`,
-        guess(
-          'What do you think?',
-          'Yes, but it isn’t allowed to=It’s not a matter of manners. It’s technically impossible.|*No, its own table isn’t in its reach=Right. No page of the program leads to the table. Only the kernel can write there.|Yes, that’s how programs share memory=They do share it, but the kernel has to set it up.',
+        python(
+          `reach = 4  # pages the program can get to, try 9
+table_is_on_page = 8
+
+# If it could write here, no wall would be left.
+if table_is_on_page < reach:
+    print("now it can read everything")
+else:
+    print("its own table is out of reach")`,
+          'Hang the table into the program’s reach: use `reach = 9`.',
+          'reach = 4 ~> reach = 9',
+          'now it can read everything',
         ),
       ),
     ],
@@ -383,9 +425,20 @@ Nothing was sent, nothing was copied. That’s why it’s the fastest way to exc
         `A leaves a note for B in the shared memory: *the picture is at address 3,200*. B goes there and finds something completely different.
 
 In shared memory, give directions from the beginning of the room, not from the street.`,
-        guess(
-          'What went wrong?',
-          'The picture was deleted=It’s still where it was.|*3,200 is an address in A’s numbering=Yes. In B’s, the shared page starts somewhere else. Better: “200 bytes from the start”.|B isn’t allowed to read=It’s in the shared frame, so it is.',
+        python(
+          `send = "address"  # try "distance"
+start = {"A": 3000, "B": 8000}  # same room, different doors
+room = {200: "photo"}  # 200 steps from the door
+
+if send == "address":
+    message = start["A"] + 200
+    distance = message - start["B"]  # B counts from its own door
+else:
+    distance = 200  # means the same for both
+print("found:", room.get(distance, "nothing"))`,
+          'Send the distance instead: set `send` to `"distance"`.',
+          'send = "address" ~> send = "distance"',
+          'found: photo',
         ),
       ),
       page(
@@ -436,9 +489,16 @@ The first case happens billions of times per second. The second one is rare and 
           '0>0|1>1|2>2',
           'The table says|What happens',
         ),
-        guess(
-          'Which ending takes the longest for the program, if it survives?',
-          'Valid=That’s the fast way, with no kernel involved.|*On disk=Yes. In the time that takes, the core could run hundreds of thousands of instructions.|None=The program doesn’t survive that.',
+        python(
+          `where = "disk"  # try "memory"
+takes = {"memory": 0.1, "disk": 100}  # microseconds
+
+chart(takes, "How long the program waits")
+# The disk is about a thousand times slower.
+print("this time:", takes[where])`,
+          'Put the page into memory: `"memory"`.',
+          'where = "disk" ~> where = "memory"',
+          '0.1',
         ),
       ),
     ],

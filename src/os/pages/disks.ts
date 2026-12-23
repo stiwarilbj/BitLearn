@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   choose,
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lesson,
   links,
@@ -157,9 +157,19 @@ An elevator keeps going in one direction as long as somebody wants to get on or 
         `With *always the closest*, you could wait forever. And with the elevator?
 
 There’s an even fairer version. It only serves people on the way up, then rushes down empty and starts again. Then nobody in the middle has an advantage.`,
-        guess(
-          'What’s the worst case?',
-          'Forever, here as well=It comes by every floor, whatever happens.|*Nearly one full round=Yes. If it has just passed you, it has to go to the end and come back.|At most half a round=If you’re at the bottom and it’s just left for the top, it takes longer.',
+        python(
+          `one_way = False  # try True
+tracks = 100
+
+# How long until the arm comes past the same spot again?
+for name, spot in (("first", 0), ("last", 99)):
+    round_trip = 2 * tracks
+    # At the edge, it's either right back or a full round.
+    print(name, tracks if one_way else round_trip, end=", ")
+print("tracks at most")`,
+          'Only pick up on the way up: set `one_way` to `True`.',
+          'one_way = False ~> one_way = True',
+          'first 100, last 100',
         ),
       ),
       page(
@@ -209,9 +219,15 @@ Your file system has no idea. It says *block 5* and always gets the latest versi
         `A table that translates a logical number into a real place, and nobody outside notices when something moves.
 
 A good idea never stays in one place. When you see a problem of this kind, ask: would a table in between help?`,
-        guess(
-          'What does it remind you of?',
-          'The scheduler=That one chooses who runs next.|*The page table=Yes. Page to frame, block to flash page. It’s the same trick.|A pipe=A pipe connects, but it doesn’t translate.',
+        python(
+          `table = {0: 2, 1: 4}  # try 6 for page 1
+
+for page in table:
+    # One name outside, any place inside
+    print("page", page, "->", table[page])`,
+          'Move page 1 to `6`.',
+          '1: 4} ~> 1: 6}',
+          'page 1 -> 6',
         ),
       ),
       page(
@@ -289,9 +305,16 @@ If a disk is nearly full, there are only bad candidates left. That’s why it ge
         `You delete a file of 10 GB. The file system crosses out its entry. But the SSD knows nothing about it. For the disk, that’s still valuable data, and it’ll be copied faithfully again and again.
 
 It’s a small message, and it keeps your disk fast.`,
-        guess(
-          'How does it find out?',
-          'It notices by itself=It only sees blocks. It doesn’t know what a file is.|*The system sends it a message=Yes, called TRIM: “these blocks aren’t needed anymore”.|When the disk is full=By then, it’s already become slow.',
+        python(
+          `tell = False  # try True
+pages = ["mine", "mine", "deleted", "deleted", "deleted"]
+
+# The drive doesn't know what a file is. It only sees pages.
+copies = [p for p in pages if p == "mine" or not tell]
+print("the drive copies", len(copies), "pages")`,
+          'Tell the drive: set `tell` to `True`.',
+          'tell = False ~> tell = True',
+          'copies 2',
         ),
       ),
     ],
@@ -394,9 +417,16 @@ With stripes, you need *all* the disks to survive. Each additional one increases
         `With four disks, you can combine the two ideas: two mirrors, with stripes across them. It’s fast, and one disk may fail.
 
 Of the four disks, you only get two in terms of space. Safety isn’t free.`,
-        guess(
-          'Two disks fail. Is the data gone?',
-          'Always=If they’re from different pairs, each pair still has one copy.|*Only if they’re from the same pair=Yes. Then both copies are gone.|Never=If the two are twins, half of the data is lost.',
+        python(
+          `broken = [0, 2]  # try [0, 1]
+pairs = [(0, 1), (2, 3)]
+
+# It's only bad if a whole pair is gone.
+gone = [p for p in pairs if p[0] in broken and p[1] in broken]
+print("lost" if gone else "everything's still there")`,
+          'Let the partner break: `broken = [0, 1]`.',
+          'broken = [0, 2] ~> broken = [0, 1]',
+          'lost',
         ),
       ),
       page(
@@ -455,9 +485,18 @@ It takes hours, since *all* the disks have to be read completely. During that ti
         `If you change one bit, the parity has to change with it. For that, you need to know the old value and the old parity.
 
 This is why such arrays are good at reading and slow at small writes.`,
-        guess(
-          'How many disk accesses does a small write take?',
-          '1=Then the parity would be wrong.|2=You have to read before you can write.|*4=Yes. Read the old data and the old parity, then write both anew.',
+        python(
+          `blocks = 1  # changed blocks in a row of 3, try 3
+
+if blocks == 3:
+    trips = 3 + 1  # all of them new, plus the parity
+else:
+    # Read the old block and old parity, then write both.
+    trips = blocks * 2 + 2
+print("trips:", trips, "for", blocks)`,
+          'Write a full row: set `blocks` to `3`.',
+          'blocks = 1 ~> blocks = 3',
+          'trips: 4 for 3',
         ),
       ),
     ],

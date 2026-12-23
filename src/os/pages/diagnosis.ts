@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
   choose,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -61,9 +61,15 @@ You know these states from the second unit. Back then they were theory. Now they
         `The editor has been waiting for 45 ms. So who had the core all this time? Perhaps a backup that’s just running, or a browser tab with an endless loop.
 
 That’s how what you’ve learned about scheduling becomes useful in everyday life.`,
-        guess(
-          'You’ve found the backup. What’s the best solution?',
-          'Buy a faster computer=The backup would be done sooner, but it would still get in the way.|*Give the backup a lower weight=Yes. It runs when nobody else wants to, and the editor goes first.|Stop doing backups=Please don’t.',
+        python(
+          `backup = 9  # its weight, try 1
+editor = 1
+
+# The backup still gets done, only a bit later.
+print("editor gets", round(100 * editor / (editor + backup)), "%")`,
+          'Give the backup less weight: `1`.',
+          'backup = 9 ~> backup = 1',
+          'editor gets 50 %',
         ),
       ),
     ],
@@ -115,9 +121,17 @@ This is [[contention]]. They all want the same lock, and the more there are, the
         `You can’t look at every line of code. But you can ask a hundred times: *what are you all doing at the moment?* If in eighty of a hundred answers a thread is at the same line, you’ve found your suspect.
 
 It’s called *sampling*. A profiler does nothing else, only a thousand times per second.`,
-        guess(
-          '80 out of 100 samples show “waiting for lock L”. What do you do?',
-          'Remove lock L=It was probably there for a reason.|*Hold it for less time, or need it less often=Yes. Look at what’s between lock and unlock, and take out what doesn’t belong there.|Add more threads=Then even more of them would be waiting.',
+        python(
+          `from collections import Counter
+
+# Ten times, we looked at what it was doing. Try "read file".
+samples = ["wait for L"] * 8 + ["work"] * 2
+
+name, times = Counter(samples).most_common(1)[0]
+print("most of the time:", name, "-", times * 10, "%")`,
+          'Take samples of another program: use `"read file"`.',
+          '["wait for L"] * 8 + ["work"] * 2 ~> ["read file"] * 8 + ["work"] * 2',
+          'most of the time: read file',
         ),
       ),
     ],
@@ -217,9 +231,19 @@ You’ve met them in the unit on memory: *promised* and *resident*. Whoever conf
         `In languages like C, a [[memory leak]] is easy: somebody asks for memory and never returns it. But it happens in Python and Java, too, where everything is cleaned up automatically.
 
 The computer can’t know that you no longer *need* something. It only sees that you can still *reach* it.`,
-        guess(
-          'How can that be?',
-          'The cleanup is broken=It’s doing exactly what it should.|*Something’s still in a list=Yes. A list of all the visitors since the start, for example. As long as it’s in there, it counts as needed.|It can’t happen there=Unfortunately, it does, all the time.',
+        python(
+          `visitors = []
+
+for n in range(1000):
+    page = {"number": n}
+    visitors.append(page)  # just for a moment ...
+    # visitors.pop()
+
+# Python only cleans up what nobody can reach anymore.
+print("still in memory:", len(visitors))`,
+          'Take it off the list: remove the `#` in front of `visitors.pop()`.',
+          '# visitors.pop() ~> visitors.pop()',
+          'still in memory: 0',
         ),
       ),
       page(
@@ -256,9 +280,15 @@ A reader on a [[pipe]] is in this situation. There’s no beep. So somewhere, so
 
 Anyone in this picture can be the culprit, even somebody who has never used the pipe.`,
         branch('Supervisor{Worker;Helper}'),
-        guess(
-          'The worker has exited. Who can still have a writing end?',
-          'Only the worker=Its end was closed when it exited.|Nobody=Then the reader would have been told that it’s over.|*The supervisor and the helper=Yes. Both inherited a copy, and probably neither of them knows.',
+        python(
+          `alive = ["supervisor", "helper"]  # try it without the helper
+workers = ["worker 1", "worker 2"]
+
+# The dead are out of the question. Look at the living.
+print("to check:", [p for p in alive if p not in workers])`,
+          'End the helper as well: remove `"helper"`.',
+          'alive = ["supervisor", "helper"] ~> alive = ["supervisor"]',
+          "to check: ['supervisor']",
         ),
       ),
     ],
@@ -328,9 +358,16 @@ You don’t have to be an expert for this. Curiosity is enough, and so is the co
         `A test reads a file of 100 MB, a thousand times, and measures 10 GB per second. The computer has 32 GB of memory.
 
 A test has to be large enough that the thing you’re interested in really gets something to do.`,
-        guess(
-          'What did it measure?',
-          'The disk=It was needed exactly once, the first time.|*The memory=Yes. After the first round, everything was in the cache.|The processor=It plays a part, but mostly the memory was moving.',
+        python(
+          `file_gb = 1  # try 64
+memory_gb = 16
+
+# What fits into memory comes from there the second time.
+print("measures:", "the memory" if file_gb <= memory_gb
+      else "the disk")`,
+          'Read a file that doesn’t fit: `64` GB.',
+          'file_gb = 1 ~> file_gb = 64',
+          'measures: the disk',
         ),
       ),
     ],
@@ -382,9 +419,14 @@ Before you optimize something, multiply: how large is the piece, and how much of
         `You’ve sped up the disk. Now it takes only 3 ms. The request needs 13. And now?
 
 That’s how it always goes: you solve the largest problem, and the second largest becomes the largest. At some point, it’s good enough, and you stop.`,
-        guess(
-          'What’s the largest piece now?',
-          'Still the disk=It was the largest. 3 ms are no longer the most.|The calculating, 4 ms=Close, but there’s something larger.|*Waiting for a core, 6 ms=Yes. Now the queue is worth a look.',
+        python(
+          `parts = {"wait for a core": 6, "compute": 3, "disk": 5}  # try 1
+
+# After every repair, something else is the slowest.
+print("next:", max(parts, key=parts.get))`,
+          'Shorten the wait for a core: set it to `1`.',
+          '"wait for a core": 6 ~> "wait for a core": 1',
+          'next: disk',
         ),
       ),
       page(

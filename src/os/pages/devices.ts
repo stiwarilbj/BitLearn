@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   balance,
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lengths,
@@ -64,9 +64,19 @@ You may know this from programming as an *interface*. It’s one of the oldest e
         `A driver runs inside the kernel, with all its rights. It’s often written by the manufacturer of the device.
 
 In the past, faulty drivers caused most of the blue screens on Windows. That’s why some have been moved out into ordinary processes.`,
-        guess(
-          'What happens if it writes to the wrong place in memory?',
-          'Only the device stops working=That would be nice. But it isn’t behind a wall.|*The whole system can crash=Yes. In the kernel, there’s no protection against your own colleagues.|The kernel stops it in time=It can’t tell the driver’s actions from its own.',
+        python(
+          `inside = True  # try False
+
+try:
+    memory = [0] * 10
+    memory[99] = 1  # a bug in the driver
+except IndexError:
+    # Inside the kernel, there's no wall around it.
+    print("everything stops" if inside
+          else "restart the driver, the rest keeps running")`,
+          'Let it run outside the kernel: set `inside` to `False`.',
+          'inside = True ~> inside = False',
+          'the rest keeps running',
         ),
       ),
     ],
@@ -179,9 +189,20 @@ You’re trading waiting time for peace. How much is right depends on who’s wa
         `The card collects until it has ten. Nine have arrived. Then nothing more comes.
 
 So there are always two limits: *when it’s full, or when it takes too long*. You’ll find this pair everywhere, from the network card to the bus that leaves with half its seats empty.`,
-        guess(
-          'What happens to the nine?',
-          'They wait for number ten=Then your message would be stuck until somebody else sends you one.|*A timer reports them anyway=Yes. After a few microseconds, the card calls, even if the bundle isn’t full.|They’re lost=They’re safe in memory. They only have to be reported.',
+        python(
+          `timer = False  # try True
+collect, arrived = 10, 9
+
+if arrived >= collect:
+    print("reported right away")
+elif timer:
+    # Whoever comes first, the tenth packet or the clock
+    print("reported after 50 microseconds")
+else:
+    print("nine packets wait, and nobody knows")`,
+          'Add an alarm clock: set `timer` to `True`.',
+          'timer = False ~> timer = True',
+          'reported after 50',
         ),
       ),
       page(
@@ -222,9 +243,16 @@ It’s better to say: *shelf 7, and tell me when you’re done*. With [[DMA]], t
         `A fast disk delivers 7 GB per second. If the processor had to touch every 8 bytes, how much work would that be?
 
 And we haven’t done anything with the data yet. It would only have been carried.`,
-        guess(
-          'What do you think?',
-          'About a million steps per second=More. Divide 7 billion by 8.|*Nearly a billion steps per second=Yes, and each means a slow trip to the device. A core couldn’t keep up.|None at all=Without DMA, somebody has to do it.',
+        python(
+          `gb_per_second = 7  # a fast drive, try 1
+bytes_at_once = 8
+
+# This is what the core would do, just to carry data.
+steps = gb_per_second * 1e9 / bytes_at_once
+print(round(steps / 1e9, 1), "billion steps per second")`,
+          'Read `1` GB per second.',
+          'gb_per_second = 7 ~> gb_per_second = 1',
+          '0.1 billion',
         ),
       ),
     ],
@@ -310,9 +338,16 @@ On Linux, there’s one called *io_uring*. A program puts its wishes into a shar
         `Sometimes the next request depends on the last answer. Read block 5, and in it you find where to go next.
 
 That’s why structures on disks are built *flat*. Fewer steps in a row are worth more than a small total amount.`,
-        guess(
-          'How deep can the queue be then?',
-          'As deep as you like=You don’t know the next question yet.|*Only 1=Yes. Such a chain can’t be done side by side, no matter how fast the disk is.|At least 2=The second question only exists after the first answer.',
+        python(
+          `depends = True  # each question needs the last answer, try False
+questions, places = 12, 4
+
+# You can't ask what you don't know yet.
+at_once = 1 if depends else places
+print(questions // at_once, "rounds")`,
+          'Get rid of the dependence: set `depends` to `False`.',
+          'depends = True ~> depends = False',
+          '3 rounds',
         ),
       ),
     ],
@@ -363,9 +398,20 @@ So the picture you’re looking at right now is finished, and next to it the fol
         `Drawing takes longer than one picture on the screen. What happens at the moment of the swap?
 
 Sometimes you see this in games: suddenly, it runs at 30 pictures instead of 60, although only a little time was missing.`,
-        guess(
-          'What does the screen show?',
-          'Half a picture=That’s exactly what the two buffers prevent.|*The old picture once more=Yes. You’d rather see the last one twice than half of a new one.|Nothing, it stays black=The old picture is still complete and visible.',
+        python(
+          `draws_in = 25  # ms for each picture, try 15
+screen_every = 16
+
+shown = []
+for tick in range(1, 4):
+    ready = tick * screen_every // draws_in
+    before = (tick - 1) * screen_every // draws_in
+    # Nothing new? Then the old picture stays.
+    shown.append("new" if ready > before else "old")
+print(*shown)`,
+          'Draw faster: `15` ms.',
+          'draws_in = 25 ~> draws_in = 15',
+          'new new new',
         ),
       ),
       page(
@@ -424,9 +470,19 @@ For small things, only the latency counts. For large ones, only the bandwidth. I
         `A highway gets a third lane. More cars get through per hour. But does your own trip take less time?
 
 You can buy bandwidth. Latency is often a matter of physics: through a glass fiber from Europe to Australia, even light takes about 80 ms.`,
-        guess(
-          'Your provider doubles the bandwidth. What gets faster?',
-          'The first response of a website=It consists mostly of round trips. They stay as long as they were.|*A large download=Yes. Twice as wide, half as long.|Both, by a factor of two=Only what’s limited by the amount.',
+        python(
+          `mbit = 100  # try 200
+trip = 50  # ms there and back
+
+def takes(megabit):
+    return trip + megabit / mbit * 1000
+
+# Which of the two gets noticeably faster?
+print("page:", round(takes(0.16), 1), "ms")
+print("film:", round(takes(8000) / 1000), "s")`,
+          'Double the lanes: `mbit = 200`.',
+          'mbit = 100 ~> mbit = 200',
+          'page: 50.8',
         ),
       ),
       page(

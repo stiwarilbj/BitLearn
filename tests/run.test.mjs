@@ -141,6 +141,12 @@ test('JavaScript and SQL report results and errors', async () => {
   ])
   assert.match(await text('sql', 'SELECT nope FROM orders', shop), /no such column: nope/)
 })
+test('a static variable in C remembers its value', async () => {
+  const count =
+    'int n() { static int seen = 5; int fresh = 0; seen++; fresh++; return seen * 10 + fresh; }'
+  assert.equal(await c('n(); n(); printf("%d\\n", n());', count), '81')
+})
+
 test('C keeps its rules about memory and numbers', async () => {
   assert.equal(
     await c('int a = 2147483647; unsigned char b = 255; a = a + 1; b++; printf("%d %d", a, b);'),

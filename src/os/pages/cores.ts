@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -5,7 +6,6 @@ import {
   choose,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   lesson,
@@ -49,9 +49,17 @@ You can have either one without the other. That’s why it’s worth having two 
         `You’re loading twenty pictures from the internet. Each one takes 200 ms, nearly all of it waiting. Would twenty cores help?
 
 So ask first what a program is short of: hands, or answers.`,
-        guess(
-          'How can you make this faster?',
-          'With more cores=The cores would all be waiting. There’s hardly anything to calculate.|*By asking for all of them at once=Yes. One core is enough to send twenty requests and take care of the answers.|Not at all=You can. The waiting times may overlap.',
+        python(
+          `at_once = False  # try True
+pages = 10
+answer_takes = 2  # seconds, and most of it is waiting
+
+# Waiting doesn't need a core, so all of them can wait together.
+time = answer_takes if at_once else pages * answer_takes
+print("done after", time, "s, with one core")`,
+          'Ask for all of them at once: set `at_once` to `True`.',
+          'at_once = False ~> at_once = True',
+          'after 2 s',
         ),
       ),
       page(
@@ -249,9 +257,16 @@ The end is always decided by the longer line. So the goal isn’t to be generous
         `A thief must be clever. At which end of the queue should it take something?
 
 So many systems use a queue with two ends. The owner works at the front, and thieves come in at the back. They rarely get in each other’s way.`,
-        guess(
-          'Which task should be stolen?',
-          'The one that was added last=Its data is probably still warm in the owner’s cache. It’s better off there.|*The one that has waited longest=Yes. Its data is cold anyway, so moving it costs hardly anything.|A random one=It works, but you give away an easy advantage.',
+        python(
+          `queue = ["old 1", "old 2", "new, still warm"]
+
+stolen = queue.pop(0)  # the front, try queue.pop()
+print("stolen:", stolen)
+# The newest one still has its data close to the old core.
+print("data to fetch again:", "yes" if "warm" in stolen else "no")`,
+          'Steal from the other end: use `queue.pop()`.',
+          'queue.pop(0) ~> queue.pop()',
+          'data to fetch again: yes',
         ),
       ),
     ],
@@ -306,9 +321,19 @@ It’s not dramatic for a single access. For a database with billions of them, i
         `When a program asks for memory, the kernel doesn’t give it any yet. Only when somebody touches a page does it choose a place, and it takes one close to *that* core.
 
 It’s a classic trap. The program is correct, uses all the cores, and is still strangely slow.`,
-        guess(
-          'One thread fills all the data with zeros, then eight threads work with it. What happens?',
-          'Nothing special=Look at who touched the pages first.|*All the data is on one side=Yes. Half of the threads have to walk down the hall for everything.|The kernel moves it over=Some try to, slowly. But don’t count on it.',
+        python(
+          `fill_by = "one"  # try "each"
+threads = ["left", "left", "right", "right"]
+
+far = 0
+for side in threads:
+    # Memory lands on the side of whoever writes to it first.
+    data = "left" if fill_by == "one" else side
+    far += data != side
+print("far reads:", far, "of", len(threads))`,
+          'Let every thread fill its own part: set `fill_by` to `"each"`.',
+          'fill_by = "one" ~> fill_by = "each"',
+          'far reads: 0',
         ),
       ),
       page(
@@ -360,9 +385,17 @@ This moment is the [[deadline]]. Systems that have to keep such promises are cal
         `The rule looks only at the clock. It has no idea what’s at stake.
 
 So this rule is excellent as long as there’s enough time for everything. When there isn’t, you need a different one.`,
-        guess(
-          'Too much to do. What does the rule do?',
-          'It drops the least important job=It knows nothing about importance.|*It may miss several deadlines in a row=Yes. It starts with a job that’s already hopeless, and the next one is late because of that.|It warns you in time=Only if somebody checks beforehand.',
+        python(
+          `jobs = [("A", 4, 4), ("B", 4, 5), ("C", 4, 6)]  # keep only A
+
+time, missed = 0, 0
+for name, takes, due in jobs:
+    time += takes
+    missed += time > due  # one after another tips over
+print("missed:", missed)`,
+          'Take one job off the list: drop `("C", 4, 6)`.',
+          '[("A", 4, 4), ("B", 4, 5), ("C", 4, 6)] ~> [("A", 4, 4)]',
+          'missed: 0',
         ),
       ),
       page(

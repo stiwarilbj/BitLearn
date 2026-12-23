@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import {
   branch,
   chips,
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -68,9 +68,16 @@ In a test, it goes well a thousand times. The switch has to come exactly between
         `There’s no error message. The program just stands there, and the processor is at 0%.
 
 A hanging program at full load is probably in a loop. A hanging program at zero load is probably waiting for something that will never come.`,
-        guess(
-          'How can you tell a deadlock from a slow program?',
-          'By the memory it uses=It hardly changes in either case.|*It uses no processor time at all=Yes. All of its threads are asleep, and nobody will wake them.|By the error message=There isn’t one. Waiting is allowed.',
+        python(
+          `state = "waiting"  # try "working"
+
+for second in range(3):
+    # Someone who waits for a lock doesn't use the core at all.
+    busy = 100 if state == "working" else 0
+    print("second", second, "- core:", busy, "%")`,
+          'Let it compute instead: `state = "working"`.',
+          'state = "waiting" ~> state = "working"',
+          '100 %',
         ),
       ),
     ],
@@ -132,9 +139,18 @@ That works because a database *can* undo things. A program that has already sent
         `What do Windows, macOS and Linux do about deadlocks between your programs?
 
 It isn’t laziness. A kernel can’t know whether a program is stuck or simply patient.`,
-        guess(
-          'What’s your guess?',
-          'They prevent them=That would restrict all programs, for a rare case.|They detect and resolve them=For their own locks, there are such tools, mostly for developers.|*Hardly anything=Right. You notice it, and you close the program. That’s part of the plan.',
+        python(
+          `hours = 1  # try 24
+
+stuck = ["app 1", "app 2"]
+for hour in range(hours):
+    # Most systems don't look for circles. You have to step in.
+    if "you" in stuck:
+        stuck.clear()
+print("after", hours, "h:", "still stuck" if hours > 1 else "stuck")`,
+          'Watch for a whole day: `24` hours.',
+          'hours = 1 ~> hours = 24',
+          'still stuck',
         ),
       ),
     ],
@@ -162,9 +178,18 @@ A fixed [[lock order]] is a one-way street for threads. Everyone takes the locks
         `Suppose there were a circle anyway. Look at the thread that holds the lock with the *highest* number in it.
 
 It’s one of the nicest short proofs in the field: whoever stands at the top can always go on.`,
-        guess(
-          'What is this thread waiting for?',
-          'A lock with a higher number=There isn’t one in this circle. It already has the highest.|A lock with a lower number=The rule doesn’t allow it to go back.|*Nothing=Right. So it can go on, finish, and release. There was no circle.',
+        python(
+          `b_takes = (2, 5)  # try (5, 2)
+a_holds = 2
+
+# A has the smaller one. Whoever follows the rule stops right here.
+if b_takes[0] == a_holds:
+    print("B holds nothing yet, so A can finish")
+else:
+    print("B holds", b_takes[0], "and A will need it: circle!")`,
+          'Break the rule for one: use `(5, 2)`.',
+          '(2, 5) ~> (5, 2)',
+          'B holds 5',
         ),
       ),
     ],
@@ -225,9 +250,17 @@ There’s one order in which everybody finishes, and one is enough. So this is a
         `Now Cal comes and asks for one of the two coins. There are enough. Should the banker agree?
 
 The banker first *imagines* saying yes and checks whether there’s still an order. If not, Cal has to wait, even though the coins are right there.`,
-        guess(
-          'What do you think?',
-          'Yes, they’re there=Being there isn’t the question. Is there still a way out afterward?|*It has to be checked first=Yes. With 1 left, Ben can still finish, then there are 3, and that’s too few for Ana and for Cal. So: no.|No, never lend the last coins=Sometimes that’s fine. It depends on who gets them.',
+        python(
+          `lend = 3  # try 1
+free, ben_needs = 4, 2
+
+# There was enough. But who can still finish afterward?
+left = free - lend
+print("left:", left)
+print("Ben can finish" if left >= ben_needs else "nobody can finish")`,
+          'Lend only `1`.',
+          'lend = 3 ~> lend = 1',
+          'Ben can finish',
         ),
       ),
       page(
@@ -463,9 +496,21 @@ You may recognize this from the course on algorithms: finding a circle in a grap
           [3, 4],
           'Been here before? A circle.',
         ),
-        guess(
-          'T4 waits for T1, and T1 is in the circle. What does stuck(T4) return?',
-          'False, T4 isn’t in the circle=The walk starts at T4 and then runs into the circle.|*True=Yes. The answer means “will wait forever”, not “is part of the circle”.|It never returns=It would, without the list of places it has seen.',
+        python(
+          `waits_for = {"T1": "T2", "T2": "T3", "T3": "T1", "T4": "T1"}
+
+def stuck(who):
+    seen = set()
+    while who in waits_for and who not in seen:
+        seen.add(who)
+        who = waits_for[who]
+    # Did the walk end, or did we run in a circle?
+    return who in seen
+
+print("T4:", stuck("T4"))`,
+          'Let T4 wait for nobody: remove `"T4": "T1"`.',
+          '"T3": "T1", "T4": "T1"} ~> "T3": "T1"}',
+          'T4: False',
         ),
       ),
       page(

@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -79,9 +79,20 @@ The more you start, the better the deal gets. Programs also share common librari
         `If you look at your list of processes, your browser may show up twenty times. That’s no mistake.
 
 A process is a wall. It costs memory, and it keeps trouble in one room.`,
-        guess(
-          'Why doesn’t the browser use just one process?',
-          'To need less memory=It needs more. Every process brings its own data.|*So one bad page can’t harm the others=Yes. If a tab crashes or is attacked, the wall around it holds.|Because each tab is another program=They all run the same program.',
+        python(
+          `separate = True  # try False
+pages = ["mail", "video", "broken page", "news"]
+
+still_open = []
+for page in pages:
+    # A crash takes down everything in the same process.
+    hit = page == "broken page" if separate else True
+    if not hit:
+        still_open.append(page)
+print("still open:", len(still_open), still_open)`,
+          'Put all the pages into one process: set `separate` to `False`.',
+          'separate = True ~> separate = False',
+          'still open: 0',
         ),
       ),
     ],
@@ -188,9 +199,16 @@ Tools like \`top\` and \`ps\` do nothing else. They read these files and arrange
           [2],
           'S means blocked',
         ),
-        guess(
-          'Editor 7 is in the state “S”. Is something wrong?',
-          'Yes, it has crashed=A crashed process wouldn’t have a state anymore.|*No, it’s waiting for you=Right. Until you press a key, it has nothing to do.',
+        python(
+          `key = None  # try "a"
+
+# Sleeping isn't a problem. It means there's nothing to do.
+state = "S" if key is None else "R"
+print("editor:", state)
+print("uses the core:", "0 %" if state == "S" else "for a moment")`,
+          'Press a key for the editor: set `key` to `"a"`.',
+          'key = None ~> key = "a"',
+          'editor: R',
         ),
       ),
     ],
@@ -260,9 +278,16 @@ It’s called a *fork bomb*, and it’s an old and unfunny joke. Systems defend 
         `Parent and child are both ready. Which one runs first?
 
 Programs that rely on an order work a hundred times and fail the next time. You’ll see much more of that when we get to threads.`,
-        guess(
-          'The parent prints A, and the child prints B. What appears?',
-          'Always A B=Often, but nobody promises it.|Always B A=Some systems prefer this, but it’s not a rule.|*Either is possible=Yes. The scheduler decides, and it doesn’t tell you why.',
+        python(
+          `first = "parent"  # try "child"
+prints = {"parent": "A", "child": "B"}
+
+second = "child" if first == "parent" else "parent"
+# Nobody promised an order. Both of these can happen.
+print(prints[first] + prints[second])`,
+          'Let the scheduler pick the child: set `first` to `"child"`.',
+          'first = "parent" ~> first = "child"',
+          'BA',
         ),
       ),
     ],
@@ -292,9 +317,21 @@ It throws out everything inside: the code, the variables, the stack. Then it loa
 
 If exec works, there’s nobody left to return to. If you ever see the line after it, you know that something went wrong: the file is missing, or you’re not allowed to run it.`,
         code('os.execvp("ls", ["ls"])\nprint("Done!")', [1], 'Is this ever printed?'),
-        guess(
-          'When do you see “Done!”?',
-          'After the list of files=By then, this program doesn’t exist anymore.|*Only if exec fails=Right. Then the old program is still there and simply goes on.|Never=Nearly. There’s one exception.',
+        python(
+          `found = True  # try False
+
+def lines():
+    yield "before exec"
+    if found:
+        yield "(the new program runs)"
+        return  # the old code is gone, including its next line
+    yield "Done!"  # so this only appears if exec failed
+
+for line in lines():
+    print(line)`,
+          'Let the loading fail: set `found` to `False`.',
+          'found = True ~> found = False',
+          'Done!',
         ),
       ),
     ],
@@ -352,9 +389,20 @@ A shell does this for each command you type. That’s how it knows whether the c
         `Sometimes you see a process marked *defunct* in your list. People try to end it by force, again and again.
 
 The problem isn’t the zombie. It’s the parent that forgot to ask.`,
-        guess(
-          'How do you get rid of it?',
-          'Kill it once more=It’s already dead. There’s nothing left that could react.|*Get its parent to collect the result=Yes. Or end the parent: then process 1 adopts the child and collects it.|Restart the computer=It works, but it’s a very big hammer for a very small nail.',
+        python(
+          `end = "zombie"  # try "parent"
+left = ["parent", "zombie"]
+
+if end == "parent":
+    left.remove("parent")
+    # Orphans go to process 1, and that one always collects.
+    left.remove("zombie")
+else:
+    pass  # it's dead already, there's nothing left to stop
+print("left:", left)`,
+          'End the parent instead: set `end` to `"parent"`.',
+          'end = "zombie" ~> end = "parent"',
+          'left: []',
         ),
       ),
       page(
@@ -470,9 +518,17 @@ Everything else, such as history, colors and completion, is comfort around these
         `If you put an \`&\` after a command, the shell asks for the next one immediately, while the command is still running.
 
 One missing line, and you have background jobs. That’s how elegant the design is.`,
-        guess(
-          'Which of the four steps does the shell skip for now?',
-          'fork=Without a copy, there’s nobody to do the work.|exec=Then the copy would still be a shell.|*wait=Right. It doesn’t wait. Later, it collects the result.',
+        python(
+          `background = False  # try True
+takes = 30  # seconds
+
+wait = 0
+if not background:
+    wait = takes  # the shell sleeps until it's done
+print("you can type after", wait, "s")`,
+          'Send it to the background: set `background` to `True`.',
+          'background = False ~> background = True',
+          'you can type after 0 s',
         ),
       ),
     ],

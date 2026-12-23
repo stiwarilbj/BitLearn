@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   branch,
   choose,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   lesson,
@@ -103,9 +103,21 @@ For three names, that’s up to eight accesses to the disk. For a single little 
         `If each path took eight trips to the disk, your computer would be unbearable.
 
 A small trick, used everywhere. By now, you can guess what’s coming when something’s slow and happens again and again.`,
-        guess(
-          'What helps?',
-          'Shorter names=Reading the names isn’t the problem.|*Remembering what was found=Yes. The kernel keeps the folders it has looked up in memory. “/home” is needed all the time.|Fewer folders=It would help, but nobody wants a single folder with a million files.',
+        python(
+          `remember = True  # try False
+known, looks = set(), 0
+
+for time in range(100):
+    for part in ("/home", "/home/lee", "/home/lee/report"):
+        if part in known:
+            continue  # it's still in memory
+        looks += 1
+        if remember:
+            known.add(part)
+print("looks:", looks)`,
+          'Don’t remember anything: set `remember` to `False`.',
+          'remember = True ~> remember = False',
+          'looks: 300',
         ),
       ),
       page(
@@ -166,9 +178,22 @@ As long as at least one name is left, the file lives. There’s no *first* name 
         `Hard links are more robust. But they have two limits: they can’t lead to another disk, and usually not to a folder.
 
 On your desktop, you mostly have the second kind, called *shortcut* or *alias*.`,
-        guess(
-          'Why aren’t hard links to folders allowed?',
-          'Folders are too large=A link only takes one line.|*They could form a circle=Yes. A folder that contains itself would send every search on an endless trip.|Folders have no inode=They do. A folder is a file, too, with a list in it.',
+        python(
+          `folders = {"home": ["lee"], "lee": ["texts"]}  # add "home" to lee
+
+def walk(name, way):
+    if name in way:
+        # A search would never come to an end here.
+        return "a circle at " + name
+    for inside in folders.get(name, []):
+        found = walk(inside, way + [name])
+        if found:
+            return found
+
+print(walk("home", []) or "every search comes to an end")`,
+          'Hang a folder into itself: add `"home"` to the list of `"lee"`.',
+          '"lee": ["texts"] ~> "lee": ["texts", "home"]',
+          'a circle',
         ),
       ),
       page(
@@ -205,9 +230,18 @@ If you delete a file, the kernel takes down the sign. That’s why the call isn�
         `An administrator deletes a log file of 50 GB because the disk is full. Afterward, it’s still full. And the file is nowhere to be seen.
 
 It’s a classic, and it has robbed many people of their sleep. The cure is simple: restart the program, or empty the file and don’t delete it.`,
-        guess(
-          'Where’s the space?',
-          'In the trash=On a server, there’s no trash can.|*A program still has the file open=Yes. It keeps writing into a file without a name.|The disk needs time=The space would be free at once if nobody were using it.',
+        python(
+          `restarted = False  # try True
+disk_says_used = 90  # GB
+files_add_up_to = 20
+
+if restarted:
+    # It lets go of the deleted file.
+    disk_says_used = 20
+print("missing:", disk_says_used - files_add_up_to, "GB")`,
+          'Restart the program that holds it: set `restarted` to `True`.',
+          'restarted = False ~> restarted = True',
+          'missing: 0',
         ),
       ),
     ],
@@ -266,9 +300,16 @@ Each additional level multiplies the reach by a thousand and costs one more acce
         `Wouldn’t it be tidier to treat all blocks the same way? Always go through a list, for example.
 
 When you design something, look at what’s *common*. The rare case may be a bit slower.`,
-        guess(
-          'What speaks against it?',
-          'Lists take up too much space=A single block. That’s not the reason.|*Most files are small=Yes. Half of all files are only a few kilobytes. They’d pay for a detour they don’t need.|Large files would be slower=For them, it would hardly make a difference.',
+        python(
+          `limit = 4  # blocks that fit without a list, try 1000
+sizes = [1, 1, 2, 1, 3, 2, 1, 900, 1, 4]  # files on your disk
+
+# Most files are tiny, so the short way is made for them.
+short = [s for s in sizes if s <= limit]
+print(round(100 * len(short) / len(sizes)), "% take the short way")`,
+          'Look at large files as well: set `limit` to `1000`.',
+          'limit = 4 ~> limit = 1000',
+          '100 %',
         ),
       ),
       page(
@@ -400,9 +441,15 @@ The second time, you didn’t measure the disk. You measured your memory. If you
         `At some point, even the cache is full. Then old pages have to leave.
 
 It’s all connected: the same memory, the same frames, the same rules for choosing a victim.`,
-        guess(
-          'Which rule decides?',
-          'None, everything is deleted=That would throw away a lot of useful things.|*Something like LRU=Yes. The same rules as for the pages of programs: whatever hasn’t been used for long goes first.|The largest file goes first=Size doesn’t matter. It’s about pages, not files.',
+        python(
+          `program = 6  # GB, try 2
+total = 8
+
+# Files get whatever is left, and give it back when needed.
+print("for files:", total - program, "GB")`,
+          'Give your program less: `2` GB.',
+          'program = 6 ~> program = 2',
+          'for files: 6',
         ),
       ),
     ],
@@ -451,9 +498,15 @@ Look at how far apart these places are: a map at the front, inodes in the middle
         `Suppose the last block still has 1,000 bytes free, and you only append 200.
 
 That’s the reason why small additions are often cheap, and every now and then one is more expensive.`,
-        guess(
-          'What changes now?',
-          'Exactly the same four things=No new block is needed. So the map stays as it is.|*Only the data, the size and the time=Yes. Everything else is already there.|Nothing but the data=The size has to be right. Otherwise nobody would read the new part.',
+        python(
+          `adds = 10  # try 50
+room = 40  # free bytes in the last block
+
+# Only the full block sets everything else in motion.
+print("new block:", "yes" if adds > room else "no")`,
+          'Add more than fits: `50`.',
+          'adds = 10 ~> adds = 50',
+          'new block: yes',
         ),
       ),
       page(

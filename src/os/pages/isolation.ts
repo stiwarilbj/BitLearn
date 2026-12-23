@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -5,7 +6,6 @@ import {
   choose,
   compare,
   dial,
-  guess,
   labels,
   lesson,
   links,
@@ -49,9 +49,19 @@ With a bit of practice, you’ll read it at a glance.`,
         `You open a file, and your access is allowed. While you’re reading, somebody takes away your permission. What happens?
 
 It’s like a movie ticket. It’s checked at the entrance, not every minute.`,
-        guess(
-          'What do you think?',
-          'You’re thrown out immediately=The kernel doesn’t check again with each read.|*You can go on reading=Yes. It was checked when you opened it. You have the number, and it stays valid.|You get an error with the next read=Only when you try to open it again.',
+        python(
+          `again = False  # open it once more? try True
+allowed = True
+
+ticket = "open file" if allowed else None  # checked right here
+allowed = False  # now the owner takes the right away
+
+if again:
+    ticket = "open file" if allowed else None
+print("still reading" if ticket else "permission denied")`,
+          'Open it again: set `again` to `True`.',
+          'again = False ~> again = True',
+          'permission denied',
         ),
       ),
       page(
@@ -110,9 +120,16 @@ If you ever see *permission denied* although the file is open to everyone: look 
         `You have a file that nobody except you may change. It’s in a folder in which everyone may write. Can a stranger delete it?
 
 That’s why the shared folder for temporary files has a special mark: in there, only the owner may delete.`,
-        guess(
-          'What do you think?',
-          'No, it’s protected against writing=That protects the *content*.|*Yes=Really. Deleting crosses out a name in the folder. For that, the right to write in the *folder* is enough.|Only the administrator can=The administrator can always do it. But others can as well.',
+        python(
+          `folder = "rwx"  # try "r-x"
+file = "r--"  # nobody may write to the file
+
+# Deleting changes the list of names, and that's the folder's.
+print("deleted" if "w" in folder and "x" in folder
+      else "can't be deleted")`,
+          'Lock the folder: set it to `"r-x"`.',
+          'folder = "rwx" ~> folder = "r-x"',
+          "can't be deleted",
         ),
       ),
     ],
@@ -172,9 +189,19 @@ It can work with this one file, and with nothing else. It doesn’t even need th
         `Nobody likes to guess. And if you’re too strict, the program stops working.
 
 Your phone does the same thing. It asks *may this app use the camera?* at the moment when the app wants it.`,
-        guess(
-          'What’s a practical way?',
-          'Give it everything, just in case=Then you could leave it.|*Start with nothing, and add what’s missing=Yes. The error messages tell you what it needs.|Ask the manufacturer=They often say “administrator”, because it’s easier for them.',
+        python(
+          `given = ["read photo"]  # add "write result"
+
+for step in ["read photo", "write result"]:
+    if step not in given:
+        # The error tells you what to add next.
+        print("denied:", step)
+        break
+else:
+    print("it runs")`,
+          'Give it what’s missing: add `"write result"`.',
+          'given = ["read photo"] ~> given = ["read photo", "write result"]',
+          'it runs',
         ),
       ),
     ],
@@ -232,9 +259,16 @@ If you put an ordinary program there that knows nothing about this, [[zombies|zo
         `A program in its own little world sees only two processes. Can it still slow down everything else?
 
 *Seeing* and *using* are two different things. The next two lessons are about the second.`,
-        guess(
-          'What do you think?',
-          'No, it’s isolated=It just can’t *see* the others.|*Yes, it can take all the time and memory=Right. It’s a curtain, not a brake.|Only if it’s number 1=The number makes no difference.',
+        python(
+          `limit = None  # percent of the core, try 20
+sees = ["itself"]
+
+# It doesn't see the others, but it can still crowd them out.
+takes = min(100, limit or 100)
+print("sees", sees, "and takes", takes, "%")`,
+          'Set a limit as well: `limit = 20`.',
+          'limit = None ~> limit = 20',
+          'takes 20 %',
         ),
       ),
     ],
@@ -281,9 +315,16 @@ With one thread, you’ll hardly notice. With many, everything stands still for 
         `A service in a [[container]] usually answers in 5 ms. Every now and then, it takes 95. The processor is at 30%. What’s wrong?
 
 It’s one of the most frequent puzzles in modern data centers. The solution isn’t in the program. It’s in the settings.`,
-        guess(
-          'Where would you look?',
-          'At the disk=It would be slow at random and not so regularly.|*Whether the group has used up its budget=Yes. Linux even counts how often that happened.|At the network=Possible, but the regular 95 ms are a strong hint.',
+        python(
+          `budget = 20  # try 60
+needs = [10, 45, 15, 50]  # ms in each period
+
+# Compare this number before you blame the program.
+breaks = sum(1 for n in needs if n > budget)
+print("breaks:", breaks, "in", len(needs), "periods")`,
+          'Raise the budget: set `budget` to `60`.',
+          'budget = 20 ~> budget = 60',
+          'breaks: 0',
         ),
       ),
       page(
@@ -353,9 +394,19 @@ So a container can die although the computer has a hundred gigabytes free. Now y
         `This time, there’s no cache left. Everything belongs to the program.
 
 It sounds brutal. But the alternative would be that one group takes down the entire computer.`,
-        guess(
-          'What does the kernel do?',
-          'It gives the group a bit more=Then it wouldn’t be a limit.|*It ends a process in this group=Yes. The others don’t notice. In the log, it says “out of memory”.|It ends the largest process on the computer=That would hit an innocent one.',
+        python(
+          `files = 0  # MB that could go, try 5
+too_much = 4
+group = {"web": 12, "helper": 3}
+
+if files >= too_much:
+    print("everyone lives")
+else:
+    # Mostly it hits the one that uses the most.
+    print("ended:", max(group, key=group.get))`,
+          'Leave some files to drop: `files = 5`.',
+          'files = 0 ~> files = 5',
+          'everyone lives',
         ),
       ),
     ],
@@ -466,9 +517,16 @@ Each part closes a different gap, and none of them can replace another one. That
         `On a machine with 8 cores and 16 GB, two services are supposed to live together. A needs 3 cores and 10 GB. B needs 4 cores and 8 GB.
 
 Resources can’t be exchanged for one another. A core that’s left over doesn’t help you if memory is missing.`,
-        guess(
-          'Does it fit?',
-          'Yes, 7 of 8 cores=The cores fit. But have you looked at the memory?|*No, memory isn’t enough=Yes. 10 and 8 make 18, and there are only 16. A single limit is enough to make it fail.|Yes, on average=Limits don’t work on average.',
+        python(
+          `mb = [400, 400, 400]  # try 300 for each
+ms = [20, 20, 20]
+
+# Time is easy here. What about memory?
+print("time", sum(ms), "of 100, memory", sum(mb), "of 1000")
+print("it fits" if sum(ms) <= 100 and sum(mb) <= 1000 else "no")`,
+          'Make room: use `mb = [300, 300, 300]`.',
+          'mb = [400, 400, 400] ~> mb = [300, 300, 300]',
+          'it fits',
         ),
       ),
       page(

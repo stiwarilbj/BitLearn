@@ -16,7 +16,7 @@
 | Distributed Systems                  | 232      | 57                    | 41%  | 30%   | 29%      | gone    |
 | DSA to Pass Interviews               | 262      | 45                    | 42%  | 31%   | 28%      | gone    |
 | Large Language Models                | 233      | 121                   | 43%  | 30%   | 27%      | gone    |
-| Operating Systems                    | 55       | 25                    | 43%  | 28%   | 30%      | next    |
+| Operating Systems                    | 329      | 130                   | 43%  | 28%   | 30%      | gone    |
 | Computer Architecture                | 69       | 42                    | 41%  | 28%   | 30%      | next    |
 | CS Concepts for Technical Interviews | 66       | 28                    | 42%  | 28%   | 30%      | next    |
 | System Design Interviews             | 64       | 8                     | 43%  | 29%   | 29%      | next    |
@@ -30,5 +30,6 @@
 - `src/read/Lab.tsx` shows the lesson’s own model with something to aim for. Nothing is graded.
 - Programs can draw a grid of colored cells with `grid(rows, title)`, next to `chart(data, title)`.
 - Python programs can use more of the standard library: `bisect`, `Counter`, `deque`, `heapq`, `itertools`, `lru_cache`, `statistics` and others. They’re in `src/run/glue.js`.
+- `static` variables in C programs now keep their value between calls. Before, they started over every time.
 - On a large screen, the code editor is wider than the text around it, so lines don’t wrap.
 - Lesson IDs, the storage key and saved progress are the same. A lesson counts as finished after its second hands-on page.

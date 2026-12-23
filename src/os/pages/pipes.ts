@@ -1,10 +1,10 @@
+import { python, shell } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
   flip,
-  guess,
   labels,
   lanes,
   lesson,
@@ -60,9 +60,22 @@ So a program that counts words can count them in a file, from the keyboard or fr
         `A process may only have a limited number open, often 1,024. A server forgets to close its connections.
 
 *Too many open files* is one of the most common messages in the life of a server. Now you know what it means: someone isn’t returning their numbers.`,
-        guess(
-          'What happens after a while?',
-          'The old ones are closed automatically=The kernel can’t know whether you still need them.|*It can’t open anything anymore=Yes. No file, no connection, not even its own log.|The numbers get larger=There’s a limit, and it’s been reached.',
+        python(
+          `close = False  # try True
+limit, open_now = 1024, 3
+
+for n in range(5000):
+    if open_now == limit:
+        print("too many open files, at number", n)
+        break
+    open_now += 1
+    if close:
+        open_now -= 1  # the ticket is free again
+else:
+    print("opened all 5000")`,
+          'Close each file: set `close` to `True`.',
+          'close = False ~> close = True',
+          'opened all 5000',
         ),
       ),
     ],
@@ -103,9 +116,15 @@ Both can be what you want. You only have to know which one you have.`,
 
 With two separate bookmarks, both would start at 0 and write over each other. With a shared one, everything ends up neatly one after the other.`,
         code('$ make > log.txt 2>&1', [0], '2>&1 means: 2 becomes a duplicate of 1'),
-        guess(
-          'What does “2>&1” do?',
-          'It writes to a file named 1=That would be “2>1”, and it’s a popular typo.|*Number 2 gets the same target as number 1=Yes, including the same position.|It swaps 1 and 2=It copies in one direction only.',
+        shell(
+          `# try 2>&1 at the end
+ls photo.png lost.png > all.txt
+
+wc -l all.txt`,
+          'Send the errors along: use `2>&1`.',
+          'ls photo.png lost.png > all.txt ~> ls photo.png lost.png > all.txt 2>&1',
+          '2 all.txt',
+          'photo.png=x',
         ),
       ),
       page(
@@ -163,9 +182,14 @@ The second case is called [[end of file]]. The program gets zero bytes as an ans
         `What if there’s nobody left to *read*, but someone goes on writing?
 
 That’s why \`yes | head -3\` stops at once, although *yes* would like to go on printing forever.`,
-        guess(
-          'What does the kernel do?',
-          'It collects everything=For whom? Nobody will ever pick it up.|*It ends the writer=Yes, with the signal SIGPIPE. Writing into a tube without an end makes no sense.|It waits for a new reader=There can’t be one. All the ends are closed.',
+        shell(
+          `# head stops early, and then seq is stopped, too
+seq 1 100000 | head -n 5
+
+echo "done, and we never saw line 100000"`,
+          'Read just the first `2` lines.',
+          'head -n 5 ~> head -n 2',
+          '/^2\\ndone/',
         ),
       ),
     ],
@@ -261,9 +285,15 @@ Afterward, it becomes *ls*. And *ls* writes to number 1, as it always has.`,
         `Count the writing ends after the fork. The parent has one, and the child has one. In the child, there’s even a second one as number 1.
 
 This is the most common mistake in every operating systems course. The program works, and then it just doesn’t stop.`,
-        guess(
-          'What if the parent forgets to close its writing end?',
-          'Nothing, it never writes=The kernel doesn’t know that. It only sees: an end is open.|*wc never finishes=Yes. It waits for more, because somebody could still write.|ls crashes=It works perfectly and has been done for a long time.',
+        python(
+          `parent_closed = False  # try True
+ls_done = True
+
+could_write = [not ls_done, not parent_closed]
+print("wc:", "still waiting" if any(could_write) else "finished")`,
+          'Let the parent close its end: set `parent_closed` to `True`.',
+          'parent_closed = False ~> parent_closed = True',
+          'finished',
         ),
       ),
       page(
@@ -365,9 +395,20 @@ That’s how web servers such as nginx work, and JavaScript as well.`,
         `The kernel reports: *connection 7 has data*. You go there, and it’s empty. How’s that possible?
 
 That’s why you switch these connections to *non-blocking*. If nothing’s there, you get an immediate *come back later* and don’t fall asleep.`,
-        guess(
-          'What could have happened?',
-          'The kernel lied=It was right, at that moment.|*Another worker was faster=Yes. Both got the news, and one of them had already read the data.|The data was deleted=Data doesn’t just disappear. Somebody read it.',
+        python(
+          `may_wait = True  # try False
+letters = []  # a colleague already took the only one
+
+if letters:
+    print("read:", letters.pop())
+elif may_wait:
+    print("asleep, and all the others have to wait")
+else:
+    # "Nothing here" is an answer, too.
+    print("nothing here, go on with the others")`,
+          'Be ready for it: set `may_wait` to `False`.',
+          'may_wait = True ~> may_wait = False',
+          'go on with the others',
         ),
       ),
       page(
@@ -429,9 +470,15 @@ You don’t need to read any code for this. The kernel knows everything you want
           [2],
           'r reads, w writes',
         ),
-        guess(
-          'Who’s keeping the pipe open?',
-          'sort=It has the reading end and is waiting.|*bash=Yes. The “w” in its line is the forgotten writing end.|The kernel=The kernel only does the counting.',
+        python(
+          `writes_to = {"shell": [17], "editor": [21]}  # try [] for the shell
+
+holders = [who for who in writes_to if 17 in writes_to[who]]
+# A tool like lsof makes exactly this list.
+print("pipe 17 is held by:", ", ".join(holders) or "nobody")`,
+          'Close it: set `shell` to `[]`.',
+          '"shell": [17] ~> "shell": []',
+          'nobody',
         ),
       ),
       page(

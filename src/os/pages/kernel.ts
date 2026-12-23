@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   labels,
   lanes,
   lengths,
@@ -58,9 +58,20 @@ You don’t notice a pause of 40 ms. For the processor, that’s an eternity: it
         `A program that’s running has the core all to itself. The kernel isn’t running at that moment, so it can’t say *stop*. It needs help from the hardware.
 
 The clock is the kernel’s alarm. Before it hands over the core, it sets one. When it rings, the kernel is back in charge.`,
-        guess(
-          'A program hangs in an endless loop. Why does the mouse still move?',
-          'The program notices it’s stuck=It doesn’t. Nobody can see from the inside that a loop never ends.|*A clock interrupts it=Yes. A hardware timer goes off, and the processor jumps into the kernel.|The mouse has its own processor=There’s a small chip inside, but the pointer is drawn by your computer.',
+        python(
+          `clock = True  # try False
+time_mouse = 0
+
+for tick in range(1000):
+    # An endless loop never gives the core back by itself.
+    if clock and tick % 10 == 0:
+        time_mouse += 1  # the clock interrupts it
+
+print("the mouse got", time_mouse, "slices")
+print("it moves" if time_mouse else "the mouse is frozen")`,
+          'Take the clock away: set `clock` to `False`.',
+          'clock = True ~> clock = False',
+          'the mouse is frozen',
         ),
       ),
       page(
@@ -269,9 +280,20 @@ If an instruction failed because a page of memory was missing, the bookmark poin
         `Every program keeps its own set of saved values, usually on a small private stack inside the kernel.
 
 Without this habit, an operating system could never run two programs on one core.`,
-        guess(
-          'Could one single storage place do for all programs?',
-          'Yes, only one is interrupted at a time=Right after the interruption, the kernel may switch to another program. It may be interrupted, too.|*No, many can be paused at once=Exactly. There may be hundreds of paused programs, and each needs its own bookmark.',
+        python(
+          `own_place = True  # try False
+stopped_at = {"A": 12, "B": 58}  # paused one after the other
+
+saved = {}
+for program, line in stopped_at.items():
+    # A single place would be overwritten by the next one.
+    saved[program if own_place else "shared"] = line
+
+back = {p: saved[p if own_place else "shared"] for p in stopped_at}
+print("they go on at", back)`,
+          'Use one shared place: set `own_place` to `False`.',
+          'own_place = True ~> own_place = False',
+          "{'A': 58, 'B': 58}",
         ),
       ),
     ],
@@ -373,9 +395,22 @@ If a parent dies early, its children are adopted, usually by process 1. Nobody s
         `Whoever controls the first step controls everything after it. A manipulated boot loader could load a manipulated kernel, and no virus scanner would ever notice.
 
 This is known as *secure boot*. Each link in the chain vouches for the next one.`,
-        guess(
-          'How does the firmware know that the boot loader is genuine?',
-          'By its file name=Anybody can choose a name.|By its size=A clever attacker matches the size.|*By a digital signature=Yes. The firmware holds a public key and starts only what was signed with the matching secret.',
+        python(
+          `def sign(text, secret):
+    # A toy signature. Real ones can't be forged.
+    total = secret
+    for letter in text:
+        total = (total * 31 + ord(letter)) % 99991
+    return total
+
+signature = sign("load kernel", 4242)  # made by the manufacturer
+program = "load kernel"  # try "load kernal"
+
+ok = sign(program, 4242) == signature
+print("started" if ok else "refused, somebody changed it")`,
+          'Change one letter of the program: `"load kernal"`.',
+          'program = "load kernel" ~> program = "load kernal"',
+          'refused',
         ),
       ),
     ],

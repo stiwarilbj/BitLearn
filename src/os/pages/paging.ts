@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import {
   balance,
   choose,
   cloud,
   compare,
   dial,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -50,9 +50,18 @@ A program can have a million minor faults and still be quick. A few thousand maj
         `You start a large program. Its file has 200 MB. Does the kernel read it all in first?
 
 That’s called *demand paging*. It makes starting quick, and it saves memory for everything you never use.`,
-        guess(
-          'What do you think?',
-          'Yes, otherwise it couldn’t run=It can. A missing page simply causes a fault.|*No, it fetches each page when it’s needed=Right. Many parts, such as rarely used menus, are never loaded.|It reads half of it=It doesn’t need a plan. The faults tell it what’s missing.',
+        python(
+          `used = 40  # pages you really touch, try 2
+size = 500
+
+loaded = set()
+for page in range(used):
+    # Fetched at the first touch, and not a moment earlier
+    loaded.add(page)
+print("loaded:", len(loaded), "of", size)`,
+          'Use only `2` of its pages.',
+          'used = 40 ~> used = 2',
+          'loaded: 2',
         ),
       ),
       page(
@@ -179,9 +188,16 @@ It takes no notes while the pages are being used. For a rule that has to be appl
         `What would the *best* rule be? Suppose you knew the future.
 
 No computer can do that. It’s still useful: you can record a program and calculate afterward how close your rule came to the optimum.`,
-        guess(
-          'Which page should leave?',
-          'The one used least so far=The past is only a hint. Now you know the future.|*The one needed last=Yes, the one that nobody will ask for in the longest time. That can be proven, and it’s called the optimal algorithm.|The smallest one=They’re all the same size.',
+        python(
+          `memory = ["A", "B", "C"]
+future = ["B", "A", "C"]  # what comes next, try A last
+
+# If you could see the future, this would be the best choice.
+out = max(memory, key=lambda page: future.index(page))
+print(out, "leaves, because it's needed last")`,
+          'Change the future: let `A` come last.',
+          'future = ["B", "A", "C"] ~> future = ["B", "C", "A"]',
+          'A leaves',
         ),
       ),
     ],
@@ -223,9 +239,16 @@ This rule is called [[LRU]], *least recently used*. It assumes that the near fut
         `To know which page was used last, you’d have to note it at *every* access. That’s a billion notes per second.
 
 So real kernels only do *something like* LRU. In computing, *almost right and quick* often beats *exactly right and slow*.`,
-        guess(
-          'What would that mean?',
-          'A little extra work=An access takes less than a nanosecond. A note takes longer than that.|*The notes would cost more than the accesses=Yes. The cure would be worse than the disease.|The disk would have to help=Even main memory would be far too slow.',
+        python(
+          `exact = False  # try True
+reads = 1_000_000
+
+# An exact order needs one note for each read.
+notes = reads if exact else reads // 100_000
+print("reads:", reads, " notes:", notes)`,
+          'Write it down on every access: set `exact` to `True`.',
+          'exact = False ~> exact = True',
+          'notes: 1000000',
         ),
       ),
       page(
@@ -284,9 +307,18 @@ Whoever’s been used in the meantime has their bit set again, and survives the 
         `All the bits are 1. The hand goes around once and clears them all. Then it’s back at the start.
 
 In that case, the rule turns into plain [[FIFO]]. It never does worse than that, and mostly a lot better.`,
-        guess(
-          'What happens now?',
-          'It gives up=There’s always a victim, after one full round at the latest.|*It takes the first one=Yes. Its bit was cleared a moment ago, and nobody has set it again.|It goes around forever=After one round, there’s at least one 0.',
+        python(
+          `lights = [1, 1, 1, 1]  # try [1, 1, 0, 1]
+
+steps = 0
+while lights[steps % 4]:
+    lights[steps % 4] = 0
+    steps += 1
+# After a full round, everything is dark, also the first one.
+print("page", steps % 4, "leaves after", steps, "steps")`,
+          'Leave one light off: use `[1, 1, 0, 1]`.',
+          '[1, 1, 1, 1] ~> [1, 1, 0, 1]',
+          'after 2 steps',
         ),
       ),
       page(
@@ -399,9 +431,18 @@ Each step makes the next one worse. Only one thing helps: do less at the same ti
         `You notice that your computer has nearly stopped, and the disk light is always on.
 
 It’s odd, but true: by letting one program *wait*, you make all of them faster.`,
-        guess(
-          'What helps most, right now?',
-          'A faster processor=It’s bored anyway.|*Close a program=Yes. The others get back their working sets, and suddenly everything runs.|Start a program that tidies up=It would need memory itself.',
+        python(
+          `programs = 5  # try 4
+needs, frames = 3, 12
+
+# One less, and all the others can breathe again.
+if programs * needs > frames:
+    print("everyone waits for the disk")
+else:
+    print("everyone works")`,
+          'Close one: `4` programs.',
+          'programs = 5 ~> programs = 4',
+          'everyone works',
         ),
       ),
     ],
@@ -461,9 +502,22 @@ Then, just when they’re needed most, it’s their turn to go. With fewer frame
         `With [[LRU]], this can’t happen. The reason is easy to see: what’s in memory with three frames is always also there with four.
 
 Rules with this property can be trusted: more memory never hurts.`,
-        guess(
-          'Why is that so?',
-          'LRU knows the future=It only knows the past, just like FIFO.|*It keeps the most recently used ones=Yes. The last three are always part of the last four.|It never throws anything out=It does, just like all the others.',
+        python(
+          `small = 2  # try 4
+reads = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3]
+
+def newest(places):
+    line = []
+    for page in reads:
+        line = [p for p in line if p != page] + [page]
+    return line[-places:]
+
+# The larger memory always holds everything the smaller one has.
+print(newest(small), "is part of", newest(small + 1))
+print(set(newest(small)) <= set(newest(small + 1)), "with", small)`,
+          'Look at a larger one: use `4` places.',
+          'small = 2 ~> small = 4',
+          'True with 4',
         ),
       ),
     ],
