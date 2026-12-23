@@ -1,19 +1,11 @@
 import { sim } from '../../read/model.ts'
 import { replay } from '../experiments.ts'
 import { scenes } from './scenes.ts'
+import { tries } from '../hands/index.ts'
 import { cards, designLessons } from '../course.ts'
 import { rounds } from '../cases.ts'
 import { compute, experiment, fmt, setting, meter, increasing, type Card } from '../model.ts'
-import {
-  cards as reveal,
-  choose,
-  lesson,
-  page,
-  parts,
-  walk,
-  versus,
-  type Touch,
-} from '../../read/model.ts'
+import { choose, lesson, page, parts, walk, versus, withHands, type Touch } from '../../read/model.ts'
 export { terms } from './terms.ts'
 function explain([title, prompt, how, points, challenge, m, basis, trade, follow]: Card, i: number) {
   const l = designLessons[i],
@@ -42,7 +34,7 @@ function explain([title, prompt, how, points, challenge, m, basis, trade, follow
       : nonRank === 0
         ? parts('row', points)
         : nonRank === 1
-          ? reveal(points)
+          ? walk(points)
           : choose(
               labels.join('|'),
               pairs.map(([, meaning]) => '{} · ' + meaning + '.'),
@@ -86,4 +78,4 @@ function explain([title, prompt, how, points, challenge, m, basis, trade, follow
     ],
   )
 }
-export const taught = Object.fromEntries(cards.map((c, i) => [817 + i, explain(c, i)]))
+export const taught = withHands(Object.fromEntries(cards.map((c, i) => [817 + i, explain(c, i)])), tries)

@@ -177,6 +177,7 @@ try {
     [544, 'operating-systems'],
     [704, 'computer-architecture'],
     [816, 'cs-concepts-for-technical-interviews'],
+    [880, 'system-design-interviews'],
   ]) {
     await start(a, id)
     await save(a)
@@ -188,32 +189,7 @@ try {
     await save(b)
     await click(a, 'Close')
   }
-  // Carry a saved capacity setting across devices before exporting all ten courses.
-  await a.goto(url + '#lesson/880')
-  await answerFirst(a, allLessons[879])
-  await click(a, 'Check answer')
-  await click(a, 'Continue')
-  await reach(a, 880, 'between')
-  await a.getByRole('slider').fill('4')
-  await click(a, 'Bookmark lesson')
-  await click(a, 'Exit lesson')
-  await click(a, 'Sync')
-  await click(a, 'Sync now')
-  await a.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Close')
-  await b.goto(url + '#system-design-interviews')
-  await click(b, 'Continue course')
-  await b.waitForURL(url + '#lesson/880')
-  assert.equal(await b.getByRole('slider').inputValue(), '4')
-  await b.getByRole('slider').fill('8')
-  await click(b, 'Check answer')
-  await click(b, 'Back to course')
-  await click(b, 'Sync')
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(a, 'Close')
+  // Carry a saved setting across devices before exporting all ten courses.
   await a.goto(url + '#lesson/944')
   await answerFirst(a, allLessons[943])
   await click(a, 'Check answer')

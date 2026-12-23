@@ -515,7 +515,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
               <Inline text={r.task} />
             </span>
           </p>
-          {r.fix.length > 0 && !won && (
+          {r.fix.length > 0 && (!won || code === r.code) && (
             <button
               onClick={() => {
                 const next = r.fix.every(([from]) => code.includes(from))

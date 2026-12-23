@@ -15,11 +15,11 @@ Where the project stands and what changed, updated with every change. For the de
 | Operating Systems                    | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
 | Computer Architecture                | 160     | 1054  | 41%                 | 28%   | 30%      | 330             | 180                    |
 | CS Concepts for Technical Interviews | 112     | 742   | 42%                 | 28%   | 30%      | 273             | 99                     |
-| System Design Interviews             | 64      | 320   | 43%                 | 29%   | 29%      | 64              | 8                      |
+| System Design Interviews             | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
 | AI Agents and Agentic Systems        | 64      | 320   | 43%                 | 29%   | 29%      | 32              | 32                     |
 | Databases & Management               | 80      | 400   | 43%                 | 29%   | 29%      | 80              | 10                     |
 
-All ten courses are complete: 1,024 lessons, 6,669 pages, 2,044 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All ten courses are complete: 1,024 lessons, 6,797 pages, 2,108 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 

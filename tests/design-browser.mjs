@@ -1,7 +1,9 @@
 import { briefs } from '../src/design/briefs.ts'
 import { programs } from '../src/design/programs.ts'
 import { diagrams } from '../src/design/routes.ts'
-import { answerFirst, launch, missFirst, pages, reach, read } from './solve.mjs'
+import { cross, launch, reach, walk } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import assert from 'node:assert/strict'
 import { design as course } from '../src/courses.ts'
 import { rounds } from '../src/design/cases.ts'
@@ -26,11 +28,6 @@ try {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const click = (name) => button(name).click()
   const tap = (l) => l.evaluate((e) => e.click())
-  const next = () => tap(loc('.checkbar .pill:enabled'))
-  const passed = async () => {
-    await next()
-    await loc('.feedback.good').waitFor()
-  }
   const follow = async (hash) => {
     await page.goto(url + '#' + hash)
     await page.waitForURL(url + '#' + hash)
@@ -43,97 +40,59 @@ try {
   assert.equal(await page.title(), 'System Design Interviews · BitLearn')
   assert.equal(await loc('vite-error-overlay,[data-nextjs-dialog-overlay]').count(), 0)
   assert.equal(await loc('.unit').count(), 8)
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 45000 })
-  await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await missFirst(page, course.lessons[0])
-  const checkWidth = async () =>
+  const checkWidth = async (on = page) =>
     assert(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      page.url() + ' too wide',
+      await on.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      on.url() + ' too wide',
     )
-  const run = async (expected) => {
-    await page.locator('.run-go').click()
-    await loc('.run-screen').filter({ hasText: expected }).waitFor()
+  const run = async (expected, on = page) => {
+    await on.locator('.run-go').click()
+    await on.locator('.run-screen').filter({ hasText: expected }).waitFor()
   }
-  for (const [i, l] of course.lessons.entries()) {
-    try {
-      await page.waitForURL(url + '#lesson/' + l.id)
-      if (i === 0) {
-        await loc('.sd-board').waitFor()
-        await page.reload()
-        await loc('.sd-board').waitFor()
-      }
-      if (i % 8 === 6) await page.setViewportSize({ width: 390, height: 844 })
-      await checkWidth()
-      if (i === 0) {
-        await next()
-        await loc('.sd-more summary').click()
-        await click('Next hop')
-        await loc('.sd-trace code').filter({ hasText: 'miss' }).waitFor()
-        await click('Previous page')
-      }
-      if (i % 8 === 7) {
-        await next()
-        await loc('.sd-incident').waitFor()
-        await tap(loc('.sd-incident .sd-btns button').first())
-        await loc('.sd-events li').waitFor()
-        await click('Previous page')
-      }
-      await answerFirst(page, l)
-      await checkWidth()
-      await passed()
-      await next()
-      await read(page, pages(l, 'between').slice(0, 1))
-      const box = page.getByLabel('Python code', { exact: true })
-      const m = cards[i][5]
-      const example = python(m)
-      assert.equal(await box.inputValue(), example)
-      await checkWidth()
-      await run(compute(m, 2) + ' ' + m[5])
-      assert.equal(await loc('.run[data-won]').count(), 0)
-      await reach(page.locator('.rd-page'))
-      await loc('.run-screen')
-        .filter({ hasText: compute(m, other(m)) + ' ' + m[5] })
-        .waitFor()
-      await box.fill(
-        example.replace(/= \d+/, m[0] === 'miss' ? '= 40' : '= 4') + '\nprint("edited",result + 7)',
-      )
-      await run('edited ' + (compute(m, 4) + 7))
-      if (!i) {
-        await box.fill('print(1 / 0)')
-        await run('ZeroDivisionError')
-      }
-      await click('Reset')
-      assert.equal(await box.inputValue(), example)
-      await next()
-      await loc('.lm-work').waitFor()
-      await checkWidth()
-      if (!i) {
-        await loc('.sd-plot button').nth(1).click()
-        await click('Check answer')
-        await page.getByText('Try again').waitFor()
-        await click('Reset visualization')
-        assert(await button('Check answer').isDisabled())
-      }
-      await page.getByRole('slider').fill(l.demo.key)
-      if (l.id % 8 === 0) {
-        await page.reload()
-        assert.equal(await page.getByRole('slider').inputValue(), l.demo.key)
-      }
-      await passed()
-      await next()
-      await read(page, pages(l, 'after'))
-      if (i % 8 === 6) await page.setViewportSize({ width: 1280, height: 800 })
-      if (l.id % 8 === 0) console.log('PASS', rounds[l.unit].name)
-    } catch (e) {
-      console.error(l.id, (await loc('body').innerText()).slice(-550), errors.slice(-4))
-      throw e
+  // Read a lesson, and stop at its estimate to run it as it is, changed and with new lines.
+  const visit = async (on, l) => {
+    const i = l.id - course.lessons[0].id,
+      told = pagesOf(taught[l.id]),
+      at = told.findIndex((p) => p.title.startsWith('Try it')),
+      inside = told.findIndex((p) => p.title.startsWith('Inside'))
+    if (i % 8 === 6) await on.setViewportSize({ width: 390, height: 844 })
+    await checkWidth(on)
+    await walk(on, l, 0, inside)
+    await checkWidth(on)
+    if (!i) {
+      await on.locator('.sd-more summary').click()
+      await on.getByRole('button', { name: 'Next hop', exact: true }).click()
+      await on.locator('.sd-trace code').filter({ hasText: 'miss' }).waitFor()
     }
+    await walk(on, l, inside, at)
+    const box = on.getByLabel('Python code', { exact: true })
+    const m = cards[i][5]
+    const example = python(m)
+    assert.equal(await box.inputValue(), example)
+    await checkWidth(on)
+    await run(compute(m, 2) + ' ' + m[5], on)
+    assert.equal(await on.locator('.run[data-won]').count(), 0)
+    await reach(on.locator('.rd-page'))
+    await on
+      .locator('.run-screen')
+      .filter({ hasText: compute(m, other(m)) + ' ' + m[5] })
+      .waitFor()
+    await box.fill(
+      example.replace(/= \d+/, m[0] === 'miss' ? '= 40' : '= 4') + '\nprint("edited",result + 7)',
+    )
+    await run('edited ' + (compute(m, 4) + 7), on)
+    if (!i) {
+      await box.fill('print(1 / 0)')
+      await run('ZeroDivisionError', on)
+    }
+    await on.getByRole('button', { name: 'Reset', exact: true }).click()
+    assert.equal(await box.inputValue(), example)
+    await walk(on, l, at)
+    if (i % 8 === 6) await on.setViewportSize({ width: 1280, height: 800 })
   }
-  await page.waitForURL(url + '#' + course.path)
-  await button('Review course').waitFor()
+  await cross(page, url, course, visit)
   await page.getByRole('link', { name: 'Practice', exact: true }).click()
   await page.getByText(/64 of 64/).waitFor()
   await click('Bookmarks')
@@ -198,7 +157,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'PASS 448 screens offline, 72 original and edited Python programs, 24 interview questions, 18 request paths, 8 incidents and load drills, bookmarks, retries, saved progress and practice',
+    'PASS every page offline, 72 original and edited Python programs, 24 interview questions, 18 request paths, 8 incidents and load drills, bookmarks, saved progress and practice',
   )
 } finally {
   await browser.close()
