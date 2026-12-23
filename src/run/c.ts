@@ -63,9 +63,10 @@ const suffix = (t: Type) =>
   t.k === 'int' ? (t.signed ? 'i' : 'u') + t.size : t.k === 'float' ? 'f' + t.size : 'p8'
 
 type Token = { s: string; k: 'id' | 'num' | 'str' | 'chr' | 'op' | 'end'; line: number }
+let standard = new Map<string, Token[]>()
 function scan(src: string): Token[] {
   const out: Token[] = [],
-    macros = new Map<string, Token[]>()
+    macros = new Map(standard)
   let line = 1,
     i = 0
   const rule =
@@ -88,10 +89,21 @@ function scan(src: string): Token[] {
   }
   return [...out, { s: 'the end of the program', k: 'end', line }]
 }
+// The borders of the number types, as in limits.h
+standard = new Map(
+  Object.entries({
+    INT_MAX: '2147483647',
+    INT_MIN: '(-2147483647 - 1)',
+    UINT_MAX: '4294967295u',
+    CHAR_MAX: '127',
+    CHAR_MIN: '-128',
+    UCHAR_MAX: '255',
+  }).map(([name, value]) => [name, scan(value).slice(0, -1)]),
+)
 const escapes: Record<string, string> = { n: '\n', t: '\t', '0': '\0', r: '\r', a: '\x07' }
+// Text is stored as UTF-8 bytes, one character of the string for each byte.
 const plain = (s: string) =>
-  s
-    .slice(1, -1)
+  String.fromCharCode(...new TextEncoder().encode(s.slice(1, -1)))
     .replace(/\\(x[\da-fA-F]{1,2}|.)/g, (_, c: string) =>
       c[0] === 'x' && c.length > 1 ? String.fromCharCode(parseInt(c.slice(1), 16)) : (escapes[c] ?? c),
     )
@@ -732,8 +744,9 @@ const copy=(a,b,n)=>{ck(a,n);ck(b,n);new Uint8Array(M.buffer).copyWithin(a,b,b+n
 const zero=(a,n)=>{if(n)new Uint8Array(M.buffer,ck(a,n),n).fill(0)};
 const put=(a,s)=>{for(let i=0;i<=s.length;i++)st.u1(a+i,i<s.length?s.charCodeAt(i):0)};
 const str=(p)=>{let s='';for(let c;(c=ld.u1(p));p++)s+=String.fromCharCode(c);return s};
-const print=(s)=>{O+=s;const i=O.lastIndexOf('\\n');if(i>=0){say(O.slice(0,i));O=O.slice(i+1)}};
-const flush=()=>{if(O)say(O);O=''};
+const utf=(s)=>new TextDecoder().decode(Uint8Array.from(s,(c)=>c.charCodeAt(0)));
+const print=(s)=>{O+=s;const i=O.lastIndexOf('\\n');if(i>=0){say(utf(O.slice(0,i)));O=O.slice(i+1)}};
+const flush=()=>{if(O)say(utf(O));O=''};
 const blocks=new Map(),spare=[];
 const format=(f,a)=>{let k=0;return str(f).replace(/%([-0+ #]*)(\\d*)(?:\\.(\\d+))?(?:hh|h|ll|l|z)?([diuxXofeEgcsp%])/g,(_,flag,width,dot,kind)=>{if(kind==='%')return'%';if(k>=a.length)die('printf has more % signs than values');let x=a[k++],t;
 if(kind==='s')t=x?str(x).slice(0,dot===undefined?undefined:+dot):'(null)';else if(kind==='c')t=String.fromCharCode(Number(x)&255);else if(kind==='p')t='0x'+x.toString(16);
