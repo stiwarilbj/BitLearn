@@ -11,6 +11,7 @@ import {
   page,
   parts,
   ruler,
+  sim,
   steps,
   strip,
   table,
@@ -337,12 +338,14 @@ The notes work in both cases. In the second one, a note may be replaced when a b
     [
       page(
         'No way through',
-        `And if walls block every way?
+        `And if walls block every way? The robot looks at every square it can reach, its list runs empty, and it never saw the goal. Try it out in this warehouse.
 
-Decide on it together before you write code, and test it. An unreachable goal is the first thing an interviewer will try.`,
-        guess(
-          'The queue is empty, and you never saw G. What do you return?',
-          'The longest route you found=It leads nowhere useful. A robot would follow it and be stuck.|*What you’ve agreed on=Yes: an empty route, or None. Just make sure it can’t be confused with a real one.|Keep searching=Every reachable square has been visited. There’s nothing left to try.',
+What should your program return then? An empty list, \`None\`, an error? Decide on it together before you write code, and test it. An unreachable goal is the first thing an interviewer will try.`,
+        sim(
+          'maze',
+          { way: 'bfs', map: 0 },
+          "Block the last gaps, so that there's no way to the goal at all. Then let it search.",
+          'found=0 seen>=1',
         ),
       ),
     ],
@@ -456,15 +459,25 @@ When a new problem reminds you of an old one, say so. *It’s like counting stai
       ),
       page(
         'The trouble with zero',
-        `Most wrong solutions fail because of the zero. Try these four.
+        `Most wrong solutions fail because of the zero. It has no letter of its own and can only be the end of 10 or 20. This program handles that, and it counts how many ways there are to read a message.
 
-Put them into your tests before you write the code. The first line of the program above also needs a check: a message that *begins* with 0 has no reading at all.`,
-        choose('10|101|100|01', [
-          '{} can be read in **one way**: J.',
-          '{} can be read in **one way**: J, A.',
-          '{} can be read in **no way**. The last zero has no partner.',
-          '{} can be read in **no way**. No letter starts with 0.',
-        ]),
+Try 10, 101, 100 and 01, and predict the answer before you run each of them. If your own program gets all four right, it'll probably survive the interview.`,
+        sim(
+          'code',
+          {
+            code: `text = "121"
+ways = [1] + [0] * len(text)
+for i in range(1, len(text) + 1):
+    if text[i - 1] != "0":
+        ways[i] += ways[i - 1]
+    if i > 1 and 10 <= int(text[i - 2:i]) <= 26:
+        ways[i] += ways[i - 2]
+print(ways)
+print("ways to read it:", ways[-1])`,
+          },
+          "Find a message that can't be read at all.",
+          'edited=1 ended=1 answer=0',
+        ),
       ),
     ],
     [],

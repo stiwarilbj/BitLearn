@@ -15,6 +15,7 @@ import {
   machine,
   page,
   race,
+  sim,
   stack,
   steps,
   teach,
@@ -357,11 +358,14 @@ Backpropagation gets every weight's share of the blame in a single backward swee
       ),
       page(
         'Follow the complaint',
-        `Here is the same idea as a story. The restaurant gets a bad review for a salty soup. The manager asks the chef, the chef asks the cook, and the cook looks at the spoon.
+        `A restaurant gets a bad review for a salty soup. The manager asks the chef, the chef asks the cook, and the cook looks at the spoon. At each step, the complaint is translated into something the next person can act on.
 
-At each step the complaint gets translated into something the next person can act on. "Bad review" is useless to the cook. "Half a spoon less" is not.`,
-        walk(
-          'Loss=The guess was bad: too much *tea*, too little *water*.|Last layer=The vector should lean a bit more toward *water*.|Middle layer=This feature should have been weaker.|One weight=Go down by 0.0003.',
+In this network, the complaint starts at the right, where the answer comes out, and travels to the left. After each pass, every line has been changed a little, according to its own share of the blame. That's why they all get thicker or thinner at the same time.`,
+        sim(
+          'net',
+          { data: 'xor', layers: [4], act: 'tanh', rate: 0.3 },
+          'Make ten single passes and watch which lines grow.',
+          'epochs>=10',
         ),
       ),
     ],
@@ -440,12 +444,14 @@ Strangely, all those directions seem to help. In a small landscape you can get s
     [
       page(
         'One batch is a rough guide',
-        `The slope you feel isn't the true one. It comes from a small batch of text, maybe a few hundred pages out of billions. The next batch would point somewhat elsewhere.
+        `The slope you feel isn't the true one. It comes from a small batch of text, maybe a few hundred pages out of billions. The next batch would point somewhat elsewhere, so the path down looks a bit drunk.
 
-That sounds like a flaw, and it does make the path wobbly. But a thousand rough steps beat one perfect step, because reading everything before you move would take months.`,
-        guess(
-          'Why not use all the text for every step?',
-          "It would give a worse direction=It would give a better one, just far too slowly.|*Each step would take months=Right. Rough and often wins over perfect and rare.|The text doesn't fit on disk=It does. Time is the problem here.",
+That sounds like a flaw. But a thousand rough steps beat one perfect step, because reading everything before you move would take months. And near the bottom, a smaller learning rate calms the wobble.`,
+        sim(
+          'hill',
+          { land: 'valley', rate: 0.4, noise: 1.5, at: [-2.6, 1.6] },
+          'Get below a height of 0.1, although every slope is a rough guess.',
+          'height<=0.1',
         ),
       ),
     ],
@@ -512,12 +518,14 @@ The tricky case is the first one. A run with timid steps looks healthy, and you 
     [
       page(
         'Finding a good rate cheaply',
-        `Nobody can work out the right rate on paper. So people try a few on a small model for a short time and look at the curves. The best one usually sits just below the point where things start to blow up.
+        `Nobody can work out the right rate on paper. So people try a few on a small model for a short time and look at what happens. Do the same here. Go up in steps until the ball flies out of the valley, and then go back a little.
 
-Small models have one more use here. If you scale the design carefully, the best rate for the small one also works for the large one, and that saves you some very expensive guessing.`,
-        guess(
-          'Rates of 0.001 and 0.003 both train well. 0.01 blows up. Which would you use for the long run?',
-          "0.001, to be safe=It would work, and take longer than it needs to.|*0.003=Good choice. It's quick, and there is still some room before trouble starts.|0.009=One rough batch and you're over the edge.",
+The best rate usually sits just below the point where things blow up. Small models have one more use here. If you scale the design carefully, the best rate for the small one also works for the large one, and that saves you some very expensive guessing.`,
+        sim(
+          'hill',
+          { land: 'valley', rate: 0.1, at: [-2.7, 1.3] },
+          'At this rate, it takes 99 steps to get below 0.05. Do it in 15 with a better one.',
+          'height<=0.05 steps<=15',
         ),
       ),
     ],

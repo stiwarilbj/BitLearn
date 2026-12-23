@@ -1,0 +1,194 @@
+// One way to reach the goal of every simulator in a lesson, by lesson ID and page title. Steps are
+// separated by " > ". "Train" presses a button, "Next*3" presses it three times, "Rate=2" sets a
+// slider, menu or text, "Code~old~new" changes part of a text, "@0.2,0.7" taps the drawing there,
+// and "Right phone/milk" presses the button in the part with that name.
+export const moves = {
+"824 Inside · A region goes dark":"Edit target > Scan link > Purge edge > Scan link",
+"832 Inside · Publish lag":"Publish > Open feed > Toggle merge > Open feed",
+"840 Inside · Reconnect storm":"Receive 43 > Receive 43 > Receive 42 > Receive 44",
+"848 Inside · The premiere":"Fetch 8 Mbps > Switch link > Fetch 2 Mbps",
+"856 Inside · Late payment":"Hold A > Expire A > Hold B > Charge A > Refund A",
+"864 Inside · A silent provider":"Lose receipt > Check status",
+"872 Inside · Airport closure":"Offer driver > Expire first > Offer driver > Accept #1 > Accept #2",
+"880 Inside · A noisy tenant":"Cap tenant at four > Burst of six > Send health",
+  '20 See it as area': 'Slope=0.5 > Start=2.5',
+  '21 The middle doesn’t care about extremes': 'As they are',
+  '23 Don’t get carried away': 'Shape=2',
+  '26 Level ground isn’t always the bottom': '@0.7,0.4 > Step*25',
+  '27 Why multiply by the slope?': 'Step*12',
+  '28 Going up instead of down': 'Learning rate=0.6 > Step*24',
+  '29 A rough slope is good enough': 'Noise in each step=2 > Step*25',
+  '30 Why the zigzag disappears': 'Momentum=0.7 > Step*10',
+  '30 It can roll too far': 'Momentum=0.6 > Step*22',
+  '33 Halfway is just a habit': 'Cutoff=44',
+  '34 The line in two dimensions': 'Train',
+  '35 This has a name you’ve heard': 'Train',
+  '38 Which way each number moves': 'Cutoff=50',
+  '39 Prices depend on who pays': 'Cutoff=29',
+  '41 Each problem has its own cure': 'Shape=2',
+  '42 Room to bend': 'More: Neurons*2 > Train',
+  '43 The tailor who went too far': 'Shape=2',
+  '45 Why large weights are suspicious': 'Penalty for bending=4',
+  '49 The program picks the questions': 'Best next cut*5',
+  '50 Pure and tiny': 'Best next cut*12',
+  '52 Try them all': 'Best next cut',
+  '53 Cut back the roses': 'Undo*9',
+  '57 How many should you ask?': 'Neighbors that vote=7',
+  '60 The unit decides': 'Importance of left and right=0.2',
+  '63 Bending has a price': 'Fewer: Hidden layers > Fewer: Neurons*4 > Train',
+  '63 An island in the sea': 'x² > y² > Train',
+  '66 Territories on a map': 'More: Centers > Step',
+  '67 Then everybody chooses again': 'Step*14',
+  '68 It depends on where you start': 'New starting places > Step*14',
+  '69 Why the cost can’t decide': 'More: Centers*5 > Step*24',
+  '70 What gets lost': 'Angle of the line=120',
+  '71 Turn until it’s widest': 'Angle of the line=30',
+  '73 How to read the names': 'Cutoff=42',
+  '75 How to cheat at precision': 'Cutoff=70',
+  '76 How to cheat at recall': 'Cutoff=20',
+  '77 Is equal weight what you want?': 'Cutoff=45',
+  '78 One curve for every threshold': 'Distance between the piles=60',
+  '95 Break the rhythm': 'A random time up to that',
+  '98 Follow the arrows': 'A > Send a message',
+  '99 It isn’t about the same moment': 'Event on C*2',
+  '100 Watch it catch up': 'Event on A*2 > B > Send a message',
+  '102 Watch the lists grow': 'Send a message*2',
+  '107 The same question, two answers': 'Write > Read > Let them catch up > Read',
+  '111 Making a follower the leader': 'leader. Switch it off > Run',
+  '122 The trouble with the remainder': 'Add a server',
+  '126 And when one leaves': 'Take one away',
+  '127 Many small positions': 'Places per server=40',
+  '130 The rule': 'A write waits for=3 > A read asks=3 > Write > Read > Write > Read > Write > Read',
+  '136 Put it to the test': 'Copy 1 > Copy 2 > Copy 3 > Write',
+  '137 Three roles and how they change': 'Step*32',
+  '142 Watch an entry become final': 'Send command 1 > Send command 2 > Run',
+  '144 Life goes on elsewhere': 'Cut the network > Run',
+  '161 Say what you want, not the result':
+    'A count per phone > Left phone/one lap > Right phone/one lap > Let them meet',
+  '164 What’s thrown away': 'Left phone/new note > Right phone/new note > Let them meet',
+  '166 Why you can’t just add':
+    'Left phone/one lap > Right phone/one lap*2 > Let them meet > Left phone/one lap > Let them meet',
+  '167 Give every addition a name tag': 'Left phone/milk > Right phone/milk*2 > Let them meet',
+  '171 Near the limit, it gets ugly': 'Requests per second=9',
+  '173 Spread by chance or by plan': 'A random time up to that',
+  '174 The curve that falls off': 'Room in the line=3',
+  '185 Watch it find a pair':
+    'Edit the code > Python code~[3, 8, 3]~[3, 8] > Python code~if target~seen.add(n)\n    if target > Run this version > Step=999',
+  '186 Three ways to begin':
+    'Edit the code > Python code~best = 0~best = temps[0] > Run this version > Step=999',
+  '188 From steps to seconds': 'Bars=48',
+  '190 What the memory costs': 'Buckets=15',
+  '191 Read the evidence':
+    'Edit the code > Python code~[2, -1, 3]~[-3, -5] > Run this version > Step=999',
+  '193 One vote at a time':
+    'Edit the code > Python code~"olives"]~"olives", "cheese", "cheese"] > Run this version > Step=999',
+  '197 Ask, then write it down':
+    'Edit the code > Python code~    seen[total] = seen.get(total, 0) + 1\n    count += seen.get(total - target, 0)~    count += seen.get(total - target, 0)\n    seen[total] = seen.get(total, 0) + 1 > Run this version > Step=999',
+  '200 A loop inside a loop':
+    'Edit the code > Python code~    if x - 1 in ids:\n        continue\n~ > Run this version > Step=999',
+  '201 Watch the fingers':
+    'Edit the code > Python code~target = 16~target = 22 > Run this version > Step=999',
+  '203 Two of each, please':
+    'Edit the code > Python code~keep = 1~keep = 2 > Run this version > Step=999',
+  '206 With and without':
+    'Edit the code > Python code~left = last[c] + 1~left = max(left, last[c] + 1) > Run this version > Step=999',
+  '209 Follow the range':
+    'Edit the code > Python code~target = 42~target = 99 > Run this version > Step=999',
+  '215 Find it in ten seconds':
+    'Edit the code > Python code~(left + right)~(left + right + 1) > Run this version > Step=999',
+  '217 Three ways to be wrong':
+    'Edit the code > Python code~text = "{[]}"~text = "{[]" > Run this version > Step=999',
+  '219 A very hot day':
+    'Edit the code > Python code~[6, 4, 3, 5, 7]~[7, 6, 5, 4, 3, 2, 1, 9] > Run this version > Step=999',
+  '222 Two lists at any time':
+    'Edit the code > Python code~    rest = head.next\n    head.next = done~    head.next = done\n    rest = head.next > Run this version > Step=999',
+  '225 Low and wide':
+    'Number=30 > Insert > Number=70 > Insert > Number=20 > Insert > Number=40 > Insert > Number=60 > Insert > Number=80 > Insert',
+  '227 Looking something up': 'Number=65 > Find',
+  '227 When the tree tips over': 'Number=40 > Insert > Number=50 > Insert > Number=60 > Insert',
+  '233 A newcomer climbs up': 'Number=1 > Insert',
+  '236 Zip them together':
+    'Edit the code > Python code~a = [2, 7]~a = [1, 2] > Run this version > Step=999',
+  '237 Which end wins?':
+    'Edit the code > Python code~last[1] = end~last[1] = max(last[1], end) > Run this version > Step=999',
+  '238 If you get it wrong':
+    'Edit the code > Python code~key=lambda m: (m[0], -m[1])~ > Run this version > Step=999',
+  '239 Three rules that sound good':
+    'Edit the code > Python code~lambda s: s[0]~lambda s: s[1] > Run this version > Step=999',
+  '240 A strong stone too far away':
+    'Edit the code > Python code~[2, 1, 0~[3, 1, 0 > Run this version > Step=999',
+  '241 Like a ripple':
+    'Row 4, column 8 > Row 5, column 8 > Row 6, column 8 > Row 7, column 8 > Row 8, column 8 > Row 3, column 8 > Row 9, column 8 > Search',
+  '242 Same map, different order': 'Breadth first > Search',
+  '244 Corners count, or do they?':
+    'Edit the code > Python code~(-1, 0)]~(-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)] > Run this version > Step=999',
+  '247 The assumption underneath': 'Dijkstra > Search',
+  '249 One item at a time':
+    'Edit the code > Python code~"boots"]~"boots", "hat", "book", "torch"] > Run this version > Step=999',
+  '251 With and without the copy':
+    'Edit the code > Python code~found.append(path)~found.append(path[:]) > Run this version > Step=999',
+  '256 Row by row':
+    'Row 1, column 1 > Row 2, column 3 > Row 3, column 5 > Row 4, column 2 > Row 5, column 4',
+  '257 Write it down': 'Remember answers',
+  '258 Every other day?':
+    'Edit the code > Python code~[3, 7, 4, 6]~[9, 1, 1, 9] > Run this version > Step=999',
+  '259 Coins of 1, 5 and 6':
+    'Edit the code > Python code~[1, 5, 6]~[1, 6] > Run this version > Step=999',
+  '260 One row is enough': 'Edit the code > Python code~3, 4~5, 5 > Run this version > Step=999',
+  '263 From which end?':
+    'Edit the code > Python code~range(weight, 5)~range(4, weight - 1, -1) > Run this version > Step=999',
+  '269 No way through':
+    'Row 1, column 9 > Row 2, column 9 > Row 10, column 9 > Row 11, column 9 > Search',
+  '271 The trouble with zero': 'Edit the code > Python code~"121"~"100" > Run this version > Step=999',
+  '275 Where counting breaks': 'Words it looks back=4 > Keep writing',
+  '278 An early slip travels': 'Next word*12',
+  '279 A quick way to tell them apart': 'Detective > Keep writing',
+  '291 One number from two lists': 'Left and right=-1 > Down and up=3',
+  '293 Directions carry meaning too': 'girl > woman > man',
+  '301 Test it on your own text': 'Place of the blue word=9 > Place of the yellow word=12',
+  '302 What a leak looks like': 'Hide the words after it',
+  '305 Listening by degrees': 'Multiply all scores by=3',
+  '311 The step in one sentence': '@0.28,0.5',
+  '314 Many heads, same bill': 'Attention heads=4',
+  '317 A unit that wakes up': 'Connection from layer 2, number 3 to number 1 > Cut this connection',
+  '323 It doesn’t make a model smarter': 'Temperature=0.2 > Keep writing',
+  '333 Follow the complaint': 'One pass*10',
+  '334 One batch is a rough guide': 'Roll',
+  '335 Finding a good rate cheaply': 'Learning rate=0.8 > Step*15',
+  '341 Why zigzags are wasteful': 'Momentum=0.6 > Step*11',
+  '363 Work it out for a real model': 'Chats at the same time=10',
+  '364 What the savings buy': 'Heads that share one memory=2',
+  '367 Smaller is often faster': '4',
+  '418 Who pays for the order?': 'Arrives at=4',
+  '420 Step by step': 'Shortest time left',
+  '421 The size of the slice': 'Time slice=3',
+  '422 A journey downward': 'Levels',
+  '424 Measure both sides': 'Shortest time left',
+  '435 Two people, one note':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A*2 > Run the next line of thread B*2',
+  '437 Half a lock is none':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A*2 > Run the next line of thread B*2',
+  '441 Help from the hardware':
+    'Run the next line of thread A*5 > Run the next line of thread B*5 > Start over > Run the next line of thread B*5 > Run the next line of thread A*5',
+  '449 Two locks are enough': 'Run the next line of thread A > Run the next line of thread B',
+  '450 Which one can you do without?': 'Guest 1 > Guest 2 > Guest 3 > Guest 4 > Guest 5',
+  '451 Which order?': 'Lower number first > Start dinner',
+  '460 Pieces of equal size': 'Bit 7 of > Bit 6 of > Bit 4 of > Look it up',
+  '461 If there’s no entry': 'Bit 4 of > Look it up',
+  '465 What can you change?': 'Table in two levels > Page 7 is in frame > Page 10 is in frame',
+  '468 Hit or miss': 'Look it up > Five further*6',
+  '475 Watch it work':
+    'Ask for page 4 > Ask for page 1 > Ask for page 2 > Ask for page 3 > Ask for page 4',
+  '476 FIFO against LRU': 'Longest unused',
+  '479 The cliff': 'Frames=4',
+  '480 Your turn to be surprised': 'Frames=4',
+  '481 How do holes appear?':
+    'Free block 1 > Free block 3 > Free block 5 > Cells to ask for=16 > Ask for 16',
+  '482 Three strategies':
+    'Smallest that fits > Cells to ask for=7 > Ask for 7 > Cells to ask for=12 > Ask for 12 > Cells to ask for=14 > Ask for 14',
+  '483 Take out the wall': 'Free block 1 > Free block 2',
+  '484 A request for 3':
+    'Cells to ask for=3 > Ask for 3 > Cells to ask for=5 > Ask for 5 > Cells to ask for=9 > Ask for 9',
+  '506 Not quite the best': 'Up, then down',
+  '507 Ride along': 'Up, then down',
+}

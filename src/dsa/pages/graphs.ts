@@ -13,6 +13,7 @@ import {
   map,
   note,
   page,
+  sim,
   strip,
   table,
   walk,
@@ -30,12 +31,14 @@ How many handshakes is it to someone you’ve never met?`,
       ),
       page(
         'Like a ripple',
-        `Throw a stone into a pond, and the wave reaches everything close by before it reaches the rest. [[Breadth-first search]] does that with a graph.
+        `Throw a stone into a pond, and the wave reaches everything close by before it reaches the rest. [[Breadth-first search]] does that with a map. Press Search and watch it spread.
 
-Because it goes outward layer by layer, the *first* time you meet someone is also the shortest way to them.`,
-        walk(
-          'Start=You. 0 handshakes.|Layer 1=Ana and Eve.|Layer 2=Ben and Cal. Cal can be reached in two ways and still counts only once.|Layer 3=Dan. Three handshakes.',
-          (i) => net('You Ana Ben Eve Cal Dan', '01 03 12 14 34 45', [[0], [1, 3], [2, 4], [5]][i]),
+Because it goes outward layer by layer, the *first* time you reach a square is also the shortest way to it. When it gets to the goal, it's done. Then it follows its own tracks back.`,
+        sim(
+          'maze',
+          { way: 'bfs', map: 3 },
+          'The shortest way is 10 steps long. Build a wall in the middle until it takes at least 14, and search again.',
+          'cost>=14 found=1',
         ),
       ),
     ],
@@ -92,14 +95,14 @@ That’s [[depth-first search]]. Two things keep you sane: a thread that leads y
       ),
       page(
         'Same map, different order',
-        `Here’s one [[graph]], searched in both ways. The numbers show the order of the visits.
+        `[[Depth-first search]] follows one path until it can't go any further. On an open map, that looks rather silly: it wanders across the whole area, although the goal is quite close.
 
-Neither is better. One finds what’s *near*, and the other one quickly gets *far*.`,
-        flip(
-          'Breadth first=B and D are next to A, so they come first.',
-          'Depth first=Behind B there’s C, and it’s visited before D.',
-          net('A B C D E F', '01 12 03 34 45', [0, 1, 3, 2, 4, 5], true),
-          net('A B C D E F', '01 12 03 34 45', [0, 1, 2, 3, 4, 5], true),
+Neither search is better. One finds what's *near*, and the other quickly gets *far* and needs less memory. In a narrow maze, the difference almost disappears. Try that as well.`,
+        sim(
+          'maze',
+          { way: 'dfs', map: 0 },
+          'This search finds a way with 120 steps. Choose another one that gets there in 18.',
+          'found=1 cost<=18',
         ),
       ),
     ],
@@ -225,13 +228,28 @@ Two floods, two islands. It’s the same loop with a search inside that counts g
     [
       page(
         'Corners count, or do they?',
-        `Some tasks say that squares touching at a corner belong together. Look at the same map under both rules.
+        `Some tasks say that squares touching at a corner belong together. This program stores the land as pairs of row and column. It takes one square, floods everything around it and counts one island.
 
-In code, it’s four directions or eight. In the task, it’s one easily missed word.`,
-        choose(
-          'sides|sides and corners',
-          ['If {} count, these are **four islands**.', 'If {} count, it’s **a single island**.'],
-          (i) => squares(3, '1 0 1 0 1 0 0 0 1', i ? [0, 2, 4, 8] : [0]),
+In code, the difference is a list with four directions or eight. In the task, it's one easily missed word. So ask before you write the list.`,
+        sim(
+          'code',
+          {
+            code: `land = {(0, 0), (0, 1), (1, 2), (2, 3), (3, 2)}
+steps = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+islands = 0
+while land:
+    islands += 1
+    todo = [land.pop()]
+    while todo:
+        r, c = todo.pop()
+        for a, b in steps:
+            if (r + a, c + b) in land:
+                land.remove((r + a, c + b))
+                todo.append((r + a, c + b))
+print("islands:", islands)`,
+          },
+          'Add the four diagonal steps, so that everything becomes one island.',
+          'edited=1 ended=1 answer=1',
         ),
       ),
       page(
@@ -456,12 +474,14 @@ When a distance improves, just add another pair. The old one stays in the heap a
       ),
       page(
         'The assumption underneath',
-        `Why may a place be *finished*? Because every other route goes through places that are farther away already, and roads only add miles.
+        `Breadth-first search counts squares. It walks straight through the mud, although each muddy square costs as much as five normal ones. That's a short way and an expensive one.
 
-Negative values do exist, for example when a connection stands for a profit. Then you need a different method, called Bellman-Ford.`,
-        guess(
-          'Suppose one road has a length of −5. What happens?',
-          'Nothing special=The whole argument rests on roads making a route longer.|*A finished place could be wrong=Exactly. A later detour over that road might be shorter.|The program crashes=Worse. It returns a wrong result without a word.',
+[[Dijkstra's algorithm|Dijkstra’s algorithm]] always continues from the place that's cheapest to reach, so it goes around. It relies on one thing: roads only add to the cost. With a negative road, a place that was already finished could suddenly become cheaper.`,
+        sim(
+          'maze',
+          { way: 'bfs', map: 1 },
+          'This way costs 22. Find a search that gets there for less.',
+          'found=1 cost<=18',
         ),
       ),
     ],

@@ -8,7 +8,7 @@ import {
   guess,
   lesson,
   page,
-  race,
+  sim,
   stack,
   strip,
   table,
@@ -51,18 +51,14 @@ It needs one case it can answer without asking anybody: the empty tree has heigh
       ),
       page(
         'Low and wide',
-        `If every node has two children, each level holds twice as many nodes as the one above.
+        `If every node has two children, each level holds twice as many nodes as the one above. That's why trees are so useful. You can store a million things and still never be more than twenty steps away from the top.
 
-That’s why trees are so useful. You can store a million things and still never be more than twenty steps away from the top.`,
-        dial(
-          'Height',
-          [1, 20, 5],
-          (n) =>
-            'A full tree of height {} holds **' +
-            (2 ** n - 1).toLocaleString('en-US') +
-            ' node' +
-            (n > 1 ? 's' : '') +
-            '**.',
+But the shape isn't a gift. In a search tree, it depends on the order in which the keys arrive. Smaller keys go to the left and larger ones to the right, and nobody moves over to make room.`,
+        sim(
+          'tree',
+          { kind: 'search', keys: [50] },
+          'Insert keys one by one until you have seven of them on only three levels.',
+          'keys=7 height<=3',
         ),
       ),
     ],
@@ -170,12 +166,14 @@ It’s called a [[binary search tree]]. It’s like a sorted list that you can e
       ),
       page(
         'Looking something up',
-        `Where’s the 60? At each node, one comparison tells you which side it must be on. The other side is out.
+        `Where's the 60? At each node, one comparison tells you which side it must be on. The other side is out. Type a number and press Find to see the path light up.
 
-It’s binary search again, only that somebody has drawn all the midpoints for you.`,
-        walk(
-          'At 50=60 is larger. Go right.|At 70=60 is smaller. Go left.|At 60=Found, after three looks at seven keys.',
-          (i) => tree('50 30 70 20 40 60 80', [[0], [0, 2], [0, 2, 5]][i]),
+It's binary search again, only that somebody has drawn all the midpoints for you. If a key isn't there, the path ends at the empty spot where it would have to be.`,
+        sim(
+          'tree',
+          { kind: 'search', keys: [50, 30, 70, 20, 40, 60, 80, 65] },
+          'Find a key that takes four steps.',
+          'steps>=4',
         ),
       ),
     ],
@@ -208,13 +206,14 @@ Count while you walk, and leave as soon as you’ve arrived.`,
     [
       page(
         'When the tree tips over',
-        `Insert the keys in sorted order, and each one lands to the right of the last. That isn’t much of a tree anymore. It’s a chain.
+        `A search tree is only fast if it's reasonably balanced. Insert keys in a sorted order, and each one goes to the right of the last. You get a list that merely looks like a tree, and every search walks through all of it.
 
-Real libraries rebalance their trees while you insert. In an interview, just say *if it’s balanced* whenever you promise a fast search.`,
-        race(
-          'Balanced tree:20|A chain:1000000',
-          'steps',
-          'Both hold a million keys. Only the shape is different.',
+Now press *Keep it balanced*. Real databases and libraries use trees that repair themselves whenever one side gets too deep. It costs a little work with every insertion and keeps each search short.`,
+        sim(
+          'tree',
+          { kind: 'search', keys: [10, 20, 30] },
+          'Build the worst tree you can: six keys on six levels.',
+          'keys>=6 height>=6',
         ),
       ),
     ],

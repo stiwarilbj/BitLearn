@@ -12,6 +12,7 @@ import {
   race,
   ruler,
   runs,
+  sim,
   steps,
   strip,
   table,
@@ -98,12 +99,14 @@ Thirty tracks less, for exactly the same work. All it took was a different order
     [
       page(
         'Not quite the best',
-        `Look at the second route again. Is there one that’s even shorter?
+        `Always going to the closest request takes the arm from 50 to 58, back to 35 and 10, and then all the way up to 90. That's 136 tracks. Is there a shorter route?
 
 *The best next step* and *the best route* are not the same. You may know this from the course on algorithms, as the trouble with *greedy* methods.`,
-        guess(
-          'What would you do?',
-          '136 can’t be beaten=It can. That route crosses the middle twice.|*58, then 90, then 35 and 10=Good: 8 + 32 + 55 + 25 = 120.|First 10, then everything on the right=That’s 40 + 25 + 23 + 32 = 120, too. Not bad either!',
+        sim(
+          'disk',
+          { head: 50, asks: [90, 35, 58, 10], rule: 'near' },
+          'Find an order with 120 tracks or fewer for the same four requests.',
+          'travel<=120 asks=4',
         ),
       ),
       page(
@@ -136,22 +139,14 @@ It’s not perfect, but fair. Everybody knows it’ll come by at some point. For
       ),
       page(
         'Ride along',
-        `The arm is at track 40 and moving up. There are requests at 15, 60, 35 and 80.
+        `The arm visits the requests in the order in which they came. It rushes back and forth across the whole disk and moves 640 tracks for eight requests. No elevator would work like that.
 
-35 was only five tracks away at the start. It had to wait anyway, because the elevator was going up.`,
-        walk(
-          '60=The first one on the way up.|80=The last one up here. Nobody’s waiting above it.|Turn around=The arm doesn’t go all the way to the edge. It has *looked* and seen that there’s nothing.|35=The first one on the way down.|15=The last one. Everybody’s been served.',
-          (i) =>
-            ruler(
-              [
-                '15:waits|35:waits|60:arm|80:waits',
-                '15:waits|35:waits|60:done|80:arm',
-                '15:waits|35:waits|60:done|80:arm',
-                '15:waits|35:arm|60:done|80:done',
-                '15:arm|35:done|60:done|80:done',
-              ][i],
-              '',
-            ),
+An elevator keeps going in one direction as long as somebody wants to get on or off, and only then turns around. Some requests have to wait, although they're close. But nobody is forgotten.`,
+        sim(
+          'disk',
+          { head: 53, asks: [98, 183, 37, 122, 14, 124, 65, 67], rule: 'fcfs' },
+          'Turn the arm into an elevator and get by with fewer than 300 tracks.',
+          'travel<300 asks=8',
         ),
       ),
     ],

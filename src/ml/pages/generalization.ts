@@ -13,6 +13,7 @@ import {
   lines,
   page,
   parts,
+  sim,
   steps,
   strip,
   versus,
@@ -43,11 +44,19 @@ Two questions, and you know which way to go. It takes ten seconds, and it can sa
     [
       page(
         'Each problem has its own cure',
-        `The two problems need *opposite* treatment. If a model is too simple, give it more freedom. If it memorizes, give it less, or give it more data.
+        `The two problems need *opposite* treatment. This curve is too stiff for its points, so both errors are bad. Give it more freedom, and both fall together. Give it too much, and only the one on the left keeps falling.
 
-Get the diagnosis wrong and you’ll make things worse. More data for a model that is too stiff is money thrown away.`,
-        cards(
-          'Bad on both=Better features, a more flexible model, longer training.|Good on training, bad on validation=More data, a simpler model, or stopping earlier.|Good on both=Look for leaks. If there are none, congratulations.',
+Get the diagnosis wrong and you'll make things worse. More data for a model that is too stiff is money thrown away. A more flexible model won't help one that already memorizes.`,
+        sim(
+          'curve',
+          {
+            points:
+              '0.4,6.8 1.2,5.1 2,4.6 2.8,3 3.6,3.1 4.4,2 5.2,2.7 6,2.4 6.8,4.1 7.6,4.4 8.4,6.4 9.2,7.1 9.7,8.6',
+            hold: true,
+            degree: 1,
+          },
+          'Bring *both* errors below 0.25.',
+          'known<=0.25 fresh<=0.25',
         ),
       ),
       page(
@@ -90,14 +99,15 @@ A model can be in the same spot. If its shape doesn’t allow for the pattern, i
       ),
       page(
         'Room to bend',
-        `How complicated a shape a model can follow is called its [[capacity]]. A constant has almost none. A line can tilt. A curve can bend, and a deep tree can do nearly anything.
+        `How complicated a shape a model can follow is called its [[capacity]]. For a neural network, it grows with the number of neurons. This one has a single neuron in the middle, and one neuron can only draw one straight stripe.
 
-You want enough to follow the pattern and not much more.`,
-        choose('a constant|a line|a curve', [
-          'Traffic peaks in the morning and in the evening. {} says “medium”, all day long.',
-          'Traffic peaks in the morning and in the evening. {} says “a bit more every hour”. Also wrong.',
-          'Traffic peaks in the morning and in the evening. {} dips at noon and rises on both sides. There it is.',
-        ]),
+A circle needs at least three stripes around it, so with one or two the network keeps getting some wrong, however long you train it. You want enough capacity to follow the pattern and not much more.`,
+        sim(
+          'net',
+          { data: 'circle', layers: [1] },
+          'Give it just enough neurons to get 98% right.',
+          'accuracy>=98 neurons<=4',
+        ),
       ),
     ],
     [
@@ -142,14 +152,18 @@ Sometimes that’s worth a lot. For ten rows of data, a constant or a line may b
     [
       page(
         'The tailor who went too far',
-        `A tailor makes you a jacket that fits perfectly while you stand there, one arm slightly raised, holding your breath. Then you move, and it’s useless. It was cut for that one moment.
+        `A tailor makes you a jacket that fits perfectly while you stand there, one arm slightly raised, holding your breath. Then you move, and it's useless. It was cut for that one moment.
 
-A model that follows every little wobble in its data has the same problem. It’s [[overfitting]].`,
-        flip(
-          'A good fit=It follows the shape and leaves the wobbles alone.',
-          'Too good a fit=It passes through every point, and in between it swings around.',
-          lines('Points:2 3.4 3.1 5 4.6 6.4 6|Model:2 2.8 3.5 4.2 4.9 5.6 6.3', 'Input', 'Output'),
-          lines('Points:2 3.4 3.1 5 4.6 6.4 6|Model:2 3.4 3.1 5 4.6 6.4 6', 'Input', 'Output'),
+This curve has been cut the same way. It goes through every yellow point and swings around in between. A model that follows every little wobble in its data has the same problem. It's [[overfitting]].`,
+        sim(
+          'curve',
+          {
+            points: '0.5,1.3 1.5,0.9 2.5,1.8 3.5,1.7 4.5,3.1 5.5,3.2 6.5,4.9 7.5,5.2 8.5,7.3 9.5,8',
+            hold: true,
+            degree: 6,
+          },
+          'Take bends away until the error on the empty points is below 0.2.',
+          'fresh<=0.2',
         ),
       ),
       page(
@@ -282,14 +296,20 @@ It does nothing if they’re all wrong in the same way. Ask five friends who rea
       ),
       page(
         'Why large weights are suspicious',
-        `To bend sharply around single points, a model needs large weights that fight each other, +500 here and −498 there. A smooth, sensible curve gets by with small ones.
+        `To bend sharply around single points, a model needs large weights that fight each other, +500 here and −498 there. A smooth curve gets by with small ones. So the size of the weights is a rough measure of how hard the model is straining. The [[L2 penalty]] squares each one and adds them up.
 
-So the size of the weights is a rough measure of how hard the model is straining. The [[L2 penalty]] squares each one and adds them up.`,
-        flip(
-          'Without a charge=Weights 48, −51 and 37. The curve swings through every point.',
-          'With a charge=Weights 2, −1 and 0.4. The curve is calm and misses a few points slightly.',
-          bars('w1|w2|w3', [48, 51, 37], 'Size of each weight', '', 60),
-          bars('w1|w2|w3', [2, 1, 0.4], 'Size of each weight', '', 60),
+You didn't take a single bend away. The curve still has all of them, and it simply can't afford to use them wildly anymore.`,
+        sim(
+          'curve',
+          {
+            points:
+              '0.4,1.5 1.2,3.2 2,4 2.8,5.8 3.6,6 4.4,7.4 5.2,7.1 6,7.6 6.8,6.6 7.6,6.3 8.4,4.6 9.2,3.4 9.7,2',
+            hold: true,
+            degree: 9,
+            penalty: 0,
+          },
+          'Leave the shape alone. Calm the curve with the penalty until the empty points are below 0.6.',
+          'fresh<=0.6 degree>=9',
         ),
       ),
     ],

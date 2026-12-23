@@ -13,6 +13,7 @@ import {
   note,
   page,
   ruler,
+  sim,
   steps,
   strip,
   table,
@@ -120,12 +121,14 @@ If none of the three gives you a connection, then there’s no order. Not an unk
     [
       page(
         'Follow the arrows',
-        `Here’s a small story. Leo books a table and tells Mia. Mia tells Noah. Did Leo’s booking come before Noah’s surprise?
+        `Here's a small story. Leo works at A, Mia at B, and Noah at C. Leo books a table and tells Mia. So far, nothing that happened at A can have influenced C. No path of arrows leads there.
 
-You can reach it by following arrows and never going back up. So yes, and no clock was involved.`,
-        walk(
-          'Booking=Leo books a table.|First message=He tells Mia.|Second message=Mia tells Noah.|Surprise=Noah is surprised. There’s a path all the way from the booking.',
-          grow('Leo|Mia|Noah', '0 Books a table|0>1 Guess what!|1>2 Leo booked!|2 Surprised'),
+Send one message from Mia to Noah, and the path exists. Leo's booking *could* now be the cause of what Noah does. You can check that by following arrows and never going back in time, and no clock was involved.`,
+        sim(
+          'clocks',
+          { kind: 'vector', start: 'A A>B C' },
+          'Send a message from B to C. Then tap the first event on A and the last one on C.',
+          'sends>=2',
         ),
       ),
       page(
@@ -173,14 +176,16 @@ The calendar has an answer. But as far as *influence* goes, there isn’t one. N
         lanes('Lisbon|You|Oslo', '0 Writes, Monday|2 Writes, Wednesday|0>1 Postcard|2>1 Postcard'),
       ),
       page(
-        'It isn’t about the same moment',
-        `In everyday language, concurrent means *at the same time*. Here it means *without knowledge of each other*. Two edits made hours apart on two planes without Wi-Fi are concurrent.
+        "It isn't about the same moment",
+        `In everyday language, concurrent means *at the same time*. Here it means *without knowledge of each other*. Two edits made hours apart on two planes without Wi-Fi are concurrent. Two events a millisecond apart on the same machine aren't.
 
-Two events a millisecond apart on the same machine aren’t.`,
-        choose('offline|online', [
-          'Two people are {} and edit a page three hours apart. The edits are **concurrent**.',
-          'Two people are {} and edit a page three hours apart. The second one saw the first, so there’s an **order**.',
-        ]),
+Tap two events to compare them. Where they stand in the picture doesn't matter, and neither does how far apart they are. Only the arrows count.`,
+        sim(
+          'clocks',
+          { kind: 'vector', start: 'A A>B' },
+          'Add events until at least six pairs know nothing of each other.',
+          'together>=6',
+        ),
       ),
     ],
     [
@@ -247,14 +252,14 @@ That’s a [[Lamport clock]]. It never measures time. It only makes sure that ev
     [
       page(
         'Watch it catch up',
-        `A machine that’s been quiet has a low number. One message from a busy machine is enough to pull it up. The gap in its numbering doesn’t matter, since nobody promised that numbers are used without gaps.
+        `A machine that's been quiet has a low number. One message from a busy machine is enough to pull it up. The gap in its numbering doesn't matter, since nobody promised that numbers are used without gaps.
 
-Try different incoming stamps.`,
-        dial(
-          'Stamp on the message',
-          [1, 20, 6],
-          (n) =>
-            `Your counter is at 8, and a message arrives with stamp {}. You record it as **${Math.max(8, n) + 1}**${n > 8 ? ', a jump' : ', just the next number'}.`,
+Notice that it's always *one more* than the larger of the two numbers. If the message comes from somebody who's behind, it changes nothing, and the receiver just counts on.`,
+        sim(
+          'clocks',
+          { kind: 'lamport', start: 'C A A A A' },
+          'C has been quiet. Get its number up to 8 or more with a single message.',
+          'top>=8 sends=1',
         ),
       ),
       page(
@@ -363,12 +368,14 @@ Knowledge only grows. You can’t unread a page.`,
     [
       page(
         'Watch the lists grow',
-        `Here are two machines, each with a list of two numbers. The first counts A’s events and the second counts B’s.
+        `Here, every machine keeps a list of three numbers, one for each of them. A and B have worked on their own so far, so A's list knows nothing about B, and B's list knows nothing about A.
 
-After the message, B knows all that A knew when it sent it. A still knows nothing about B, since no message went back.`,
-        walk(
-          'A works=A does two things. Its list is [2, 0].|B works=B does one thing. Its list is [0, 1].|A sends=Sending counts too: [3, 0] travels with the message.|B receives=The larger ones are [3, 1]. Then B counts itself: [3, 2].',
-          grow('A|B', '0 [2, 0]|1 [0, 1]|0>1 [3, 0]|1 [3, 2]'),
+After a message, the receiver knows all that the sender knew when it sent it. It takes the larger number in every position and then counts the arrival as its own event. A still knows nothing new, since no message went back.`,
+        sim(
+          'clocks',
+          { kind: 'vector', start: 'A A B B B' },
+          'Send a message from A to B, and then one back to A. Whose list knows more at the end?',
+          'sends>=2',
         ),
       ),
       page(

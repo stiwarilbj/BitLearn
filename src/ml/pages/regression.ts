@@ -15,6 +15,7 @@ import {
   page,
   race,
   ruler,
+  sim,
   steps,
   venn,
   versus,
@@ -226,14 +227,14 @@ Squaring builds that in. An error of 2 costs 4. An error of 10 costs 100. Averag
       ),
       page(
         'See it as area',
-        `Draw each miss as the side of a square. The cost is the *area*. Make the side twice as long and the area is four times as large.
+        `Draw each miss as the side of a square. The cost is the *area* of all the squares together. Make a side twice as long, and its area is four times as large.
 
-That’s why squared loss chases after the worst miss. Shrinking the biggest square saves far more than shrinking a small one.`,
-        dial(
-          'Size of the miss',
-          [1, 10, 4],
-          (n) =>
-            `A miss of {} costs **${n * n}**. Getting it down by one would save **${n * n - (n - 1) ** 2}**.`,
+Move the line up toward the stray point. Its huge square shrinks fast, while the small ones grow only a little. That's why squared loss chases after the worst miss. Shrinking the biggest square saves far more than shrinking a small one.`,
+        sim(
+          'curve',
+          { points: '1,2.5 2.5,3 4,3.8 5.5,8.6 7,5.2 8.5,6', hand: [0, 4], loss: 'square', fixed: true },
+          'Move the line by hand until the mean squared error is below 2.5.',
+          'known<=2.5',
         ),
       ),
     ],
@@ -305,15 +306,15 @@ Each step to the left helps two houses and hurts one. So you keep going until yo
     ],
     [
       page(
-        'The middle doesn’t care about extremes',
-        `Now let the last house move from 9 to 900. The average runs after it. The middle house is still the middle house.
+        "The middle doesn't care about extremes",
+        `Here's the flattest model there is: one height for all seven points. With squared errors, the best height is the *average*. The stray point at the end pulls it up to a place where nobody is.
 
-That makes absolute loss a calm choice for messy data. It treats a wild value as *one vote for the right side*, no matter how far out it is.`,
-        flip(
-          'Squared loss=Values 2, 4 and 60. The best guess is 22, and nobody is anywhere near it.',
-          'Absolute loss=Values 2, 4 and 60. The best guess is 4. The 60 gets one vote, like everyone else.',
-          ruler('2:a|4:b|22:Guess|60:c', ''),
-          ruler('2:a|4:Guess|60:c', ''),
+With plain errors, the best height is the *middle* point, and the stray one could sit at a hundred without moving it. It gets *one vote for the upper side*, no matter how far out it is. That makes absolute loss a calm choice for messy data.`,
+        sim(
+          'curve',
+          { points: '1,2 2.2,2.6 3.4,2.2 4.6,3 5.8,2.5 7,2.8 8.2,9', degree: 0, loss: 'square' },
+          'Make the line ignore the stray point without removing it.',
+          'known<=1.2 degree=0 points>=7',
         ),
       ),
       page(
@@ -437,16 +438,20 @@ Which one to use comes from looking at the data and thinking about what’s behi
         ),
       ),
       page(
-        'Don’t get carried away',
-        `If one squared column helps, why not add the cube, the fourth power and twenty more? Because with enough bends, a curve can pass through *every* point, including the ones that are only noise.
+        "Don't get carried away",
+        `If one squared column helps, why not add the cube, the fourth power and a few more? Try it. With enough bends, the curve passes through *every* yellow point, and its error on those drops to zero.
 
-Between the points it swings about wildly. You’ll meet this problem again soon, under the name of overfitting.`,
-        dial('Highest power', '1|*2|9', (n) =>
-          n === 1
-            ? 'With power {}, it’s a stiff line. It misses the bend entirely.'
-            : n === 2
-              ? 'With power {}, one gentle bend. It follows the pattern and ignores the wobble.'
-              : 'With power {}, it hits all ten points exactly, and in between it goes **anywhere**.',
+Now look at the empty points, which the curve never got to see. Between the yellow ones it swings about wildly and misses them by a mile. You'll meet this problem again soon, under the name of overfitting.`,
+        sim(
+          'curve',
+          {
+            points:
+              '0.4,1.5 1.2,3.2 2,4 2.8,5.8 3.6,6 4.4,7.4 5.2,7.1 6,7.6 6.8,6.6 7.6,6.3 8.4,4.6 9.2,3.4 9.7,2',
+            hold: true,
+            degree: 9,
+          },
+          'Get the error on the *empty* points below 0.15 with as few bends as possible.',
+          'fresh<=0.15 degree<=2',
         ),
       ),
     ],

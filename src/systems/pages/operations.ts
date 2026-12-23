@@ -13,6 +13,7 @@ import {
   note,
   page,
   parts,
+  sim,
   stack,
   waffle,
   walk,
@@ -142,14 +143,14 @@ Only the *spare* capacity shortens a line. If you’re just keeping up, it stays
       ),
       page(
         'Near the limit, it gets ugly',
-        `How busy should a machine be? You’d think 95% is efficient. But work doesn’t arrive evenly. If there’s no slack, every small burst turns into a line, and it takes forever to clear.
+        `How busy should a machine be? You'd think 95% is efficient. But work doesn't arrive evenly. If there's no slack, every small burst turns into a line, and it takes forever to clear. Raise the requests one by one.
 
-For random arrivals, there’s a simple estimate. Watch what happens above 80%.`,
-        dial(
-          'Busy, in %',
-          '50|70|*80|90|95|99',
-          (n) =>
-            `At {}% [[utilization]], a 10 ms job takes about **${fmt(10 / (1 - n / 100))} ms**, waiting included.`,
+From five to six a second, not much happens. From eight to nine, the wait doubles. The worker hasn't become any slower. There's just no quiet moment left in which it could catch up.`,
+        sim(
+          'queue',
+          { rate: 5, time: 100 },
+          'Every request takes 100 ms. How many per second does it take for the average *wait* to pass 400 ms?',
+          'wait>=400 busy<=100',
         ),
       ),
     ],
@@ -257,14 +258,14 @@ Nobody planned it. People like round numbers, and programs do too.`,
       ),
       page(
         'Spread by chance or by plan',
-        `You already know [[jitter]]: everyone waits for a random moment. It costs nothing and works well, but not perfectly. By chance, some moments are still busier than others.
+        `A thousand clients call again two seconds after each failure, all at once. The server can answer a hundred of them each time, so it takes 37 seconds and more than 12,000 calls to serve everybody.
 
-If you need a hard limit, someone has to hand out the slots. That’s more work, and it’s precise.`,
-        flip(
-          'Random=60 clients in 4 slots: 12, 19, 14, 15. One slot is over its limit of 15.',
-          'Assigned=60 clients in 4 slots: 15, 15, 15, 15.',
-          bars('1|2|3|4', [12, 19, 14, 15], 'Clients per slot', '', 20),
-          bars('1|2|3|4', [15, 15, 15, 15], 'Clients per slot', '', 20),
+With [[jitter]], everyone waits for a random moment. It costs nothing and works well, but not perfectly. By chance, some moments are still busier than others. If you need a hard limit, someone has to hand out the slots.`,
+        sim(
+          'storm',
+          { clients: 1000, able: 100, wait: 'fixed' },
+          'Find the rule that keeps every later wave below 300 calls.',
+          'peak<300',
         ),
       ),
     ],
@@ -313,14 +314,14 @@ So don’t open the doors all at once. Let a tenth of the traffic in, wait until
       ),
       page(
         'The curve that falls off',
-        `A good system does as much as it can and refuses the rest. A bad one accepts everything, and then every request takes so long that the users have left before the answer comes. It’s busy all the time and achieves nothing.
+        `A good system does as much as it can and refuses the rest. A bad one accepts everything, and then every request takes so long that the users have left before the answer comes. This worker can do 10 requests a second, and it gets 12.
 
-Slide the load up and compare the two.`,
-        dial(
-          'Requests per second',
-          [20, 200, 100, 20],
-          (n) =>
-            `At {} requests and a capacity of 100: with shedding, **${Math.min(n, 100)}** are served. Without it, **${n <= 100 ? n : Math.max(0, Math.round(100 - (n - 100) * 1.1))}**.`,
+A long line helps nobody here. It only makes everyone wait. With a short one, a few people hear *no* right away, the others are served quickly, and the worker is exactly as busy as before.`,
+        sim(
+          'queue',
+          { rate: 12, time: 100, room: 60 },
+          "Don't touch the worker or the visitors. Get the average wait below 300 ms.",
+          'wait<=300 busy>=120 servers<=1',
         ),
       ),
     ],

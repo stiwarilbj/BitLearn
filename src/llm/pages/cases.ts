@@ -2,7 +2,6 @@ import { bars, budget, curve, fan, probs, ribbon, softmax, swap, tune } from '..
 import { fill, match, place, sort, spot } from '../../play/model.ts'
 import {
   arcs,
-  box,
   cards,
   choose,
   dial,

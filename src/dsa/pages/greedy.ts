@@ -9,6 +9,7 @@ import {
   lines,
   page,
   race,
+  sim,
   strip,
   versus,
   walk,
@@ -40,12 +41,14 @@ The children of position i are at 2i + 1 and 2i + 2. So you don’t need any arr
     [
       page(
         'A newcomer climbs up',
-        `Taking the top away makes something sink. Adding works the other way around: put the new item at the end and let it climb.
+        `Taking the top away makes something sink. Adding works the other way around: put the new item at the end and let it climb, as long as it's smaller than its parent.
 
-The 1 only ever swapped with its own ancestors. Nothing else had to move.`,
-        walk(
-          'Add a 1=It goes to the next free place, below the 3.|Smaller than 3=Swap them.|Smaller than 2=Swap again. Now it’s on top.',
-          (i) => tree(['2 5 3 9 6 1', '2 5 1 9 6 3', '1 5 2 9 6 3'][i], [[5, 2], [2, 0], [0]][i]),
+A newcomer only ever swaps with its own ancestors. Nothing else has to move. Under the tree, you can see the same heap as a list, and that's how a computer stores it.`,
+        sim(
+          'tree',
+          { kind: 'heap', keys: [2, 5, 3, 9, 6, 4, 8] },
+          'Insert a number that climbs all the way to the top.',
+          'steps>=4',
         ),
       ),
       page(
@@ -221,12 +224,30 @@ Take the smaller one, and that line moves up. Then compare the fronts again.`,
       ),
       page(
         'Zip them together',
-        `Let’s run it with these numbers.
+        `Two sorted lists become one. Compare the two fronts, take the smaller one and move that finger on. The arrows under the lists show where you are.
 
-Each comparison places one number for good. For two lists with a thousand items each, that’s about two thousand comparisons.`,
-        walk(
-          '2 or 3=Take the 2.|7 or 3=Take the 3.|7 or 4=Take the 4.|7 or 8=Take the 7. Then 8, and then 9.',
-          (i) => strip(['2', '2|3', '2|3|4', '2|3|4|7'][i], [i]),
+Each comparison places one number for good. As soon as one list is empty, the rest of the other can simply be added, since it's sorted already. So for two lists with a thousand items each, you need at most 1,999 comparisons.`,
+        sim(
+          'code',
+          {
+            code: `a = [2, 7]
+b = [3, 4, 8]
+i = j = looks = 0
+out = []
+while i < len(a) and j < len(b):
+    looks += 1
+    if a[i] <= b[j]:
+        out.append(a[i])
+        i += 1
+    else:
+        out.append(b[j])
+        j += 1
+out += a[i:] + b[j:]
+print(out)
+print("comparisons:", looks)`,
+          },
+          'Five numbers took 4 comparisons. Change the numbers so that 2 are enough.',
+          'edited=1 ended=1 answer=2',
         ),
       ),
     ],
@@ -315,13 +336,26 @@ The third range is the interesting one. It’s hidden inside the block and chang
       ),
       page(
         'Which end wins?',
-        `When a range joins the block, you have to update the end. There are two ways to write it, and one of them is wrong.
+        `When a range joins the block, you have to update the end. This program takes the end of the newest range. It says that 0–9 and 2–4 make a block from 0 to 4, and five busy hours disappear.
 
-A test in which one range swallows another finds this mistake at once. Without such a test, it stays hidden for months.`,
-        choose('the larger end|the newest end', [
-          'Take 0–9 and then 2–4. With {}, the block goes from 0 to **9**. Correct.',
-          'Take 0–9 and then 2–4. With {}, the block goes from 0 to **4**, and five hours have vanished.',
-        ]),
+A range can be swallowed completely by an earlier one. So the *larger* end wins. A test in which that happens finds this mistake at once. Without such a test, it stays hidden for months.`,
+        sim(
+          'code',
+          {
+            code: `ranges = [[0, 9], [2, 4], [11, 12]]
+blocks = [ranges[0]]
+for start, end in ranges[1:]:
+    last = blocks[-1]
+    if start <= last[1]:
+        last[1] = end
+    else:
+        blocks.append([start, end])
+print(blocks)
+print("busy:", sum(b - a for a, b in blocks))`,
+          },
+          'Repair the line that updates the end. The day has 10 busy hours.',
+          'edited=1 ended=1 answer=10',
+        ),
       ),
     ],
     [
@@ -375,13 +409,27 @@ You don’t need a special case for that. Sort the moments by time, and for equa
       ),
       page(
         'If you get it wrong',
-        `Now swap the two at time 2.
+        `One meeting ends at 2, and another one starts at 2. This program counts the start first, so it goes up to 3 before it comes down. You'd rent a room that nobody ever uses.
 
-You’d rent a room that nobody ever uses. It’s not a disaster, but it’s the kind of mistake an interviewer is waiting for.`,
-        choose('the end|the start', [
-          'If you count {} first, it’s 2, then 1, then 2. **Two rooms.**',
-          'If you count {} first, it’s 2, then 3, then 2. **Three rooms**, and one stays empty.',
-        ]),
+Python sorts pairs by the first number and then by the second. Since −1 is smaller than 1, plain sorting puts the ends first, and the problem disappears. It's not a disaster, but it's the kind of mistake an interviewer is waiting for.`,
+        sim(
+          'code',
+          {
+            code: `meetings = [(0, 3), (1, 2), (2, 5)]
+moments = []
+for start, end in meetings:
+    moments.append((start, 1))
+    moments.append((end, -1))
+moments.sort(key=lambda m: (m[0], -m[1]))
+rooms = most = 0
+for time, change in moments:
+    rooms += change
+    most = max(most, rooms)
+print("rooms:", most)`,
+          },
+          'Two rooms are enough. Change how the moments are sorted.',
+          'edited=1 ended=1 answer=2',
+        ),
       ),
     ],
     [
@@ -417,17 +465,25 @@ It’s tempting to take what looks best at the moment and never look back. A met
       ),
       page(
         'Three rules that sound good',
-        `Let’s try each rule on a schedule. How many concerts do you get?
+        `Take the concert that starts first. Or the shortest one. Or the one that ends first. All three sound sensible. This program sorts the concerts by a rule and then takes every one that still fits.
 
-To kill a rule, you need just one example. To trust one, you need an argument. That’s next.`,
-        choose(
-          'the earliest start|the shortest one|the earliest end',
-          [
-            'With {}, you take 0–9 and see **one concert**. Two would have been possible.',
-            'With {}, you take 4–7 and see **one concert**. Two would have been possible.',
-            'With {}, you see 1–5 and 6–9, **two concerts**. It’s hard to find an example that breaks it.',
-          ],
-          (i) => spans(['0-9 1-3 4-6', '1-5 4-7 6-10', '1-5 4-7 6-9'][i], [[0], [1], [0, 2]][i]),
+With \`s[0]\`, it goes to the concert that starts first and lasts all day. To kill a rule, you need just one example like this. To trust one, you need an argument. That's next.`,
+        sim(
+          'code',
+          {
+            code: `shows = [(0, 9), (1, 3), (2, 4), (3, 6), (7, 9)]
+shows.sort(key=lambda s: s[0])
+free = 0
+seen = []
+for start, end in shows:
+    if start >= free:
+        seen.append((start, end))
+        free = end
+print(seen)
+print("concerts:", len(seen))`,
+          },
+          'Change the rule after `lambda s:` until you get to see three concerts.',
+          'edited=1 ended=1 answer=3',
         ),
       ),
     ],
@@ -515,12 +571,23 @@ Otherwise, let the stone push the border. It’s a [[greedy]] method, and it’s
       ),
       page(
         'A strong stone too far away',
-        `Try this one before you read on. Move the border in your head, stone by stone.
+        `The stones are 2, 1, 0, 9, 1. Many people see the 9 and feel hopeful. The border doesn't care about hope. It stops at stone 2, where the number is 0, and nobody ever gets to use the 9.
 
-Many people see the 9 and feel hopeful. The border doesn’t care about hope.`,
-        guess(
-          'The stones are 2, 1, 0, 9, 1. Can you reach the end?',
-          'Yes, the 9 carries you there=It would, if you could get to it.|*No, you’re stuck at the 0=Right. The border stops at position 2, and the 9 is at 3.|Yes, by skipping the 0=From position 0, you get to 2 at most. From 1, also to 2.',
+One small change in the right place is enough, though. Follow \`border\` in the picture. It always shows the farthest stone you could stand on, and it's the only thing the program needs to know.`,
+        sim(
+          'code',
+          {
+            code: `stones = [2, 1, 0, 9, 1]
+border = 0
+for i in range(len(stones)):
+    if i > border:
+        break
+    border = max(border, i + stones[i])
+last = len(stones) - 1
+print("you get to stone", min(border, last))`,
+          },
+          'Change a single number so that you can reach the last stone, number 4.',
+          'edited=1 ended=1 answer=4',
         ),
       ),
     ],

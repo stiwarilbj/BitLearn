@@ -10,8 +10,8 @@ import {
   machine,
   map,
   page,
-  parts,
   race,
+  sim,
   stack,
   strip,
   versus,
@@ -75,12 +75,14 @@ It should be clearly longer than the time a message takes. In one building, 150 
     [
       page(
         'Three roles and how they change',
-        `A Raft server is always one of three things. It starts as a follower, and it may become a candidate and then a leader.
+        `A Raft server is always one of three things. It starts as a follower. If it hears from nobody until its blue ring runs out, it becomes a candidate and asks for votes. With a majority, it's the leader.
 
-From every role there’s a way back to follower. All it takes is a message with a higher term.`,
-        parts(
-          'row',
-          'Follower=Listens to the leader. Every server starts here.|Candidate=Hasn’t heard from a leader and asks for votes.|Leader=Has a majority. Takes all the changes and sends heartbeats.',
+From every role there's a way back to follower. All it takes is a message with a higher term. That's why a leader who was away for a while steps down as soon as it hears the others talk.`,
+        sim(
+          'raft',
+          { nodes: 5 },
+          'Go step by step until one of the five has become the leader.',
+          'leader=1',
         ),
       ),
     ],
@@ -340,12 +342,14 @@ It becomes safe when enough others have it. That moment is called [[commit]]. Be
       ),
       page(
         'Watch an entry become final',
-        `The leader sends the entry to everyone at once and counts the replies. Its own copy is number one.
+        `The leader sends the entry to everyone at once and counts the replies. Its own copy is number one. As soon as it has a majority, it applies the change and tells the client.
 
-As soon as it has a majority, it applies the change and tells the client. The last two can take their time.`,
-        walk(
-          'Write=The leader stores entry 9. One of five.|Send=It goes out to B, C, D and E.|Replies=B and D have stored it. Three of five.|Commit=That’s a majority. Apply it and tell the client “saved”.',
-          (i) => strip('A|B|C|D|E', [[0], [0], [0, 1, 3], [0, 1, 3]][i], 'leader||||'),
+The last two can take their time. Crash one or two servers and try it again. As long as three of the five are alive, it works, and the leader doesn't even have to know who is missing.`,
+        sim(
+          'raft',
+          { nodes: 5, ready: true },
+          'Send two commands and watch both of them become final.',
+          'saved>=2',
         ),
       ),
     ],
@@ -456,13 +460,15 @@ One follower confirms. That makes two of five. It waits for a third voice that n
       ),
       page(
         'Life goes on elsewhere',
-        `The other three hear no heartbeats. One of them stands for election in a new [[term]] and wins with three votes. From now on, there are *two* machines that call themselves leader.
+        `Cut the network, and the leader ends up on the smaller side. The other three hear no heartbeats. One of them stands for election in a new [[term]] and wins with three votes. From now on, there are *two* machines that call themselves leader.
 
-That’s not a disaster. Only one of them can commit.`,
-        choose('old leader|new leader', [
-          'A client writes to the {}: two copies, no majority. The client waits and **gets no confirmation**.',
-          'A client writes to the {}: three copies. **Saved.**',
-        ]),
+That's not a disaster. Send a command and see where it becomes final. The old leader can only reach one other server, and two copies aren't a majority. Repair the network, and it steps down right away.`,
+        sim(
+          'raft',
+          { nodes: 5, ready: true },
+          'Cut the network and wait until there are two leaders.',
+          'leaders>=2',
+        ),
       ),
     ],
     [

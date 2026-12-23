@@ -15,6 +15,7 @@ import {
   page,
   parts,
   shelf,
+  sim,
   steps,
   strip,
   versus,
@@ -47,18 +48,14 @@ At 32 bits, it was annoying. At 48 bits, one table would need more memory than t
     [
       page(
         'What can you change?',
-        `You could make the pages larger. Then you need fewer entries. But a program that needs only a few bytes would still get a whole large page.
+        `You could make the pages larger. Then you need fewer entries, but a program that needs only a few bytes still gets a whole large page. The better idea is to leave out the empty parts of the table.
 
-Both help a little. The real solution is to leave out the empty parts.`,
-        dial(
-          'Page size in KiB',
-          '4|*8|16|64',
-          (n) =>
-            'With {} KiB per page, a 32-bit address space has ' +
-            (4194304 / n).toLocaleString('en-US') +
-            ' pages, and the table takes **' +
-            fmt(32 / n) +
-            ' MiB**.',
+That's a table in two levels: a short directory, and small tables only where there's something to store. If pages are scattered everywhere, it even costs a bit more. Real programs use a few areas and leave the rest empty, so it saves nearly everything.`,
+        sim(
+          'translate',
+          { address: 0x37, levels: 1 },
+          'Switch to two levels. Then take out pages until fewer than 16 entries are stored.',
+          'stored<16',
         ),
       ),
       page(
@@ -216,14 +213,14 @@ The processor has such a notebook: the [[TLB]]. It holds the latest translations
       ),
       page(
         'Hit or miss',
-        `Before the hardware climbs through the tables, it looks in the notebook.
+        `Before the hardware climbs through the tables, it looks in the notebook. This one holds three pages, and it's empty at first. Press *Five further* to read one address after another.
 
-Then it writes down the answer. The next access to the same page goes quickly.`,
-        flip(
-          'Hit=The page is in the notebook. The translation takes about 1 ns.',
-          'Miss=It isn’t there. The hardware walks through the tables, up to four steps, and makes a note.',
-          lanes('Core|TLB|Tables', '0>1 Page 6?|1>0 Frame 8'),
-          lanes('Core|TLB|Tables', '0>1 Page 6?|1>2 No idea|2>1 Frame 8|1>0 Frame 8'),
+After a miss, it writes down the answer, and the next access to the same page goes quickly. Neighboring addresses are on the same page most of the time. That's why a few lines are enough.`,
+        sim(
+          'translate',
+          { address: 0x00, tlb: true },
+          'Read on until at least four addresses have been found in the notebook, the small memory.',
+          'hits>=4',
         ),
       ),
     ],

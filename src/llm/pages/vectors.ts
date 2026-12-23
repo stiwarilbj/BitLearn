@@ -2,7 +2,6 @@ import { bars, dot, fmt, heat, plane, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sort } from '../../play/model.ts'
 import {
   arcs,
-  choose,
   dial,
   flip,
   formula,
@@ -13,6 +12,7 @@ import {
   page,
   parts,
   race,
+  sim,
   stack,
   teach,
   versus,
@@ -189,12 +189,13 @@ The total can cross zero. A positive score means the vectors pull in broadly the
         'One number from two lists',
         `Two lists went in and one number came out. That is the whole attraction. However long the vectors are, their match boils down to a single score that you can compare with other scores.
 
-It is also something computer chips do extremely well. When people talk about the enormous arithmetic behind a language model, they mostly mean dot products, done by the trillion.`,
-        choose("agree|disagree|don't care", [
-          'When two vectors {} on most coordinates, the products are positive and the total is **high**.',
-          'When two vectors {} on most coordinates, the products are negative and the total is **low**.',
-          'When one of them seems to {}, its numbers are near zero and so is the total.',
-        ]),
+When the arrows point the same way, the score is large. At a right angle it's zero, and beyond that it turns negative. It's also something computer chips do extremely well. When people talk about the enormous arithmetic behind a language model, they mostly mean dot products, done by the trillion.`,
+        sim(
+          'vectors',
+          { mode: 'pair', arrows: '3,1 1,3' },
+          'Move arrow B until the two have nothing to do with each other: a dot product of exactly 0.',
+          'dot=0',
+        ),
       ),
       page(
         'Why a big number can mislead',
@@ -342,10 +343,15 @@ With a billion you can't, at least not while someone waits. Real systems group t
       ),
       page(
         'Directions carry meaning too',
-        `Something odd happens on these maps. The step from *king* to *queen* points roughly the same way as the step from *uncle* to *aunt*.
+        `On a good map, it's not only the places that mean something. The *steps* do as well. The step from *man* to *king* is nearly the same as the one from *woman* to *queen*. So you can do sums with words: king, minus man, plus woman.
 
-Nobody asked for that. The words differ in the same way inside their sentences, so the same difference ends up in their numbers. It isn't exact, and famous examples were often picked because they work nicely. Still, it shows that the space has some order to it.`,
-        map('king:2:3|queen:3:7.4|uncle:6.4:2.2|aunt:7.4:6.6', 'king>queen|uncle>aunt'),
+It works best for pairs that come up a lot, and it often fails for others. Still, nobody ever told the model that there's such a thing as royalty. It found a direction for it by reading.`,
+        sim(
+          'vectors',
+          { mode: 'words', want: 'boy' },
+          'Build a sum out of three other words that lands on *boy*.',
+          'found=1',
+        ),
       ),
     ],
     [

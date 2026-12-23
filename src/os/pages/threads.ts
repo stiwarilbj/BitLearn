@@ -14,6 +14,7 @@ import {
   parts,
   race,
   runs,
+  sim,
   stack,
   steps,
   strip,
@@ -170,22 +171,10 @@ A computer does the same with \`count += 1\`. The value is fetched from memory, 
       ),
       page(
         'Two people, one note',
-        `Now Ben comes along at the same time. Both add a bottle of milk. There should be 7.
+        `Two threads want to add 1 to the same number. In the program, that's one line. For the processor, it's three: read, add, write. You decide who gets to do the next step.
 
-Nobody made a mistake. Both did exactly the right thing, at the wrong moment.`,
-        walk(
-          'Read=Anna reads 5.|Read=Ben reads 5, too.|Write=Anna writes 6.|Write=Ben writes 6 as well. One bottle is missing.',
-          (i) =>
-            note(
-              'Milk',
-              [
-                'On the note: 5|Anna: 5|Ben: ?',
-                'On the note: 5|Anna: 5|Ben: 5',
-                'On the note: 6|Anna: done|Ben: 5',
-                'On the note: 6|Anna: done|Ben: done',
-              ][i],
-            ),
-        ),
+If one thread finishes before the other begins, the count is 2. If both read before anyone writes, one addition is lost. Nobody made a mistake. Both did exactly the right thing, at the wrong moment.`,
+        sim('threads', { program: 'count' }, 'Find an order in which the count ends at 1.', 'wrong=1'),
       ),
     ],
     [
@@ -313,13 +302,10 @@ Now, someone who wants the last seat has to wait outside. When they come in, the
     [
       page(
         'Half a lock is none',
-        `Suppose you lock the check and the action, but separately. First lock, look, unlock. Then lock, take, unlock.
+        `Here's the last seat again, without any lock. Each thread looks whether it's free, takes it, and prints a ticket. Between looking and taking, there's a gap that's just wide enough for somebody else.
 
-It isn’t about having locks. It’s about what’s between *lock* and *unlock*.`,
-        guess(
-          'Does that help?',
-          'Yes, both are protected=Each one is. But the promise you need is about both together.|*No, the gap is still there=Exactly. Between the two, somebody can come in.|Only with two threads=With two threads, it already goes wrong.',
-        ),
+Now suppose you lock the check and the action, but separately. First lock, look, unlock. Then lock, take, unlock. The gap would still be there. It isn't about having locks. It's about what's between *lock* and *unlock*.`,
+        sim('threads', { program: 'seat' }, 'Sell the last seat twice.', 'wrong=1'),
       ),
       page(
         'As short as possible, as long as necessary',

@@ -12,6 +12,7 @@ import {
   race,
   runs,
   shelf,
+  sim,
   stack,
   steps,
   strip,
@@ -150,12 +151,14 @@ The simplest answer: the one that’s been here the longest. That’s [[FIFO]], 
       ),
       page(
         'Watch it work',
-        `Three places. The books are ordered in this sequence: K, L, M, K, N, K.
+        `There's room for three pages, and the one that came first has to leave first. It doesn't matter how often it's been used since. Tap a number to ask for that page.
 
-K was the most wanted book of all. FIFO never noticed.`,
-        walk(
-          'K, L, M=The three places fill up. Three trips to the basement.|K=It’s there. No trip.|N=Full! K has been here the longest, so it goes.|K=It’s just been taken away. Another trip, and now L has to leave.',
-          (i) => strip(['K|L|M', 'K|L|M', 'N|L|M', 'N|K|M'][i], [[0, 1, 2], [0], [0], [1]][i]),
+A page that's needed all the time gets thrown out just like any other, as soon as it's the oldest. If a program goes around in a circle that's one page too long, [[FIFO]] always removes exactly the page that's needed next.`,
+        sim(
+          'paging',
+          { refs: '1 2 3', frames: 3, policy: 'fifo' },
+          'Outsmart the rule: make at least eight requests, and let every single one be a fault.',
+          'asks>=8 hits=0 frames=3',
         ),
       ),
     ],
@@ -202,14 +205,14 @@ This rule is called [[LRU]], *least recently used*. It assumes that the near fut
       ),
       page(
         'FIFO against LRU',
-        `The same six orders as before: K, L, M, K, N, K. Again, there are three places.
+        `Six requests, three places. When page 4 arrives, the oldest page has to go, and that's page 1. One step later, it's needed again. That makes five trips to the disk.
 
-One trip less, only because the rule looks at the *last* use and not at the first.`,
-        flip(
-          'FIFO=When N arrives, K has to go, because it came first. Then it’s needed again. **5 trips.**',
-          'LRU=When N arrives, L has to go, because it hasn’t been used the longest. K stays. **4 trips.**',
-          strip('N|K|M', [1]),
-          strip('K|N|M', [1]),
+[[LRU]] removes the page that hasn't been used for the longest time. That's page 2. It saves one trip, only because it looks at the *last* use and not at the first.`,
+        sim(
+          'paging',
+          { refs: '1 2 3 1 4 1', frames: 3, policy: 'fifo' },
+          'Same requests, same three frames. Get by with four faults.',
+          'faults<=4 asks=6 frames=3',
         ),
       ),
     ],
@@ -369,19 +372,14 @@ Now you start a second project that also needs five folders. For every step, you
       ),
       page(
         'The cliff',
-        `Up to a certain point, everything gets better with each program you add. Then it doesn’t get slowly worse. It crashes.
+        `A program uses four pages, over and over. It has three frames, so it's only missing one. You'd expect that about one request in four goes wrong. Look at the result.
 
-This is [[thrashing]]: all that’s left is moving pages.`,
-        dial(
-          'Programs',
-          [1, 8, 3],
-          (n) =>
-            'With {} program' +
-            (n > 1 ? 's' : '') +
-            ' of 3 GB each and 16 GB of memory, the computer needs ' +
-            3 * n +
-            ' GB. ' +
-            (3 * n <= 16 ? '**All is well.**' : '**It’s thrashing.**'),
+There's no gentle slope. Below the number of pages it needs, nearly every request is a trip to the disk, and all that's left is moving pages. That's [[thrashing]]. Give it one more frame, and the problem is gone.`,
+        sim(
+          'paging',
+          { refs: '1 2 3 4 1 2 3 4 1 2 3 4', frames: 3, policy: 'lru' },
+          'Give the program just as many frames as it needs, and not one more.',
+          'faults<=4 frames=4 asks>=12',
         ),
       ),
     ],
@@ -435,13 +433,15 @@ In 1969, a researcher named László Belady did. And he found a sequence in whic
       ),
       page(
         'Your turn to be surprised',
-        `Here’s a different sequence from the famous one: A B C D A B E A B C D E. It’s the same pattern with letters.
+        `Here's the famous sequence. With three frames and the oldest page leaving first, it causes 9 faults. More memory should make it better.
 
-Look at the moment when E comes. With four frames, A has already been there for so long that it’s next to leave, although it’s about to be used.`,
-        choose('3|4', [
-          'With {} frames, there are **9 faults** under FIFO.',
-          'With {} frames, there are **10 faults**. One more frame, one more fault.',
-        ]),
+Look at the moment when page 5 comes. With four frames, page 1 has already been there for so long that it's next to leave, although it's about to be used. The larger memory remembers more, and it remembers the wrong things.`,
+        sim(
+          'paging',
+          { refs: '1 2 3 4 1 2 5 1 2 3 4 5', frames: 3, policy: 'fifo' },
+          'Find a number of frames that makes it *worse*: 10 faults for the same requests.',
+          'faults>=10 frames>=4 asks=12',
+        ),
       ),
     ],
     [

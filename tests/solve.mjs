@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
+import { exerciseSim } from './sim-play.mjs'
 import { taught } from './lessons.mjs'
 import { digits, solution, startRank } from '../src/play/model.ts'
 import { openers } from '../src/play/openers.ts'
@@ -87,7 +88,9 @@ const touch = (page) =>
 export async function read(page, list) {
   for (const p of list) {
     await page.getByRole('heading', { name: p.title, exact: true }).waitFor()
-    if (p.act) assert(await touch(page), p.title + ' does not react')
+    if (p.act?.touch === 'sim')
+      await exerciseSim(page, page.url().split('#lesson/')[1].split('/')[0], p.title, p.act)
+    else if (p.act) assert(await touch(page), p.title + ' does not react')
     await page.locator('.checkbar .pill:enabled').evaluate((e) => e.click())
   }
 }

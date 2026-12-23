@@ -9,7 +9,7 @@ import { OSArt } from './os/Art'
 import { labMenu, labPath, languageLinks } from './llm/course'
 import { LanguageArt } from './llm/Art'
 import { useState, lazy, Suspense } from 'react'
-import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
+import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight, SlidersHorizontal } from 'lucide-react'
 import {
   systems,
   dsa,
@@ -25,6 +25,8 @@ import { systemLabs } from './SystemLabs'
 import { Art } from './Library'
 import { Sandbox } from './Plot'
 import { Neural } from './Neural'
+import { Gallery, isSim } from './sims/Gallery'
+import './read/read.css'
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
@@ -93,6 +95,7 @@ export function Labs({ slug }: { slug?: string }) {
         <Studio unit={unit} key={slug} />
       </Suspense>
     )
+  if (slug === 'simulators' || isSim(slug)) return <Gallery slug={slug} />
   const conceptLab = conceptLabs.findIndex((l) => l[0] === slug)
   if (conceptLab >= 0)
     return (
@@ -195,6 +198,11 @@ export function Labs({ slug }: { slug?: string }) {
         Try a different input, inspect the result and rewind. Experiments leave course progress
         unchanged.
       </p>
+      <button className="listitem" onClick={() => (location.hash = 'labs/simulators')}>
+        <SystemIcon index={2} icon={SlidersHorizontal} />
+        Explore all simulators
+        <ChevronRight />
+      </button>
       <h2>{design.title}</h2>
       {rounds.map((r, unit) => (
         <button key={r.slug} className="listitem" onClick={() => (location.hash = 'labs/' + r.slug)}>

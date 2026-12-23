@@ -1,7 +1,6 @@
 import { bars, fmt, probs, sigmoid, softmax } from '../../llm/model.ts'
 import {
   balance,
-  cards,
   choose,
   cloud,
   code,
@@ -13,9 +12,9 @@ import {
   lines,
   machine,
   page,
-  parts,
   race,
   ruler,
+  sim,
   steps,
   table,
   talk,
@@ -57,12 +56,14 @@ That’s why it’s often worth storing the score along with the decision. If so
       ),
       page(
         'Halfway is just a habit',
-        `Many programs cut at 0.5 unless you say otherwise. Half sounds fair, and there’s nothing special about it. If one in a thousand emails is dangerous, a good model may never say more than 0.4 for any of them.
+        `Many programs cut at 0.5 unless you say otherwise. Half sounds fair, and there's nothing special about it. Here, five of a hundred patients are sick. The model gives them higher scores than most, but the habit of cutting in the middle lets one of them slip through.
 
-With the default cut, it would flag nothing at all. It isn’t broken. It just needs a line in the right place.`,
-        guess(
-          'A model for a rare disease gives sick patients scores around 0.3 and healthy ones around 0.02. Is it any good?',
-          'No, it never reaches 0.5=It doesn’t have to. Nobody said the line belongs at 0.5.|*Yes, with a lower threshold=Right. A line at 0.1 separates the two groups nicely.|You can’t tell=You can. The groups get clearly different scores.',
+Nothing about the model has changed. You've only moved the line, and that was enough. A cutoff is a decision about what you can live with, so it deserves more thought than *let's say half*.`,
+        sim(
+          'piles',
+          { cut: 60, gap: 40, rare: 5 },
+          'Move the cutoff until all five sick patients are caught, with 15 false alarms at most.',
+          'misses<=0 alarms<=15',
         ),
       ),
     ],
@@ -114,22 +115,14 @@ With one input it’s a point. With two it’s a straight line on the page, and 
     [
       page(
         'The line in two dimensions',
-        `Give the model two inputs and draw every case as a point. The boundary is the set of points where the evidence for and against is in perfect balance.
+        `Give the model two inputs and draw every case as a point. The boundary is where the evidence for and against is in perfect balance, and you see it as the white stripe on this map.
 
-Changing a weight *tilts* the line. Changing the number you begin with *shifts* it. That’s all a linear model can do: tilt and shift.`,
-        choose(
-          'tilt|shift',
-          [
-            'A new weight makes the line {}. One input now counts for more than the other.',
-            'A new starting number makes the line {}. The direction stays the same.',
-          ],
-          (i) =>
-            cloud(
-              '1.6 6.4 no|2.6 8 no|3 5.4 no|6 3 yes|7.6 4.6 yes|8.6 2.4 yes|7 1.6 yes',
-              [i ? [2.6, 1, 9, 9] : [3.4, 0.6, 6, 9.4]],
-              'Friends',
-              'Commute',
-            ),
+Changing a weight *tilts* the stripe. Turn one down to zero, and the line stands upright or lies flat, because the other input decides alone. That's all a linear model can do. It can tilt and shift, and it can't bend.`,
+        sim(
+          'net',
+          { data: 'halves', layers: [], inputs: [0, 1] },
+          'Tap a connection, change the weights yourself, and get at least 98% right.',
+          'accuracy>=98',
         ),
       ),
       page(
@@ -185,13 +178,15 @@ The interesting part is the middle. There, one more point changes a lot. Out at 
     ],
     [
       page(
-        'This has a name you’ve heard',
-        `Add up weighted inputs, then push the sum through the sigmoid. That’s [[logistic regression]]. The name is confusing, since it’s used for classification. It’s older than machine learning and still everywhere.
+        "This has a name you've heard",
+        `Add up weighted inputs, then push the sum through the sigmoid. That's [[logistic regression]], and it's what runs below. The colors are its probabilities: deep blue is nearly certain, and white is a coin flip.
 
-Banks like it, and so do hospitals, because you can read it. Every input has one weight, and you can say what it does.`,
-        parts(
-          'row',
-          'Inputs=Income, age, number of late payments.|Weighted sum=Each input times its weight, all added up. Any number can come out.|Sigmoid=Squeezes that number into a probability.',
+The name is confusing, since it's used for classification. It's older than machine learning and still everywhere. Banks like it, and so do hospitals, because you can read it. Every input has one weight, and you can say what it does.`,
+        sim(
+          'net',
+          { data: 'moons', layers: [], inputs: [0, 1] },
+          'Train it until at least 85% are right. Which points does the straight stripe never get?',
+          'accuracy>=85',
         ),
       ),
       page(
@@ -378,12 +373,12 @@ Moving the line only changes *which* ones. To get fewer mistakes of both kinds, 
         'Which way each number moves',
         `Raise the bar, and fewer cases get over it. That goes for real cases and false ones alike. So the number of flags can only fall, and the number of misses can only rise.
 
-What you can’t know in advance is *how much*. If you’re lucky, a lot of toast drops out before the first fire does.`,
-        flip(
-          'Low bar=Flags 7 cases: all 5 fires and 2 pieces of toast.',
-          'High bar=Flags 4 cases: 4 fires and no toast. One fire is missed.',
-          waffle('Fires caught:5|False alarms:2'),
-          waffle('Fires caught:4|Fires missed:1'),
+What you can't know in advance is *how much*. Around the middle, a small move changes a lot, because that's where the piles overlap. Out at the edges, you can slide the line for a long time and nothing happens.`,
+        sim(
+          'piles',
+          { cut: 20, gap: 26, rare: 40, curve: true },
+          'Bring the false alarms down to 10 without missing more than 10 real cases.',
+          'alarms<=10 misses<=10',
         ),
       ),
       page(
@@ -452,11 +447,14 @@ Now add prices. A miss costs $8,000 and a false alarm costs $150. The picture tu
       ),
       page(
         'Prices depend on who pays',
-        `Whose cost is it, anyway? A bank that blocks a good payment loses a few cents. The customer who is standing at the register with a full cart sees that differently.
+        `So put a price on each mistake and let the total decide. Here, a miss costs as much as twenty false alarms. Look for the cheapest cutoff, then set that price down to $1 and look again.
 
-So write down who pays for each mistake. If all the misses land on one group of people and all the savings on another, the total may look fine and still be wrong.`,
-        cards(
-          'Blocking a real payment=The bank loses a little. The customer is embarrassed and may leave.|Missing a fraud=The bank pays. The customer spends an evening on the phone.|Rejecting a good job applicant=The company never notices. The applicant does.',
+The best spot jumps to the right, although the model and the cases are the same. Also ask who pays. A bank that blocks a good payment loses a few cents. The customer at the register, with a full cart, sees that differently.`,
+        sim(
+          'piles',
+          { cut: 60, miss: 20 },
+          'A miss costs $20 here. Find a cutoff with a total bill of $40 or less.',
+          'cost<=40',
         ),
       ),
     ],

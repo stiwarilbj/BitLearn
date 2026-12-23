@@ -11,10 +11,16 @@ import {
   formula,
   guess,
   lesson,
+  lines,
+  live,
   machine,
+  map,
+  note,
+  own,
   page,
   parts,
   ruler,
+  sim,
   talk,
   versus,
   waffle,
@@ -52,13 +58,10 @@ So it’s the opposite of most models. Learning takes no time, and predicting ge
     [
       page(
         'How many should you ask?',
-        `One neighbor may be odd. So you ask a few and go with the majority. The number is called *k*, and you choose it.
+        `One neighbor may be odd. So you ask a few and go with the majority. The number is called *k*, and you choose it. Move the square around the map and see who gets to vote.
 
-An odd number avoids ties when there are two classes. That’s the whole reason why you see 3, 5 and 7 so often.`,
-        walk(
-          'Ask 1=The closest one says *bad*. Hmm.|Ask 3=The next two say *good*. That makes two against one.|Ask 5=Four say *good*, one says *bad*. The first one was the odd one out.',
-          (i) => chips('bad|good|good|good|good', [0, 1, 2, 3, 4].slice(0, 2 * i + 1)),
-        ),
+An odd number avoids ties when there are two classes. That's the whole reason why you see 3, 5 and 7 so often. Near the border, one more voter can turn the result around, and deep inside a group it makes no difference.`,
+        sim('groups', { mode: 'near', k: 1 }, 'Let at least seven neighbors vote.', 'k>=7'),
       ),
       page(
         'It can always show its reasons',
@@ -217,13 +220,15 @@ By plain distance, the mouse and the spider are practically twins. The legs neve
       ),
       page(
         'The unit decides',
-        `Nothing about the animals changes if you weigh them in tons. But in the distance, everything does. The gap shrinks from 3,000 to 3, and suddenly four legs count for more.
+        `Nothing about these points changes if you write one column in tons and not in kilograms. But in the distance, everything does. Here, left and right means nothing, yet it counts four times as much as up and down. So the neighbors come from all over the page.
 
-It’s a bit unsettling. The model’s idea of *similar* depends on what somebody typed at the top of the column.`,
-        choose('kilograms|tons', [
-          'Weight in {}: the elephant and the hippo are 3,000 apart. Legs don’t matter at all.',
-          'Weight in {}: the elephant and the hippo are 3 apart, and the mouse and the spider are 4 apart. Now legs matter most.',
-        ]),
+It's a bit unsettling. The model's idea of *similar* depends on what somebody typed at the top of the column. When one column has much larger numbers than the others, it silently takes over.`,
+        sim(
+          'groups',
+          { mode: 'near', k: 5, stretch: 4 },
+          'The square sits among the yellow points, but blue wins the vote. Change only the importance of left and right, and get at least four yellow votes.',
+          'votes<=1 k=5',
+        ),
       ),
     ],
     [
@@ -389,19 +394,14 @@ So look at your support vectors. There aren’t many, and mistakes in them are t
     [
       page(
         'An island in the sea',
-        `Draw a map of an island. The land is a blob in the middle, and there’s water all around. Now separate land from water with one straight line. You can’t. Whatever you try, you cut through both.
+        `Draw a map of an island. The land is a blob in the middle, and there's water all around. Now separate land from water with one straight line. You can't. Whatever you try, you cut through both.
 
-But ask *how far from the center?* and it’s easy. Under 2 km is land, over 2 km is water.`,
-        flip(
-          'On the map=No straight line can do it.',
-          'By distance from the center=One cut, and you’re done.',
-          cloud(
-            '5 5 land|4.4 5.6 land|5.6 4.4 land|5.4 5.8 land|1.6 5 sea|8.4 5.2 sea|5 1.6 sea|5.2 8.6 sea|2.4 2.6 sea|7.6 7.6 sea',
-            [],
-            'East',
-            'North',
-          ),
-          ruler('0.3:Land|1:Land|2:Shore|3.4:Sea|4:Sea', 'km'),
+But ask *how far from the center?* and it's easy. That's what the squares of the two inputs add up to. The model still draws a straight line. It just draws it between new columns, and on your map that line is a circle.`,
+        sim(
+          'net',
+          { data: 'circle', layers: [], inputs: [0, 1] },
+          'Get 98% right by switching other inputs on. No hidden layers allowed.',
+          'accuracy>=98 layers=0',
         ),
       ),
       page(
@@ -429,14 +429,15 @@ That’s where the [[kernel]] comes in. It works out how similar two points *wou
       ),
       page(
         'Bending has a price',
-        `A kernel can draw almost any border, including one that wraps itself neatly around each training point. You’ve seen where that ends.
+        `A hidden layer can bend the border as well, and nobody has to find the right column first. With enough neurons it can draw almost any shape, including one that wraps itself neatly around each odd point.
 
-So you need to choose how wiggly the border may get, using validation. If a straight line does almost as well, take the line.`,
-        choose('stiff|medium|very wiggly', [
-          'With a {} kernel: training error 19%, new data 20%.',
-          'With a {} kernel: training error 7%, new data 9%.',
-          'With a {} kernel: training error 0%, new data 23%. A little island around every point.',
-        ]),
+This data has some wrong labels in it. So a border that gets everything right has learned the mistakes, too. If a simple border does almost as well, take the simple one.`,
+        sim(
+          'net',
+          { data: 'noisy', layers: [8, 8], inputs: [0, 1] },
+          'Take neurons away. Can you still get 90% with six or fewer?',
+          'accuracy>=90 neurons<=6',
+        ),
       ),
     ],
     [

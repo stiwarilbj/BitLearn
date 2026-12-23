@@ -16,6 +16,7 @@ import {
   note,
   page,
   parts,
+  sim,
   steps,
   strip,
   talk,
@@ -457,20 +458,14 @@ It’s friendly in both directions. A short hiccup is repaired at once, and a lo
     [
       page(
         'Break the rhythm',
-        `Backoff alone doesn’t solve the restaurant’s problem. If a thousand clients fail together, they also wait together and return together. The waves just get further apart.
+        `Backoff alone doesn't solve the restaurant's problem. If a thousand clients fail together, they also wait together and return together. The waves just get further apart, and each one is as tall as before.
 
-The cure is [[jitter]]. Each client picks a *random* moment within its waiting time. The wave flattens into a trickle.`,
-        flip(
-          'Same wait=1,000 clients return in the same instant, and the server falls over again.',
-          'Random wait=The same 1,000 clients, spread over the whole second.',
-          bars('0.0 s|0.2 s|0.4 s|0.6 s|0.8 s|1.0 s', [0, 0, 0, 0, 0, 1000], 'Calls arriving', '', 1000),
-          bars(
-            '0.0 s|0.2 s|0.4 s|0.6 s|0.8 s|1.0 s',
-            [170, 164, 171, 159, 168, 168],
-            'Calls arriving',
-            '',
-            1000,
-          ),
+The cure is [[jitter]]. Each client picks a *random* moment within its waiting time. The wave flattens into a trickle that the server can handle, and nobody had to make a plan with anybody else.`,
+        sim(
+          'storm',
+          { clients: 1000, able: 100, wait: 'double' },
+          'These waves never end. Find a way for everyone to get an answer within 60 seconds and with fewer than 3,000 calls.',
+          'finished<=60 calls<=3000',
         ),
       ),
       page(

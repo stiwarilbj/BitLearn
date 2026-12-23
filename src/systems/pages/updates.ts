@@ -12,6 +12,7 @@ import {
   lesson,
   note,
   page,
+  sim,
   strip,
   table,
   talk,
@@ -46,14 +47,14 @@ The shorter the gap, the rarer the accident. That makes it worse in a way, becau
     [
       page(
         'Say what you want, not the result',
-        `Often there’s an easy fix. Don’t send *the likes are now 6*. Send *add one like*. The database does the reading and writing in one uninterruptible step.
+        `Two people count laps on two phones without a connection. If each phone stores only the total, the later total replaces the earlier one, and a lap disappears. Try it.
 
-Ben and Ana both say *add one*, and the database arrives at 7.`,
-        flip(
-          'Send the result=“likes = 6” twice. The counter shows 6.',
-          'Send the wish=“likes = likes + 1” twice. The counter shows 7.',
-          code('n = read("likes")\nwrite("likes", n + 1)', [1]),
-          code('UPDATE photos\nSET likes = likes + 1', [1]),
+Often there's an easy fix. Don't send *the total is now 6*. Send *I added one*. Then both messages can be true at the same time. If each phone keeps its own count, nothing needs to be replaced.`,
+        sim(
+          'merge',
+          { kind: 'plain' },
+          'Add a lap on each phone and let them meet, without losing one.',
+          'changes>=2 merges>=1 lost=0',
         ),
       ),
       page(
@@ -214,15 +215,15 @@ No wonder it’s so popular. In several well-known databases, it’s the default
         code('def merge(a, b):\n    return max(a, b, key=stamp)', [1], 'That’s the whole thing'),
       ),
       page(
-        'What’s thrown away',
-        `Notice that the rule never says *conflict*. If two people save different fields of the same profile at the same time, one of the two saves vanishes, and both were told *saved*.
+        "What's thrown away",
+        `Write something on both phones, and then let them meet. Each phone was told *saved*. One of the two notes is gone now, and nobody has seen a warning.
 
-It also depends on clocks, and you know what those are like.`,
-        flip(
-          'Whole record=Ana changes the phone, Ben the address. Only Ben’s record is kept.',
-          'Per field=Each field has its own time. Both changes are kept.',
-          versus('Ana, 10:01: Phone: new; Address: old', 'Ben, 10:02: Phone: old; Address: new'),
-          versus('Phone: From Ana, 10:01', 'Address: From Ben, 10:02'),
+The rule never says *conflict*. If two people save different fields of the same profile at the same time, one of the two saves vanishes in just the same way. It also depends on clocks, and you know what those are like.`,
+        sim(
+          'merge',
+          { kind: 'last' },
+          'Write a new note on each phone, let them meet, and see whose note is left.',
+          'lost>=1',
         ),
       ),
     ],
@@ -318,13 +319,15 @@ Nobody has to agree on anything while people are coming in.`,
         note('Today', 'North door: 41|South door: 27|Together: 68'),
       ),
       page(
-        'Why you can’t just add',
+        "Why you can't just add",
         `Now the guards send each other their numbers now and then, and messages can arrive twice. If you *add* whatever comes in, a repeated message counts twice.
 
-But a tally only ever goes up. So keep the *larger* number for each door. An old or repeated message can’t do any harm.`,
-        flip(
-          'Adding=“North: 41” arrives twice. You get 82.',
-          'Keeping the larger=“North: 41” arrives twice. It’s still 41.',
+But a tally only ever goes up. So keep the *larger* number for each door. An old or repeated message can't do any harm. That's what these two phones do. Let them meet as often as you like, and the total stays right.`,
+        sim(
+          'merge',
+          { kind: 'counter' },
+          'Add laps on both phones and let them meet twice. Is the total still right?',
+          'changes>=4 merges>=2 lost=0',
         ),
       ),
     ],
@@ -381,17 +384,14 @@ Of course it should. You crossed out the *old* milk. You knew nothing about the 
       ),
       page(
         'Give every addition a name tag',
-        `The trick is to give each addition its own tag. It isn’t *milk* that goes on the list but *milk, tag a*. If you remove it, you remove tag *a* and nothing else.
+        `The trick is to give each addition its own tag. It isn't *milk* that goes on the list but *milk, tag a0*. If you remove it, you remove that tag and nothing else.
 
-Somebody else’s new milk has tag *b*. Your removal never mentions it, so it stays.`,
-        walk(
-          'Add=You write “milk”, tag a.|Both know it=After a sync, both phones have a.|At the same time=You remove a. Your partner adds “milk”, tag b.|Merge=a is gone, b is there. There’s milk on the list.',
-          (i) =>
-            strip(
-              ['a|-', 'a|-', 'a|b', 'a|b'][i],
-              [[0], [0], [0, 1], [1]][i],
-              ['milk|', 'milk|', 'removed|new', 'gone|milk'][i],
-            ),
+Somebody else's new milk has another tag. Your removal never mentions it, so it stays. Both wishes were respected: the old milk is gone, and the new one is on the list.`,
+        sim(
+          'merge',
+          { kind: 'set' },
+          'Remove the milk on the left. On the right, remove it and add it again. Then let them meet.',
+          'changes>=3 merges>=1',
         ),
       ),
     ],

@@ -7,7 +7,6 @@ import {
   choose,
   dial,
   flip,
-  formula,
   guess,
   lines,
   machine,

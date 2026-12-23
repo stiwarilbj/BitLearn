@@ -10,13 +10,13 @@ import {
   lanes,
   lesson,
   lines,
-  links,
   loop,
   map,
   note,
   page,
   parts,
   runs,
+  sim,
   stack,
   steps,
   strip,
@@ -52,16 +52,14 @@ It’s a drawing for a napkin, and it solves problems that have cost people whol
     [
       page(
         'Two locks are enough',
-        `How does this happen in a program? You need no crossing for it, just two [[locks|lock]] and a bit of bad luck.
+        `How does this happen in a program? You need no crossing for it, just two [[locks|lock]] and a bit of bad luck. Thread A takes them in one order, and thread B in the other.
 
-In a test, it goes well a thousand times. The switch has to come exactly between the first and the second line.`,
-        code(
-          '# Thread 1        # Thread 2\nlock(account_a)   lock(account_b)\nlock(account_b)   lock(account_a)\ntransfer()        transfer()',
-          [1, 2],
-          'Same locks, opposite order',
-        ),
-        walk(
-          '1 takes A=Thread 1 has account A.|Switch=The kernel gives the core to thread 2.|2 takes B=Thread 2 has account B.|2 wants A=Thread 1 has it. Thread 2 waits.|1 wants B=Thread 2 has it. Thread 1 waits. The circle is closed.',
+In a test, it goes well a thousand times. The switch has to come exactly between the first and the second line. Then each holds what the other one needs, and neither will ever let go.`,
+        sim(
+          'threads',
+          { program: 'swap' },
+          'Choose the steps so that both threads get stuck forever.',
+          'wrong=1',
         ),
       ),
       page(
@@ -109,11 +107,14 @@ Each of these rules is reasonable by itself. It’s only together that they beco
     [
       page(
         'Which one can you do without?',
-        `Take away one ingredient. Which would be easiest?
+        `Five guests, five forks, and everyone needs two of them to eat. Each guest takes the left fork first and then waits for the right one. Tap the guests to let them move one at a time.
 
-In practice, people mostly choose the last one. A fixed order costs nothing while the program runs. You only have to stick to it.`,
-        cards(
-          'Only one may have it=Rarely possible. That’s usually the very reason for the lock.|Hold and wait=Take **everything at once**. It works, but you hold things longer than you need them.|No taking away=**Give back** what you have if the next one isn’t free. Then try again.|A circle=Agree on **an order**. If everyone goes the same way around, no circle forms.',
+All four ingredients are on this table. Take away one, and the trap is gone. If a waiter lets only four guests reach for a fork, there's no circle. The most popular solution is a fixed order. It costs nothing while the program runs.`,
+        sim(
+          'dine',
+          { n: 5, rule: 'left' },
+          'Let the guests starve in the most polite way: bring them into a deadlock.',
+          'stuck=1',
         ),
       ),
       page(
@@ -169,14 +170,14 @@ It’s one of the nicest short proofs in the field: whoever stands at the top ca
     [
       page(
         'Which order?',
-        `Any order will do, as long as it’s the same for all. For two bank accounts, take the smaller account number first, no matter who’s paying whom.
+        `Any order will do, as long as it's the same for all. Give the forks numbers, and everybody takes the one with the *smaller* number first. For four guests, that's the left one. For the last guest, it's the right one, and that breaks the circle.
 
-You sort *before* you lock. That single line prevents the deadlock from the first lesson of this unit.`,
-        flip(
-          'Without an order=Transfer from 8 to 3 locks 8, then 3. Transfer from 3 to 8 locks 3, then 8. **A circle is possible.**',
-          'With an order=Both lock 3 first, then 8. The second one waits at the door with empty hands. **No circle.**',
-          links('Transfer 1|Transfer 2', 'Account 3|Account 8', '0>1|1>0', '|takes first'),
-          links('Transfer 1|Transfer 2', 'Account 3|Account 8', '0>0|1>0', '|takes first'),
+For two bank accounts, take the smaller account number first, no matter who's paying whom. You sort *before* you lock. That single line prevents the deadlock from the first lesson of this unit.`,
+        sim(
+          'dine',
+          { n: 5, rule: 'left' },
+          'Change the rule, and let the table run until everyone has eaten at least twice.',
+          'least>=2 stuck=0',
         ),
       ),
       page(

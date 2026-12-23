@@ -9,7 +9,6 @@ import { Live } from './Live'
 import type { Show } from './model'
 
 import { Route } from '../design/Art'
-const Incident = lazy(() => import('../design/Studio').then((m) => ({ default: m.Incident })))
 const Trace = lazy(() => import('../design/Trace').then((m) => ({ default: m.Trace })))
 const Program = lazy(() => import('../Python').then((m) => ({ default: m.Python })))
 
@@ -22,12 +21,6 @@ function Fit({ code }: { code: string }) {
 export function Picture({ show }: { show: Show }) {
   const own = use(Own)
   if ('design' in show) {
-    if (show.design === 'incident')
-      return (
-        <Suspense fallback={<p>Opening incident…</p>}>
-          <Incident unit={show.unit} />
-        </Suspense>
-      )
     if (show.design === 'trace')
       return (
         <details className="sd-more">

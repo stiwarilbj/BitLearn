@@ -12,6 +12,7 @@ import {
   lines,
   page,
   race,
+  sim,
   strip,
   versus,
   walk,
@@ -29,22 +30,27 @@ They’re sorted, and that’s a present. Put one finger on the smallest and one
       ),
       page(
         'Watch the fingers',
-        `If the sum is too high, the right card has to go. If it’s too low, the left one does.
+        `If the sum is too high, the right card has to go. If it's too low, the left one does. The two arrows under the list are your fingers.
 
-Five looks for six cards. Each one got rid of a card that nobody could use.`,
-        walk(
-          '2 + 18=20 is too much. Even with the smallest card, 18 is too big. Drop it.|2 + 13=15 is too little. Even the largest one left can’t help the 2. Drop it.|4 + 13=17 is too much. Drop the 13.|4 + 9=13 is too little. Drop the 4.|7 + 9=16. That’s it.',
-          (i) =>
-            row(
-              '2 4 7 9 13 18',
-              [
-                [0, 5],
-                [0, 4],
-                [1, 4],
-                [1, 3],
-                [2, 3],
-              ][i],
-            ),
+Five looks for six cards. Each one got rid of a card that nobody could use. Watch what happens with a target that no pair can reach: the fingers meet, and the loop ends.`,
+        sim(
+          'code',
+          {
+            code: `nums = [2, 4, 7, 9, 13, 18]
+target = 16
+left, right = 0, len(nums) - 1
+while left < right:
+    total = nums[left] + nums[right]
+    if total == target:
+        print(nums[left], "+", nums[right])
+        break
+    if total > target:
+        right -= 1
+    else:
+        left += 1`,
+          },
+          'Change the target so that the program ends at 4 + 18.',
+          'edited=1 ended=1 answer=18',
         ),
       ),
     ],
@@ -214,13 +220,26 @@ If you ever fill a list from the *back*, the same question comes up again with t
     [
       page(
         'Two of each, please',
-        `A small change makes this more interesting: up to two copies of each value may stay.
+        `A small change makes this more interesting: up to two copies of each value may stay. The question *is it new?* becomes *is it different from what I wrote two places ago?*
 
-The question *is it new?* becomes *is it different from what I wrote two places ago?* One solution for every limit.`,
-        choose('one copy|two copies', [
-          'Allowing {}, you compare with the last value you wrote. 1, 1, 1, 2, 2 becomes **1, 2**.',
-          'Allowing {}, you compare with the value two places back. 1, 1, 1, 2, 2 becomes **1, 1, 2, 2**.',
-        ]),
+One line solves it for every limit. Notice that the reading arrow is always at or ahead of the writing one. That's why it's safe to write into the list you're still reading.`,
+        sim(
+          'code',
+          {
+            code: `nums = [1, 1, 1, 2, 2, 2, 3]
+keep = 1
+write = 0
+for read in range(len(nums)):
+    n = nums[read]
+    if write < keep or n != nums[write - keep]:
+        nums[write] = n
+        write += 1
+print(nums[:write])
+print("kept:", write)`,
+          },
+          'Let up to two copies of each number stay. How many numbers are left?',
+          'edited=1 ended=1 answer=5',
+        ),
       ),
     ],
     [
@@ -391,13 +410,26 @@ Jump there, and you’d go backward. So the left edge takes the larger of two va
       ),
       page(
         'With and without',
-        `Try it on T M M Z T. At the second M, the left edge has already moved to position 2. Now the last T arrives, and the first T was at position 0.
+        `This program looks for the longest stretch without a repeated letter. For T M M Z T, the answer is 3: M Z T. It says 4. At the second M, the left edge has moved to position 2. Then the last T pulls it back to 1.
 
-Three letters in one line decide whether the program is right. Tests with only one repeated letter won’t find it.`,
-        choose('with max|without max', [
-          'Written {}, the edge stays at 2. The stretch is M Z T, **length 3**. Correct.',
-          'Written {}, the edge goes back to 1. The stretch is M M Z T, **length 4**, with two M’s in it.',
-        ]),
+An edge that has moved forward must never go back. The repair is one word, \`max\`. Three letters in the right order decide whether the program works, and tests with only one repeated letter won't notice.`,
+        sim(
+          'code',
+          {
+            code: `word = list("TMMZT")
+last = {}
+left = best = 0
+for right in range(len(word)):
+    c = word[right]
+    if c in last:
+        left = last[c] + 1
+    last[c] = right
+    best = max(best, right - left + 1)
+print("longest:", best)`,
+          },
+          'Repair the line that moves `left`, so that the program finds 3.',
+          'edited=1 ended=1 answer=3',
+        ),
       ),
     ],
     [

@@ -13,6 +13,7 @@ import {
   machine,
   page,
   race,
+  sim,
   strip,
   table,
   talk,
@@ -57,12 +58,22 @@ The order of the last two steps matters. If you saved the number first, a lone 3
       ),
       page(
         'Watch it find a pair',
-        `The list is 3, 8, 3, and we want a total of 6. The only solution uses both threes.
+        `The list is 3, 8, 3, and we want a total of 6. The only solution uses both threes. Step through the program and watch the set grow.
 
-One walk through the list is enough. Whichever of the two comes later will find the earlier one.`,
-        walk(
-          'First 3=It needs a 3. Nothing is saved yet, so no.|Save it=Now we know: there’s a 3 at position 0.|Then 8=It needs −2. Never seen. Save the 8.|Second 3=It needs a 3, and there’s one at position 0. Done.',
-          (i) => row('3 8 3', [[0], [0], [1], [0, 2]][i]),
+One walk through the list is enough, because whichever of the two comes later will find the earlier one. The order of the two steps matters, though. If you save a number before you look, it finds itself.`,
+        sim(
+          'code',
+          {
+            code: `nums = [3, 8, 3]
+target = 6
+seen = set()
+for n in nums:
+    if target - n in seen:
+        print("pair:", target - n, n)
+    seen.add(n)`,
+          },
+          'Take the second 3 out of the list. Then move the last line above the `if` and see which pair it claims to have found.',
+          'edited=1 ended=1 answer=3',
         ),
       ),
     ],
@@ -123,14 +134,22 @@ So start with something you’ve really seen, the first item. It’s the largest
       ),
       page(
         'Three ways to begin',
-        `It’s January, and the temperatures were −8, −3 and −11. What was the warmest?
+        `It's January, and the temperatures were −8, −3 and −11. What was the warmest? This program starts at 0 and says that it was 0 degrees. No day was that warm.
 
-Minus infinity is popular and works for most lists. Just remember what it returns when there’s nothing to compare.`,
-        choose('0|the first item|minus infinity', [
-          'Starting at {}, you get **0 degrees**. No day was that warm.',
-          'Starting at {}, you get **−3 degrees**. Correct.',
-          'Starting at {}, you get **−3 degrees**. Correct, but an empty list gives you minus infinity.',
-        ]),
+You could begin with the first item, or with minus infinity, which Python knows as well. Both work here. Just remember what each of them does with an empty list: one crashes, and the other returns minus infinity.`,
+        sim(
+          'code',
+          {
+            code: `temps = [-8, -3, -11]
+best = 0
+for t in temps:
+    if t > best:
+        best = t
+print("warmest:", best)`,
+          },
+          'Repair the start value so that the program finds the right day.',
+          'edited=1 ended=1 answer=-3',
+        ),
       ),
     ],
     [
@@ -255,16 +274,14 @@ For small ones, it can mislead you. Below 100 items, the “bad” n² in this p
       ),
       page(
         'From steps to seconds',
-        `Here’s a rule of thumb that helps in interviews: a computer does very roughly a hundred million simple steps in a second.
+        `Big O tells you how the work grows, not how long it takes. Here, the same bars get sorted twice. The upper method takes about n² steps, and the lower one n log n. For ten bars, you wouldn't care.
 
-So look at the limits in the problem. If n can be 100,000, they’re telling you that n² isn’t what they want.`,
-        dial(
-          'Items',
-          '100|1000|*10000|100000',
-          (n) =>
-            'With {} items, n² steps take about **' +
-            fmt((n * n) / 1e8) +
-            (n === 1e4 ? ' second**.' : ' seconds**.'),
+A computer does very roughly a hundred million simple steps in a second. So look at the limits in the problem. If n can be 100,000, they're telling you that n² isn't what they want.`,
+        sim(
+          'sorts',
+          { a: 'selection', b: 'merge', n: 10 },
+          'Add bars until the upper method needs more than 1,000 steps. How many does the lower one need?',
+          'left>=1000',
         ),
       ),
     ],
@@ -381,13 +398,14 @@ Now and then, two values share a shelf, and then there’s a second look. On ave
       ),
       page(
         'What the memory costs',
-        `In Python, a number in a set takes up about 60 bytes. That’s more than the number itself, because of all the shelves.
+        `A set puts each item on a shelf that's computed from the item itself. If two items end up on the same shelf, you have to look through both. So Python keeps a lot of shelves empty, and a number in a set takes up about 60 bytes.
 
-For most interview problems, that’s no trouble. On a small device, or with a billion items, it might be.`,
-        dial(
-          'Numbers in the set',
-          '10000|100000|*1000000|10000000|100000000',
-          (n) => '{} numbers need about **' + (n >= 1e8 ? '6 GB' : fmt((n * 60) / 1e6) + ' MB') + '**.',
+That's the bargain: more memory, shorter searches. For most interview problems, it's no trouble. On a small device, or with a billion items, it might be.`,
+        sim(
+          'hash',
+          { how: 'good', buckets: 4 },
+          "Add shelves (they're called buckets here) until each of the six words has its own.",
+          'longest<=1 keys>=6',
         ),
       ),
     ],
@@ -462,12 +480,31 @@ If a solution is right for all of those, it’s hard to imagine what it could st
     [
       page(
         'Read the evidence',
-        `When the two disagree, the input tells you what kind of mistake it is.
+        `Here are both versions of the same task, the fast one and the slow one that's always right. They agree on this list. That doesn't prove much. Somewhere, there's a list on which they don't.
 
-Then fix it, and keep that input as a test. A bug you’ve met once shouldn’t get a second chance.`,
-        guess(
-          'Fast says 0, slow says −3, and the list is just [−3]. What’s wrong?',
-          '*Fast begins at 0, not at −3=Exactly. It returns a sum that no real stretch has.|Slow is too slow=Speed doesn’t change the result.|The list is too short=One item is a perfectly valid list.',
+When the two disagree, the input tells you what kind of mistake it is. The fast one begins at 0, so it never returns a negative sum. Then you fix it and keep that input as a test. A bug you've met once shouldn't get a second chance.`,
+        sim(
+          'code',
+          {
+            code: `nums = [2, -1, 3]
+
+fast = now = 0
+for x in nums:
+    now = max(0, now + x)
+    fast = max(fast, now)
+
+slow = nums[0]
+for i in range(len(nums)):
+    total = 0
+    for x in nums[i:]:
+        total += x
+        slow = max(slow, total)
+
+print("fast:", fast, "slow:", slow)
+print("difference:", fast - slow)`,
+          },
+          'Change only the list. Find one on which the two versions disagree.',
+          'edited=1 ended=1 answer>=1',
         ),
       ),
     ],

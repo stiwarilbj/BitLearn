@@ -28,6 +28,8 @@ import { Account } from './Account'
 import { Learn, Courses, Practice } from './Library'
 import { Labs, ConceptMap } from './Labs'
 import { Studio } from './Studio'
+import { isSim } from './sims/Gallery'
+import { sims, type SimName } from './sims/model'
 import { shelf } from './read/library'
 import { type Progress, type Attempt, merge, storageKey, read } from './progress'
 // Explanation text loads with the first lesson, not with the home page.
@@ -57,19 +59,21 @@ function App() {
         ? (courses.find((c) => c.path === slug) ?? machine)
         : page === 'labs' && labIndex(slug) >= 0
           ? design
-          : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
-            ? concepts
-            : page === 'labs' && archLabs.some((l) => l[0] === slug)
-              ? architecture
-              : page === 'labs' && osLabs.some((l) => l[0] === slug)
-                ? operating
-                : page === 'labs' && labMenu.some((l) => l[0] === slug)
-                  ? language
-                  : page === 'labs' && slug === 'interviews'
-                    ? dsa
-                    : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
-                      ? systems
-                      : courseOf(p.last?.id))
+          : page === 'labs' && isSim(slug)
+            ? courses.find((c) => c.title === sims[slug.slice(4) as SimName].course)!
+            : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
+              ? concepts
+              : page === 'labs' && archLabs.some((l) => l[0] === slug)
+                ? architecture
+                : page === 'labs' && osLabs.some((l) => l[0] === slug)
+                  ? operating
+                  : page === 'labs' && labMenu.some((l) => l[0] === slug)
+                    ? language
+                    : page === 'labs' && slug === 'interviews'
+                      ? dsa
+                      : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+                        ? systems
+                        : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

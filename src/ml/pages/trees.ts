@@ -13,8 +13,8 @@ import {
   loop,
   page,
   race,
+  sim,
   steps,
-  strip,
   versus,
   waffle,
   walk,
@@ -53,10 +53,15 @@ Notice that you never answer *all* the questions. On a rainy day, nobody asks ho
     [
       page(
         'The program picks the questions',
-        `Nobody writes the tree. For every column and every possible cut, the program checks how well that question would sort the training rows. It keeps the best one, divides the rows, and does the same again on each side.
+        `You could write the questions yourself. The program does something simpler: it tries every possible cut, keeps the one that separates the colors best, and then does the same again inside each half.
 
-It’s greedy. It takes the best question *now* and never goes back to see whether another start would have led to a better tree.`,
-        loop('Try every question|Keep the best|Divide the rows'),
+After a few cuts, the map is a patchwork of boxes, and each box has one answer. Growing a tree is nothing more than that. The next lessons look at what *best* means here, and at when to stop.`,
+        sim(
+          'cuts',
+          {},
+          'Make cuts of your own until at least 90% of the known points are right.',
+          'known>=90',
+        ),
       ),
       page(
         'People like trees',
@@ -121,11 +126,14 @@ A pure leaf says 100%. You should be a little suspicious of that number, and the
     [
       page(
         'Pure and tiny',
-        `You can always reach purity. Just keep asking until every leaf holds a single row. One row is always of one kind.
+        `You can always reach purity. Just keep cutting until every box holds a single color. These points have some odd ones among them, and the tree will gladly build a tiny box around each.
 
-The result is a tree that has stored its training data as a list of questions. *Is the customer older than 41 and younger than 43, with a red car, on a Tuesday?* That leaf holds exactly one person.`,
-        cards(
-          '60 rows, all yes=Strong evidence. This looks like a real rule.|60 rows, 54 yes=Not pure, and still very useful.|1 row, yes=Pure, and it proves almost nothing.',
+Look at the two numbers. On the points it has seen, the tree gets everything right. On new points, it does *worse* than before, because those little boxes describe accidents. A leaf with one row in it proves nothing.`,
+        sim(
+          'cuts',
+          { noisy: true, start: 3 },
+          'Keep cutting until the known points are at 95%, and watch the new points.',
+          'known>=95',
         ),
       ),
       page(
@@ -249,12 +257,14 @@ So each pile counts according to its size. That keeps the tree from falling in l
     [
       page(
         'Try them all',
-        `How does the program find the best question? It has no clever idea. It sorts each column and tries a cut between every two neighboring values. For each one it adds up the impurity and remembers the winner.
+        `How does the program find the best question? It has no clever idea. It tries a cut between every two neighboring values, adds up the impurity of the two sides, and remembers the winner. Do it by hand: slide the line and look for the lowest mix.
 
-That sounds slow. But the counts can be updated as the cut moves along, so one pass through a sorted column checks all its cuts.`,
-        walk(
-          'Sort=Ages 18, 22, 30, 41 and 55, with their labels.|Cut at 20=Impurity 0.40.|Cut at 26=Impurity 0.27.|Cut at 35=Impurity 0. That’s the best one, so ask “Older than 35?”',
-          (i) => strip('18|22|30|41|55', [[], [0], [0, 1], [0, 1, 2]][i], 'no|no|no|yes|yes'),
+It's hard to beat the program at this, isn't it? That sounds slow, but the counts can be updated as the cut moves along. One pass through a sorted column checks all its cuts.`,
+        sim(
+          'cuts',
+          {},
+          'Find a first cut by hand that brings the mix down to 0.35 or less.',
+          'mixed<=0.35 boxes=2',
         ),
       ),
       page(
@@ -282,14 +292,14 @@ There’s a catch, though. Some questions only become useful *together*. Taken o
     [
       page(
         'Cut back the roses',
-        `A rose that’s never cut grows a tangle of thin branches and few flowers. Gardeners let it grow first and then cut it back. You can’t tell in advance which branches will be any good.
+        `A rose that's never cut grows a tangle of thin branches and few flowers. Gardeners let it grow first and then cut it back. You can't tell in advance which branches will be any good.
 
-Trees made of data get the same treatment. Grow it too large, then remove what doesn’t pay for itself. That’s [[pruning]].`,
-        flip(
-          'Before=Four leaves. Two of them, under C, hold only two rows each.',
-          'After=Three leaves, all of them well filled.',
-          branch('A?{yes~B?{yes~1;no~C?{yes~2;no~3}};no~4}'),
-          branch('A?{yes~B?{yes~1;no~2};no~4}'),
+Trees made of data get the same treatment. This one grew far too large and is great on the points it knows. Take cuts away, one at a time, and it gets better on the new ones. That's [[pruning]].`,
+        sim(
+          'cuts',
+          { noisy: true, start: 14 },
+          'Undo cuts until the tree does better on new points, with six boxes at most.',
+          'boxes<=6 fresh>=75',
         ),
       ),
       page(

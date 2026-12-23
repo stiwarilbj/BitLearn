@@ -15,10 +15,10 @@ import {
   parts,
   runs,
   shelf,
+  sim,
   strip,
   table,
   versus,
-  walk,
 } from '../../read/model.ts'
 
 export const allocation = [
@@ -33,12 +33,14 @@ In memory, this happens all the time. It’s called [[external fragmentation]]: 
       ),
       page(
         'How do holes appear?',
-        `At first, everything’s neat. Programs come and go, and each one takes a piece of a different size.
+        `At first, everything's neat. Eight programs share a strip of 64 cells, and there's no gap between them. Tap a block, and that program is finished and gives its cells back.
 
-Nobody did anything wrong. Holes appear all by themselves, like in a parking lot without lines.`,
-        walk(
-          'Neat=Three blocks stand side by side.|B leaves=A gap of two appears.|D arrives=D needs three. The gap is too small, so D goes to the end.|A leaves=Another gap. Four are free, but nothing larger than two fits.',
-          (i) => strip(['A|A|B|B|C|-|-|-', 'A|A|-|-|C|-|-|-', 'A|A|-|-|C|D|D|D', '-|-|-|-|C|D|D|D'][i]),
+Nobody did anything wrong. Holes appear all by themselves, like in a parking lot without lines. In the end, a lot of memory is free, and still a request is turned down, because it needs one piece and not many.`,
+        sim(
+          'heap',
+          { fit: 'first', blocks: '8 8 8 8 8 8 8 8' },
+          'Free at least 24 cells, and do it so badly that a request for 16 fails.',
+          'free>=24 largest<16 failed>=1',
         ),
       ),
     ],
@@ -99,14 +101,15 @@ You could take the first one within reach. Or the tightest, to save the big ones
       ),
       page(
         'Three strategies',
-        `You need 3 units. In order, the holes are 7, 4 and 10 units large.
+        `There are three holes, with 14, 7 and 12 cells. Requests for 7, 12 and 14 come in, one after the other. Which hole do you use for the first one? The rules have names that say it all: [[first fit]], [[best fit]] and worst fit.
 
-The names say it all: [[first fit]], [[best fit]] and worst fit.`,
-        choose('first|tightest|largest', [
-          'Take the {} hole that’s big enough: **7**. A remainder of 4.',
-          'Take the {} hole that’s big enough: **4**. A remainder of 1.',
-          'Take the {} hole there is: **10**. A remainder of 7.',
-        ]),
+Here, the tightest hole wins, because the large ones stay whole. Don't conclude too much from one example, though. Best fit also leaves lots of tiny crumbs that nobody can use.`,
+        sim(
+          'heap',
+          { fit: 'first', blocks: '14 4 7 4 12 4 19 -1 -3 -5' },
+          'Choose a rule and serve the three requests in this order, so that nothing is left over.',
+          'free=0 failed=0',
+        ),
       ),
     ],
     [
@@ -150,12 +153,12 @@ That’s clever. The list costs no additional memory, since it’s made of the f
         'Take out the wall',
         `Two small rooms, and both are empty. If you take out the wall between them, you get a big one. Nothing has to be carried. You only change the floor plan.
 
-In memory, this is called [[coalescing]]. Without it, the holes would get smaller and smaller, although more and more is free.`,
-        flip(
-          'With the wall=Two holes of 2. A request for 4 fails.',
-          'Without the wall=One hole of 4. The request fits.',
-          strip('A|free 2|free 2|B', [1, 2]),
-          strip('A|free 4|B', [1]),
+In memory, this is called [[coalescing]]. When a block is freed, the allocator checks whether the pieces next to it are free as well. Without that, the holes would get smaller and smaller, although more and more is free.`,
+        sim(
+          'heap',
+          { fit: 'first', blocks: '16 8 8 16 8 8' },
+          'Make a single hole of at least 24 cells, and let four of the six blocks stay.',
+          'largest>=24 blocks>=4',
         ),
       ),
       page(
@@ -208,12 +211,14 @@ A [[buddy allocator]] works like that. It only knows sizes such as 1, 2, 4, 8, 1
       ),
       page(
         'A request for 3',
-        `At first, there’s one free block of 16. Somebody needs 3 units.
+        `Memory is only handed out in sizes like 4, 8 and 16. For a request, a free block gets halved until the next half would be too small. The two halves are called buddies.
 
-What’s left over are blocks of 8 and 4, neat and ready for the next one.`,
-        walk(
-          'Round up=3 becomes 4.|Halve=16 is too large. It turns into 8 and 8.|Halve again=8 is still too large. It turns into 4 and 4.|Hand out=One of the fours is given away. One of the units in it stays empty.',
-          (i) => strip(['16', '8|8', '4|4|8', 'given|4|8'][i], [[0], [0], [0], [0]][i]),
+What's left over are blocks in neat sizes, ready for the next request. The price is hidden inside. A request for 9 gets 16, and the other 7 cells belong to somebody who doesn't need them.`,
+        sim(
+          'heap',
+          { fit: 'buddy' },
+          'Ask for three blocks that waste as much as possible: at least 11 cells in total.',
+          'wasted>=11 blocks<=3',
         ),
       ),
     ],

@@ -13,6 +13,7 @@ import {
   parts,
   race,
   ruler,
+  sim,
   stack,
   strip,
   versus,
@@ -54,11 +55,26 @@ Look at the two marked lines. The first makes sure that there *is* something on 
       ),
       page(
         'Three ways to be wrong',
-        `Every broken text falls into one of three groups. Turn the cards and see whether your code catches each of them.
+        `Every broken text falls into one of three groups. A bracket has the wrong shape, as in \`(]\`. Something closes that was never opened, as in \`)(\`. Or the text ends, and something is still open.
 
-The third one is forgotten most often. The loop ends happily, and nobody looks at what’s still lying on the pile.`,
-        cards(
-          '( ]=The partner has the wrong shape.|) (=Something closes, and nothing was open.|( ( )=The end is reached, and one is still open.',
+The third one is forgotten most often. The loop ends happily, and nobody looks at what's still lying on the pile. In this program, −1 stands for the first two mistakes, and any other number tells you how many brackets are left.`,
+        sim(
+          'code',
+          {
+            code: `text = "{[]}"
+partner = {")": "(", "]": "[", "}": "{"}
+pile = []
+fits = True
+for c in text:
+    if c not in partner:
+        pile.append(c)
+    elif not pile or pile.pop() != partner[c]:
+        fits = False
+        break
+print("left over:", len(pile) if fits else -1)`,
+          },
+          'Find a text for which the loop never complains, but something is left over.',
+          'edited=1 ended=1 answer>=1',
         ),
       ),
     ],
@@ -156,12 +172,25 @@ When in doubt, store the position. You can always get the value from it, and nev
       ),
       page(
         'A very hot day',
-        `On some days, the inner loop has a lot to do.
+        `On some days, the inner loop has a lot to do. One warm day can take everybody else off the pile. Does that make the method slow? Count the moves, on and off the pile.
 
-Spreading a rare large cost over many cheap steps is called an [[amortized]] cost. You’ll hear that word a lot in interviews, and it means just this.`,
-        guess(
-          'One day takes 1,000 others off the pile. Is the method slow?',
-          'Yes, that’s n² in the end=It would be if it happened every day. But those 1,000 are gone now.|*No, each day leaves only once=Right. Over the whole list, there are at most n removals.|It depends on the temperatures=They decide *when* the work is done, not how much there is.',
+Each day is put on once and taken off at most once. So n days never need more than 2n moves, however they're spread out. Dividing a rare large cost among many cheap steps is called an [[amortized]] cost.`,
+        sim(
+          'code',
+          {
+            code: `temps = [6, 4, 3, 5, 7]
+pile = []
+moves = 0
+for t in temps:
+    while pile and pile[-1] < t:
+        pile.pop()
+        moves += 1
+    pile.append(t)
+    moves += 1
+print(len(temps), "days, moves:", moves)`,
+          },
+          'With 8 days, the most you can get is 15 moves. Find a list that needs all of them.',
+          'edited=1 ended=1 answer=15',
         ),
       ),
     ],
@@ -340,21 +369,34 @@ First remember where the rest of the list is. Then turn the arrow. Then move bot
       ),
       page(
         'Two lists at any time',
-        `Stop in the middle, and you won’t find a broken list. You’ll find two healthy ones: the part that’s done and the part that isn’t.
+        `Each box below is a node, and the colored tags are its arrows. Stop anywhere in the middle, and you won't find a broken list. You'll find two healthy ones: the part that's done and the part that isn't.
 
-In every round, one node moves over from the right to the front of the left. That’s all.`,
-        walk(
-          'Start=Nothing is done yet.|After 1=1 now points at nothing. It will be the last.|After 2=2 points at 1.|After 3=3 points at 2. It’s the new beginning.',
-          (i) =>
-            note(
-              'Two lists',
-              [
-                'Done: none|Waiting: 1 → 2 → 3',
-                'Done: 1|Waiting: 2 → 3',
-                'Done: 2 → 1|Waiting: 3',
-                'Done: 3 → 2 → 1|Waiting: none',
-              ][i],
-            ),
+In every round, one node moves over from the right to the front of the left. The variable \`rest\` holds the other part while you turn the arrow. Without it, everything behind the first node is lost.`,
+        sim(
+          'code',
+          {
+            code: `class Node:
+    def __init__(self, value, next):
+        self.value = value
+        self.next = next
+
+head = Node("A", Node("B", Node("C", None)))
+done = None
+while head:
+    rest = head.next
+    head.next = done
+    done = head
+    head = rest
+
+count = 0
+while done:
+    count += 1
+    done = done.next
+print("nodes left:", count)`,
+            objects: true,
+          },
+          'Swap the first two lines of the loop, so that the arrow turns too early. How many nodes survive?',
+          'edited=1 ended=1 answer=1',
         ),
       ),
     ],

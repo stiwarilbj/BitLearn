@@ -1,0 +1,79 @@
+import { Component, lazy, Suspense, type ComponentType, type ReactNode } from 'react'
+import { Task } from './kit'
+import type { Sim, SimName, Sims } from './model'
+import './sims.css'
+
+type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
+// Every group downloads when one of its simulators is opened for the first time.
+const views: { [K in SimName]: View<K> } = {
+  incident: lazy(() => import('../design/Studio.tsx').then((m) => ({ default: m.IncidentSim }))),
+  net: lazy(() => import('./Net.tsx').then((m) => ({ default: m.NetSim }))),
+  code: lazy(() => import('./Code.tsx').then((m) => ({ default: m.CodeSim }))),
+  hill: lazy(() => import('./Learning.tsx').then((m) => ({ default: m.Hill }))),
+  curve: lazy(() => import('./Learning.tsx').then((m) => ({ default: m.Curve }))),
+  groups: lazy(() => import('./Learning.tsx').then((m) => ({ default: m.Groups }))),
+  cuts: lazy(() => import('./Learning.tsx').then((m) => ({ default: m.Cuts }))),
+  piles: lazy(() => import('./Learning.tsx').then((m) => ({ default: m.Piles }))),
+  shadow: lazy(() => import('./Learning.tsx').then((m) => ({ default: m.Shadow }))),
+  attend: lazy(() => import('./Language.tsx').then((m) => ({ default: m.Attend }))),
+  babble: lazy(() => import('./Language.tsx').then((m) => ({ default: m.Babble }))),
+  build: lazy(() => import('./Language.tsx').then((m) => ({ default: m.Build }))),
+  vectors: lazy(() => import('./Language.tsx').then((m) => ({ default: m.Vectors }))),
+  raft: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Raft }))),
+  ring: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Ring }))),
+  quorum: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Quorum }))),
+  clocks: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Clocks }))),
+  queue: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Queue }))),
+  merge: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Merge }))),
+  storm: lazy(() => import('./Cluster.tsx').then((m) => ({ default: m.Storm }))),
+  sorts: lazy(() => import('./Algorithms.tsx').then((m) => ({ default: m.Sorts }))),
+  maze: lazy(() => import('./Algorithms.tsx').then((m) => ({ default: m.Maze }))),
+  tree: lazy(() => import('./Algorithms.tsx').then((m) => ({ default: m.Tree }))),
+  hash: lazy(() => import('./Algorithms.tsx').then((m) => ({ default: m.Hash }))),
+  calls: lazy(() => import('./Algorithms.tsx').then((m) => ({ default: m.Calls }))),
+  queens: lazy(() => import('./Algorithms.tsx').then((m) => ({ default: m.Queens }))),
+  sched: lazy(() => import('./System.tsx').then((m) => ({ default: m.Sched }))),
+  paging: lazy(() => import('./System.tsx').then((m) => ({ default: m.Paging }))),
+  threads: lazy(() => import('./System.tsx').then((m) => ({ default: m.ThreadsSim }))),
+  dine: lazy(() => import('./System.tsx').then((m) => ({ default: m.Dine }))),
+  heap: lazy(() => import('./System.tsx').then((m) => ({ default: m.HeapSim }))),
+  disk: lazy(() => import('./System.tsx').then((m) => ({ default: m.Disk }))),
+  translate: lazy(() => import('./System.tsx').then((m) => ({ default: m.Translate }))),
+  gates: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Gates }))),
+  cpu: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.CpuSim }))),
+  pipe: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Pipe }))),
+  cache: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Cache }))),
+  bits: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Bits }))),
+  cohere: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Cohere }))),
+  predict: lazy(() => import('./Machine.tsx').then((m) => ({ default: m.Predict }))),
+  sql: lazy(() => import('./Concepts.tsx').then((m) => ({ default: m.Sql }))),
+  tcp: lazy(() => import('./Concepts.tsx').then((m) => ({ default: m.Tcp }))),
+  tx: lazy(() => import('./Concepts.tsx').then((m) => ({ default: m.Tx }))),
+}
+class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? (
+      <p className="sim-note">This simulator couldn’t load. Reload the page to try again.</p>
+    ) : (
+      this.props.children
+    )
+  }
+}
+export function SimView({ a, open }: { a: Sim; open?: boolean }) {
+  const View = views[a.sim] as ComponentType<{ set: Sims[SimName] }>
+  return (
+    <Guard>
+      <Suspense fallback={<p className="sim-wait">Setting up…</p>}>
+        <Task value={{ text: a.task, reach: a.reach, open }}>
+          <div className="sim" data-sim={a.sim}>
+            <View set={a.set} />
+          </div>
+        </Task>
+      </Suspense>
+    </Guard>
+  )
+}

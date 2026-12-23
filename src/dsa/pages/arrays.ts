@@ -15,6 +15,7 @@ import {
   page,
   parts,
   ruler,
+  sim,
   strip,
   versus,
   walk,
@@ -32,21 +33,21 @@ The second way is shorter, and at the end the result is already there. In code, 
       ),
       page(
         'One vote at a time',
-        `There are only two situations. Either the word is new, or it’s on the sheet already.
+        `There are only two situations. Either the word is new, or it's on the sheet already. Python has a short way to handle both: \`counts.get(v, 0)\` says 0 for a word it has never seen.
 
-Python has a short way to say that: \`counts[x] = counts.get(x, 0) + 1\`. If it isn’t there, act as if it said zero.`,
-        walk(
-          'Cheese=New word. Write 1.|Mushroom=New word. Write 1.|Cheese=Already there. Make it 2.|Salami=New word. Write 1.',
-          (i) =>
-            note(
-              'Votes so far',
-              [
-                'Cheese: 1',
-                'Cheese: 1|Mushroom: 1',
-                'Cheese: 2|Mushroom: 1',
-                'Cheese: 2|Mushroom: 1|Salami: 1',
-              ][i],
-            ),
+Watch the dictionary while the votes come in. A new word opens a new entry, and an old one just goes up by one. Nobody had to list the toppings in advance.`,
+        sim(
+          'code',
+          {
+            code: `votes = ["cheese", "ham", "cheese", "olives"]
+counts = {}
+for v in votes:
+    counts[v] = counts.get(v, 0) + 1
+print(counts)
+print("most votes:", max(counts.values()))`,
+          },
+          'Add votes to the list until one topping has 4 of them.',
+          'edited=1 ended=1 answer=4',
         ),
       ),
     ],
@@ -317,13 +318,26 @@ Two stretches: the 2 on its own, and the whole list. The second one is easy to m
     [
       page(
         'Ask, then write it down',
-        `There’s an order to respect, just like with pairs. First look for the earlier total, and only then record the current one.
+        `There's an order to respect, just like with pairs. First look for the earlier total, and only then record the current one. This program does it the wrong way around, and with a target of 0, it finds stretches that contain nothing at all.
 
-For any other target, both orders give the same result. That’s what makes this bug so hard to find.`,
-        choose('ask first|save first', [
-          'If you {}, a target of 0 finds only **real stretches** like 1, −1.',
-          'If you {}, a target of 0 always finds **the current total itself**: a stretch with no items.',
-        ]),
+For any other target, both orders give the same result. That's what makes this bug so hard to find. Try it with a target of 2 before and after your repair.`,
+        sim(
+          'code',
+          {
+            code: `nums = [1, -1, 2]
+target = 0
+total = 0
+count = 0
+seen = {0: 1}
+for n in nums:
+    total += n
+    seen[total] = seen.get(total, 0) + 1
+    count += seen.get(total - target, 0)
+print("stretches:", count)`,
+          },
+          'Only 1, −1 adds up to 0, so the answer should be 1. Swap two lines to repair it.',
+          'edited=1 ended=1 answer=1',
+        ),
       ),
     ],
     [
@@ -505,12 +519,28 @@ Go through the set and not through the list. If the list contains the same start
       ),
       page(
         'A loop inside a loop',
-        `Two nested loops usually mean n² steps. Look closely before you say it.
+        `Two nested loops usually mean n² steps. Look closely before you say it. The inner one only runs for numbers that start a run, so each number is touched at most twice.
 
-Counting *how often each item can be touched* is often easier than multiplying loops. You’ll need that argument again with windows and stacks.`,
-        guess(
-          'What’s the total cost of this solution?',
-          'O(n²), it’s a nested loop=The inner loop doesn’t run for every number. It only runs from the starts.|*O(n)=Yes. Each number is checked once and walked over at most once.|O(n log n)=That would be the cost of sorting first.',
+Counting *how often each item can be touched* is often easier than multiplying loops. You'll need that argument again with windows and stacks. And the program shows what a single \`if\` is worth.`,
+        sim(
+          'code',
+          {
+            code: `ids = {1, 2, 3, 4, 5, 6}
+best = looks = 0
+for x in ids:
+    looks += 1
+    if x - 1 in ids:
+        continue
+    end = x
+    while end + 1 in ids:
+        end += 1
+        looks += 1
+    best = max(best, end - x + 1)
+print("longest run:", best)
+print("looks:", looks)`,
+          },
+          'Delete the `if` and the `continue`. How many looks does it take now?',
+          'edited=1 ended=1 answer>=21',
         ),
       ),
     ],
