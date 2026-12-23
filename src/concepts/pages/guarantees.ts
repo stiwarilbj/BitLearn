@@ -13,6 +13,7 @@ import {
   race,
   ruler,
   runs,
+  sim,
   stack,
   steps,
   strip,
@@ -143,20 +144,14 @@ This is what a [[quorum]] is based on. You don’t need everyone. You just need 
       ),
       page(
         'The one formula',
-        `*W + R > N.* W is how many copies store it, R is how many you ask, and N is how many there are. Here, there are three copies, and you ask two. Which W is enough?
+        `*W + R > N.* W is how many copies store it, R is how many you ask, and N is how many there are. Here, there are three copies, one stores it at once, and you ask two. Write and read a few times. Sooner or later, you get an old value.
 
-As soon as the sum’s larger than three, the two groups can’t miss each other.`,
-        dial(
-          'W',
-          [1, 3, 1, 1],
-          (n) =>
-            'If {} of 3 store it and you ask 2, that’s ' +
-            n +
-            ' + 2 = ' +
-            (n + 2) +
-            '. ' +
-            (n + 2 > 3 ? '**They must overlap.**' : '**They can miss each other.**'),
-          (n) => strip('A|B|C', [...Array(n).keys()]),
+As soon as the sum's larger than three, the two groups can't miss each other. At least one copy is in both, and it knows the latest version. The rest of the quorum is just there in case something fails.`,
+        sim(
+          'quorum',
+          { n: 3, w: 1, r: 2 },
+          'Find the smallest W that always works, and prove it with three writes and three reads.',
+          'n=3 w=2 r=2 old=0 writes>=3 reads>=3',
         ),
       ),
     ],
@@ -385,20 +380,14 @@ Within 10 ms, a processor carries out tens of millions of instructions. So *who 
     [
       page(
         'Count instead of measuring',
-        `A [[logical clock]] doesn’t know what time it is. It only counts.
+        `A [[logical clock]] doesn't know what time it is. It only counts. Each event adds one. When a message arrives, the clock jumps ahead if the number on the message is larger than its own.
 
-If you follow this rule, the answer always has a larger number than the question. That’s all it promises.`,
-        walk(
-          'Work=Whenever something happens, I add one: 1, 2, 3.|Send=I write my number on the message: 3.|Receive=You’re at 1. You take the larger one and add one: **4**.|Go on=Your next event is 5.',
-          (i) =>
-            table(
-              [
-                'Who,Counter/me,at 3/you,at 1',
-                'Who,Counter/me,at 3/you,at 1',
-                'Who,Counter/me,at 3/you,at 4',
-                'Who,Counter/me,at 3/you,at 5',
-              ][i],
-            ),
+So the answer always has a larger number than the question. That's all it promises. It can't tell you which of two events was *really* first if neither knew about the other, and often, nobody needs to know.`,
+        sim(
+          'clocks',
+          { kind: 'lamport', start: 'A A A B' },
+          "Send a message from A to B, and then an answer back. Watch how B's clock jumps.",
+          'sends>=2 top>=7',
         ),
       ),
       page(

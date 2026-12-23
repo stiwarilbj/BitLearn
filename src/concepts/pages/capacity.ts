@@ -15,6 +15,7 @@ import {
   note,
   page,
   runs,
+  sim,
   steps,
   strip,
   table,
@@ -35,14 +36,14 @@ It doesn’t matter whether they come evenly or in groups. On average, there are
       ),
       page(
         'When everyone stays longer',
-        `A server gets 200 requests per second. Usually, each one takes 50 ms. Then the database gets slow.
+        `8 requests come in per second, and each one keeps the server busy for 50 ms. So it's idle more than half of the time. Then the database behind it gets slow.
 
-The *same* number of visitors, and suddenly there’s no room. That’s how a slow database brings down a perfectly healthy server.`,
-        dial(
-          'ms',
-          '*50|100|500|2000',
-          (n) => 'If each one takes {} ms, there are **' + n / 5 + '** inside at the same time.',
-          (n) => bars('Inside at once', [n / 5], '', '', 400),
+It's the *same* number of visitors, and suddenly there's no room. That's how a slow database brings down a perfectly healthy server. It doesn't happen gradually, either. Between 100 and 150 ms, everything tips over.`,
+        sim(
+          'queue',
+          { rate: 8, time: 50 },
+          "Don't touch the visitors. Make each request take longer, until more than 20 are waiting at once.",
+          'line>20 busy>=100',
         ),
       ),
     ],
@@ -196,14 +197,14 @@ With queues, many people forget this. *The queue’s full, so let’s make it bi
       ),
       page(
         'A rush or a flood?',
-        `You have to tell them apart. A queue’s a good answer to one of the two.
+        `12 jobs arrive every second, and the worker can do 10. That's not a rush that will pass. It's too much all the time, and so the line only grows. Look at the curve below.
 
-So the first question’s always: *does it ever get empty again?* If it does, everything’s fine.`,
-        flip(
-          'A rush=For a minute, too much comes in, and then it’s quiet. **The queue catches it.**',
-          'A flood=Too much comes in all the time. **The queue only grows.**',
-          lines('In the queue:0 20 40 30 15 5 0', 'Minutes', 'Jobs'),
-          lines('In the queue:0 10 20 30 40 50 60', 'Minutes', 'Jobs'),
+If it's only a rush, the queue catches it and is empty again later. If it's a flood, a longer queue merely delays the bad news. So the first question's always: *does it ever get empty again?*`,
+        sim(
+          'queue',
+          { rate: 12, time: 100 },
+          'Get the average wait below 100 ms without sending anyone away.',
+          'wait<100 dropped=0 busy<100',
         ),
       ),
     ],
@@ -247,12 +248,14 @@ One retry is sensible. But when a service is overloaded, retries bring even more
       ),
       page(
         'Wait a little longer each time',
-        `So how do you do it right? With a break that gets longer.
+        `1,000 clients were cut off at the same moment, and the server can answer 100 per second. Each client waits for exactly 2 seconds and tries again. They all wait together, and so they all come back together.
 
-And add some chance to it. If all of them wait exactly one second, they’ll all be back exactly one second later.`,
-        walk(
-          '1st try=Doesn’t work. Wait for 1 second.|2nd try=Doesn’t work. Wait for 2 seconds.|3rd try=Doesn’t work. Wait for 4 seconds.|Stop=After that, give up, and say so. **Not every problem can be waited out.**',
-          (i) => bars('1st|2nd|3rd', [1, i > 0 ? 2 : 0, i > 1 ? 4 : 0], 'Seconds of waiting', '', 4),
+A break that gets longer isn't enough. They'd still march in step. Add some chance to it, and the waves dissolve. In an interview, say both words: *exponential backoff* and *jitter*. The second one is what people forget.`,
+        sim(
+          'storm',
+          { clients: 1000, able: 100, wait: 'fixed' },
+          'Get all the answers out with fewer than 3,000 calls. Neither the clients nor the server may change.',
+          'calls<3000 finished<=60',
         ),
       ),
     ],

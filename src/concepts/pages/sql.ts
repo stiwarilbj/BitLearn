@@ -1,8 +1,6 @@
 import { bars, fmt } from '../../llm/model.ts'
 import {
   cards,
-  chips,
-  choose,
   code,
   dial,
   flip,
@@ -12,11 +10,11 @@ import {
   note,
   page,
   runs,
+  sim,
   stack,
   steps,
   strip,
   table,
-  venn,
   versus,
   walk,
 } from '../../read/model.ts'
@@ -44,12 +42,14 @@ There’s one thing that surprises nearly everyone: NULL doesn’t even equal NU
     [
       page(
         'The empty list',
-        `This one costs people hours. The list in the parentheses contains a single NULL.
+        `This one costs people hours. The query should find all the customers except 1 and 2. There are six customers, so you'd expect four of them. Go through the stages and see how many are left.
 
-With *NOT EXISTS*, it doesn’t happen. If you see *NOT IN* with a subquery in an interview, ask whether NULLs can be in there. That’s often exactly what the question’s about.`,
-        guess(
-          'How many rows does WHERE id NOT IN (1, 2, NULL) return?',
-          'All except 1 and 2=That’s what you’d expect.|*None at all=Yes. Is 7 different from NULL? Unknown. So it’s never certainly true.|An error=It runs, and it’s silent. That’s what’s so nasty.',
+For customer 3, the database asks: is 3 different from 1, from 2 *and* from something unknown? The answer is *unknown*, and that's not enough. If you see *NOT IN* with a subquery in an interview, ask whether NULLs can be in there.`,
+        sim(
+          'sql',
+          { query: 'SELECT name FROM customers\nWHERE id NOT IN (1, 2, NULL)' },
+          'Repair the query so that it returns the four customers.',
+          'rows=4 edited=1',
         ),
       ),
       page(
@@ -86,17 +86,14 @@ The first one is an inner [[join]], and the second one’s a [[left join]].`,
       ),
       page(
         'Inner, left, full',
-        `Tap through them. In the middle are students with a pet. On the left are students without one, and on the right, pets without a student.
+        `Ann, Ben, Cy and Dee are students. Dee has two pets, and Cy has none. One of the dogs doesn't belong to anybody. Which of them appear in the result? It depends on one word.
 
-*Right* exists, too, but hardly anyone uses it. You swap the tables, and it’s a left join.`,
-        choose(
-          'INNER|LEFT|FULL',
-          [
-            'With {} JOIN, only **pairs** remain.',
-            'With {} JOIN, **all students** remain, with or without a pet.',
-            'With {} JOIN, **everybody** remains.',
-          ],
-          (i) => venn('Students', 'both', 'Pets', ['b', 'lb', 'lbr'][i]),
+An inner join keeps only pairs. With *LEFT* in front, all students remain, with or without a pet. *FULL* keeps the dog as well. *RIGHT* exists, too, but hardly anyone uses it. You swap the tables, and it's a left join.`,
+        sim(
+          'sql',
+          { query: 'SELECT s.name, p.kind\nFROM students s\nJOIN pets p ON p.student = s.id' },
+          "Change the join so that nobody's missing: neither Cy nor the lonely dog.",
+          'rows=6 edited=1',
         ),
       ),
     ],
@@ -151,12 +148,14 @@ With a [[join]], a row is repeated for each partner. That’s not a mistake. It�
       ),
       page(
         'Too much money',
-        `An order costs $50 and has three lines. You join the lines and add up the order’s total.
+        `There are four orders, and together they come to $185. Someone joins the items and adds up the totals of the orders. Step through the stages, and look at order 7, the one with two items.
 
-The query runs, and the number looks plausible. That’s why nobody notices until someone from accounting calls.`,
-        guess(
-          'What’s the total?',
-          '$50=That’s the correct answer. But it isn’t the one you’ll get.|*$150=Yes. The $50 is on each of the three rows, so it’s counted three times.|$16.67=Nothing’s being divided here.',
+It's in the joined table twice, so its $50 are counted twice as well. The query runs, and the number looks plausible. That's why nobody notices until someone from accounting calls.`,
+        sim(
+          'sql',
+          { query: 'SELECT SUM(o.total)\nFROM orders o\nJOIN items i ON i.order_id = o.id' },
+          'Change the query so that it says 185.',
+          'answer=185 edited=1',
         ),
       ),
     ],
@@ -204,14 +203,16 @@ You couldn’t do it the other way around. You can’t count a pile that doesn�
       ),
       page(
         'Before or after?',
-        `Both throw something out. What’s different is *when*.
+        `Which cities have more than one customer? This query finds Rome and Oslo. Go through the stages and watch the order: first the rows are put into groups, and *HAVING* throws out whole groups.
 
-If a condition can go in the WHERE, put it there. Whatever’s thrown out early doesn’t have to be sorted and added up.`,
-        flip(
-          'WHERE=Looks at **single letters**. “Is this an ad?”',
-          'HAVING=Looks at **whole piles**. “Does this house have more than ten?”',
-          chips('ad|letter|ad|letter|letter', [0, 2]),
-          note('Letters per house', 'No. 1: 4|No. 2: 14|No. 3: 9'),
+*WHERE* comes earlier and throws out single rows. So Oslo's gone, because one of its two customers never made it into a group. If a condition can go in the WHERE, put it there. Whatever's thrown out early doesn't have to be sorted and added up.`,
+        sim(
+          'sql',
+          {
+            query: 'SELECT city, COUNT(*) AS people\nFROM customers\nGROUP BY city\nHAVING COUNT(*) > 1',
+          },
+          'Count only customers with the year 2026. Which city is left? You need one more line.',
+          'rows=1 edited=1',
         ),
       ),
     ],

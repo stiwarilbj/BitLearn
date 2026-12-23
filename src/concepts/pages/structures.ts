@@ -2,7 +2,6 @@ import { bars } from '../../llm/model.ts'
 import {
   branch,
   cards,
-  choose,
   dial,
   flip,
   guess,
@@ -12,6 +11,7 @@ import {
   machine,
   page,
   parts,
+  sim,
   stack,
   steps,
   strip,
@@ -33,15 +33,15 @@ It’s the same with algorithms. [[Big O|big o]] asks only: *what happens when i
       ),
       page(
         'What doubling does',
-        `A good way to get a feeling for it: double the input. How much more work is it?
+        `A good way to get a feeling for it: double the input. How much more work is it? Here, two methods sort the same bars, and each step is counted. With 12 bars, they're about the same.
 
-You can use this to *measure*, too. If a program takes four times as long with twice the data, you’ve got something quadratic in there.`,
-        choose('log n|n|n log n|n²', [
-          'With {}, it’s **one step** more. Searching in a sorted list, for example.',
-          'With {}, it’s **twice** as much. Going through a list once.',
-          'With {}, it’s **a bit more than twice** as much. Sorting.',
-          'With {}, it’s **four times** as much. Comparing everyone with everyone.',
-        ]),
+One of them grows a little faster than the input. The other needs about four times as much when you double it. That's how you recognize something quadratic, even if you've never seen the code.`,
+        sim(
+          'sorts',
+          { a: 'insertion', b: 'merge', n: 12 },
+          'Double the bars twice, to 48, and compare. How many steps does each of them need?',
+          'left>=1000',
+        ),
       ),
     ],
     [
@@ -82,14 +82,22 @@ A list in Python or Java does the latter. When it’s full, it gets twice as muc
       ),
       page(
         'Why double?',
-        `What if you only added 10 more places each time?
+        `This program counts the copies for a list that grows to 100 items. Whenever it's full, it gets four more places, and everything has to move. That makes 1,200 copies for 100 items.
 
-If you *add*, it gets worse with every item. If you *multiply*, it stays the same.`,
-        flip(
-          'Add 10=For 10,000 items, there are about 1,000 moves and **5 million** copies.',
-          'Double=For 10,000 items, there are 14 moves and about **16,000** copies.',
-          bars('Copies, in thousands', [5000], 'With 10,000 items', '', 5000),
-          bars('Copies, in thousands', [16], 'With 10,000 items', '', 5000),
+If you *add* places, it gets worse with every item. If you *multiply*, the moves become rarer the longer the list is, and it stays the same on average. That one character is why *append* is quick.`,
+        sim(
+          'code',
+          {
+            code: `places = 4
+copied = 0
+for size in range(1, 101):
+    if size > places:
+        copied = copied + places
+        places = places + 4
+print(copied)`,
+          },
+          'Change the line that makes it grow, and get by with fewer than 200 copies.',
+          'answer<200 answer>0 ended=1',
         ),
       ),
     ],
@@ -139,11 +147,14 @@ A [[hash table]] even does without the tag. It *calculates* the hook from your n
       ),
       page(
         'When two get the same hook',
-        `With 100 hooks and 100 guests, some hooks have two coats, and others have none. That’s a [[collision]].
+        `Six words, and eight hooks to hang them on. The rule here is the length of the word, and four of them have four letters. So they all end up on the same hook. That's a [[collision]].
 
-So the key itself has to be stored, too. Otherwise, you’d get a stranger’s coat.`,
-        walk(
-          'Calculate=“Ben” gives hook 47.|Look=There are two coats on it: Ann’s and Ben’s.|Compare=Is it “Ann”? No.|Compare=Is it “Ben”? Yes. Here you go.',
+To find a word, you have to go through everything on its hook. With a poor rule, a table isn't any better than a list. A few collisions always remain, though. That's why the key itself has to be stored as well.`,
+        sim(
+          'hash',
+          { keys: 'red blue green pink cyan gold', how: 'length', buckets: 8 },
+          'Keep the eight hooks. Find a rule with no more than two words on any of them.',
+          'longest<=2 buckets=8 keys>=6',
         ),
       ),
     ],
@@ -238,12 +249,22 @@ Nobody compares with the winner. For that, you need a structure that always has 
       ),
       page(
         'A stream goes by',
-        `Scores arrive: 40, 55, 62, then 50, 45 and 70. We keep the best three.
+        `Scores come in one at a time, and we keep the best three. *heapq* always has the smallest one in front, and that's the one that has to go when a fourth arrives. Step through it and watch the list.
 
-You’ve seen six numbers and never had more than three in memory. It would work just as well with five billion.`,
-        walk(
-          '40, 55, 62=The first three are in. Cutoff: **40**.|50=Better than 40. 40 goes. Cutoff: **50**.|45=Not better than 50. It can leave right away.|70=Better than 50. 50 goes. Cutoff: **55**.',
-          (i) => strip(['40|55|62', '50|55|62', '50|55|62', '55|62|70'][i], [0], 'cutoff||'),
+You've seen six numbers and never had more than four in memory. It would work just as well with five billion. The number in front is the entry ticket: whoever is below it doesn't get in.`,
+        sim(
+          'code',
+          {
+            code: `import heapq
+best = []
+for score in [40, 55, 62, 50, 45, 70]:
+    heapq.heappush(best, score)
+    if len(best) > 3:
+        heapq.heappop(best)
+print(best[0])`,
+          },
+          'Change it so that it keeps the best *two*. Which score is the entry ticket then?',
+          'answer=62 ended=1',
         ),
       ),
     ],
@@ -287,14 +308,14 @@ That’s how [[breadth-first]] search works. If you’re looking for the *shorte
       ),
       page(
         'A line or a stack?',
-        `The only difference between two famous searches is where the next one is taken from.
+        `The only difference between two famous searches is where the next place is taken from. This one uses a stack: always the newest first. It runs off in one direction and finds *some* way, and it's 80 steps long.
 
-Two lines of code are different, and it’s a completely different search. That’s a lovely thing to point out.`,
-        flip(
-          'From the front=A **queue**. First everything nearby. It finds the **shortest** way.',
-          'From the back=A **stack**. First as deep as possible. It finds **some** way, with less memory.',
-          strip('A|B|C|D', [0], 'next|||'),
-          strip('A|B|C|D', [3], '|||next'),
+If you take the oldest first, from a *queue*, everything nearby gets its turn before anything far away. So the first way it finds is the shortest. Two lines of code are different, and it's a completely different search.`,
+        sim(
+          'maze',
+          { way: 'dfs', map: 3 },
+          'Choose a search that finds the way with 10 steps.',
+          'found=1 cost<=10',
         ),
       ),
     ],

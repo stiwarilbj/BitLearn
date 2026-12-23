@@ -1,7 +1,6 @@
 import {
   balance,
   cards,
-  choose,
   code,
   flip,
   guess,
@@ -10,6 +9,7 @@ import {
   note,
   page,
   parts,
+  sim,
   stack,
   strip,
   table,
@@ -81,12 +81,15 @@ What you’ve seen was real, and yet it never counted. In a database, that’s a
         lanes('Colleague|You', '0 Writes a draft|1 Reads it|0 Deletes it|1 Tells everyone'),
       ),
       page(
-        'What’s the harm?',
-        `Someone’s changing a price and makes a typo: $9 instead of $900. A second later, they undo it.
+        "What's the harm?",
+        `A pays in $100 and then takes it back. For a moment, there's a balance that was never confirmed. You decide who gets to do the next step. When does B have to look for things to go wrong?
 
-The real problem: the wrong value *continues to spread* after it’s long been undone.`,
-        walk(
-          'Typo=The price is $9, but it hasn’t been confirmed yet.|Order=Another process reads $9 and sends an invoice.|Undo=The price is $900 again. In the database, everything’s fine.|Invoice=The invoice for $9 has gone out, **and nobody can find where the 9 came from**.',
+B has now seen money that never existed, and may already have sent off the goods. The real problem: the wrong value *continues to spread* after it's long been undone. With the next level up, *read committed*, it can't happen.`,
+        sim(
+          'tx',
+          { story: 'dirty', level: 0 },
+          'Let B read the balance at the worst possible moment.',
+          'wrong=1',
         ),
       ),
     ],
@@ -135,15 +138,15 @@ Every number was right, and the total’s wrong. A long report in a database has
       ),
       page(
         'The four levels',
-        `Each [[isolation level]] rules out one more surprise.
+        `Each [[isolation level]] rules out one more surprise. A adds up two accounts, and B moves $50 from one to the other in the middle of it. With *read committed*, the report can be $50 off, although every single number was right.
 
-Why not always take the strictest? It costs speed, and sometimes, transactions are aborted and have to be repeated.`,
-        choose('Read uncommitted|Read committed|Repeatable read|Serializable', [
-          'With {}, **anything** can happen.',
-          'With {}, you see **only what’s confirmed**. But it can change between two reads.',
-          'With {}, what you’ve read **stays the same**.',
-          'With {}, it’s as if everyone had taken turns, **one after the other**.',
-        ]),
+At the higher levels, A sees the data as it was at the start, no matter what the others do. Why not always take the strictest? It costs speed, and sometimes, transactions are stopped and have to be repeated.`,
+        sim(
+          'tx',
+          { story: 'report', level: 1 },
+          "Go up one level, and let B do its whole transfer between A's two reads. Is the sum right now?",
+          'done=1 level>=2',
+        ),
       ),
     ],
     [
@@ -189,14 +192,14 @@ You could have held on to all 11 guests, and it wouldn’t have helped. That’s
       ),
       page(
         'Same row or new row?',
-        `The two are easy to mix up. Tap both.
+        `In the last lesson, a known row had a new value. This time, no row changes at all. A counts the bookings, and a moment later, it counts them again.
 
-If you’re asked about the difference, say: *one’s about a row, and the other’s about a set.*`,
-        flip(
-          'Nonrepeatable read=Row 7 said 40, and now it says 55. **A known row has changed.**',
-          'Phantom=At first, there were 3 matching rows, and now there are 4. **A new one has been added.**',
-          strip('5: 20|7: 55|9: 30', [1]),
-          strip('5: 20|7: 40|8: 45|9: 30', [2]),
+That's a [[phantom]]: a new row that also matches the question. If you're asked about the difference, say: *one's about a row, and the other's about a set.* It isn't enough to protect the rows you've seen. You'd have to protect the gap as well.`,
+        sim(
+          'tx',
+          { story: 'phantom', level: 1 },
+          'Choose the steps so that A gets two different answers to the same question.',
+          'wrong=1',
         ),
       ),
     ],
@@ -243,11 +246,14 @@ It’s called a *lost update*, and it happens in every form with a *Save* button
       ),
       page(
         'The number does the work',
-        `Every row gets a column called *version*. When saving, you say which one you’ve seen.
+        `Every row gets a column called *version*. When saving, you say which one you've seen. If there's a different one now, someone was faster, and nothing is saved. The level chosen here checks for exactly that.
 
-There’s no lock and no waiting. That’s why it’s called [[optimistic|optimistic locking]]: you assume it’ll be fine, and check at the end.`,
-        walk(
-          'Read=You get the text and *version 3*.|Change=You think about it for ten minutes. Nobody has to wait for you.|Save=“Save it, **if** it’s still version 3.”|Check=1 row changed? Great, it’s version 4 now. 0 rows? **Someone was faster.**',
+There's no lock and no waiting. That's why it's called [[optimistic|optimistic locking]]: you assume it'll be fine, and check at the end. The second one has to start over, and that's the point. Without the check, a sale would be gone, and nobody would know.`,
+        sim(
+          'tx',
+          { story: 'lost', level: 2 },
+          'Let both read the stock before anyone saves. One of them should be stopped.',
+          'aborted=1 level=2',
         ),
       ),
     ],
@@ -297,13 +303,15 @@ Each of them checked, and each of them was right. The rule was broken anyway. Th
         ),
       ),
       page(
-        'Why doesn’t the database notice?',
-        `It notices when two people change *the same* row. Is that the case here?
+        "Why doesn't the database notice?",
+        `Two doctors are on call, and one has to stay. Both check first, and both follow the rule. The level is the same one that saved us in the last lesson. It notices when two people change *the same* row.
 
-That’s the difference from a lost update. There, they fight over a row. Here, they fight over a *rule*.`,
-        guess(
-          'Which rows were changed?',
-          'The same one=Each one changes only their own entry.|*Two different ones=Yes. One signs off Ann, and the other signs off Ben. To the database, those don’t have anything to do with each other.|None=Two entries were changed.',
+But here, they've changed two different ones. That's the difference from a lost update. There, they fight over a row. Here, they fight over a *rule*, and the database knows nothing about it.`,
+        sim(
+          'tx',
+          { story: 'doctors', level: 2 },
+          'Send both doctors home, although each of them has checked.',
+          'wrong=1',
         ),
       ),
     ],

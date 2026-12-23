@@ -51,7 +51,7 @@ export type Sims = {
   clocks: { kind?: 'lamport' | 'vector'; start?: string }
   queue: { rate?: number; time?: number; servers?: number; room?: number; vary?: boolean }
   merge: { kind?: 'plain' | 'counter' | 'last' | 'set' }
-  storm: { clients?: number; able?: number; wait?: 'fixed' | 'double' | 'spread'; breaker?: boolean }
+  storm: { clients?: number; able?: number; wait?: 'fixed' | 'double' | 'spread' }
   sorts: { a?: Sort; b?: Sort; n?: number; shape?: Shape }
   maze: { way?: Way; map?: number; mud?: boolean }
   tree: { kind?: 'search' | 'balanced' | 'heap'; keys: number[] }

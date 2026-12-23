@@ -13,6 +13,7 @@ import {
   note,
   page,
   race,
+  sim,
   stack,
   strip,
   table,
@@ -340,12 +341,14 @@ With the first rule, your favorite jacket goes, which you’ve worn every day fo
       ),
       page(
         'The sequence decides',
-        `Room for three. The requests come in this order: K, L, M, K, L, then N. Watch who’s next to go.
+        `There's room for three, and the requests are for 1, 2 and 3, then 1 and 2 again, then 4. At this point, *oldest first* throws out page 1, although it's needed all the time. The next two requests go wrong because of that.
 
-At *N*, FIFO would throw out K, although it’s been needed twice.`,
-        walk(
-          'K, L, M=All three are in. Next to go: K.|K again=K moves to the end. Next to go: **L**.|L again=L moves to the end, too. Next to go: **M**.|N arrives=It’s full. **M** has to go.',
-          (i) => strip(['K|L|M', 'L|M|K', 'M|K|L', 'K|L|N'][i], [0], 'next||'),
+[[LRU]] looks at the last use, so page 3 has to go, and nobody misses it. If you get such a sequence in an interview, draw the columns like this. It takes a minute, and you won't lose track.`,
+        sim(
+          'paging',
+          { refs: '1 2 3 1 2 4 1 2', frames: 3, policy: 'fifo' },
+          'Find a rule that needs only four trips to the database for the same requests.',
+          'faults<=4 asks=8 frames=3',
         ),
       ),
     ],
