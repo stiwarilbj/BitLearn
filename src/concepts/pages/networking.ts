@@ -13,6 +13,7 @@ import {
   parts,
   race,
   runs,
+  sim,
   stack,
   steps,
   strip,
@@ -299,11 +300,14 @@ If someone sends a hundred thousand first messages and never a third one, the se
       ),
       page(
         'How does the sender notice?',
-        `Nobody tells it that something’s missing. Still, it finds out.
+        `Nobody tells it that something's missing. But every answer names the next packet that's still needed. If the same answer comes several times, there must be a gap. Tap a blue line to lose that packet.
 
-Three times the same answer means: *something’s missing here*. It doesn’t have to wait until time’s up.`,
-        walk(
-          '1 and 2=“I’m waiting for 3.”|4 arrives=“I’m still waiting for 3.”|5 arrives=“I’m still waiting for 3.”|6 arrives=“Still for 3!” The sender gets it, and sends 3 again.|3 arrives=“I’m waiting for 7.” All at once, four are readable.',
+If a packet from the middle is lost, the ones behind it still trigger answers, and the sender finds out quickly. But if the last one is lost, nothing comes after it. Then all it can do is wait until time's up.`,
+        sim(
+          'tcp',
+          { delay: 5, window: 6 },
+          'Lose the one packet that costs the most time. It takes 55 ticks or more.',
+          'lost=1 time>=55',
         ),
       ),
     ],
@@ -416,12 +420,14 @@ Four trips of 60 ms each, and not one of them was the content.`,
     [
       page(
         'Which one helps?',
-        `Your page is slow for people in Australia. The server is in Frankfurt. The page has 30 KB.
+        `A small page for someone in Australia, with the server in Frankfurt. Each trip takes 10 ticks, and the sender starts with a single packet, because it doesn't know the line yet. It takes 85 ticks until all 12 have arrived.
 
-If you know the difference, you’ll save your company a lot of money in a single meeting.`,
-        guess(
-          'What do you suggest?',
-          'Twice the bandwidth=30 KB are through in no time. You’d hardly notice.|*Move the content closer to them=Yes. Shorter trips. And keep connections open, so there are fewer of them.|A faster processor=It has nothing to do on this trip.',
+Nearly all of this is waiting for answers. The line itself is almost empty, so more bandwidth wouldn't change a thing. If you move the content closer, every trip gets shorter at once. If you know the difference, you'll save your company a lot of money in a single meeting.`,
+        sim(
+          'tcp',
+          { delay: 10, window: 1 },
+          'Leave the window alone. Get the page there in under 30 ticks.',
+          'time<30 window<=13',
         ),
       ),
       page(

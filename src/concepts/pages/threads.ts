@@ -14,6 +14,7 @@ import {
   page,
   parts,
   runs,
+  sim,
   stack,
   strip,
   talk,
@@ -33,12 +34,14 @@ Nobody made a mistake. That’s what makes a [[race condition]] so hard to see. 
       ),
       page(
         'It looks like one step',
-        `You see a single line. The computer sees three.
+        `You see a single line, such as *count += 1*. The computer sees three. When you're asked *is this safe?*, translate the line into its steps first. Then you can look for a bad moment in between.
 
-When you’re asked *is this safe?*, translate the line into its steps first. The answer is then usually right in front of you.`,
-        parts(
-          'row',
-          'Read=Get the current value from memory.|Add=Calculate, somewhere off to the side. Nobody can see it.|Write=Put the result back. **Whatever’s there by now is overwritten.**',
+A test won't find it, because the bad order may come up once in a million runs. In an interview, name one order that goes wrong. That's a complete answer, and it sounds a lot better than *it might be a problem*.`,
+        sim(
+          'threads',
+          { program: 'count' },
+          'Be the scheduler. Find an order in which one of the two additions gets lost.',
+          'wrong=1',
         ),
       ),
     ],
@@ -149,14 +152,14 @@ That’s good news: it’s enough to break *one* of them. If you name all four i
     [
       page(
         'The usual cure',
-        `Two transfers at the same time: one from account 1 to 2, the other from 2 to 1.
+        `Two transfers at the same time: one from account 1 to account 2, the other from 2 to 1. Each locks the account it takes the money from, and then the other one. Every single transfer is correct.
 
-It doesn’t matter which order it is. It only has to be the same for everyone.`,
-        flip(
-          'From, then to=A takes 1, B takes 2. Both wait for the other. **Stuck.**',
-          'Smaller number first=Both want 1 first. One gets it, and then 2 as well. **The other waits, then goes.**',
-          runs('A:lock1 ? ? ? ?|B:lock2 ? ? ? ?', [], true),
-          runs('A:lock1 lock2 done - -|B:- - - lock1 lock2', [], true),
+The cure is a fixed order. Both would lock the smaller account number first, so one gets it, and then the second one as well. The other waits, and that's all. It doesn't matter which order you choose. It only has to be the same for everyone.`,
+        sim(
+          'threads',
+          { program: 'swap' },
+          'Choose the steps so that neither of the two can ever go on.',
+          'wrong=1',
         ),
       ),
       page(
@@ -204,12 +207,14 @@ Without a limit, a busy hour turns into an outage. With one, it turns into a lin
     [
       page(
         'What if the wait gets too long?',
-        `200 people are in line, and each second, 3 get in. The last one waits for over a minute.
+        `14 requests come in every second, and the worker can do 10. The line in front of it has room for 60, and it's nearly always full. Whoever joins it waits for several seconds.
 
-A line without an end is a promise that nobody can keep. So say right away what happens when it’s full.`,
-        guess(
-          'What’s the best thing to do?',
-          'Let everybody wait=By then, most of them have closed the page.|*Send some away right at the start=Yes. A quick “try again later” is better than a minute of nothing.|Raise the limit to 200=Then the database goes down, and nobody gets anything.',
+A line without an end is a promise that nobody can keep. If it's short, some are sent away at once, and all the others get a quick answer. That's not a failure. It's a decision, and it's better if you make it yourself.`,
+        sim(
+          'queue',
+          { rate: 14, time: 100, room: 60 },
+          "You can't afford a second worker. Get the average wait below 250 ms anyway.",
+          'wait<250 servers<=1 busy>=140',
         ),
       ),
       page(

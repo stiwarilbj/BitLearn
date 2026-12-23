@@ -251,4 +251,38 @@ export const moves = {
     'Edit the program > Program~ADD R1, R1, R3\nADD R2, R2, 1~ADD R1, R1, R3\nLOAD R3, [R2 + 1]\nADD R1, R1, R3\nADD R2, R2, 2 > Use this program > Step=999',
   '703 Instruction by instruction':
     'Edit the program > Program~LOAD R2, 0~LOAD R2, 1 > Use this program > Step=999',
+  '713 It looks like one step':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A*2 > Run the next line of thread B*2',
+  '715 The usual cure': 'Run the next line of thread A > Run the next line of thread B',
+  '716 What if the wait gets too long?': 'Room in the line=2',
+  '721 What doubling does': 'Bars=48',
+  '722 Why double?':
+    'Edit the code > Python code~places = places + 4~places = places * 2 > Run this version > Step=999',
+  '723 When two get the same hook': 'All letters mixed',
+  '725 A stream goes by': 'Edit the code > Python code~3:~2: > Run this version > Step=999',
+  '726 A line or a stack?': 'Breadth first > Search',
+  '729 “By value or by reference?”':
+    'Edit the code > Python code~x.append(4)~x = x + [4] > Run this version > Step=999',
+  '730 What does Python do about it?':
+    'Edit the code > Python code~place = [3, 4]~place = (3, 4) > Run this version > Step=999',
+  '736 Shallow or deep?':
+    'Edit the code > Python code~b = a[:]~b = [row[:] for row in a] > Run this version > Step=999',
+  '742 How does the sender notice?': 'Packet 12',
+  '744 Which one helps?': 'Travel time one way=3',
+  '753 The empty list': 'SQL query~, NULL~ > Next stage*9',
+  '754 Inner, left, full': 'SQL query~JOIN~FULL JOIN > Next stage*9',
+  '755 Too much money': 'SQL query~JOIN items i ON i.order_id = o.id~ > Next stage*9',
+  '756 Before or after?': 'SQL query~GROUP BY~WHERE year = 2026 GROUP BY > Next stage*9',
+  '762 What’s the harm?': 'Next step of A > Next step of B*2 > Next step of A',
+  '763 The four levels': 'Repeatable read > Next step of A > Next step of B*3 > Next step of A*2',
+  '764 Same row or new row?': 'Next step of A > Next step of B*2 > Next step of A*2',
+  '765 The number does the work': 'Next step of A > Next step of B > Next step of A*2 > Next step of B',
+  '766 Why doesn’t the database notice?':
+    'Next step of A > Next step of B > Next step of A*2 > Next step of B*2',
+  '775 The sequence decides': 'Longest unused',
+  '779 The one formula': 'A write waits for=2 > Write > Read > Write > Read > Write > Read',
+  '783 Count instead of measuring': 'Send a message > A > C > Send a message',
+  '785 When everyone stays longer': 'Time for one request=150',
+  '788 A rush or a flood?': 'Workers=2',
+  '789 Wait a little longer each time': 'A random time up to that',
 }

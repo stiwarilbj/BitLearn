@@ -264,12 +264,7 @@ export const share = (list: number[], q: number) => {
 }
 
 // Everyone failed at the same moment and tries again until it works.
-export function storm(p: {
-  clients: number
-  able: number
-  wait: 'fixed' | 'double' | 'spread'
-  breaker: boolean
-}) {
+export function storm(p: { clients: number; able: number; wait: 'fixed' | 'double' | 'spread' }) {
   const roll = dice(3),
     slots: number[] = [],
     span = 240
@@ -279,7 +274,6 @@ export function storm(p: {
   for (let t = 1; t <= span && waiting.length; t++) {
     const now = waiting.filter((c) => c.at === t),
       later = waiting.filter((c) => c.at !== t)
-    // With a breaker, one caller tests the water before the others are let through.
     slots[t - 1] = now.length
     calls += now.length
     // An overloaded server gets less done, because every call costs it something.

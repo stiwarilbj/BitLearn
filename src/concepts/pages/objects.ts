@@ -12,6 +12,7 @@ import {
   machine,
   note,
   page,
+  sim,
   stack,
   strip,
   talk,
@@ -31,14 +32,22 @@ In Python, Java and JavaScript, variables are such names. They’re [[references
       ),
       page(
         '“By value or by reference?”',
-        `It’s a popular trick question, because both answers are a bit wrong. What does Python do?
+        `It's a popular trick question, because both answers are a bit wrong. Step through the program and watch the arrows. When the function starts, *x* and *a* point to the same list.
 
-So say it in your own words: *the function gets a copy of the reference*. That’s precise, and it explains all the cases.`,
-        flip(
-          'Change the object=*x.append(4)* goes to the shared list. **The caller notices.**',
-          'Change the name=*x = [1, 2]* only moves the name. **The caller doesn’t notice.**',
-          links('caller|x', 'List with 4 added', '0>0|1>0'),
-          links('caller|x', 'Old list|New list', '0>0|1>1'),
+So *append* changes the list, and the caller notices. Giving *x* a new list only moves the name, and nobody outside notices. Say it in your own words: *the function gets a copy of the reference*. That explains all the cases.`,
+        sim(
+          'code',
+          {
+            code: `def add(x):
+    x.append(4)
+
+a = [1, 2, 3]
+add(a)
+print(len(a))`,
+            objects: true,
+          },
+          'Change the line in the function so that *a* keeps its three items. Tip: `x + [4]` makes a new list.',
+          'answer=3 ended=1',
         ),
       ),
     ],
@@ -98,12 +107,19 @@ The second one is what people forget most often. Then the same thing suddenly ap
     [
       page(
         'What does Python do about it?',
-        `You try to use a list as a key. What happens?
+        `You try to use a list as a key. Run it and see what happens. It's an unusual error message the first time you see it, but it protects you from a bug that would take you days to find.
 
-It’s an unusual error message the first time you see it. But it protects you from a bug that would take you days to find.`,
-        guess(
-          'What do you see?',
-          'It works=Then the key could be changed afterward.|*“unhashable type: list”=Yes. Python refuses, because a list can change.|Python makes a copy=That would work, but it’s not what Python does.',
+*Unhashable* means that there's no fixed number for it, because the list could change at any time. A tuple can't change, so Python accepts it. If you only need the list as a key, make a tuple out of it at that moment.`,
+        sim(
+          'code',
+          {
+            code: `seen = {}
+place = [3, 4]
+seen[place] = True
+print(len(seen))`,
+          },
+          'Repair the program, so that it prints 1.',
+          'answer=1 ended=1 failed=0',
         ),
       ),
       page(
@@ -434,14 +450,20 @@ If someone changes the note, it’s different for both. That’s a [[shallow cop
       ),
       page(
         'Shallow or deep?',
-        `In Python, there’s *copy.copy* and *copy.deepcopy*. Why isn’t the second one the default?
+        `A copy is made, and only then is something changed. Still, the original changes along with it. Step through it and look at the arrows: *b* is a new list, but the lists inside it are the old ones.
 
-So the honest answer to *which one’s better?* is: it depends on what’s inside. If it can’t change, sharing is fine.`,
-        flip(
-          'Shallow=**Quick.** Only the outer box is new. Good if nothing inside ever changes.',
-          'Deep=**Slow.** All of it is new, down to the last detail. Good for real snapshots.',
-          links('Original|Copy', 'Address', '0>0|1>0'),
-          links('Original|Copy', 'Address|Address 2', '0>0|1>1'),
+That's a shallow copy. A deep one copies what's inside as well, down to the last detail, and that can take a long time. So the honest answer to *which one's better?* is: it depends on what's inside. If it can't change, sharing is fine.`,
+        sim(
+          'code',
+          {
+            code: `a = [[1, 2], [3]]
+b = a[:]
+b[0].append(9)
+print(len(a[0]))`,
+            objects: true,
+          },
+          'Change the second line so that *a* stays as it was, with two numbers in its first list.',
+          'answer=2 ended=1',
         ),
       ),
     ],

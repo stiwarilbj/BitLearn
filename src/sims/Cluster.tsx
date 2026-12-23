@@ -988,7 +988,7 @@ export function Storm({ set }: { set: Sims['storm'] }) {
     [able, b] = useState(set.able ?? 100),
     [wait, c] = useState(set.wait ?? 'fixed'),
     [shown, show] = useState(0)
-  const out = useMemo(() => storm({ clients, able, wait, breaker: false }), [clients, able, wait])
+  const out = useMemo(() => storm({ clients, able, wait }), [clients, able, wait])
   const span = Math.max(20, Math.min(120, out.slots.length)),
     top = Math.max(able * 1.4, ...out.slots.slice(0, 120).map((x) => x ?? 0))
   const [on, turn] = useClock(() => {

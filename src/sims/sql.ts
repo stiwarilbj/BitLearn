@@ -261,13 +261,12 @@ function parse(sql: string): Select {
   for (;;) {
     from = i
     let kind = ''
-    if (eat('LEFT')) {
+    const side = ['LEFT', 'RIGHT', 'FULL'].find((k) => eat(k))
+    if (side) {
       eat('OUTER')
-      kind = 'LEFT'
+      kind = side
     } else if (eat('CROSS')) kind = 'CROSS'
     else if (eat('INNER') || is('JOIN')) kind = 'INNER'
-    else if (is('FULL') || is('RIGHT'))
-      throw Error('This little engine knows INNER, LEFT and CROSS joins.')
     else break
     need('JOIN')
     const j = source()
@@ -438,15 +437,24 @@ export function query(sql: string): { stages: Stage[]; error?: string } {
       const t = tables[j.table],
         next: Heads = [...heads, ...t.cols.map((name) => ({ table: j.as, name }))]
       let lonely = 0
-      const before = rows.length
+      const before = rows.length,
+        width = heads.length,
+        met = new Set<Cell[]>()
       rows = rows.flatMap((r) => {
         const made = t.rows
-          .map((c) => ({ cells: [...r.cells, ...c] }))
+          .map((c) => ({ cells: [...r.cells, ...c], right: c }))
           .filter((x) => !j.on || truthy(value(j.on, next, x)) === true)
-        if (made.length || j.kind !== 'LEFT') return made
+        made.forEach((x) => met.add(x.right))
+        if (made.length || !['LEFT', 'FULL'].includes(j.kind)) return made
         lonely++
         return [{ cells: [...r.cells, ...t.cols.map(() => null)] }]
       })
+      // The other side keeps the rows that nobody has asked for.
+      if (['RIGHT', 'FULL'].includes(j.kind))
+        for (const c of t.rows.filter((x) => !met.has(x))) {
+          lonely++
+          rows.push({ cells: [...Array(width).fill(null), ...c] })
+        }
       heads = next
       push(
         j.text.replace(/ ON .*/i, ''),
