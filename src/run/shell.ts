@@ -11,7 +11,7 @@ type Node = {
   kids: Map<string, Node>
 }
 type Result = { out: string; err: string; code: number }
-type Env = { cwd: string; vars: Map<string, string>; exported: Set<string>; code: number }
+type Env = { cwd: string; vars: Map<string, string>; exported: Set<string>; code: number; over?: boolean }
 type Word = { s: string; q: boolean }[]
 type Cmd =
   | { k: 'run'; words: Word[]; into: { op: string; to: Word }[] }
@@ -94,6 +94,7 @@ export function terminal(before: string, code: string): Event[] {
     if (n && !may(n, 2)) throw denied()
     if (!n) add(path, (n = node('file', 0o644)))
     n.text = more ? n.text + text : text
+    if (n.text.length > 1e6) throw sys('No space left on device')
   }
   const drop = (p: string) => {
     const d = folder(p),
@@ -191,10 +192,10 @@ export function terminal(before: string, code: string): Event[] {
     }
     const redirect = (into: { op: string; to: Word }[]) => {
       space()
-      const m = text.slice(i).match(/^(2>&1|1>&2|>&2|2>>|2>|>>|>|<)/)
+      const m = text.slice(i).match(/^(2>&1|1>&2|>&2|&>|2>>|2>|>>|>|<)/)
       if (!m) return false
       i += m[0].length
-      into.push({ op: m[0], to: m[0].includes('&') ? [] : (word() ?? [{ s: '', q: true }]) })
+      into.push({ op: m[0], to: /&[12]/.test(m[0]) ? [] : (word() ?? [{ s: '', q: true }]) })
       return true
     }
     const command = (): Cmd => {
@@ -250,6 +251,7 @@ export function terminal(before: string, code: string): Event[] {
           pipe = [command()]
         for (space(); text[i] === '|' && text[i + 1] !== '|'; space()) {
           i++
+          blank()
           pipe.push(command())
         }
         out.push({ pipe, when, source: text.slice(from, i).trim() })
@@ -313,7 +315,7 @@ export function terminal(before: string, code: string): Event[] {
     }
     return add()
   }
-  const copy = (e: Env): Env => ({ ...e, vars: new Map(e.vars), exported: new Set(e.exported) })
+  const copy = (e: Env): Env => ({ ...e, over: false, vars: new Map(e.vars), exported: new Set(e.exported) })
   const glob = (s: string) =>
     new RegExp(
       '^' +
@@ -345,6 +347,7 @@ export function terminal(before: string, code: string): Event[] {
     let out = '',
       err = ''
     for (const s of steps) {
+      if (env.over) break
       if (s.when === '&&' && env.code) continue
       if (s.when === '||' && !env.code) continue
       if (++work > 3000) throw new Stop('this script runs for too long')
@@ -377,6 +380,7 @@ export function terminal(before: string, code: string): Event[] {
         const r = list(c.body, env, stdin)
         out += r.out
         err += r.err
+        if (env.over) break
       }
       return { out, err, code: env.code }
     }
@@ -413,7 +417,7 @@ export function terminal(before: string, code: string): Event[] {
     go: (stdin: string) => Result,
   ): Result {
     for (const f of into) {
-      if (f.op.includes('&')) continue
+      if (/&[12]/.test(f.op)) continue
       const to = expand(f.to, env)[0] ?? ''
       try {
         if (f.op === '<') stdin = read(to, env.cwd)
@@ -427,9 +431,10 @@ export function terminal(before: string, code: string): Event[] {
     let one = '1',
       two = '2'
     for (const f of into) {
-      const to = f.op.includes('&') || f.op === '<' ? '' : expand(f.to, env)[0]
+      const to = /&[12]|</.test(f.op) ? '' : expand(f.to, env)[0]
       if (f.op === '2>&1') two = one
       else if (f.op === '1>&2' || f.op === '>&2') one = two
+      else if (f.op === '&>') one = two = 'file:' + to
       else if (f.op[0] === '2') two = 'file:' + to
       else if (f.op[0] === '>') one = 'file:' + to
     }
@@ -456,7 +461,7 @@ export function terminal(before: string, code: string): Event[] {
       stat: 'c',
       xargs: 'nI',
     }
-    if (!/^(echo|find|test|\[|sh|bash|seq|printf|chmod)$/.test(name) && !name.includes('/'))
+    if (!/^(exec|echo|find|test|\[|sh|bash|seq|printf|chmod)$/.test(name) && !name.includes('/'))
       for (let i = 0; i < args.length; i++) {
         const a = args[i]
         if (a === '--') {
@@ -1011,7 +1016,14 @@ export function terminal(before: string, code: string): Event[] {
         break
       case 'exit':
         code = +(rest[0] ?? env.code)
+        env.over = true
         break
+      // The new program takes the place of the shell, so nothing comes after it.
+      case 'exec': {
+        const r = args.length ? program(args, env, stdin) : { out, err, code }
+        env.over = args.length > 0
+        return r
+      }
       case 'true':
       case ':':
         break
@@ -1096,7 +1108,7 @@ export function terminal(before: string, code: string): Event[] {
     vars.set('#', String(args.length))
     const r = list(
       parse(text.replace(/^#!.*\n?/, '')),
-      { ...env, vars, exported: new Set(env.exported) },
+      { ...env, over: false, vars, exported: new Set(env.exported) },
       stdin,
     )
     depth--
@@ -1128,7 +1140,10 @@ export function terminal(before: string, code: string): Event[] {
     const steps = parse(src),
       several = steps.length > 1
     list(steps, env, '', (s, r) => {
-      if (several) events.push({ out: '$ ' + s.source, tone: 'note' })
+      // Show each command above its output, without comments and only the first line of a block.
+      const [top, ...more] = s.source.split('\n')
+      const shown = '$ ' + top.replace(/\s+#.*/, '') + (more.length ? ' …' : '')
+      if (several) events.push({ out: shown, tone: 'note' })
       if (r.out) events.push({ out: r.out.replace(/\n$/, '').slice(0, 6000) })
       if (r.err) events.push({ out: r.err.replace(/\n$/, ''), tone: 'bad' })
     })

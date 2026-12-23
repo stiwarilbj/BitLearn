@@ -40,6 +40,7 @@ const text = ptr(char)
 const fn = (ret: Type, ...args: Type[]): Type => ({ k: 'fn', ret, args, size: 0 })
 const library: Record<string, Type> = {
   printf: { ...(fn(int, text) as object), open: true } as Type,
+  sprintf: { ...(fn(int, text, text) as object), open: true } as Type,
   puts: fn(int, text),
   putchar: fn(int, int),
   malloc: fn(ptr(none), size_t),
@@ -734,11 +735,12 @@ const str=(p)=>{let s='';for(let c;(c=ld.u1(p));p++)s+=String.fromCharCode(c);re
 const print=(s)=>{O+=s;const i=O.lastIndexOf('\\n');if(i>=0){say(O.slice(0,i));O=O.slice(i+1)}};
 const flush=()=>{if(O)say(O);O=''};
 const blocks=new Map(),spare=[];
-const lib={printf(f,...a){let k=0;const s=str(f).replace(/%([-0+ #]*)(\\d*)(?:\\.(\\d+))?(?:hh|h|ll|l|z)?([diuxXofeEgcsp%])/g,(_,flag,width,dot,kind)=>{if(kind==='%')return'%';if(k>=a.length)die('printf has more % signs than values');let x=a[k++],t;
+const format=(f,a)=>{let k=0;return str(f).replace(/%([-0+ #]*)(\\d*)(?:\\.(\\d+))?(?:hh|h|ll|l|z)?([diuxXofeEgcsp%])/g,(_,flag,width,dot,kind)=>{if(kind==='%')return'%';if(k>=a.length)die('printf has more % signs than values');let x=a[k++],t;
 if(kind==='s')t=x?str(x).slice(0,dot===undefined?undefined:+dot):'(null)';else if(kind==='c')t=String.fromCharCode(Number(x)&255);else if(kind==='p')t='0x'+x.toString(16);
 else if(/[feEg]/.test(kind)){if(typeof x!=='number')die('%'+kind+' needs a decimal number');t=!Number.isFinite(x)?(Number.isNaN(x)?(Object.is(Math.sign(x),-0)?'-nan':'nan'):x<0?'-inf':'inf'):kind==='f'?x.toFixed(dot??6):kind==='g'?String(+x.toPrecision(+(dot??6)||1)):x.toExponential(dot??6).replace(/e([-+])(\\d)$/,'e$10$2')}
 else{if(typeof x==='number')x=/[di]/.test(kind)?Math.trunc(x)|0:x>>>0;t=kind==='x'?x.toString(16):kind==='X'?x.toString(16).toUpperCase():kind==='o'?x.toString(8):String(x);if(flag.includes('+')&&/[di]/.test(kind)&&x>=0)t='+'+t}
-const w=+width||0;return flag.includes('-')?t.padEnd(w):flag.includes('0')&&!/[sc]/.test(kind)?(t[0]==='-'?'-'+t.slice(1).padStart(w-1,'0'):t.padStart(w,'0')):t.padStart(w)});print(s);return s.length},
+const w=+width||0;return flag.includes('-')?t.padEnd(w):flag.includes('0')&&!/[sc]/.test(kind)?(t[0]==='-'?'-'+t.slice(1).padStart(w-1,'0'):t.padStart(w,'0')):t.padStart(w)});}
+const lib={printf(f,...a){const s=format(f,a);print(s);return s.length},sprintf(to,f,...a){const s=format(f,a);put(to,s);return s.length},
 puts(p){print(str(p)+'\\n');return 0},putchar(c){print(String.fromCharCode(c&255));return c},
 malloc(n){n=Math.max(16,Math.ceil(Number(n)/16)*16);const i=spare.findIndex(b=>b[1]===n);const a=i<0?H:spare.splice(i,1)[0][0];if(i<0){H+=n+16;if(H>Z-(1<<19))return H-=n+16,0}blocks.set(a,n);return a},
 calloc(a,b){const n=Number(a)*Number(b),p=lib.malloc(n);if(p)zero(p,n);return p},

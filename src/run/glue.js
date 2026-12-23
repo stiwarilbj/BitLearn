@@ -232,7 +232,9 @@ async function runPython(load, { before, code, seed }) {
     const lines = String(e.message).trim().split('\n')
     // The deepest line that belongs to the editor.
     const at = [...e.message.matchAll(/File "<stdin>", line (\d+)/g)].at(-1)
-    post({ error: { text: lines.at(-1), line: Number(at?.[1]) } })
+    const lacking = /has no attribute|no module named|can't import/.test(lines.at(-1))
+    const hint = lacking ? ' (This is a small Python. Some extras are missing.)' : ''
+    post({ error: { text: lines.at(-1) + hint, line: Number(at?.[1]) } })
   }
   post({ done: true })
 }

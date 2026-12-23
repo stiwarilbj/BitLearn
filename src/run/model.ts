@@ -85,7 +85,8 @@ export const printed = (list: Event[]) =>
     .join('\n')
 export function reached(want: string, list: Event[]) {
   if (!want) return false
-  const text = printed(list),
+  // The repeated commands of the shell don’t count, only what they print.
+  const text = printed(list.filter((e) => e.tone !== 'note')),
     pattern = want.match(/^\/(.+)\/$/s)
   return pattern ? new RegExp(pattern[1], 'm').test(text) : text.includes(want)
 }
