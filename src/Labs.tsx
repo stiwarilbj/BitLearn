@@ -1,3 +1,5 @@
+import { DesignArt } from './design/Art'
+import { rounds, designLinks, labIndex } from './design/cases'
 import { conceptLabs, conceptLinks } from './concepts/course'
 import { ConceptArt } from './concepts/Art'
 import { archLabs, archLinks } from './arch/course'
@@ -8,12 +10,22 @@ import { labMenu, labPath, languageLinks } from './llm/course'
 import { LanguageArt } from './llm/Art'
 import { useState, lazy, Suspense } from 'react'
 import { CodeXml, ChevronRight, Network, ArrowLeft, ArrowRight } from 'lucide-react'
-import { systems, dsa, language, operating, architecture, concepts, type Course } from './courses'
+import {
+  systems,
+  dsa,
+  language,
+  operating,
+  architecture,
+  concepts,
+  design,
+  type Course,
+} from './courses'
 import { SystemIcon } from './Systems'
 import { systemLabs } from './SystemLabs'
 import { Art } from './Library'
 import { Sandbox } from './Plot'
 import { Neural } from './Neural'
+const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
 const OperatingLabs = lazy(() => import('./os/Labs'))
@@ -74,6 +86,13 @@ export function Labs({ slug }: { slug?: string }) {
     lab = labs[index]
   const sim = systemLabs.find((s) => s.slug === slug)
   const [exercise, pickExercise] = useState(0)
+  const unit = labIndex(slug)
+  if (unit >= 0)
+    return (
+      <Suspense fallback={<p>Opening studio…</p>}>
+        <Studio unit={unit} key={slug} />
+      </Suspense>
+    )
   const conceptLab = conceptLabs.findIndex((l) => l[0] === slug)
   if (conceptLab >= 0)
     return (
@@ -173,8 +192,22 @@ export function Labs({ slug }: { slug?: string }) {
     <section className="page">
       <h1>Labs</h1>
       <p>
-        Try a different input, inspect the result and rewind. Experiments leave course progress unchanged.
+        Try a different input, inspect the result and rewind. Experiments leave course progress
+        unchanged.
       </p>
+      <h2>{design.title}</h2>
+      {rounds.map((r, unit) => (
+        <button key={r.slug} className="listitem" onClick={() => (location.hash = 'labs/' + r.slug)}>
+          <DesignArt unit={unit} />
+          {r.title}
+          <ChevronRight />
+        </button>
+      ))}
+      <button className="maplink" onClick={() => (location.hash = 'map/' + design.path)}>
+        <Network />
+        System design concept map
+        <ArrowRight />
+      </button>
       <h2>{concepts.title}</h2>
       {conceptLabs.map(([slug, name], i) => (
         <button key={slug} className="listitem" onClick={() => (location.hash = 'labs/' + slug)}>
@@ -314,19 +347,21 @@ const systemsLinks = [
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
   const { units, lessons } = course
   const links =
-    course === concepts
-      ? conceptLinks
-      : course === architecture
-        ? archLinks
-        : course === operating
-          ? osLinks
-          : course === language
-            ? languageLinks
-            : course === dsa
-              ? interviewLinks
-              : course === systems
-                ? systemsLinks
-                : machineLinks
+    course === design
+      ? designLinks
+      : course === concepts
+        ? conceptLinks
+        : course === architecture
+          ? archLinks
+          : course === operating
+            ? osLinks
+            : course === language
+              ? languageLinks
+              : course === dsa
+                ? interviewLinks
+                : course === systems
+                  ? systemsLinks
+                  : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

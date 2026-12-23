@@ -58,6 +58,17 @@ export type Widget = {
     'tally' | 'tokenize' | 'picker' | 'draws' | 'surprise' | 'cache' | 'reader' | 'train' | 'pieces'
 }
 export type Show =
+  | {
+      design: 'path'
+      unit: number
+      labels: string[]
+      route: string
+      ordered: boolean
+      details: string[]
+    }
+  | { design: 'python'; program: string }
+  | { design: 'trace'; unit: number }
+  | { design: 'incident'; unit: number }
   | Art
   | Widget
   | Demo
@@ -386,7 +397,8 @@ export function touches(p: Page, own = ''): string[] {
   const { show, act } = p
   const kinds: string[] = act ? [act.touch] : []
   if (!show) return kinds
-  if ('widget' in show) kinds.push(show.widget)
+  if ('design' in show && show.design !== 'path') kinds.push(show.design)
+  else if ('widget' in show) kinds.push(show.widget)
   else if ('fit' in show) kinds.push('fit')
   else if ('own' in show) kinds.push(...(own ? [own] : []))
   else if ('mode' in show) kinds.push(show.mode)

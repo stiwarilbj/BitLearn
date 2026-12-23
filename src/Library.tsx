@@ -1,3 +1,4 @@
+import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
 import { ArchArt } from './arch/Art'
 import { OSArt } from './os/Art'
@@ -27,6 +28,8 @@ import {
   operating,
   architecture,
   isArchitecture,
+  design,
+  isDesign,
   isConcept,
   concepts,
   isInterview,
@@ -62,7 +65,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isConcept(l) && l.id % 8 !== 0 ? (
+      {isDesign(l) && l.id % 8 !== 0 ? (
+        <DesignArt unit={l.unit} step={(l.id - 817) % 8} />
+      ) : isConcept(l) && l.id % 8 !== 0 ? (
         <ConceptArt index={l.id - 705} />
       ) : isArchitecture(l) && l.id % 8 !== 0 ? (
         <ArchArt index={l.id - 545} />
@@ -109,7 +114,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
     <div className="overview">
       <section
         className={
-          course === concepts
+          course === concepts || course === design
             ? 'summary concepts'
             : course === systems
               ? 'summary systems'
@@ -140,6 +145,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         <button className="pill" onClick={() => begin(target)}>
           {!next ? 'Review course' : last ? 'Continue course' : 'Start course'} <ArrowRight />
         </button>
+        {course === design && (
+          <a className="mock-start" href="#labs/short-links">
+            Open design studio <ArrowRight size={18} />
+          </a>
+        )}
         {course === concepts && (
           <a className="mock-start" href="#labs/mock-interview">
             Practice a mock interview <ArrowRight size={18} />
@@ -174,7 +184,10 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             </section>
           )
         })}
-        <button className="maplink" onClick={() => go(course !== machine ? 'map/' + course.path : 'map')}>
+        <button
+          className="maplink"
+          onClick={() => go(course !== machine ? 'map/' + course.path : 'map')}
+        >
           <Network /> Explore the concept map <ArrowRight />
         </button>
       </section>
@@ -319,6 +332,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
         </p>
       ) : (
         list.map((l) => <Row key={l.id} l={l} p={p} run={() => begin(l.id, true)} />)
+      )}
+      {course === design && (
+        <a className="mock-start" href="#labs/short-links">
+          Open design studio <ArrowRight size={18} />
+        </a>
       )}
       {course === concepts && (
         <a className="lm-link" href="#labs/mock-interview">

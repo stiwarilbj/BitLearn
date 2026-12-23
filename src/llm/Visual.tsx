@@ -1,3 +1,4 @@
+import { Capacity } from '../design/Art'
 import { Evidence } from '../concepts/Art'
 import { Diagram } from '../arch/Diagrams'
 import { Timeline } from '../os/Timeline'
@@ -10,6 +11,7 @@ import './language.css'
 const colors = ['#97baff', '#ffc955', '#65dda9', '#fc9787', '#c4abff', '#87e2ee']
 const color = (i: number) => colors[i % colors.length]
 function Graphic({ f, locked, change }: { f: Frame; locked: boolean; change?: (x: number) => void }) {
+  if (f.kind === 'meter') return <Capacity f={f} change={locked ? undefined : change} />
   if (f.kind === 'scene' || f.kind === 'grid') return <Evidence f={f} />
   if (f.kind === 'word' || f.kind === 'signal' || f.kind === 'scope' || f.kind === 'gate')
     return <Diagram f={f} change={locked ? undefined : change} />

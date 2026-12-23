@@ -12,11 +12,13 @@ import { Example } from './Example'
 import { BoardView, InterviewTask, Explore } from './dsa/Board'
 import { guide, solutionText } from './dsa/model'
 import { OSLink } from './os/Art'
+import { rounds } from './design/cases'
 import { ConceptLink, Followup } from './concepts/Art'
 import { ArchLink } from './arch/Art'
 import {
   isVisual,
   isArchitecture,
+  isDesign,
   isConcept,
   isOperating,
   isLanguage,
@@ -341,6 +343,11 @@ export function Player({
                 {second && ok && isConcept(lesson) && <Followup lesson={lesson} />}
                 {(ok || status === 'explain') && <Tutor key={w.step} question={ask} why={result} />}
               </aside>
+            )}
+            {isDesign(lesson) && (
+              <a className="lm-link" href={'#labs/' + rounds[lesson.unit].slug}>
+                Open {rounds[lesson.unit].name} design studio →
+              </a>
             )}
             {isConcept(lesson) && <ConceptLink unit={lesson.unit} />}
             {isArchitecture(lesson) && <ArchLink unit={lesson.unit} />}

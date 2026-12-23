@@ -1,3 +1,5 @@
+import { designLessons, type DesignLesson } from './design/course.ts'
+import { designUnits } from './design/cases.ts'
 import { conceptUnits, conceptLessons, type ConceptLesson } from './concepts/course.ts'
 import { archUnits, archLessons, type ArchLesson } from './arch/course.ts'
 import { osUnits, osLessons, type OperatingLesson } from './os/course.ts'
@@ -77,7 +79,20 @@ export const concepts = {
 export function isConcept(l: Lesson): l is ConceptLesson {
   return 'followup' in l
 }
-export const courses = [machine, systems, dsa, language, operating, architecture, concepts]
+export const design = {
+  path: 'system-design-interviews',
+  title: 'System Design Interviews',
+  lessons: designLessons,
+  units: designUnits,
+  art: './design.webp',
+  alt: 'A system diagram on a whiteboard with a database and pencil',
+  intro:
+    'Design eight real-world systems. Trace requests, estimate capacity and defend your choices when requirements change.',
+}
+export function isDesign(l: Lesson): l is DesignLesson {
+  return 'design' in l
+}
+export const courses = [machine, systems, dsa, language, operating, architecture, concepts, design]
 export type Course = (typeof courses)[number]
 export const allLessons = [
   ...lessons,
@@ -87,6 +102,7 @@ export const allLessons = [
   ...osLessons,
   ...archLessons,
   ...conceptLessons,
+  ...designLessons,
 ]
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
@@ -95,7 +111,7 @@ export function isInterview(l: Lesson): l is Interview {
   return 'action' in l
 }
 export function isLanguage(l: Lesson): l is LanguageLesson {
-  return isVisual(l) && !isOperating(l) && !isArchitecture(l) && !isConcept(l)
+  return isVisual(l) && !isOperating(l) && !isArchitecture(l) && !isConcept(l) && !isDesign(l)
 }
 export function isVisual(l: Lesson): l is LanguageLesson {
   return 'demo' in l
@@ -109,19 +125,21 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
-  return isConcept(lesson)
-    ? concepts
-    : isArchitecture(lesson)
-      ? architecture
-      : isOperating(lesson)
-        ? operating
-        : isLanguage(lesson)
-          ? language
-          : isInterview(lesson)
-            ? dsa
-            : isSystem(lesson)
-              ? systems
-              : machine
+  return isDesign(lesson)
+    ? design
+    : isConcept(lesson)
+      ? concepts
+      : isArchitecture(lesson)
+        ? architecture
+        : isOperating(lesson)
+          ? operating
+          : isLanguage(lesson)
+            ? language
+            : isInterview(lesson)
+              ? dsa
+              : isSystem(lesson)
+                ? systems
+                : machine
 }
 export function isLast(id: number) {
   return courseOf(id).lessons.at(-1)?.id === id

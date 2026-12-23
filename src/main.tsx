@@ -1,3 +1,4 @@
+import { labIndex } from './design/cases'
 import { conceptLabs } from './concepts/course'
 import { archLabs } from './arch/course'
 import { osLabs } from './os/course'
@@ -18,6 +19,7 @@ import {
   language,
   operating,
   architecture,
+  design,
   concepts,
 } from './courses'
 import { systemLabs } from './SystemLabs'
@@ -53,19 +55,21 @@ function App() {
       ? courseOf(lesson.id)
       : page === 'map' || page === 'practice'
         ? (courses.find((c) => c.path === slug) ?? machine)
-        : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
-          ? concepts
-          : page === 'labs' && archLabs.some((l) => l[0] === slug)
-            ? architecture
-            : page === 'labs' && osLabs.some((l) => l[0] === slug)
-              ? operating
-              : page === 'labs' && labMenu.some((l) => l[0] === slug)
-                ? language
-                : page === 'labs' && slug === 'interviews'
-                  ? dsa
-                  : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
-                    ? systems
-                    : courseOf(p.last?.id))
+        : page === 'labs' && labIndex(slug) >= 0
+          ? design
+          : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
+            ? concepts
+            : page === 'labs' && archLabs.some((l) => l[0] === slug)
+              ? architecture
+              : page === 'labs' && osLabs.some((l) => l[0] === slug)
+                ? operating
+                : page === 'labs' && labMenu.some((l) => l[0] === slug)
+                  ? language
+                  : page === 'labs' && slug === 'interviews'
+                    ? dsa
+                    : page === 'labs' && systemLabs.some((lab) => lab.slug === slug)
+                      ? systems
+                      : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

@@ -121,6 +121,7 @@ export const tracks = (labels: string, rows: string[], note: string, focus = -1,
   cpu,
 })
 export type Frame =
+  | import('../design/model.ts').Meter
   | ArchFrame
   | ReturnType<typeof scene | typeof grid>
   | ReturnType<typeof tracks>
