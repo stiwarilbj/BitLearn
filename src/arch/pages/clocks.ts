@@ -1,21 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  cards,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  loop,
-  page,
-  parts,
-  runs,
-  sim,
-  strip,
-  versus,
-  walk,
-  waves,
-} from '../../read/model.ts'
+import { compare, dial, guess, labels, lesson, links, loop, page, runs, sim, story, strip, tiles, versus, walk, waves } from '../../read/model.ts'
 
 export const clocks = [
   lesson(
@@ -97,7 +81,7 @@ Look at 2: that’s when the clock rises, and the data is still 0. So that’s w
         `Imagine a chain of open doors. Whoever enters the first one runs right through all of them. With cameras, it’s one step per click.
 
 That’s why nearly everything in a chip works at the edge. It’s much easier to think in steps.`,
-        flip(
+        compare(
           'Three latches in a row=As long as the clock is high, a value runs all the way through.',
           'Three flip-flops in a row=At each edge, every value moves exactly one place.',
           runs('First:A A A|Second:A A A|Third:A A A', [], true),
@@ -140,7 +124,7 @@ At a [[flip-flop]], the input may flicker, bounce and calculate as long as it li
         `A clock goes up and it goes down. A normal flip-flop reacts only to one of the two.
 
 There are also flip-flops for the falling edge. What matters is that everybody in the same circuit agrees.`,
-        cards(
+        tiles(
           'The clock rises=**Click!** The input is taken in.|The clock is high=Nothing. The output stays as it is.|The clock falls=Nothing.|The clock is low=Nothing. Time to calculate.',
         ),
       ),
@@ -205,7 +189,7 @@ A [[register]] ticks along all the time, too. So it has a second input, the [[wr
         `You don’t stop the clock. That would be dangerous. You let the register save its *own* value once more.
 
 It’s a [[multiplexer]] in front of the register: new or old? The enable signal is its select bit.`,
-        flip(
+        compare(
           'Enable is 1=The new value goes in.',
           'Enable is 0=The old value goes around in a circle and is saved again.',
           links('New value|Old value', 'Register', '0>0'),
@@ -219,7 +203,7 @@ It’s a [[multiplexer]] in front of the register: new or old? The enable signal
         `A processor has dozens of registers. The same data wire leads to all of them. How does a number get into the right one only?
 
 That’s how an instruction says: *put the result in register 5*. In the end, a number has become a single lit wire.`,
-        walk(
+        story(
           'Number=The instruction says: register 5.|Decoder=It turns the 5 into a signal on wire 5.|Enable=Only register 5 gets its permission.|Edge=The clock ticks for everyone. Only one takes in the new value.',
         ),
       ),
@@ -258,7 +242,7 @@ A [[flip-flop]] is quick, but not infinitely quick. The input has to be calm a l
         `The input changes at exactly the wrong moment. The flip-flop doesn’t know what it’s seen.
 
 This state is called [[metastable]]. It usually ends after a tiny moment, but nobody can say when, or on which side.`,
-        flip(
+        compare(
           'Calm=A clean picture. The output is 0 or 1.',
           'In motion=The output hangs somewhere in between and falls to one side at some point.',
           waves('Clock:0011|Data:0111|Output:0011'),
@@ -272,7 +256,7 @@ This state is called [[metastable]]. It usually ends after a tiny moment, but no
         `If the data comes too *late*, setup is violated. If it changes too *early* after the edge, it’s hold.
 
 Remember: a slow chip can be saved by a slower clock. A chip with a hold problem goes in the trash.`,
-        cards(
+        tiles(
           'Setup violated=The data was too slow. A **slower clock** helps.|Hold violated=The new data was too fast and ran over the old. A slower clock **doesn’t help**.',
         ),
       ),
@@ -317,7 +301,7 @@ On a chip, the signposts are the [[registers|register]]. Between two of them, th
         `Delays in a row add up. Side by side, only the longest one counts.
 
 Keep this picture in mind. In programs, projects and kitchens, it’s exactly the same.`,
-        flip(
+        compare(
           'In a row=1 + 2 + 5 = **8 ns**',
           'Side by side=1, 2 and 5 at the same time: **5 ns**',
           runs('Path:a b b c c c c c'),
@@ -372,7 +356,7 @@ This is a [[state machine]]. It has a few states, and for each one there’s a r
         `When you design one, you ask the same three questions each time.
 
 You could draw it on a napkin. And that drawing can be turned into gates and flip-flops, almost by itself.`,
-        parts(
+        labels(
           'stack',
           'Which states are there?=No money, one dollar, drink.|What happens at each input?=A coin moves you on. *Cancel* gives the money back.|What does it do in each state?=Show the amount, or hand out the drink.',
         ),
@@ -384,7 +368,7 @@ You could draw it on a napkin. And that drawing can be turned into gates and fli
         `The state is stored in a [[register]]. Everything else is ordinary logic.
 
 Look at the circle: state, logic, new state. A processor is nothing else, only with a few more states.`,
-        walk(
+        story(
           'State=Two flip-flops hold: “one dollar”.|Input=A coin falls.|Logic=Gates look at both and work out: next comes “drink”.|Edge=The clock ticks. The register takes in the new state.',
         ),
       ),
@@ -435,7 +419,7 @@ So the question isn’t how to avoid it. It’s how to live with it.`,
         `The solution is surprisingly simple: two [[flip-flops|flip-flop]] in a row. It’s called a [[synchronizer]].
 
 Each additional stage makes a mistake a billion times less likely, roughly. It’ll never be zero.`,
-        walk(
+        story(
           'Catch=The first one takes in the signal. Perhaps it hangs in between.|Wait=One whole clock period passes. It nearly always falls to one side.|Look again=The second one takes in what’s there now: a clean 0 or 1.|Use=Only now may the rest of the chip see it.',
         ),
       ),
@@ -444,7 +428,7 @@ Each additional stage makes a mistake a billion times less likely, roughly. It�
         `What if you want to send a whole number across, say from 7 to 8? In binary, 0111 becomes 1000. All four bits change.
 
 That’s why people send only a single bit across, *new data is ready*, and leave the number standing still in the meantime.`,
-        flip(
+        compare(
           'Every bit on its own=Some arrive one tick later than others. For a moment, the other side sees 1111, or 0000.',
           'Only one signal=The number stands still. A single bit says: “you can read it now.”',
           strip('1|1|1|1', [0, 1, 2, 3]),
@@ -458,7 +442,7 @@ That’s why people send only a single bit across, *new data is ready*, and leav
         `You have everything a computer is made of: gates that calculate, and flip-flops that remember.
 
 What’s still missing is a proper calculator. We’ll build one in the next unit, from the parts you already have.`,
-        cards(
+        tiles(
           'Latch=A **door**. It follows as long as it’s open.|Flip-flop=A **camera**. It looks only at the edge.|Critical path=The **slowest** route. It sets the pace.|State machine=A few states and the **rules** between them.',
         ),
       ),

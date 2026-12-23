@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  gate,
-  guess,
-  lesson,
-  lines,
-  links,
-  machine,
-  page,
-  ruler,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, gate, guess, lesson, lines, links, machine, page, ruler, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const gates = [
   lesson(
@@ -53,7 +33,7 @@ So a disturbance of 0.2 volts does no harm. And better still: the next gate send
         `Do you remember copying tapes? Each copy was a bit noisier. A digital file, however, can be copied a million times.
 
 That’s the real reason why everything’s digital today. It isn’t more precise. It *stays* the way it is.`,
-        flip(
+        compare(
           'Analog=Each copy adds a bit of noise. After ten copies, you hear mostly noise.',
           'Digital=Each copy is cleaned up again: nearly 1 becomes exactly 1.',
           lines('Noise:0 1 2 3 4 5 6', 'Copies', 'Noise'),
@@ -93,7 +73,7 @@ This sounds unspectacular, but everything depends on it. A switch can now operat
         `There are two types. One closes when the control wire is high, and the other when it’s low. Put one of each on top of the other, and you get [[CMOS]].
 
 The output is the opposite of the input. So with two switches, you’ve built a *NOT*.`,
-        flip(
+        compare(
           'Input is 1=The lower switch closes and pulls the output down to 0. The upper one is open.',
           'Input is 0=The upper switch closes and pulls the output up to 1. The lower one is open.',
           gate('NOT', '1', 'In'),
@@ -117,7 +97,7 @@ In CMOS, one path is always blocked. Current flows only for a moment, when it’
         `The output isn’t suddenly 1. It’s more like a small bucket that has to be filled: the wire and everything connected to it.
 
 A few trillionths of a second per gate. That’s nothing, until you put fifty of them in a row and want to do it billions of times per second.`,
-        walk(
+        story(
           'At rest=The bucket is empty. The output is 0.|Switch=The upper switch closes. Charge flows in.|Halfway=The voltage is in no man’s land. Nobody should look now.|Full=The bucket is full. The output is a clean 1.',
         ),
       ),
@@ -190,7 +170,7 @@ You can build a tree: two pairs, then a pair of pairs. That’s faster than a lo
         `In a real chip, the simple circuit with two switches in a row doesn’t give you an AND but its opposite. They pull the output *down* when both are on.
 
 To get a real AND, you add a NOT at the end. So in silicon, the odd-looking gate is the cheaper one.`,
-        flip(
+        compare(
           'NAND=4 transistors. This is what comes naturally.',
           'AND=6 transistors: a NAND with a NOT behind it.',
           gate('NAND', '11'),
@@ -238,7 +218,7 @@ Notice the last case. The strict version, *exactly one*, exists as well. We’ll
         `*The lamp is off if A is off AND B is off.* Doesn’t that describe the OR as well?
 
 It’s known as De Morgan’s law. You’ll need it in programming, whenever an *if* with several *nots* gives you a headache.`,
-        flip(
+        compare(
           'Seen from the 1=It’s on if A **or** B is on.',
           'Seen from the 0=It’s off if A **and** B are off. The same table, read from the other side.',
           table('A,B,Out/0,0,off/0,1,on/1,0,on/1,1,on'),
@@ -280,7 +260,7 @@ If both are in the same position, it’s dark. If they differ, it’s bright. Th
         `Look at the table from three sides, and you’ll find three tools.
 
 That’s why this gate shows up so often, although it needs more transistors than the others.`,
-        cards(
+        tiles(
           'Compare=It gives 1 when two bits are **different**.|Flip=If B is 1, the output is A **turned around**. If B is 0, A goes straight through.|Add=1 and 1 give 0. That’s the last digit of a **sum**.',
         ),
       ),
@@ -401,7 +381,7 @@ The three others are still there. Nobody has turned them off. They’re just not
         `Two inputs and one select bit. How would you build it with AND, OR and NOT?
 
 The trick is the gatekeeper you’ve already met: an AND lets something pass, or it doesn’t.`,
-        walk(
+        story(
           'Gate for A=A may pass if the select bit is 0.|Gate for B=B may pass if the select bit is 1.|Only one=Never both. The blocked one gives 0.|Together=An OR joins the two. A zero doesn’t disturb it.',
         ),
       ),
@@ -410,7 +390,7 @@ The trick is the gatekeeper you’ve already met: an AND lets something pass, or
         `A multiplexer turns many into one. A [[decoder]] turns a number into *one of many*: number 5 comes in, and wire 5 lights up.
 
 You’ll meet both when we build a processor. The decoder finds the right register, and the multiplexer brings its value out.`,
-        flip(
+        compare(
           'Decoder=Two bits in, four wires out. Exactly one is lit.',
           'Multiplexer=Four values in, one out.',
           links('10', 'Wire 0|Wire 1|Wire 2|Wire 3', '0>2'),
@@ -471,7 +451,7 @@ From each switch, two wires go out. Electricity doesn't get used up like water, 
         `If you add longer numbers on paper, there’s often something carried over from the right. Then *three* digits have to be added in one column.
 
 A half adder has no input for that. But two of them and an OR do the job. We’ll build it in the unit on the ALU.`,
-        flip(
+        compare(
           'The first column=Two digits. A half adder is enough.',
           'Every other column=Two digits and a carry. It takes a full adder.',
           strip('1|1', [], 'A|B'),
@@ -485,7 +465,7 @@ A half adder has no input for that. But two of them and an OR do the job. We’l
         `Think about where you started: with a voltage that trembles.
 
 All of this works without any memory. As soon as the inputs change, the result is gone. How does a circuit remember something? That’s next.`,
-        cards(
+        tiles(
           'A transistor=A switch, operated by a wire.|A gate=A few switches with a fixed rule.|A half adder=Two gates that can calculate 1 + 1.|A multiplexer=Gates that choose.',
         ),
       ),

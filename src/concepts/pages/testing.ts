@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  chips,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  machine,
-  note,
-  page,
-  race,
-  runs,
-  stack,
-  steps,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, chips, code, compare, dial, guess, lengths, lesson, lines, machine, note, page, runs, stack, steps, story, strip, tiles, versus } from '../../read/model.ts'
 
 export const testing = [
   lesson(
@@ -36,7 +16,7 @@ You could leave out the first two and only drive. But if there’s a rattle, *wh
         `There’s a reason why there are so many small ones.
 
 A test that takes half an hour is run once a day. One that takes a second is run every time you save. That makes all the difference.`,
-        race(
+        lengths(
           'Unit:5|Integration:500|End to end:20000',
           'milliseconds',
           'The bigger the test, the less often you’ll run it.',
@@ -90,7 +70,7 @@ A [[mock]] is a simulator for one part of your program. It’s quick, and you ca
         `Here’s one you’ll find in many projects. What’s it really checking?
 
 Whenever a test’s green, ask yourself: *what would have to be broken for it to turn red?*`,
-        flip(
+        compare(
           'What it looks like=The test saves a user and checks that they were saved.',
           'What it does=The stand-in always says “saved”. The test checks that it says so. **Your code isn’t even needed.**',
           code('db = Mock()\ndb.save.return_value = "ok"\n\nassert db.save(user) == "ok"', [3]),
@@ -104,7 +84,7 @@ Whenever a test’s green, ask yourself: *what would have to be broken for it to
         `It isn’t good or bad. It depends on what you want to know.
 
 As a rule of thumb: put a stand-in where it’s *slow, expensive or unpredictable*. For your own database, take the real one.`,
-        cards(
+        tiles(
           'An email provider=**Stand-in.** You don’t want to send a real email with every test.|“What if the bank’s down?”=**Stand-in.** You can hardly turn off the bank.|Your own database=**The real one.** In a container, it’s there in seconds.|Your own small function=**Neither.** Just call it.',
         ),
       ),
@@ -140,7 +120,7 @@ These are *rules* and not examples. With a [[property test]], you write such rul
         `For many functions, one of these four works. Tap them.
 
 You don’t have to know what comes out. You only have to know what *must never happen*.`,
-        cards(
+        tiles(
           'There and back=Compress and unpack: **the same thing** has to come out.|Doing it twice=Sorting something sorted **changes nothing**.|The slow twin=Your clever version has to say the same as **the simple one**.|Something stays the same=After a transfer, there’s **as much money** as before.',
         ),
       ),
@@ -216,7 +196,7 @@ After a week, everyone clicks on *run again* without looking. And that’s when 
         `It’s hardly ever *just bad luck*. There’s usually one of these four behind it.
 
 If you’re asked *how do you deal with flaky tests?*, first say: *I look for the cause*. Then name these four.`,
-        cards(
+        tiles(
           'Time=It fails **at midnight**, or on February 29.|Order=It works only if another test **ran before it**.|Shared data=Two tests use **the same user**.|The network=A real service on the internet is **having a bad day**.',
         ),
       ),
@@ -257,7 +237,7 @@ In the test, you say: *it’s now March 1*. And then: *it’s now March 31*. Tha
         `A profiler shows what the processor’s been doing. But what if it hasn’t been doing anything?
 
 A great many hours have been wasted on making code faster that was only waiting.`,
-        flip(
+        compare(
           'CPU profile=“*parse()* took 60% of the CPU time.” That’s **60% of 30 ms**. Good to know, but no help.',
           'Trace=“850 ms were spent **waiting for the database**.” Now you know where to look.',
           bars('parse|render|other', [18, 8, 4], 'Milliseconds of CPU'),
@@ -271,7 +251,7 @@ A great many hours have been wasted on making code faster that was only waiting.
         `If it’s waiting, these four are your suspects.
 
 The last one is easily missed: the request isn’t slow. It just hasn’t had its turn yet.`,
-        walk(
+        story(
           'Database=A slow query, or far too many of them.|Network=Another service, far away or slow.|Lock=Someone else has what it needs.|Queue=All workers are busy. It’s standing in line, **before anyone even begins**.',
         ),
       ),
@@ -419,7 +399,7 @@ With a new version, it’s the same. *Since the update, everything’s slow* cou
         `So let both versions run *at the same time*, on the same traffic.
 
 During a [[rollout]], you get this comparison for free: a few people have the new version, and everyone else still has the old one.`,
-        flip(
+        compare(
           'Yesterday and today=Another day, other customers, a different load. **It could be anything.**',
           'Side by side=Same day, same customers, same load. **Only the version’s different.**',
           versus('Yesterday: Old version; Sunday', 'Today: New version; Monday'),
@@ -455,7 +435,7 @@ Nobody’s blamed in it. *Ann pressed the wrong button* helps no one. *The butto
         `Measure first, then guess, and only change one thing at a time.
 
 You now have all the tools. In the last unit, you’ll put them together, in eight short interview rounds.`,
-        cards(
+        tiles(
           'Which test?=The **smallest** that can answer the question.|Mock?=For the outside world. **Not for your database.**|Flaky?=Wait for the **event**, not for a time.|Slow?=First look at **where the time goes**.',
         ),
       ),

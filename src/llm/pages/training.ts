@@ -1,27 +1,6 @@
 import { bars, curve, fmt, nums, ribbon, sigmoid, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import {
-  balance,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  live,
-  loop,
-  machine,
-  page,
-  race,
-  sim,
-  stack,
-  steps,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, code, compare, dial, formula, guess, lengths, lines, live, loop, machine, page, sim, stack, steps, story, teach, tiles, versus } from '../../read/model.ts'
 
 const drop = (() => {
   let w = -1
@@ -67,7 +46,7 @@ So a model spends its training reading good text and then has to live with its o
         `Partly because it is kinder, but mainly because it is fast. If every position reads the real text, no position has to wait for another one's guess. A passage with a thousand words gives a thousand lessons in a single pass.
 
 Writing can't work that way. Each word depends on the last, so they come one at a time. That difference will matter a great deal when we get to speed.`,
-        race(
+        lengths(
           'Training pass:1|Writing it out:1000',
           'passes',
           'For a text of 1,000 words. Training handles every position in one go, and writing needs a pass for each.',
@@ -154,7 +133,7 @@ Playing it safe with 50% on everything is no good either. Over many guesses, the
         `Every word a model learns to predict well makes its loss smaller, and every overconfident mistake makes it larger. Over billions of tokens, that pressure teaches it something subtle: when to be sure.
 
 After *The sky was*, it should be fairly open. After *Once upon a*, it should be close to certain. A model with good loss has learned the difference, although nobody ever explained it.`,
-        flip(
+        compare(
           'The sky was=Many good endings. Spread your bets.',
           'Once upon a=One ending. Bet nearly everything.',
           bars('blue|dark|gray|clear', [30, 22, 20, 12], 'After “The sky was”. Example shares.', '%'),
@@ -424,7 +403,7 @@ Optimizers such as [[Adam]] keep a running record for each weight: which way it 
           'Plain descent: One stride for all; No memory',
           'Adam: A stride for each weight; Remembers recent slopes',
         ),
-        cards(
+        tiles(
           'Steady slope=Every batch says "down". The optimizer grows confident and takes a proper step.|Bumpy slope=One batch says "up", the next "down". They cancel out, and the step stays small.|Rare feature=It hardly ever gets a signal, so the few it gets are taken seriously.',
         ),
       ),
@@ -499,7 +478,7 @@ When training suddenly goes wrong, the learning rate is the first thing most peo
           3,
           'A typical shape: warm up, then ease off',
         ),
-        walk(
+        story(
           'Warm-up=Tiny steps while everything is random. One wild jump here can ruin the run.|Full stride=Most of the learning happens now.|Easing off=Smaller and smaller steps, so it can settle into place.|Done=The rate is close to zero, and the weights hardly move.',
         ),
       ),

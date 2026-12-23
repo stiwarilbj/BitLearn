@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  chips,
-  choose,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  shelf,
-  sim,
-  steps,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { chips, choose, compare, dial, guess, lanes, lengths, lesson, lines, loop, page, shelf, sim, steps, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const partitions = [
   lesson(
@@ -64,7 +44,7 @@ A shard that gets most of the work is called a [[hotspot]]. The data may be spre
         `Nobody has to guess the perfect borders on the first day. When a shard gets too big, the database cuts it in two, somewhere in the middle, and gives one half to another machine.
 
 Splitting is easy because only one stretch is involved. All the other shards don’t even notice.`,
-        walk(
+        story(
           'Full=Shard B holds keys 30 to 69 and is running out of space.|Cut=It’s split at 50, where half of its records are.|Move=Keys 50 to 69 go to a new machine D.|Update=The table now lists A, B, D and C, in that order.',
         ),
       ),
@@ -115,7 +95,7 @@ The remainder then picks the shard. Even *anna1* and *anna2* usually land far ap
         `Now ask for *all customers from Anna to Bob*. They’re everywhere. You have to ask every shard and put the answers together. The slowest shard decides how long that takes.
 
 So choose the method by the questions you expect. *This one thing* loves hashing. *Everything between* loves ranges.`,
-        flip(
+        compare(
           'By range=“Anna to Bob” is one stretch on one shard.',
           'By hash=“Anna to Bob” is scattered. All four shards have to look.',
           strip('A|B|C|D', [0], 'ask|–|–|–'),
@@ -177,7 +157,7 @@ Look at a typical list. The rule of thumb is that number ten gets about a tenth 
         `For *reading*, the cure is copies. Put the famous item in a cache close to the readers, or keep it on several machines. The question is always the same: may the copy be a few seconds old?
 
 For the profile of a celebrity, sure. One second of caching turns a million requests into one per server.`,
-        race(
+        lengths(
           'No copies:1000|Four copies:250|Cached for 1 s:1',
           'reads per second and machine',
           'The key is as popular as before. It just doesn’t land on one machine anymore.',
@@ -231,7 +211,7 @@ The [[shard key]] is the shelf order of your data. Choose it for the visitors, n
         `Before you settle on a key, test it. A good one passes all three.
 
 There’s hardly ever a perfect one. Usually you choose the key that makes the *most common* question cheap.`,
-        cards(
+        tiles(
           'Many values?=Country has 200 values. Customer ID has millions, so it spreads better.|Even load?=The date sends all of today’s work to one place.|In every query?=If the query doesn’t contain the key, every shard has to look.',
         ),
       ),
@@ -242,7 +222,7 @@ There’s hardly ever a perfect one. Usually you choose the key that makes the *
         `An order has items, a payment and an address. If they all share the customer’s ID as the key, they live on one machine. You can read them in one trip, and you can change them in one simple [[transaction]].
 
 If they’re spread out, even a small change needs several machines to agree. That’s slow and complicated, as you’ll see in a later unit.`,
-        flip(
+        compare(
           'Same key=Order, items and payment are neighbors. One visit.',
           'Different keys=Three visits, and three chances for something to fail.',
           strip('Shard 1|Shard 2|Shard 3', [1], '|order, items, payment|'),
@@ -464,7 +444,7 @@ To add a machine, you hand it some of the pieces. It’s the same idea with less
         `You want to move a shard to another machine. If you could switch everything off for a day, it would be easy. You can’t. People keep buying, and every purchase changes the data that you’ve just copied.
 
 So the copy is old from the first second. The trick is to make it *less* old until the rest is tiny.`,
-        walk(
+        story(
           'Copy=Take a snapshot. It takes an hour, and meanwhile 9,000 changes come in.|Catch up=Send those 9,000. That takes a minute, and 150 new ones arrive.|Again=Send the 150. One second later there are 3 left.|Switch=Pause for a moment, send the last 3 and hand over.',
         ),
       ),
@@ -485,7 +465,7 @@ You only have to be careful about the seam. The log must start exactly where the
         `The dangerous moment is the [[cutover]]. If the old owner accepts one last write after the final copy was made, that write is gone. If both accept writes, you have two truths.
 
 So the old owner has to be stopped *for certain* before the new one starts. That’s called [[fencing]]. A polite request isn’t enough, since the message could get lost.`,
-        flip(
+        compare(
           'Without a fence=A didn’t get the message and keeps accepting orders. They disappear.',
           'With a fence=A’s permission has expired. It refuses, and the client asks B.',
           lanes('Client|A (old)|B (new)', '0>1 Order|1 Saved here|2 Never sees it'),

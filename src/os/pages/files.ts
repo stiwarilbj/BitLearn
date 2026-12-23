@@ -1,23 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  note,
-  page,
-  parts,
-  race,
-  steps,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, guess, labels, lengths, lesson, links, note, page, steps, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const files = [
   lesson(
@@ -39,7 +21,7 @@ With files, it’s just like that. A [[directory]] is a phone book: name on the 
         `Everything that you see when you look at the properties, except for one thing.
 
 The name isn’t in there. If you find a lost inode, you know its size, its owner and its contents, but not what it was called.`,
-        parts(
+        labels(
           'grid',
           'Size=How many bytes it has.|Owner=Who it belongs to, and who may do what.|Times=When it was last read and changed.|Blocks=Where on the disk its contents are.',
         ),
@@ -51,7 +33,7 @@ The name isn’t in there. If you find a lost inode, you know its size, its owne
         `You rename a movie of 40 GB. How long does it take?
 
 And moving it to another folder on the same disk? It’s just as fast. An entry is crossed out in one phone book and written into another.`,
-        flip(
+        compare(
           'What you might think=The file is copied under a new name, and the old one is deleted. That would take minutes.',
           'What really happens=One line in the directory changes. The 40 GB don’t move at all.',
           links('old name', 'inode 42', '0>0'),
@@ -91,7 +73,7 @@ A [[path]] is directions of this kind. At the beginning, there’s the root, wri
         `What does the kernel do if you want to open \`/home/lee/report\`? It alternates between two things: read a list, read an inode.
 
 For three names, that’s up to eight accesses to the disk. For a single little file!`,
-        walk(
+        story(
           '/=The root’s inode has a fixed number. Read its list and look for “home”.|home=Its inode says where its list is. Look for “lee”.|lee=The same again. In this list is “report”.|report=Read its inode. May you open it? Then you get a number for it.',
         ),
       ),
@@ -112,7 +94,7 @@ A small trick, used everywhere. By now, you can guess what’s coming when somet
         `If a path starts with a slash, the search starts at the root. If it doesn’t, it starts where you are at the moment. Each process has such a *current directory*.
 
 There are two special entries in every folder. One dot means *here*, and two dots mean *one floor up*. They’re really there, as ordinary lines in the list.`,
-        cards(
+        tiles(
           '/home/lee=Starts at the **root**, wherever you are.|music=Starts **where you are** at the moment.|../kim=Goes **one floor up** and then into “kim”.',
         ),
       ),
@@ -132,7 +114,7 @@ There are two special entries in every folder. One dot means *here*, and two dot
         `Your cousin is called *Alexandra* and *Alex*. Both names mean the same person. If nobody says *Alexandra* anymore, Alex is still there.
 
 A note on your door is different: *I’m at Alexandra’s*. If your cousin moves away, the note leads nowhere. The first is a [[hard link]], and the second is a [[symbolic link]].`,
-        flip(
+        compare(
           'Hard link=Two names, one file. Neither of them is the original.',
           'Symbolic link=A small file that contains a path.',
           links('notes|copy', 'inode 7', '0>0|1>0'),
@@ -216,7 +198,7 @@ It’s a classic, and it has robbed many people of their sleep. The cure is simp
         `Some programs do this deliberately. They create a temporary file, open it and delete it right away. Then they work with it.
 
 There’s nothing to clean up, whatever happens. An error turned into a tool.`,
-        walk(
+        story(
           'Create=A file with a name.|Open=The program has a number for it.|Delete=The name is gone. Nobody else can find the file.|Work=The program reads and writes as usual.|End=Whether it finishes or crashes, the kernel closes the number, and the space is free.',
         ),
       ),
@@ -324,7 +306,7 @@ The more broken up it is, the smaller the advantage. In the worst case, each blo
         `A file grows bit by bit. If the file system put each new block in the first free place, everything would be scattered soon.
 
 Waiting pays off here. The more you know, the better you can plan. It’s called *delayed allocation*.`,
-        flip(
+        compare(
           'At once=With each write, the next free block is taken. Files that grow at the same time end up mixed together.',
           'Wait a little=The kernel collects for a few seconds. Then it knows how much is coming and looks for a gap that fits.',
           strip('A|B|A|B|A|B|A|B'),
@@ -356,7 +338,7 @@ For an SSD, it’s pointless and even harmful, because all that moving wears it 
         `The coffee machine is in the kitchen, and you’re at your desk. If you go for each cup, you’ll be on your feet all day. So you fill a thermos.
 
 The kernel has a thermos for files: the [[page cache]]. Everything that’s been read stays in memory, in case somebody wants it again.`,
-        race(
+        lengths(
           'From memory:0.001|From an SSD:0.1|From an old disk:8',
           'ms',
           'A hit is about a hundred times faster than an SSD and thousands of times faster than an old disk.',
@@ -367,7 +349,7 @@ The kernel has a thermos for files: the [[page cache]]. Everything that’s been
         `You look at your computer: 16 GB of memory, and 15 of them are in use. But you’ve only opened a text editor!
 
 On Linux, there are therefore two numbers: *free* and *available*. Look at the second one.`,
-        flip(
+        compare(
           'It looks like this=Nearly everything is taken. You think about buying more.',
           'It’s really like this=Most of it is the page cache. It can be released at any moment, when a program needs space.',
           waffle('Used:94|Free:6'),
@@ -381,7 +363,7 @@ On Linux, there are therefore two numbers: *free* and *available*. Look at the s
         `When a program writes, it goes into the thermos first. The program continues at once. The kernel takes it to the disk later.
 
 That’s fast, and it has a price you already know: what’s only in memory is lost in a power cut.`,
-        walk(
+        story(
           'Write=The program writes. The page in the cache is now dirty.|Continue=The program thinks it’s done and goes on.|Later=A few seconds later, the kernel writes the page to the disk.|Clean=Memory and disk are the same again.',
         ),
       ),
@@ -469,7 +451,7 @@ And if the power goes out after the second one? Or after the third? Then the map
         `You can now follow a file from its path to its last byte.
 
 If you’re ever asked in an interview what happens when you open a file: that’s the answer.`,
-        cards(
+        tiles(
           'Path=Leads from folder to folder to an **inode**.|Inode=Knows everything about the file, except its **name**.|Blocks=Contain the data. They’re found through **addresses or extents**.|Page cache=Makes sure that you don’t have to do it all **twice**.',
         ),
       ),

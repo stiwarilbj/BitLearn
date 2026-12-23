@@ -1,27 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  loop,
-  machine,
-  page,
-  parts,
-  runs,
-  sim,
-  stack,
-  strip,
-  table,
-  walk,
-  waves,
-} from '../../read/model.ts'
+import { choose, compare, dial, formula, guess, labels, lanes, lesson, lines, links, loop, machine, page, runs, sim, stack, story, strip, table, tiles, walk, waves } from '../../read/model.ts'
 
 export const processor = [
   lesson(
@@ -38,7 +16,7 @@ That’s a processor. It repeats this circle from the moment you switch it on un
         `Inside, there are two teams. One moves numbers, the other gives orders.
 
 You’ll build both of them in this unit, with parts you know: registers, an [[ALU]], a few multiplexers.`,
-        parts(
+        labels(
           'row',
           'Control unit=The one that gives orders. It reads the instruction and sets the switches.|Datapath=The one that does the work. Numbers run through it: from a register to the ALU and back.',
         ),
@@ -50,7 +28,7 @@ You’ll build both of them in this unit, with parts you know: registers, an [[A
         `Let’s follow a single instruction, *ADD 5*. It’s in cell 1 of the memory.
 
 Each part does one small thing. Not one of them knows the whole story.`,
-        walk(
+        story(
           'PC=The program counter says 1. This number goes to the memory.|Fetch=Memory returns the byte 0100 0101. It’s kept in a register of its own.|Decode=01 means ADD. The switches are set.|Execute=The value from cell 5 and the accumulator meet in the ALU.|Finish=The sum goes into the accumulator, and the PC becomes 2.',
         ),
       ),
@@ -122,7 +100,7 @@ In hardware, it’s often easier to let everything calculate and pick the right 
         `What would happen if *write memory* were always on? Every LOAD would also overwrite a cell. The program would destroy its own data, and probably itself.
 
 This shows how important it is *not* to do something. In processors, a good part of all the care goes into making sure that nothing happens at the wrong time.`,
-        flip(
+        compare(
           'As it should be=LOAD 8 reads cell 8 and leaves it alone.',
           'With a stuck wire=LOAD 8 reads cell 8 and writes the old accumulator over it.',
           strip('250|9|0', [], '8|9|10'),
@@ -158,7 +136,7 @@ Memory with one door is like that. In each round, it’s needed twice: once for 
         `The memory just gets an address. It has no idea whether that’s for an instruction or a number.
 
 You know this part. It’s a multiplexer, and the control unit operates its select bit.`,
-        flip(
+        compare(
           'In the first half=The address comes from the **program counter**. What comes back is an instruction.',
           'In the second half=The address comes from the **instruction itself**. What comes back is a number.',
           links('PC|Operand', 'Memory', '0>0'),
@@ -172,7 +150,7 @@ You know this part. It’s a multiplexer, and the control unit operates its sele
         `With two separate memories, one for instructions and one for data, both could be done at the same time.
 
 Modern chips do both. Outside, there’s one large memory. Inside, right next to the core, there are two small ones.`,
-        cards(
+        tiles(
           'One memory=Simple and flexible. But instructions and data **get in each other’s way**.|Two memories=Twice the doors, so **no waiting**. But if one is full, the other can’t help out.',
         ),
       ),
@@ -266,7 +244,7 @@ For the accumulator, it’s the same. The value from memory is there, the sum fr
         `Here’s the whole datapath of our machine, from left to right.
 
 Two multiplexers, one adder, two registers. You could draw it on the back of an envelope.`,
-        parts(
+        labels(
           'row',
           'Address switch=PC or operand? It chooses who may talk to the memory.|Memory=Returns what’s in that cell.|Adder=Adds this to the accumulator, always, even if nobody needs it.|Result switch=Memory or adder? It chooses what’s kept.|Accumulator=Takes it in at the next tick, if it’s allowed to.',
         ),
@@ -315,7 +293,7 @@ A cell in memory needs both, too: the edge of the clock and *write enable*. That
         `A register that has the wrong value for a moment gets a new one at the next tick. In memory, a mistake stays.
 
 So a STORE is a serious matter. It’s the only one of our four commands that leaves a mark outside.`,
-        flip(
+        compare(
           'A wrong READ=The value isn’t used. Nobody will ever know.',
           'A wrong WRITE=The old value is **gone**. There’s no way back.',
         ),
@@ -459,7 +437,7 @@ From then on, it can calculate anything that any computer in the world can calcu
         `Step by step, from a switch to a machine that follows orders.
 
 So far, it runs straight ahead. But real programs are made of functions that call each other. How does it find its way back?`,
-        cards(
+        tiles(
           'Fetch=Get the instruction that the **PC** points to.|Decode=Turn its bits into **switches**.|Execute=Let the **ALU** calculate.|Writeback=Keep the result at the **next tick**.',
         ),
       ),

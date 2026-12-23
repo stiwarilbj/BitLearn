@@ -1,22 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  links,
-  page,
-  parts,
-  ruler,
-  runs,
-  sim,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, labels, lesson, lines, links, page, ruler, runs, sim, story, table, tiles, versus, walk } from '../../read/model.ts'
 
 const mark = (n: number) => 'F D E M W'.split(' ')[n]
 const lane = (from: number, n: number) =>
@@ -36,7 +19,7 @@ But the washer is free while the first load is in the dryer. So you put the next
         `A classic processor splits each instruction into five [[stages|stage]]. All of them are at work at the same time, each on a different instruction. That’s a [[pipeline]].
 
 Between the stages, there are registers. They hold what the next one needs, so that nobody gets mixed up.`,
-        parts(
+        labels(
           'row',
           'F=**Fetch**: get the instruction from memory.|D=**Decode**: work out what it wants, and read its registers.|E=**Execute**: calculate.|M=**Memory**: read or write a value, if needed.|W=**Writeback**: put the result into a register.',
         ),
@@ -48,7 +31,7 @@ Between the stages, there are registers. They hold what the next one needs, so t
         `Here are three instructions, first one after another and then overlapping.
 
 Each instruction still takes five cycles. What’s changed is how many are under way at the same time.`,
-        flip(
+        compare(
           'Without a pipeline=After 10 cycles, only **two** are finished.',
           'With a pipeline=After 7 cycles, **all three** are finished.',
           runs('First:F D E M W - - - - -|Second:- - - - - F D E M W', [], true),
@@ -171,7 +154,7 @@ In the end, it’s about where you put the registers. You move them a bit to the
         `Between two stages, there’s a register, and it takes a bit of time as well. Say half a nanosecond.
 
 At some point, the registers take up more time than the work. Then further cutting brings only heat.`,
-        walk(
+        story(
           '1 stage=10 ns of work + 0.5 = 10.5 ns per tick.|2 stages=5 + 0.5 = 5.5 ns.|5 stages=2 + 0.5 = 2.5 ns.|20 stages=0.5 + 0.5 = 1 ns. Half of it is just registers.',
         ),
       ),
@@ -223,7 +206,7 @@ If the fourth one waits for a cycle, all the ones behind it wait as well. It’s
         `You can wait, or you can build more.
 
 That’s why every modern processor has two small memories right next to the core: one for instructions and one for data.`,
-        flip(
+        compare(
           'Wait=A gap of one cycle for every LOAD. If a third of all instructions are LOADs, that’s 33% more time.',
           'Build=A second door costs space and power, but nobody waits any more.',
         ),
@@ -340,7 +323,7 @@ AND R7, R6, R4`,
         `In front of the ALU, there’s a multiplexer that chooses from three sources.
 
 And if two instructions in front both write R3? Then the one closest to it counts, since it’s the most recent.`,
-        parts(
+        labels(
           'stack',
           'From the register=The normal case. The value was written long ago.|From E, one ahead=The instruction right in front of me has just calculated it.|From M, two ahead=The one before that has it, but hasn’t put it away yet.',
         ),
@@ -458,7 +441,7 @@ ADD R6, R4, R5`,
         `Not everything. Go through a pair and ask: does one of them read or write something that the other one writes?
 
 With memory, it’s tricky. If two addresses are in registers, a compiler often can’t tell whether they’re the same. If in doubt, it leaves the order alone.`,
-        cards(
+        tiles(
           'a ← b + c, then d ← a × 2=**No.** The second needs the result of the first.|a ← b + c, then b ← 7=**No.** The first still needs the old b.|a ← b + c, then d ← e + f=**Yes.** They have nothing in common.|STORE to x, then LOAD from y=**Maybe.** Is it the same address?',
         ),
       ),
@@ -479,7 +462,7 @@ The processor sees only a small section, but it knows exactly what’s there rig
         `Three kinds of trouble, and three answers.
 
 But one kind is still missing, and it’s the worst: what if we don’t even know *which* instruction comes next?`,
-        cards(
+        tiles(
           'Two want the same part=Build it **twice**, or wait.|A value isn’t there yet=**Forward** it as soon as it exists.|A load is too slow=Put **something else** in the gap.',
         ),
       ),

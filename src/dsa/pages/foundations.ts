@@ -1,25 +1,6 @@
 import { fmt } from '../../llm/model.ts'
 import { net, row, squares, tall } from './boards.ts'
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  formula,
-  guess,
-  lesson,
-  lines,
-  loop,
-  machine,
-  page,
-  race,
-  sim,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, dial, formula, guess, lengths, lesson, lines, loop, machine, page, sim, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
 
 export const foundations = [
   lesson(
@@ -83,7 +64,7 @@ for n in nums:
         `You don’t have to think of new questions every time. These three uncover most surprises.
 
 Write the answers down where the interviewer can see them. They’re the [[contract]] your code has to keep.`,
-        cards(
+        tiles(
           'Can it be empty?=Then you need a result for “nothing”, and it has to be agreed on.|Can values repeat?=Then positions matter, and a plain set may forget something.|Is it sorted?=Then you may be able to skip most of the work.',
         ),
       ),
@@ -158,7 +139,7 @@ print("warmest:", best)`,
         `Before you say *done*, run your code in your head on these four. It takes a minute.
 
 If your solution survives all of them, it’ll probably survive the interviewer’s tests as well.`,
-        cards(
+        tiles(
           'Empty=Does it return what you agreed on, or does it crash at index 0?|One item=Do your loops run at all? Do they need to?|All equal=Do ties work? Is “larger” maybe “larger or equal”?|All negative=Did a zero sneak in as a start value?',
         ),
       ),
@@ -257,7 +238,7 @@ Both work. The difference shows when the book gets thicker. [[Big O]] describes 
         `Let’s give all three the same job, with a thousand items each.
 
 Notice that nobody mentioned a computer. A faster machine shortens every lane by the same factor, so the order stays the same.`,
-        race(
+        lengths(
           'Halve it:10|One pass:1000|All pairs:1000000',
           'steps',
           'Halving is done before you can look. The last one takes a thousand times as long as a single pass.',
@@ -381,7 +362,7 @@ His colleague has a good memory. She looks at a face and *knows*. A [[set]] is t
         `How much does good memory help? Let’s say there are a million names, and the one you want is somewhere in the middle.
 
 That’s the trade behind many good solutions. You spend some memory to never search again.`,
-        race(
+        lengths(
           'Walk through a list:500000|Ask a set:1',
           'comparisons',
           'And that’s for one question. If you ask for every guest, the difference is what decides.',

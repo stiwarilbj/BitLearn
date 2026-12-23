@@ -1,23 +1,6 @@
 import { bars, dot, fmt, heat, plane, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sort } from '../../play/model.ts'
-import {
-  arcs,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  machine,
-  map,
-  page,
-  parts,
-  race,
-  sim,
-  stack,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, compare, dial, formula, guess, labels, lengths, lines, machine, map, page, sim, stack, story, teach, versus } from '../../read/model.ts'
 
 export const vectors = [
   teach(
@@ -52,7 +35,7 @@ A real table has many thousands of rows, each with hundreds or thousands of numb
         `Nobody types these numbers in. The table starts out random, so at first *cat* is as close to *engine* as to anything else. Then training begins. Every wrong guess nudges the rows that were involved.
 
 Words that turn up in similar sentences get similar nudges, so their rows drift together. By the end, the table has absorbed a good deal about how words are used, although no one ever described a cat to it.`,
-        walk(
+        story(
           'Random start=*cat*, *kitten* and *engine* sit anywhere. The distances mean nothing.|After a little=*cat* and *kitten* both follow *the sleepy*, so both get nudged the same way.|After a lot=Thousands of shared sentences later, the two rows nearly match. *engine* went elsewhere.',
         ),
       ),
@@ -63,7 +46,7 @@ Words that turn up in similar sentences get similar nudges, so their rows drift 
         `Suppose someone reorders the whole list. *Cat* gets ID 900, *engine* gets ID 3, and each row of the table moves with its word.
 
 The model behaves exactly as before. Every lookup still finds the right numbers, and nothing downstream ever sees the ID. That's the clearest sign that an ID is only an address.`,
-        flip(
+        compare(
           'Before=cat is ID 0, and row 0 holds [1.0, 0.0].',
           'After=cat is ID 900, and row 900 holds [1.0, 0.0]. The network gets the same numbers.',
         ),
@@ -335,7 +318,7 @@ Switch the starting word and every distance is measured again from there. "Close
         `A search tool turns your question into a point and asks for the nearest stored points. With a thousand of them you can check every one.
 
 With a billion you can't, at least not while someone waits. Real systems group the points into neighborhoods first and only search the promising ones. Once in a while they miss the true nearest neighbor, and people accept that in return for the speed.`,
-        race(
+        lengths(
           'Check all:900|Check nearby groups:12',
           'ms',
           'An example with many millions of points. The quick search may miss one match in a hundred.',
@@ -410,7 +393,7 @@ Passing a vector through a learned matrix is called a [[projection]]. When you s
           'One token’s vector|Matrix 1: what I look for|Matrix 2: what I offer|Matrix 3: what I hand over',
           0,
         ),
-        parts(
+        labels(
           'row',
           'Query=What this word is looking for.|Key=What this word has to offer, so others can find it.|Value=What it hands over when somebody picks it.',
         ),
@@ -490,7 +473,7 @@ The vector after the layers is called the [[hidden state]], or a contextual embe
 
 That sounds like a serious flaw, but the later positions can still sort things out. By the time the model reaches *river*, it can look back at *bank* and combine the two there. The meaning is kept, just further along.`,
         arcs('the|bank|of|the|river', 4, [1]),
-        flip(
+        compare(
           'The bank of the river=At *bank*, nothing has mentioned water yet. The point stays in the middle, and *river* sorts it out later.',
           'The river bank=*river* has already gone by, so *bank* itself moves toward the water.',
           arcs('The|bank|of|the|river', 4, [1]),

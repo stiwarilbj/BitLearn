@@ -12,28 +12,7 @@ import {
   tune,
 } from '../model.ts'
 import { match, place, rank, sort, spot } from '../../play/model.ts'
-import {
-  box,
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lines,
-  live,
-  machine,
-  map,
-  page,
-  race,
-  sim,
-  steps,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { box, choose, compare, dial, formula, guess, lanes, lengths, lines, live, machine, map, page, sim, steps, story, talk, teach, tiles, versus } from '../../read/model.ts'
 
 const drinks = 'tea|juice|water|soda'
 const menu = [0.5, 0.3, 0.15, 0.05]
@@ -97,7 +76,7 @@ That's one large matrix multiplication per token. In small models with a big voc
         `Since the output table can read any vector of the right width, you can point it at a vector from the *middle* of the model. It tells you which word the model would choose if it had to stop there.
 
 Early on, the guesses are vague or silly. They get sharper from layer to layer, and you can watch the answer take shape. Researchers call this trick the logit lens.`,
-        walk(
+        story(
           'Layer 2=*The capital of France is* … the, a, not|Layer 12=… a, located, city|Layer 20=… city, Paris, London|Layer 32=… Paris',
         ),
       ),
@@ -303,7 +282,7 @@ So one good answer doesn't prove that a prompt works, and one bad answer doesn't
         `A reply of 300 tokens takes 300 darts. Each one slightly changes what comes next, because the chosen word joins the text and the shares are worked out again.
 
 That's why two replies often start the same and then drift apart completely. All it takes is one dart that landed on the other side of a line. From there on, they are different texts.`,
-        walk(
+        story(
           'Word 1=Both replies start with *The*.|Word 2=Still the same: *best*.|Word 3=One dart lands on *way*, the other on *time*.|Word 40=One explains a method, and the other talks about spring.',
         ),
       ),
@@ -357,7 +336,7 @@ Lower k and see the survivors grow. Note that dropping *soda* does not hand its 
         `A k of 1 is just greedy decoding under another name. A k of 50,000 does nothing at all. Between them, 40 or 50 has been a popular middle for years, mostly because it worked well enough and nobody complained.
 
 The filter is rarely the thing you notice in good output. You notice it when it's missing.`,
-        race(
+        lengths(
           'k = 1:1|k = 40:40|No filter:50000',
           'candidates',
           'What each setting leaves in the running.',
@@ -431,7 +410,7 @@ A fixed top-k would treat both the same way. This is why top-p has become a comm
         `One detail trips people up. The word that takes you *past* the target is included. With shares of 50, 30, 15 and 5 and a target of 90%, two words give you only 80%, so *water* comes in as well, for a total of 95%.
 
 You usually set top-p together with temperature. Changing both at once makes it hard to tell which one did what, so adjust one at a time.`,
-        walk(
+        story(
           "Start with tea=50% covered. That's not 90 yet, so go on.|Add juice=80%. Still short.|Add water=95%. The line has been crossed, and water stays in.|Drop soda=Everything after the crossing is out. The three survivors are scaled up to 100%.",
         ),
       ),
@@ -512,7 +491,7 @@ People don't write that way. We keep choosing words that are a little less expec
         `There's one more trap. Every extra word multiplies the chance by something below 1, so longer sentences always score lower. Left alone, a search will favor the shortest answer it can get away with.
 
 The usual cure is to divide by the length, more or less, and compare the *average* per word. It's a patch, and it needs tuning. That's another reason beam search stays close to tasks like translation.`,
-        flip(
+        compare(
           'Raw score="Yes." has a chance of 20%. A careful two-line answer has 0.001%. The short one wins.',
           'Per word="Yes." averages 20% a word. The careful answer averages 62%. Now it wins.',
         ),
@@ -567,7 +546,7 @@ If you build on a model, check *why* it stopped. Most services report a reason. 
 
 Two habits help. Leave more room than you think you need, and check that the output is complete before you use it. The model can't warn you. From its side, it was simply never asked for the next token.`,
         box('> Give me the list as JSON.|["tea", "juice", "wat|# Stopped at the token limit'),
-        flip(
+        compare(
           'Limit too low=`{"items": ["tea", "milk", "br` and then nothing. No program can read this.',
           'Enough room=`{"items": ["tea", "milk", "bread"]}` followed by the end token.',
         ),
@@ -577,7 +556,7 @@ Two habits help. Leave more room than you think you need, and check that the out
         `Services usually return a short label with each reply. It takes one line of code to check, and it saves hours of puzzling over answers that end in the middle of a
 
 Treat *length* as an error unless you expected it. Treat *stop* as normal. If you set your own stop sequence, pick something that can't turn up inside a good answer.`,
-        cards(
+        tiles(
           'Reason: stop=The model finished, or it met your stop sequence. All good.|Reason: length=The limit cut it off. Raise the limit, or ask for something shorter.',
         ),
       ),

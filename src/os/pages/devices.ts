@@ -1,24 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  machine,
-  page,
-  parts,
-  race,
-  runs,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, code, compare, dial, guess, labels, lanes, lengths, lesson, lines, links, machine, page, runs, story, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const devices = [
   lesson(
@@ -40,7 +21,7 @@ Of course not. Programs say *print this*, and somewhere there’s a translator w
         `A request to read a file passes through several offices on its way down. Tap each one.
 
 Each layer only knows its neighbors. If you replace your disk with a different model, only the lowest one changes.`,
-        parts(
+        labels(
           'stack',
           'File system=“Bytes 0 to 4,095 of notes.txt. That’s block 812.”|Block layer=“Somebody else wants block 813. I’ll put the two together.”|Driver=“For this model, that’s command 0x02, with these numbers.”|Controller=“Got it.” The little computer in the disk gets to work.',
         ),
@@ -112,7 +93,7 @@ At a certain rate, the processor would do nothing but answer the phone.`,
         `Network cards do something clever. As long as it’s quiet, they call. When the first packet arrives, the kernel switches off the calls and starts asking.
 
 In Linux, it’s called NAPI. You could also call it common sense: if the phone never stops ringing, stay next to it.`,
-        walk(
+        story(
           'Quiet=No packets. The card would call if something came.|First packet=It calls. The kernel comes and switches the bell off.|Storm=The kernel keeps looking by itself and takes whatever’s there.|Quiet again=Nothing for a while. The kernel turns the bell back on.',
         ),
       ),
@@ -121,7 +102,7 @@ In Linux, it’s called NAPI. You could also call it common sense: if the phone 
         `The newest disks answer within a few microseconds. That’s about as long as falling asleep and waking up.
 
 So for such devices, it can be worth it to simply keep looking, with a whole core that does nothing else. It seems wasteful. But if somebody pays for ten million requests per second, it’s the cheaper solution.`,
-        race(
+        lengths(
           'Fast SSD:10|Sleep and wake:5|Old hard disk:8000',
           'μs',
           'With the old disk, nobody notices the trip. With the fast one, it’s half of the time.',
@@ -146,7 +127,7 @@ So for such devices, it can be worth it to simply keep looking, with a whole cor
         `Imagine your mail carrier rang the bell for every single letter. Twenty letters, twenty walks to the door.
 
 So they put everything in the mailbox and ring once. A busy device does the same: it waits a moment, collects, and calls once for all. That’s [[interrupt moderation]].`,
-        flip(
+        compare(
           'A call for each=An interruption for every letter. You get nothing else done.',
           'One for all=One interruption. The first letter had to wait a little.',
           runs('Bell:! ! ! ! ! ! ! !'),
@@ -209,7 +190,7 @@ It’s the same card and the same driver, only with a different number. Whoever 
         `A truck brings a thousand boxes. Should the boss carry each one from the truck to the shelf? They could. But then they’d have no time for anything else.
 
 It’s better to say: *shelf 7, and tell me when you’re done*. With [[DMA]], the processor does exactly that. The device carries its data to memory on its own.`,
-        flip(
+        compare(
           'Without DMA=The processor fetches every piece from the device and puts it in memory.',
           'With DMA=The processor gives one order. The device delivers directly into memory.',
           lanes('Device|CPU|Memory', '0>1 Piece|1>2 Piece|0>1 Piece|1>2 Piece'),
@@ -233,7 +214,7 @@ And we haven’t done anything with the data yet. It would only have been carrie
         `As long as the device is writing, nobody else may touch the memory. Otherwise you’ll read half of the old and half of the new.
 
 It’s the same agreement as with shared memory: hand it over, and don’t look until you’re told.`,
-        walk(
+        story(
           'Prepare=The driver chooses a buffer and makes sure that it stays where it is.|Hand over=It tells the device the address. From now on, hands off!|Transfer=The device writes. The processor does something else.|Take back=The device reports. Now the buffer belongs to the driver again.',
         ),
       ),
@@ -288,7 +269,7 @@ Up to 8, the speed doubles again and again, and you didn’t have to buy anythin
         `If you send 16 requests to a disk with 8 lanes, the speed stays the same. But now each one waits before it’s even started.
 
 This applies to every line in the world: once all the counters are busy, more people only mean more waiting.`,
-        flip(
+        compare(
           'Up to the limit=More at once means more per second. The single request doesn’t notice anything.',
           'Past the limit=Nothing more per second. Each single request takes longer.',
           lines('Per second:1 2 4 8 8 8', 'Depth', 'Speed'),
@@ -328,7 +309,7 @@ That’s why structures on disks are built *flat*. Fewer steps in a row are wort
         `One person draws water, and the other carries it to the garden. With only one bucket, one of them is always standing around.
 
 With two buckets, one is being filled while the other is on its way. Then they swap. This is [[double buffering]].`,
-        flip(
+        compare(
           'One bucket=Fill, carry, fill, carry. Somebody’s always waiting.',
           'Two buckets=One fills while the other carries. Nobody waits.',
           runs('Fill:1 - 2 - 3 -|Carry:- 1 - 2 - 3'),
@@ -464,7 +445,7 @@ Devices ring at whoever’s home. The program that’s running at that moment is
         `A disk has 30 requests in progress. One of them is done. How does the [[driver]] know which one?
 
 The answers often come in a different order. The disk does what’s closest first.`,
-        walk(
+        story(
           'Label=When the driver sends a request, it gives it a number, such as 17.|Remember=In a table, it notes: 17 belongs to program A, and the data goes to this buffer.|Report=The disk says: “17 is done.”|Look up=The driver finds A in the table and wakes it up.',
         ),
       ),
@@ -475,7 +456,7 @@ The answers often come in a different order. The disk does what’s closest firs
         `While the kernel handles an interrupt, others have to wait. So it does only what’s urgent and puts off everything else.
 
 It’s like in the emergency room: first stop the bleeding, then fill in the form.`,
-        flip(
+        compare(
           'Right away=Take note of what’s done, and tell the device that you’ve seen it. A few microseconds.',
           'In a moment=Check the data, pass it on, wake programs. It may be interrupted again.',
         ),
@@ -494,7 +475,7 @@ Usually, they add up to a few microseconds. On a busy system, the last one can t
         `You’ve followed a request through all the layers and back. Every device works this way, from the keyboard to the graphics card.
 
 Next, we’ll look inside the devices that store your data. There, it’s about arms, platters and electrons.`,
-        cards(
+        tiles(
           'Who speaks to the device?=The **driver**.|Who carries the data?=The device itself, with **DMA**.|How do you know it’s done?=An **interrupt**, or by asking.|How do you use it well?=Keep **enough requests** on their way.',
         ),
       ),

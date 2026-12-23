@@ -1,26 +1,6 @@
 import { bars, budget, curve, fan, probs, ribbon, softmax, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import {
-  arcs,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lines,
-  loop,
-  machine,
-  page,
-  parts,
-  race,
-  stack,
-  steps,
-  strip,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, choose, compare, dial, guess, labels, lengths, lines, loop, machine, page, stack, steps, story, strip, talk, teach, tiles, versus } from '../../read/model.ts'
 
 export const cases = [
   teach(
@@ -71,7 +51,7 @@ So there's no error message and no crash. You get a slow decline that people bla
         `When you suspect the input, print these three, in this order. The first shows what you *think* you're sending. The second shows what is really sent. The third shows how it gets cut.
 
 In nine cases out of ten, one look is enough. The surprise usually sits right at the beginning or right at the end.`,
-        walk(
+        story(
           'Your message=What the user typed. It looks fine, as it nearly always does.|The full text=With all headers and markers. Look for doubles and gaps.|The IDs=Count them and compare with your saved example.',
         ),
       ),
@@ -125,7 +105,7 @@ In this example they match up to layer 1, and at layer 2 they don't. The later l
 
 This holds well beyond language models. In any chain of steps, look for the earliest one that went wrong. Fix it, then check whether the others recover by themselves.`,
         stack('Layer 1: dry|Layer 2: burst pipe|Layer 3: wet|Layer 4: wet|Layer 5: very wet', 1),
-        race(
+        lengths(
           'Layer 2:4|Layer 5:31',
           'size of the difference',
           'Layer 5 looks far worse, but layer 2 came first. Fix layer 2 and see what is left of the rest.',
@@ -136,7 +116,7 @@ This holds well beyond language models. In any chain of steps, look for the earl
         `A thousand tokens and forty layers are hard to stare at. Shrink the problem until it's tiny. Three tokens, two layers, and the leak still shows? Good, keep those and throw away the rest.
 
 A small case runs in an instant, fits on the screen, and leaves very few places to hide. Most of the work of debugging is getting there.`,
-        walk(
+        story(
           'Start=1,000 tokens, 40 layers. Something leaks.|Halve the text=500 tokens. Still leaks.|Keep going=3 tokens. Still leaks.|Halve the layers=Only layer 2 is left, and it leaks by itself. Now read its code.',
         ),
       ),
@@ -147,7 +127,7 @@ A small case runs in an instant, fits on the screen, and leaves very few places 
         `This way of thinking is useful far beyond one bug. You rarely know what a layer *should* output, but you often know something that must be true about it.
 
 Shares add up to 1. A softmax ignores a constant shift. Running texts together in a batch gives the same results as running them alone. Each of these is a free test, and you can run it on any input you like.`,
-        cards(
+        tiles(
           'Shares=Every row of attention adds up to 1.|Order=Changing a later word leaves earlier ones alone.|Batching=Alone or in a crowd, a text gives the same result.|Cache=With or without saved notes, the next token is the same.',
         ),
       ),
@@ -282,7 +262,7 @@ A gentler method swaps in the part's output from another prompt, and leaves ever
           'Remove it: Simple; Can break other things',
           'Swap it: Gentler; Shows what the part carries',
         ),
-        walk(
+        story(
           'Prompt A=*The Colosseum is in the country of…* and the model says *Italy*.|Prompt B=*The Louvre is in the country of…* and it says *France*.|Swap one part=Run prompt A, but give this one head its output from prompt B.|Look=If the answer turns into *France*, this head carried the country.',
         ),
       ),
@@ -291,7 +271,7 @@ A gentler method swaps in the part's output from another prompt, and leaves ever
         `Every morning the rooster crows and then the sun comes up. The timing is perfect. Nobody believes that the rooster does it, because on the days when the rooster is ill, the sun still shows up.
 
 That's the test in one sentence: take away the suspect and see whether the effect stays. Without it, a pattern is only a pattern.`,
-        flip(
+        compare(
           'Looking=The head pays attention to the city whenever a country is named. Suspicious.',
           'Testing=Without the head, the country is still right 9 times out of 10. It was the rooster.',
         ),
@@ -356,7 +336,7 @@ Put the date in the first line and nothing after it can ever be reused, because 
           'Easy to reuse: Rules; Documents; Date and question',
           'Never reused: Date; Rules; Documents and question',
         ),
-        flip(
+        compare(
           'Date first=*Today is May 3.* Then 2,000 tokens of instructions. Tomorrow nothing can be reused.',
           'Date last=2,000 tokens of instructions, then *Today is May 3.* Tomorrow all 2,000 can be reused.',
           strip('date|rules|rules|rules|question', [0, 1, 2, 3, 4]),
@@ -368,7 +348,7 @@ Put the date in the first line and nothing after it can ever be reused, because 
         `The same text isn't enough. The notes were made by a certain model, with certain weights and a certain adapter. Change any of them and the notes are wrong, even though not one letter of the prompt has changed.
 
 So the label on a saved cache should list everything that went into making it. When a cache returns something odd, the usual cause is a detail that nobody wrote on the label.`,
-        parts(
+        labels(
           'grid',
           "Exact token IDs=The text itself, after it has been cut up.|Model version=New weights make new notes.|Adapter=The sticky notes from fine-tuning count too.|Precision=Notes from a rounded model don't fit the full one.",
         ),
@@ -507,7 +487,7 @@ So judge the answer by its support and not its tone. Where does it come from? Ca
         talk(
           'Model: The bridge was opened in 1874.|You: Which source says so?|Model: I don’t have one for that date.',
         ),
-        cards(
+        tiles(
           "A smooth, certain sentence=It tells you that the model writes well. Nothing more.|A link to a page=A good sign, once you've opened it and read it.|The same answer five times=It is stable. It may be a stable mistake.",
         ),
       ),
@@ -528,7 +508,7 @@ If the right word is far down the list, no way of picking will bring it to the t
         `Before you change anything, find out which kind of wrong it is. Ask the same question ten times. If you get ten different answers, the model is guessing. If you get the same wrong answer ten times, it has learned something false or misread something in the prompt.
 
 The first calls for evidence. The second calls for a look at the prompt, and then for evidence that speaks directly against the mistake.`,
-        flip(
+        compare(
           "Ten different answers=It doesn't know. Give it a source.",
           'One wrong answer, ten times=It "knows" something false. Find out where that comes from.',
           bars('1912|1908|1921|1915', [3, 3, 2, 2], 'Ten tries'),
@@ -586,7 +566,7 @@ One change, one measurement, one note about what happened. It feels slow, and it
         `Before you run an experiment, say out loud what you think will happen. *If the search is to blame, pasting the passage by hand will fix it.* Then run it.
 
 It sounds like a formality, and it protects you from a very human habit. Whatever the result is, we're good at explaining afterward why it makes sense. A prediction on paper doesn't let you.`,
-        walk(
+        story(
           "Guess=The search misses the page.|Predict=Then pasting the page by hand will give the right answer.|Test=Paste it and ask again. The answer is still wrong.|Learn=So the search wasn't the problem, or not the only one. Move on down the chain.",
         ),
       ),

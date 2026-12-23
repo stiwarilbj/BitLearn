@@ -1,24 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  chips,
-  choose,
-  cloud,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  ruler,
-  sim,
-  steps,
-  walk,
-} from '../../read/model.ts'
+import { balance, chips, choose, cloud, compare, dial, formula, guess, lengths, lesson, lines, loop, page, ruler, sim, steps, story, tiles } from '../../read/model.ts'
 
 export const clusters = [
   lesson(
@@ -28,7 +9,7 @@ export const clusters = [
         `By color and shape, it’s an apple. By what you cook with it, it belongs with the potatoes. A child learning colors and a cook will give you different answers, and neither is confused.
 
 Before a program can group anything, you have to settle what *similar* means. That choice shapes everything that follows.`,
-        flip(
+        compare(
           'By looks=Tomato and apple: red, round, shiny.',
           'By use=Tomato and potato: both go into the soup.',
           chips('Tomato|Apple|Potato', [0, 1]),
@@ -65,7 +46,7 @@ Set the limit small, and everyone is alone. Set it large, and everybody is one b
         `How far is *red* from *Oslo*? For words there’s no natural distance. You could count how many answers two people have in common. Or you could turn every word into a list of numbers that captures its meaning.
 
 That second idea became one of the most useful tricks in the field. It’s what search engines and language models are built on.`,
-        cards(
+        tiles(
           'Two shopping baskets=Count what’s in both, and divide by everything that’s in either.|Two words=Turn each into a vector, and compare the directions.|Two strings of DNA=Count how many letters you’d have to change.',
         ),
       ),
@@ -108,7 +89,7 @@ It doesn’t matter how *much* closer one center is. A tiny bit is enough.`,
         `Two people sit next to each other, right at the border. One goes left and the other goes right. According to the program, they now belong to different groups, although they share a towel.
 
 So don’t take the border too seriously. A point deep inside its cluster is a clear case. One near the edge could just as well be next door.`,
-        flip(
+        compare(
           'What you get=Person 49 is in group A, person 51 in group B.',
           'What’s going on=Both are about 30 meters from both trucks. They’re neither.',
           bars('Person 49|Person 51', [100, 0], 'Belongs to group A', '%', 100),
@@ -146,7 +127,7 @@ Tap the map to add points where no star is near, and see who gets them. A group 
         `The driver looks at where the customers come from. Most walk over from the right. So tomorrow the truck parks a bit further to the right, in the middle of the people who came.
 
 That’s the second half of [[k-means]]. Each center moves to the average of its members. The new spot is called the [[centroid]].`,
-        flip(
+        compare(
           'Morning=The truck is at 20. Its customers come from 25, 30 and 35.',
           'Next day=It parks at 30, right in the middle of them.',
           ruler('20:Truck|25:a|30:b|35:c', 'm'),
@@ -193,7 +174,7 @@ If that happens, look at the point first. Perhaps it’s a mistake in the data. 
         `Remember the best single guess under squared loss? It was the average. K-means is that same idea, once per group.
 
 So it’s fair to say that it stores a big dataset as a few averages. People really use it that way. To shrink an image, you can group its colors and keep only sixteen of them.`,
-        race(
+        lengths(
           'All colors:24|Sixteen colors:4',
           'MB',
           'A picture with 8 million pixels, at 24 bits for each and at 4 bits. The little color list needs almost no space.',
@@ -252,7 +233,7 @@ The program always finds what you asked for. Whether there was anything to find 
         `Real groups are stubborn. Leave out a tenth of the rows, change the start, run it again, and they’re still there. Accidental ones fall apart and form differently every time.
 
 And don’t look at the *numbers* of the groups. What’s called cluster 1 today can be called cluster 3 tomorrow, with the same people in it.`,
-        walk(
+        story(
           'Run 1=Group 1 is the night shoppers, group 2 the gift buyers.|Run 2=Now group 2 is the night shoppers. Same people, other number.|Leave out 10%=The night shoppers are still there, 94% of them the same.|Another seed=And again. This one you can believe.',
         ),
       ),
@@ -339,7 +320,7 @@ If you’re after fraud or broken sensors, those loners are what you want. A met
         `Hold a mug in front of a lamp. From the side, the shadow has a handle. Turn it a little, and the handle is gone, so the shadow could belong to a glass.
 
 The mug hasn’t changed. You just lost one [[dimension]], and with it some of the difference between a mug and a glass. In data, such a shadow is called a [[projection]].`,
-        flip(
+        compare(
           'The data=Two groups, one high and one low. Nobody would mix them up.',
           'Its shadow on the floor=Keep only the left-to-right part, and the two groups fall together.',
           cloud('2 8 a|3 7.4 a|4 8.4 a|2.4 2 b|3.4 2.8 b|4.4 1.8 b', [], 'x', 'y'),
@@ -441,7 +422,7 @@ Often the first few hold nearly everything. Then you keep those, drop the rest, 
         `PCA looks for spread and knows nothing about your question. Suppose you want to tell two kinds of apples apart, and they differ only in a small detail that hardly varies.
 
 PCA may throw that detail out as unimportant and keep the size, which varies a lot and tells you nothing.`,
-        flip(
+        compare(
           'What PCA keeps=The long direction. Both kinds look the same along it.',
           'What you needed=The short direction. There, the two kinds separate cleanly.',
           cloud(
@@ -509,7 +490,7 @@ That’s worth remembering whenever you hear the word *typical*. Typical salary,
         `Groups are only interesting if you’d *do* something different for each of them. Try writing down one action per group. If you can’t, you’ve made a pretty picture.
 
 It’s also a good moment to check who ended up where. A group that turns out to be “everyone over 60” may be useful, and may also be something you aren’t allowed to act on.`,
-        cards(
+        tiles(
           'Buys only at night=Send the newsletter at 9 p.m. and see whether it works.|Has returned half of everything=Ask why. Perhaps the size chart is wrong.|“Cluster 4”=If nobody can name it, nobody will use it.',
         ),
       ),

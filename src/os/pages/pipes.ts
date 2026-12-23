@@ -1,24 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  loop,
-  machine,
-  page,
-  parts,
-  runs,
-  steps,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, labels, lanes, lesson, lines, links, loop, machine, page, runs, steps, story, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const pipes = [
   lesson(
@@ -35,7 +16,7 @@ If a program opens a file, the kernel gives it such a number: a [[file descripto
         `Every program starts with three open numbers. It never had to ask for them. They come from whoever started the program.
 
 It’s a tiny agreement from the 1970s, and thousands of tools can be connected with it to this day.`,
-        parts(
+        labels(
           'row',
           '0=Standard input. Usually the keyboard.|1=Standard output. Usually the screen.|2=Standard error. Also the screen, but separate, so that errors don’t get lost among the results.',
         ),
@@ -86,7 +67,7 @@ Or each of you has a copy of your own, with a bookmark of your own. Both are pos
         `A file contains the alphabet. You read 10 letters through number 3 and then 10 through number 4.
 
 Both can be what you want. You only have to know which one you have.`,
-        flip(
+        compare(
           'Number 4 is a duplicate=First A to J, then **K to T**. The bookmark is shared.',
           'Number 4 was opened separately=First A to J, then **A to J** again. Two bookmarks.',
           links('3|4', 'Position 20', '0>0|1>0'),
@@ -139,7 +120,7 @@ A [[pipe]] is such a tube between two processes. It has one end for writing and 
 
 Three small programs, each good at one thing. Together, they do something that none of them could do alone.`,
         code('$ cat names.txt | sort | uniq', [0], 'Three programs, two pipes'),
-        parts(
+        labels(
           'row',
           'cat=Reads the file and writes it into the first pipe.|sort=Reads from the first, sorts, and writes into the second.|uniq=Reads from the second and removes repeated lines.',
         ),
@@ -151,7 +132,7 @@ Three small programs, each good at one thing. Together, they do something that n
         `The tube is empty. Should you wait or go home? It depends on whether there’s still someone on the other side.
 
 The second case is called [[end of file]]. The program gets zero bytes as an answer and knows: that was it.`,
-        flip(
+        compare(
           'Somebody’s still there=You wait. The kernel puts you to sleep until something arrives.',
           'Everyone has left=Nothing will ever come. The kernel tells you, and you can finish your work.',
         ),
@@ -192,7 +173,7 @@ A [[pipe]] is a sink with a built-in tap. If it’s full, the kernel puts the wr
         `On Linux, a pipe holds 64 KB. The writer produces 20 MB per second, and the reader manages 12.
 
 This is called [[backpressure]]. The two programs don’t know about each other, and still they adapt.`,
-        walk(
+        story(
           'At first=The pipe is empty. The writer goes at full speed.|Filling up=8 MB more per second go in than come out. After 8 ms, the pipe is full.|Full=The writer falls asleep and is woken whenever there’s room.|From now on=Both run at 12 MB per second. The slower one sets the pace.',
         ),
       ),
@@ -248,7 +229,7 @@ Afterward, it becomes *ls*. And *ls* writes to number 1, as it always has.`,
           [2, 5],
           'Change the wiring, then become ls',
         ),
-        walk(
+        story(
           'pipe=The kernel makes a tube and returns two numbers, one for each end.|fork=The child inherits both.|dup2=In the child, number 1 now leads into the tube.|exec=The child becomes ls. The wiring stays in place.',
         ),
       ),
@@ -299,7 +280,7 @@ But a whiteboard doesn’t say when you’re done writing. Your colleague may be
         `A camera delivers pictures of 8 MB, 60 of them per second. Another process is to display them.
 
 For small messages, it doesn’t matter. For video, it’s the difference between smooth and stuttering.`,
-        flip(
+        compare(
           'Through a pipe=Each picture is copied into the kernel and out again. That’s about 1 GB per second, just for copying.',
           'With shared memory=The camera writes the picture once. The display reads it right there. Nothing is copied.',
           lanes('Camera|Kernel|Display', '0>1 Picture|1>2 Picture'),
@@ -313,7 +294,7 @@ For small messages, it doesn’t matter. For video, it’s the difference betwee
         `The simplest agreement is a sign next to the picture: *ready*. The writer puts it up when everything’s there. The reader looks at the sign first.
 
 It works only if the order is kept, and that’s less obvious than it sounds.`,
-        walk(
+        story(
           'Write=The camera writes the picture. The sign says: not ready.|Ready=Now the camera turns the sign over: ready.|Look=The display sees “ready”.|Read=Only now does it read the picture. It’s complete.',
         ),
       ),
@@ -349,7 +330,7 @@ A server with thousands of connections works the same way. It doesn’t wait at 
         `Ten thousand visitors are connected. At any moment, about twenty of them are actually sending something.
 
 That’s how web servers such as nginx work, and JavaScript as well.`,
-        flip(
+        compare(
           'One thread each=Ten thousand threads, and nearly all of them are asleep. Each needs a stack and a record.',
           'One loop=One thread goes around and only takes care of those with news.',
           waffle('Asleep:99|Working:1'),
@@ -382,7 +363,7 @@ So nothing in the loop may take long: no large calculation, no waiting for a slo
         `When you read from such a connection, there are three possible answers. Each asks for something different.
 
 If you mix up the last two, you hang up on people who were just thinking for a moment.`,
-        cards(
+        tiles(
           'Some bytes=Work with them, and ask again.|“Nothing right now”=Everything’s fine. Back to the **loop**.|Zero bytes=The other side has hung up. **Close** the connection.',
         ),
       ),
@@ -446,7 +427,7 @@ There’s also a mark, *close on exec*, which makes the kernel do it for you. Ma
         `Processes live behind walls. In this unit, you’ve seen all the ways through.
 
 Outside of the computer, it goes on: disks, networks, keyboards. They have their own speed and their own ideas.`,
-        cards(
+        tiles(
           'A stream of text=A **pipe**. Simple, orderly, with a built-in brake.|Large pictures, very fast=**Shared memory**, plus a sign that says when it’s ready.|Many partners at once=An **event loop** that asks who has news.',
         ),
       ),

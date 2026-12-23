@@ -1,29 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  chips,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  machine,
-  map,
-  note,
-  page,
-  parts,
-  sim,
-  steps,
-  strip,
-  talk,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, chips, choose, code, compare, dial, guess, labels, lanes, lesson, lines, machine, map, note, page, sim, steps, strip, talk, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -50,7 +26,7 @@ You have one observation, silence, and at least three stories that explain it.`,
         `On one computer, a function call either returns or crashes, and you notice both. In a [[distributed system]], the thing you’re calling lives somewhere else. All you have is messages, and messages can vanish in both directions.
 
 Follow the two cases below. The caller sees exactly the same thing in both, which is nothing.`,
-        flip(
+        compare(
           'Request lost=The hotel never heard of you. No room is booked.',
           'Reply lost=The room is booked. You just don’t know it.',
           lanes('You|Hotel', '0>1x Book a room|0 Still waiting'),
@@ -209,7 +185,7 @@ So people look at a high [[percentile]]. If 99 of 100 replies arrive within 80 m
         `A user waits for a page. The page calls a shop service, which calls a stock service. If the user gives up after two seconds, there’s no point in the stock service working for ten.
 
 So pass on the time that’s *left*. Each service gets a smaller budget than the one that called it. And when the budget is gone, everybody can stop.`,
-        parts(
+        labels(
           'nest',
           'User=Waits 2,000 ms and then closes the tab.|Page=Has 1,800 ms left when it calls the shop.|Shop=Has 1,500 ms left when it asks for the stock.|Stock=Has 1,200 ms. After that, nobody is listening anymore.',
         ),
@@ -256,7 +232,7 @@ Look at what a few tries do for a connection that loses one request in ten.`,
         `How often is a request carried out? There are only a few options, and each has a price.
 
 The middle one is what you get when you simply repeat until it works. It’s common, and it means that the receiver has to be ready for duplicates.`,
-        cards(
+        tiles(
           'At most once=Send it and forget it. It may be lost, but it’s never doubled.|At least once=Repeat until there’s an answer. Never lost, sometimes doubled.|Exactly once=Repeat, and let the receiver ignore what it already has.',
         ),
       ),
@@ -325,7 +301,7 @@ Whenever you can, send the result and not the step.`,
         `Often you can rewrite an operation so that it becomes safe. Instead of *add 1 to likes*, store *Ana likes this*. Then count the names.
 
 The number is the same, and pressing twice does no harm. You’ve moved from counting *events* to remembering *facts*.`,
-        flip(
+        compare(
           'Counting=Ana’s click arrives twice, so the counter says 2.',
           'Remembering=Ana’s click arrives twice, and there’s still one Ana in the list.',
           strip('0|1|2', [2], 'start|click|again'),
@@ -391,7 +367,7 @@ The second visitor gets the *same receipt* as the first. From the outside, it lo
         `Suppose the server books the room and *then* writes down the ID. If it crashes in between, the room is booked and nobody remembers. The next try will book a second one.
 
 The two writes have to be [[atomic]]. Either both are there after a crash, or neither is.`,
-        flip(
+        compare(
           'Two steps=Booked, then a crash. The ID was never saved, so a retry books again.',
           'One step=Booking and ID are saved together. A crash can’t get between them.',
           strip('Book|CRASH|Save ID', [1]),
@@ -506,7 +482,7 @@ Each piece fixes a problem that the one before it creates.`,
         `An ID in the server’s memory works until the server restarts. Then the table is empty, and an old request looks brand new.
 
 So it belongs in the database, and the database itself should refuse a second row with the same ID. That way, two copies of the server can’t both say yes.`,
-        flip(
+        compare(
           'In memory=After a restart, request 7f3 is unknown again. It’s carried out twice.',
           'In the database=After a restart, 7f3 is still there. The saved result is returned.',
           strip('7f3|RESTART|-', [2]),

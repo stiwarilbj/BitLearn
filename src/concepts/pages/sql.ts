@@ -1,23 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  note,
-  page,
-  runs,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, lesson, links, note, page, runs, sim, stack, steps, strip, table, tiles, versus, walk } from '../../read/model.ts'
 
 export const sql = [
   lesson(
@@ -34,7 +16,7 @@ In a database, this blank is called [[NULL]]. It’s not a value. It’s a sign 
         `What happens when you calculate with something that nobody knows?
 
 There’s one thing that surprises nearly everyone: NULL doesn’t even equal NULL. Two unknown numbers aren’t the same just because both are unknown.`,
-        cards(
+        tiles(
           'NULL + 1=**NULL.** Unknown plus one is still unknown.|Is NULL equal to NULL?=The answer is **NULL**, and not *true*.|NULL OR true=**true.** It doesn’t matter what’s behind the first one.|x IS NULL=**true or false.** This is how you ask properly.',
         ),
       ),
@@ -165,7 +147,7 @@ It's in the joined table twice, so its $50 are counted twice as well. The query 
         `Turn each list into *one row per order* before you put them together.
 
 The rule of thumb: *before you join, ask how many rows there’ll be for each order.* If it’s more than one, be careful with sums.`,
-        flip(
+        compare(
           'Join first=2 lines × 3 payments = 6 rows. **Every sum is wrong.**',
           'Add up first=1 row with lines, 1 row with payments. **1 row, all correct.**',
           table('Line,Payment/A,first/A,second/A,third/B,first/B,second/B,third'),
@@ -264,7 +246,7 @@ Write it once without looking. Then change it: only customers from this year. Do
         `If a fact’s stored many times, three things can happen. They even have names.
 
 You don’t have to know the names. But you should be able to come up with an example for each.`,
-        cards(
+        tiles(
           'Changing=You forget one place, and now there are **two truths**.|Adding=A new customer without an invoice? There’s **no place** for them.|Deleting=You delete the last invoice, and **the customer’s gone, too**.',
         ),
       ),
@@ -312,7 +294,7 @@ An [[index]] on two columns works exactly like that. It’s one single sorted li
         `Here are the same four entries, sorted in two ways. You’re looking for all of Moore’s.
 
 A rule of thumb: columns that you check with *=* come first. The one with a range, such as a date, comes last.`,
-        flip(
+        compare(
           'Name, then year=Moore 2024 and Moore 2025 are **next to each other**.',
           'Year, then name=They’re **scattered**. You have to skip something in between.',
           strip('Mill 24|Mill 25|Moo 24|Moo 25', [2, 3]),
@@ -381,7 +363,7 @@ The share of rows that match is called [[selectivity]]. It’s the first thing t
         `Sometimes, there’s a matching index, and it’s of no use because of how the question’s asked.
 
 What these have in common: the index is sorted by the *stored* value, and you’re asking for something else.`,
-        cards(
+        tiles(
           'LOWER(name) should be ‘ann’=It’s sorted by *name*, not by *LOWER(name)*.|name ends in ‘son’=Without the **beginning**, the order’s no help.|phone (text) should be 5550199 (a number)=Text compared with a number. **Everything has to be converted.**',
         ),
       ),
@@ -464,7 +446,7 @@ So count the queries *per page*. Many frameworks can show that. If you see the s
         `Four short sentences to take with you into the interview, one for each trap.
 
 So far, everybody’s only been reading. Now several people write at once. Time for transactions.`,
-        cards(
+        tiles(
           'NULL=Unknown. Never **certainly equal**.|Left join=The condition goes in the **ON**.|Two lists on one order=They **multiply**. Add up first.|Index on (a, b)=Helps with a, and with a and b. **Not with b alone.**',
         ),
       ),

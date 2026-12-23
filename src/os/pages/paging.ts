@@ -1,25 +1,4 @@
-import {
-  balance,
-  choose,
-  cloud,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  page,
-  race,
-  runs,
-  shelf,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, cloud, compare, dial, guess, lanes, lengths, lesson, lines, page, runs, shelf, sim, stack, steps, story, strip, table, versus, walk } from '../../read/model.ts'
 
 export const paging = [
   lesson(
@@ -36,7 +15,7 @@ export const paging = [
         `Numbers like these are hard to picture. So let’s race them.
 
 A program can have a million minor faults and still be quick. A few thousand major ones, and you’ll be drumming your fingers on the table.`,
-        race(
+        lengths(
           'Memory access:0.1|Minor fault:0.5|Major, fast disk:100|Major, old disk:8000',
           'μs',
           'With an old hard disk, a single fault takes as long as eighty thousand memory accesses.',
@@ -68,7 +47,7 @@ The first time, the pages come from the disk. The second time, they’re still i
         `Where do pages go that don’t fit in memory anymore? If they come from a file, they can simply be dropped, since the file is still there.
 
 A computer without swap space isn’t faster. It just has fewer options when things get tight.`,
-        flip(
+        compare(
           'A page from a file=It’s thrown away. If it’s needed again, it’s read from the file.',
           'A page you’ve written=There’s no original. It has to be stored somewhere first: in the **swap** area on the disk.',
         ),
@@ -98,7 +77,7 @@ Programs are the same. What they’ve just used, they soon use again. And what�
         `A page has 4,096 bytes. If you need just one of them, the kernel brings the other 4,095 along.
 
 If programs jumped around at random, nothing in this course would work: no cache, no TLB, no paging.`,
-        flip(
+        compare(
           'With locality=The other bytes were a gift. The next hundred accesses are free.',
           'Without locality=The other bytes were ballast. The next access needs a different page.',
           strip('used|used|used|used'),
@@ -320,7 +299,7 @@ A page that was changed in memory is called a [[dirty page]]. Before its frame c
         `A program needs a page, and memory is full. What does the kernel have to do?
 
 So kernels like to choose clean pages as victims, if they have the choice.`,
-        flip(
+        compare(
           'The victim is clean=Drop the old one, read the new one. **One** trip to the disk.',
           'The victim is dirty=Write the old one, read the new one. **Two** trips, and the program waits for both.',
           lanes('Kernel|Disk', '0 Drop it|0>1 Read|1>0 New page'),
@@ -389,7 +368,7 @@ There's no gentle slope. Below the number of pages it needs, nearly every reques
         `In old systems, something almost comical happened. The programs all waited for the disk, so the processor was idle. The scheduler thought: *not enough to do!* And it started another program.
 
 Each step makes the next one worse. Only one thing helps: do less at the same time.`,
-        walk(
+        story(
           'Tight=Memory is full. Many programs wait for their pages.|Idle=The processor has nothing to do.|Mistake=The system starts one more program to keep it busy.|Worse=The new one needs pages, too. Now even more are waiting.',
         ),
       ),

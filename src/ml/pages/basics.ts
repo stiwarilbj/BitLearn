@@ -1,26 +1,4 @@
-import {
-  branch,
-  cards,
-  chips,
-  choose,
-  cloud,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  loop,
-  machine,
-  page,
-  parts,
-  ruler,
-  stack,
-  steps,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, choose, cloud, compare, dial, guess, labels, lesson, lines, loop, machine, page, ruler, stack, steps, story, table, tiles, versus, waffle } from '../../read/model.ts'
 
 export const basics = [
   lesson(
@@ -40,7 +18,7 @@ export const basics = [
         `A program can’t look at a leaf and get a feeling for it. It needs measurements. Say you measure the length and the width of every leaf you find. Now each leaf is a point on a page.
 
 That is the first trick of the whole field. Once things are points, “which kind is it?” turns into “where on the page is it?”`,
-        walk(
+        story(
           'Pick a leaf=It is 9 cm long and 3 cm wide.|Plot it=It goes to the spot 9 across and 3 up.|Add more=After forty leaves, oaks gather in one corner and willows in another.|Ask=A new leaf lands among the willows. So the program says *willow*.',
         ),
         cloud(
@@ -69,7 +47,7 @@ Bigger models are the same thing with more numbers. A model that recognizes face
         `Notice who did what. You chose the measurements and collected the leaves. The program found the line. Nobody told it that oaks are short and wide.
 
 That division has a downside. If you only collected leaves from one park, the program will quietly assume that the rest of the world looks like that park. It has no way of knowing what you left out.`,
-        parts(
+        labels(
           'row',
           'You=Choose what to measure, and gather the examples.|Program=Finds the numbers that fit those examples best.|New case=Gets measured in the same way and run through the rule.',
         ),
@@ -107,7 +85,7 @@ Data for machine learning has the same two parts. The clues are called [[feature
         `A table usually holds more than you need. Patient number, name of the nurse, color of the folder. They’re all columns, and a program will happily look for patterns in every one.
 
 It may even find some. If the folders happened to be red on Mondays, and Mondays happened to be busy, the program could decide that red causes flu. So picking the columns is part of the work.`,
-        cards(
+        tiles(
           'Blood pressure=A real clue. It changes with the illness.|Folder color=No clue at all. Any pattern in it is a coincidence.|Medicine prescribed=Careful! It was chosen *because* of the illness, so it gives the answer away.',
         ),
       ),
@@ -177,7 +155,7 @@ What’s left after that isn’t *proven*. It has simply survived so far, and th
         `In a textbook, points fall exactly on the line. In real life the cab hits a red light, someone rounds a number, a sensor drifts. This scatter is called [[noise]].
 
 So a real pattern is allowed to miss a little. What you want is a rule that is close everywhere, and whose misses look random. If it’s always too low on Mondays, you haven’t finished looking.`,
-        flip(
+        compare(
           'Exact rule=Every point is on the line. You mostly see this in math class.',
           'Real data=The points scatter around the line, some above and some below. The pattern is still there.',
           cloud('1 1.5 ride|3 3.5 ride|5 5.5 ride|7 7.5 ride', [[0, 0.5, 9, 9.5]], 'Distance', 'Time'),
@@ -305,7 +283,7 @@ With names, there’s no *little* or *lot*. *Dog* is just as wrong for a cat as 
         `A zip code is written in digits, but nobody would say that 90210 is *more* than 10001. A shoe size, on the other hand, really is an amount.
 
 There’s an easy test. Take the average of two values and see whether it means something. The average of two temperatures does. The average of two zip codes is somebody’s house in another state.`,
-        cards(
+        tiles(
           'Bus line 4 and bus line 8=The average is line 6. That goes somewhere else entirely. A category.|4 minutes and 8 minutes=The average is 6 minutes. Perfectly sensible. An amount.|Rated 2 stars and 4 stars=The average is 3 stars. It’s in between, and people treat it either way.',
         ),
       ),
@@ -314,7 +292,7 @@ There’s an easy test. Take the average of two values and see whether it means 
         `Some questions can be put either way. *How many days until this machine fails?* is regression. *Will it fail this week?* is classification, about the same machine.
 
 The second one is easier to learn and often all you need. If the only decision is whether to send a technician, nobody cares about day 41 versus day 43.`,
-        flip(
+        compare(
           'How many days?=Hard to learn. You may only need it if you plan spare parts months ahead.',
           'This week, yes or no?=Easier, and it matches the decision: send someone, or don’t.',
         ),
@@ -345,7 +323,7 @@ The second one is easier to learn and often all you need. If the only decision i
         `The program begins with random numbers, so its first guesses are silly. That’s fine. Each comparison with the right answer says which way to adjust, and by how much.
 
 It’s a slow and patient way to learn. Nothing is ever understood in one flash. The mistakes just keep getting smaller.`,
-        walk(
+        story(
           'Guess=The message says *You won a prize*. The model says 20% spam.|Compare=The answer on the back of the card is *spam*. Not good.|Adjust=The word *prize* gets a bit more weight.|Next=The next message with *prize* gets 35%. Better, and there are many cards to go.',
         ),
       ),
@@ -356,7 +334,7 @@ It’s a slow and patient way to learn. Nothing is ever understood in one flash.
         `Some come for free, because life supplies them. You predicted the bus would be late, and an hour later you know. Every sale, click and delivery makes its own label.
 
 Others have to be made by hand. And a few arrive after years, like whether a loan was paid back. The cheaper and faster the answers, the easier the project.`,
-        cards(
+        tiles(
           'Will the bus be late?=Free, and you know within the hour.|Is this mole harmless?=A specialist has to look, and perhaps two of them.|Will this loan be repaid?=Free, if you can wait ten years.',
         ),
       ),
@@ -413,7 +391,7 @@ The program sorts by whatever numbers you hand it. If you give it only sizes, it
         `A shop with a million customers can’t think about each of them. It *can* think about six groups. One buys at night, one only ever buys gifts, one returns half of what it orders.
 
 The groups are a starting point for a conversation. Someone still has to look at them and ask whether they make sense.`,
-        walk(
+        story(
           'Collect=A million rows of purchases, and no labels.|Group=The program finds six piles.|Look=Someone reads twenty customers from each pile.|Name=“These are the gift buyers.” The name comes from a person, not from the program.',
         ),
       ),
@@ -463,7 +441,7 @@ That’s the unit in two lines. It’ll tell you which half of the toolbox to op
         `Real requests rarely come with the words *regression* or *cluster* in them. They sound like “can you tell me which customers are unhappy?” The skill is in the translation.
 
 Often you’ll have to ask something back. *Unhappy* according to what? If nobody can say how you’d recognize the answer, there’s nothing to train on yet.`,
-        cards(
+        tiles(
           '“How long will this repair take?”=Past repairs have times, and time is an amount. Supervised regression.|“Is this photo upside down?”=Known answers, two names. Supervised classification.|“What kinds of visitors do we get?”=No answer key. Look for groups.',
         ),
       ),
@@ -474,7 +452,7 @@ Often you’ll have to ask something back. *Unhappy* according to what? If nobod
         `There’s a third question that people forget, and it’s about *when*. A table shows all columns next to each other, as if you had learned everything at once. In reality, some of them were filled in later.
 
 If a clue only shows up after the answer is known, you can’t use it, however well it works on paper. That mistake has a name, and the next unit is about it.`,
-        walk(
+        story(
           '7:55=You know the route, the weather and the day of the week.|8:00=You need the prediction. This is the moment that counts.|8:20=The road is suddenly blocked.|8:47=You arrive. Now the arrival time is known, and it’s no use anymore.',
         ),
       ),

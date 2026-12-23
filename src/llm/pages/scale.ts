@@ -1,28 +1,6 @@
 import { bars, budget, curve, fmt, heat, ribbon, swap, tune } from '../model.ts'
 import { fill, match, place, sketch, sort, spot } from '../../play/model.ts'
-import {
-  balance,
-  box,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  machine,
-  page,
-  parts,
-  race,
-  shelf,
-  sim,
-  steps,
-  strip,
-  teach,
-  venn,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, box, choose, compare, dial, formula, guess, labels, lengths, lines, machine, page, shelf, sim, steps, story, strip, teach, venn, versus, waffle } from '../../read/model.ts'
 
 export const scale = [
   teach(
@@ -77,7 +55,7 @@ Every filter has an opinion, though. A rule that keeps "well-written" text may q
         `A few years ago the recipe was simply to collect as much as possible. Since then, several teams have trained small models on carefully chosen text and beaten much larger ones.
 
 It makes sense if you think of a student. A hundred good textbooks will take you further than a million random web pages, and you'll be done sooner.`,
-        race(
+        lengths(
           'Chosen text:30|Everything:100',
           'days',
           'Example: how long two models train before they reach the same score.',
@@ -207,7 +185,7 @@ Some teams skip this for ordinary pretraining, because the occasional peek does 
           ],
           'Two staircases, one per text',
         ),
-        flip(
+        compare(
           'One text=A single staircase. Every word sees all the words before it.',
           "Two texts, one row=Two small staircases. The second text can't see the first.",
           heat(
@@ -316,7 +294,7 @@ Communication is the other limit. All those chips have to swap results every tim
         `For all copies to take the same step, the chips have to combine their results. If each one sent everything to a single boss chip, that chip would drown.
 
 So they pass numbers around in a ring. Every chip adds its part and hands the total to its neighbor. After two laps, everybody has the full sum, and no one ever had to handle more than their share.`,
-        walk(
+        story(
           'Work alone=Each chip computes gradients on its own slice of text.|First lap=Partial sums travel around the ring and grow at each stop.|Second lap=The finished sums travel around once more.|Step=Every chip applies the same update. The copies still match.',
         ),
       ),
@@ -327,7 +305,7 @@ So they pass numbers around in a ring. Every chip adds its part and hands the to
         `Everybody waits until the last chip has finished. If one of a thousand is a bit slow, because it's warm or its cable is bad, the other 999 stand around.
 
 That's why people who run large clusters are so interested in boring things like cooling. A single tired machine can cost more than it's worth.`,
-        race(
+        lengths(
           'Typical chip:100|One slow chip:140',
           'ms',
           'Every step takes 140 ms, because the step ends when the last chip is done.',
@@ -526,7 +504,7 @@ From there on, the model is learning the quirks of its training text and not the
         `Because you can only see the turn after you have passed it, training runs save copies along the way, called [[checkpoints|checkpoint]]. When it is over, you go back and pick the best.
 
 There is a subtle trap here. If you try fifty versions and pick the one with the best validation score, that score is a little flattering, since you chose it for being high. Keep one last test that you look at only once.`,
-        walk(
+        story(
           "Checkpoint 1=Both losses are high. Save a copy.|Checkpoint 3=Validation is at its lowest. You don't know that yet, so save a copy.|Checkpoint 5=Validation has gone up twice in a row. Now you know.|Go back=Load the copy from checkpoint 3. That is your model.",
         ),
       ),
@@ -547,7 +525,7 @@ It comes back in fine-tuning. There you have a small set of examples and an enor
         `The habit that comes out of this is simple. Divide your text into three piles before you start, and be strict about what each is for.
 
 The strictness is the hard part. The third pile is always tempting. As soon as you use it to make a decision, it turns into another second pile, and you have nothing left to check with.`,
-        parts(
+        labels(
           'row',
           'Training=The model learns from it. Use it as often as you like.|Validation=You learn from it. It helps you choose a checkpoint or a setting.|Test=Nobody learns from it. You open it once, at the very end.',
         ),

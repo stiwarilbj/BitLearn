@@ -1,29 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  machine,
-  note,
-  page,
-  parts,
-  race,
-  ruler,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, choose, code, compare, dial, formula, guess, labels, lanes, lengths, lesson, machine, note, page, ruler, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -117,7 +93,7 @@ A replica can be in the same position. The change has arrived and is stored in i
         `Writing something at the end of a log is very fast. Updating the data itself can take longer: finding the right row, changing an index, waiting for a reader to finish.
 
 So the replica first makes sure that nothing can be lost, and says so. Then it gets to work.`,
-        parts(
+        labels(
           'row',
           'Arrive=The change comes in over the network.|Store=It’s written at the end of the log. Now a crash can’t erase it.|Apply=The data itself is changed. From now on, readers see it.',
         ),
@@ -162,7 +138,7 @@ That’s the whole point of writing things down first. You’ll meet this idea a
         `You want to know whether the bakery is open on Sunday. Your neighbor answers right away: *yes*. The bakery’s website takes a minute to load and says *closed since March*.
 
 The quick answer was old. It was given in good faith, and it was wrong.`,
-        race(
+        lengths(
           'Neighbor:3|Website:60',
           'seconds',
           'Being first is a fact about distance. It has nothing to do with being right.',
@@ -194,7 +170,7 @@ The data is fine, and the write has really happened. You just asked somebody who
         `Not every read needs the newest value. The number of likes on a photo may be a minute old. The number of seats left on a plane shouldn’t be.
 
 So don’t ask *is this system consistent?* Ask *what would go wrong if this particular answer were a bit old?*`,
-        cards(
+        tiles(
           'Likes on a photo=A minute late is fine.|A username you’re registering=It has to be current, or two people get the same one.|Yesterday’s weather=It never changes, so any copy will do.',
         ),
       ),
@@ -315,7 +291,7 @@ Turn the floor up and watch the choice shrink.`,
         `Right after a save, it may be that no follower is new enough. Then there are three things you can do, and none of them is free.
 
 Most systems wait for a moment first. The missing version is usually only milliseconds away.`,
-        walk(
+        story(
           'Try nearby=The nearest follower is at 11, and you need 12.|Wait a little=Give it 50 ms to catch up.|Ask the leader=Still at 11? Then go to the leader, even if it’s far away.|Admit it=If the leader can’t be reached either, say so.',
         ),
       ),
@@ -356,7 +332,7 @@ This time, the change wasn’t yours. So *read your writes* wouldn’t have help
         `The method is the one you already know, with a small addition. After every read, compare the version you got with your floor. If it’s higher, that’s your new floor.
 
 You never need to know what the newest version in the world is. You only need to know what *you’ve* seen.`,
-        walk(
+        story(
           'Start=You’ve seen nothing. Floor 0.|Read 1=Version 4. The floor is now 4.|Read 2=Version 7. The floor is now 7.|Read 3=A copy offers version 5. No thanks, ask another one.',
         ),
       ),
@@ -367,7 +343,7 @@ You never need to know what the newest version in the world is. You only need to
         `You can also get this promise by always sending a user to the *same* copy. One copy never goes backward on its own.
 
 That’s called a sticky session. It’s easy to build and works well, up to the day that copy breaks and the user is sent to one that’s behind.`,
-        flip(
+        compare(
           'Copy is up=You always talk to Rome. Versions 4, 5, 7: never backward.',
           'Copy is down=Rome is gone. Lima answers with version 3.',
           strip('4|5|7', [], 'Rome|Rome|Rome'),
@@ -472,7 +448,7 @@ This is one of the nastiest situations in the field. The cure is a number that g
         `You’re on a train with your phone. It connects to a server in one city, loses the signal and reconnects in another. In between, you’ve sent a message and read three.
 
 You expect your messages to stay where they are. You don’t care which server you’re talking to, and you shouldn’t have to.`,
-        walk(
+        story(
           'City A=You send a message. Version 20.|Tunnel=No connection. The phone remembers 20.|City B=The server there is at 18. Not good enough.|A second later=It has reached 21. Now it may answer, and your floor moves to 21.',
         ),
       ),

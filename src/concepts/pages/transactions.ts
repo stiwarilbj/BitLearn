@@ -1,20 +1,4 @@
-import {
-  balance,
-  cards,
-  code,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  note,
-  page,
-  parts,
-  sim,
-  stack,
-  strip,
-  table,
-  walk,
-} from '../../read/model.ts'
+import { balance, code, compare, guess, labels, lanes, lesson, note, page, sim, stack, story, strip, table, tiles } from '../../read/model.ts'
 
 export const transactions = [
   lesson(
@@ -31,7 +15,7 @@ A [[transaction]] is the table at the notary’s. Either both keys change hands,
         `Tap each one. And with each, think of a disaster it prevents.
 
 The *C* is a little out of place. It’s more your job than the database’s. You name the rules, and it enforces them.`,
-        parts(
+        labels(
           'row',
           'A=**Atomicity.** All or nothing. A crash in the middle leaves nothing half done.|C=**Consistency.** Your rules hold before and after.|I=**Isolation.** Others don’t see your half-finished work.|D=**Durability.** What’s been confirmed stays, even if the power goes out.',
         ),
@@ -99,7 +83,7 @@ B has now seen money that never existed, and may already have sent off the goods
         `Does everyone have to wait until the other one is done?
 
 In PostgreSQL, a dirty read isn’t possible at all, even if you ask for it.`,
-        flip(
+        compare(
           'With locks=Whoever reads **waits** until the writer has finished.',
           'With versions=The old version’s still there. Whoever reads gets **the last confirmed one**, right away.',
           lanes('Writer|Reader', '0 Changes it|1 Waits|0 Commits|1 Reads the new one'),
@@ -263,7 +247,7 @@ There's no lock and no waiting. That's why it's called [[optimistic|optimistic l
         `The opposite is to lock right away, with *SELECT … FOR UPDATE*. When do you take which one?
 
 The question to ask yourself is always: *how often do two people really want the same thing?*`,
-        flip(
+        compare(
           'Optimistic=Conflicts are **rare**. A form that one person edits. If it does happen, they have to do it again.',
           'Pessimistic=Conflicts are **common**. The last concert tickets. It’s better to wait in line than to try ten times.',
         ),
@@ -321,7 +305,7 @@ But here, they've changed two different ones. That's the difference from a lost 
         `All of them make sure that the two can’t miss each other, each in its own way.
 
 The second one’s often the simplest: give them something to fight over.`,
-        cards(
+        tiles(
           'Serializable=The database notices it **by itself** and aborts one of them. You have to repeat it.|Lock a shared row=Both have to go through **the same row**, such as the one for the shift.|Lock what you’ve read=**SELECT … FOR UPDATE** on all doctors on call. The second one waits.',
         ),
       ),
@@ -361,7 +345,7 @@ A database does the same. The change goes in the [[write-ahead log]] first. The 
         `Both have to be saved to disk. Then where’s the difference?
 
 On old hard drives, it was a factor of a hundred. Even with an SSD, it’s well worth it.`,
-        flip(
+        compare(
           'Straight into the table=Ten changes in ten different places. **Ten jumps.**',
           'Into the log=Ten changes one after another, at the end of a file. **One go.**',
           strip('x|·|x|·|·|x|·|x', [0, 2, 5, 7]),
@@ -375,7 +359,7 @@ On old hard drives, it was a factor of a hundred. Even with an SSD, it’s well 
         `The server restarts. In the table, there are old values, because it hadn’t gotten around to it yet.
 
 It takes a few seconds, and then everything’s as it should be. That’s what the *D* in ACID is made of.`,
-        walk(
+        story(
           'Read=The database opens the log at the last point where everything was saved.|Repeat=Everything after that’s done again, in the same order.|Undo=Whatever has no COMMIT doesn’t count.|Open=Now customers may come back in.',
         ),
       ),
@@ -426,7 +410,7 @@ It has to be made *before the first attempt* and be stored somewhere, so that ev
         `You store the order and then, separately, the key. What if it crashes in between?
 
 Both together or neither. It’s what you learned about [[atomicity]], only in a new outfit.`,
-        flip(
+        compare(
           'Separately=The order is stored, and the key isn’t. The next attempt **orders again**.',
           'Together=Either both are there or neither. **Either way, the next attempt does the right thing.**',
           table('Order,Key/saved,missing'),
@@ -447,7 +431,7 @@ Now a *unique constraint* helps. The database allows each key only once. One of 
         `Four disasters and what helps against them.
 
 Databases are correct, but not always fast. That’s why people put something in front of them: a cache.`,
-        cards(
+        tiles(
           'Crash in the middle=**Atomicity.** All or nothing.|Two edit the same thing=A **version number**.|Two break a rule together=**Serializable**, or a shared lock.|The answer got lost=An **idempotency key**.',
         ),
       ),

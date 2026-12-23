@@ -1,24 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  loop,
-  page,
-  race,
-  runs,
-  sim,
-  strip,
-  table,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, dial, guess, lanes, lengths, lesson, links, loop, page, runs, sim, story, strip, table, tiles, waffle } from '../../read/model.ts'
 
 export const branches = [
   lesson(
@@ -95,7 +76,7 @@ The first processors predicted just like that: always *jump*, or always *don’t
         `There’s a little trick to make it better. Look at the direction of the jump.
 
 This rule has a long name: *backward taken, forward not taken*. It’s right about two times out of three, and that’s without any memory.`,
-        cards(
+        tiles(
           'It jumps **back**=That’s probably the end of a loop. Guess: it **jumps**.|It jumps **forward**=That’s probably skipping an *if*. Guess: it **doesn’t**.',
         ),
       ),
@@ -150,7 +131,7 @@ A processor can do that, too. For each [[branch]], it remembers a single bit: di
         `Compared with a fixed guess, that’s real progress. If a branch changes its habits, the prediction follows after one mistake.
 
 It’s perfect for anything that stays the same for a long time and then changes for a long time.`,
-        walk(
+        story(
           'Start=The bit says “jump”.|First=It jumps. The guess was right.|Then=It doesn’t jump. Wrong! The bit flips to “don’t jump”.|From now on=It doesn’t jump again. Right.',
         ),
       ),
@@ -312,7 +293,7 @@ The target is in the instruction. But at this point, the instruction hasn’t ev
         `So the processor keeps a small address book: *the last time I was at 40, it went to 28*. This is the [[branch target buffer]].
 
 If the address is in there, the processor knows three things at once: that it’s a branch, whether it’ll jump, and where to.`,
-        walk(
+        story(
           'Address=The PC says 40.|Look up=Is there an entry for 40? Yes.|Guess=It’ll probably jump.|Target=28. In the very next cycle, it’s fetched from there.',
         ),
       ),
@@ -390,7 +371,7 @@ That’s why chip makers spend so much effort on the last few percent.`,
         `For a long time, everyone thought that a wrong path left nothing behind. In 2018, researchers showed that this isn’t quite true.
 
 The results disappear, but the memory near the core has changed: some values are now faster to reach than before. By measuring the time, you can work out what the processor saw on the wrong path. The attack is called *Spectre*. It affected nearly every computer in the world.`,
-        race('Touched before:4|Never touched:200', 'cycles', 'The time gives it away.'),
+        lengths('Touched before:4|Never touched:200', 'cycles', 'The time gives it away.'),
       ),
     ],
     [],
@@ -410,7 +391,7 @@ The results disappear, but the memory near the core has changed: some values are
         `Three numbers decide it. How many branches are there? How many of them are guessed wrong? And how much does each mistake cost?
 
 You can turn any of these three knobs. The compiler can avoid branches, the predictor can get better, and the pipeline can be shorter.`,
-        walk(
+        story(
           'Branches=Of 1,000 instructions, 200 are branches.|Wrong=5% of these: 10 wrong guesses.|Each=15 cycles are lost each time.|Together=10 × 15 = **150 cycles**. If the rest took 500, that’s 30% more.',
         ),
       ),
@@ -431,7 +412,7 @@ You now know more about this than most programmers. It’s one of the most-read 
         `If a branch can’t be predicted, you can sometimes do without it. You calculate both and pick the right one.
 
 With this, there’s nothing to guess. It’s worth it if both sides are short and it’s really unpredictable.`,
-        flip(
+        compare(
           'With a branch=The processor has to guess. If it’s wrong, 15 cycles are lost.',
           'Without one=Both values are there, and a single instruction picks one. It’s always the same speed.',
           code('if a > b:\n    m = a\nelse:\n    m = b', [0]),
@@ -452,7 +433,7 @@ For things that rarely go wrong, always look at how often they *fail*, not at ho
         `The pipeline is now nearly always full.
 
 But it still processes one instruction after the other. If one of them has to wait, they all do, even those that could go ahead. Does it have to be that way?`,
-        cards(
+        tiles(
           'One bit=Bets on **the same as last time**.|Two bits=Needs **two surprises** to change its mind.|History=Recognizes **patterns**.|Target buffer=Knows **where** it goes.',
         ),
       ),

@@ -1,27 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  note,
-  page,
-  race,
-  ruler,
-  runs,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  venn,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, compare, dial, guess, lanes, lengths, lesson, links, note, page, ruler, runs, sim, stack, steps, story, strip, table, tiles, venn, versus } from '../../read/model.ts'
 
 export const guarantees = [
   lesson(
@@ -97,7 +75,7 @@ Nothing’s broken. You wrote to the main copy and read from another one, and th
         `Most apps read a hundred times as often as they write.
 
 So you want to keep the copies. You only need to take better care of those who’ve just changed something.`,
-        flip(
+        compare(
           'Everything at the primary=**Always right.** But one machine has to do it all.',
           'Read from copies=The work’s **spread out**. But some answers are a little old.',
           bars('Primary', [100], 'Load', '', 100),
@@ -111,7 +89,7 @@ So you want to keep the copies. You only need to take better care of those who�
         `Only *you* have to see your change immediately. Everyone else can easily wait for a second.
 
 The first one is the most common. It’s simple, and it’s almost always enough.`,
-        cards(
+        tiles(
           'After writing, read at the source=For a few seconds, you get **your answers from the primary**.|Remember the version=“I’ve seen version 7.” A copy that’s older **has to pass**.|Always the same copy=At least you’ll never go **backward in time**.',
         ),
       ),
@@ -200,7 +178,7 @@ They can both say *sorry, I can’t sell right now*. Or both sell, and there’l
         `It isn’t a question of right or wrong. It’s a question of what’s worse.
 
 You don’t even have to choose the same thing for the whole system. The shopping cart may be generous, and the payment strict.`,
-        cards(
+        tiles(
           'Bank account=Better **no answer** than a wrong one.|Likes on a photo=Better **a wrong number** than an error.|Shopping cart=Better **keep going**. Merge the two later.|Last concert ticket=Better **stop** than sell it twice.',
         ),
       ),
@@ -263,7 +241,7 @@ If a product promises *exactly once*, somebody did this work for you. It’s in 
         `You tell the broker that you’re done *before* you’ve done the work. What happens in a crash?
 
 It’s only a matter of two lines being swapped. But one of them loses orders.`,
-        flip(
+        compare(
           'Confirm first=Then you crash. The message is ticked off, **and nothing’s been done**.',
           'Work first=Then you crash. The message **comes again**, and your note catches it.',
           strip('confirm|crash|work', [1]),
@@ -370,7 +348,7 @@ What you *do* know: the letter was written before you read it. This order is cer
         `Computers compare their clocks with a time server. Still, they’re never exactly the same.
 
 Within 10 ms, a processor carries out tens of millions of instructions. So *who was first?* can’t be answered with clocks.`,
-        race(
+        lengths(
           'One request:1|Good clocks:5|Badly set:1000',
           'milliseconds apart',
           'Clocks are often further apart than the events you want to sort.',
@@ -422,7 +400,7 @@ With a [[lease]], it’s the same. It expires by itself, so nobody waits forever
         `It has no bed, but it happens all the time. What’s the longest you’d expect?
 
 That’s why *I’ll check right before I write* isn’t enough either. The pause could come right after the check.`,
-        cards(
+        tiles(
           'Garbage collection=Everything stands still. Usually ms, sometimes **seconds**.|A virtual machine is moved=For **a moment**, it’s nowhere.|Someone closes the laptop=**Hours**, and then it carries on as if nothing had happened.',
         ),
       ),
@@ -433,7 +411,7 @@ That’s why *I’ll check right before I write* isn’t enough either. The paus
         `With each new lease, there’s a higher number. Whoever writes shows it.
 
 This is a [[fencing token]]. The trick: it’s the *store* that remembers and checks, and nobody has to trust anyone.`,
-        walk(
+        story(
           'A=Gets the lease, with number **33**. And falls asleep.|B=Gets the lease, with number **34**. Writes. The store remembers 34.|A wakes up=And writes, with number 33.|Store=33 is less than 34. **Rejected.**',
         ),
       ),
@@ -451,7 +429,7 @@ Now you know where this is going. A lock across several computers is a good *hin
         `In this unit, everything comes from one sentence: *you never know what the other one’s doing.*
 
 Next, it gets practical: how much can a system take, and what happens if it’s too much?`,
-        cards(
+        tiles(
           'Timeout?=You know **nothing**. Ask again, with the same ID.|Quorum?=**W + R > N.**|Twice the same message?=Write down the number **together with** the effect.|An old owner wakes up?=The **store** checks the number.',
         ),
       ),

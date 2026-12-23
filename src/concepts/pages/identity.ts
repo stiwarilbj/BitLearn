@@ -1,21 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  note,
-  page,
-  parts,
-  stack,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, guess, labels, lanes, lesson, links, note, page, stack, story, table, talk, tiles, versus } from '../../read/model.ts'
 
 export const identity = [
   lesson(
@@ -47,7 +31,7 @@ This is number one on the OWASP list of the most dangerous flaws in web applicat
         `Not in the button, and not in the address. It belongs where the data comes from.
 
 In the second version, you *can’t* forget it, since it’s in the query itself.`,
-        flip(
+        compare(
           'Fetch only=Get invoice 1042. **And hope that somebody checks.**',
           'Fetch and check=Get invoice 1042, **if it belongs to this customer**.',
           code('SELECT * FROM invoices\nWHERE id = 1042', [1]),
@@ -87,7 +71,7 @@ That’s [[least privilege]]. It’s not about mistrust. It’s about how bad it
         `A small service that sends newsletters is hacked. What can the attacker get at?
 
 In both cases, there was the same hole. Only the size of the disaster is different.`,
-        flip(
+        compare(
           'With all rights=Every customer, every order, every password. And they can **delete everything**.',
           'With few rights=A list of email addresses. **Bad enough**, but that’s all.',
           bars('Can be stolen', [100], 'Percent of the data', '', 100),
@@ -101,7 +85,7 @@ In both cases, there was the same hole. Only the size of the disaster is differe
         `Hardly anyone gives them out on purpose. It happens bit by bit.
 
 A right that’s been there for a year and has never been used can go. In the cloud, there are tools that show you exactly that.`,
-        cards(
+        tiles(
           '“Just for today”=Somebody needed it for a repair. **Two years ago.**|“It works with admin”=It didn’t work, and with full rights, it did. **Nobody ever looked again.**|“They were in the other team”=Someone moves, gets new rights, and **keeps the old ones**.',
         ),
       ),
@@ -137,7 +121,7 @@ On the web, it’s the [[session]] [[cookie]]. After you’ve signed in, it stan
         `Against each of these, there’s one attribute. Can you guess which?
 
 All three cost you nothing but a few words. If you see a session cookie without them in a code review, say so.`,
-        parts(
+        labels(
           'row',
           'A foreign script=It’s running on your page, reads all cookies and **sends them to someone**.|The same Wi-Fi=Somebody listens in when the cookie’s sent **without encryption**.|A malicious site=It gets your browser to send a request, and the cookie **goes along**.',
         ),
@@ -193,7 +177,7 @@ A database is just as literal-minded. If you glue names into commands, a clever 
         `Somebody enters their name. Tap to see what comes out.
 
 With *OR 1 = 1*, the condition is true for every row. The attacker gets everybody.`,
-        flip(
+        compare(
           'A harmless name=Someone types **kim**. The query looks for exactly that.',
           'A nasty name=Someone types **x’ OR 1 = 1 --**. Now the query asks a different question.',
           code("SELECT * FROM users\nWHERE name = 'kim'", [1]),
@@ -247,7 +231,7 @@ With [[CSRF]], something similar happens. You’re signed in to your bank. Anoth
         `How can the bank tell that the form came from its own page?
 
 Most frameworks do that for you. Your job is not to turn it off when it’s annoying.`,
-        walk(
+        story(
           'Issue=With each form, the bank sends a random number and remembers it.|Send=If you submit the form, the number goes along.|Compare=Is it the right one? Then the form was really from here.|Attack=The bad page **doesn’t know the number**. It can send, but it can’t read.',
         ),
       ),
@@ -298,7 +282,7 @@ With a [[session]], it’s the same. If only the browser forgets it, a stolen co
         `Two shops, two *sign out* buttons. From the outside, they look the same.
 
 You can test it on your own site: copy the cookie, sign out, and use it again. If you’re still in, you’ve found something.`,
-        flip(
+        compare(
           'Only the browser=The cookie’s deleted. **A copy of it still works.**',
           'The server, too=The session’s deleted. **Every copy is worthless.**',
           note('On the server', 'Session 7f3: Ann, valid'),
@@ -352,7 +336,7 @@ Logs are such books, only many people can read them: developers, support, outsid
         `Nobody writes *log(password)*. It happens by accident.
 
 In 2018, Twitter had to ask all of its 330 million users to change their passwords. They’d been written to an internal log before they were turned into [[hashes|hash]].`,
-        cards(
+        tiles(
           'The whole request=“Just log everything that comes in.” **The password’s in there, too.**|The address=A link for a new password. **The secret’s in the URL.**|The error message=“Invalid value: 4111 1111 …” **There’s the card number.**',
         ),
       ),
@@ -363,7 +347,7 @@ In 2018, Twitter had to ask all of its 330 million users to change their passwor
         `A request goes through five services. An error occurs in the fourth. How do you find the matching lines?
 
 It’s random, so it says nothing about the person. And still, it leads you to everything you need.`,
-        walk(
+        story(
           'Issue=At the entrance, each request gets a random number: *req-5b1c*.|Pass on=Every service passes it on to the next.|Write=Everyone puts it in front of their log line.|Search=You search for *req-5b1c*, and see **the entire journey**.',
         ),
       ),
@@ -419,7 +403,7 @@ The button’s there for the *user*, so that they don’t type for nothing. The 
         `Checking with every single request takes time. So a copy for a few minutes?
 
 You know this from the unit about caches: *how long may it be wrong?* Here, the answer depends on what can happen in the meantime.`,
-        cards(
+        tiles(
           'Reading a public page=**No problem.** An hour’s fine.|Editing a document=**A minute at most.** Better yet, clear it right away when it changes.|Transferring money=**Never.** Ask every time.',
         ),
       ),
@@ -437,7 +421,7 @@ It’s better to keep the text visible, explain why it isn’t possible any more
         `Never trust what comes from outside. And check where the data is.
 
 We’ve nearly made it. How do you notice that something’s broken before your customers do?`,
-        cards(
+        tiles(
           'Signed in?=That doesn’t mean **allowed**.|Input in a query=Keep them **apart**, always.|A session cookie=**HttpOnly, Secure, SameSite.**|Signed out?=Only when the **server** has forgotten it.',
         ),
       ),

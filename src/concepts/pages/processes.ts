@@ -1,26 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  loop,
-  machine,
-  page,
-  race,
-  runs,
-  stack,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, lanes, lengths, lesson, lines, links, loop, machine, page, runs, stack, story, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
 
 export const processes = [
   lesson(
@@ -39,7 +18,7 @@ This course works like that. You’ll get the idea first, then the follow-up que
         `*I left it in room 120* only helps if you know which hotel. A [[process]] is like a hotel of its own. Its [[virtual addresses|virtual address]] are room numbers that mean something only in there.
 
 So a process can’t even *name* the memory of another one. There’s nothing to forbid, because there’s no way to ask.`,
-        flip(
+        compare(
           'Threads=One process, one map. Address 500 is the same place for **both**.',
           'Processes=Two maps. Address 500 leads to **two different** places.',
           links('Thread 1: 500|Thread 2: 500', 'Frame 8', '0>0|1>0'),
@@ -205,7 +184,7 @@ Memory works the same way. If a program asks for a gigabyte, it gets a promise. 
         `The kernel is called, and has to find out what’s going on.
 
 Only the last one is an error. So a page fault is completely normal, and there are thousands per second.`,
-        cards(
+        tiles(
           'Never used before=The kernel takes an empty frame, fills it with zeros, and enters it. **Quick.**|On the disk=It has to be fetched first. That’s **a thousand times slower**.|Not allowed=The address doesn’t belong to the program. **Segmentation fault**, and it’s over.',
         ),
       ),
@@ -257,7 +236,7 @@ A [[garbage collector]] throws away only what *nobody* can get to. Whatever’s 
         `Most leaks in such languages come from the same few places.
 
 What they have in common: something lives for a long time, and it’s holding on to things that should live only briefly.`,
-        cards(
+        tiles(
           'A global map=Something’s put in with every request, and **never taken out**.|Event listeners=Something signs up for messages and **never signs off**.|A cache without a limit=It’s a leak with **a nicer name**.|A thread that never ends=Everything it knows **stays alive with it**.',
         ),
       ),
@@ -268,7 +247,7 @@ What they have in common: something lives for a long time, and it’s holding on
         `Memory grows by 1% a day. What do you do?
 
 Interviewers like this kind of question, since there’s no single right answer. They want to see whether you have a plan.`,
-        walk(
+        story(
           'Confirm=Does it really keep growing? Or does it level off at some point?|Snapshot=Take a picture of the heap now, and another one in an hour.|Compare=What’s there more of? 40,000 new sessions?|Trace=Who’s holding on to them? A global map.|Fix=Give the entries an expiry date, and measure again.',
         ),
       ),
@@ -363,7 +342,7 @@ A program is allowed to calculate as much as it likes. For files, networks and n
         `Calling a function in your own program takes about a nanosecond.
 
 It’s only a problem if you do it a million times. Then a tenth of a second turns into your whole running time.`,
-        race(
+        lengths(
           'Function:1|System call:100|Context switch:2000',
           'nanoseconds',
           'Asking costs more than doing it yourself.',
@@ -420,7 +399,7 @@ A [[thread]] lives in your apartment, and a [[process]] lives next door. Wheneve
         `In the past, a browser was a single process. One broken page, and all your tabs were gone.
 
 It takes more memory, and people complain about that. But hardly anyone would want to go back.`,
-        flip(
+        compare(
           'Before=All the tabs in **one** process. One crashes, all of them are gone.',
           'Today=Each site in a process of **its own**. One crashes, and you see a sad face in one tab.',
           machine('Mail|Bank|Broken page', 'ONE Process', 'All gone'),
@@ -434,7 +413,7 @@ It takes more memory, and people complain about that. But hardly anyone would wa
         `Four questions help. Go through them out loud. That’s what an interviewer wants to hear.
 
 There’s no point total at the end. But if you’ve answered all four, the decision is usually obvious.`,
-        walk(
+        story(
           'Trust=Is it my own code, or someone else’s?|Damage=What’s lost if it crashes?|Talking=How much do the two have to exchange, and how often?|Number=Are there three of them, or three thousand?',
         ),
       ),
@@ -452,7 +431,7 @@ That’s how some editors and cloud services run plugins nowadays: nearly as fas
         `Processes, memory, and who’s allowed to do what: you now have the basics for half of all systems questions.
 
 Up next: what happens when several of them work at the same time? That’s where interviews get exciting.`,
-        cards(
+        tiles(
           'Process or thread?=**Own memory** or shared memory.|Stack or heap?=Gone **with the call**, or as long as someone knows it.|What’s a page fault?=A page that has to be **prepared** first.|Is there a leak in Python?=Yes, if something’s **still reachable**.',
         ),
       ),

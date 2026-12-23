@@ -132,6 +132,16 @@
 .st-compare section > div:not(.rd-art) {
   font-size: 0.86em;
 }
+.st-compare .rd-machine-wrap,
+.st-comic .rd-machine-wrap {
+  font-size: 0.7em;
+}
+.st-compare .lm-figure {
+  padding: 0;
+}
+.st-compare .lm-figure > .lm-bars {
+  width: 100%;
+}
 @container (min-width: 600px) {
   .st-compare {
     grid-template-columns: 1fr 1fr;
@@ -430,4 +440,10 @@
 }
 .st-nest div div {
   margin-top: 0.4em;
+}
+.st-number {
+  font-size: 1.05em;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }

@@ -1,27 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  links,
-  map,
-  page,
-  parts,
-  race,
-  ruler,
-  runs,
-  shelf,
-  steps,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, choose, compare, dial, guess, labels, lengths, lesson, lines, links, map, page, ruler, runs, shelf, steps, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const cores = [
   lesson(
@@ -38,7 +16,7 @@ Now a second juggler joins in. This time, two balls really are caught at the sam
         `People often mix up the two words. They answer different questions.
 
 You can have either one without the other. That’s why it’s worth having two words.`,
-        cards(
+        tiles(
           'Concurrency asks:=Can several things be **in progress** together? A chat that stays usable while a file is loading.|Parallelism asks:=Do several things happen at the **same instant**? Four cores that work on four parts of a picture.',
         ),
       ),
@@ -129,7 +107,7 @@ A weather forecast has to be ready by the evening. With a hundred times the core
         `Real programs often do worse than the law says. The workers have to talk to each other, wait for each other, and share the memory.
 
 Somewhere there’s a number of cores that’s best. You find it by measuring and not by hoping.`,
-        flip(
+        compare(
           'In theory=The curve rises more and more slowly and approaches a limit.',
           'In practice=At some point it goes *down*. The additional helpers create more meetings than work.',
           lines('Speed:1 1.8 3.1 4.7 6.4 7.8', 'Cores', 'Speed'),
@@ -160,7 +138,7 @@ A processor core has a desk, too. It’s the *cache*, a small and very fast memo
         `If a task returns to the core where it was before, it finds much of its data in the cache. We say the cache is *warm*.
 
 That’s why the scheduler likes to leave a task where it was. This preference is called [[affinity]].`,
-        race(
+        lengths(
           'Warm cache:1|Cold cache:80',
           'ns',
           'The first accesses on a new core have to go to main memory, one after another.',
@@ -187,7 +165,7 @@ Being faithful is good. Being stubborn isn’t.`,
         `Not every move is equally expensive. Two cores on one chip often share a larger cache, and some of your things are still within reach.
 
 A core on another chip has nothing in common with the old one. That’s the difference between the next desk and another building.`,
-        parts(
+        labels(
           'nest',
           'Whole computer=A move from chip to chip. Everything has to come from main memory.|One chip=The cores share a large cache. A move costs little.|One core=No move at all. The small caches are warm.',
         ),
@@ -217,7 +195,7 @@ With one line for all, this could never happen. But if a hundred cores had to ta
         `There are two ways to restore the balance, and they differ in who takes the initiative.
 
 Stealing has a beautiful property: only cores that have nothing to do spend time on it.`,
-        flip(
+        compare(
           'Push=A busy core notices that its line is too long and hands tasks over. But it’s busy, and now it has even more to do.',
           'Steal=A core without work looks at the others’ lines and takes something. It has the time for it.',
         ),
@@ -398,7 +376,7 @@ A system with [[deadlines|deadline]] has to be a good restaurant. Before it acce
         `Many real-time jobs come back again and again. *Read the sensor, 2 ms, every 10 ms.* So the job needs 20% of the core.
 
 Add up the percentages. As long as the sum stays at 100 or below, [[earliest deadline first]] meets every deadline.`,
-        parts(
+        labels(
           'row',
           'Sensor=2 ms in every 10 ms. That’s 20%.|Motor=5 ms in every 20 ms. That’s 25%.|Display=10 ms in every 50 ms. That’s 20%.|Free=35% is left. There’s room for another job.',
         ),
@@ -424,7 +402,7 @@ Those who plan for 100% have planned for a perfect day.`,
         `It feels unfriendly to turn a job down. But think about the alternatives.
 
 You can deal with an early *no*. You can try another machine, lower the quality or come back later. You can’t do anything with a late *sorry*.`,
-        flip(
+        compare(
           'Turned down at the door=One job is told no, immediately. All the others are on time.',
           'Accept everybody=The load is 120%. Everyone gets slower, and in the end nobody is on time.',
         ),

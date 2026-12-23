@@ -1,28 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  note,
-  page,
-  parts,
-  race,
-  runs,
-  shelf,
-  stack,
-  steps,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, choose, code, compare, dial, guess, labels, lanes, lengths, lesson, links, note, page, runs, shelf, stack, steps, story, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const kernel = [
   lesson(
@@ -75,7 +52,7 @@ After eight ticks, both have received exactly the same. Only one of the two plan
         `It sounds as if the kernel were watching over everything, all the time. It isn’t.
 
 Most of the time, your computer runs *your* programs. The kernel appears when it’s called or woken up, decides something in a few microseconds, and leaves again.`,
-        flip(
+        compare(
           'A program runs=The kernel’s code isn’t running. It’s just sitting in memory, waiting for a reason to start.',
           'The timer goes off=Now the kernel runs. It picks the next program, sets the timer again and disappears.',
           runs('Core:App App App - - -', [0, 1, 2]),
@@ -118,7 +95,7 @@ In [[user mode]], some instructions just don’t work. A program that tries them
         `There’s one more trick. A program can switch to kernel mode, but not at any place it likes. The switch always leads to the *same* entrance, and behind it stands the kernel’s own code.
 
 If a program could jump right behind the checks, the checks would be worthless.`,
-        walk(
+        story(
           'Ask=The program puts a number in a register: “I’d like to read.”|Enter=A special instruction switches the mode and jumps to the kernel’s entrance.|Check=The kernel looks at the request. Is this file open? Is that memory yours?|Work=It fetches the data and puts it where the program wanted it.|Leave=The mode switches back, and the program goes on with its next line.',
         ),
       ),
@@ -140,7 +117,7 @@ With the tool \`strace\`, you can watch them. Even a tiny program makes dozens b
         `All that checking costs time. Some very old systems left it out, and any program could do anything.
 
 Today, a crash usually costs you one window. That’s what the counter is for.`,
-        flip(
+        compare(
           'Without a boundary=One bug in a game writes over the memory of the system. The entire computer freezes, and your unsaved letter is gone.',
           'With a boundary=The game tries the same thing. The processor refuses, the kernel closes the game, and your letter is still there.',
         ),
@@ -184,7 +161,7 @@ Which place? There’s a table for it, with one line per kind of event. The kern
         `Afterward, the program may continue, try again or end. It depends on the event.
 
 The one in the middle is surprising. The instruction didn’t work, but it wasn’t a mistake either. The kernel repairs the problem and lets it try once more.`,
-        cards(
+        tiles(
           'A key was pressed=The program goes on with the **next** instruction. It never learns that anything happened.|A page is missing in memory=The kernel fetches it, and the **same** instruction runs again.|Division by zero=There’s nothing to repair. Usually the program is **ended**.',
         ),
       ),
@@ -223,7 +200,7 @@ A program that’s interrupted needs a bookmark too. It’s called the [[program
         `But the place alone isn’t enough. If you were in the middle of a long sum, you’d also need the total so far.
 
 The kernel’s first instructions put all of this into memory. Only then does it dare to use the registers for its own work.`,
-        parts(
+        labels(
           'row',
           'Program counter=Where to continue.|Registers=The numbers that the program was just working with.|Stack pointer=Where its notes about unfinished functions are.|Flags=Small facts, such as whether the last comparison came out equal.',
         ),
@@ -312,7 +289,7 @@ The door is the same each time. If you want to change the rule, you don’t have
         `Once you know the idea, you’ll find it in many places. A lock on a door is a mechanism. Who gets a key is a policy.
 
 It’s one of those thoughts from operating systems that’s useful far beyond them.`,
-        cards(
+        tiles(
           'A traffic light=Mechanism: it can stop cars. Policy: how long green lasts, and whether buses get it earlier.|A mail filter=Mechanism: it can move a message. Policy: what counts as spam.|A cache=Mechanism: it can throw something out. Policy: what goes first.',
         ),
       ),
@@ -353,7 +330,7 @@ The answer is a chain. A tiny program that’s stored on the board itself wakes 
         `You press the power button. What happens until you see the login screen?
 
 Each step can assume a little more than the one before. In the end, there’s a system that can do anything.`,
-        walk(
+        story(
           'Firmware=It checks the memory and looks for a disk to start from.|Loader=The boot loader knows where the kernel lies on the disk and brings it into memory.|Kernel=It takes over the hardware: memory, timer, disks.|First process=The kernel starts one single program. On Linux, it has the number 1.|Services=That program starts all the others: network, sound, login.',
         ),
       ),
@@ -383,7 +360,7 @@ This is known as *secure boot*. Each link in the chain vouches for the next one.
         `You rarely see all this, because you usually just close the lid.
 
 That’s also why a real restart cures so many problems. Everything is built up from scratch, and all the strange leftovers in memory are gone.`,
-        flip(
+        compare(
           'Restart=Memory is emptied. The complete chain runs again, from the firmware to the login. It takes seconds or minutes.',
           'Sleep=Memory stays powered. The kernel only has to wake up the devices. It takes a moment.',
         ),
@@ -478,7 +455,7 @@ Follow the arrows from top to bottom. The program is only involved at the beginn
         `Computers have such different speeds that we can’t picture them. So let’s stretch time: one instruction takes a second.
 
 Nobody would stand at the counter for so long and do nothing. Neither does the core.`,
-        race(
+        lengths(
           'Instruction:1|Memory:300|Fast disk:200000',
           'seconds',
           'On this scale, the fast disk takes more than two days to answer.',
@@ -491,7 +468,7 @@ Nobody would stand at the counter for so long and do nothing. Neither does the c
         `Look at the lanes again. The kernel was entered twice, and for two different reasons.
 
 In between lies the most important moment: the kernel puts the program to sleep and gives the core to somebody else.`,
-        cards(
+        tiles(
           'The program asks=A **system call**. The program knows about it and waits for the answer.|The disk answers=An **interrupt**. It hits whoever is running at that moment.|The timer goes off=Also an **interrupt**. It has nothing to do with the photo, but it may happen in between.',
         ),
       ),
@@ -509,7 +486,7 @@ Another program has the core now. Perhaps ours goes next, perhaps in a few milli
         `One more shortcut. The kernel keeps blocks it has read in memory, in case somebody asks again.
 
 So the same line of code can take a microsecond or many milliseconds. If a program is slow only the first time, now you know why.`,
-        flip(
+        compare(
           'First time=The photo has to come from the disk. The program sleeps, and others use the core.',
           'Second time=The photo is still in the kernel’s memory. It’s copied, and the program goes on without a pause.',
           lanes('Program|Kernel|Disk', '0>1 Read|1>2 Fetch|2>1 Data|1>0 Here'),

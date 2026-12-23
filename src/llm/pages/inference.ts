@@ -1,24 +1,7 @@
 import { bars, budget, fmt, heat, nums, ribbon, swap, tune } from '../model.ts'
 import { memory } from '../math.ts'
 import { build, match, place, rank, sort, spot } from '../../play/model.ts'
-import {
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  live,
-  machine,
-  page,
-  parts,
-  race,
-  sim,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, compare, dial, formula, guess, labels, lengths, live, machine, page, sim, story, talk, teach, tiles, versus } from '../../read/model.ts'
 
 export const inference = [
   teach(
@@ -77,7 +60,7 @@ Which one matters depends on the job. In a chat, the first word should come quic
         `Every step of the writing loop does roughly the same amount of work: read all the weights once, look at the notes, choose a token. So the tokens arrive like the ticks of a clock.
 
 A person reads around five tokens a second. Anything beyond ten feels quick enough in a chat. If a program is reading, faster is always better, and it's rarely fast enough.`,
-        race(
+        lengths(
           'You reading:200|Slow model:80|Fast model:15',
           'ms per token',
           'Typical figures. The slow model already writes faster than you read.',
@@ -139,7 +122,7 @@ Step through both modes. After eight tokens, the naive way has done 36 pieces of
 
 In long chats, fetching those notes from memory often takes longer than the arithmetic. The chip ends up waiting for data.`,
         versus('Saved: Making old keys and values', 'Still needed: Comparing with every old key'),
-        parts(
+        labels(
           'row',
           'Prepare=Make one new query, key and value. The cache keeps this small and constant.|Compare=Check the new query against every saved key. This grows with the text.|Collect=Fetch the values and mix them. This grows too.',
         ),
@@ -219,7 +202,7 @@ The weights, by contrast, take up the same space all day. In a busy service, it 
 
 There is also a pleasant option. If a thousand chats begin with the same long instructions, they can share one copy of that part. This is called [[prefix caching]], and it is why repeated prompts are often cheaper.`,
         machine('Same instructions', 'One shared cache', 'chat 1|chat 2|chat 3'),
-        cards(
+        tiles(
           "Make people wait=Simple and fair. Nobody's chat breaks, but the queue grows.|Move a sleeping chat=Its notes go to slower memory and come back when needed.|Drop and redo=Frees space at once. If the person returns, the prompt is read again.|Share the beginning=The best kind of saving. Everyone with the same instructions uses the same notes.",
         ),
       ),
@@ -402,7 +385,7 @@ There is another wrinkle. When someone sends a huge prompt, reading it can hold 
         `To write one token, the chip has to drag all of its weights out of memory. That's the slow part. Once they're there, using them for one person or for thirty makes little difference.
 
 It's like a bus. The trip costs almost the same whether it carries one passenger or thirty, so you'd rather not drive it empty.`,
-        race(
+        lengths(
           'One person:20|Thirty people:26',
           'ms per step',
           'Example times. The second step serves thirty times as many people.',
@@ -415,7 +398,7 @@ It's like a bus. The trip costs almost the same whether it carries one passenger
         `Follow the same three seats through a few steps and you'll see the difference. Nobody is thrown out and nobody waits for a stranger to finish.
 
 The scheduler only has to answer one small question after every step: *who's done, and who's next?*`,
-        walk(
+        story(
           "Step 1=A, B and C each get a token.|Step 2=B is done. Its seat is free.|Step 3=D sits down in B's seat. A and C never noticed.|Step 4=C is done, and E takes over. The chip has been full the whole time.",
         ),
       ),
@@ -468,7 +451,7 @@ A single error is tiny. What matters is how billions of them add up. The surpris
 
 So better methods use separate scales for small groups of weights, or treat the giants separately. That is most of what sets one quantization method apart from another.`,
         bars('A typical weight|An outlier', [0.1, 6], 'One scale has to cover both'),
-        flip(
+        compare(
           'One scale for all=An outlier at 6 stretches the ruler. With 16 marks, each step is 0.8 wide, and a weight of 0.1 becomes 0.',
           'Small groups=The outlier only spoils its own group. Everyone else gets steps of 0.01.',
         ),
@@ -491,7 +474,7 @@ At 16 bits the marks are so close that nobody notices the rounding. At 4 bits th
         `Averages can hide what rounding does. A model may lose half a percent on a general test and still become noticeably worse at one thing, often long calculations or rare languages.
 
 So take twenty examples from your own work, run them on the full and the rounded model, and compare the answers side by side. It takes half an hour, and then you know.`,
-        cards(
+        tiles(
           'Usually fine at 4 bits=Chat, summaries, rewriting, simple questions.|Check carefully=Math with many steps, code, rare languages, and anything with long numbers.',
         ),
       ),
@@ -550,7 +533,7 @@ So halving the bits can almost double the speed, as well as halving the space. F
         `Files for home use carry all of this in their names. *8B* means 8 billion weights. *Q4* means about 4 bits each. *Instruct* means it has been trained to follow requests.
 
 So before you click download, you can do the sum in your head: 8 times 4 divided by 8 is 4 GB, plus something for the cache. If your computer has 8 GB in total, that's tight. With 16 it's comfortable.`,
-        parts(
+        labels(
           'row',
           'model-8B=8 billion weights.|Instruct=Trained to answer, not only to continue text.|Q4=About 4 bits per weight.',
         ),
@@ -636,7 +619,7 @@ That is why offering very long contexts to everyone is so expensive. It isn't th
         `Say you let in one request too many, and the memory fills up halfway through. You can't just stop someone in the middle of a word.
 
 The usual way out is to pause the request that arrived last. Its notes are thrown away or moved, and it continues once there's room. The person sees a longer pause and nothing worse. It's a bit unfair, and much better than a crash.`,
-        walk(
+        story(
           'Full=Memory is at 100%, and five replies want to grow.|Pick one=The newest request is paused. It has the least to lose.|Free=Its notes are dropped, and the other four carry on.|Resume=When somebody finishes, the paused request reads its text again and goes on.',
         ),
       ),

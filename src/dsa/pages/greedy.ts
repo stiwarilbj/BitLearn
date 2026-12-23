@@ -1,19 +1,5 @@
 import { row, spans, tree } from './boards.ts'
-import {
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  page,
-  race,
-  sim,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, guess, lengths, lesson, lines, page, sim, strip, versus, walk } from '../../read/model.ts'
 
 export const greedy = [
   lesson(
@@ -30,7 +16,7 @@ A [[heap]] does exactly that much and no more. Every parent is at most as large 
         `A heap is drawn as a tree and stored as an ordinary list, row by row, without gaps.
 
 The children of position i are at 2i + 1 and 2i + 2. So you don’t need any arrows, just a bit of arithmetic.`,
-        flip(
+        compare(
           'As a tree=3 is a child of 2. Its own children are 4 and 8.',
           'As a list=3 is at position 2. Its children are at positions 5 and 6.',
           tree('2 5 3 9 6 4 8', [2, 5, 6]),
@@ -123,7 +109,7 @@ Think of the podium. The question you ask again and again is *who has to leave?*
         `Sorting all the scores and taking the first ten works, too. It just does a lot more than you asked for.
 
 There’s another reason. If the numbers keep coming, you can’t sort them at the end, because there is no end.`,
-        race(
+        lengths(
           'Sort a million:20000000|Keep the best 10:4000000',
           'comparisons',
           'Rough numbers for the worst case. The second one also needs memory for ten items only.',
@@ -315,7 +301,7 @@ You’ve just merged overlapping ranges. Calendars do it when they show you as *
         `Unsorted, any range could overlap with any other. Then you’d have to compare them all.
 
 Once they’re sorted by their start, a range can only touch the block you’re currently building. If it doesn’t, no later one will either, and the block is finished.`,
-        flip(
+        compare(
           'As they came in=You’d have to look back and forth.',
           'Sorted by start=One pass from top to bottom is enough.',
           spans('7-9 0-3 2-5'),

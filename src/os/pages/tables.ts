@@ -1,27 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  page,
-  parts,
-  shelf,
-  sim,
-  steps,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, choose, compare, dial, formula, guess, labels, lanes, lesson, lines, links, page, shelf, sim, steps, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const tables = [
   lesson(
@@ -150,7 +128,7 @@ We’ve saved space and paid with time. Next, we’ll try to get the time back.`
         `A phone number has an order: country, city, line. Each part leads to the next exchange. The number *is* the route.
 
 With a page number, it’s the same. The front bits choose a line in the directory. The next bits choose a line in the table found there. Nothing needs to be searched.`,
-        parts(
+        labels(
           'row',
           '01=The front bits: line 1 of the directory.|10=The back bits: line 2 of that table.|offset=The place on the page. It isn’t translated.',
         ),
@@ -160,7 +138,7 @@ With a page number, it’s the same. The front bits choose a line in the directo
         `Take page 6. In binary, that’s 01 10.
 
 Such a trip through the tables is called a [[page walk]]. Hardware does it, without any help from the kernel.`,
-        walk(
+        story(
           'Split=01 10 means: directory line 1, table line 2.|Directory=Line 1 says: the table is in frame 30.|Table=In frame 30, line 2 says: frame 8.|Done=Page 6 is in frame 8. The offset stays the same.',
         ),
       ),
@@ -258,7 +236,7 @@ Emptying it is safe, but then every switch starts with a blank notebook. So toda
         `The two words are easily confused, even in job interviews.
 
 Think of it like this: with a miss, you have to look it up. With a fault, the book is in the basement.`,
-        cards(
+        tiles(
           'TLB miss=The translation isn’t in the notebook. **Hardware** looks it up. A few dozen nanoseconds.|Page fault=The table has no valid entry. The **kernel** has to help. Microseconds up to milliseconds.',
         ),
       ),
@@ -304,7 +282,7 @@ As long as everything’s within reach, all is well. A little more, and suddenly
         `The notebook can’t simply be made larger, because then it would be slower. So you make the pages larger. A [[huge page]] has 2 MiB, 512 times the usual size.
 
 Databases and scientific programs gain up to a third in speed this way, without a single change in their code.`,
-        flip(
+        compare(
           'Small pages=64 lines cover 256 KiB. For a database, that’s next to nothing.',
           'Huge pages=64 lines cover 128 MiB. Most accesses are hits.',
           waffle('Covered:1|Not covered:99'),
@@ -413,7 +391,7 @@ The waiting is the expensive part. With a hundred cores, a single change can hol
           'Core 0|Core 1|Core 2',
           '0 Remove entry|0>1 Cross it out!|1>2 You too!|2>0 Done|0 Frame is free',
         ),
-        walk(
+        story(
           'Remove=Core 0 deletes the entry from the table. From now on, nobody can find it there.|Call=It interrupts the other cores and says which page it’s about.|Confirm=Each one crosses it out in its notebook and answers.|Reuse=Only after the last answer may the frame get a new owner.',
         ),
       ),
@@ -480,7 +458,7 @@ Meanwhile, the parent goes on working. Each page it changes gets copied first, s
         `You’ve followed an address from the program to the chips, and you’ve seen how the way there is shortened, shared and protected.
 
 Now comes the question of what happens when the memory is full.`,
-        cards(
+        tiles(
           'Page table=Says **where** each page is, and what’s allowed.|TLB=Remembers the latest answers, so it’s **fast**.|Page fault=The moment when the **kernel** can step in.|Copy-on-write=Uses that moment to **put off work** that may never be needed.',
         ),
       ),

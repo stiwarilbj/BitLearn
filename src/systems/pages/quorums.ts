@@ -1,27 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  map,
-  page,
-  parts,
-  race,
-  sim,
-  steps,
-  strip,
-  table,
-  talk,
-  venn,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, compare, dial, guess, labels, lanes, lengths, lesson, map, page, sim, steps, story, strip, table, talk, tiles, venn, versus, waffle, walk } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -63,7 +41,7 @@ A quorum lets you choose something in between. Here are five copies with differe
         `There’s a nice side effect. In any group, somebody is always having a bad moment. If you need three of five, the two slowest have no influence on you.
 
 You ask all five, take the first three answers and move on. The other two get the data as well, just a bit later.`,
-        walk(
+        story(
           'Send=The write goes to all five.|First=A answers after 8 ms. One.|Second=B answers after 11 ms. Two.|Third=C answers after 14 ms. Three, so we’re done. D and E finish in the background.',
         ),
       ),
@@ -162,7 +140,7 @@ Freshness isn’t a matter of majority. You have to ask *when did you hear that?
         `So copies don’t reply with just a value. They reply with a value *and* its version. The reader takes the highest one.
 
 For this to work, versions must be comparable, and a copy must never replace a higher version with a lower one.`,
-        walk(
+        story(
           'Ask=Read three of five copies.|Compare=v6 “tea”, v8 “juice”, v7 “water”.|Pick=v8 is the highest, so the answer is “juice”.|Notice=Two copies are behind. Why not tell them?',
         ),
       ),
@@ -173,7 +151,7 @@ For this to work, versions must be comparable, and a copy must never replace a h
         `The reader now knows something valuable: who has the newest version and who doesn’t. It can send v8 to the copies that are behind. This is called [[read repair]].
 
 It’s almost free, and it works best for data that’s read often. Popular records heal themselves.`,
-        flip(
+        compare(
           'Before the read=Copies 2 and 4 are behind.',
           'After the read=Copy 2 was asked and has been repaired. Nobody asked copy 4.',
           strip('v8|v6|v8|v7|v8', [1, 3]),
@@ -288,7 +266,7 @@ They can say *yes, according to my list from this morning*. Or they can say *I c
         `The [[CAP theorem]] is this situation in formal clothes. When a network is cut, a system can’t be [[linearizable]] *and* [[available|availability]] at the same time. It has to give up one of them.
 
 Notice the *when*. As long as the line works, the clerk just calls, and nobody has to give up anything.`,
-        flip(
+        compare(
           'Line is up=The clerk calls. The customer gets a correct answer. No conflict.',
           'Line is down=The clerk has to choose: maybe wrong, or no answer.',
           lanes('Customer|Clerk|Head office', '0>1 Is it open?|1>2 Is it?|2>1 Yes|1>0 Yes'),
@@ -302,7 +280,7 @@ Notice the *when*. As long as the line works, the clerk just calls, and nobody h
         `People like to say *consistency, availability, partition tolerance: pick two*. But you can’t choose not to have partitions. Cables get cut whether you like it or not.
 
 So there’s only one real choice, and it concerns the bad days: *what will you do when it happens?*`,
-        cards(
+        tiles(
           '“We chose C and A”=Then what do you do when a cable breaks? You’ve only postponed the decision.|“We chose A”=You answer during a cut, and some answers will be old.|“We chose C”=During a cut, some users get an error. Nobody gets a wrong answer.',
         ),
       ),
@@ -322,7 +300,7 @@ So don’t label a whole company *CP* or *AP*. Look at one kind of request at a 
         `CAP only talks about the cut. But the other 364 days matter as well. Even with a perfect network, certainty costs a trip to other machines, and an answer from memory doesn’t.
 
 So the everyday version of the question is *correct or quick?*`,
-        race(
+        lengths(
           'From memory:1|Majority nearby:4|Majority far away:120',
           'ms',
           'Nothing is broken here. Certainty simply takes a detour.',
@@ -353,7 +331,7 @@ That’s friendly. The package isn’t lost, and the driver has finished their j
         `A [[sloppy quorum]] does the same. If the machines that should store a write can’t be reached, others step in. The write counts as done.
 
 It keeps the shop open during a failure. For a shopping cart, that’s exactly right: *add to cart* should always work.`,
-        flip(
+        compare(
           'Strict=Only the three owners count. Two are down, so the write fails.',
           'Sloppy=Two neighbors step in. The write succeeds.',
           strip('A ok|B down|C down|D|E', [0], 'owner|owner|owner||'),
@@ -377,7 +355,7 @@ So with a sloppy quorum, the famous rule is a hope and not a guarantee, until ev
         `How does the package get home? The stand-in keeps a hint: *this belongs to B*. It checks now and then whether B is back, hands over the data and deletes its own copy. This is [[hinted handoff]].
 
 The hints don’t live forever. If B is gone for days, the background comparison from the last lessons has to finish the job.`,
-        walk(
+        story(
           'Store=D takes the write, with a hint that says “for B”.|Wait=D checks every few seconds whether B is back.|Hand over=B answers, so D sends it the write.|Clean up=B confirms, and D deletes its copy and the hint.',
         ),
       ),
@@ -442,7 +420,7 @@ So the cost depends on how often a read runs into a write that’s still on its 
         `The write-back trick works nicely for one writer whose versions go up. With several writers, two of them may pick the same number, and you’re back to conflicts.
 
 If *many* machines have to agree on *one* order of changes, you need a stronger tool. It’s called [[consensus]], and it’s next.`,
-        parts(
+        labels(
           'stack',
           'Any copy=Fast, and possibly old.|Overlapping quorums=Finds every finished write.|With write back=One writer, and never backward.|Consensus=Many writers, one agreed order.',
         ),

@@ -1,25 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  links,
-  note,
-  page,
-  parts,
-  race,
-  steps,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, code, compare, dial, guess, labels, lengths, lesson, lines, links, note, page, steps, story, strip, table, tiles, versus, walk } from '../../read/model.ts'
 
 export const journal = [
   lesson(
@@ -36,7 +16,7 @@ With *Save*, it’s similar. The word appears quickly, and still the data is oft
         `Data comes through four places on its way. Tap each one and see what it can survive.
 
 Even the disk has a small, fast memory of its own. It reports *done* as soon as the data’s there, though it isn’t really stored yet.`,
-        parts(
+        labels(
           'row',
           'Program=A crash of the program, and everything’s gone.|Kernel=Survives a crash of the program. Lost if the computer stops.|Disk’s memory=Nearly there. Lost in a power cut, unless the disk has its own battery.|Flash or platter=Survives everything, except the end of the disk.',
         ),
@@ -48,7 +28,7 @@ Even the disk has a small, fast memory of its own. It reports *done* as soon as 
         `If something really matters, a program can call [[fsync]]: *don’t come back until it’s on the disk*. It takes longer, since now you’re waiting for the slowest one.
 
 So the question isn’t *which one’s right?* It’s: how bad would it be to lose the last few seconds?`,
-        race(
+        lengths(
           'write only:0.002|with fsync, SSD:1|with fsync, disk:10',
           'ms',
           'Writing without waiting is hundreds of times faster. That’s why it’s so tempting.',
@@ -59,7 +39,7 @@ So the question isn’t *which one’s right?* It’s: how bad would it be to lo
         `Not every program has to be so careful. Which of these needs an [[fsync]]?
 
 A bank that says *transfer complete* has made a promise. And a promise has to survive a power cut.`,
-        cards(
+        tiles(
           'A money transfer=**Yes**, before the customer sees “complete”.|A video being converted=**No.** If the power goes out, you start again.|A text you’re writing=**Now and then.** Every few seconds is a good compromise.',
         ),
       ),
@@ -101,7 +81,7 @@ You could wait after each one to make sure of the order. But then every little w
         `Two of the three writes made it. Compare what can happen.
 
 Wasted space is annoying. A mix-up is a disaster, since it often shows up only weeks later.`,
-        flip(
+        compare(
           'Marked as taken, but no pointer=The block belongs to nobody. A bit of space is lost, and nothing else happens.',
           'A pointer, but not marked as taken=The next file gets the same block. Now two files write to the same place, and both are ruined.',
           links('File A', 'Block 90|Block 91 (taken)', '0>0'),
@@ -141,7 +121,7 @@ A file system can do this as well. After a crash, a [[consistency check]] goes t
         `Look at the table. In two lines, the map and the files say different things.
 
 For the check, the files are right. It rebuilds the map from what it finds.`,
-        cards(
+        tiles(
           '91: used, but marked as free=Dangerous. Mark it as **taken** right away, before somebody else gets it.|92: marked as taken, but unused=Harmless. Mark it as **free**, and you’ve won back some space.',
         ),
       ),
@@ -196,7 +176,7 @@ File systems do that with a [[journal]]. Before anything changes in its real pla
         `Each step begins only when the one before is safely on the disk.
 
 The [[commit mark]] is the decisive moment. Before it, nothing has happened. After it, everything has, even if the work isn’t done yet.`,
-        walk(
+        story(
           'Plan=All the changes are written to the journal.|Commit=A small mark says: this plan is complete.|Checkpoint=The changes are copied to their real places.|Clear=The entry isn’t needed anymore. Its space can be used again.',
         ),
       ),
@@ -321,7 +301,7 @@ Some instructions can be repeated without harm. They’re called [[idempotent]].
         `There are two ways to write down the same change: size from 100 to 120.
 
 Both are the same length. Only one of them can cope with a second power cut.`,
-        flip(
+        compare(
           '“Add 20”=First replay: 120. Second replay: **140**. Wrong.',
           '“Set it to 120”=First replay: 120. Second replay: **120**. Right.',
           lines('Size:100 120 140 160', 'Replays', 'Bytes'),
@@ -335,7 +315,7 @@ Both are the same length. Only one of them can cope with a second power cut.`,
         `The computer starts, begins with the replay, and the power fails again. And again.
 
 Nobody has to remember how far they got. *Start again from the beginning* is always right.`,
-        walk(
+        story(
           'First start=Three of five changes are carried out. Then darkness.|Second start=It starts again at the first. Changes 1 to 3 are made a second time. Then darkness.|Third start=From the beginning once more, and this time to the end. Everything’s right.',
         ),
       ),
@@ -368,7 +348,7 @@ In the course on distributed systems, this is one of the main characters. A good
         `You want to improve a letter, and it’s important that there’s *always* a complete version. So you don’t scribble on the original. You write a new one next to it, check it, and then swap them.
 
 For files, it’s the same trick. If a program overwrites the old file directly and crashes in the middle, both versions are gone.`,
-        flip(
+        compare(
           'Overwrite=In the middle of it, the file is half old and half new. If it crashes now, nothing is left.',
           'Swap=The old one stays intact until the new one is ready.',
           strip('new|new|old|old', [1, 2]),
@@ -476,7 +456,7 @@ It’s the swap from the last lesson, applied to the entire disk. As a bonus, yo
         `You now know what’s behind the word *saved*, and why it’s worth asking.
 
 A crash isn’t a rare exception that you may forget about. It’s a state that good systems plan for.`,
-        cards(
+        tiles(
           'Is it on the disk?=Only after **fsync**.|Does it fit together?=Thanks to the **journal**.|Can I repeat it?=If it says the **result** and not the change.|Can anyone see something half done?=Not with an **atomic rename**.',
         ),
       ),

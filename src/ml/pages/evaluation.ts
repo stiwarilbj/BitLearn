@@ -1,19 +1,5 @@
 import { bars, heat } from '../../llm/model.ts'
-import {
-  cards,
-  dial,
-  formula,
-  guess,
-  lesson,
-  lines,
-  page,
-  race,
-  sim,
-  steps,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { dial, formula, guess, lengths, lesson, lines, page, sim, steps, story, table, tiles, versus } from '../../read/model.ts'
 
 export const evaluation = [
   lesson(
@@ -120,7 +106,7 @@ It works well when the classes are about equally common and both mistakes hurt t
         `So a bare accuracy means nothing. You need to know what the laziest model would get. If 97% of your emails are fine, then 97% accuracy is what you get for *doing nothing*.
 
 Report both, side by side. *The lazy answer gets 97.0%, and ours gets 98.6%.* Now it’s clear that you’ve removed about half of the mistakes.`,
-        race(
+        lengths(
           'Lazy answer:3|Your model:1.4',
           '% wrong',
           'Looking at mistakes makes the difference much easier to see.',
@@ -371,7 +357,7 @@ So 0.5 is a coin and 1.0 never mixes them up. It measures the *order* of the sco
         `A 1% [[false-positive rate]] sounds excellent. But one percent *of what*? If there are 100 frauds among a million payments, 1% of the harmless ones is almost ten thousand alarms.
 
 On the ROC curve that point hugs the left edge and looks great. On the PR curve it lies at the very bottom.`,
-        race(
+        lengths(
           'Real frauds caught:90|False alarms:9999',
           'alerts',
           'Same model, same threshold. Only one alert in 112 is real.',
@@ -382,7 +368,7 @@ On the ROC curve that point hugs the left edge and looks great. On the PR curve 
         `If the thing you’re looking for is rare and people have to check each alert, look at the PR curve. It speaks about what lands on their desk.
 
 The ROC curve is good for comparing models across datasets, since it doesn’t change with how rare the positives are. Which is exactly why it can’t warn you about that.`,
-        cards(
+        tiles(
           'Fraud, 1 in 10,000=PR curve. False alarms are the whole problem.|Cat or dog, half and half=Either one. They’ll tell the same story.|Same test in two hospitals=ROC curve. It doesn’t depend on how many patients are sick.',
         ),
       ),
@@ -429,7 +415,7 @@ A model whose percentages mean what they say is [[calibrated]].`,
         `It said 70%, and it stayed dry. Was the forecast wrong? You can’t say. Three out of ten such days *should* be dry.
 
 So you need many. Collect all the forecasts of about 70%, and count how often it came true. Do that for each level, and you’ll see where the model exaggerates.`,
-        walk(
+        story(
           'Collect=1,000 forecasts with their outcomes.|Group=All those near 10%, all near 20%, and so on.|Count=In the 70% group, it rained on 52 of 100 days.|Conclude=This model is too sure of itself around 70%.',
         ),
       ),
@@ -497,7 +483,7 @@ If somebody asks “How good is your model?”, a fair reply is “At what?”`,
         `Say what was tested and on whom. Give the four counts. Compare with the lazy answer. Show the numbers for the groups that matter. Then say what you *didn’t* test.
 
 That last line takes the most courage, and it’s what builds the most trust.`,
-        walk(
+        story(
           'Data=2,000 cases from March, none of them seen in training.|Counts=81 found, 19 missed, 60 false alarms.|Compare=The old rule found 64, with 210 false alarms.|Groups=Recall is 83% in cities and 66% in rural areas.|Not tested=Night photos. We have only eleven of them.',
         ),
       ),

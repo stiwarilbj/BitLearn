@@ -1,27 +1,6 @@
 import { bars, fmt, pct, probs, sigmoid, softmax, swap, tune } from '../model.ts'
 import { fill, match, rank, sketch, sort, spot } from '../../play/model.ts'
-import {
-  balance,
-  box,
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  loop,
-  machine,
-  page,
-  race,
-  steps,
-  talk,
-  teach,
-  venn,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, box, choose, compare, dial, formula, guess, lengths, lines, loop, machine, page, steps, story, talk, teach, tiles, venn, versus, waffle } from '../../read/model.ts'
 
 export const feedback = [
   teach(
@@ -49,7 +28,7 @@ Look at what is *not* there. The pair says A is better, but not by how much, and
         `Usually the model writes both replies itself. You ask it the same thing twice, let the dice fall differently, and show a person the results.
 
 That matters more than it seems. The pairs are then about mistakes this model really makes, not about mistakes someone imagined. As the model improves, old pairs lose their value and fresh ones have to be collected.`,
-        walk(
+        story(
           'Ask=The same prompt goes in twice, at a normal temperature.|Answer=Two different replies come out. Both are typical for this model.|Choose=A person picks one, following a written guide.|Store=Prompt, winner and loser are saved together.',
         ),
       ),
@@ -184,7 +163,7 @@ Defenses include checking against people regularly, comparing replies of equal l
           '%',
           100,
         ),
-        cards(
+        tiles(
           'Always agreeing=People like being agreed with, so "You\'re absolutely right" pays, even if you\'re wrong.|Bullet points everywhere=They look organized, so they score well, even for a two-word answer.|Sounding certain=A confident tone wins comparisons. Whether it is correct is another matter.',
         ),
       ),
@@ -323,7 +302,7 @@ So the model learns from the difference, known as the [[advantage]]. A positive 
         `The score is for the whole reply, though a reply has hundreds of tokens. Which of them earned it? The simple method gives them all the same credit, including the dull ones.
 
 It evens out over many tries, just as you can work out who the strong players are by watching enough matches. It does make learning noisy, and noisy means slow. That is one reason why people looked for something simpler.`,
-        race(
+        lengths(
           'Whole reply:300|One token:1',
           'tokens',
           'One score covers the entire reply. Nobody tells the model which of its 300 choices deserved it.',
@@ -334,7 +313,7 @@ It evens out over many tries, just as you can work out who the strong players ar
         `In fine-tuning, the model copies a reply that somebody wrote. Here it gets to *try*. It writes ten replies, finds out that number four went down well, and becomes more likely to write something like it.
 
 So it can end up better than any example it was shown. It can also wander into strange corners, as you saw. Both come from the same freedom.`,
-        walk(
+        story(
           'Write=The model answers the same prompt several times.|Score=The reward model gives each reply a number.|Compare=Subtract the usual score, so only the differences count.|Shift=Better than usual gets likelier. Worse than usual gets rarer.',
         ),
       ),
@@ -345,7 +324,7 @@ So it can end up better than any example it was shown. It can also wander into s
         `Two small ideas keep this from falling apart. The baseline turns raw scores into news: better or worse than expected. The leash keeps the language sensible while the model explores.
 
 Take away the baseline and it learns slowly from noisy signals. Take away the leash and it learns quickly, and in the wrong direction.`,
-        flip(
+        compare(
           'Without a baseline=Scores of 7, 8 and 9 all say "do more of this". Nothing stands out.',
           'With a baseline of 8=They say −1, 0 and +1. Now there is something to learn from.',
           bars('Reply 1|Reply 2|Reply 3', [7, 8, 9], 'Raw scores'),
@@ -399,7 +378,7 @@ The loss gets smaller as the gap between those two opens up. The reference is bu
         `DPO learns from a fixed pile of pairs. If those were written by other models, it is learning from other people's mistakes, not its own. RLHF makes fresh attempts, so it can find and fix the odd habits it has now.
 
 In practice, many teams mix the two approaches: collect pairs from the current model, run DPO, then do it again.`,
-        cards(
+        tiles(
           'DPO=Learns from a fixed pile of pairs. Simple, steady, and it never sees its own new habits.|RLHF=Makes fresh attempts and gets them scored. More parts, more freedom, more that can go wrong.',
         ),
       ),
@@ -469,7 +448,7 @@ Compare three students. All of them pick red, so they'd get the same mark on a s
         `A student with a tenth of the weights won't match its teacher at everything. It has less room, and something has to go. Usually the broad knowledge goes first, while style and common tasks come through well.
 
 That makes distillation a good fit for a narrow job. If you only need to sort support emails, a small student of a large teacher can be very nearly as good, and it answers in a fraction of the time.`,
-        race(
+        lengths(
           'Student:40|Teacher:400',
           'ms',
           'Example time per answer. On one narrow task, their scores may be nearly the same.',
@@ -556,7 +535,7 @@ Suppose the first position wins 62 of 100. Then your judge has a taste for whate
         `*Which is better?* is a vague question, and it gets vague verdicts. A judge does far better when it is asked something specific. *Does the reply answer the question? Is every number in it also in the source? Would a beginner understand it?*
 
 It also helps to ask for the reason first and the verdict second. Remember how these models work: whatever is written first shapes what comes after it.`,
-        flip(
+        compare(
           'Verdict first="B is better, because…" and the reasons get made up to fit.',
           'Reasons first="A misses the second question. B covers both. So B is better."',
         ),

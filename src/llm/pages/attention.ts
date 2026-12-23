@@ -1,27 +1,6 @@
 import { bars, curve, fan, fmt, heat, probs, softmax, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sketch, sort } from '../../play/model.ts'
-import {
-  arcs,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  live,
-  page,
-  race,
-  sim,
-  stack,
-  steps,
-  strip,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, choose, code, compare, dial, formula, guess, lengths, lines, live, page, sim, stack, steps, story, strip, talk, teach, tiles, versus } from '../../read/model.ts'
 
 export const attention = [
   teach(
@@ -142,7 +121,7 @@ For a sentence of eight words, that makes eight queries, eight keys and eight va
         `Take the name *Maria*. To be found, it should say something short, like "a person, female". To be useful, it should hand over much more, such as her job or what she just did.
 
 If both had to live in one vector, each would get in the way of the other. With two recipes, training can shape them separately.`,
-        cards(
+        tiles(
           'Key of Maria=A person. Singular. Mentioned recently.|Value of Maria=The surgeon from the first paragraph, now on her way home.|Query of "she"=Looking for a person, singular, female.',
         ),
       ),
@@ -206,7 +185,7 @@ This [[quadratic]] growth is the main reason that long inputs are slow and costl
         `A row of scores can hold anything: 7, 0.3, −4. They tell you the order, and roughly how strong each match is. They don't tell you how much to take from each word.
 
 For that you need numbers that are all positive and add up to 1. You already know the tool for the job, because it's the one that turned logits into chances at the very start of the course.`,
-        flip(
+        compare(
           'Scores=A 5, B 2, C −1. A is ahead, but "5" of what?',
           'Shares=A 95%, B 5%, C 0.2%. Now you know how much to take from each.',
           bars('A|B|C', [5, 2, -1], 'Raw scores'),
@@ -334,7 +313,7 @@ Set the score to minus infinity *before* the softmax and both problems disappear
         `You could cut the future words out of the row and compute each position separately. It would give the right answer, and it would be painfully slow.
 
 A mask lets every position run in the same big multiplication, with the forbidden cells switched off afterward. The work on those cells is wasted. It's still far quicker than doing the rows one at a time, because chips love one large job.`,
-        race(
+        lengths(
           'One big job:1|Row by row:60',
           'ms',
           'Example times. The big job does twice the arithmetic and still wins easily.',
@@ -556,7 +535,7 @@ So a head does not remember *where to look*. It has learned *how to decide* wher
         `If you do this calculation once with tiny numbers, the formula stops being scary. Two words and vectors of length two are plenty.
 
 You need four dot products for the scores, one division each, a softmax per row and two weighted sums. It fits on the back of an envelope. A large model does the same with bigger blocks, billions of times over.`,
-        walk(
+        story(
           'Scores=q · k gives 2 for the first word and 0 for the second.|Scale=Divide by √2. That leaves 1.41 and 0.|Shares=Softmax gives about 80% and 20%.|Mix=Take 80% of one value and 20% of the other. Done.',
         ),
       ),

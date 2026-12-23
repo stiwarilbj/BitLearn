@@ -1,24 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  chips,
-  choose,
-  cloud,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  sim,
-  steps,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, choose, cloud, compare, dial, guess, lengths, lesson, lines, loop, page, sim, steps, story, tiles, versus, waffle } from '../../read/model.ts'
 
 // The chance, in percent, that a majority of n independent voters is right if each is right 70% of the time.
 const crowd = (n: number) => {
@@ -45,7 +26,7 @@ A [[decision tree]] plays that game with data. It asks one question about one co
         `To predict, start at the top and answer until you can’t go any further. That’s it. No sums, no weights, and you can do it with your finger on the paper.
 
 Notice that you never answer *all* the questions. On a rainy day, nobody asks how far it is.`,
-        walk(
+        story(
           'Case=Dry day, 5 km to go.|Raining?=No. Take the right branch.|Under 3 km?=No again.|Answer=Bike. Two questions and done.',
         ),
       ),
@@ -190,7 +171,7 @@ It’s zero for a pure bag. For two flavors it can’t go higher than one half.`
         `You could also measure how often the leaf’s majority answer is wrong. It’s simpler, and it’s a bit blind. It often says that a question is useless when the question is making real progress.
 
 Gini notices when a group gets *more lopsided*, even if the majority stays the same. That makes it better at picking the next step.`,
-        flip(
+        compare(
           'By counting mistakes=Before: 2 mistakes in 10. After the split: still 2. “Useless question.”',
           'By Gini=Before: 0.32. After: 0.27. One side is now pure. “Good question.”',
           bars('Before|After', [2, 2], 'Mistakes in ten rows'),
@@ -202,7 +183,7 @@ Gini notices when a group gets *more lopsided*, even if the majority stays the s
         `With three or more, it works the same way. What’s the chance that two picks differ? Take one, and subtract the chance that they’re the same: each share times itself, added up.
 
 The more flavors there are and the more even they are, the closer you get to 1.`,
-        walk(
+        story(
           'Shares=50% lemon, 30% cherry, 20% mint.|Two the same=0.25 + 0.09 + 0.04 = 0.38.|Two different=1 − 0.38 = 0.62.|Compare=With two flavors, the highest possible value was 0.5.',
         ),
       ),
@@ -307,7 +288,7 @@ Trees made of data get the same treatment. This one grew far too large and is gr
         `For every branch, ask one question. If I replaced this whole branch with a single answer, how much worse would I do *on validation data*? If the answer is *not at all*, off it goes.
 
 Often you’ll do better without it. That branch had learned an accident, and now it’s gone.`,
-        walk(
+        story(
           'Full tree=Validation error 17%.|Remove a branch=16%. Better! It had learned noise.|Remove another=14%. Better again.|One more=19%. That one was useful, so put it back.',
         ),
       ),
@@ -381,7 +362,7 @@ It’s one of the few places in life where a committee gets smarter as it grows.
         `Train the same tree on the same data a hundred times, and you get the same tree a hundred times. A hundred copies of one opinion are one opinion.
 
 So every tree gets its own [[bootstrap sample]] of the rows, drawn with repetition. Training many models that way and letting them vote is called [[bagging]].`,
-        walk(
+        story(
           'Start=Rows A, B, C, D and E.|Tree 1=Draws A, C, C, D and E. B is missing, C counts twice.|Tree 2=Draws B, B, B, D and A. A different picture of the world.|Vote=Their mistakes differ, so they rarely all go wrong together.',
         ),
       ),
@@ -390,7 +371,7 @@ So every tree gets its own [[bootstrap sample]] of the rows, drawn with repetiti
         `There’s often one column that beats all others, and then every tree starts with it. They end up looking alike again. A random forest prevents that by offering only a few random columns at each question.
 
 It feels wrong to hide your best column. For a single tree, it is. For the group it’s worth it, since the others have to find a different way.`,
-        flip(
+        compare(
           'All columns on offer=Every tree begins with “income”. They agree, and they make the same mistakes.',
           'A few at random=One begins with “age”, one with “city”, one with “income”. Now a vote means something.',
           chips('income|income|income|income', [0, 1, 2, 3]),
@@ -430,7 +411,7 @@ So you can test every row using only the trees that never saw it. You get a vali
         `Say a home is worth 300. The first guess is the average, 200. The leftover is 100. A small tree learns to predict part of it. Now the leftover is smaller, and the next tree works on that.
 
 No tree ever sees the whole problem. Each one only sees what the others have left behind.`,
-        walk(
+        story(
           'Guess the average=200. Still missing 100.|Tree 1 adds 50=250. Still missing 50.|Tree 2 adds 25=275. Still missing 25.|Tree 3 adds 12.5=287.5. And so on, a bit closer each time.',
         ),
       ),
@@ -466,7 +447,7 @@ So you watch the validation error and stop when it turns. It’s the same trick 
         `Neural networks get the headlines. For ordinary tables with rows and columns, boosted trees are often still the ones to beat. They train in minutes on a laptop and don’t mind messy columns.
 
 If somebody asks you to predict which customers will leave, start there. You may never need anything else.`,
-        race(
+        lengths(
           'Boosted trees:3|Neural network:180',
           'minutes',
           'Typical time to train on a table with 100,000 rows. Your numbers will differ.',
@@ -499,7 +480,7 @@ Both are called an [[ensemble]]. They attack different problems.`,
         `A deep tree is jumpy: it follows every accident. Averaging many of them calms that down. A tiny tree is stiff: it misses most of the pattern. Adding many of them builds up the shape.
 
 So a forest fights *variance* and boosting fights *bias*. That’s why one uses deep trees and the other shallow ones.`,
-        cards(
+        tiles(
           'Forest=Starts with wild trees and averages the wildness away.|Boosting=Starts with trees that are too simple and stacks up their strengths.|A single tree=Easy to read. Usually beaten by both.',
         ),
       ),

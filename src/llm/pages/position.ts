@@ -1,27 +1,6 @@
 import { fmt, heat, nums, plane, ribbon, rotate, swap, tune } from '../model.ts'
 import { place, sketch, sort, spot } from '../../play/model.ts'
-import {
-  arcs,
-  cards,
-  chips,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  machine,
-  page,
-  parts,
-  ruler,
-  sim,
-  steps,
-  talk,
-  teach,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { arcs, chips, choose, compare, dial, formula, guess, labels, lines, machine, page, ruler, sim, steps, story, talk, teach, tiles, versus, waffle } from '../../read/model.ts'
 
 const letters = 'A|B|C|D|E'
 const turn = (deg: number, r = 1) => rotate(r, 0, (deg * Math.PI) / 180)
@@ -72,7 +51,7 @@ Bags are also tiny and quick, and it's easy to see why they chose what they chos
         `Before looking at solutions, write the wish list. Each place in the text should look different from the others. Places close together should look similar. And it would be nice if text longer than anything seen in training didn't break it.
 
 The three methods in this unit each do well on some of these and less well on others. Keep the list in mind as you meet them.`,
-        cards(
+        tiles(
           'Different=Position 3 and position 7 must not look the same.|Smooth=Position 3 should resemble position 4 more than position 90.|Open-ended=Position 10,000 should still mean something.',
         ),
       ),
@@ -129,7 +108,7 @@ Adding has a practical bonus as well. The vector stays the same width, so nothin
 
 That limit is a good reason to look for something smoother: a rule that gives *any* position a sensible vector, including positions the model has rarely seen.`,
         ribbon('Rows in the table', '1022|1023|1024|?', 'Nothing was learned past the end', [3]),
-        walk(
+        story(
           'Position 1,022=Seen in many training texts. The row is well tuned.|Position 1,024=The last row. Few texts were this long, so it got less practice.|Position 1,025=There is no row. The program stops with an error, or uses random numbers.',
         ),
       ),
@@ -268,7 +247,7 @@ Turning avoids that. The strength of a word's signal stays exactly as the model 
         `A real vector has far more than two numbers. RoPE splits it into pairs, and every pair becomes a little dial of its own.
 
 The first pairs spin quickly, so they notice whether two words are one or two places apart. The last pairs barely move, so they notice whether two words are in the same chapter. The comparison adds up the votes from all of them.`,
-        parts(
+        labels(
           'grid',
           'Pair 1=A large turn for every word. It tells neighbors apart.|Pair 2=A smaller turn. Good for distances within a sentence.|Pair 16=Slower again. It follows paragraphs.|Pair 32=Almost still. It only changes over thousands of words.',
         ),
@@ -429,7 +408,7 @@ Then you ask it to write, there is no future to copy from, and it produces nonse
         `Hiding the future is a choice, and it's the right one if you want to write. If the job is to *understand* a finished text, such as deciding whether a review is positive, you may as well read the whole thing.
 
 Models of that kind drop the mask and look both ways. They are good at judging and poor at writing, because they've never practiced with the future hidden.`,
-        flip(
+        compare(
           'Masked=Each word sees only what came before it. The model can write.',
           "Open=Each word sees the whole sentence. The model understands well, and it can't write one word at a time.",
           heat(
@@ -557,7 +536,7 @@ Drag the slider and count how many layers it takes before I can hear anything at
         `Telephone has a well-known flaw, of course. By the time the message reaches the end of the line, it can be about something else entirely.
 
 The same goes for layers. The sums tell you that a clue *could* arrive, not that it will arrive in good shape. At each step it competes for space with everything else. That is why many designs mix in some layers that can look all the way back.`,
-        walk(
+        story(
           'Layer 1=C picks up a trace of A.|Layer 2=E reads C, and gets some of that trace along with everything else.|Layer 3=G reads E. A is now a trace of a trace.|Layer 4=I hears about A at last, faintly.',
         ),
       ),

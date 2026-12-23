@@ -1,24 +1,5 @@
 import { bars, heat } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  loop,
-  machine,
-  note,
-  page,
-  sim,
-  stack,
-  strip,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, lanes, lesson, links, loop, machine, note, page, sim, stack, story, strip, talk, tiles, versus } from '../../read/model.ts'
 
 export const objects = [
   lesson(
@@ -99,7 +80,7 @@ A [[hash table]] is this cabinet. The drawer’s calculated from the key, once, 
         `If you write your own class and want to use it as a key, there are two rules to follow.
 
 The second one is what people forget most often. Then the same thing suddenly appears twice in a set.`,
-        cards(
+        tiles(
           'The key never changes=Its hash has to stay **the same for as long as it’s in there**.|Equal things, equal hashes=If you define *equals*, you have to define the **hash** as well.',
         ),
       ),
@@ -174,7 +155,7 @@ Two questions are enough to check it. Does it ask for *more* than was agreed? Do
         `The cure is usually not in the penguin. It’s in the bird.
 
 Small [[interfaces|interface]] are easier to keep. That’s the *I* in SOLID, by the way.`,
-        flip(
+        compare(
           'One big promise=*Bird*: eat, sleep, **fly**. The penguin can’t keep it.',
           'Several small ones=*Bird*: eat, sleep. *Flyer*: fly. **Everyone promises only what they can do.**',
           stack('Bird: eat, sleep, fly|Penguin?', 1),
@@ -245,7 +226,7 @@ With only one kind of milk, separate parts even look like more work. That’s wh
         `Say the sentence out loud, and you’ll usually hear which one is right.
 
 If you hesitate, take *has a*. You can swap a part later. You can’t swap your parents.`,
-        cards(
+        tiles(
           'A dog … an animal.=**Is an** animal. Inheritance fits.|A car … an engine.=**Has an** engine. Put it in as a part.|A report … a PDF exporter.=**Has an** exporter. Tomorrow, it’ll have a different one.|A manager … an employee.=Hm. Today, yes. What about when the **role changes**?',
         ),
       ),
@@ -263,7 +244,7 @@ No. If something really *is* a special case and stays one, it’s short and clea
         `There’s one more advantage. A part can be replaced while the program runs, for example in a test.
 
 You’ll see that again in the unit about testing. Code that’s put together from parts is easy to test.`,
-        flip(
+        compare(
           'In real life=The report has a part that **sends emails**.',
           'In a test=The report gets a part that only **writes down** what it would have sent.',
           machine('Report', 'THE Mailer', 'Real email'),
@@ -298,7 +279,7 @@ An open file is such a door. If the program jumps out because of an error, the l
         `In Python, it’s *with*, in Java, *try-with-resources*, and in Go, *defer*. The idea is always the same.
 
 You write *open* once, and the closing comes for free. It doesn’t get any better than that.`,
-        flip(
+        compare(
           'Everything’s fine=Open, read, **close**, carry on.',
           'Something breaks=Open, error, **close**, pass on the error.',
           strip('open|read|close|go on', [2]),
@@ -346,7 +327,7 @@ That’s [[reference counting]]. Python works like this, and so do Swift and *sh
         `Two rooms, and the key to each one is in the other. Nobody from outside can get in any more.
 
 According to the list, everything’s in order. In reality, nobody will ever get in again.`,
-        walk(
+        story(
           'Start=Two objects. A name leads to the first, and they point to each other.|Counts=The first one has 2, and the second has 1.|The name goes=The first one now has 1. The second still has 1.|Forever=Neither gets to 0. **They stay, although nobody can reach them.**',
         ),
       ),
@@ -357,7 +338,7 @@ According to the list, everything’s in order. In reality, nobody will ever get
         `Each has a weakness. That’s why Python uses both.
 
 A good sentence for an interview: *counting is quick and local, tracing is thorough and takes breaks*.`,
-        flip(
+        compare(
           'Counting=Cleans up **right away**. But it can’t see circles.',
           'Tracing=Starts from the names and marks all that it can **reach**. The rest goes, circles too. But it takes a moment.',
           note('Counts', 'A: 1|B: 1'),
@@ -413,7 +394,7 @@ On your own computer, with a thousand rows, you don’t notice anything. Then co
         `Not everything works in one pass. For which one do you need more?
 
 If you’re asked whether something can be streamed, ask yourself: *what do I need to remember from all that’s gone by?*`,
-        cards(
+        tiles(
           'Sum, count, maximum=**One number** is enough.|Average=**Two** numbers: the total and how many.|Median=Exactly? Then you need **nearly everything**.|The ten largest=A **heap** with ten places.',
         ),
       ),
@@ -495,7 +476,7 @@ Strings and tuples in Python are like that. If you want something different, you
         `Nearly all the questions in this unit come down to one: *who else knows this object?*
 
 Now we’ll leave the computer. What happens when you type in an address and press Enter?`,
-        cards(
+        tiles(
           'Two names, one object?=Then a change through one is visible **through the other**.|Mutable keys?=They end up in the **wrong drawer**.|Who closes the file?=The **with**, no matter what happens.|Why isn’t it freed?=Something can **still reach it**. Or it’s a circle.',
         ),
       ),

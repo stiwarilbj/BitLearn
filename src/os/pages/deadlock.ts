@@ -1,28 +1,4 @@
-import {
-  branch,
-  cards,
-  chips,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  loop,
-  map,
-  note,
-  page,
-  parts,
-  runs,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, choose, code, compare, dial, guess, labels, lanes, lesson, lines, loop, map, note, page, runs, sim, stack, steps, story, strip, table, tiles, walk } from '../../read/model.ts'
 
 export const deadlock = [
   lesson(
@@ -98,7 +74,7 @@ All four have to be there together. This list is from 1971, and it’s still in 
         `Tap each one, and picture the four cars at the crossing.
 
 Each of these rules is reasonable by itself. It’s only together that they become a trap.`,
-        parts(
+        labels(
           'grid',
           'Only one may have it=Two cars can’t stand on the same spot.|Hold and wait=Each car keeps its spot while it waits for the next one.|No taking away=Nobody can lift a car off the crossing.|A circle=Everyone waits for the next, all the way around.',
         ),
@@ -213,7 +189,7 @@ The banker has to be careful. If everyone has a bit and nobody has enough, no ho
         `Two coins are left in the bank. Can everybody still finish?
 
 There’s one order in which everybody finishes, and one is enough. So this is a [[safe state]], and the banker can sleep.`,
-        walk(
+        story(
           'Look=2 coins are left. Ana needs 4, Cal needs 5, and Ben needs only 1.|Ben=Ben gets 1, finishes and gives back 3. Now there are 4.|Ana=Ana gets 4, finishes and gives back 7. Now there are 7.|Cal=Cal gets 5 and finishes. All 10 coins are back.',
         ),
       ),
@@ -245,7 +221,7 @@ Think of driving without a spare tire. Most of the time, you’ll arrive. You ju
         `The method is beautiful, and you’ll hardly find it in an ordinary system. It needs to know in advance how much everyone could *ever* want.
 
 But the thought behind it lives on. It’s the same as in [[admission control]]: check before you promise.`,
-        cards(
+        tiles(
           'A general computer=Programs don’t say what they’ll need. The method **doesn’t fit**.|A machine with fixed tasks=Everything is known in advance. It **can work**.|A cloud provider=Reserves the maximum before it starts something. **Same idea**, simpler.',
         ),
       ),
@@ -296,7 +272,7 @@ It’s called [[aging]]. For once, getting older is an advantage.`,
         `Both feel the same if you’re the one who’s waiting. The cause and the cure are different.
 
 A quick test: is *anyone* getting something done? If so, it’s not a deadlock.`,
-        cards(
+        tiles(
           'Nobody moves=**Deadlock.** The cure: break the circle.|All the others move=**Starvation.** The cure: let waiting count.|Everyone moves, nobody arrives=A third kind. It’s coming up in the **next lesson**.',
         ),
       ),
@@ -332,7 +308,7 @@ Nobody’s standing still, both are friendly, and neither gets past. In computin
         `It often starts with a well-meant repair. Someone has a [[deadlock]] and builds in: *if I can’t get the second lock, I’ll give back the first and try again.*
 
 In reality, tiny differences usually break the pattern after a while. But *usually* and *after a while* aren’t words you’d like to read about your bank.`,
-        walk(
+        story(
           'Grab=Both take their first lock.|Fail=Both want the other’s lock. It’s taken.|Give back=Both politely release what they have.|Again=Both try again, at the same moment. We’re back at the start.',
         ),
       ),
@@ -401,7 +377,7 @@ The scheduler has made no mistake. It always chose the most important task that 
         `The solution is elegant: as long as the intern has the key that the boss is waiting for, the intern is as important as the boss.
 
 It’s called [[priority inheritance]]. As soon as the lock is given back, the loan ends.`,
-        flip(
+        compare(
           'Without inheritance=Medium pushes Low aside. High waits for as long as Medium likes.',
           'With inheritance=Low counts as High for a moment, finishes quickly and releases the lock. High waits only briefly.',
           runs('High:- - - - - - H H|Medium:- - M M M M - -|Low:L L - - - - L -', [6]),
@@ -481,7 +457,7 @@ So after the first shock, the real work begins: find the two places in the code 
         `Four ways of not getting anywhere, and they all look alike from a distance.
 
 If you can name what you see, you’re halfway to the solution.`,
-        cards(
+        tiles(
           'Everyone sleeps, in a circle=**Deadlock**: agree on an order.|Everyone’s busy, nothing gets done=**Livelock**: add some chance.|One is always passed over=**Starvation**: let waiting count.|An important one waits for an unimportant one=**Priority inversion**: lend the priority.',
         ),
       ),

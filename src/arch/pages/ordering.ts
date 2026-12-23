@@ -1,23 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  loop,
-  page,
-  race,
-  runs,
-  sim,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, dial, guess, lanes, lengths, lesson, loop, page, runs, sim, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const ordering = [
   lesson(
@@ -37,7 +19,7 @@ Up to now, we’ve only made sure that each card is right. That’s [[coherence]
         `The processor carries out your program faithfully, doesn’t it? It does. But there are three places where the order can change.
 
 From inside, everything looks right. Only another core, looking in from outside, can notice.`,
-        cards(
+        tiles(
           'Store buffer=A write **waits** in there while the next read goes ahead.|Different lines=One’s already here, and the other **has to be fetched**.|The compiler=It swaps lines if **your thread** doesn’t notice the difference.',
         ),
       ),
@@ -48,7 +30,7 @@ From inside, everything looks right. Only another core, looking in from outside,
         `So there has to be an agreement: which orders can happen, and which can’t? This is called the [[memory model]].
 
 That’s why there are programs that run for years on a laptop and then fail on a phone. The error was always there. It was just never visible.`,
-        flip(
+        compare(
           'Strict: Intel and AMD=Almost everything stays in order. Only a read may overtake an earlier write.',
           'Loose: Arm=Nearly anything may be swapped, unless you say otherwise. That makes the chip simpler and saves power.',
         ),
@@ -161,7 +143,7 @@ So it’s nearly always over before anybody looks. *Nearly* always.`,
         `You could make the core wait after each write until everyone’s seen it. Then there’d be no confusion.
 
 Every tenth instruction is a write. So people prefer the speed, and take the confusion in small doses.`,
-        race(
+        lengths(
           'With a buffer:1|Waiting each time:80',
           'cycles',
           'A write should be done in one cycle, not in eighty.',
@@ -217,7 +199,7 @@ But a flag that's been raised stays in the store buffer for a while, and nobody 
         `What if each of them waits after writing until its flag is visible to everyone?
 
 It’s only one instruction, and it makes the difference between *usually right* and *right*.`,
-        flip(
+        compare(
           'Without a fence=Write, look. The writes may still be on their way. **Both may get in.**',
           'With a fence=Write, **wait**, look. At least one of them sees the other’s flag.',
           runs('A:write look - -|B:write look - -|Visible:- - A B', [], true),
@@ -257,7 +239,7 @@ The order matters. First the contents, then the flag. That’s how nearly all ha
         `You need something on both sides to keep the order.
 
 They’re weaker than a full [[memory fence]], and cheaper. On Intel processors, they cost nothing at all, because it’s the normal case there anyway.`,
-        cards(
+        tiles(
           'Release=For the writer: **everything I did before** this has to be visible first.|Acquire=For the reader: **everything I do after** this really happens after it.',
         ),
       ),
@@ -355,7 +337,7 @@ There’s an instruction that does just that, in a single step. It’s called [[
         `There’s a 20 in memory. Two threads try their luck, and only one of them has the right picture.
 
 Nobody has to wait, and nobody has to lock anything. You just try it.`,
-        flip(
+        compare(
           'CAS(expect 20, new 21)=It matches. Now it’s **21**. Answer: *it worked*.',
           'CAS(expect 19, new 20)=It doesn’t match. It stays **20**. Answer: *it’s 20*.',
           bars('Before|After', [20, 21], 'In memory'),
@@ -369,7 +351,7 @@ Nobody has to wait, and nobody has to lock anything. You just try it.`,
         `With CAS, you can build nearly anything: counters, queues, locks, lists.
 
 It’s been proven: with this one instruction, any shared data structure can be built without locks. With plain reading and writing, you can’t.`,
-        walk(
+        story(
           'Read=What does it say now? 20.|Calculate=What should it say? Whatever I like, for example 20 × 2.|Try=CAS: if it still says 20, put in 40.|Failed?=Somebody was faster. Start again from the top.',
         ),
       ),
@@ -436,7 +418,7 @@ But it’s much harder to write correctly. The usual advice: use a lock, until y
         `Eight cores, and none of them sees the same thing at the same time. And still it works.
 
 You now know how to keep a handful of cores in agreement. What if you have ten thousand of them that all do the same?`,
-        cards(
+        tiles(
           'Store buffer=Makes writes fast and **late**.|Fence=**Wait** until it’s visible.|Release and acquire=First the **contents**, then the flag.|Atomic=Three steps in **one piece**.',
         ),
       ),

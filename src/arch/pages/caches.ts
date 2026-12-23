@@ -1,23 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  links,
-  page,
-  parts,
-  runs,
-  shelf,
-  sim,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { code, dial, formula, guess, labels, lanes, lesson, links, page, runs, shelf, sim, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const caches = [
   lesson(
@@ -34,7 +16,7 @@ A [[cache]] is a processor’s fridge. If the data’s in there, it’s called a
         `The cache is a thousand times smaller than memory. You’d think that you’d almost never find anything in there. In practice, it’s a hit in more than 95 of 100 cases.
 
 This habit of programs is called [[locality]]. If it didn’t exist, the computer you’re using would be fifty times slower.`,
-        cards(
+        tiles(
           'A loop with a counter=The counter is read **again and again**. It’s in the cache after the first time.|A list, from front to back=The next element is **right next to** the last one.|A function that’s called often=Its instructions are always **the same ones**.',
         ),
       ),
@@ -270,7 +252,7 @@ In a [[cache]], this name is called the [[tag]]. It’s simply the rest of the a
         `It’s the same three steps for every read, billions of times per second.
 
 All of it takes about a nanosecond. The data is even read at the same time as the tag is compared. If it turns out that the tag’s wrong, it’s thrown away.`,
-        walk(
+        story(
           'Cut=The address is split into tag, set and offset.|Find=The set says where to look.|Compare=Is the tag there the same? Is the line valid?|Hit=If yes, the offset picks the byte.',
         ),
       ),
@@ -349,7 +331,7 @@ Eight places come close to the ideal, and eight labels can still be compared at 
         `Here’s how a common L1 cache is built. You can check the numbers yourself.
 
 You now also know which bits do what: 6 for the byte, 6 for the set, and the rest is the label.`,
-        parts(
+        labels(
           'row',
           '64 sets=The address says which one.|8 ways=Eight places in each set. All eight labels are compared at once.|64 bytes=The length of a line.|32 KB=64 × 8 × 64 = 32,768 bytes.',
         ),
@@ -404,7 +386,7 @@ Look at the step from 1% to 2%. It seems tiny, but it makes everything a third s
         `The formula has three numbers in it, and you can work on each of them.
 
 Unfortunately, they pull in different directions. A larger cache misses less often, but it’s slower at each hit.`,
-        cards(
+        tiles(
           'A shorter hit time=Make the cache **small and simple**.|Fewer misses=Make it **larger**, with more ways.|A smaller penalty=Put a **second cache** behind the first.',
         ),
       ),

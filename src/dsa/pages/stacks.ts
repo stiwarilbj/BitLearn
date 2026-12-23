@@ -1,24 +1,5 @@
 import { chain, net, row, tall } from './boards.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  loop,
-  note,
-  page,
-  parts,
-  race,
-  ruler,
-  sim,
-  stack,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, formula, guess, labels, lengths, lesson, loop, note, page, ruler, sim, stack, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const stacks = [
   lesson(
@@ -200,7 +181,7 @@ print(len(temps), "days, moves:", moves)`,
         `Once you know this pattern, you’ll recognize it in disguise.
 
 The question is always: *who’s the first one to the left or right that beats me?*`,
-        cards(
+        tiles(
           'Stock prices=For how many days has the price been lower than today?|A skyline=How far can a rectangle stretch before it meets a lower roof?|Traffic=Which car will I catch up with first?',
         ),
       ),
@@ -232,7 +213,7 @@ Here’s a classic interview puzzle: you only have piles. Can you make a line?`,
         `A pile of mail has Monday at the bottom and Wednesday on top. Pick up one letter after the other and make a new pile.
 
 Two reversals cancel out. Last in, first out, done twice, is first in, first out.`,
-        flip(
+        compare(
           'As it arrived=Wednesday is on top. Monday has to wait.',
           'Turned over=Now Monday is on top, and that’s who should go first.',
           stack('Wed|Tue|Mon', 0),
@@ -318,7 +299,7 @@ Each side has its own reason for sending people away. Check the front first, the
         `Without the line, you’d search each window for its largest number. Let’s say it’s a thousand numbers wide.
 
 It’s the bookkeeping from the last lessons again. Everyone comes in once and leaves once, so it can’t be more than two moves per number.`,
-        race(
+        lengths(
           'Search it all:1000|Keep candidates:2',
           'steps',
           'Two steps on average, for a window of any width.',
@@ -349,7 +330,7 @@ A [[linked list]] works like that. Each [[node]] holds a value and knows where t
         `Tap the three parts. There isn’t much to see, and that’s the charm of it.
 
 Inserting something in the middle is cheap: change two arrows. Finding the hundredth item is expensive: follow a hundred of them.`,
-        parts(
+        labels(
           'row',
           'Value=The thing you actually want to store.|Next=The way to the following node. It’s the only connection there is.|None=The last node points at nothing. That’s how you know it’s over.',
         ),

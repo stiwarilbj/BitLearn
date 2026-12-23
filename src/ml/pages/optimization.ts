@@ -1,26 +1,5 @@
 import { bars, curve, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  fit,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  ruler,
-  sim,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, choose, code, compare, dial, fit, formula, guess, lengths, lesson, lines, loop, page, ruler, sim, story, strip, tiles, versus } from '../../read/model.ts'
 
 export const optimization = [
   lesson(
@@ -37,7 +16,7 @@ Draw *how bad it is* against *where the knob is*, and you get a curve. In machin
         `Each point on the curve is a complete test. You set the weight to some value, run every training example through the model, and add up the misses. That gives you a single number, the height at that spot.
 
 So the curve is made of your data. Other examples would give you another curve with its bottom somewhere else.`,
-        walk(
+        story(
           'Weight 1=Every prediction is far too low. Loss 16.|Weight 3=Closer. Loss 4.|Weight 5=Nearly perfect. Loss 0.2.|Weight 7=Too high now. Loss 4 again.',
         ),
       ),
@@ -60,7 +39,7 @@ With one weight you could try a hundred values. With two you’d need a hundred 
         `A bowl is the friendly case. It has one bottom, and every slope leads there. Linear models with squared loss always give you a bowl.
 
 Neural networks give you a mountain range, with ridges, valleys and flat plains. You may never find *the* lowest point. It turns out that a reasonably low valley is good enough, and there are plenty of those.`,
-        flip(
+        compare(
           'A bowl=One lowest point. You can’t go wrong for long.',
           'A mountain range=Many valleys. Some are deeper, and most of the deep ones work about equally well.',
           lines('Loss:9 5 2 1 2 5 9', 'Weight', 'Loss'),
@@ -109,7 +88,7 @@ It trips everybody up at first. The gradient points toward *more* loss, and you 
         `You could measure the tilt by taking a tiny step and looking at how the loss changes. That works, and it’s slow, since every weight needs a step of its own.
 
 Calculus gives you the same number from a formula, for every weight at once. That shortcut is what made training large models possible.`,
-        walk(
+        story(
           'Stand=At weight 7, the loss is 16.|Tiny step=At weight 7.01, the loss is 16.08.|Divide=0.08 ÷ 0.01 = 8. That’s the slope.|Decide=It’s positive, so the weight should go down.',
         ),
       ),
@@ -148,7 +127,7 @@ As a formula it fits on one line, and it’s the line behind nearly every model 
         `Say the weight is 10 and the slope there is 4. With a rate of 0.5, the step is 2, and you land at 8. There you feel the slope again, and it has become gentler.
 
 So the steps shrink by themselves as you get close to the bottom. Nobody has to tell the program to slow down.`,
-        walk(
+        story(
           'Start=Weight 10, slope 4. The step is 0.5 × 4 = 2.|Step 1=Weight 8, slope 2. The step is 1.|Step 2=Weight 7, slope 1. The step is 0.5.|Step 3=Weight 6.5. The bottom is at 6, and each step covers half of what’s left.',
         ),
       ),
@@ -262,7 +241,7 @@ So many people start high and lower the rate as they go. It’s a bit like parki
         `You want to know whether people like a new recipe. You could ask all 500 guests and be certain. Or you could ask 10, get a rough answer within a minute, adjust the salt, and ask 10 others.
 
 By the time the first method has its answer, the second has improved the recipe fifty times.`,
-        race(
+        lengths(
           'Ask ten guests:1|Ask all 500:50',
           'minutes',
           'Fifty rough answers beat one perfect answer.',
@@ -391,7 +370,7 @@ Training is similar. For a while the model gets better at the *job*. Then it onl
         `After each epoch, check the loss on the validation rows. If it’s the best so far, save a copy of the model. If it isn’t, carry on for a while.
 
 When there has been no new best for some time, stop and go back to the saved copy. This is [[early stopping]].`,
-        walk(
+        story(
           'Epoch 3=0.48. A new best, so save it.|Epoch 4=0.41. New best, save.|Epoch 5=0.44. Not better. Wait.|Epoch 6=0.52. Still not better. Stop, and load the copy from epoch 4.',
         ),
       ),
@@ -466,7 +445,7 @@ If you ever get lost, skip the algebra and ask the hill: does the ground fall to
         `Real landscapes are steep in some directions and flat in others. One rate has to serve them all. Choose it for the steep direction and you crawl along the flat one. Choose it for the flat one and you explode.
 
 Methods like Adam get around this by giving every weight its own step size, based on how steep things have been for that weight lately.`,
-        flip(
+        compare(
           'One rate for all=Perfect for weight A, much too slow for weight B.',
           'A rate for each=Both arrive at about the same time.',
           bars('Weight A|Weight B', [95, 12], 'Distance covered after 100 steps', '%', 100),
@@ -478,7 +457,7 @@ Methods like Adam get around this by giving every weight its own step size, base
         `When a run goes wrong, it’s tempting to blame the model. The boring causes are more likely, and quicker to check.
 
 Try to make it memorize ten examples first. A healthy setup reaches almost zero loss on those within a minute. If it can’t even do that, there’s a bug, and more data won’t help.`,
-        cards(
+        tiles(
           'The loss explodes=The learning rate is too high. Divide it by ten.|The loss doesn’t move=The rate is too low, or the labels don’t line up with the inputs.|Training falls, validation rises=It’s memorizing. Stop earlier, or get more data.',
         ),
       ),

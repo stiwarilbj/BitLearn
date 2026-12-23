@@ -1,23 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  chips,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  page,
-  runs,
-  shelf,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, code, compare, dial, guess, lesson, links, page, runs, shelf, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const vectors = [
   lesson(
@@ -34,7 +16,7 @@ export const vectors = [
         `In a normal addition, the adding itself is the smallest part. Fetching, decoding and keeping order cost ten times as much.
 
 That’s why nearly every processor has such wide registers, even the one in your phone.`,
-        flip(
+        compare(
           'One at a time=8 additions: 8 × fetch, 8 × decode, 8 × add.',
           'All at once=8 additions: **1** × fetch, **1** × decode, 8 × add.',
           bars('Around it|Adding', [80, 8], 'Energy, as an example', '', 80),
@@ -90,7 +72,7 @@ With [[vectors|vector]], it’s like that all the time. The data almost never fi
         `There are three ways to handle the last few numbers.
 
 The third one is the most elegant. It needs only one loop, for any length.`,
-        cards(
+        tiles(
           'One at a time=Simple. But up to seven slow extra steps, and a **second loop** in the program.|Pad it=Add zeros until it fits. Works if **nobody minds** the extra numbers.|A mask=Switch off the empty lanes. **One** step, no extra loop.',
         ),
       ),
@@ -164,7 +146,7 @@ There’s a catch, though. You need as many adders as there are pairs in the fir
         `Lanes like to work side by side, each on its own. But here, they have to talk to each other.
 
 So you put it off for as long as you can: each lane adds up its own column, and only at the very end are they combined.`,
-        flip(
+        compare(
           'Down the columns=Each lane keeps its own sum. **Fast**, no talking.',
           'Across the lanes=The lanes have to be shuffled so that neighbors meet. **Slow.**',
           runs('Lane 1:3 4 1 2|Lane 2:5 1 0 3|Lane 3:2 2 6 1|Lane 4:1 7 2 4', [0, 1, 2, 3], true),
@@ -279,7 +261,7 @@ If you read every eighth number, you need eight times as many trips and use only
         `Each particle in a game has an x, a y and a z. You need all of the x’s.
 
 For CPUs, that’s often a good idea. For graphics cards, it’s nearly a must.`,
-        flip(
+        compare(
           'By particle=x y z x y z x y z: only every third number is needed.',
           'By property=x x x, y y y, z z z: **everything that’s brought along is needed**.',
           strip('x|y|z|x|y|z|x|y', [0, 3, 6]),
@@ -323,7 +305,7 @@ A [[GPU]] does the same with memory. A group asks for something, and until it ar
         `Both have the same problem: memory is slow. But they solve it in opposite ways.
 
 One wants to finish a single task as early as possible. The other wants to get as much done as possible overall.`,
-        flip(
+        compare(
           'CPU=Large caches, guessing ahead, reordering. **The wait should not even happen.**',
           'GPU=Small caches, thousands of threads. **The wait may happen, others will fill it.**',
         ),
@@ -448,7 +430,7 @@ This number has a name: [[arithmetic intensity]]. The higher it is, the less the
         `With tiles, as you know from the caches. There are other ways, too.
 
 All three do the same thing: they put more work into each trip.`,
-        cards(
+        tiles(
           'Larger batches=The same weights are loaded **once** and used for 64 questions at a time.|Tiles=Stay with a small piece until **everything’s done** with it.|Smaller numbers=With 8 bits instead of 32, **four times** as many fit into the same trip.',
         ),
       ),
@@ -466,7 +448,7 @@ And building one takes three years and costs hundreds of millions. What if by th
         `CPU, GPU or special chip: they all struggle with the same thing, and they all have different answers.
 
 You now know all the pieces. In the last unit, you’ll use them all at once.`,
-        cards(
+        tiles(
           'SIMD=**One instruction**, many numbers.|GPU=Fills waiting time with **other groups**.|Divergence=Different ways **one after the other**.|Accelerator=Uses each byte **as often as possible**.',
         ),
       ),

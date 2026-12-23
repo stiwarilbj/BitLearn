@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  choose,
-  code,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  note,
-  page,
-  parts,
-  race,
-  runs,
-  sim,
-  stack,
-  steps,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, guess, labels, lanes, lengths, lesson, links, note, page, runs, sim, stack, steps, story, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const networking = [
   lesson(
@@ -48,7 +28,7 @@ Nothing’s being spread. The old answers simply expire, one by one.`,
         `You’re moving to a new server on Saturday. What do you do, and when?
 
 Whoever changes the TTL only on Saturday is too late. The old, long one is still out there.`,
-        walk(
+        story(
           'Thursday=Lower the TTL from one day to five minutes.|Friday=Wait. The old answers with the long TTL expire.|Saturday=Change the address. After five minutes, everyone knows it.|Sunday=Turn off the old server, and raise the TTL again.',
         ),
       ),
@@ -199,7 +179,7 @@ A web server is reached on [[port]] 443, always and by everyone. For each connec
         `Every TCP connection is identified by four numbers. Tap each one.
 
 If at least one of them is different, it’s a different connection. That’s the whole secret.`,
-        parts(
+        labels(
           'row',
           'My address=Which computer am I?|My port=Which connection on my computer? Picked at random for each one.|Their address=Which server?|Their port=Which service there? For HTTPS, it’s always 443.',
         ),
@@ -252,7 +232,7 @@ With one message fewer, one of the two wouldn’t know whether they can be heard
         `One [[round trip]] goes by before you can ask for anything. How long is it?
 
 No fast connection helps against this. It’s distance, and light can only go so fast.`,
-        race(
+        lengths(
           'Same city:5|New York to London:75|New York to Sydney:200',
           'milliseconds',
           'The further away, the longer the first hello.',
@@ -317,7 +297,7 @@ If a packet from the middle is lost, the ones behind it still trigger answers, a
         `You load ten pictures over one connection. A packet from the first one is lost.
 
 That’s called *head-of-line blocking*. It’s the main reason why HTTP/3 does without TCP.`,
-        flip(
+        compare(
           'With TCP=All ten pictures wait, even the nine that **are complete**.',
           'With HTTP/3=Only the first picture waits. The other nine **are displayed**.',
           strip('lost|waits|waits|waits', [0]),
@@ -357,7 +337,7 @@ There’s data that you need complete, like a bank transfer. And there’s data 
         `50 packets per second, and one of them is lost.
 
 You’ve probably never noticed. With a delay of a second, though, you’d keep interrupting each other.`,
-        flip(
+        compare(
           'Wait for it=It’s sent again. The call **stops** for a moment, and is behind from then on.',
           'Skip it=20 ms are missing. The program fills the gap **with something similar**.',
           strip('a|b|wait|wait|c|d', [2, 3]),
@@ -444,7 +424,7 @@ Nearly all of this is waiting for answers. The line itself is almost empty, so m
         `You can now tell the first half of *what happens when I type in a URL?*
 
 The connection’s there. In the next unit, somebody finally says something: HTTP.`,
-        cards(
+        tiles(
           'DNS=From a name to an address. With an **expiry time**.|TCP=Everything arrives, **in order**. Or you’re told.|UDP=Quick to forget. For whatever **expires**.|Small page, slow anyway?=Count the **round trips**.',
         ),
       ),

@@ -1,26 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  note,
-  page,
-  parts,
-  runs,
-  shelf,
-  stack,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, choose, compare, dial, guess, labels, lesson, links, note, page, runs, shelf, stack, story, strip, table, tiles, versus, waffle } from '../../read/model.ts'
 
 export const isolation = [
   lesson(
@@ -37,7 +16,7 @@ On Unix, each file belongs to an [[owner]] and to a group. For everybody else, t
         `In a list of files, you see something like \`rwxr-x---\`. It’s not a secret code. Cut it into three parts.
 
 With a bit of practice, you’ll read it at a glance.`,
-        parts(
+        labels(
           'row',
           'rwx=The owner may read, write and run it.|r-x=The group may read and run it, but not change it.|---=Everyone else may do nothing at all.',
         ),
@@ -101,7 +80,7 @@ The third one surprises many people: you see the names, and you still can’t ge
         `To get to \`/home/kim/plan.txt\`, you walk through three folders. How many permissions do you need?
 
 If you ever see *permission denied* although the file is open to everyone: look at the folders above it.`,
-        walk(
+        story(
           '/=You need the right to walk through the root. Everyone has it.|home=Walk through this one, too.|kim=And through this one. If Kim has closed it, your way ends here.|plan.txt=Only now do the letters of the file itself matter.',
         ),
       ),
@@ -140,7 +119,7 @@ With programs, this attitude is called [[least privilege]]. Give each one what i
         `A program for viewing pictures has a security hole. Somebody sends you a manipulated photo.
 
 The hole is the same both times. The difference was decided long before.`,
-        flip(
+        compare(
           'With all your rights=The attacker reads your mail, your photos and your passwords. After all, the program could, too.',
           'Locked in=The attacker can read exactly one picture: the one they sent you.',
           waffle('Within reach:100'),
@@ -154,7 +133,7 @@ The hole is the same both times. The difference was decided long before.`,
         `A web server needs a special right to start, because port 80 is reserved. After that, it doesn’t need it anymore.
 
 The dangerous part then no longer has the dangerous rights. Many services have been built this way for decades.`,
-        walk(
+        story(
           'Start=It begins with all rights.|Prepare=It opens port 80 and its log file.|Give up=It becomes an ordinary user. There’s no way back.|Work=Only now does it talk to strangers from the internet.',
         ),
       ),
@@ -199,7 +178,7 @@ In Linux, a [[namespace]] does this with process numbers. Inside, the numbering 
         `Process numbers are only one of several things. For each one, the kernel can show a group its own version.
 
 Put them all together, and a program believes it has a computer to itself. That’s the main ingredient of a [[container]].`,
-        parts(
+        labels(
           'grid',
           'Processes=It sees only its own, starting at 1.|Network=It has its own address and its own ports.|Files=It sees its own root folder with other files in it.|Host name=It believes that the computer has a different name.',
         ),
@@ -211,7 +190,7 @@ Put them all together, and a program believes it has a computer to itself. That�
         `From inside, you can’t see out. But what about the other way around?
 
 So the numbers aren’t secret. Whoever runs the host can see everything and end everything.`,
-        flip(
+        compare(
           'From inside=Two processes: number 1 and number 2. Nothing else seems to exist.',
           'From outside=Hundreds of processes. Two of them are the ones in the container, numbers 713 and 714.',
           note('ps in the container', '1: server|2: worker'),
@@ -300,7 +279,7 @@ A *weight* says: if it gets tight, you get this part. If nobody else wants it, y
         `A program asks: *how many cores do I have?* The computer answers: *64*. So it starts 64 threads. But its budget is only enough for 2 cores.
 
 Good runtimes ask about the budget today, and not about the cores.`,
-        walk(
+        story(
           'Start=64 threads begin at the same moment.|After 3 ms=The budget for this period is used up. All 64 stop.|After 100 ms=Everything starts again, for another 3 ms.|Better=Two threads could run without a break and would get the same amount done, with no pauses.',
         ),
       ),
@@ -332,7 +311,7 @@ So you throw out something of your *own*. For memory, a [[control group]] works 
         `It’s not only what the program itself requested. Files that it reads and that stay in the [[page cache]] count as well.
 
 That’s good news. Before anyone gets hurt, there’s something that can be given up.`,
-        parts(
+        labels(
           'row',
           'Program data=Can’t simply be thrown away. If there’s swap, it can be moved there.|File cache=Can be dropped at once. It’s still on the disk.|Kernel records=Small, but they count, too: for processes, connections and files.',
         ),
@@ -344,7 +323,7 @@ That’s good news. Before anyone gets hurt, there’s something that can be giv
         `A group may use 512 MB. It has 480 and wants another 50.
 
 So a container can die although the computer has a hundred gigabytes free. Now you know why.`,
-        walk(
+        story(
           'Request=480 + 50 = 530. That’s 18 too many.|Look=Is there any file cache in the group? Yes, 60 MB.|Clear=18 MB of it are dropped.|Granted=Now there are exactly 512. The request succeeds.',
         ),
       ),
@@ -383,7 +362,7 @@ Two processes share a room. Two [[containers|container]] are apartments in the s
         `The most important difference is hidden at the very bottom: what does the [[host]] share with its tenants?
 
 If there’s a hole in the shared kernel, an attacker gets from one container into all of them. With virtual machines, they’d first have to break through the [[hypervisor]].`,
-        flip(
+        compare(
           'Containers=All of them use the *same* kernel, that of the host.',
           'Virtual machines=Each one brings its *own* kernel. Below is a thin layer that shares out the hardware.',
           stack('App 1  ·  App 2|One kernel|Hardware', 1),
@@ -397,7 +376,7 @@ If there’s a hole in the shared kernel, an attacker gets from one container in
         `The [[guest]] thinks that it’s running on real hardware. It has page tables and believes that frame 5 is really frame 5.
 
 Without help from the hardware, that would be terribly slow. Processors have had it built in since about 2006.`,
-        walk(
+        story(
           'Program=It says: address 100.|Guest table=The guest’s kernel translates it to “frame 5”. For the guest, that’s real memory.|Host table=But “frame 5” is only an invention. The host translates it once more: to frame 812.|Memory=Only frame 812 really exists.',
         ),
       ),
@@ -406,7 +385,7 @@ Without help from the hardware, that would be terribly slow. Processors have had
         `There’s no winner, only suitable and less suitable ones.
 
 Large providers combine both: each customer gets a small virtual machine, and inside it the containers are running.`,
-        cards(
+        tiles(
           'Programs from strangers=**Virtual machines.** The wall has to be thick.|Fifty of your own services=**Containers.** They start in a blink and need little.|Windows on a Linux computer=**Virtual machine.** A container can’t bring its own kernel.',
         ),
       ),
@@ -455,7 +434,7 @@ There’s no call named *create container*. A tool such as Docker makes a handfu
         `What happens if one of the parts is missing?
 
 Each part closes a different gap, and none of them can replace another one. That’s why it takes all of them.`,
-        cards(
+        tiles(
           'Without the view=It works, but the programs see and disturb each other: same ports, same file names.|Without the limits=One program eats up the entire computer.|Without fewer rights=A break-in in the container quickly becomes a break-in on the host.',
         ),
       ),
@@ -488,7 +467,7 @@ With processor time, that’s bearable: everything gets a bit slower. With memor
         `You’ve now seen how strangers share a computer without hurting one another.
 
 What’s missing is the skill to look into a running system and find what’s wrong. That’s what the last unit is for.`,
-        parts(
+        labels(
           'nest',
           'Hardware=Shared by everyone.|Virtual machine=A thick wall. Its own kernel.|Container=A curtain and a budget. The same kernel.|Process=Its own memory, but otherwise among others.',
         ),

@@ -1,24 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  chips,
-  choose,
-  cloud,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  page,
-  parts,
-  sim,
-  steps,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, choose, cloud, compare, dial, formula, guess, labels, lesson, lines, page, sim, steps, story, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const generalization = [
   lesson(
@@ -171,7 +152,7 @@ This curve has been cut the same way. It goes through every yellow point and swi
         `Every set of data is a mix. There’s a pattern that will still be there tomorrow, and there are accidents that won’t. The bus was late because of a parade. Someone typed 71 instead of 17.
 
 A model can’t tell the two apart by looking at one set. If it has room left after learning the pattern, it learns the accidents as well.`,
-        parts(
+        labels(
           'stack',
           'The pattern=Will be there tomorrow. You want this.|The accidents=Won’t come back. Learning them makes tomorrow’s predictions worse.',
         ),
@@ -196,7 +177,7 @@ A large gap between the two errors is the sign to look for. If training says 1% 
         `You can take away freedom, with fewer questions or smaller weights. You can bring in more data, because accidents don’t repeat and so they average out. Or you can stop training before it gets to the accidents.
 
 They all follow one idea: make memorizing harder than understanding.`,
-        walk(
+        story(
           '10 rows=A model with 100 adjustable numbers can memorize these ten times over.|1,000 rows=Now memorizing gets difficult. Patterns are cheaper.|100,000 rows=The same model has no chance to memorize. All that’s left is the pattern.',
         ),
       ),
@@ -395,7 +376,7 @@ With plain sizes, you save the full 0.1. The saving per step is the same all the
         `When most weights are zero, the model is called [[sparse]]. It uses 6 columns out of 400 and ignores the rest. You could print it on a card.
 
 That’s handy when measuring things costs money. If a blood test isn’t used by the model, you don’t have to do it.`,
-        flip(
+        compare(
           'L2 keeps everyone=All ten columns get a weight, most of them tiny.',
           'L1 picks a few=Three columns do the work. Seven are exactly zero.',
           bars(
@@ -466,7 +447,7 @@ That’s [[cross-validation]]. You end up with five scores, and every row has be
         `Five scores tell you more than one. If they’re 88, 87, 88, 89 and 88, you can rely on that number. If they’re 95, 70, 88, 99 and 88, something is going on.
 
 Maybe the data is too small, or one part contains a kind of case the others don’t. Either way, the average alone would have hidden it.`,
-        flip(
+        compare(
           'Steady=88, 87, 88, 89, 88. The average is 88, and you can trust it.',
           'Jumpy=95, 70, 88, 99, 88. The average is 88 as well. Go and look at part 2.',
           bars('1|2|3|4|5', [88, 87, 88, 89, 88], 'Score of each fold', '%', 100),
@@ -523,7 +504,7 @@ Now replace the people with model versions and the tosses with validation rows. 
         `That’s why a winner’s score usually drops when you measure it again. The skill is still there, and the luck isn’t.
 
 It’s the same with athletes on magazine covers. They got there after an exceptional season, and the next one is often a bit more ordinary. The cover isn’t cursed.`,
-        walk(
+        story(
           'Try 1=Validation says 81%.|Try 40=A lucky setting gets 86%. It’s the new best.|Try 200=Another one hits 87%. You choose it.|Final test=84%. That was its real level all along.',
         ),
       ),
@@ -534,7 +515,7 @@ It’s the same with athletes on magazine covers. They got there after an except
         `You can’t avoid choosing, and you don’t have to. Just don’t report the number you chose by. Report the one from data that had no part in the choice.
 
 It also helps to try fewer things with a reason behind them, rather than hundreds at random. Each try is one more ticket in a lottery you don’t want to win.`,
-        cards(
+        tiles(
           '“Our best run reached 87%.”=Best of how many? Ask before you’re impressed.|“We chose on validation and got 84% on the test.”=That’s an honest sentence.|“We tuned until the test score was good.”=Then it isn’t a test score anymore.',
         ),
       ),

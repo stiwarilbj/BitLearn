@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  note,
-  page,
-  parts,
-  runs,
-  steps,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, guess, labels, lanes, lesson, lines, links, note, page, runs, steps, story, table, tiles, versus, waffle } from '../../read/model.ts'
 
 export const diagnosis = [
   lesson(
@@ -51,7 +31,7 @@ This only works if you measure and don’t guess. Even experts are wrong astonis
         `If a thread is slow, it’s in one of three states. Each one leads to a different suspect.
 
 You know these states from the second unit. Back then they were theory. Now they’re a tool.`,
-        cards(
+        tiles(
           'It’s running=It’s calculating. Look at the **program**: what’s it doing for so long?|It’s ready=It would like to, but it can’t. Look at the **other programs** on the core.|It’s blocked=It’s waiting for something. Find out **for what**.',
         ),
       ),
@@ -91,7 +71,7 @@ The number that everybody looks at is the *load*: 100%, so we need more computer
         `Look at the table. Server A is fine. What’s going on with the other two?
 
 With just the load, B would have looked like A.`,
-        cards(
+        tiles(
           'B: fully loaded, hardly anything done=The threads are spinning in front of a lock.|C: bored, and still slow=It’s waiting for something: a disk, a database, another server.',
         ),
       ),
@@ -102,7 +82,7 @@ With just the load, B would have looked like A.`,
         `A server gets more and more threads. At first, it gets faster. Then something odd happens.
 
 This is [[contention]]. They all want the same lock, and the more there are, the more time is lost at the door.`,
-        flip(
+        compare(
           'What you’d expect=More threads, more done. At some point, it levels off.',
           'What really happens=It goes up, and then it goes *down* again.',
           lines('Per second:100 190 270 330 360 370', 'Threads', 'Finished'),
@@ -148,7 +128,7 @@ From a distance, both look the same. In one case, the disk is the culprit. In th
         `A good detective has a suspicion and then looks for something that could *disprove* it. That’s called a [[hypothesis]].
 
 If it’s right, the number of faults has to fall as soon as you make room. If it doesn’t, you were wrong, and that’s also progress.`,
-        walk(
+        story(
           'Observe=Everything’s slow, and there are thousands of major faults per second.|Suspect=“The working sets don’t fit into memory anymore.”|Predict=“If I stop one tenant, the faults disappear.”|Try=You stop it. The faults drop to nearly zero.|Conclude=The suspicion has held up. The disk was innocent.',
         ),
       ),
@@ -267,7 +247,7 @@ Anyone in this picture can be the culprit, even somebody who has never used the 
         `You could stare at the code until you find it. There’s a more reliable way.
 
 Such a list takes two minutes. Staring can take a whole afternoon.`,
-        walk(
+        story(
           'Find it=Find out what the reader is waiting for. Each pipe has a number.|List=List all the processes that have this number open.|Filter=Cross out all those who only read.|Close=Everyone who’s left should have closed it. There’s your bug.',
         ),
       ),
@@ -318,7 +298,7 @@ None of the numbers is wrong. They just answer different questions. It’s only 
         `Someone shows you an impressive number. Which question do you ask first?
 
 You don’t have to be an expert for this. Curiosity is enough, and so is the courage to ask.`,
-        cards(
+        tiles(
           'What exactly was measured?=From where to where did the clock run?|What was the comparison?=Same computer, same amount, same cache?|How often?=Once is a coincidence. Ten times is a measurement.|What does it mean for me?=Do I even do what the test did?',
         ),
       ),
@@ -416,7 +396,7 @@ Now you know what’s behind them. Let’s go through it one more time, from you
         `The first half takes a few milliseconds. Tap through and see whether you can explain each step.
 
 If one of them seems strange to you, go back to its unit. That’s what the course map is for.`,
-        walk(
+        story(
           'Interrupt=The keyboard reports. The kernel drops everything and picks up the key.|Wake-up=The editor was blocked. Now it’s ready.|Dispatch=The scheduler gives it a core.|Edit=It adds the letter to its text, somewhere on the heap.|Draw=A new picture is made in the back buffer and swapped in.',
         ),
       ),
@@ -427,7 +407,7 @@ If one of them seems strange to you, go back to its unit. That’s what the cour
         `The second half looks simple and has the most pitfalls.
 
 If somebody asks you why saving is sometimes slow, you’ve got an answer now, and even several.`,
-        parts(
+        labels(
           'stack',
           'write()=A system call. The text goes into the page cache. The page is dirty.|fsync()=The editor waits. The kernel now has to write.|Journal=First the plan, then the mark, then the real places.|Driver and disk=The request gets a number, the disk does its work and reports with an interrupt.',
         ),
@@ -437,7 +417,7 @@ If somebody asks you why saving is sometimes slow, you’ve got an answer now, a
         `Take any station and imagine it goes dark. What’s left?
 
 You can now answer this for every single moment. That’s more than most people who use a computer can.`,
-        cards(
+        tiles(
           'After the key press=The letter is only in the editor. **Gone.**|After write()=It’s in the kernel’s memory. **Gone as well.**|After the commit mark=The plan is complete. **Safe**, even if the rest isn’t done.|After “Saved”=If the editor is honest, **safe**.',
         ),
       ),

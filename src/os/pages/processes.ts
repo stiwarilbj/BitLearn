@@ -1,26 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  loop,
-  note,
-  page,
-  parts,
-  runs,
-  steps,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, dial, guess, labels, lanes, lesson, lines, links, loop, note, page, runs, steps, story, strip, tiles, versus, waffle } from '../../read/model.ts'
 
 export const processes = [
   lesson(
@@ -40,7 +19,7 @@ The cookbook is the *program*, a file on your disk. The baking is the [[process]
         `Open the box and look inside. Four things make a process.
 
 If you start a program twice, you get two of these boxes. They don’t know about each other.`,
-        parts(
+        labels(
           'grid',
           'Memory=The code, the variables and everything it has loaded.|Place in the code=Where it is right now, and what’s in the registers.|Open files=Which files and connections it’s using.|Identity=Its number, its owner and its parent.',
         ),
@@ -109,7 +88,7 @@ It makes no sense to call the third one into the room. The doctor would only ask
         `A [[process]] changes its state all the time. Not every change is possible, though.
 
 Notice what’s missing: there’s no road from *blocked* straight to *running*. After a wait, you always go through the waiting room.`,
-        walk(
+        story(
           'Chosen=Ready → running. The scheduler picks it.|Time’s up=Running → ready. It could go on, but it’s somebody else’s turn.|Waits=Running → blocked. It needs data from the disk.|News=Blocked → ready. The data has arrived.',
         ),
       ),
@@ -127,7 +106,7 @@ Nearly all of them are [[blocked]]. The mail program waits for the clock, the pr
         `A program needs a key press. It could look again and again. Or it says to the kernel: *wake me when there’s one*.
 
 A blocked process isn’t a sign of trouble. It’s good manners.`,
-        flip(
+        compare(
           'Keep asking=The core is at 100% and gets warm. The battery drains, and nothing gets done.',
           'Sleep=The core is free for others, or it rests. When you press a key, the program is awake within microseconds.',
           runs('Core:? ? ? ? ? ? K'),
@@ -160,7 +139,7 @@ The kernel sees thousands of tasks. For each [[process]], it keeps a record with
         `Every line in this record answers a question that comes up sooner or later.
 
 If a fact doesn’t help with any question, it doesn’t belong there. The kernel’s memory is precious.`,
-        cards(
+        tiles(
           'Who should run next?=State and priority.|How do I continue it?=The saved stack pointer. It leads to all the saved registers.|May it open this file?=The owner’s number.|Who wants to know when it’s done?=The parent’s number.',
         ),
       ),
@@ -223,7 +202,7 @@ Read it twice. It’s the only function you’ll meet that’s called once and r
           [1],
           'Both processes reach this line',
         ),
-        walk(
+        story(
           'Before=There’s one process, just before the first line.|fork=Now there are two. One holds 4711, the other 0.|Child=It compares its 0 with 0. True, so it prints “I’m the child”.|Parent=It compares 4711 with 0. False, so it prints the child’s number.',
         ),
       ),
@@ -279,7 +258,7 @@ Programs that rely on an order work a hundred times and fail the next time. You�
         `Fork gives you a copy of yourself. But you wanted to start a *different* program. For that there’s a second call: [[exec]].
 
 It throws out everything inside: the code, the variables, the stack. Then it loads the new program and starts at its first line. The house stays the same, with the same number on the door. Only the tenant is new.`,
-        flip(
+        compare(
           'Before exec=Process 7 is a shell, with the shell’s code and its variables.',
           'After exec=Process 7 is an editor. Nothing of the shell is left in it.',
           note('House no. 7', 'Tenant: shell|Memory: history|Open files: 0 1 2'),
@@ -311,7 +290,7 @@ Because of the moment in between. The child is already on its own, but still run
         `Most things vanish with an exec. A few survive.
 
 Open files stay for a good reason. That’s how the shell gives a program its input and output.`,
-        parts(
+        labels(
           'row',
           'Number=Stays. It’s still the same process.|Parent=Stays. Whoever is waiting for it can go on waiting.|Open files=Stay, unless they were marked “close on exec”.|Variables=Gone. The new program starts with fresh memory.',
         ),
@@ -341,7 +320,7 @@ So the kernel keeps the message. Everything else is cleared away, the memory, th
         `The parent calls \`wait\`. If the child has finished, it gets the result, and the last trace disappears.
 
 A shell does this for each command you type. That’s how it knows whether the command was successful.`,
-        walk(
+        story(
           'Running=The child works. The parent does other things.|Finished=The child ends. Its memory is free, and its message is stored.|Zombie=For a while, only the message is left.|Collected=The parent calls wait, reads “0, all is well”, and the entry is gone.',
         ),
       ),
@@ -389,7 +368,7 @@ With each change, you lose a little time in which you do neither. The processor 
         `Saving and loading the registers takes about a microsecond. That’s the smaller part.
 
 Nobody sends a bill for the hidden costs. The program simply runs slower for a while.`,
-        parts(
+        labels(
           'row',
           'Registers=Save the old ones, load the new ones. Quick.|Decision=The scheduler has to choose somebody.|Cold caches=The fast memory is full of the previous program’s data. The new one has to fetch its own, step by step.',
         ),
@@ -447,7 +426,7 @@ Behind it are the four calls from this unit. Look at who does what. The [[shell]
         `Suppose somebody forgot the fork and called [[exec]] directly.
 
 You can try this yourself. Type \`exec date\` in a terminal window, one you don’t need anymore.`,
-        flip(
+        compare(
           'With fork=The copy turns into “date”, prints and ends. The shell is still there and waits for the next command.',
           'Without fork=The shell itself turns into “date”. It prints, it ends, and with it your window closes.',
         ),

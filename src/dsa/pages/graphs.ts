@@ -1,23 +1,5 @@
 import { net, squares } from './boards.ts'
-import {
-  branch,
-  cards,
-  chips,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  loop,
-  map,
-  note,
-  page,
-  sim,
-  strip,
-  table,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, choose, code, compare, dial, guess, lesson, loop, map, note, page, sim, strip, table, tiles, walk } from '../../read/model.ts'
 
 export const graphs = [
   lesson(
@@ -137,7 +119,7 @@ If the graph could be one long chain, use your own [[stack]] and a loop. Mention
         `Going deep first has its own strengths.
 
 A rule of thumb: *shortest* suggests breadth first. *Is there any* and *all of them* suggest depth first.`,
-        cards(
+        tiles(
           'Is there a way at all?=Follow any path to the end. You don’t need the shortest one.|Is there a loop?=If you meet a node that’s still on your current path, there is.|In which order?=A task is finished once everything behind it is finished. That gives you an order.',
         ),
       ),
@@ -391,7 +373,7 @@ At the end, Dan points to Cleo, and Cleo points to Ana. Two steps, and Dan knows
         `If clubs keep merging, the way to the speaker can get long. So whenever somebody asks, let everybody on the way remember the result.
 
 It’s like asking for directions once and then knowing the way. After that, nearly every question takes one step.`,
-        flip(
+        compare(
           'Before=Dan asks Cleo, Cleo asks Ben, Ben asks Ana.',
           'After=All of them now know Ana directly.',
           branch('Ana{Ben{Cleo{Dan}}}'),
@@ -519,7 +501,7 @@ You could start in each room and look for an exit. In a building with a thousand
         `Don’t ask how the people get out. Ask how the exits spread in.
 
 The way from a room to the exit is as long as the way back. That’s all it takes to swap the two sides.`,
-        flip(
+        compare(
           'From every room=A thousand searches. Each one stops at the first exit it finds.',
           'From the exits=One search. All the exits are in the queue from the beginning, with distance 0.',
         ),
@@ -563,7 +545,7 @@ In the code, only one line changes: put *all* the starts in the queue, not just 
         `Whenever there are many sources and you want the nearest one, think of starting from all of them at once.
 
 Turning a question around is one of the most valuable habits you can take from this unit.`,
-        cards(
+        tiles(
           'Hospitals=How far is each town from the closest one?|Rotting fruit=Several bad oranges infect their neighbors. How many days until the whole crate is bad?|Coastlines=Which square of land is the farthest from the water?',
         ),
       ),

@@ -1,26 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  links,
-  page,
-  race,
-  ruler,
-  runs,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, dial, guess, lengths, lesson, lines, links, page, ruler, runs, sim, stack, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const policies = [
   lesson(
@@ -114,7 +93,7 @@ It doesn’t get worse slowly. It falls off a cliff. What the program needs at t
         `A doctor doesn’t prescribe the same pill for everything.
 
 You can’t avoid the first visit. But you can pull it forward, before anyone’s waiting for it.`,
-        cards(
+        tiles(
           'First visit=**Fetch it early**, or use longer lines.|Not enough room=A **larger cache**, or a program that needs less at once.|Conflict=**More ways**, or move the data a little.',
         ),
       ),
@@ -154,7 +133,7 @@ But as long as it’s on your desk, nobody else can read the new version. A cach
         `The first is called [[write-through]], and the second is [[write-back]].
 
 Nearly every large cache uses write-back. The connection to memory is the bottleneck, so every trip saved counts.`,
-        flip(
+        compare(
           'Write-through=Four changes, **four trips**.',
           'Write-back=Four changes, **one trip** at the end.',
           runs('Cache:1 2 3 4 -|Memory:1 2 3 4 -', [], true),
@@ -168,7 +147,7 @@ Nearly every large cache uses write-back. The connection to memory is the bottle
         `If a line has to go, does it have to be written to memory first? Only if it’s been changed. Someone has to remember that.
 
 So reading is cheaper than writing, even at the end. A line that was only read can simply be dropped.`,
-        walk(
+        story(
           'Loaded=The line is the same as in memory. The *dirty* bit is off.|Changed=The program writes to it. The bit is turned on.|Out=The line has to go. The bit is on, so it’s written back first.|Unchanged=If the bit is off, it’s just thrown away.',
         ),
       ),
@@ -201,7 +180,7 @@ If you’re going to work on it some more, you’d better have it here. If not, 
         `It depends on what comes next.
 
 Fetching first is called [[write allocate]]. It goes well with write-back, and that’s why the two are nearly always found together.`,
-        cards(
+        tiles(
           'A counter is increased again and again=**Fetch it.** From the second time on, everything’s in the cache.|A huge file is filled with zeros=**Send a note.** Nobody will read it again soon.|A value is written, then read right away=**Fetch it.** The read is then a hit.',
         ),
       ),
@@ -242,7 +221,7 @@ It’s often *three*. The target is read as well before it’s overwritten. If y
         `There’s a bit of butter in the fridge, more in the basement, and all of it at the store. You look in the fridge first. Only if there’s none left do you go down to the basement, and only if that’s empty, too, do you drive to the store.
 
 A processor has three stops like that. They’re called [[L1|L1, L2, L3]], L2 and L3. Each is larger than the one before, and slower.`,
-        race('L1:4|L2:15|L3:60|Memory:300', 'cycles', 'The further away, the longer it takes.'),
+        lengths('L1:4|L2:15|L3:60|Memory:300', 'cycles', 'The further away, the longer it takes.'),
       ),
       page(
         'Why not one large one?',
@@ -261,7 +240,7 @@ So you need several. A small one that’s fast, and larger ones behind it that c
         `1,000 reads. Let’s see where they end up.
 
 25% misses in L2 sounds terrible. But only 1 of 100 has to go to memory. Always ask: *percent of what?*`,
-        walk(
+        story(
           'L1=1,000 questions, and 40 aren’t there.|L2=40 questions, and 10 aren’t there. That’s 25% **of its own**.|Memory=10 of the 1,000 get this far. That’s 1% **of all**.',
         ),
       ),
@@ -357,7 +336,7 @@ Or you finish one room completely before you go on to the next. It’s the same 
         `To multiply two large matrices, each row meets every column. By the time you come back to the same number, it’s long gone from the cache.
 
 You’re doing exactly the same multiplications. Only the order is different, so that each number is used several times while it’s there.`,
-        flip(
+        compare(
           'Without tiles=A number is needed again after 8 million others. By then, it’s **gone**.',
           'With tiles=It’s needed again after 2,000 others. It’s **still there**.',
           bars('In between|Room in L1', [8000, 4], 'Thousands of numbers'),
@@ -435,7 +414,7 @@ That’s why going through a list from front to back is so fast. It’s not only
         `The timing has to be right.
 
 And a wrong guess isn’t free. It takes up space on the road to memory, and it throws something useful out of the cache.`,
-        cards(
+        tiles(
           'Too late=The data’s still on its way when it’s needed. You wait, only **a little less**.|Too early=When it’s finally needed, it’s been **thrown out** again.|Just right=It arrives **shortly before** it’s used.',
         ),
       ),
@@ -453,7 +432,7 @@ Everything in this unit exists because of this gap: caches, levels, tiles, and g
         `If you remember only one thing: a cache likes it when you stay close and come back soon.
 
 But where does the data come from when it’s in none of the caches? We’ll now go out into main memory, to buckets that leak.`,
-        cards(
+        tiles(
           'Go in order=The next one’s **right there**.|Come back soon=It’s **still there**.|Keep it small=What’s in use should **fit**.|Avoid pointers=Nobody can see **where they lead**.',
         ),
       ),

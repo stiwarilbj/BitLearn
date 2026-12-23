@@ -1,28 +1,4 @@
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  loop,
-  machine,
-  note,
-  page,
-  parts,
-  race,
-  runs,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, guess, labels, lanes, lengths, lesson, loop, machine, note, page, runs, sim, stack, steps, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const threads = [
   lesson(
@@ -32,7 +8,7 @@ export const threads = [
         `Two processes are like two houses. Two *threads* are like two people in one kitchen. They have the same fridge and the same table. But each follows their own recipe, and each is at a different line.
 
 A [[thread]] is a path through the code. Every process has at least one. If it has several, it can do several things at once.`,
-        parts(
+        labels(
           'nest',
           'Process=The house: memory, open files, rights. It’s there once.|Thread=A person in it: a place in the code, registers and a stack of their own.',
         ),
@@ -42,7 +18,7 @@ A [[thread]] is a path through the code. Every process has at least one. If it h
         `If you need two workers, you could start two processes. Sometimes that’s right.
 
 Trust is the price. A thread that goes crazy can damage everything the others are working on.`,
-        flip(
+        compare(
           'Two processes=Each has its own memory. They’re safe from each other, but sharing something takes an effort.',
           'Two threads=They share the memory. Exchanging something is as easy as putting it on the table.',
           versus('Process A: Its memory; Its files', 'Process B: Its memory; Its files'),
@@ -202,7 +178,7 @@ Many languages don’t even tell you when it happens. There’s no error message
         `Not everything that’s shared is dangerous.
 
 Three conditions have to come together: the data is *shared*, somebody *writes*, and nothing sets the *order*. If you take away one of them, the problem is gone.`,
-        cards(
+        tiles(
           'Everyone only reads=Safe. Nobody can be surprised by a change.|Everyone writes to their own place=Safe. There’s nothing to collide with.|One writes, others read=Dangerous. A reader may catch a half-finished change.',
         ),
       ),
@@ -293,7 +269,7 @@ Now, someone who wants the last seat has to wait outside. When they come in, the
           [0, 1, 2],
           'Check and act, behind one door',
         ),
-        parts(
+        labels(
           'row',
           'Check=Inside. The answer must stay true until you use it.|Act=Inside as well. It belongs to the check.|Mail=Outside. It takes long and disturbs nobody.',
         ),
@@ -312,7 +288,7 @@ Now suppose you lock the check and the action, but separately. First lock, look,
         `While you’re in there, everyone else is waiting. So keep out whatever doesn’t belong: writing mail, asking a server, making calculations.
 
 The first question is always *is it correct?* Only then comes *is it fast?*`,
-        flip(
+        compare(
           'Too small=Only the action is inside. It’s fast and wrong.',
           'Too large=The mail is inside, too. It’s correct, and everyone waits for the mail server.',
           strip('check|LOCK|act|UNLOCK|mail', [2]),
@@ -404,7 +380,7 @@ With [[threads|thread]] it’s the same. Creating one takes time and memory. A [
         `It depends on what the jobs do. Do they calculate, or do they wait?
 
 There’s no number that’s always right. But you know now which question to ask.`,
-        flip(
+        compare(
           'Calculating=As many as there are cores. A ninth thread on eight cores only takes turns with the others.',
           'Waiting=Many more. If a job waits 90% of the time, ten threads can share one core.',
         ),
@@ -461,7 +437,7 @@ Each one gets a stack, counts it alone and writes down a number. In the end, som
         `You could protect the shared counter with a [[lock]]. Then it would be correct, but how fast?
 
 The best lock is the one you don’t need. So first ask: does it have to be shared at all?`,
-        race(
+        lengths(
           'Own counter:1|Shared with a lock:40',
           'seconds',
           'The numbers are typical for a tight loop. Most of the time, the eight threads wait for each other.',
@@ -474,7 +450,7 @@ The best lock is the one you don’t need. So first ask: does it have to be shar
         `It’s always the same five steps. Remember them, and you can speed up many a program.
 
 The only dangerous spot is between *count* and *add*. If somebody adds too early, a part is missing. A [[join]] makes sure that doesn’t happen.`,
-        walk(
+        story(
           'Split=Cut the pile into equal parts.|Count=Every thread counts its own part. Nobody disturbs anybody.|Join=Wait until all of them are done.|Add=One thread adds up the parts.|Publish=Only now may anyone see the result.',
         ),
       ),
@@ -492,7 +468,7 @@ The slowest part decides when it’s over. So people often cut the work into *ma
         `Sometimes you can’t avoid it. There’s one bank account, one last seat, one printer.
 
 For this, you need tools that work even if two threads arrive at exactly the same moment. How do you build one? That’s the next unit.`,
-        cards(
+        tiles(
           'Can everyone work alone?=Then let them, and combine in the end.|Does everyone only read?=Then share it freely.|Must several people change it?=Then you need a **lock** or something like it.',
         ),
       ),

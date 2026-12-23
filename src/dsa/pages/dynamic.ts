@@ -1,21 +1,5 @@
 import { row, squares, tall } from './boards.ts'
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  guess,
-  lesson,
-  page,
-  race,
-  shelf,
-  sim,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, code, dial, guess, lengths, lesson, page, shelf, sim, strip, table, tiles, versus, walk } from '../../read/model.ts'
 
 export const dynamic = [
   lesson(
@@ -69,7 +53,7 @@ The rule changes with the question: *where could I have come from?* If you can a
         `All the problems in this unit follow the same recipe. Turn the cards for the staircase.
 
 Say these four aloud in an interview, and the code nearly writes itself. The first one is the hardest, and it’s worth taking your time.`,
-        cards(
+        tiles(
           'What does an entry mean?=The number of ways to reach stair i. This is the [[state]].|How do I get it from others?=Add the ways to the two stairs below.|What do I know already?=One way to stand at the bottom, and one way to stair 1.|In which order?=From bottom to top, so the smaller ones are ready.',
         ),
       ),
@@ -345,7 +329,7 @@ Take 4, 7, 1. The endings are 1 and 7. That’s not a subsequence, because the 1
         `The endings are always sorted. So you can look for the right place with binary search and don’t have to walk along.
 
 It’s a nice reunion. The [[lower bound]] from an earlier unit turns up inside a completely different problem.`,
-        race(
+        lengths(
           'Check them all:50000000|Search endings:140000',
           'steps',
           'For ten thousand numbers, roughly.',
@@ -425,7 +409,7 @@ It’s the same bargain as with the stairs and the streets. You trade an endless
         `You probably used this today without noticing. It sits behind the comparison of two files, two spellings and even two living things.
 
 Not bad for a table with two rules.`,
-        cards(
+        tiles(
           'Git=The green and red lines in a diff are what’s left after finding the longest common part.|Spell checkers=A close relative counts how many edits separate two words.|Biology=How similar are two strands of DNA? Gaps are allowed there, too.',
         ),
       ),

@@ -1,26 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  loop,
-  machine,
-  page,
-  parts,
-  runs,
-  sim,
-  stack,
-  strip,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, dial, guess, labels, lanes, lesson, links, loop, machine, page, runs, sim, stack, story, strip, talk, tiles, versus } from '../../read/model.ts'
 
 export const threads = [
   lesson(
@@ -51,7 +30,7 @@ A test won't find it, because the bad order may come up once in a million runs. 
         `Which one would you take? All three are correct, and each has its price.
 
 For a counter, start with the second one. It’s [[atomic]], and it’s the simplest that’s correct.`,
-        cards(
+        tiles(
           'A lock=Only one may do all three steps. **Always works**, but others have to wait.|One atomic step=The hardware does all three as one. **Quickest** for simple counters.|Don’t share=Everyone counts for themselves, and it’s added up **at the end**.',
         ),
       ),
@@ -88,7 +67,7 @@ A [[lock]] works like that. The part between locking and unlocking is called the
         `Both are mistakes, but they show up in very different ways.
 
 The first one is worse, because you don’t notice it. Begin with something that’s correct, and make it faster afterward.`,
-        flip(
+        compare(
           'Too narrow=Only the write is locked. Between checking and writing, someone slips in. **Wrong results**, once in a while.',
           'Too wide=An email is sent under the lock. Everyone waits for two seconds. **Right, but slow.**',
         ),
@@ -143,7 +122,7 @@ And if you never get through because someone more important keeps coming, it’s
         `A deadlock needs all four of these at once.
 
 That’s good news: it’s enough to break *one* of them. If you name all four in an interview, say right away which one you’d break.`,
-        parts(
+        labels(
           'row',
           'Exclusive=Only one can have it at a time.|Hold and wait=I have one and wait for another.|No taking away=Nobody can take it from me.|Circle=I wait for you, and you wait for me.',
         ),
@@ -199,7 +178,7 @@ That’s a [[semaphore]]. A [[lock]] is the special case with a single parking s
         `Mostly to protect something *behind* you that can’t handle an unlimited number.
 
 Without a limit, a busy hour turns into an outage. With one, it turns into a line.`,
-        cards(
+        tiles(
           'Database connections=The database allows 100. More than that, and it **rejects** you.|Someone else’s API=It allows 10 at a time, or you’ll be **blocked**.|Large files=Each one takes 200 MB of memory. At most **5 at once**.',
         ),
       ),
@@ -253,7 +232,7 @@ Threads wait for such calls with a [[condition variable]]. And they have to look
         `It’s a single word, and it’s the most common mistake here.
 
 If you see *if* before a *wait* in an interview, say something. There’s a good chance it was put there on purpose.`,
-        flip(
+        compare(
           'With if=You look once and then sleep. After waking up, you **just reach out**.',
           'With while=After waking up, you **look again**. If it’s empty, you go back to sleep.',
           code(
@@ -310,7 +289,7 @@ An [[event loop]] works like this. A single thread starts something, moves on, a
         `At one table, someone wants the roast carved right there. It takes ten minutes.
 
 That’s the weak spot. One slow function, and *everyone* feels it, even those who only want a glass of water.`,
-        flip(
+        compare(
           'Only waiting=A hundred requests, each waiting 50 ms: done after about **50 ms**.',
           'Only computing=A hundred requests, each computing for 50 ms: the last one is done after **5 seconds**.',
           bars('Last one done', [50], 'Milliseconds', '', 5000),
@@ -362,7 +341,7 @@ With threads, that isn’t automatic. The processor and the compiler may swap th
         `There’s a word for the guarantee: [[happens-before]]. If A happens before B, then B sees everything that A has done.
 
 Without one of these, it isn’t *probably fine*. It’s undefined.`,
-        cards(
+        tiles(
           'A lock=Whoever takes it sees everything the last one did **before letting go**.|A volatile or atomic flag=Whoever sees it also sees **what was written before it**.|Starting a thread=It sees everything that happened **before the start**.|Joining a thread=You see everything **it did**.',
         ),
       ),
@@ -412,7 +391,7 @@ So don’t decide by what you *saw*, but by what you *got*. With concert tickets
         `In a database, checking and changing can be a single command.
 
 It’s the same trick everywhere: don’t ask first and then act. *Act, and see if it worked.*`,
-        walk(
+        story(
           'Command=“Take one off, **if** there’s at least one left.”|Ann=It works. 1 row changed. She gets it.|Ben=The condition is no longer true. 0 rows changed.|Answer=The program looks at the number: 1 means *booked*, 0 means *sold out*.',
         ),
       ),
@@ -423,7 +402,7 @@ It’s the same trick everywhere: don’t ask first and then act. *Act, and see 
         `You’ll hear these again and again. What would you say?
 
 Being able to say *why* something doesn’t work is often worth more than the right solution.`,
-        cards(
+        tiles(
           '“I’ll check again right before.”=Someone can still get in **between the check and the booking**.|“I’ll use a lock in my program.”=And what about the **second server**?|“That hardly ever happens.”=With a million users, it happens **every day**.',
         ),
       ),

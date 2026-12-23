@@ -1,26 +1,4 @@
-import {
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  loop,
-  machine,
-  page,
-  parts,
-  race,
-  ruler,
-  stack,
-  steps,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, guess, labels, lanes, lengths, lesson, loop, machine, page, ruler, stack, steps, story, strip, table, talk, tiles, versus } from '../../read/model.ts'
 
 export const consistency = [
   lesson(
@@ -51,7 +29,7 @@ A list of operations with their beginnings and ends is a [[history]]. This unit 
         `A *consistency model* says which histories a system may produce. It doesn’t say how the system is built or how fast it is. It’s a contract between the storage and the people who write programs for it.
 
 A strict contract makes programs easy to write and the storage slow. A loose one does the opposite.`,
-        parts(
+        labels(
           'stack',
           'Linearizable=Behaves like one copy, in step with the clock on the wall.|Sequential=One order for everyone, but it may lag behind.|Causal=Causes before effects. The rest is open.|Eventual=The copies agree some day.',
         ),
@@ -89,7 +67,7 @@ If you can place the pins so that every read returns the last value written befo
         `What does this give you? A system with five copies on three continents that behaves as if there were only one. Once somebody has seen a new value, nobody will ever get the old one again.
 
 It’s the promise you’d expect naively. That’s why programs are so easy to write on top of it, and why it’s expensive.`,
-        flip(
+        compare(
           'One copy=Everyone looks at the same whiteboard.',
           'Five copies, linearizable=Five whiteboards, and nobody can tell.',
           machine('Ana|Ben|Cleo', 'One board', 'Always the latest'),
@@ -113,7 +91,7 @@ The phone call is invisible to the storage. No message inside the system tells i
         `To keep this promise, a copy can’t simply answer from its own memory. It has to make sure that nothing newer has been confirmed elsewhere. That takes at least one trip to other machines.
 
 If those machines are on another continent, you can’t do better than the speed of light.`,
-        race(
+        lengths(
           'Own memory:1|Same city:3|Next country:30|Other continent:150',
           'ms',
           'A read that has to check with others takes as long as the trip to them.',
@@ -148,7 +126,7 @@ So it’s common to use a small, slow, strict storage for a handful of decisions
         `Someone is changing the letters on a cinema sign, and you take a photo while they’re at it. You might catch the old film or the new one. Both photos are honest.
 
 A read that overlaps a write is in that position. The write is in progress, so *old* and *new* are both acceptable.`,
-        flip(
+        compare(
           'Pin before the write=The read returns the old value.',
           'Pin after the write=The read returns the new value.',
           strip('READ|WRITE', [0], 'old|then new'),
@@ -172,7 +150,7 @@ The first reader has made the decision for everyone who comes later.`,
         `You can test a history like a detective. For every read, ask what its answer tells you about the order. Then see whether all these conclusions fit together.
 
 If they contradict each other, no placement of the pins exists. The history isn’t linearizable, and you’ve found a bug.`,
-        walk(
+        story(
           'Write=A write of 1 runs from 2 to 10.|Read A=From 3 to 5, returns 1. So the write’s pin is before 5.|Read B=From 6 to 8, returns 0. So the write’s pin is after 6.|Conflict=It can’t be both. This history isn’t linearizable.',
         ),
       ),
@@ -221,7 +199,7 @@ Compared with linearizable, there’s one thing missing: *if it’s finished bef
         `Think of each person’s steps as a small deck of cards. To build the shared order, you push the two decks together. You may interleave them as you like, but you may never swap two cards from the same deck.
 
 Then check the reads. If some way of shuffling makes all of them right, the history is fine.`,
-        walk(
+        story(
           'Two decks=Ann: write 1, write 2. Bob: read, read.|Try=write 1, read, write 2, read.|Check=Bob would see 1, then 2.|Another=read, read, write 1, write 2. Bob would see 0, then 0. That’s fine too.',
         ),
       ),
@@ -271,7 +249,7 @@ The app was fast and it was confusing. It delivered an effect before its cause.`
         `[[causal consistency]] fixes exactly this and nothing else. If one message could have influenced another, everyone sees them in that order. Messages that have nothing to do with each other may appear in any order, and in a different one for each person.
 
 It’s the *happens before* from the last unit, turned into a promise.`,
-        cards(
+        tiles(
           'Question and answer=Fixed order. The answer needs the question.|Two unrelated posts=No order. Show whichever arrives first.|A post and its correction=Fixed order. The author saw the first one.',
         ),
       ),
@@ -282,7 +260,7 @@ It’s the *happens before* from the last unit, turned into a promise.`,
         `Ben never mentions Ana’s message in his reply. How does the system know that they’re connected? Because Ben *read* it before he wrote. Everything you’ve read becomes a possible cause of what you write next.
 
 So the system attaches your reading position to your writing.`,
-        walk(
+        story(
           'Read=Ben reads Ana’s message 7.|Write=He writes a reply. It carries the note “needs Ana 7”.|Arrive=The reply reaches Cleo’s server, which only has Ana 6.|Wait=The reply is held until Ana 7 is there. Then both appear.',
         ),
       ),
@@ -291,7 +269,7 @@ So the system attaches your reading position to your writing.`,
         `Here’s why people like this model. A server can always accept your write and always answer your read from what it has, even if it’s cut off from the rest of the world. It never has to ask permission.
 
 Promise more, for example one single order for all, and that’s no longer possible.`,
-        flip(
+        compare(
           'Cut off, causal=Keeps working. New posts are exchanged later.',
           'Cut off, one single order=Has to stop, because it can’t know what the others are doing.',
         ),
@@ -343,7 +321,7 @@ If every copy passes the news on to two others in each round, it spreads remarka
         `Suppose two copies accept different changes at the same time. Now they have to settle on one result, without asking each other for permission. So they need a rule that gives the same answer *everywhere*, no matter in which order the changes arrive.
 
 A rule like *the later one wins* does that. *The one that arrived last wins* doesn’t.`,
-        flip(
+        compare(
           'Last to arrive wins=Rome got blue, then red: red. Lima got red, then blue: blue. They never agree.',
           'Highest stamp wins=Blue has stamp 8, red has 7. Both end with blue.',
           table('Rome,Lima/red,blue'),
@@ -355,7 +333,7 @@ A rule like *the later one wins* does that. *The one that arrived last wins* doe
         `Some data is built so that merging always works. A list of names that only grows is the easiest example. Put two lists together, drop the duplicates, and the result is the same whichever way you do it.
 
 For a counter, let every server keep its own number, and add them up when someone asks.`,
-        walk(
+        story(
           'Start=Three servers, each with its own counter: 0, 0, 0.|Offline=Rome counts 5 likes, Lima counts 3.|Exchange=Each takes the larger number for every server: 5, 3, 0.|Read=5 + 3 + 0 = 8. Everybody agrees.',
         ),
       ),
@@ -446,7 +424,7 @@ A like that shows up late costs nothing. Two people in one hospital bed is anoth
         `Every history that’s fine for a strict model is also fine for the looser ones below it. The opposite isn’t true.
 
 So if you’re unsure, the stricter one is the safe choice. You’ll pay for it in waiting time, but you won’t have to explain strange results.`,
-        parts(
+        labels(
           'nest',
           'Eventual=Allows the most. The copies only have to agree in the end.|Causal=Also: no effect before its cause.|Sequential=Also: one order for everyone.|Linearizable=Also: in step with real time.',
         ),

@@ -1,23 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  branch,
-  choose,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  machine,
-  map,
-  page,
-  race,
-  sim,
-  stack,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, guess, lanes, lengths, lesson, machine, map, page, sim, stack, story, strip, versus, waffle, walk } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -110,7 +92,7 @@ Raft uses the same rule per term. One server, one vote. Two candidates would eac
         `Machines can forget. Suppose a server votes for A, crashes, restarts, and has no idea. Then B asks. Without a record, it would happily vote again.
 
 So the vote goes to disk *before* the reply goes out. It’s slower by a few milliseconds, and it’s what keeps the whole thing honest.`,
-        flip(
+        compare(
           'Only in memory=Voted for A, restarted, voted for B. Two leaders are possible.',
           'On disk first=Voted for A, restarted, still knows it. B gets a no.',
           lanes('A|Server|B', '0>1 Vote for me?|1>0 Yes|1 Restarts|2>1 Vote for me?|1>2 Yes'),
@@ -131,7 +113,7 @@ Everything else can be worked out again. The fewer things you have to save, the 
         `A refusal isn’t wasted. It carries the voter’s term. A candidate who’s behind learns that its time is over and stops bothering people.
 
 Follow a server that was away for a while and comes back with old ideas.`,
-        walk(
+        story(
           'Return=Server D was offline. It still believes it’s term 4.|Ask=“Vote for me in term 5!”|Refuse=The others are in term 8 and say so.|Learn=D moves to term 8 and becomes a quiet follower.',
         ),
       ),
@@ -253,7 +235,7 @@ It’s a deep result, by the way. In a network with unlimited delays, no protoco
         `While there’s no leader, no change can be accepted. Clients wait or get an error. That’s the unavailability that CAP talks about, and here it usually lasts for a fraction of a second.
 
 For the clients, it looks like one slow request now and then. If they retry with the same ID, they won’t notice more than that.`,
-        race(
+        lengths(
           'Normal write:5|During an election:350',
           'ms',
           'One slow moment in return for never having two leaders.',
@@ -410,7 +392,7 @@ A new Raft leader is in the same position with entries from earlier terms. They�
         `This is the trickiest rule in Raft. An *old* entry can be on a majority and still be overwritten later. That can happen if another server has an entry with a higher term, wins the next election and pushes its own version through.
 
 So for old entries, counting copies proves nothing.`,
-        walk(
+        story(
           'Term 2=S1 leads, and stores its entry on S1 and S2. Then it crashes.|Term 3=S5 is elected and writes a different entry, only on itself. Then it crashes.|Term 4=S1 is back and copies its old entry to S3. Now a majority has it.|Danger=S1 crashes. S5 can still win with its entry from term 3, and it erases the old one everywhere.',
         ),
       ),
@@ -421,7 +403,7 @@ So for old entries, counting copies proves nothing.`,
         `The rule: count only entries from your *own* term. As soon as one of those is on a majority, everything before it is final as well. No other server with an older last term can win after that.
 
 The old letter becomes valid because you put your signature on the page after it.`,
-        flip(
+        compare(
           'Count the old entry=It’s on three servers, and it could still disappear.',
           'Commit a new one after it=Term 4 is on three servers. Now S5 can’t win anymore, and both entries are safe.',
           strip('term 2|-', [0]),
@@ -477,7 +459,7 @@ That's not a disaster. Send a command and see where it becomes final. The old le
         `Writes are safe. But what if somebody *reads* from the old leader? It would answer with old data and full confidence, because it thinks it’s in charge.
 
 So before answering a strict read, a leader checks with a majority that it’s still the leader. The lonely king finds out that nobody is listening.`,
-        flip(
+        compare(
           'Answers right away=The old leader returns a value that has been replaced long ago.',
           'Checks first=It asks for a majority, gets one reply and refuses to answer.',
         ),
@@ -487,7 +469,7 @@ So before answering a strict read, a leader checks with a majority that it’s s
         `The network heals. The old leader sends a heartbeat for term 4. The others reply that it’s term 6. That single number is enough: it steps down, deletes what was never final, and copies what it missed.
 
 There’s no negotiation and no merging. That’s the reward for having one order for everything.`,
-        walk(
+        story(
           'Contact=“Term 4 here.” “It’s term 6.”|Step down=The old leader becomes a follower.|Clean up=Entries that never reached a majority are removed.|Catch up=The missing entries arrive. All five logs are equal.',
         ),
       ),

@@ -1,21 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  page,
-  parts,
-  runs,
-  stack,
-  strip,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, guess, labels, lanes, lesson, links, page, runs, stack, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const reorder = [
   lesson(
@@ -36,7 +20,7 @@ A [[superscalar]] processor fetches several instructions per cycle and starts al
         `Two lanes, but nobody next to you. That happens a lot, because many instructions have to wait for each other.
 
 On average, real programs reach two or three per cycle on a core that could do eight.`,
-        flip(
+        compare(
           'Independent=a = 1, b = 2, c = 3, d = 4: done in **2 cycles**.',
           'A chain=a = 1, b = a + 1, c = b + 1, d = c + 1: it takes **4 cycles**, and half of the slots are empty.',
           runs('Slot 1:a c - -|Slot 2:b d - -', [], true),
@@ -88,7 +72,7 @@ In a program, that’s the longest row of steps in which each one needs the one 
         `Four steps: a and b, then c from both of them, and d from c. How long does it take, at 1 cycle each?
 
 So you don’t count *how many* there are. You count *how deep* it goes.`,
-        walk(
+        story(
           'Cycle 1=a and b don’t need anyone. Both start.|Cycle 2=c needs both. Now it can go.|Cycle 3=d needs c.|Done=Four instructions in **3 cycles**. More adders wouldn’t help.',
         ),
       ),
@@ -99,7 +83,7 @@ So you don’t count *how many* there are. You count *how deep* it goes.`,
         `You want to add up eight numbers. If you do it one after the other, you get a chain of seven.
 
 It’s the same number of additions. But the depth has gone from seven to three.`,
-        flip(
+        compare(
           'One after the other=((a+b)+c)+d … **7 steps**, one behind the other.',
           'In pairs=(a+b), (c+d), (e+f), (g+h), then two more rounds: **3 steps**.',
           runs('Adder:1 2 3 4 5 6 7', [], true),
@@ -143,7 +127,7 @@ In programs, it’s the same with registers. There are only 32 names, so they’
         `There are three ways in which two instructions can be connected. Only one of them is unavoidable.
 
 The last two are just a shortage of names. If there were enough of them, these problems wouldn’t exist.`,
-        cards(
+        tiles(
           'Read what was just written=**Real.** The value has to exist before you can use it.|Write what is still being read=**False.** Use a different place, and nobody’s disturbed.|Write to the same place twice=**False.** Use two places.',
         ),
       ),
@@ -200,7 +184,7 @@ A real queue has a hundred or more places, and each of them listens to every cal
         `That’s the heart of the matter: the instructions no longer run in the order in which you wrote them. They run in the order in which their inputs arrive.
 
 This is called [[out-of-order]] execution. Whoever’s ready goes ahead. Whoever’s waiting doesn’t block anyone.`,
-        flip(
+        compare(
           'In order=The LOAD takes 5 cycles, and everyone behind it waits.',
           'Out of order=Whoever doesn’t need the LOAD goes ahead.',
           runs(
@@ -247,7 +231,7 @@ But the *receipts* are written in the order in which people came. If something�
         `Every instruction gets a place in a long list, in the order of the program. This is the [[reorder buffer]].
 
 Working is chaos, finishing is order. From the outside, it looks as if everything had happened neatly one after the other.`,
-        parts(
+        labels(
           'row',
           'Join=An instruction gets the next free place in the list. In program order.|Work=It’s carried out as soon as its inputs are there. In **any** order.|Done=A check mark is set in the list.|Retire=When it’s at the front and has its check mark, its result becomes official. In program order again.',
         ),
@@ -301,7 +285,7 @@ A processor has an outbox like that as well: the [[store buffer]]. Values wait t
         `A store could be on the wrong path. If it had already written to memory, there’d be no way back.
 
 So a program doesn’t have to wait for its own stores. That’s a big win, since writing is slow and nobody needs an answer.`,
-        walk(
+        story(
           'Calculate=Address and value are known. Both go into the buffer.|Wait=Perhaps an earlier branch isn’t decided yet.|Retire=The store is official.|Write=Now it moves to memory, whenever there’s a gap.',
         ),
       ),
@@ -349,7 +333,7 @@ But inside a processor, the ambulance has often been there for a while: later in
         `The trick is to wait. An error isn’t reported when it *occurs*, but when its instruction is up next in the list.
 
 What the operating system finds then is called a [[precise exception]]. Seen from outside, it stopped at exactly one place.`,
-        walk(
+        story(
           'Error=The third instruction fails. It’s only noted in the list.|Wait=The first and the second become official.|Its turn=The third is at the front. *Now* it’s reported.|Clean up=Everything after it is crossed off.',
         ),
       ),
@@ -410,7 +394,7 @@ In cycles 2 and 3, nobody leaves, although three of them are done. In the end, t
         `At the front, order. In the middle, chaos. At the back, order again.
 
 Everything you’ve learned in the last three units comes together here. This is what a fast core looks like today.`,
-        parts(
+        labels(
           'row',
           'Fetch=In order, along the predicted path. Up to eight per cycle.|Rename=Each result gets a place of its own.|Wait=Whoever has all their inputs is ready.|Execute=Out of order, on ten or more units.|Retire=In order. Only now does it count.',
         ),
@@ -429,7 +413,7 @@ It’s an incredible effort for an illusion. The part of a core that really calc
         `A core that looks 500 instructions ahead still gets stuck if a number has to come from main memory.
 
 So the next big question isn’t how to calculate faster. It’s how to keep the right data close.`,
-        cards(
+        tiles(
           'Superscalar=Starts **several** per cycle.|Renaming=Gets rid of **false** dependencies.|Out of order=Whoever’s **ready** goes first.|Reorder buffer=Makes it look as if everything had gone **in order**.',
         ),
       ),

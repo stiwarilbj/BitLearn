@@ -1,22 +1,4 @@
-import {
-  branch,
-  cards,
-  code,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  page,
-  parts,
-  runs,
-  steps,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, guess, labels, lanes, lesson, lines, links, page, runs, steps, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const http = [
   lesson(
@@ -33,7 +15,7 @@ HTTP makes the same distinction. *GET* is looking, a [[safe method]]. *POST*, *P
         `More programs than you’d think. They all send GET requests without asking you.
 
 If your *delete* link is a GET, any of these can press it.`,
-        cards(
+        tiles(
           'Search engines=They follow **every link** they can find.|The browser=It loads pages **in advance**, so they’re there sooner.|Chat programs=They open a link for the **little preview**.|Caches=They store the answer and don’t even **ask you** the next time.',
         ),
       ),
@@ -89,7 +71,7 @@ Now imagine a vending machine. Pressing twice gives you two bottles, and you pay
         `You delete a post, and the connection drops. You try again and get a 404. Was that not idempotent?
 
 It’s about the *state* on the server, not about the answer. That’s the detail people like to ask about.`,
-        flip(
+        compare(
           'First time=The post’s deleted. Answer: **200**',
           'Second time=There’s nothing to delete. Answer: **404**. The post is just as gone as before.',
           strip('post 7|post 8|post 9', [2]),
@@ -103,7 +85,7 @@ It’s about the *state* on the server, not about the answer. That’s the detai
         `An order can’t be a PUT. Can you still make it safe to repeat?
 
 Payment services do it this way. In a system design interview, you’ll need this idea almost every time.`,
-        walk(
+        story(
           'Number=The app makes up a random number for *this one* order.|Send=It sends the number along. The answer gets lost.|Again=It sends the same thing with the *same* number.|Recognize=The server knows it already. It sends the old answer, and doesn’t order anything.',
         ),
       ),
@@ -142,7 +124,7 @@ A [[status code]] says just that. The first digit is enough to know whether you 
         `That’s the practical part. A program has to decide *by itself* what to do.
 
 Whoever answers everything with 200 and writes *error* in the text takes this chance away from every client.`,
-        cards(
+        tiles(
           '400 Bad Request=**Don’t** repeat. It’ll be just as wrong the next time.|429 Too Many Requests=Repeat, but **later**. Often, it says when.|500 Server Error=Perhaps repeat, if it’s **idempotent**.|503 Unavailable=Wait a bit, then **try again**.',
         ),
       ),
@@ -194,7 +176,7 @@ That’s what the browser prevents. A page may read only answers from its own [[
         `Three parts of the address, and all of them have to be the same.
 
 Even *http* and *https* of the same site count as two different ones.`,
-        parts(
+        labels(
           'row',
           'https://=The **scheme**. With *http*, it’s already a different origin.|shop.example.com=The **host**. *www.example.com* is a different one.|:443=The **port**. If it isn’t there, it’s 443 for https.|/cart=The **path**. It doesn’t count!',
         ),
@@ -247,7 +229,7 @@ With HTTP/1.1, that wasn’t possible: one answer after the other. HTTP/2 cuts t
         `Browsers used to open up to six connections to each server. And developers had tricks of their own.
 
 With HTTP/2, most of this isn’t needed any more. Some of it even does harm.`,
-        cards(
+        tiles(
           'All icons in one image=One request **instead of forty**.|All scripts in one file=Change one line, and it’s **loaded all over again**.|Several host names=Six connections **for each** of them.',
         ),
       ),
@@ -301,7 +283,7 @@ If you’d written down the *last sentence*, you’d have found your place. That
         `Both are common, and you’ll come across both.
 
 Cursors are also faster, by the way. With *OFFSET 100000*, the database has to count its way through a hundred thousand rows, just to throw them away.`,
-        flip(
+        compare(
           'By position=“Skip 20, give me 10.” Simple, and you can **jump to page 7**. But it slips.',
           'By cursor=“Give me 10 after number 812.” **Never slips.** But there’s no page 7.',
           code('SELECT * FROM posts\nORDER BY id DESC\nLIMIT 10 OFFSET 20', [2]),
@@ -349,7 +331,7 @@ An API is a power outlet. Someone you don’t know has plugged something into it
         `For each change, ask: what does a program that was written last year do with it?
 
 The third one is nasty. It looks like nothing, and at midnight, it breaks things for half your customers.`,
-        cards(
+        tiles(
           'A new, optional field=**Harmless.** Old programs ignore it.|Rename a field=**Breaks.** They look for the old name.|A new value in a list=**Careful!** What does an old app do with the status “on hold”?|Make a field optional=**Breaks** everyone who relied on it.',
         ),
       ),
@@ -360,7 +342,7 @@ The third one is nasty. It looks like nothing, and at midnight, it breaks things
         `You want *name* to become *display_name*. It works, if you have patience.
 
 It’s the same pattern as with databases, later in this course: *add, move over, remove*.`,
-        walk(
+        story(
           'Add=Send both, *name* and *display_name*, with the same content.|Announce=Write it in the documentation, and name a date.|Count=Who’s still reading the old one? Look in your logs.|Remove=When nobody’s left, take out the old one.',
         ),
       ),
@@ -396,7 +378,7 @@ It builds a tree from the HTML, and a second one from the CSS. It puts both toge
         `Some files hold up everything else. They’re called [[render-blocking]].
 
 With one word, *defer*, a script steps aside. It’s one of the cheapest improvements there is.`,
-        cards(
+        tiles(
           'A stylesheet in the head=**Blocks painting.** Otherwise, you’d see the page flicker.|A script in the head=**Blocks everything**, even reading on.|A script with “defer”=Loads on the side and runs **at the end**.|An image=**Blocks nothing.** It’s filled in later.',
         ),
       ),
@@ -426,7 +408,7 @@ You can see this for your own site, too: press F12 and open *Network*. It’s fu
         `Four rules from this unit, and you’ll use each of them nearly every week as a web developer.
 
 Behind almost every website, there’s a database. That’s up next.`,
-        cards(
+        tiles(
           'GET=Changes nothing. **Everyone relies on it.**|Idempotent=Can be repeated **without harm**.|CORS=Protects the **visitor**, not your server.|Changing an API=You may **add**, but not take away.',
         ),
       ),

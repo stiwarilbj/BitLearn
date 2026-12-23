@@ -1,25 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  links,
-  page,
-  race,
-  ruler,
-  runs,
-  sim,
-  steps,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { choose, compare, dial, formula, guess, lengths, lesson, links, page, ruler, runs, sim, steps, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const disks = [
   lesson(
@@ -54,7 +34,7 @@ This can’t be made much better. Faster platters get hot and loud, and at some 
         `You want to read 100 MB. Either in one go, or as 25,000 pieces of 4 KB, scattered over the disk.
 
 It’s the same disk, the same amount of data, and a factor of three hundred. Nearly all rules about disks come down to this one number.`,
-        race(
+        lengths(
           'In one go:0.6|In pieces:200',
           'seconds',
           'In the second case, the arm travels for more than three minutes, and it reads for half a second.',
@@ -90,7 +70,7 @@ A disk’s arm can do the same. Requests don’t have to be served in the order 
         `The arm is at 50. The requests came in this order: 90, 35, 58, 10.
 
 Thirty tracks less, for exactly the same work. All it took was a different order.`,
-        flip(
+        compare(
           'As they came=50 → 90 → 35 → 58 → 10. That’s 40 + 55 + 23 + 48 = **166** tracks.',
           'Always the closest=50 → 58 → 35 → 10 → 90. That’s 8 + 23 + 25 + 80 = **136** tracks.',
         ),
@@ -218,7 +198,7 @@ A good idea never stays in one place. When you see a problem of this kind, ask: 
         `There’s one more reason to keep moving. Each cell survives only a limited number of erasures, a few thousand perhaps.
 
 If the same place were used again and again, it would be dead within days, and the rest as good as new. So the controller spreads the writes evenly. It’s called *wear leveling*, and it’s a bit like rotating the tires on a car.`,
-        flip(
+        compare(
           'Always the same place=One block is erased a thousand times. Soon, it’s broken.',
           'Evenly spread=Every block is erased a few times. All of them last for years.',
           bars('1|2|3|4|5', [1000, 0, 0, 0, 0], 'Erasures per block'),
@@ -334,7 +314,7 @@ The curve doesn’t rise evenly. It explodes at the end.`,
         `There’s another cause. A database changes 100 bytes. The file system writes a block of 4 KB. The disk may have to handle even more.
 
 You asked for 100 bytes and got 16,384. Whoever collects their changes and writes them together does the disk a favor.`,
-        walk(
+        story(
           'You=Change 100 bytes.|File system=It can only write whole blocks: 4,096 bytes.|Journal=For safety, it’s written twice: 8,192 bytes.|SSD=It has to make room and copies some old pages: about 16,384 bytes.',
         ),
       ),
@@ -363,7 +343,7 @@ That isn’t fraud. It’s the empty space that every moving puzzle needs. With 
         `You have two disks. You can write everything on both of them. If one breaks, you go on as if nothing had happened. That’s a [[mirror]].
 
 Or you put half on each. Then you have twice as much room and read twice as fast. That’s [[striping]].`,
-        flip(
+        compare(
           'Mirror=Each page exists twice.',
           'Stripe=Each page exists once, and neighbors are on different disks.',
           table('Disk 1,Disk 2/A,A/B,B/C,C'),
@@ -466,7 +446,7 @@ This is why such arrays are good at reading and slow at small writes.`,
         `With five disks, a mirror would give you half of the space. Parity gives you four fifths.
 
 In large data centers, people go further: ten disks for data and four for parity. Then any four may fail. The math is more demanding, but the idea is the same as with the pot of money.`,
-        cards(
+        tiles(
           'Mirror=Half the space. Fast, simple, quickly repaired.|One parity disk=Little space lost. **One** disk may fail.|Two parity disks=A bit more lost. **Two** may fail, even during the repair.',
         ),
       ),

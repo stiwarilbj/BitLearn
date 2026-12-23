@@ -1,24 +1,6 @@
 import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import {
-  arcs,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  loop,
-  machine,
-  page,
-  parts,
-  sim,
-  stack,
-  steps,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, code, compare, dial, formula, guess, labels, lines, loop, machine, page, sim, stack, steps, story, teach, versus } from '../../read/model.ts'
 
 const words = 'The|fox|ran|because|it'
 export const blocks = [
@@ -56,7 +38,7 @@ Researchers have found heads that look at the previous word, heads that link pro
         `Some of the most interesting heads work in pairs across layers. One notes, for every word, which word came before it. A later one uses those notes to find an earlier spot that looks like this one, and copies what came next.
 
 Together they can continue a pattern the model has never met. Give it *A B C A B* and they suggest *C*. This pair is called an induction head, and it explains part of how models pick things up from a prompt.`,
-        walk(
+        story(
           'Read the text=Mr Dursley went home. Then Mr …|Look back=An earlier *Mr* was followed by *Dursley*.|Copy forward=So *Dursley* gets a boost as the next word.',
         ),
       ),
@@ -404,7 +386,7 @@ Slide the gate's input. This kind, called SiLU, is close to zero on the left, di
         `To build a gate, the network makes two versions of the widened vector. One carries the content. The other goes through the curve and says how much of each number to let through.
 
 That costs a third matrix, so designers make the middle a bit narrower to keep the total about the same. With an equal number of weights, the gated version tends to win by a small margin.`,
-        parts(
+        labels(
           'stack',
           "Multiply=Content times gate, number by number.|Gate=A learned recipe followed by the SiLU curve.|Content=Another learned recipe, with no curve at all.|Input=One word's vector, tidied up.",
         ),
@@ -471,7 +453,7 @@ If the norm wraps the whole sum, it's post-norm. If it's tucked inside the call 
         `Trace the path of x in each design. In post-norm, it passes through a norm after every single step, so the original is rescaled again and again. In pre-norm it goes straight from the first layer to the last, with nothing but additions on the way.
 
 Signals in training travel the same road in reverse, and they benefit from the same clear run.`,
-        flip(
+        compare(
           'Post-norm=x → add → norm → add → norm. The road itself is squeezed at every step.',
           'Pre-norm=x → add → add → add. The norm sits on the side street, just before the work.',
         ),
@@ -529,7 +511,7 @@ Translation systems sometimes join the two, with a decoder that also looks acros
         `Try to say what happens in a block without looking back. If you can explain it to somebody, you understand it.
 
 Two halves, the same pattern in each: tidy up, do the work, add the result to the road.`,
-        walk(
+        story(
           'Tidy up=Normalize a copy of each vector.|Gather=Attention lets each word read the ones before it.|Add=The result joins the road.|Tidy up again=Normalize the new sum.|Think=The feed-forward network works on each word alone.|Add again=The block is done, and the next one starts.',
         ),
       ),

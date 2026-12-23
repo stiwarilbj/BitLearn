@@ -1,25 +1,6 @@
 import { sum } from '../../llm/model.ts'
 import { row } from './boards.ts'
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  machine,
-  note,
-  page,
-  parts,
-  ruler,
-  sim,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, formula, guess, labels, lesson, lines, machine, note, page, ruler, sim, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const arrays = [
   lesson(
@@ -95,7 +76,7 @@ With letters, it’s the same. In *kayak*, the first k looks unique until the ve
         `So you walk through the word twice, and each walk has a single job.
 
 Trying to do both in one go makes the code longer and easier to break.`,
-        flip(
+        compare(
           'First walk=Count every letter. Don’t decide anything yet.',
           'Second walk=Go from left to right and stop at the first count of 1. It’s the y.',
           note('kayak', 'k: 2|a: 2|y: 1'),
@@ -399,7 +380,7 @@ For everyday words, sorting is fine and shorter to write. Mention the other one,
         `Choosing one spelling for things that count as equal is called a [[canonical form]]. Once you know the idea, you’ll see it everywhere.
 
 The next time you have to compare things that *look* different and *are* the same, rewrite them first.`,
-        cards(
+        tiles(
           '2/4 and 3/6=Reduce both. They become 1/2, and now they’re obviously equal.|Ana@Mail.com=Make it lowercase, and nobody can sign up twice by accident.|05/04/2027=Is it May or April? Write 2027-05-04, and nobody has to ask.',
         ),
       ),
@@ -428,7 +409,7 @@ With multiplication, you’d divide by your own number instead. It looks like th
         `Here’s another way to see it. You’re standing in a row. The others are the people on your left plus the people on your right.
 
 Left part times right part. Nobody has to be taken out again, because you were never in.`,
-        parts(
+        labels(
           'row',
           'Left=Everything before you. You can collect it on the way from left to right.|You=You’re left out. That’s the point.|Right=Everything after you. Collect it on the way back.',
         ),

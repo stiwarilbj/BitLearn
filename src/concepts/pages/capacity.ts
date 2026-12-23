@@ -1,28 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  loop,
-  machine,
-  note,
-  page,
-  runs,
-  sim,
-  steps,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, formula, guess, lanes, lesson, lines, loop, machine, note, page, runs, sim, steps, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const capacity = [
   lesson(
@@ -164,7 +141,7 @@ At Google, they’ve got a term for this: *the tail at scale*. The [[slow end|ta
         `You can’t make every service perfect. But you can depend on them less.
 
 The last one is my favorite question in any design: *do we really need this to show the page?*`,
-        cards(
+        tiles(
           'Ask fewer=Does it have to be twenty? Put some of them **together**.|Ask twice=If nothing’s there after 50 ms, **ask another copy**, and take whichever is first.|Leave something out=No recommendations today? **Show the page without them.**',
         ),
       ),
@@ -304,7 +281,7 @@ In software, it’s the [[circuit breaker]]. If a service keeps failing, you sto
         `A service is down. Every call waits for 2 seconds, and then there’s an error.
 
 Do you remember [[Little’s law]]? If everyone waits for 2 seconds, your own server fills up. That’s how one failure turns into two.`,
-        flip(
+        compare(
           'Without it=100 users wait for **2 seconds each**, and then see an error.',
           'With it=100 users see right away: *not available at the moment*. **The rest of the page works.**',
           bars('Waiting', [2000], 'Milliseconds', '', 2000),
@@ -455,7 +432,7 @@ In Go, it’s the *context*, in C#, the *CancellationToken*, and for the databas
         `Overload isn’t bad luck. You can calculate it, and you can plan for it.
 
 Now for something every company cares about: who’s allowed to do what?`,
-        cards(
+        tiles(
           'How many are inside?=Arrivals × **time inside**.|Average or p99?=The average describes **nobody**.|Retry?=One layer, with **longer and longer breaks**.|Queue’s full?=Say so **right away**.',
         ),
       ),

@@ -1,24 +1,6 @@
 import { bars, curve, heat, nums, probs, ribbon, swap, tune } from '../model.ts'
 import { build, fill, match, place, sketch, spot } from '../../play/model.ts'
-import {
-  arcs,
-  balance,
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lines,
-  machine,
-  page,
-  race,
-  steps,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, balance, choose, compare, dial, formula, guess, lengths, lines, machine, page, steps, story, talk, teach, tiles, versus } from '../../read/model.ts'
 
 const rows = 'A|B|C|D|E|F'
 const mask = (see: (i: number, j: number) => boolean) =>
@@ -90,7 +72,7 @@ This is typical of anything that grows with the square. It hides for a long time
         `Everything in this unit falls into one of two groups, and it's worth keeping them apart in your head.
 
 The first group does *exactly* the same calculation, only arranged better. The second skips part of the work and accepts that the answer may change. You'll be asked which is which more than once.`,
-        cards(
+        tiles(
           'Same answer, better arranged=Tiles, running totals, saved notes, checked drafts.|Less work, new answer=Short windows, fewer links, routing to a few experts.',
         ),
       ),
@@ -150,7 +132,7 @@ So there is hardly a reason not to use it, and today it is the default in most s
         `A chip has two kinds of memory. One is large and slow, like the pantry down the hall. The other is tiny and extremely fast, like the counter in front of you.
 
 A cook who fetches one egg at a time from the pantry spends the evening walking. FlashAttention brings what it needs for one tile to the counter, does everything it can with it, and only then goes back.`,
-        race(
+        lengths(
           'Counter:1|Pantry:25',
           'ns',
           'Rough times for fetching a number. Most of the speedup comes from walking less.',
@@ -216,7 +198,7 @@ No need to go back. Multiplying the old tally by one number puts it right. Raise
         `It seems too good to be true. The old total was built from many scores, so why does a single factor repair it?
 
 Because every one of those scores was measured against the same old maximum. They're all off by the same amount, so they can all be fixed by the same factor. Had each used its own yardstick, you'd have to start over.`,
-        flip(
+        compare(
           'Measured against 2=Scores of 2 and 1 count as 1 and 0.37. Together, that makes 1.37.',
           'Measured against 4=Both shrink by the same factor, 0.135. Together, that makes 0.19.',
           bars('Score 2|Score 1', [1, 0.37], 'Old yardstick', '', 1),
@@ -228,7 +210,7 @@ Because every one of those scores was measured against the same old maximum. The
         `Say you're tasting your way through a buffet, one table at a time, and want to share out points at the end. You don't need to remember each dish. You need the best score so far, the total so far, and the mixture so far.
 
 That is the whole memory of the running version: a maximum, a sum and a blend of values. Each tile updates the three and is then forgotten.`,
-        walk(
+        story(
           'Tile 1=Scores 2 and 1. The maximum is 2, and the total is 1 + 0.37 = 1.37.|Tile 2=A score of 4 arrives. The new maximum is 4, so the old total shrinks to 0.19.|Add=The new score counts as 1. The total is now 1.19.|End=Divide the blend by 1.19. It is the same result as looking at everything at once.',
         ),
       ),
@@ -358,7 +340,7 @@ Change how many experts are consulted. The scores of those chosen are scaled up 
 
 One more thing to know: all experts must sit in memory, even if they are idle. So these models are fast for their size, but you still need room for the whole hospital.`,
         versus('Counts for memory: Every expert', 'Counts for speed: The chosen few'),
-        flip(
+        compare(
           'What people imagine=Expert 1 knows chemistry. Expert 2 writes poetry. Expert 3 does your taxes.',
           'What is usually found=Expert 1 likes commas. Expert 2 sees many verbs in the past tense. Expert 3 is hard to describe.',
         ),
@@ -368,7 +350,7 @@ One more thing to know: all experts must sit in memory, even if they are idle. S
         `The router doesn't decide once for the whole question. It decides again for every token, in every layer of this kind.
 
 So a single sentence spreads out over many experts, and the next word may take a completely different path from the last one. With 30 layers and 2 experts out of 8 in each, there are more possible routes than there are atoms in your body.`,
-        walk(
+        story(
           '"The"=Layer 1 sends it to experts 2 and 7.|"price"=The same layer picks 1 and 4.|"rose"=Now it is 4 and 6. Expert 4 has seen two of these words.|Next layer=New router, new experts, new choice for every word.',
         ),
       ),
@@ -441,7 +423,7 @@ Skipping sounds brutal, but it's only one layer of many. A few skipped tokens ha
         `Why is this such a problem? Because nobody can move on alone. The layer is finished only when its slowest expert is finished, and all the others wait.
 
 If one expert gets half of all tokens, the layer takes about as long as if you had only two experts. You've paid for eight chips and you're getting the speed of two.`,
-        race(
+        lengths(
           'Even load:125|One gets half:500',
           'tokens',
           'What the busiest of eight experts has to process out of 1,000 tokens.',
@@ -517,7 +499,7 @@ A poor draft only costs time. That makes the method popular for predictable text
         `The writer of the draft doesn't have to be a model. Some systems simply look back in the prompt for the last place where the current words appeared, and copy what came next.
 
 That works wonders when you ask for small changes to a long document. Most of the answer is already in the prompt, word for word, and copying it costs nothing.`,
-        cards(
+        tiles(
           'A small model=Good guesses for ordinary text. Needs its own memory.|Copying from the prompt=Free. Excellent for edits and code, useless for new ideas.|Extra heads=The big model guesses a few tokens ahead by itself. It needs some extra training.',
         ),
       ),
@@ -573,7 +555,7 @@ Neither kind is better in principle. But if you've promised that nothing will ch
 
 Because each one touches a different cost, the savings multiply. Add them one at a time, though, and measure as you go. If three changes go in together and quality drops, you won't know which to blame.`,
         formula('2×:smaller cache|×|4×:smaller weights|×|1.5×:drafting|→|cheap:to run'),
-        walk(
+        story(
           'Start=100 seconds. Everything is plain.|Tiled attention=60 seconds. The answers are identical.|4-bit weights=35 seconds. Check the quality before you go on.|Checked drafts=15 seconds. The answers match the step before.',
         ),
       ),

@@ -1,23 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  cloud,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  shelf,
-  sim,
-  stack,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, cloud, code, compare, dial, guess, lesson, lines, loop, page, shelf, sim, stack, story, tiles, versus } from '../../read/model.ts'
 
 export const design = [
   lesson(
@@ -34,7 +16,7 @@ For video editing, you need something different than for a database. So before y
         `Four typical programs. What do they spend most of their time on?
 
 Two programs can do the same number of calculations and still need completely different computers.`,
-        cards(
+        tiles(
           'Copying a file=**Zero** operations per byte. It’s all just moving.|Adding two lists=One operation for **24 bytes**.|Multiplying matrices=**Dozens** for each byte, with good tiles.|Searching for a password=**Thousands** for each byte.',
         ),
       ),
@@ -102,7 +84,7 @@ Below 4, more bandwidth helps. Above it, more units do. At exactly 4, both are f
         `Your program is under the roof. There are three ways to get higher.
 
 The third is the cheapest, since you don’t have to buy anything.`,
-        walk(
+        story(
           'Raise the slope=More bandwidth: wider or faster memory.|Raise the roof=More units, a faster clock.|Move right=Change the program so that it does **more with each byte**.',
         ),
       ),
@@ -138,7 +120,7 @@ With slow programs, it’s the same. Most people start with what they happen to 
         `You’ve got two ideas. One makes wrong guesses disappear completely. The other halves the time for memory.
 
 Even perfect work on a small piece can lose against so-so work on a large one.`,
-        flip(
+        compare(
           'No wrong guesses at all=100 − 15 = **85**. That’s 1.18 times as fast.',
           'Half the memory time=100 − 27.5 = **72.5**. That’s 1.38 times as fast.',
           bars('Before|After', [100, 85], 'Time'),
@@ -216,7 +198,7 @@ BLT again`,
         `Each copy needs registers for its values. At some point, there are no more.
 
 Then a value has to be put into memory and fetched again later. That’s [[spilling]], and it quickly eats up everything you’ve gained.`,
-        walk(
+        story(
           '2 copies=6 of 16 registers are used. Lots of room.|4 copies=12 of 16. Still fine.|5 copies=15 of 16. It’s getting tight.|6 copies=18 of 16. **Two values have to go to memory**, in every round.',
         ),
       ),
@@ -252,7 +234,7 @@ A larger cache means fewer misses. But if it’s so large that reading takes lon
         `A program with 100 instructions. The original needs 2 cycles for each at 3 gigahertz, so 67 nanoseconds.
 
 The large cache loses, although it has fewer misses. And that’s exactly the point.`,
-        flip(
+        compare(
           'Larger cache=1.8 cycles at 2.5 GHz: 180 ÷ 2.5 = **72 ns**. Slower!',
           'Medium cache=1.85 cycles at 2.9 GHz: 185 ÷ 2.9 = **64 ns**. A little faster.',
           bars('Original|This one', [67, 72], 'Nanoseconds', '', 80),
@@ -266,7 +248,7 @@ The large cache loses, although it has fewer misses. And that’s exactly the po
         `Many decisions in this course were trades of this kind.
 
 There’s hardly any improvement that costs nothing. If someone promises you one, ask where the price is hidden.`,
-        cards(
+        tiles(
           'Deeper pipeline=A faster clock, but **wrong guesses cost more**.|More ways=Fewer conflicts, but **more comparing** at each hit.|Wider core=More at once, but **four times** as much wiring.|Longer lines=Better for neighbors, but **more waste**.',
         ),
       ),
@@ -432,7 +414,7 @@ Each layer of this course rests on the one below it, and each one hides it a lit
         `Let’s look at 01001101 in our tiny computer: 01 is ADD, and 001101 is 13.
 
 Even the fastest processor in the world does exactly these steps for each instruction. It just does hundreds of them at once.`,
-        walk(
+        story(
           'Address=The PC goes to memory.|Fetch=01001101 comes back.|Decode=Add, address 13.|Read=The value at address 13 is fetched.|Add=The ALU adds it to the ACC.|Save=At the clock edge, the result is stored.',
         ),
       ),
@@ -443,7 +425,7 @@ Even the fastest processor in the world does exactly these steps for each instru
         `A few ideas have come up again and again, in every size.
 
 You’ll find them in operating systems, in databases, and in networks. If you’ve understood them once, you’ll recognize them everywhere.`,
-        cards(
+        tiles(
           'Keep it close=Registers, caches, TLB. What’s needed often should be **near**.|Overlap it=Pipelines, banks, groups. While one waits, **another works**.|Guess and check=Branches, prefetching. **Bet**, but be able to go back.|Agree on it=Instruction sets, protocols. A **contract** lets both sides change.',
         ),
       ),

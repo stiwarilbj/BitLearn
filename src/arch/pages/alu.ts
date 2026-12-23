@@ -1,26 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  links,
-  machine,
-  page,
-  parts,
-  race,
-  ruler,
-  runs,
-  sim,
-  strip,
-  table,
-} from '../../read/model.ts'
+import { branch, choose, code, compare, dial, formula, guess, labels, lengths, lesson, lines, links, machine, page, ruler, runs, sim, strip, table, tiles } from '../../read/model.ts'
 
 const bit = (n: number, w = 4) => n.toString(2).padStart(w, '0').split('').join(' ')
 const column = (a: number, b: number, hot: number[] = [], w = 4) => {
@@ -171,7 +150,7 @@ An adder can do that. For each column, you can tell from its two digits alone wh
         `It’s worth giving them names. The last one always sends out a carry, whether one came in or not.
 
 You don’t need to know the carry for this. All 64 columns can find out at the same time what kind they are.`,
-        cards(
+        tiles(
           'Stop=**0 and 0.** Even with a carry, the total is only 1. Nothing moves on.|Pass=**0 and 1.** A carry makes it 2, so it goes on. No carry, no carry.|Make=**1 and 1.** The total is at least 2. There’s always a carry.',
         ),
       ),
@@ -192,7 +171,7 @@ That’s how the [[carry lookahead]] works: groups of 4, then groups of 16, then
         `Double the width, and the simple adder takes twice as long. With lookahead, only one more level is added each time.
 
 It takes more gates and more wires for that. This trade comes up again and again in this course: you can buy time with space.`,
-        race('Ripple:64|Lookahead:6', 'steps', '64 columns against 6 levels of groups.'),
+        lengths('Ripple:64|Lookahead:6', 'steps', '64 columns against 6 levels of groups.'),
       ),
     ],
     [],
@@ -228,7 +207,7 @@ So *flipped* is nearly right, and one more makes it exact. Behind it is the two'
         `In the circuit, that’s wonderfully easy. In front of B, there’s an XOR for each bit. Do you remember? An XOR can flip.
 
 The *add one* is free as well: it’s fed into the empty carry input on the far right.`,
-        flip(
+        compare(
           'Add=The control wire is 0. B goes through unchanged, and the first carry is 0.',
           'Subtract=The control wire is 1. Every bit of B is flipped, and the first carry is 1.',
           machine('A|B|0', 'ADDER', 'A + B'),
@@ -268,7 +247,7 @@ Computers have that, too. With a fixed number of bits, there’s a highest numbe
         `With four bits, there isn’t *one* border. There are two, depending on whether the first bit counts as a sign.
 
 The adder doesn’t know what you mean. It just adds. So it reports both: *carry* for numbers without a sign, and *overflow* for those with one.`,
-        flip(
+        compare(
           'Without a sign=It goes from 0 to 15. The jump is between **15 and 0**.',
           'With a sign=It goes from −8 to 7. The jump is between **7 and −8**.',
           ruler('0:lowest|15:highest'),
@@ -336,7 +315,7 @@ It doubles, just as adding a zero makes a number ten times as large for us. That
         `If you shift to the right, one bit falls out, and there’s an empty place on the left. What goes in there?
 
 Your programming language usually picks the right one by looking at the type of the number.`,
-        cards(
+        tiles(
           'Zero=For numbers **without** a sign. 1100 is 12, and 0110 is 6.|Copy of the sign=For numbers **with** a sign. 1100 is −4, and 1110 is −2.',
         ),
       ),
@@ -402,7 +381,7 @@ So the second number is a kind of control panel: each bit switches one copy on o
         `With 64 bits, up to 64 copies come together. One after the other, it would take 63 additions.
 
 In a real chip, they’re added in a tree. That’s why multiplying takes only 3 or 4 cycles nowadays, and not 63.`,
-        flip(
+        compare(
           'In a row=One adder after the other. The last one waits for all the others.',
           'In a tree=Pairs first, then pairs of pairs. Eight numbers are done after three steps.',
           runs('Adder:1 2 3 4 5 6 7', [], true),
@@ -460,7 +439,7 @@ From 4 on, the two part ways. Wrapping around, it’s nearly black.`,
         `You need no new part for it. An adder, a multiplexer, and the carry as a switch.
 
 It’s a nice example of how chips are designed: you take a few known blocks and find a new use for a wire that used to lead nowhere.`,
-        parts(
+        labels(
           'row',
           'Adder=Adds both numbers and gives four bits plus a carry.|Carry=Is it 1? Then the true sum was larger than 15.|Multiplexer=Picks 1111 if there was a carry, and the sum otherwise.|Result=Never wraps around.',
         ),
@@ -481,7 +460,7 @@ A clock *should* go from 59 back to 0. Checksums and random numbers count on it,
         `Adding, subtracting, comparing, shifting, multiplying: it’s all there, built from gates.
 
 But so far, there are only whole numbers. What about 0.5, or the distance to the Sun? For that, we need a new idea.`,
-        cards(
+        tiles(
           'Subtract=Flip, add one, and **add**.|Multiply=**Shift** and add, once for each 1.|Compare=**Subtract** and look only at the notes.|Overflow=The result needs **more bits** than there are.',
         ),
       ),

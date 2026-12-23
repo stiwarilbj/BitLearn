@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  links,
-  machine,
-  note,
-  page,
-  race,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, lanes, lengths, lesson, lines, links, machine, note, page, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const freshness = [
   lesson(
@@ -50,7 +30,7 @@ It’s nine percentage points, and a tenth of the work. Always look at the *miss
         `Not everything that’s slow is suited to a cache.
 
 Ask yourself: is it *needed often*, does it *change rarely*, and does it matter if it’s *a little old*?`,
-        cards(
+        tiles(
           'The home page of a newspaper=**Perfect.** Everyone wants the same thing.|My account balance=**Careful.** Only I need it, and it has to be right.|A search nobody repeats=**Pointless.** It’ll never be asked again.|The list of countries=**Perfect.** It changes once every few years.',
         ),
       ),
@@ -86,7 +66,7 @@ The archive doesn’t know about the shelf. And the shelf doesn’t know about t
         `Follow the request for a product that no one’s asked for today.
 
 The second one gets it in a millisecond. The first one has paid for everybody.`,
-        walk(
+        story(
           'Look=“Product 812?” The cache doesn’t have it. **1 ms**|Fetch=The database does. **20 ms**|Store=Into the cache with it, for five minutes. **1 ms**|Answer=The visitor gets their product. **22 ms altogether.**',
         ),
       ),
@@ -195,7 +175,7 @@ Then you change the list. The sign will stay wrong until somebody notices. To [[
         `Now you change the list first and then take down the sign.
 
 For a moment, the old value’s visible. But then it’s gone, and nothing brings it back. *Briefly wrong* is much better than *permanently wrong*.`,
-        flip(
+        compare(
           'Clear, then change=Someone can fill in the **old value** in between. It stays.',
           'Change, then clear=For a moment, the old one’s there. After that, everyone gets **the new one**.',
           strip('clear|old again|change', [1]),
@@ -247,7 +227,7 @@ It sounds silly, but servers do exactly this. A popular entry expires, and thous
         `One person calls: *I’m making some!* The others wait. That’s all it takes.
 
 It’s called *request coalescing* or *single flight*. With one server, it’s ten lines of code.`,
-        walk(
+        story(
           'Empty=A thousand requests notice: it’s gone.|First=The first one makes a note: *I’m getting it.*|Others=999 see the note and wait.|Back=The value’s there. **All thousand** get it, and the database has worked once.',
         ),
       ),
@@ -258,7 +238,7 @@ It’s called *request coalescing* or *single flight*. With one server, it’s t
         `Do the others really have to wait? The old value’s still there, after all.
 
 In HTTP, that’s built in and called *stale-while-revalidate*. For most pages, it’s the nicest solution.`,
-        flip(
+        compare(
           'Wait=999 people look at a loading circle for a second. **Fresh.**',
           'Old one first=999 people get the version from before, right away. One fetches the new one. **A little stale, but nobody waits.**',
         ),
@@ -296,7 +276,7 @@ That’s what a browser does. The label for the version is called [[ETag]].`,
         `A photo has 2 MB. The question and the answer have half a kilobyte altogether.
 
 The [[round trip]] remains, though. It’s only the bytes that are saved. If you want to save the trip as well, you need a longer expiry time.`,
-        race('Ask first:0.5|Download it again:2000', 'kilobytes', 'A question is lighter than a photo.'),
+        lengths('Ask first:0.5|Download it again:2000', 'kilobytes', 'A question is lighter than a photo.'),
       ),
     ],
     [
@@ -396,7 +376,7 @@ A shared [[cache]] does just that if it only remembers the address. For */accoun
         `On Christmas Day in 2015, customers of the game store Steam suddenly saw other people’s accounts. The reason was a mistake in the cache settings.
 
 It’s one of the most embarrassing bugs there is, because it can’t be undone. Whoever saw it saw it.`,
-        cards(
+        tiles(
           'What was stored?=Pages that should only have been for **one person**.|What was the key?=Only the **address**, without who was asking.|What was visible?=Names, email addresses, parts of card numbers.',
         ),
       ),
@@ -407,7 +387,7 @@ It’s one of the most embarrassing bugs there is, because it can’t be undone.
         `Everything that changes the *answer*. Ask yourself: if I change this, does something different come out?
 
 Everything that’s in the key makes the cache safer. But it also makes hits rarer. For a page that only one person sees, a shared cache isn’t worth it anyway.`,
-        flip(
+        compare(
           'Key: /home=German visitors get the **English** page, depending on who came first.',
           'Key: /home + language=One copy for each language. **Everyone gets the right one.**',
           links('Visitor (en)|Visitor (de)', 'Page (en)', '0>0|1>0'),
@@ -432,7 +412,7 @@ And check on the server each time whether this person may see it. Those are two 
         `A cache is a trade: speed for freshness. The rest is details.
 
 One database and one cache: we’ve got that. What if there are many computers that can’t agree with each other?`,
-        cards(
+        tiles(
           'Is it worth it?=Look at the **misses**.|How old may it be?=Ask **what happens** if it’s wrong.|Which order?=**Change first**, then clear. And a TTL.|Private data?=**Never** in a shared cache.',
         ),
       ),

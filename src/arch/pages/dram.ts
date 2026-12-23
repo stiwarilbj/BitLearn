@@ -1,22 +1,5 @@
 import { bars, heat } from '../../llm/model.ts'
-import {
-  cards,
-  chips,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  page,
-  parts,
-  runs,
-  stack,
-  steps,
-  versus,
-  walk,
-  waves,
-} from '../../read/model.ts'
+import { chips, compare, dial, formula, guess, labels, lesson, lines, page, runs, stack, steps, story, tiles, versus, waves } from '../../read/model.ts'
 
 export const dram = [
   lesson(
@@ -45,7 +28,7 @@ A bit of the best, and a lot of what’s cheap. You’ll find this pattern every
         `Each level holds more than the one before, and is slower.
 
 From the top to the bottom, it’s about a million times larger and a hundred thousand times slower. And still it feels to a program like *one* large, fast memory.`,
-        parts(
+        labels(
           'stack',
           'Registers=About 1 kilobyte. Within the core. Immediately.|Caches=Up to about 50 megabytes. On the chip. A few nanoseconds.|Main memory=16 gigabytes. Next to the chip. About 100 nanoseconds.|SSD=1 terabyte. Somewhere in the case. About 100,000 nanoseconds.',
         ),
@@ -83,7 +66,7 @@ So someone has to go around, look into each one and fill it up again. That’s c
         `And there’s another catch. To see whether a bucket’s full, you have to tip it over.
 
 So each time you read, you also write. Refreshing is nothing but reading without anyone caring about the answer.`,
-        walk(
+        story(
           'Open=The lid opens, and the charge flows out onto the wire.|Measure=A sensitive amplifier notices: the voltage went up a bit, so it was full.|Refill=The amplifier pushes the wire all the way up. The bucket fills again.|Close=The lid closes. Everything’s as it was.',
         ),
       ),
@@ -157,7 +140,7 @@ And it’s a chance. As long as the row is open, the other bytes in it are quick
         `How does a number turn into one of billions of cells?
 
 The row and the column even use the same wires, one after the other. That saves pins on the chip, and the time it costs has to be paid anyway.`,
-        walk(
+        story(
           'Split=The address is split into bank, row and column.|Row=The row is sent first. It’s opened, and that takes about 15 ns.|Column=Then the column. From the open row, the right piece is picked.|Data=The bytes come out.',
         ),
       ),
@@ -203,7 +186,7 @@ In a memory bank, exactly one row is open at a time. It’s in the [[row buffer]
         `It depends on what the last one left behind.
 
 Closing a row is called [[precharge]]. The wires have to be brought back to a neutral state before the next row can be read.`,
-        flip(
+        compare(
           'The best case=The row is open: **just read**.',
           'The worst case=Another row is open: **close, open, read**.',
           steps('Read'),
@@ -217,7 +200,7 @@ Closing a row is called [[precharge]]. The wires have to be brought back to a ne
         `You’ve read something. Should the row stay open, in case someone wants more from it?
 
 Memory controllers watch what’s going on, and switch between the two. They’re gambling, too, like nearly everything in a fast computer.`,
-        cards(
+        tiles(
           'Leave it open=Good if the next request is for the **same row**, as with one program that reads a lot in order.|Close it right away=Good if the next one is probably for **another row**, as with many programs at once.',
         ),
       ),
@@ -226,7 +209,7 @@ Memory controllers watch what’s going on, and switch between the two. They’r
         `Three requests are waiting: row 5, row 8, row 5. In this order, the bank would have to open row 5, then row 8, then row 5 again.
 
 A clever controller takes both for row 5 first. That’s faster for everyone. But it mustn’t let the one for row 8 wait forever. So there’s a limit: whoever’s waited too long goes first, no matter what.`,
-        flip(
+        compare(
           'In the order they came=5, 8, 5: **three** times a row is opened.',
           'Sorted=5, 5, 8: only **twice**.',
           chips('Row 5|Row 8|Row 5', [0, 1, 2]),
@@ -330,7 +313,7 @@ For memory, it’s the same. *How many bytes at once*, times *how many times per
         `Memory is often called *DDR*, for *double data rate*. It transfers something at the rising edge of the clock and at the falling edge, too.
 
 So if it says *6400* on the package, that’s the number of transfers. The clock itself runs at only half of it, 3,200 megahertz.`,
-        flip(
+        compare(
           'Once per tick=Something is moved only when the clock rises.',
           'Twice per tick=Something is moved at **every** change.',
           waves('Clock:01010101|Data:01100110'),
@@ -344,7 +327,7 @@ So if it says *6400* on the package, that’s the number of transfers. The clock
         `The way there is long. It’d be silly to ask for each piece separately.
 
 That’s a [[burst]], and it’s exactly as long as a cache line. That’s no accident. The two were made for each other.`,
-        walk(
+        story(
           'Ask=The address is sent once.|Wait=The row is opened and the column picked. About 30 ns.|1st=The first 8 bytes arrive.|Then=The other 7 pieces follow, one per beat. That’s 1 ns in total.',
         ),
       ),
@@ -429,7 +412,7 @@ When it’s full, even the best core can’t ask for any more. That’s why one 
         `Now let’s go through the most expensive case once from start to finish: the wrong row is open.
 
 Each of the first three steps takes about 15 nanoseconds. Together, that’s about 200 cycles for a processor.`,
-        walk(
+        story(
           'Close=PRECHARGE. Row A is put away, and the wires are made neutral.|Open=ACTIVATE. Row B flows into the buffer.|Pick=READ. The column is chosen.|Deliver=The data comes in eight pieces.',
         ),
       ),
@@ -450,7 +433,7 @@ Bandwidth can be bought. You just build more wires. [[Latency|latency]] can’t.
         `Between the caches and the memory sits the *memory controller*. It’s part of the processor nowadays.
 
 You could compare it to an air traffic controller. Everyone wants to land, there are only a few runways, and nobody may collide.`,
-        parts(
+        labels(
           'row',
           'Queue=Requests from all the cores wait here.|Sort=Which ones fit together? Same row first.|Rules=Dozens of minimum waiting times have to be met.|Refresh=In between, the buckets have to be filled up.|Send=The commands go to the memory chips.',
         ),
@@ -469,7 +452,7 @@ The result: about 100 nanoseconds. In that time, a fast core could have carried 
         `Main memory hasn’t gotten much faster. But it can do more at once.
 
 There’s one more piece missing. The addresses that your program uses aren’t the real ones at all.`,
-        cards(
+        tiles(
           'SRAM=Fast, large cells. For **caches**.|DRAM=Tiny buckets that **leak**.|Row buffer=The **open** page. Whatever’s on it is quick.|Banks=Several rows open **at the same time**.',
         ),
       ),

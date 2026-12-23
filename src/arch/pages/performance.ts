@@ -1,22 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  cards,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  page,
-  parts,
-  ruler,
-  runs,
-  table,
-  versus,
-  waffle,
-  walk,
-  waves,
-} from '../../read/model.ts'
+import { compare, dial, formula, guess, labels, lesson, lines, page, ruler, runs, story, table, tiles, versus, waffle, waves } from '../../read/model.ts'
 
 export const performance = [
   lesson(
@@ -33,7 +16,7 @@ On a processor, it’s called [[frequency]], and it’s given in gigahertz. One 
         `You can’t imagine a nanosecond. So let’s stretch time a bit: say one tick lasts a whole second.
 
 From this perspective, it’s easier to understand why processors do so much to avoid waiting.`,
-        walk(
+        story(
           'Tick=A simple addition: 1 second.|Memory=Fetching a value from main memory: 4 minutes.|SSD=Reading from the drive: about 3 days.|Internet=A message to another continent and back: 13 years.',
         ),
       ),
@@ -91,7 +74,7 @@ Below 1? Yes, that’s possible. A modern core can finish several instructions p
         `Each of the three knobs belongs to somebody else.
 
 They’re also connected. If you simplify the instructions, you need more of them. If you raise the clock, many of them take more ticks.`,
-        parts(
+        labels(
           'row',
           'How many instructions=The **programmer** and the compiler. A better algorithm needs fewer.|Ticks for each=The **design** of the chip. Pipelines and caches live here.|Length of a tick=The **factory** and the circuits. Smaller transistors, shorter paths.',
         ),
@@ -130,7 +113,7 @@ With instructions, it’s the same. A program may consist mostly of quick additi
         `To get an average, you multiply each cost by how often it occurs, and add it all up.
 
 80% of the instructions, and only 40% of the time. The other 20% take up the rest.`,
-        walk(
+        story(
           'Quick ones=80% take 1 tick: 0.8 × 1 = 0.8.|Memory=20% take 6 ticks: 0.2 × 6 = 1.2.|Add up=0.8 + 1.2 = **2 ticks** on average.',
         ),
       ),
@@ -141,7 +124,7 @@ With instructions, it’s the same. A program may consist mostly of quick additi
         `You could make the quick ones twice as fast, or the slow ones. Both take equally long to develop.
 
 This one rule has shaped the history of processors: *make the common case fast*. And *common* means: where the time goes.`,
-        flip(
+        compare(
           'The quick ones=0.4 + 1.2 = **1.6 ticks**. It’s 1.25 times as fast.',
           'The slow ones=0.8 + 0.6 = **1.4 ticks**. It’s 1.43 times as fast.',
           bars('Quick|Memory', [0.4, 1.2], 'Ticks per instruction'),
@@ -182,7 +165,7 @@ That’s why a [[benchmark]] that fits somebody else’s program may tell you no
         `Sometimes, you care about one, and sometimes about the other.
 
 Graphics chips are built for the second kind, and normal processors for the first. That’s the main difference between them.`,
-        cards(
+        tiles(
           'A mouse click=You’re waiting for this one answer. **Latency** counts.|A video to convert=A million equal pictures. Only the end counts: **throughput**.|A phone call=Half a second of delay is unbearable. **Latency** counts.',
         ),
       ),
@@ -333,7 +316,7 @@ The limit is one divided by the rest. 10% makes 10, and 1% makes 100.`,
         `If you have ten times as many cores, do you really want to solve the *same* problem, only faster? Mostly, you solve a *larger* one.
 
 A weather forecast doesn’t get done in a second. It still takes an hour, but its grid is finer. The part that can’t be split hardly grows with it, so its share gets smaller. That’s why supercomputers with millions of cores make sense after all.`,
-        flip(
+        compare(
           'The same problem=1 hour becomes 10 minutes, and then it stops getting better.',
           'A larger problem=It’s still 1 hour, but the forecast is **ten times as detailed**.',
         ),
@@ -386,7 +369,7 @@ So large parts are always dark. That’s led to an odd idea: if you can’t use 
         `Here’s why your phone has eight cores. Take one core and cut its clock and voltage by 20%.
 
 Nearly the same power, 60% more work. If the work can be split, that is. You’ve just seen what happens if it can’t.`,
-        walk(
+        story(
           'One core=100% speed at 100% power.|Slower=80% speed. Power: 0.8 × 0.8 × 0.8 = 51%.|Two of them=160% speed at 102% power.',
         ),
       ),
@@ -414,7 +397,7 @@ Nearly the same power, 60% more work. If the work can be split, that is. You’v
         `One strategy sounds paradoxical: go full speed, so that you can go back to sleep as soon as possible.
 
 It doesn’t always work out. If the fast mode needs *much* more voltage, it’s better to take it slow.`,
-        flip(
+        compare(
           'Slow and steady=10 seconds at 3 watts, no sleep: **30 joules**.',
           'Fast=4 seconds at 6 watts, then 6 seconds asleep at 0.2 watts: about **25 joules**.',
           lines('Watts:3 3 3 3 3 3', 'Time', 'Power'),
@@ -428,7 +411,7 @@ It doesn’t always work out. If the fast mode needs *much* more voltage, it’s
         `Phones have two kinds of cores. Which jobs go where?
 
 The operating system decides, many times per second. If it’s done well, you don’t notice a thing, except that the battery lasts all day.`,
-        cards(
+        tiles(
           'Scrolling a page=It has to react at once, for a moment. **Large core**.|Checking for mail=Nobody’s waiting. **Small core**.|Music with the screen off=For hours, but easy. **Small core**.|Opening an app=You’re waiting for it. **Large core**.',
         ),
       ),
@@ -446,7 +429,7 @@ So big companies no longer ask *how fast is it?* They ask *how much work do I ge
         `You can now see through an ad for a processor.
 
 And you know the goal: less time per instruction, without more heat. The best idea for that comes from the factory.`,
-        cards(
+        tiles(
           'Clock rate=How often it **ticks**. It says little on its own.|CPI=How many **ticks** an instruction needs.|Latency=How long **one** thing takes.|Amdahl=The part you **can’t** speed up sets the limit.',
         ),
       ),

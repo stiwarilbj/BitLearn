@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { icons } from './icons'
+import type { LucideIcon } from 'lucide-react'
 import type { Still } from './model'
 import { Picture } from './Picture'
 import { Inline } from './Text'
@@ -8,16 +9,18 @@ const palette = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee
 const paint = (i: number) => ({ '--paint': palette[i % palette.length] }) as CSSProperties
 type Of<K extends Still['still']> = Extract<Still, { still: K }>
 
+const Mark = ({ is: Icon }: { is: LucideIcon | string }) =>
+  typeof Icon === 'string' ? <strong className="st-number">{Icon}</strong> : <Icon aria-hidden />
+
 function Tiles({ a }: { a: Of<'tiles'> }) {
   const art = icons(a.items)
   return (
     <ul className="st-tiles" data-count={a.items.length}>
       {a.items.map(([name, text], i) => {
-        const Icon = art[i]
         return (
           <li key={i} style={paint(i)}>
             <i>
-              <Icon />
+              <Mark is={art[i]} />
             </i>
             <b>
               <Inline text={name} />
@@ -37,12 +40,11 @@ function Compare({ a }: { a: Of<'compare'> }) {
   return (
     <div className="st-compare">
       {a.sides.map((s, i) => {
-        const Icon = art[i]
         return (
           <section key={i} style={paint(i ? 1 : 0)}>
             <h3>
               <i>
-                <Icon />
+                <Mark is={art[i]} />
               </i>
               <Inline text={s.name} />
             </h3>
@@ -62,19 +64,18 @@ function Story({ a }: { a: Of<'story'> }) {
   return (
     <ol className={a.view ? 'st-comic' : 'st-story'} data-count={a.stops.length}>
       {a.stops.map(([name, text], i) => {
-        const Icon = art[i]
         return (
           <li key={i} style={paint(i)}>
             {a.view ? (
               <Picture show={a.view(i)} />
             ) : (
               <i>
-                <Icon />
+                <Mark is={art[i]} />
               </i>
             )}
             <div>
               <b>
-                <small>{i + 1}</small>
+                {art[i] !== String(i + 1) && <small>{i + 1}</small>}
                 <Inline text={name} />
               </b>
               <span>
@@ -97,12 +98,11 @@ function Bars({ a }: { a: Of<'bars'> }) {
   return (
     <figure className="st-bars">
       {a.bars.map(([name, value], i) => {
-        const Icon = art[i],
-          times = Math.round((10 * +value) / low) / 10
+        const times = Math.round((10 * +value) / low) / 10
         return (
           <div key={i} style={{ ...paint(i), '--part': +value / top } as CSSProperties}>
             <span>
-              <Icon />
+              <Mark is={art[i]} />
               {name}
             </span>
             <i>
@@ -131,11 +131,10 @@ function Bars({ a }: { a: Of<'bars'> }) {
 function Labels({ a }: { a: Of<'labels'> }) {
   const art = icons(a.items)
   const item = (i: number) => {
-    const Icon = art[i]
     return (
       <>
         <b>
-          <Icon />
+          <Mark is={art[i]} />
           <Inline text={a.items[i][0]} />
         </b>
         <span>

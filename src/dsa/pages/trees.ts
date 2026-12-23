@@ -1,20 +1,5 @@
 import { tree } from './boards.ts'
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  page,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, guess, lesson, page, sim, stack, strip, table, tiles, versus, walk } from '../../read/model.ts'
 
 export const trees = [
   lesson(
@@ -455,7 +440,7 @@ Whenever a task mentions that a tree is a [[binary search tree]], use it. It’s
         `This isn’t only an exercise. Tools you use every day ask the same question.
 
 As soon as things branch, somebody wants to know where they were last the same.`,
-        cards(
+        tiles(
           'Git=Two branches changed the same file. What did it look like before they split?|A company=Who’s the lowest manager in charge of both teams?|Web pages=You drag from one element to another. Which box contains both?',
         ),
       ),
@@ -484,7 +469,7 @@ The walk goes up for a while, turns around once and goes down again. In this tre
         `Each node has to answer two questions, and mixing them up is the classic mistake.
 
 The first number goes up to the parent. The second one is just compared with the best result so far.`,
-        flip(
+        compare(
           'What I pass up=My longer arm, plus the step to my parent. A path can’t go down two arms and still go up.',
           'What I score=Both arms together. That’s the longest walk that turns around at me.',
           tree('A B C D E', [1, 3]),

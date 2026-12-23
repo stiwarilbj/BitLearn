@@ -1,21 +1,5 @@
 import { row, squares } from './boards.ts'
-import {
-  branch,
-  chips,
-  choose,
-  code,
-  dial,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  sim,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, chips, choose, code, dial, guess, lengths, lesson, lines, loop, page, sim, strip, versus, walk } from '../../read/model.ts'
 
 export const choices = [
   lesson(
@@ -555,7 +539,7 @@ After the call, remove all three again. It’s the notebook from the maze, only 
         `How many placements are there on the real board? It depends on how cleverly you ask.
 
 Before you speed up a search, check whether you’re searching through things that were never possible.`,
-        race(
+        lengths(
           'Any 8 squares:4426165368|One per row:16777216|And per column:40320',
           'placements',
           'The same puzzle, with fewer pointless candidates. The diagonals then cut it down much further.',

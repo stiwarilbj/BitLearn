@@ -1,25 +1,6 @@
 import { sum } from '../../llm/model.ts'
 import { row, tall } from './boards.ts'
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  ruler,
-  sim,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, guess, lengths, lesson, lines, loop, page, ruler, sim, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
 
 export const searching = [
   lesson(
@@ -282,7 +263,7 @@ Lower bound for the start, upper bound for the end. Whether 20 or 34 are actuall
         `Now suppose the list has a million entries, and nearly all of them are equal.
 
 Walking is fine as long as groups are small. The searches don’t care, and that’s what makes them reliable.`,
-        race(
+        lengths(
           'Walk the group:1000000|Two searches:40',
           'comparisons',
           'The result is the same, down to the last item.',
@@ -325,7 +306,7 @@ A list like that is called [[rotated]]. You could look for the drop by walking. 
         `Look at both versions. What’s still true after the cut?
 
 Each half is still sorted. And every number in the first part is larger than every number in the second. Those two facts are enough to search.`,
-        flip(
+        compare(
           'Before=Sorted. The smallest one is in front.',
           'After=Two sorted parts. The smallest one starts the second part.',
           tall('1 3 5 6 8 9', [0]),
@@ -502,7 +483,7 @@ print("last fit at", left)`,
         `Before you run it, go through these. They catch nearly everything.
 
 You’ll write faster with these three than with any template you’ve learned by heart.`,
-        cards(
+        tiles(
           'Can the middle be the answer?=Then it has to stay in the range. If not, throw it out.|Does the range always shrink?=Check it with two items.|What if nothing fits?=Look at where left ends up, and whether you may read there.',
         ),
       ),

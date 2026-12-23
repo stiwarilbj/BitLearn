@@ -1,26 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  cloud,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  note,
-  page,
-  ruler,
-  sim,
-  steps,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, cloud, code, compare, dial, guess, lanes, lesson, note, page, ruler, sim, steps, story, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -113,7 +92,7 @@ In a distributed system, a message plays the part of the flour. If it was receiv
         `We say that one event [[happens before]] another in just three cases.
 
 If none of the three gives you a connection, then there’s no order. Not an unknown one. There just isn’t any.`,
-        cards(
+        tiles(
           'Same machine=Whatever a machine did earlier comes first.|Message=Sending a message comes before receiving it.|Chain=If A comes before B, and B before C, then A comes before C.',
         ),
       ),
@@ -148,7 +127,7 @@ That’s the safe way to look at it. If there’s a path, treat it as a possible
         `Think of a chat. A question and its answer reach your phone through different servers, and the answer arrives first. Without any order, you’d read *Yes!* and wonder what it’s about.
 
 If each message says what it depends on, your phone can hold the answer back for a moment.`,
-        flip(
+        compare(
           'By arrival=The answer is shown before its question.',
           'By cause=The phone waits until the question is there, then shows both.',
           talk('Mia: Yes!|Leo: Dinner at 7?'),
@@ -230,7 +209,7 @@ Any dependency you add removes orders. That’s what coordination is: ruling out
         `Suppose you throw away the clocks. Each machine just numbers its events: 1, 2, 3. It’s simple, it never jumps back, and within one machine it gives a perfect order.
 
 Between machines it fails, though. Machine B may be at 3 while A is at 90. When A’s message arrives, B would stamp the receipt with 4. That looks as if it had arrived long before it was sent.`,
-        flip(
+        compare(
           'Only counting=Sent at 90, received at 4. The numbers say that the effect came first.',
           'Jumping ahead=Sent at 90, received at 91. The numbers agree with the arrow.',
           lanes('A at 90|B at 3', '0>1 Hello, 90|1 Stamps it 4'),
@@ -267,7 +246,7 @@ Notice that it's always *one more* than the larger of the two numbers. If the me
         `Sometimes you want a single list of all events, for example to decide who gets a lock first. Sort by the number. If two are equal, let the machine’s name decide.
 
 That gives you a [[total order]], and every machine will compute the same one. For concurrent events, it’s arbitrary. But it’s arbitrary in the same way for everyone, and often that’s all you need.`,
-        walk(
+        story(
           'Collect=Events: 5 at B, 3 at A, 5 at A, 4 at C.|By number=3 at A, 4 at C, then two with a 5.|Break the tie=5 at A comes before 5 at B, by name.|Done=3A, 4C, 5A, 5B. Everyone gets the same list.',
         ),
       ),
@@ -304,7 +283,7 @@ It’s easy to read too much into a Lamport clock. A smaller number *may* belong
         `If A influenced B, then A’s number is smaller. That’s guaranteed. Turn the sentence around and it falls apart: a smaller number doesn’t mean that there was any influence.
 
 It’s like rain and wet streets. Rain always makes the street wet. A wet street may just mean that somebody washed the car.`,
-        flip(
+        compare(
           'If there was a path=Then the first number is smaller. Always.',
           'If the first number is smaller=There may be a path, or none at all. You can’t tell.',
         ),
@@ -454,7 +433,7 @@ The two remaining corners hold the versions that went their own way. There’s a
         `Now you know that two versions are really in conflict. The clock can’t resolve it for you. Someone or something has to [[merge]] them.
 
 After the merge, the new version is later than *both*. Nobody has to argue about it again.`,
-        walk(
+        story(
           'Two edits=Paris has [3, 1], Tokyo has [2, 2].|Compare=Each is ahead once. That’s a conflict.|Merge=Keep both changes. The larger entries are [3, 2].|Save=The merge is an event in Paris: [4, 2], later than both.',
         ),
       ),

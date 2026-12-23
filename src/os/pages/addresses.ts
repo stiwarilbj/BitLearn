@@ -1,27 +1,4 @@
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  links,
-  machine,
-  note,
-  page,
-  parts,
-  shelf,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, formula, guess, labels, lesson, links, machine, note, page, shelf, sim, stack, steps, story, strip, table, tiles, versus, waffle } from '../../read/model.ts'
 
 export const addresses = [
   lesson(
@@ -59,7 +36,7 @@ The program never sees the second number. It can’t even ask for it.`,
         `Why all this effort? You get three things for it, and each would be worth it alone.
 
 It’s one of the best ideas in the history of computing: a small detour that solves many problems.`,
-        cards(
+        tiles(
           'Protection=A can’t read B’s memory. There’s **no address** for it.|Simplicity=Every program may act as if it were **alone** and start at the same place.|Freedom=The kernel can put things **wherever** there’s room, and move them later.',
         ),
       ),
@@ -153,7 +130,7 @@ At the bottom, the program’s code. Above it, fixed data. Then the [[heap]], wh
         `Let’s look at a small program and ask where each thing is stored.
 
 In Python or Java, you rarely choose. In C, you decide with every line.`,
-        cards(
+        tiles(
           'The instructions=In the **code**. They’re read, never changed.|A variable inside a function=On the **stack**. It disappears when the function returns.|A list that grows while you type=On the **heap**. It stays until nobody needs it.|The text “Hello”=In the **constants**. It’s only read.',
         ),
       ),
@@ -186,7 +163,7 @@ These are only addresses, not memory. As long as nobody uses them, they cost not
         `On modern systems, the areas start somewhere else each time you launch the program.
 
 It’s a small effort with a large effect, and it has made many attacks much harder.`,
-        flip(
+        compare(
           'Always the same=An attacker knows exactly where everything is and can prepare the attack at home.',
           'Shuffled=The attacker would have to guess the address. A wrong guess crashes the program, and that gets noticed.',
         ),
@@ -229,7 +206,7 @@ Here, an address has eight bits. The four on the left say which page it is, and 
         `With ten bytes per page, you can read page and offset from the digits: 13 is page 1, offset 3. No math at all.
 
 For a computer, powers of two are the round numbers. A page of 4,096 bytes has 12 bits for the offset. The hardware just cuts the number in two pieces.`,
-        parts(
+        labels(
           'row',
           '0000 0000 0000 0000 0010=The front part is the page: number 2.|0000 0000 0101=The last 12 bits are the offset: 5.',
         ),
@@ -266,7 +243,7 @@ For memory, this list is the [[page table]]. Each process has its own. Page 0 is
         `Pages have 100 bytes each, to keep it simple. The program wants to read address 137.
 
 It happens for *every* access, billions of times per second. We’ll soon see how that can be fast.`,
-        walk(
+        story(
           'Split=137 is page 1, offset 37.|Look up=The table says: page 1 is in frame 9.|Combine=Frame 9 starts at 900. Plus 37 makes 937.|Read=The chips deliver the byte at 937.',
         ),
       ),
@@ -332,7 +309,7 @@ The check happens in the same moment as the translation. So it costs no addition
         `For years, there was a popular attack. Somebody sends a program a very long “name”. In truth it contains instructions. Through a bug, the program jumps right into them.
 
 One bit per page has nearly wiped out this type of attack. The rule is: a page may be written or run, but not both.`,
-        flip(
+        compare(
           'Without the bit=The “name” gets executed. The attacker’s code is running, with all the rights of the program.',
           'With the bit=The name is on a data page. The jump triggers a page fault, and the program ends. Unpleasant, but harmless.',
         ),
@@ -372,7 +349,7 @@ Then the kernel enters the same [[frame|frame]] in both tables. One room, two do
         `A writes *hello* on page 3. B looks at page 8.
 
 Nothing was sent, nothing was copied. That’s why it’s the fastest way to exchange data.`,
-        walk(
+        story(
           'Before=Frame 5 is empty. Both see an empty page.|A writes=The translator leads A to frame 5. “hello” is there now.|B reads=The translator leads B to frame 5 as well. B reads “hello”.',
         ),
       ),
@@ -402,7 +379,7 @@ So you need the tools from the unit on locks here, too, even though these are tw
         `Even without a video player, dozens of frames on your computer have many doors.
 
 Look at the memory of all your processes and add it up. The sum is often larger than what your computer has. Now you know one of the reasons.`,
-        cards(
+        tiles(
           'The standard library=Nearly every program needs it. It’s in memory **once**.|Ten windows of one program=They share the **code**.|After a fork=Parent and child share **everything**, until somebody writes.',
         ),
       ),
@@ -448,7 +425,7 @@ The first case happens billions of times per second. The second one is rare and 
         `Let’s look at the second ending more closely. The page is on the disk, and the program knows nothing about it.
 
 Note the last step. The instruction isn’t continued. It’s run *again*, from the start, and this time all goes well.`,
-        walk(
+        story(
           'Fault=The hardware finds no valid entry and calls the kernel.|Check=Does this address belong to the program? Yes.|Fetch=The kernel finds a free frame and starts the disk. Meanwhile, others run.|Enter=The data is here. The kernel writes the frame into the table.|Retry=The same instruction runs again and gets its byte.',
         ),
       ),
@@ -466,7 +443,7 @@ It’s like a library with a small reading room and a huge basement. You ask for
         `Two questions remain, and they’re the topics of the next two units.
 
 If one read takes three trips to memory in place of one, everything gets three times slower. And if the reading room is full, somebody has to choose which book goes back.`,
-        cards(
+        tiles(
           'How can translation be fast?=With a **small notebook** in the processor that remembers recent answers.|Which page has to leave?=The kernel **guesses** which one will be needed last.',
         ),
       ),

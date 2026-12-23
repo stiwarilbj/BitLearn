@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  links,
-  machine,
-  page,
-  parts,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, compare, dial, guess, labels, lesson, lines, links, machine, page, sim, stack, steps, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
 
 export const structures = [
   lesson(
@@ -215,7 +195,7 @@ So a tree isn’t slow. 20 steps are hardly noticeable. It’s the price for ord
         `The question often gives away the answer.
 
 Practice this. In an interview, you often have only half a minute before you have to name a structure.`,
-        cards(
+        tiles(
           '“Have I seen this before?”=A **set**. You only need yes or no.|“The next larger”, “between”=A **balanced tree**. It has an order.|“Always the largest”, “the top 10”=A **heap**.|“In the order they came”=A **queue**.',
         ),
       ),
@@ -274,7 +254,7 @@ print(best[0])`,
         `That would work, too. What does each of them cost?
 
 Both are fine for small lists. If someone says *stream* or *doesn’t fit in memory*, only one of them is left.`,
-        flip(
+        compare(
           'Sort everything=A billion numbers in memory: **8 GB**, and 30 billion steps.',
           'Heap with 100=100 numbers in memory: **800 bytes**. Most numbers take a single comparison.',
         ),
@@ -362,7 +342,7 @@ That’s an [[LRU]] cache. If there’s no more room, the bottom one goes. It’
         `A list keeps the order, but searching in it is slow. A hash table finds everything, but has no order.
 
 Now the hash table says *where* in the list it is. Nobody has to search, and nobody has to shift anything.`,
-        parts(
+        labels(
           'row',
           'Hash table=From the key straight to the right spot in the list. **O(1)**|Linked list=Unhook here, hook in at the front. Only the neighbors are changed. **O(1)**|Together=Find it, move it, throw one out: **all in O(1)**.',
         ),
@@ -442,7 +422,7 @@ The simple counter needs one number per user. In between, there are compromises,
         `You don’t choose a data structure because it’s elegant. You choose it because of what’s asked most often.
 
 Next, we’ll look inside the programs themselves: what’s a variable, really, and who cleans up?`,
-        cards(
+        tiles(
           '“How fast is it?”=Also say **what n is**, and in which case.|Growing list=Now and then expensive, **cheap overall**.|“Between”, “next larger”=An **order** is needed.|The k largest=A **min**-heap with k places.',
         ),
       ),

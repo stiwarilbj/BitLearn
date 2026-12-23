@@ -432,7 +432,7 @@ export const story = (s: string, view?: (i: number) => Show): Still => ({
   view,
 })
 // "Memory:100|Disk:9000" as bars in their true proportion
-export const bars = (s: string, unit: string, say = ''): Still => ({
+export const lengths = (s: string, unit: string, say = ''): Still => ({
   still: 'bars',
   bars: pairs(s),
   unit,

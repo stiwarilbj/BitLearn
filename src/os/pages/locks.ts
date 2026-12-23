@@ -1,25 +1,4 @@
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  machine,
-  note,
-  page,
-  parts,
-  runs,
-  sim,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, code, compare, dial, guess, labels, lanes, lesson, lines, machine, note, page, runs, sim, story, strip, table, tiles, versus, walk } from '../../read/model.ts'
 
 export const locks = [
   lesson(
@@ -98,7 +77,7 @@ Failure isn’t a disaster here. It’s useful news.`,
           [2],
           'Change it only if it’s still old',
         ),
-        walk(
+        story(
           'Read=You read 5.|Meanwhile=Someone else makes it a 6.|Try=“If it’s 5, make it 6.” It isn’t 5. Nothing happens.|Again=You read 6 and try “if it’s 6, make it 7”. It works.',
         ),
       ),
@@ -218,7 +197,7 @@ Many books let the number go below zero. Then −2 means that two are waiting.`,
         `Whenever something exists a few times and not just once.
 
 You could count by hand, with a number and a lock. A semaphore does it for you and puts those who wait to sleep.`,
-        cards(
+        tiles(
           'Ten connections to the database=Whoever wants an eleventh waits until one comes back.|At most four downloads at once=The others wait in line and don’t clog the network.|A signal=Start with **0**. One waits, and the other adds a token when something is ready.',
         ),
       ),
@@ -227,7 +206,7 @@ You could count by hand, with a number and a lock. A semaphore does it for you a
         `There’s one important difference from a lock. A lock belongs to whoever locked it. Only that thread may unlock it.
 
 That’s useful for signals, and dangerous if you mix it up. A thread that gives back a token it never had creates a parking space out of thin air.`,
-        flip(
+        compare(
           'Lock=A took it, so A has to give it back. If B tries to, that’s an error.',
           'Semaphore=A takes a token. B may put one in, even if B never had one.',
         ),
@@ -260,7 +239,7 @@ For threads, there’s a tool for that, the [[condition variable]]. One sleeps, 
         `You look at the shelf while holding the key to the store. If you fell asleep with the key in your hand, the baker couldn’t get in, and there’d never be any bread.
 
 So *put down the key* and *fall asleep* have to be a single step. Otherwise, the call could come exactly in between, and you’d sleep through it.`,
-        walk(
+        story(
           'Lock=You take the key and go in.|Look=The shelf is empty.|Wait=In one step, you give back the key and fall asleep.|Call=The baker has put out bread and calls.|Awake=You wake up, and you have the key again.',
         ),
       ),
@@ -334,7 +313,7 @@ Both sides can wait, but never at the same time. A counter can’t be full and e
         `For a correct counter, you need exactly the tools from the last lessons.
 
 In most languages, there’s a finished *queue* that does all this. Use it. It’s still good to know what’s inside.`,
-        parts(
+        labels(
           'stack',
           'Lock=Only one person at a time may reach onto the counter.|“There’s room” signal=The cooks sleep if it’s full and get woken up.|“There’s something” signal=The waiters sleep if it’s empty and get woken up.',
         ),
@@ -443,7 +422,7 @@ You’ve used three tools, and each had its own job. That’s how nearly all lar
           [2, 3],
           'The last one wakes all the others',
         ),
-        walk(
+        story(
           'First=here is 1. Not enough, so the thread sleeps.|Second=here is 2. It sleeps, too.|Third=here is 3. Three are asleep.|Fourth=here is 4. It wakes everybody, and they go on.',
         ),
       ),
@@ -479,7 +458,7 @@ If there’s a barrier, a single slow worker costs you more than ten fast ones c
         `Weather simulations calculate the entire map for 12:00, then for 12:01. Each region needs its neighbors’ values from the step before. Nobody may run ahead.
 
 You’ve now got a small toolbox. Before you use it, there’s one danger you should know: threads that wait for each other forever.`,
-        cards(
+        tiles(
           'One at a time?=A **lock**.|A few at a time?=A **semaphore**.|Wait for a change?=A **condition variable**.|All together?=A **barrier**.',
         ),
       ),

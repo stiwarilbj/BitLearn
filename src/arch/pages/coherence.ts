@@ -1,23 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  page,
-  race,
-  runs,
-  sim,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, code, compare, dial, guess, lanes, lengths, lesson, links, page, runs, sim, story, strip, table, tiles, versus, walk } from '../../read/model.ts'
 
 export const coherence = [
   lesson(
@@ -58,7 +40,7 @@ To be clear: this is what it’d be like *without* any protection. Fortunately, 
         `If A changes something, there are two ways to keep the others from going wrong.
 
 Almost all processors throw them out. Whoever writes once usually writes several more times, and then the messages would be for nothing.`,
-        flip(
+        compare(
           'Tell everyone=With each write, the new value is sent to everybody. Even if nobody needs it.',
           'Throw them out=Before the first write, all other copies are declared void. That’s called to **invalidate**.',
         ),
@@ -93,7 +75,7 @@ For each line, a core remembers which case applies. Three letters are enough: [[
         `What does each state tell the core?
 
 It takes only two bits per line. It’s astonishing how little is enough to keep a hundred cores in agreement.`,
-        cards(
+        tiles(
           'M, modified=**Only I have it**, and I’ve changed it. Memory is out of date.|S, shared=**Others may have it, too.** It’s the same as in memory.|I, invalid=**I have nothing.** Whatever’s in there doesn’t count.',
         ),
       ),
@@ -144,7 +126,7 @@ It’s like this when a core wants to write. It has to [[invalidate]] the other 
         `A normal write takes one cycle. And one like this?
 
 If two cores keep writing to the same variable, the line flies back and forth like a ball. That’s what makes shared counters so slow.`,
-        race(
+        lengths(
           'Mine:1|Other core’s:80|Other chip’s:250',
           'cycles',
           'Only the first of these is what you’d expect from a write.',
@@ -195,7 +177,7 @@ With write-back caches, that’s everyday life. If a line is [[modified]], memor
         `How does A know that B is looking for something?
 
 This is called [[snooping]]. Every cache listens in and checks: *do I have that?* It takes a lot of comparisons, but it works without anyone in charge.`,
-        walk(
+        story(
           'B asks=B calls out: “I need address 80.”|A listens=A looks: “I have that one, and I’ve changed it!”|A answers=A sends the 42, faster than memory could.|Both share=A and B now have it as *shared*, and memory gets it, too.',
         ),
       ),
@@ -206,7 +188,7 @@ This is called [[snooping]]. Every cache listens in and checks: *do I have that?
         `Even if memory were up to date, it’d often be faster to ask a neighbor.
 
 So many processors pass data directly from cache to cache, even when it hasn’t been changed.`,
-        race('Neighbor:60|Memory:300', 'cycles', 'A neighbor is closer than the store.'),
+        lengths('Neighbor:60|Memory:300', 'cycles', 'A neighbor is closer than the store.'),
       ),
       page(
         'What’s happening on your computer now',
@@ -240,7 +222,7 @@ A cache is in the same position. If a line has to go and it’s been changed, it
         `What has to happen when a line is thrown out? It depends on its state.
 
 So a small mark, two bits, decides whether 64 bytes have to travel or not.`,
-        cards(
+        tiles(
           'Modified=**Write it back!** It’s the only correct copy.|Shared=**Just drop it.** The same is in memory.|Invalid=**Nothing.** There wasn’t anything there.',
         ),
       ),
@@ -251,7 +233,7 @@ So a small mark, two bits, decides whether 64 bytes have to travel or not.`,
         `A new line is needed, and the old one has been changed. So: first write back the old one, then fetch the new one?
 
 You’ll find this trick everywhere: do what somebody’s waiting for first, and tidy up later.`,
-        flip(
+        compare(
           'In this order=The core waits for **both** trips.',
           'With a small buffer=The old one is put aside, the new one is fetched first. The core waits for only **one** trip.',
           runs('Old:out out out - - -|New:- - - in in in', [], true),
@@ -457,7 +439,7 @@ It gets expensive when someone writes. So good parallel programs follow a simple
         `The caches now behave as if they didn’t exist. At least for a single address.
 
 But what about two? If A first writes x and then y, does B see it in the same order? You’d think so. You’d be wrong.`,
-        cards(
+        tiles(
           'M=The **only** copy, and it’s been changed.|S=Several have it, and all may **only read**.|I=**Worthless.** Ask again.|False sharing=Different things on the **same line**.',
         ),
       ),

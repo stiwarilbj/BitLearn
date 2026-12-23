@@ -1,24 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  map,
-  note,
-  page,
-  race,
-  strip,
-  table,
-  talk,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, code, compare, dial, guess, lanes, lengths, lesson, map, note, page, story, strip, table, talk, tiles, waffle, walk } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -45,7 +26,7 @@ You have all the tools. In this last unit, you put them in the right places.`,
         `Beginners start with *which database should we use?* Start with a sentence that a customer would understand instead. *Nobody gets a seat that somebody else already has.*
 
 If you can’t say it in plain words, you can’t build it, and you can’t test it either.`,
-        cards(
+        tiles(
           'To the buyer=“If we say it’s yours, it’s yours.”|To everyone=“One seat, one ticket.”|To the business=“If a page is broken, we can still sell.”',
         ),
       ),
@@ -123,7 +104,7 @@ Every seat belongs to exactly one shard, and each shard has a manageable crowd.`
         `Inside the shard, the rule from the unit on transactions applies. Don’t look first and take later. Say *give me K9 if it’s free*, and let the shard answer with yes or no.
 
 Then write the ticket *and* the request ID together. You’ll need the ID in the next lesson.`,
-        walk(
+        story(
           'Claim=“K9 for Ana, if it’s free. Request Q81.”|Check=The seat is free, and Q81 is new.|Save=Owner Ana, request Q81, version 41, all in one step.|Answer=“It’s yours.” Ben’s claim now finds an owner and gets a no.',
         ),
       ),
@@ -132,7 +113,7 @@ Then write the ticket *and* the request ID together. You’ll need the ID in the
         `A judge that forgets its decisions after a crash is useless. So each shard isn’t one machine but a small group with a [[Raft]] log. A claim counts when a majority has stored it.
 
 The buyer hears *yes* only after that. It takes a few milliseconds longer, and it’s the difference between a ticket and a hope.`,
-        flip(
+        compare(
           'Yes before the majority=The leader dies. The new one has never heard of Ana’s seat.',
           'Yes after the majority=The leader dies. The new one has the claim in its log.',
           strip('Leader: K9|B|C', [0]),
@@ -188,7 +169,7 @@ That means it has to be stored on the phone. An ID that’s forgotten is no bett
         `When Q81 arrives for the second time, the server finds it in its table and sends back the stored ticket. It doesn’t check whether the seat is free. It isn’t, because Ana has it!
 
 That’s a classic bug: a retry that gets the answer *sorry, taken*, taken by yourself.`,
-        flip(
+        compare(
           'Seat first=“K9 is taken.” Ana is told no, although it’s her own seat.',
           'ID first=“Q81 is known.” Ana gets her ticket.',
         ),
@@ -268,7 +249,7 @@ A good router knows how far behind each copy is, and picks the better option.`,
         `Only Ana carries a floor. A visitor who’s just looking at the program has none, so any copy will do.
 
 That’s what makes it cheap. The strict rule applies to a handful of requests, and the other 99% are answered from next door.`,
-        flip(
+        compare(
           'With a floor=Ana’s tickets. Only copies at 41 or above.',
           'Without a floor=The program of the season. Any copy, 10 ms.',
           strip('v39|v42|v43', [1, 2], '10 ms|90 ms|150 ms'),
@@ -312,7 +293,7 @@ If West sold the seat anyway, two people would stand in front of it on Saturday.
         `Being unable to sell doesn’t mean being useless. West can still show the program, the photos and a seat map with a note: *as of 10:42*. It can take down an email address and get back to people.
 
 It just can’t say *it’s yours*.`,
-        cards(
+        tiles(
           'Show the program=Yes. It hardly ever changes.|Show the seat map=Yes, with the time it was made.|Sell a seat=No. That needs a majority.|Accept a wish=Yes: “We’ll tell you as soon as we know.”',
         ),
       ),
@@ -321,7 +302,7 @@ It just can’t say *it’s yours*.`,
         `If all the machines of a shard are in one region, a cable can’t split them, but a power cut takes all of them. If they’re spread over three regions, any one region may fail.
 
 The price is that every sale has to wait for a reply from another region.`,
-        race(
+        lengths(
           'All in one building:2|Three cities nearby:12|Three continents:140',
           'ms',
           'That’s how long a sale waits for its majority. Pick the disaster you want to survive.',
@@ -356,7 +337,7 @@ You could write the sale and then send a message. But what if the power goes out
         `Don’t send the message. *Save* it, in the same database and in the same [[transaction]] as the sale. This table of unsent messages is called an [[outbox]].
 
 Now there’s only one step. Either the sale and its message are both there, or neither is.`,
-        flip(
+        compare(
           'Two steps=A crash in between leaves a sale without a message.',
           'One transaction=The sale and the message are saved together.',
           strip('sale|CRASH|message', [1]),
@@ -370,7 +351,7 @@ Now there’s only one step. Either the sale and its message are both there, or 
         `A small program, the [[relay]], looks into the outbox again and again. It sends what’s there and then marks it as sent. If it crashes after sending and before marking, it’ll send the message again.
 
 You know the answer to that by now. Every message has an ID, and the receiver skips what it has already seen.`,
-        walk(
+        story(
           'Look=Message 88 is unsent.|Send=The email service receives it.|Crash=The relay dies before it can mark 88 as sent.|Repeat=After the restart, it sends 88 again. The email service recognizes it.',
         ),
       ),
@@ -418,7 +399,7 @@ What does it have to do before it may talk to customers again?`,
         `You’ve seen all of them in the unit on Raft. Here they are in one place, in the order in which they happen.
 
 No person has to do anything. A machine can come back at three in the morning, and nobody needs to wake up.`,
-        walk(
+        story(
           'Step down=The higher term makes it a follower.|Drop=Its half-finished sale was never on a majority. It’s removed.|Catch up=It gets the forty sales it missed.|Serve=Once it has applied them, it may answer again.',
         ),
       ),
@@ -429,7 +410,7 @@ No person has to do anything. A machine can come back at three in the morning, a
         `Someone had clicked *buy*, and the old leader had written it down without getting a majority. That buyer never got a yes. Their app repeated the request with the same ID and reached the new leader.
 
 There, it was handled like any other. Perhaps the seat was still free, and perhaps it wasn’t. Either way, there’s one honest answer.`,
-        flip(
+        compare(
           'Without an ID=Nobody knows whether the retry is a second purchase.',
           'With an ID=The new leader has never seen Q95, so it decides now, once.',
         ),
@@ -474,7 +455,7 @@ In one minute, 200,000 people will press the same button. Some of them will pres
         `Something will. You don’t know what, but you know what each failure *looks like* and what the system will do about it.
 
 Go through them once more. For each one, try to name the protection before you turn the card.`,
-        cards(
+        tiles(
           'A reply gets lost=The same request ID brings back the saved ticket.|A leader dies=The others elect a new one that has every confirmed sale.|A copy is behind=The version floor keeps the buyer away from it.|Too many people=Extras are turned off, and the rest get a time to come back.',
         ),
       ),
@@ -504,7 +485,7 @@ Hardly anybody noticed. That’s what success looks like in this field: it’s a
         `Technologies will change. The questions won’t. *What do I really know if there’s no answer? What if this happens twice? Who decides? How old may this be? What do we say when we don’t know?*
 
 Ask them whenever two computers have to work together. You’ll be surprised how often nobody else has.`,
-        walk(
+        story(
           'Silence=It proves nothing.|Repeats=They will happen. Plan for them.|Decisions=One place, or a majority.|Honesty=“I don’t know yet” is a good answer.',
         ),
       ),

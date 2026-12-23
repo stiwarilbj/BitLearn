@@ -1,25 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  note,
-  page,
-  sim,
-  strip,
-  table,
-  talk,
-  venn,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, code, compare, dial, formula, guess, lanes, lesson, note, page, sim, story, strip, table, talk, tiles, venn, versus } from '../../read/model.ts'
 
 export const updates = [
   lesson(
@@ -108,7 +88,7 @@ If the version matches, the change goes in and the number goes up. If it doesn�
         `Sending the same request again is pointless. The version won’t go back to 6. You have to read the current version, apply your change to *that*, and try again.
 
 A program can often do this alone. *Add one* works on any number. *Rewrite this paragraph* needs a person.`,
-        walk(
+        story(
           'Refused=You sent “based on 6”, and it’s at 7.|Read again=Get version 7, with Ana’s change in it.|Redo=Apply your own change to version 7.|Send=“Based on 7.” Accepted, now it’s version 8.',
         ),
       ),
@@ -161,7 +141,7 @@ A good assistant would put *both* on your desk with a note: *these were made sep
         `Some stores do that. They use [[vector clocks|vector clock]] to see that neither version includes the other. Then they keep both, and call them [[siblings]].
 
 The next reader gets both and has to settle it. It’s more work for the program, and nothing disappears behind its back.`,
-        walk(
+        story(
           'Base=Everyone has version [2, 2].|Two edits=Rome saves [3, 2]. Oslo saves [2, 3].|They meet=Each is ahead once. Keep both.|Next reader=Gets both, merges them and saves [4, 3]. The siblings are gone.',
         ),
       ),
@@ -172,7 +152,7 @@ The next reader gets both and has to settle it. It’s more work for the program
         `The store can’t know what your data means. For a shopping cart, you put both lists together. For a calendar, you keep both appointments and show that they overlap. For a price, you ask somebody.
 
 So merging is part of *your* program. It’s worth writing it before the first conflict happens.`,
-        cards(
+        tiles(
           'Shopping cart=Take everything that’s in either cart.|Vacation days taken=Collect both entries, then count.|Product price=Don’t guess. Ask the person in charge.',
         ),
       ),
@@ -244,7 +224,7 @@ The question is always: *would anybody miss the value we throw away?*`,
         `You can reduce the risk from bad clocks. Combine the time with a counter that never goes back, so that a machine always stamps higher than anything it has *seen*. That’s an old friend: the [[Lamport clock]], with a watch.
 
 Then a change that was made after reading another one always wins over it, even if the clock is slow.`,
-        walk(
+        story(
           'Ana saves=Her stamp is 10:03.|Ben reads it=Ben’s clock says 10:00, but he has seen 10:03.|Ben saves=His stamp must be higher than anything he’s seen: 10:03 and one tick.|Merge=Ben’s later change wins, as it should.',
         ),
       ),
@@ -273,7 +253,7 @@ A data type with this property is called a [[CRDT]]. It needs no leader, no vote
         `What makes this work? The merge has to pass three small tests. If it does, every copy ends up at the same result, whatever the network does to the messages.
 
 Putting two sets together passes all three. Adding two numbers fails the last one.`,
-        cards(
+        tiles(
           'Order doesn’t matter=A with B gives the same as B with A.|Grouping doesn’t matter=First A and B, then C. Or first B and C, then A.|Repeating doesn’t matter=Merging with the same thing twice changes nothing.',
         ),
       ),
@@ -284,7 +264,7 @@ Putting two sets together passes all three. Adding two numbers fails the last on
         `That’s what makes notes apps and shared documents work on a plane. You write, your colleague writes, and nobody asks for permission. As soon as there’s a connection, the two copies exchange what they have.
 
 There’s no question about who’s right. Everything both of you did is in there.`,
-        walk(
+        story(
           'Together=Both phones have {milk}.|Offline=You add bread. Your partner adds eggs.|Meet=The phones exchange their lists.|Same=Both have {milk, bread, eggs}, whoever sent first.',
         ),
       ),
@@ -401,7 +381,7 @@ Somebody else's new milk has another tag. Your removal never mentions it, so it 
         `Your phone removes tag *a*. Then an old copy shows up that still contains it. Is this a new milk? No, but your phone can only know that if it *remembers* removing it.
 
 That memory is a [[tombstone]]. It takes up space for something that doesn’t exist, and that’s the price for it staying dead.`,
-        flip(
+        compare(
           'Without a tombstone=The old copy brings tag a back. The milk rises from the dead.',
           'With a tombstone=“a was removed.” The old copy can’t bring it back.',
           strip('a', [0], 'back again'),
@@ -445,7 +425,7 @@ There was only one lamp. The data is consistent, and the world isn’t.`,
         `Some rules survive a merge. *Every order has a date*: if it’s true on both sides, it’s true afterward. Others don’t. *At most one lamp* can be true on both sides and false together.
 
 Look out for words like *at most*, *unique* and *never below zero*. They need somebody to coordinate.`,
-        cards(
+        tiles(
           '“Every user has a name”=Safe to merge. Each side can check it alone.|“Usernames are unique”=Not safe. Both sides could give out the same one.|“The balance is never negative”=Not safe. Both sides could spend the same money.',
         ),
       ),

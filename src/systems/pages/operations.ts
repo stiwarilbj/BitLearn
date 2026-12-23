@@ -1,23 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  branch,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lesson,
-  lines,
-  loop,
-  note,
-  page,
-  parts,
-  sim,
-  stack,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, formula, guess, labels, lanes, lesson, lines, loop, note, page, sim, stack, story, waffle } from '../../read/model.ts'
 
 export const operations = [
   lesson(
@@ -106,7 +88,7 @@ That’s how a small [[tail|tail latency]] in each part becomes a big problem fo
         `Some friends are nice to have at dinner, but you’d start without them. Ads, for example. Give each optional part a small time budget, and if it’s late, show the page without it.
 
 The visitor gets the page quickly and probably won’t miss anything.`,
-        flip(
+        compare(
           'All required=The page appears after 340 ms, complete.',
           'Stock is optional=The page appears after 22 ms. “Checking stock…” is filled in later.',
         ),
@@ -116,7 +98,7 @@ The visitor gets the page quickly and probably won’t miss anything.`,
         `There’s a bold trick for reads. If a reply is late, ask *another* copy the same question and take whichever answers first. Two machines rarely have a bad moment at the same time.
 
 Do it only for the slowest few percent, and it costs you hardly any extra load.`,
-        walk(
+        story(
           'Ask=Copy A gets the question.|Wait=After 30 ms, still nothing. Usually it takes 10.|Ask again=Copy B gets the same question.|First wins=B answers after 9 ms. You’re done after 39 ms, not after 800.',
         ),
       ),
@@ -222,7 +204,7 @@ When the original cause is gone, the retries are still there. The system stays d
         `In your home, a fuse cuts the power before the wires burn. Services have the same thing. If most calls to a service fail, a [[circuit breaker]] stops calling it and answers *not available* right away.
 
 After a short pause, it lets a single request through as a test. If that works, the switch closes again.`,
-        walk(
+        story(
           'Closed=Everything is normal, and all calls go through.|Failing=8 of 10 calls have failed. The breaker opens.|Open=For 30 seconds, nobody calls. The service can breathe.|Testing=One call goes through, and it works. Closed again.',
         ),
       ),
@@ -338,7 +320,7 @@ So check at the door. And look at how much time the caller still has.`,
         `Sometimes the flood comes from a single customer whose script has gone wild. Refusing everybody a little would punish the wrong people.
 
 A [[rate limit]] gives everyone their share. Whoever uses it up has to wait, and the others don’t notice.`,
-        flip(
+        compare(
           'No limit=One script sends 900 requests per second. Everyone gets errors.',
           'With a limit=The script gets 100 per second. Everyone else is fine.',
           bars('Script|Others', [90, 10], 'Share of the capacity', '%', 100),
@@ -381,7 +363,7 @@ A [[trace]] is a tracking number for a request. It’s created at the front door
         `Each piece of work writes down when it started, when it ended and *who asked for it*. Such a piece is called a [[span]]. Together, they form a tree with the user’s click at the top.
 
 Tap the pieces of this one. Which would you look at first?`,
-        parts(
+        labels(
           'nest',
           'Page, 480 ms=The whole request, as the user saw it.|Shop service, 460 ms=Nearly all of it was spent in here.|Stock service, 410 ms=And nearly all of that was spent waiting for this one.|Database, 395 ms=Here it is. One query took most of the time.',
         ),
@@ -457,7 +439,7 @@ So you have to go clearly *below* normal for a while. Say normal traffic takes u
         `In the middle of the night, it helps to have the steps written down. They’re always about the same, and the order matters.
 
 Notice that *find the root cause* isn’t the first item. First you stop the bleeding.`,
-        walk(
+        story(
           'Stop the flood=Turn off retries, and refuse everything optional.|Drain=Let the queue empty itself. Throw away what’s too old.|Test=Let 5% of the traffic in and watch.|Open=Go up step by step. Then look for the cause.',
         ),
       ),

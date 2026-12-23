@@ -1,26 +1,6 @@
 import { curve, fmt, heat, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import {
-  arcs,
-  cards,
-  chips,
-  choose,
-  dial,
-  flip,
-  guess,
-  live,
-  loop,
-  machine,
-  note,
-  page,
-  sim,
-  stack,
-  steps,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { arcs, chips, choose, compare, dial, guess, live, loop, machine, note, page, sim, stack, steps, story, talk, teach, tiles, versus } from '../../read/model.ts'
 
 export const prediction = [
   teach(
@@ -276,7 +256,7 @@ Ten polite words tell the model nothing about which bank you mean. One word, *lo
         `Think of the prefix as the evidence on the table. Some words decide the case, and many barely matter. *River*, *loan* and *fishing* each settle what *bank* means, while *the* settles nothing.
 
 It explains a practical habit too. When a model misreads you, adding one telling detail usually helps more than asking again in a louder voice.`,
-        cards(
+        tiles(
           'A prompt that gets misread=Add the one detail that rules out the wrong reading. "Bank, as in the river" is plenty.|A pronoun with two owners=Repeat the name. "It" could be the printer or the laptop.|A word with a local meaning=Say which one. "Chips" depends on the country.',
         ),
       ),
@@ -476,7 +456,7 @@ Press *New page*, and the context is gone, while everything it picked up from th
         `When a model knows something, ask where it is keeping it. If the fact is in the weights, it is there in every chat, though it may be blurry or out of date. If it is in the context, the model can quote it exactly, but only while it stays in view.
 
 You can often move a fact from one place to the other. Pasting in a document is the everyday example: you swap a vague memory for text the model can read.`,
-        flip(
+        compare(
           'In the weights=Always there, in every chat. It may be blurry, and it stops at the date training ended.',
           'In the context=Exact and up to date. It lasts only as long as the text stays in view.',
         ),
@@ -524,7 +504,7 @@ The [[transformer]] layers are where they part ways. Each layer lets a token gat
         `Take one word and follow it through the layers in two different sentences. The path is the same, and so are the weights. The company it keeps is not.
 
 This is why people speak of a token's *representation* at a certain layer. It isn't fixed. It is what the model has made of that word so far.`,
-        walk(
+        story(
           'Table=Both copies of *bank* get exactly the same list of numbers.|Early layers=Each one picks up its nearest neighbors, such as *river* or *loan*.|Middle layers=The lists have drifted apart. One leans toward water, the other toward money.|Last layer=Each list now scores a different set of next words.',
         ),
       ),

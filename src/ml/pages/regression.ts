@@ -1,26 +1,5 @@
 import { bars, curve } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  choose,
-  cloud,
-  dial,
-  fit,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  machine,
-  page,
-  race,
-  ruler,
-  sim,
-  steps,
-  venn,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, cloud, compare, dial, fit, formula, guess, lengths, lesson, lines, machine, page, ruler, sim, steps, story, tiles, venn, versus } from '../../read/model.ts'
 
 export const regression = [
   lesson(
@@ -136,7 +115,7 @@ Don’t read meaning into it. The line was only ever fitted to people between 15
         `A line says that every step is worth the same. The first gigabyte costs as much as the hundredth. That’s often close enough and seldom exactly true.
 
 Fertilizer helps a plant until it kills it. The first hour of practice teaches you more than the fiftieth. When you use a line, you’re accepting that kind of simplification. Just know that you are.`,
-        flip(
+        compare(
           'What the line says=Each hour of practice adds the same amount, forever.',
           'What usually happens=The first hours help a lot, and then it levels off.',
           lines('Skill:1 2 3 4 5 6 7', 'Hours', 'Skill'),
@@ -180,7 +159,7 @@ So we keep the plus or the minus. Plus means that reality was higher than the gu
         `If a model has understood everything there is to understand, its misses should look like static. Some plus, some minus, no order.
 
 If they *do* follow a pattern, the model has left something on the table. Always too low in winter? Then the season matters, and you haven’t told it.`,
-        flip(
+        compare(
           'Good leftovers=Above and below, with no order. There’s nothing left to learn here.',
           'Bad leftovers=Low, high, low. The data bends and your line doesn’t.',
           cloud(
@@ -244,7 +223,7 @@ Move the line up toward the stray point. Its huge square shrinks fast, while the
         `There’s one annoying side effect. If your errors are in dollars, the squared error is in *square dollars*. Nobody has a feeling for those.
 
 So people take the square root at the end. That brings you back to dollars, and the result is called RMSE. You can read it as a typical miss, with extra weight on the large ones.`,
-        walk(
+        story(
           'Misses=$3, −$1 and $5.|Square=9, 1 and 25. The signs are gone.|Average=35 ÷ 3 = 11.7 square dollars. Hmm.|Root=√11.7 = $3.42. That’s a number you can say out loud.',
         ),
       ),
@@ -253,7 +232,7 @@ So people take the square root at the end. That brings you back to dollars, and 
         `The strength of squared loss is also its weakness. Suppose someone typed 1,000,000 where 100,000 was meant. That single row now costs more than all others together, and the model bends over backward to please it.
 
 So with squared loss, check your largest errors first. They’re either the most important cases you have, or typos.`,
-        race(
+        lengths(
           '999 normal rows:999|One typo:810000',
           'cost',
           'In thousands of dollars. The normal rows are off by about 1 each, and the typo is off by 900.',
@@ -322,7 +301,7 @@ With plain errors, the best height is the *middle* point, and the stray one coul
         `Ask what a large miss really costs you. If a delivery that’s two hours late is much worse than four that are half an hour late, squared loss says what you mean. If late is late and it just adds up, absolute loss does.
 
 The model will faithfully chase whichever you pick. So the decision belongs to whoever has to live with the misses.`,
-        cards(
+        tiles(
           'Dosing a medicine=One big miss is terrible. Squared.|Average delivery time=Every minute counts the same. Absolute.|Messy data with typos=You don’t want one row in charge. Absolute.',
         ),
       ),
@@ -414,7 +393,7 @@ A straight line would be too low at both ends and too high in the middle. You do
         `Add a column to your table: *seconds squared*. The values become 1, 4 and 9, and the distances are 5, 20 and 45. Now it’s simple. The distance is 5 times the new column.
 
 To the model it’s an ordinary straight line. To you, looking at seconds, it’s a curve. You bent the *input* and left the model alone.`,
-        flip(
+        compare(
           'Against seconds=The points bend upward. No line fits.',
           'Against seconds squared=The same points, perfectly straight.',
           cloud('1 0.6 ball|2 2 ball|3 4.5 ball|4 8 ball', [], 'Seconds', 'Meters'),
@@ -433,7 +412,7 @@ To the model it’s an ordinary straight line. To you, looking at seconds, it’
         `Squares are only one option. If something doubles again and again, take the logarithm. If there’s a sudden jump at the weekend, add a column that says *weekend: yes or no*.
 
 Which one to use comes from looking at the data and thinking about what’s behind it. Falling balls square. Money with interest doubles.`,
-        cards(
+        tiles(
           'Grows faster and faster=Try the square, or a logarithm of the output.|Rises, then levels off=Try the logarithm or the square root of the input.|Jumps at one point=Add a yes-or-no column for “past that point”.',
         ),
       ),
@@ -499,7 +478,7 @@ Which app is better? You can’t answer that before you’ve said what a miss co
         `“The mean squared error is 11.7” helps nobody. Try this: *We’re usually within three minutes. One trip in twenty is off by more than ten, mostly on rainy Fridays.*
 
 It has a typical miss, a worst case and a pattern. All of it comes straight from the residuals.`,
-        walk(
+        story(
           'Typical=Half of all misses are below 3 minutes.|Worst=One in twenty is above 10.|Where=Those are mostly rainy Fridays.|Compared to what=Always saying 25 minutes would miss by 8 on average.',
         ),
       ),

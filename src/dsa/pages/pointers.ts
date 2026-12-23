@@ -1,22 +1,6 @@
 import { sum } from '../../llm/model.ts'
 import { row, tall } from './boards.ts'
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  page,
-  race,
-  sim,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, formula, guess, lengths, lesson, lines, page, sim, strip, tiles, versus, walk } from '../../read/model.ts'
 
 export const pointers = [
   lesson(
@@ -265,7 +249,7 @@ An arrangement that keeps the original order is called [[stable]]. It’s a comm
         `Both of these put the zeros at the back. Only one of them is what was asked for.
 
 When a task says *keep the order*, test with numbers that aren’t sorted. With 1, 2, 3, you might not notice the mistake.`,
-        flip(
+        compare(
           'Everyone moves up=7, 4, 9. The order is the same as before.',
           'The last one jumps in=9 takes the first empty seat. Now it’s ahead of the 7.',
           row('7 4 9 0 0', [0, 1, 2]),
@@ -340,7 +324,7 @@ You need one real sum to begin with. Add up the first window properly, and from 
         `How much work is a single slide? Let’s say the window covers a thousand items.
 
 The same idea works for other things you can take back: counts of letters, for example. For a *maximum*, it’s harder. If the largest one leaves, who’s next? We’ll get to that.`,
-        race(
+        lengths(
           'Add it all up again:1000|Correct the edges:2',
           'additions',
           'And you save that at every single step along the list.',
@@ -556,7 +540,7 @@ You can’t say that about the higher wall. A closer partner might be taller tha
         `You’ve now seen three ways for two positions to move through a list. Many problems turn out to be one of them.
 
 When you read a new task, ask which of these movements would let you *never look at something again*.`,
-        cards(
+        tiles(
           'From both ends=For sorted lists and for pairs. Each step rules out one end.|Reader and writer=For cleaning up in place. The writer never overtakes the reader.|A sliding window=For the best stretch. Both edges only move forward.',
         ),
       ),

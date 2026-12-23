@@ -1,25 +1,6 @@
 import { bars, curve, fmt, heat, pct, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import {
-  balance,
-  box,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lines,
-  machine,
-  page,
-  race,
-  steps,
-  strip,
-  talk,
-  teach,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, box, choose, compare, dial, guess, lengths, lines, machine, page, steps, story, strip, talk, teach, tiles, versus, waffle } from '../../read/model.ts'
 
 const lost = [0.96, 0.88, 0.7, 0.52, 0.65, 0.82, 0.94]
 export const evaluation = [
@@ -68,7 +49,7 @@ Fifty questions that look like your actual problems will tell you more than a fa
         `Nobody has to cheat for this to go wrong. A teacher posts a test online. A student posts the solutions. A blog quotes both. A year later all three are in the training text, and no one involved ever thought about a language model.
 
 The more popular a test is, the faster it wears out. That's a bit sad, because the good ones are the ones that get popular.`,
-        walk(
+        story(
           'Published=A new test appears, and models score 40%.|Discussed=Blogs and forums quote the questions with their answers.|Collected=The next models train on those pages.|Solved=Scores hit 90%. How much of that is skill, nobody knows.',
         ),
       ),
@@ -79,7 +60,7 @@ The more popular a test is, the faster it wears out. That's a bit sad, because t
         `When a score looks impressive, two questions help. When was the test published, and when did the model stop reading? If the test is older, some doubt remains.
 
 It doesn't make the score worthless. It means you should look for a second, fresher test. If the two agree, fine. If the new one is far lower, you have learned something about the old one.`,
-        flip(
+        compare(
           'Test from 2021=The model scores 94%. It may have read the answers.',
           'Similar test from last month=The same model scores 71%. This is closer to the truth.',
           waffle('Right:94|Wrong:6'),
@@ -146,7 +127,7 @@ It's dull work, and it is the best use of an hour in the whole process. A team t
         `Some tasks come with a perfect marker. For code, run it against a set of tests. For arithmetic, compute the answer. For a chess move, ask whether it's legal.
 
 Wherever you have a check like that, use it. It doesn't care about style, it can't be flattered, and it can mark ten thousand answers while you get a coffee. The hard part starts with everything else.`,
-        cards(
+        tiles(
           'Code=Run the tests. Passing or failing leaves little to argue about.|A date=Convert both to the same format, then compare.|A summary=No exact check exists. Use a checklist, a careful judge, and some human eyes.',
         ),
       ),
@@ -300,7 +281,7 @@ Set the bar with one group of questions and test it with another. If you choose 
         `Passing doesn't have to mean *I can't help you*. A good pass tells the person what's missing and where to go next. *I couldn't find the closing date. The city office will know, and here is the number.*
 
 People forgive that easily. What they don't forgive is the confident wrong answer they acted on.`,
-        flip(
+        compare(
           'A bad pass="I am unable to assist with that request."',
           'A good pass="The notice doesn\'t give a closing date. The city office would know."',
         ),
@@ -377,7 +358,7 @@ So a result with a single wording is one draw from a hat. Use five wordings and 
         `Test questions are clean. Real ones come with typos, missing question marks, three questions in one and a story about the weekend. *hi so my thing doesnt work again, same as last time??*
 
 If your test only has tidy questions, you're measuring how your system does with users you don't have. Take a few hundred real messages, with permission and without names, and test on those.`,
-        cards(
+        tiles(
           'In the test=How do I reset my password?|In real life=cant log in AGAIN|Also in real life=pasword reset pls, its for my moms account',
         ),
       ),
@@ -432,7 +413,7 @@ This is the needle in a haystack test. Slide the needle along and see where this
 
 Put the most important material near the beginning or the end. Repeat the question after a long document. And if you only need two pages of a book, send two pages.`,
         box('> Question first|… 80 pages of report …|> Question again, at the end'),
-        cards(
+        tiles(
           'Put it at the edge=Key facts go first or last, never buried in the middle.|Say it twice=Repeat the question after a long document.|Send less=Two relevant pages beat a complete book.|Ask for a quote=Have the model copy the relevant line first and answer after that.',
         ),
       ),
@@ -441,7 +422,7 @@ Put the most important material near the beginning or the end. Repeat the questi
         `Finding a single odd sentence is a fairly kind test. *The secret color is teal* stands out in a history book. Real questions are harder. They need two or three facts from different places, put together.
 
 Many models that find one needle nearly every time do much worse at that. So if your task needs several facts at once, test exactly that.`,
-        race(
+        lengths(
           'One fact:97|Two facts together:81|Three facts:62',
           '%',
           'Found in a long text. Example values for one model.',
@@ -612,7 +593,7 @@ If B wins 12 of those and A wins 11, you have a tie. If B wins 20 and A wins 3, 
         `Two models can share an average and have almost nothing else in common. One is steady everywhere. The other is brilliant at code and hopeless at letters.
 
 So cut the results into groups that mean something to you: short and long questions, each language, each kind of customer. It takes minutes, and it's often where the actual decision hides.`,
-        flip(
+        compare(
           'Overall=A scores 80 and B scores 80. It is a tie.',
           'By group=A gets 80 on both. B gets 95 on code and 65 on letters. Which do you write more of?',
           bars('A|B', [80, 80], 'All questions', '%', 100),

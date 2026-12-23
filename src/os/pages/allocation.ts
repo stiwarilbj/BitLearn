@@ -1,25 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  branch,
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  links,
-  loop,
-  note,
-  page,
-  parts,
-  runs,
-  shelf,
-  sim,
-  strip,
-  table,
-  versus,
-} from '../../read/model.ts'
+import { branch, choose, compare, dial, guess, labels, lesson, lines, links, loop, note, page, runs, shelf, sim, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const allocation = [
   lesson(
@@ -60,7 +40,7 @@ What happens to neighbors isn’t a detail. It gets its own lesson soon.`,
         `Couldn’t you simply move everything to the left? It works, and it’s called *compacting*. But it costs time, and there’s a catch.
 
 Every program that remembered an address would now point to the wrong place. Languages such as Java or C# can correct all the addresses. In C, nobody can. So the holes remain.`,
-        flip(
+        compare(
           'Before=Five cells are free, in three holes.',
           'After=Five cells are free, in one piece. But everything has a new address.',
           strip('A|-|-|B|-|C|-|-'),
@@ -166,7 +146,7 @@ In memory, this is called [[coalescing]]. When a block is freed, the allocator c
         `A block is freed. What happens depends on its neighbors.
 
 In each case, there’s one hole at the end. Afterward, there are never two free pieces next to each other.`,
-        cards(
+        tiles(
           'Both neighbors are in use=It becomes a hole of its own.|One neighbor is free=The hole next to it grows.|Both neighbors are free=Three pieces turn into **one**.',
         ),
       ),
@@ -177,7 +157,7 @@ In each case, there’s one hole at the end. Afterward, there are never two free
         `The one on the right is easy: my address plus my size, and I’m there. But how do you find out how large the one on the *left* is, and where it begins?
 
 The idea is from the 1960s, and it’s still used. Two small notes at the edges save you from searching the whole list.`,
-        parts(
+        labels(
           'row',
           'Size=At the beginning of the block: “I’m 48 bytes long, in use.”|Contents=The data of the program.|Size again=At the end: the same note once more. The block to the right looks at it and knows where I begin.',
         ),
@@ -277,7 +257,7 @@ That’s [[internal fragmentation]]: wasted space *inside* what you were given. 
         `The two kinds sound alike and are easy to confuse. Ask who the empty space belongs to.
 
 If you make the pieces fixed, you get waste inside. If you make them flexible, you get it outside. You can choose where the waste is, but not that there’s none.`,
-        cards(
+        tiles(
           'External=The space belongs to **nobody**. It’s free, but in pieces that are too small.|Internal=The space belongs to **someone** who doesn’t need it.',
         ),
       ),
@@ -331,7 +311,7 @@ The kernel constantly needs the same things: records for tasks, for files, for c
         `Compare it with an ordinary allocator, which has to be prepared for any size.
 
 It’s not a trick, just specialization. If you know exactly what you need, you can do without everything else.`,
-        flip(
+        compare(
           'Any size=Search for a hole, cut it, remember the size, and look for neighbors later.',
           'One size=Take the first free slot from the list. When it’s returned, put it back in the list. Done.',
         ),
@@ -394,7 +374,7 @@ If a program asks for 1 GB, the kernel writes it down. It doesn’t give away a 
         `In your task manager, there are often two columns for memory, and they’re miles apart.
 
 If you want to know whether a program is eating up your computer, look at the second one.`,
-        cards(
+        tiles(
           'Virtual, 12 GB=Everything it has ever been **promised**. It’s often huge, and it doesn’t matter.|Resident, 300 MB=What’s really in **memory** at the moment. That’s the number that counts.',
         ),
       ),
@@ -442,7 +422,7 @@ The right choice depends on what your programs ask for: many small things or a f
         `Match the ideas with some real requests.
 
 Real allocators combine them. Small things go to slabs, medium ones to a list, and large ones directly to the kernel.`,
-        cards(
+        tiles(
           'A thousand records of 96 bytes=A **slab** with slots of 96. Nothing wasted, nothing to search.|One image of 30 MB=Straight **pages** from the kernel. When it’s returned, everything is really gone.|A text of an unknown length=A **size class** a little larger than needed.',
         ),
       ),

@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  chips,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  page,
-  parts,
-  race,
-  ruler,
-  runs,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { chips, code, compare, dial, guess, labels, lengths, lesson, links, page, ruler, runs, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const instructions = [
   lesson(
@@ -36,7 +16,7 @@ Processors have an agreement like this, too. It’s called the [[instruction set
         `Nearly every computer in the world speaks one of two languages.
 
 A program for one of them can’t run on the other. It’s like handing a French cookbook to someone who reads only Finnish.`,
-        cards(
+        tiles(
           'x86=Intel and AMD. Most **PCs and servers**. It goes back to a chip from 1978.|ARM=Almost all **phones**, and Apple’s computers. The designs are licensed by a company in England.|RISC-V=The newcomer. It’s **free**, and anyone may build it.',
         ),
       ),
@@ -88,7 +68,7 @@ A processor gets its orders like this, too. An instruction is a single number th
         `Here’s our tiny processor. It knows only four commands: LOAD, ADD, STORE and HALT.
 
 That’s all decoding is. The circuit for it doesn’t *read*. It simply leads the first two wires in one direction and the other six in another.`,
-        walk(
+        story(
           'Byte=Memory returns 0100 0101.|Cut=After two bits: 01 and 000101.|What=01 is ADD.|With what=000101 is 5. So: **add what’s in cell 5**.',
         ),
       ),
@@ -136,7 +116,7 @@ Fixed lengths are like parking spaces: you know right away where the next one st
         `You’re writing a paper. The three books you need right now are on your desk. All the others are in the basement.
 
 A processor has a desk like that: its *registers*. There are only a few of them, and they’re right next to the ALU. [[Memory|memory]] is the basement. Fetching something from there can take hundreds of times as long.`,
-        race('Register:1|Memory:200', 'cycles', 'A register is within reach. Memory is a trip.'),
+        lengths('Register:1|Memory:200', 'cycles', 'A register is within reach. Memory is a trip.'),
       ),
       page(
         'Why only 32?',
@@ -161,7 +141,7 @@ Another reason is speed. With a thousand of them, the multiplexer behind them wo
         `Most instructions have the form *c = a + b*. Two registers are read, and one is written.
 
 Some instruction sets save one name: there, it’s *a = a + b*. It’s shorter, but the old a is gone. If you still need it, you have to copy it first.`,
-        parts(
+        labels(
           'row',
           'ADD=The command. What should be done?|R3=The target. The result goes here.|R1=The first source.|R2=The second source.',
         ),
@@ -203,7 +183,7 @@ In an instruction, the number itself doesn’t tell you. The command does. If th
         `Each has a job of its own. You need all three of them in almost every program.
 
 In the last case, the address itself can be in a register. Then it’s called a *pointer*.`,
-        cards(
+        tiles(
           'x + 1=The 1 never changes. It’s written **into the instruction**.|x + y=Both are in use right now. They’re in **registers**.|A list with a million names=Far too large for registers. It’s in **memory**.',
         ),
       ),
@@ -340,7 +320,7 @@ This idea is from 1945. It means that a computer can load a new program without 
         `If the finger slips onto a shopping list, a cook would notice. A processor wouldn’t.
 
 Attackers have used exactly that. So today, areas with data are marked *not to be executed*.`,
-        walk(
+        story(
           'A mistake=A wrong address ends up in the PC.|Fetch=There, someone’s text is stored. The processor reads it.|Decode=The letter “H” happens to be a valid command.|Execute=It’s carried out. After that, anything can happen.',
         ),
       ),
@@ -369,7 +349,7 @@ That’s worth knowing. A processor can fetch the next few instructions ahead of
         `You can describe the way to the bakery in two ways. *It’s at 212 Main Street.* Or: *three doors down*. The second one works on any street.
 
 A [[branch]] nearly always says it like that: *12 bytes back*. So the program can be anywhere in memory. When it’s moved, all its parts move together, and the distances stay the same.`,
-        flip(
+        compare(
           'Loaded at 0=The loop starts at 28, and the jump is at 40. **12 back.**',
           'Loaded at 1,000=The loop starts at 1,028, and the jump is at 1,040. **12 back.**',
           ruler('0:start|28:loop|40:jump'),
@@ -447,7 +427,7 @@ In the beginning, people wrote programs like this, bit by bit, with switches on 
         `Two numbers are in the cells 4 and 5, and the sum should go to cell 6. The [[accumulator]] is the only register this machine has.
 
 Now you see why it’s called that. Everything accumulates in it.`,
-        walk(
+        story(
           'LOAD 4=0000 0100: the accumulator gets what’s in cell 4.|ADD 5=0100 0101: the number from cell 5 is added.|STORE 6=1000 0110: the sum goes to cell 6.|HALT=1100 0000: done.',
         ),
       ),
@@ -458,7 +438,7 @@ Now you see why it’s called that. Everything accumulates in it.`,
         `In Python, all of that would be a single line: *c = a + b*. How does it get to the processor?
 
 Each step is a translation that someone wrote a program for. The first ones were written by hand, in bits.`,
-        parts(
+        labels(
           'stack',
           'Your line=c = a + b. Easy to read, but no processor understands it.|LOAD, ADD, STORE=Assembly language. One line for each instruction.|00000100 …=Machine code. The same, as numbers.|Voltages=What’s really going on.',
         ),
@@ -481,7 +461,7 @@ LDR is *load register*, STR is *store register*. The square brackets mean: *what
         `You can now read orders. But an order doesn’t carry itself out.
 
 Who fetches the byte, cuts it up and flips the right switches? In the next unit, we’ll put the machine together.`,
-        cards(
+        tiles(
           'Instruction set=The **contract** between program and chip.|Opcode=**What** should be done.|Operand=**With what** it should be done.|Program counter=**Where** we are.',
         ),
       ),

@@ -1,24 +1,5 @@
 import { row, spans, squares, tree } from './boards.ts'
-import {
-  branch,
-  cards,
-  choose,
-  code,
-  dial,
-  guess,
-  lesson,
-  note,
-  page,
-  parts,
-  ruler,
-  sim,
-  steps,
-  strip,
-  table,
-  talk,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { branch, choose, code, dial, guess, labels, lesson, note, page, ruler, sim, steps, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
 
 export const rounds = [
   lesson(
@@ -35,7 +16,7 @@ Websites have the same problem. An impatient click sends an order twice. The ser
         `In these last eight lessons, nobody tells you which method to use. But the task itself drops hints.
 
 Collect such translations. With time, you’ll hear the solution while you’re still reading the question.`,
-        cards(
+        tiles(
           '“Arrive one at a time”=You can’t sort or look ahead. You need something you can update.|“The same key”=Look something up by name: a dictionary.|“Within 10 seconds”=Old things stop mattering. You may forget them.',
         ),
       ),
@@ -524,7 +505,7 @@ It’s the suitcase and the shifts again. The only new thing is that *the best b
         `Look at what this one solution uses. You’ve met every piece of it in this course.
 
 New problems are rarely entirely new. They’re old pieces in a new arrangement, and now you know a lot of pieces.`,
-        parts(
+        labels(
           'stack',
           'Sort by end=From the unit on ranges. It gives the jobs a useful order.|Find the last one that fits=A binary search among the end times.|Take it or leave it=A table with the best result up to every job.|Which jobs were they?=Walk back through the table and collect them.',
         ),

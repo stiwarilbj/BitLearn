@@ -1,23 +1,5 @@
 import { fmt } from '../../llm/model.ts'
-import {
-  cards,
-  choose,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  loop,
-  note,
-  page,
-  parts,
-  stack,
-  steps,
-  strip,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, code, compare, dial, guess, labels, lanes, lesson, loop, note, page, stack, steps, story, strip, tiles, versus } from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -67,7 +49,7 @@ Each bank can only decide for itself. The challenge is getting two separate deci
         `Atomic is about the *outcome*. It doesn’t say what others see in the meantime, or whether two transactions get in each other’s way. Those are separate promises, and databases sell them under separate names.
 
 Many bugs come from assuming that one of them includes the others.`,
-        cards(
+        tiles(
           'Atomic=All or nothing.|Isolated=Others don’t see half-finished work.|Durable=Once it’s confirmed, a crash can’t undo it.',
         ),
       ),
@@ -105,7 +87,7 @@ What’s left over needs a protocol. The most famous one is next, and it has a f
         `When a [[participant]] says yes, it isn’t saying *sounds good*. It’s saying: *I’ve checked, I’ve saved everything I need, and I’ll be able to do it even if I crash and restart in between.* That state is called [[prepared]].
 
 After a yes, it can’t change its mind. It has given its decision away.`,
-        parts(
+        labels(
           'row',
           'Check=Is there enough money? Is the row free?|Lock=Nobody else may touch it for now.|Save=Write the planned change to disk.|Vote=Only now say yes.',
         ),
@@ -117,7 +99,7 @@ After a yes, it can’t change its mind. It has given its decision away.`,
         `Here’s the transfer between two banks, step by step. Watch where the outcome becomes certain.
 
 There’s exactly one moment. Before it, a crash means *abort*. After it, a crash only means *a bit later*.`,
-        walk(
+        story(
           'Ask=The coordinator asks both banks to prepare.|Promise=Bank A locks $50. Bank B checks the account. Both save this and say yes.|Decide=The coordinator writes “commit” to its disk. This is the moment.|Finish=Both banks are told, make the change and release their locks.',
         ),
       ),
@@ -211,7 +193,7 @@ If it had only been in their head, half the room would know the verdict and nobo
         `Suppose the coordinator decides *commit*, tells bank A and crashes. Bank A takes the money. After the restart, the coordinator remembers nothing. It sees an old transaction without a result and decides *abort*. Bank B never adds the money.
 
 One line on disk makes the difference.`,
-        flip(
+        compare(
           'Not saved=After the restart: abort. A has committed, B hasn’t. The money is gone.',
           'Saved first=After the restart: the record says commit. Tell B as well.',
           lanes('Bank A|Coordinator|Bank B', '1>0 Commit|1 Crash|1 No record|1>2 Abort'),
@@ -225,7 +207,7 @@ One line on disk makes the difference.`,
         `After the decision, the coordinator’s job is simple and stubborn. It repeats the result until every participant has confirmed it. Only then may it forget the transaction.
 
 Participants may hear the same decision several times. That’s harmless, since carrying it out twice changes nothing. You know the word for that: [[idempotent]].`,
-        walk(
+        story(
           'Tell=“Commit 88” goes to A, B and C.|Confirm=A and C reply. B is silent.|Repeat=“Commit 88” goes to B again, and again.|Forget=B confirms at last. Now the record can be deleted.',
         ),
       ),
@@ -276,7 +258,7 @@ And all this time, it holds its locks. Everyone who needs those rows waits too.`
         `It can ask the other participants. If one of them knows the result, the problem is solved. If one of them hasn’t voted yet, they can agree to abort.
 
 But if *all* of them are prepared and nobody knows, asking around doesn’t help. The only one who could know is gone.`,
-        walk(
+        story(
           'Ask B=“Do you know how 88 ended?” B is prepared, too.|Ask C=C is prepared as well.|Think=The coordinator may have decided a millisecond before it crashed.|Wait=So they all wait for it to come back.',
         ),
       ),
@@ -285,7 +267,7 @@ But if *all* of them are prepared and nobody knows, asking around doesn’t help
         `The trouble comes from having *one* coordinator. So make it several machines that keep the decision in a replicated log. If one dies, another one takes over and knows the result.
 
 That’s how many modern databases do it: two-phase commit between the shards, and [[Raft]] or a relative of it inside each one.`,
-        flip(
+        compare(
           'One coordinator=It crashes. Everyone who’s prepared is stuck.',
           'A replicated coordinator=One machine crashes. Another reads the log and finishes the job.',
           strip('C down|A waits|B waits', [0, 1, 2]),
@@ -328,7 +310,7 @@ A restart should work like that. No new decisions, only unfinished errands.`,
         `After a restart, every machine reads its own [[log]] and finds one of a few situations. Each has a clear next step.
 
 Notice that nobody has to be clever. The rules were set before the crash.`,
-        cards(
+        tiles(
           '“I committed”=Finish it if needed, and tell everybody who hasn’t confirmed.|“I voted yes, no result”=Ask the coordinator, and keep the locks.|“I never voted”=Feel free to abort.',
         ),
       ),
@@ -389,7 +371,7 @@ You didn’t need a big all-or-nothing deal. You needed a cancellation option fo
         `A [[saga]] is that approach in software. Every step is an ordinary transaction on one machine, and each comes with a [[compensation]], an action that makes up for it.
 
 Nobody holds locks for minutes while a slow partner thinks about it. That’s the big gain.`,
-        flip(
+        compare(
           'It all works=Three steps, one after the other. Done.',
           'Step 3 fails=Steps 1 and 2 are made up for, in reverse order.',
           lanes('Trip|Train|Hotel|Concert', '0>1 Book|0>2 Book|0>3 Book'),
@@ -479,7 +461,7 @@ The rule *one seat, one owner* is an [[invariant]]. Someone has to guard it sepa
         `Put the pieces in order, and it reads almost like a recipe. Every line is there because of one particular disaster.
 
 Take out any one of them and think about who will be unhappy.`,
-        walk(
+        story(
           'ID=The browser makes a request ID. Protects against repeats.|Claim=“Take K9 if it’s free.” Protects against rivals.|Record=Order, seat and ID are saved together. Protects against a crash.|Reply=If it gets lost, the browser asks again with the same ID.',
         ),
       ),

@@ -1,24 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  links,
-  loop,
-  page,
-  parts,
-  runs,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, labels, lanes, lesson, links, loop, page, runs, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const translation = [
   lesson(
@@ -35,7 +16,7 @@ It’s the same with programs. Each has its own address 0x4000, and it’s somew
         `It’d be too much work to write down a target for every single byte. So you do it in blocks of 4,096. That’s called a [[page]].
 
 In hex, that’s as easy as it gets: the last three digits stay, and everything in front of them is the page.`,
-        walk(
+        story(
           'Address=The program wants 0x2F18.|Cut=Page 2, offset F18.|Look up=The *page table* says: page 2 is in frame 6.|Join=Frame 6, offset F18. So it’s 0x6F18.',
         ),
       ),
@@ -102,7 +83,7 @@ If it's there, it costs next to nothing. If it isn't, it can take as long as a h
         `64 pages with 4 kilobytes each. How much is that altogether?
 
 For databases that jump around in hundreds of gigabytes, larger pages can make everything 10 to 30% faster.`,
-        flip(
+        compare(
           'Pages of 4 KB=64 places cover **256 KB**.',
           'Pages of 2 MB=64 places cover **128 MB**.',
           bars('4 KB pages|2 MB pages', [0.25, 128], 'Megabytes covered'),
@@ -154,7 +135,7 @@ Most programs use only a tiny part of it. With a tree, a few kilobytes are enoug
         `The page number is split into pieces. Each piece picks an entry at one level.
 
 This is why the TLB is so important. It takes this whole path and turns it into a single step.`,
-        walk(
+        story(
           '1=The first 9 bits choose one of 512 entries. It says where the next list is.|2=The next 9 bits. Another list.|3=And 9 more.|4=The last 9 bits. Here’s the frame at last.|Data=Now the real address is known.',
         ),
       ),
@@ -190,7 +171,7 @@ You could do both at the same time. While someone at the desk is looking up the 
         `To look in the cache, you need the number of the set. Is it known before the translation?
 
 If the set index fits into the offset, the TLB and the cache can start at the same moment. The label is compared at the end, when the frame is known.`,
-        parts(
+        labels(
           'row',
           'Page number=It’s swapped in the translation. You have to **wait** for it.|Set=The upper part of the offset. It stays the same, so you can start **right away**.|Byte=The lower part of the offset. It stays the same as well.',
         ),
@@ -255,7 +236,7 @@ So the processor doesn’t have to know what a mouse is. It just writes a number
         `A device usually has a handful of special places like these.
 
 The [[driver]] knows what each of them means. Without it, they’d be just numbers. That’s why a new printer may need new software.`,
-        parts(
+        labels(
           'row',
           'Status=Read: is it busy, done, or is there an error?|Command=Write: start, stop, reset.|Address=Write: where in memory is the data?|Length=Write: how many bytes?',
         ),
@@ -300,7 +281,7 @@ With [[DMA]], the device is the mover. The processor tells it where the data sho
         `A network card delivers 10 gigabytes per second. What if the processor had to carry each byte?
 
 Without DMA, a computer would do nothing but carry while you’re copying a file. In the 1980s, that’s exactly how it was.`,
-        flip(
+        compare(
           'By itself=Read 8 bytes, write 8 bytes, 1.25 billion times per second. **One core is completely busy.**',
           'With DMA=Give an order for each packet. It takes **a few percent** of a core.',
           bars('Carrying|Free', [100, 0], 'One core, in percent', '', 100),
@@ -365,7 +346,7 @@ For one cake, the timer’s better. But what if you’re baking a hundred cakes,
         `A device reports with an [[interrupt]]. The processor drops everything, looks after it, and comes back.
 
 Altogether, that’s often a few thousand cycles. If it happens ten times per second, nobody cares. With a million times, nothing else gets done.`,
-        walk(
+        story(
           'Stop=The current program is paused, and its registers are saved.|Switch=The kernel looks up who called.|Handle=The driver does what’s needed.|Back=Everything’s restored. The caches are now full of other things, though.',
         ),
       ),
@@ -423,7 +404,7 @@ A buffer for network packets is handed back and forth in the same way. At any mo
         `A packet arrives. Here’s what happens until you see the first letter of a message.
 
 The whole way takes about ten microseconds. On a server, it happens a million times per second.`,
-        walk(
+        story(
           'Ready=The driver has put an empty buffer in the list.|Arrive=The card receives the packet and checks it.|Write=By DMA, it goes straight to memory.|Report=The card sets a mark and calls.|Read=The processor makes sure that it sees the new data, then reads it.',
         ),
       ),
@@ -453,7 +434,7 @@ The card fills at the front, and the program empties at the back. As long as nob
         `You’ve now left the core and seen what’s around it.
 
 So far, though, there’s been only one core. What if there are eight, and all of them have copies of the same data?`,
-        cards(
+        tiles(
           'TLB=Translations it knows **by heart**.|Page table=A **tree** with the real places.|Memory-mapped=An address that’s really a **button**.|DMA=The device does the **carrying** itself.',
         ),
       ),

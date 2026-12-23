@@ -1,27 +1,5 @@
 import { bars, fmt, probs } from '../../llm/model.ts'
-import {
-  balance,
-  branch,
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lesson,
-  lines,
-  loop,
-  page,
-  race,
-  ruler,
-  steps,
-  strip,
-  table,
-  talk,
-  venn,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, branch, code, compare, dial, guess, lengths, lesson, lines, loop, page, ruler, steps, story, strip, table, talk, tiles, venn, versus, waffle } from '../../read/model.ts'
 
 export const practice = [
   lesson(
@@ -31,7 +9,7 @@ export const practice = [
         `You learned to drive in a small sunny town. Then you move to a place with snow, trams and roundabouts. You’re the same driver. The roads aren’t.
 
 A model that goes into the world has the same experience. Its training data was a snapshot of one place and time, and the cases it gets now look different. That’s [[input drift]].`,
-        flip(
+        compare(
           'What it trained on=Sunny streets, wide lanes, no snow.',
           'What it gets now=Dark at 3 p.m., snow on the signs, trams.',
           waffle('Sunny:92|Dark or snowy:8'),
@@ -99,7 +77,7 @@ So a model isn’t a building that you finish and leave standing. It’s more li
         `In 2019, a person buying ten packs of toilet paper was probably running a hotel. In March 2020 it was your neighbor. The same purchase, and suddenly it meant something else.
 
 That’s [[concept drift]]. The inputs look like before. The *right answer* for them has changed.`,
-        flip(
+        compare(
           '2019=Ten packs of toilet paper: probably a hotel.',
           'March 2020=Ten packs of toilet paper: probably anyone.',
           probs('Hotel|Household', [0.9, 0.1], 'Who is buying?'),
@@ -123,7 +101,7 @@ It matters because the first can be spotted by looking at the inputs. The second
         `All the charts of your inputs look normal. The same words, the same amounts, the same countries. The model is as confident as ever. And it’s wrong more often each week.
 
 Only outcomes give it away. So you need a steady trickle of fresh labels, even a small one. Have someone check a hundred random cases every week.`,
-        walk(
+        story(
           'January=Inputs normal, 94% right.|March=Inputs normal, 91% right.|May=Inputs still normal, 84% right.|June=A customer complains, and only then does somebody look.',
         ),
       ),
@@ -214,7 +192,7 @@ Give each number a range. If the range is too wide to say anything, the answer i
         `Usually the reason is dull. There were few examples of that group in training. Or the labels were worse, since the people who made them didn’t speak the language. Or the most useful column means something different for them.
 
 Each of these has its own repair. “Collect more data from them” is the most common one, and it works remarkably often.`,
-        cards(
+        tiles(
           'Few examples=Collect more, or give the ones you have more weight.|Bad labels=Have them checked by someone who knows the group.|A column that means something else=Add what’s missing, or build a separate model.',
         ),
       ),
@@ -256,7 +234,7 @@ Nobody made a mistake, exactly. There are just two versions of the truth.`,
         `Nothing crashes. No error, no red light. The model receives a number, and it returns a number. The answers are simply worse than they should be, and everybody blames the model.
 
 A typical story: 92% in the lab, 79% live. Three weeks of retraining. Then someone compares the two inputs side by side.`,
-        walk(
+        story(
           'Lab=92%. Everyone is happy.|Live=79%. Everyone is confused.|Three weeks later=Four new models, all of them 79%.|One afternoon=Someone prints what the model really receives. The dates are in another time zone.',
         ),
       ),
@@ -350,7 +328,7 @@ People get tired, or they start to agree with whatever the model suggests. Give 
         `You plant an apple tree and want to know whether it was a good choice. Come back tomorrow, and you’ll learn nothing. The answer takes five years.
 
 Many predictions are like that. Will this loan be repaid? Will this patient be back within a month? The model speaks today, and the truth takes its time.`,
-        race(
+        lengths(
           'Ad click:0.01|Delivery delay:3|Loan default:365',
           'days',
           'How long you wait until you know whether the model was right.',
@@ -386,7 +364,7 @@ It means that your freshest honest score is always a bit old. That’s uncomfort
         `You aren’t blind while you wait. You can see whether the system answers at all, and how fast. You can compare today’s inputs with those from training. And you can watch the predictions themselves.
 
 If the model usually flags 2% of the cases and today it’s 14%, something has happened. You don’t need any labels to know that.`,
-        cards(
+        tiles(
           'Now=Is it running? Is it fast? Do the inputs look normal?|Within a day=Does it flag about as many cases as usual?|In a month=Was it right? Only now can you know.',
         ),
       ),
@@ -445,7 +423,7 @@ This is called a [[canary release]], after the birds that miners used to take un
         `You can be even more careful. The new model gets every request and writes down what it *would* have said. Users only ever see the old answers.
 
 After a week, you compare. You learn how fast it is under real load and where the two disagree, and nobody was at risk.`,
-        walk(
+        story(
           'Shadow=The new model answers in secret, and you compare.|1%=A few real users. Watch the errors and the speed.|50%=Half and half. Now a fair comparison is possible.|100%=Everyone. The old version stays on standby for a while.',
         ),
       ),
@@ -482,7 +460,7 @@ Then it goes out into the world, and the work changes. Now it’s about noticing
         `Most decisions mix two kinds of wishes. *It must find 90%* is a limit. *Fewer false alarms would be nice* is a preference. If you stir them together into a single score, a model can buy its way out of a limit.
 
 Keep them apart. Cross out what fails, and compare the rest. It’s easier to explain, too.`,
-        flip(
+        compare(
           'One mixed score=Rule C wins with a score of 93, although it breaks the limit.',
           'Limits first=C is out. Of the two that are left, B raises fewer alarms.',
           bars('A|B|C', [78, 88, 93], 'Mixed score'),
@@ -496,7 +474,7 @@ Keep them apart. Cross out what fails, and compare the rest. It’s easier to ex
         `Something always changes. When it does, resist the first impulse, which is to train everything again. You might be teaching the new model the same mistake.
 
 Look first. Are the inputs different? Did the meaning change? Is the pipeline broken? You now know how to tell these three apart.`,
-        cards(
+        tiles(
           'The inputs look different=Input drift. Check how well the model does on the new kind.|The inputs look normal, the errors rise=Concept drift. Get fresh labels.|The values make no sense=The pipeline. Compare training with live.',
         ),
       ),

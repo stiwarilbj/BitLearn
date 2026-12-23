@@ -1,22 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  choose,
-  dial,
-  flip,
-  guess,
-  lesson,
-  links,
-  page,
-  parts,
-  ruler,
-  runs,
-  sim,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { choose, compare, dial, guess, labels, lesson, links, page, ruler, runs, sim, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 const weights = (w: number) => Array.from({ length: w }, (_, i) => 2 ** (w - 1 - i)).join('|')
 const switches = (n: number, w = 4) =>
@@ -36,7 +19,7 @@ Each bill is either on the table or in your pocket. That’s [[binary]] in a nut
         `Take 507. The 5 isn’t worth five. It’s worth five hundred, because of where it stands. This is called [[place value]].
 
 Ten fingers gave us ten digits. A computer has switches, and a switch has two positions. The idea behind it is the same.`,
-        flip(
+        compare(
           'Our way=Each place is worth ten times as much as the one to its right.',
           'The computer’s way=Each place is worth *twice* as much as the one to its right.',
           strip('5|0|7', [], '100|10|1'),
@@ -164,7 +147,7 @@ If you see something like *0x2F*, the 0x only means: what follows is hexadecimal
         `On websites, colors are written like this: #FF8800. That’s three [[bytes|byte]], for red, green and blue.
 
 Two hex digits are exactly one byte, 0 to 255. That’s why this notation fits computers so well.`,
-        parts(
+        labels(
           'row',
           'FF=Red at full power: 255.|88=A medium green: 136.|00=No blue at all. Together, that’s orange.',
         ),
@@ -174,7 +157,7 @@ Two hex digits are exactly one byte, 0 to 255. That’s why this notation fits c
         `To find out what 2F is as an ordinary number, take the first digit times 16, plus the second.
 
 You rarely need this. In practice, you mostly want to know which bits are on, and for that, hex is quicker.`,
-        walk(
+        story(
           'Read=2F has two digits: 2 and F.|First digit=2 × 16 = 32.|Second digit=F is 15.|Add up=32 + 15 = **47**.',
         ),
       ),
@@ -270,7 +253,7 @@ A number with several [[bytes|byte]] has the same problem. Memory cells hold one
         `The number 0x0102 has two bytes: 01 is the big part, worth 256, and 02 is the small one.
 
 The names come from *Gulliver’s Travels*. There, two nations go to war over which end of the egg to crack.`,
-        flip(
+        compare(
           'Little-endian=The small part first. It looks backward.',
           'Big-endian=The large part first, as we write it.',
           strip('02|01', [], 'cell 20|cell 21'),
@@ -294,7 +277,7 @@ There’s no error message. It’s just the wrong number, and that’s what make
         `Nearly all laptops and phones today are little-endian. On the internet, however, it was agreed long ago that numbers travel big end first.
 
 Most of the time, a library takes care of it. But if you ever see a number that’s absurdly large, think of the egg.`,
-        walk(
+        story(
           'Computer=The port number 80 is in memory as 50 00.|Turn=Before sending, the bytes are swapped: 00 50.|Travel=On the network, the large part comes first.|Turn back=The receiver swaps them again if it needs to.',
         ),
       ),
@@ -383,7 +366,7 @@ With 5, or 0101, it’s easy: zeros. *005* is still five. But 1101 is −3. If y
         `The rule is short: fill up with copies of the first bit. That’s called [[sign extension]].
 
 It works because of the weights. The old −8 becomes +8, but in front of it −16 is added, and that makes −8 again. You can continue like this as long as you like.`,
-        flip(
+        compare(
           '4 bits=−8 + 4 + 1 = **−3**',
           '5 bits=−16 + 8 + 4 + 1 = **−3**',
           strip('1|1|0|1', [0], '−8|4|2|1'),
@@ -397,7 +380,7 @@ It works because of the weights. The old −8 becomes +8, but in front of it −
         `Not every number has a sign. A brightness, a length or an address is never negative.
 
 The processor can’t tell from the bits. That’s why there are two separate instructions, and the programming language picks the right one.`,
-        cards(
+        tiles(
           'A temperature=May be negative. Repeat the **first bit**.|The brightness of a pixel=Never negative. Fill up with **zeros**.|A bank balance=Unfortunately, it may be negative. Repeat the **first bit**.',
         ),
       ),
@@ -436,7 +419,7 @@ A [[byte]] can have dividers, too. Old computers put the color of a pixel into a
         `Red is at the front of the drawer, so its number has to be pushed to the left first. Then the pieces are put together.
 
 Pushing is called *shifting*, and putting together is an *or*. The processor has an instruction for each.`,
-        walk(
+        story(
           'Red=Red is 6, that’s 110. Push it five places to the left: 110 000 00.|Green=Green is 1, or 001. Push it two places: 000 001 00.|Blue=Blue is 3, or 11. It stays where it is.|Together=110 001 11. A bright purple.',
         ),
       ),
@@ -447,7 +430,7 @@ Pushing is called *shifting*, and putting together is an *or*. The processor has
         `You want to know only the green part. The others are in the way.
 
 This trick is found wherever space is tight: in network packets, in file permissions, in the instructions of the processor itself.`,
-        parts(
+        labels(
           'row',
           'Push right=Two places. Now green is at the end, and blue has fallen out.|Mask=Keep only the last three bits. Red is gone as well.|Done=What’s left is the number for green, from 0 to 7.',
         ),
@@ -477,7 +460,7 @@ Today, each color gets a whole byte. That’s 16.7 million colors, more than you
         `You now know the most important trick in computing: a pattern can stand for *anything*, as long as everyone agrees.
 
 So far, the bits were just there. But who switches them? For that, we have to go one floor down, to the electricity.`,
-        cards(
+        tiles(
           '1000001 as a number=It’s **65**.|1000001 as a letter=It’s a capital **A**.|1001 with a sign, in 4 bits=It’s −8 + 1, so **−7**.|1001 without a sign=It’s 8 + 1, so **9**.',
         ),
       ),

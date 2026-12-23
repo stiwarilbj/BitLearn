@@ -1,27 +1,5 @@
 import { bars, fmt } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  choose,
-  dial,
-  guess,
-  lesson,
-  lines,
-  loop,
-  note,
-  page,
-  parts,
-  ruler,
-  runs,
-  sim,
-  stack,
-  steps,
-  strip,
-  table,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, dial, guess, labels, lesson, lines, loop, note, page, ruler, runs, sim, stack, steps, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
 
 export const scheduling = [
   lesson(
@@ -38,7 +16,7 @@ It depends on your question. How long until somebody noticed me? How long until 
         `For jobs on a computer, there are fixed names. They’re used in every discussion about scheduling, so it’s worth learning them.
 
 Waiting is what’s left when you subtract the running time from the [[turnaround|turnaround time]].`,
-        parts(
+        labels(
           'row',
           'Response=From arrival to the first turn. How long until something happens?|Running=The time in which it really has the core.|Turnaround=From arrival to the finish. How long until I have the result?',
         ),
@@ -50,7 +28,7 @@ Waiting is what’s left when you subtract the running time from the [[turnaroun
         `Different people suffer from different delays. A good [[scheduler]] knows whom it’s working for.
 
 If somebody says *the system is slow*, first ask: which clock?`,
-        cards(
+        tiles(
           'You press a key=**Response.** The letter should appear at once.|A film is being converted=**Turnaround.** You go for a coffee and want it done when you’re back.|A data center pays for its machines=**Use.** An idle processor costs money.',
         ),
       ),
@@ -115,7 +93,7 @@ The core works for 12 ticks, whatever the order. It isn't about speed. It's abou
         `A convoy doesn’t need a supermarket. A program that calculates for a long time and one that often waits for the disk are enough.
 
 In between, the disk is idle, although there’s plenty for it to do. Two devices take turns being bored.`,
-        walk(
+        story(
           'The big one=It has the core and calculates for 100 ms.|The small ones=They need only 1 ms each, just enough to give the disk its next job.|The disk=It finished long ago. But nobody gives it something new to do.|At last=The big one is done. Three small ones rush through, and the disk gets busy again.',
         ),
       ),
@@ -394,7 +372,7 @@ And jobs change. A program that calculates for ten minutes and then waits for yo
         `Older versions of Windows and macOS were built on this idea, and you can still find traces of it.
 
 What’s remarkable is that this scheme guesses the length of jobs without ever being told, and that it’s right most of the time.`,
-        cards(
+        tiles(
           'What does it reward?=Tasks that give the core back early, mostly those that deal with people.|What does it punish?=Tasks that calculate for a long time. But mildly: they get longer slices, only less often.|What does it need to know?=Nothing in advance. It only watches.',
         ),
       ),
@@ -479,7 +457,7 @@ Before you choose, say what you want: quick reactions, a small average, no one f
         `Three customers come to you. Which rule do you recommend?
 
 If you know the goal, the choice is often surprisingly easy. The hard part is to get people to agree on one.`,
-        cards(
+        tiles(
           'A laptop with twenty windows=Short turns and a preference for tasks that wait for you: **queues with levels**.|A night full of reports=Nobody’s watching. Long turns and **the short ones first**.|A shared server, three departments=Everyone wants what they paid for: **weighted shares**.',
         ),
       ),

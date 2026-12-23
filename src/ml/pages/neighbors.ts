@@ -1,31 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  chips,
-  choose,
-  cloud,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  live,
-  machine,
-  map,
-  note,
-  own,
-  page,
-  parts,
-  ruler,
-  sim,
-  talk,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, chips, choose, cloud, code, compare, dial, formula, guess, labels, lesson, lines, live, machine, map, note, own, page, ruler, sim, story, talk, tiles, versus, waffle } from '../../read/model.ts'
 
 export const neighbors = [
   lesson(
@@ -136,7 +110,7 @@ And the cure is the same as well. Try several values, look at the validation err
         `Five neighbors vote, two from next door and three from the far end of the street. Should they count equally? You can let nearer ones weigh more, for example by dividing each vote by the distance.
 
 That softens the choice of k, because the distant ones hardly matter anymore, even if you let them vote.`,
-        flip(
+        compare(
           'One person, one vote=Near: 2 for blue. Far: 3 for coral. Coral wins.',
           'Weighted by distance=Near: 2 × 1 for blue. Far: 3 × 0.2 for coral. Blue wins, 2 to 0.6.',
           bars('Blue|Coral', [2, 3], 'Votes'),
@@ -168,7 +142,7 @@ The crow’s way is the [[Euclidean distance]]. You learned it in school as the 
         `How far is one customer from another? Treat each column as a direction. One has made 3 orders and is 25 years old, and the other has made 6 orders and is 29. The differences are 3 and 4.
 
 You square them, add them and take the root. The result says how unlike these two people are, at least in those two columns.`,
-        walk(
+        story(
           'Differences=3 orders and 4 years.|Square=9 and 16. No minus signs anymore.|Add=Together they make 25.|Root=The distance is 5.',
         ),
       ),
@@ -191,7 +165,7 @@ There’s a strange effect, though. With very many columns, everything ends up a
         `The straight line isn’t always what you want. A taxi has to follow the streets, so for a taxi it’s five plus twelve. For two documents, you’d rather compare the *direction* they point in than their length.
 
 Changing the ruler changes who your neighbors are. So it’s a decision, and it belongs to you and not to the library.`,
-        cards(
+        tiles(
           'Straight line=For a drone, or for measurements in the same unit.|Along the streets=Add the plain differences. One huge gap hurts less.|Same direction=For texts. A long article and a short one can be about the same thing.',
         ),
       ),
@@ -282,7 +256,7 @@ If you’re unsure, scale. It rarely does harm, and forgetting it can quietly ru
         `You’re on a narrow path with a ditch on both sides, in the dark. Where do you walk? In the middle, of course. There, a small stumble in either direction does no harm.
 
 A boundary between two groups can be placed with the same caution. The empty space on each side is the [[margin]], and we want it as wide as possible.`,
-        flip(
+        compare(
           'Close to one side=It separates the groups. One slightly unusual circle, and it’s wrong.',
           'In the middle=It separates the groups, with room to spare on both sides.',
           cloud('1.4 3 a|2.4 6 a|3 4.6 a|7 5 b|8 3 b|8.6 7 b', [[3.4, 0, 3.4, 10]], '', ''),
@@ -409,7 +383,7 @@ But ask *how far from the center?* and it's easy. That's what the squares of the
         `Here’s another way to see it. Take the flat map and lift every point by its distance from the center. The land stays low, the water rises, and the map becomes a bowl.
 
 Now you *can* separate them with something flat: slide a sheet of paper in between, at the right height. The extra column gave you a new direction to cut in.`,
-        walk(
+        story(
           'Flat=Land in the middle, water around it. No line works.|New column=Add “squared distance from the center” as a height.|Lifted=Land sits at the bottom of the bowl, and water is up on the rim.|Cut=A flat sheet at height 4 separates them.',
         ),
       ),
@@ -465,7 +439,7 @@ The difference is that a network *learns* that space from the data. Nobody has t
         `Everything in this unit rests on one idea: *close together means alike*. Neighbors vote because they’re close. Margins are measured in distance. Kernels are a fancy way of saying close.
 
 So the most important choice comes before any model is involved. Which columns, on which scale, measured how?`,
-        parts(
+        labels(
           'stack',
           'The answer=A vote or a boundary.|The distance=Straight line, street blocks, or direction.|The columns=What you measure, and in which unit. Everything above depends on this.',
         ),
@@ -475,7 +449,7 @@ So the most important choice comes before any model is involved. Which columns, 
         `A model of this kind can fail overnight without anyone touching it. Somebody upstream switched from inches to centimeters. No error message appears, since a number is a number.
 
 The neighbors are different people now, and the predictions are nonsense. Whenever a distance model suddenly acts up, check the units first.`,
-        walk(
+        story(
           'Monday=Height in meters: 1.72 and 1.80 are close together.|Tuesday=An update sends centimeters: 172 and 180.|Wednesday=Height now drowns out every other column.|Thursday=Someone finally looks at the raw data.',
         ),
       ),
@@ -497,7 +471,7 @@ It’s ten lines of code. They’ll save you a week at some point.`,
         `Nearest neighbors are great to start with, and to explain. Maximum margin shines with little data and a clear gap. Both get tired when there are millions of rows.
 
 If the columns are a mixed bag of units, categories and gaps, trees are usually less trouble.`,
-        cards(
+        tiles(
           '300 rows, 20 clean measurements=A maximum-margin model is a good bet.|“Show me similar products”=Nearest neighbors, with an index for speed.|A messy table of customers=Boosted trees. They don’t care about scale.',
         ),
       ),

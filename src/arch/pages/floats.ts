@@ -1,26 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  balance,
-  cards,
-  choose,
-  cloud,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  links,
-  page,
-  parts,
-  ruler,
-  sim,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, cloud, code, compare, dial, formula, guess, labels, lesson, lines, links, page, ruler, sim, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 // The first numbers of the tiny format, from zero to a little past the smallest normal one.
 const steps16 = (all: boolean) =>
@@ -135,7 +114,7 @@ The first digit in binary is always a 1. What else could it be, if it isn’t 0?
         `A number of type *float* has 32 bits. They’re divided into three parts.
 
 Eight bits of exponent reach from about 10⁻³⁸ to 10³⁸. That’s enough for atoms and for galaxies.`,
-        parts(
+        labels(
           'row',
           'Sign, 1 bit=0 for plus, 1 for minus.|Exponent, 8 bits=How far the point has moved.|Digits, 23 bits=Everything after the leading 1. That makes about 7 decimal digits.',
         ),
@@ -242,7 +221,7 @@ It’d be useless in a workshop. For calculating, it’s ideal, though. What mat
         `Between 1 and 2, there are just as many floating-point numbers as between 2 and 4, and as many as between 1,024 and 2,048.
 
 So a float is accurate to about seven digits everywhere, no matter how large it is.`,
-        walk(
+        story(
           '1 to 2=Let’s say, 4 steps. Each one is 0.25.|2 to 4=4 steps again, but twice the distance. Each one is 0.5.|4 to 8=4 steps, each one is 1.|8 to 16=4 steps, each one is 2. Now 9 can’t be stored any more.',
         ),
       ),
@@ -290,7 +269,7 @@ If a large and a small number are added in [[floating point]], exactly this happ
         `To add on paper, you write one point below the other. The adder does it, too, and moves the smaller number until it fits.
 
 After that comes the [[rounding]]: the result is moved to the nearest number that can be stored.`,
-        walk(
+        story(
           'Given=1.000 × 2⁴ and 1.000 × 2⁻¹, with three places each.|Line up=The small one becomes 0.00001 × 2⁴.|Add=1.00001 × 2⁴. That’s too many places.|Round=1.000 × 2⁴. The small one is gone.',
         ),
       ),
@@ -301,7 +280,7 @@ After that comes the [[rounding]]: the result is moved to the nearest number tha
         `On paper, it makes no difference in which order you add. In a computer, it does.
 
 So if you have to add a million numbers, you start with the small ones. Or you use a trick from 1965, the Kahan sum, which remembers what fell off.`,
-        flip(
+        compare(
           'Large first=1,000 + 0.4 + 0.4 + 0.4 stays at **1,000** each time, if the grid up there has only whole numbers.',
           'Small first=0.4 + 0.4 + 0.4 = 1.2, and then 1,000 + 1.2 becomes **1,001**.',
         ),
@@ -403,7 +382,7 @@ With whole numbers, that’s exactly what happens. With [[floating point]], ther
         `What’s 0 ÷ 0? There’s no sensible answer. It’s called [[NaN]].
 
 That’s useful: you see at the end that something went wrong along the way. You only have to look for where it started.`,
-        walk(
+        story(
           'Start=A formula with four steps. The first is 0 ÷ 0, so it’s *not a number*.|Plus 5=Add 5, and it’s still *not a number*.|Times 0=Even times 0, it doesn’t turn into 0.|Result=Not a number. One bad ingredient, and the whole cake is ruined.',
         ),
       ),
@@ -491,7 +470,7 @@ Each step doubles it. If you changed the digits instead, it’d move only a litt
         `Floating point is a masterpiece of compromise. It’s nearly right nearly everywhere, and it’s fast.
 
 Now the processor can calculate. But who tells it *what* to calculate? In the next unit, it learns to read.`,
-        cards(
+        tiles(
           '0.1=Can’t be stored exactly. It’s always **slightly off**.|Large + tiny=The tiny one may **disappear**.|Are they equal?=Better ask whether they’re **close enough**.|Not a number=Something went wrong **earlier**.',
         ),
       ),

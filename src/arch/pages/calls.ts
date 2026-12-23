@@ -1,22 +1,4 @@
-import {
-  cards,
-  code,
-  dial,
-  flip,
-  guess,
-  lanes,
-  lesson,
-  page,
-  parts,
-  race,
-  runs,
-  sim,
-  stack,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { code, compare, dial, guess, labels, lanes, lengths, lesson, page, runs, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const calls = [
   lesson(
@@ -154,7 +136,7 @@ This saves time, but there’s a catch: secrets like passwords can lie around th
         `In a library, every visitor gets a desk of their own. They all use *the same numbering*: drawer 1 on the left, drawer 2 on the right. Still, nobody finds someone else’s papers.
 
 Each call of a function gets such a desk on the stack: the [[stack frame]]. It holds the variables, the return address, and whatever has to be saved.`,
-        parts(
+        labels(
           'stack',
           'Return address=Where it goes on after this call.|Saved registers=What has to be restored later.|Local variables=The ones that belong to this call only.',
         ),
@@ -202,7 +184,7 @@ A certain website for programmers is named after this error. You’ve probably b
         `A frame can hold a hundred variables. When the function ends, the stack pointer jumps back by the size of the frame. One single addition, and everything’s gone.
 
 That’s why variables inside a function are so cheap. And it’s why you must never pass on a pointer to one of them: a moment later, somebody else’s data is there.`,
-        flip(
+        compare(
           'While it’s running=The frame of *draw* is on top, with its 48 bytes.',
           'After the return=The pointer moves up by 48. The space is free again.',
           stack('draw: 48 bytes|main: 32 bytes', 0),
@@ -235,7 +217,7 @@ Functions share the registers in the same way. The rules for it are called a [[c
         `Roughly half of them belong to each group.
 
 Why not just one kind? Because it depends on the function which one is cheaper. A mix gives the compiler a choice.`,
-        cards(
+        tiles(
           'Caller-saved=The function you call **may overwrite them**. If you still need the value, save it before.|Callee-saved=The function you call must **leave them as they were**. If it needs them, it has to save them first.',
         ),
       ),
@@ -316,7 +298,7 @@ You can’t see these holes in your program. The compiler puts them in without t
         `If you know about the holes, you can avoid them. Put the large things first and the small ones after that.
 
 With a million records, that’s 4 megabytes for free. All it takes is swapping two lines.`,
-        flip(
+        compare(
           'Mixed up=Letter, number, letter: **12 bytes**, and 6 of them are empty.',
           'Large first=Number, letter, letter: **8 bytes**, and only 2 are empty.',
           runs('Bytes:a - - - N N N N b - - -', [], true),
@@ -351,7 +333,7 @@ A program that wants to open a file does the same. It asks the [[operating syste
         `A single bit in the processor says who’s in charge right now.
 
 There’s only one way to switch from the first to the second, and it leads straight to the counter.`,
-        flip(
+        compare(
           'User mode=Your programs run here. Many commands are **forbidden**, such as talking to the disk directly.',
           'Supervisor mode=Only the operating system runs here. **Everything** is allowed.',
         ),
@@ -363,7 +345,7 @@ There’s only one way to switch from the first to the second, and it leads stra
         `Notice how little the program can influence.
 
 The address of the entrance was set when the computer started. No program can get at it later.`,
-        walk(
+        story(
           'Ask=The program puts a number in a register. 56 stands for “open”.|Trap=The processor notes the PC and switches the mode.|Entrance=It jumps to a **fixed** address, always the same one.|Check=The operating system looks: is the request okay?|Back=Mode and PC are restored.',
         ),
       ),
@@ -372,7 +354,7 @@ The address of the entrance was set when the computer started. No program can ge
         `Such a round trip takes much longer than a normal function call. Registers have to be saved, and for safety, some memories inside the chip are cleared.
 
 So good programs don’t ask for each letter separately. They collect 8,000 of them and make a single trip. That’s why files are read in blocks.`,
-        race('Function call:2|Trap:200', 'nanoseconds', 'There and back, roughly.'),
+        lengths('Function call:2|Trap:200', 'nanoseconds', 'There and back, roughly.'),
       ),
     ],
     [],
@@ -399,7 +381,7 @@ A processor faces this question after every [[exception]]. So it has to know exa
         `They all lead into the operating system, but they come from different directions.
 
 The first and the third come from the program itself. The second one comes from outside and could hit any instruction.`,
-        cards(
+        tiles(
           'A missing page=The data isn’t in memory yet. It’s fetched, and then the instruction is **repeated**.|A key is pressed=It has nothing to do with the program. It just **goes on** afterward.|A division by zero=There’s no way to repair it. The program is usually **ended**.',
         ),
       ),
@@ -441,7 +423,7 @@ All registers are saved, someone else gets their turn, and later everything’s 
         `Suppose you own a single sticky note. Your boss gives you a task, and you write down: *report back to room 12*. Then you need help from a coworker and write on the same note: *wait for room 30*. Now room 12 is gone.
 
 Many processors have such a note: the [[link register]]. It’s quick because it needs no memory. But it holds only one address.`,
-        flip(
+        compare(
           'After the first call=The note says **12**. That’s where you have to go in the end.',
           'After the second call=The note says **30**. The 12 has been overwritten.',
           strip('12', [0], 'note'),
@@ -453,7 +435,7 @@ Many processors have such a note: the [[link register]]. It’s quick because it
         `The solution is a pile. Before you write on the note, you put its old content on the [[stack]].
 
 And since the stack can hold as many as you like, it works with a hundred calls inside each other.`,
-        walk(
+        story(
           'Call A=The note says: back to 24.|A saves=24 goes on the stack.|Call B=The note now says: back to 310.|B ends=It uses the note and returns to 310.|A ends=It takes 24 from the stack and returns to Main.',
         ),
       ),
@@ -487,7 +469,7 @@ It’s read from the stack. All the return addresses are there, one below the ot
         `Now programs can be as nested as they like.
 
 The machine is complete. It’s correct, and it’s slow. From here on, it’s all about time. But before you can make something faster, you have to be able to measure it.`,
-        cards(
+        tiles(
           'Return address=**Where** it goes on after the call.|Stack=A pile that grows **downward**.|Frame=The space of **one** call.|Trap=The only door into the **operating system**.',
         ),
       ),

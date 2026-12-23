@@ -1,27 +1,5 @@
 import { bars, fmt, probs, sigmoid, softmax } from '../../llm/model.ts'
-import {
-  balance,
-  choose,
-  cloud,
-  code,
-  dial,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  machine,
-  page,
-  race,
-  ruler,
-  sim,
-  steps,
-  table,
-  talk,
-  versus,
-  waffle,
-  walk,
-} from '../../read/model.ts'
+import { balance, choose, cloud, code, compare, dial, formula, guess, lengths, lesson, lines, machine, page, ruler, sim, steps, story, table, talk, versus, waffle } from '../../read/model.ts'
 
 export const classification = [
   lesson(
@@ -194,7 +172,7 @@ The name is confusing, since it's used for classification. It's older than machi
         `However large the score gets, the sigmoid never reaches 1. That’s more than a technical detail. A model that says 100% claims that it can’t be wrong, and nothing in the data supports that.
 
 Look at how slowly it closes the gap. Every extra 2.3 points cut the remaining doubt to about a tenth.`,
-        walk(
+        story(
           'Score 2.3=91% sure. The doubt is 9%.|Score 4.6=99% sure. The doubt is 1%.|Score 6.9=99.9% sure. The doubt is 0.1%.|Score 9.2=99.99% sure. There’s always a little left.',
         ),
       ),
@@ -305,7 +283,7 @@ And it doesn’t grow evenly. It climbs slowly at first and then shoots up as yo
         `What if you give something a probability of exactly 0, and it happens? The penalty is infinite. No amount of good forecasts can make up for it.
 
 It sounds harsh, but it’s fair. You said that it was *impossible*. So a model trained this way learns never to be completely sure of anything.`,
-        walk(
+        story(
           'Day 1=“90% sun.” Sun. The penalty is 0.11.|Day 2=“90% sun.” Sun again. 0.11.|Day 3=“99.99% sun.” Rain! The penalty is 9.2.|Total=One reckless forecast cost as much as 87 good ones.',
         ),
       ),
@@ -439,7 +417,7 @@ It feels crude, and people like to avoid it. But if you don’t name a price, yo
         `Two rules for a factory. The strict one makes 3 mistakes a month, all of them misses. The nervous one makes 40, all false alarms. By counting mistakes, strict wins easily.
 
 Now add prices. A miss costs $8,000 and a false alarm costs $150. The picture turns around.`,
-        race(
+        lengths(
           '40 false alarms:6000|3 misses:24000',
           'dollars',
           'The rule with thirteen times as many mistakes costs a quarter as much.',
@@ -507,7 +485,7 @@ So a threshold isn’t a property of the model. It’s a property of your *situa
         `All this arithmetic leans on one assumption: that 0.2 really means two in ten. Plenty of models put their scores in the right *order* and still get the size wrong.
 
 If it says 0.2 where the truth is five in ten, your careful calculation gives a confident wrong answer. You’ll learn how to check that in the unit on evaluation.`,
-        flip(
+        compare(
           'The score is honest=0.2 means two in ten. The arithmetic works.',
           'The score is too timid=0.2 stands for five in ten. You ignore cases that you should have flagged.',
           bars('Model says|Reality', [20, 21], 'Real cases among those scored 0.2', '%', 100),

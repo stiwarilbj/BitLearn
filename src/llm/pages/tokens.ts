@@ -1,29 +1,6 @@
 import { bars, budget, fmt, ribbon, tune } from '../model.ts'
 import { build, fill, match, place, sketch, sort, spot } from '../../play/model.ts'
-import {
-  box,
-  cards,
-  chips,
-  dial,
-  flip,
-  formula,
-  guess,
-  lanes,
-  lines,
-  live,
-  machine,
-  note,
-  page,
-  parts,
-  race,
-  shelf,
-  steps,
-  strip,
-  talk,
-  teach,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { box, chips, compare, dial, formula, guess, labels, lanes, lengths, lines, live, machine, note, page, shelf, steps, story, strip, talk, teach, tiles, versus } from '../../read/model.ts'
 
 export const tokens = [
   teach(
@@ -59,7 +36,7 @@ Give *replaying* its own entry and it costs a single token. The trade is that it
         `A split isn't only about length. It also decides which words can learn from each other.
 
 Cut *unhappiness* into sensible parts and each part shows up in dozens of other words. Cut it badly and you get fragments that turn up everywhere and mean nothing in particular. The model still copes, but it has to learn more from the surroundings.`,
-        parts(
+        labels(
           'row',
           'un=Also in *unfair*, *undo* and *unlikely*. It nearly always flips the meaning.|happi=Shared with *happily* and *happier*.|ness=Turns a quality into a thing, as in *kindness* and *darkness*.',
         ),
@@ -120,7 +97,7 @@ Common bytes are then merged into larger pieces, so you rarely see the fallback 
         `A strange little bug follows from all this. An emoji may be split over two or three tokens, and a model writes one token at a time. If the screen updates in the middle, the bytes so far do not spell anything, and you see a \`�\` for a moment.
 
 Good chat apps hold back incomplete bytes until the rest arrive. If you ever stream model output yourself, you will need to do the same.`,
-        walk(
+        story(
           'Two bytes arrive=The screen has half an emoji. It shows � or, better, nothing at all.|A third arrives=Still incomplete. A careful app keeps waiting.|The fourth arrives=Now the bytes spell 🌊, and it can be drawn.',
         ),
       ),
@@ -138,7 +115,7 @@ That's how a program can drop into the middle of a file and find its footing. It
         `A byte-based tokenizer can read anything, but it doesn't read everything at the same price. It learned its merges from a pile of text, and that pile was usually mostly English.
 
 A language it saw rarely stays in small pieces. The same message can then take two or three times as many tokens, which makes it slower and more expensive. It's a design choice with real consequences, and newer tokenizers are trained on more balanced text.`,
-        race(
+        lengths(
           'English:20|Spanish:28|Thai:55',
           'tokens',
           'Example counts for one short message. The real gap depends on the tokenizer.',
@@ -252,7 +229,7 @@ Type words of your own as well. Something like *zebra* finds no useful merges an
         `A merge can only join pieces that already exist. The rule \`lo\` + \`w\` is useless until \`l\` + \`o\` has made a \`lo\`. Later merges stand on earlier ones, much like steps in a recipe.
 
 The slider also shows a choice that designers have to make. Stop early and you get many small, flexible pieces. Go on for longer and common words become single tokens, but the list keeps growing.`,
-        flip(
+        compare(
           'In order=First `l` + `o` makes `lo`. Then `lo` + `w` makes `low`. One token.',
           'Out of order=`lo` + `w` runs first and finds no `lo`. Then `l` + `o` makes one. You end up with `lo` and `w`.',
           strip('low'),
@@ -304,7 +281,7 @@ The result is often a slightly odd answer. When a prompt misbehaves for no clear
         `Count how many ways a common word can appear: with a space or without, with a capital or without. That makes four entries before anyone has made a typo.
 
 The model has to learn from examples that they belong together. For *the*, it sees plenty of each. For a rare name it may see only one form, and the other three stay strangers.`,
-        parts(
+        labels(
           'grid',
           'cat=In the middle of a word or after a bracket.|␠cat=The everyday one, in the middle of a sentence.|Cat=At the very start of a text or after a quote mark.|␠Cat=After a period, or as part of a name.',
         ),
@@ -316,7 +293,7 @@ The model has to learn from examples that they belong together. For *the*, it se
         `None of this means you should worry about every space. Models read messy text all day and mostly do fine.
 
 A few habits are worth having, though. They matter most when a program builds the prompt, because then the same small slip is repeated thousands of times.`,
-        cards(
+        tiles(
           'Ending a prompt=Stop right after the last word or colon. Leave out the trailing space.|Joining text in code=Check what sits between the pieces. Two spaces or none can both sneak in.|Comparing two prompts=Look at the tokens, not at the text. A hidden space is easy to miss by eye.',
         ),
       ),
@@ -437,7 +414,7 @@ Rare entries have a second problem. The model sees them so seldom that it hardly
         `Take the idea to the other extreme. With only letters in the list, there are almost no rows to store and nothing is ever rare.
 
 The price moves elsewhere. A long paragraph becomes hundreds of steps, and the model has to spell out *the* in three of them. Every step costs a full pass through the network, so a tiny vocabulary makes a slow writer.`,
-        race(
+        lengths(
           'Large pieces:100|Small pieces:240|Single letters:560',
           'steps',
           'Rough counts for one long paragraph of English.',
@@ -495,7 +472,7 @@ So work backward. Decide how long the answer needs to be and set that aside. Tak
 
 All of these lose something. If an assistant forgets a decision from the start of a long chat, the message may simply no longer be in the window. Stating the key point again is a perfectly good fix.`,
         machine('40 old messages', 'Summary', '1 short note'),
-        parts(
+        labels(
           'grid',
           'Drop the oldest=Simple and cheap. The first things you agreed on are the first to go.|Summarize=Keeps the outline and loses the details. Numbers and names suffer most.|Search=Brings back what looks relevant. It can miss something you phrased differently.',
         ),

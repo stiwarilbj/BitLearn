@@ -1,26 +1,6 @@
 import { bars, budget, fmt, plane, probs, ribbon, tune } from '../model.ts'
 import { fill, match, place, rank, sort } from '../../play/model.ts'
-import {
-  box,
-  cards,
-  choose,
-  dial,
-  flip,
-  formula,
-  guess,
-  machine,
-  map,
-  page,
-  parts,
-  race,
-  stack,
-  steps,
-  talk,
-  teach,
-  venn,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { box, choose, compare, dial, formula, guess, labels, lengths, machine, map, page, stack, steps, story, talk, teach, tiles, venn, versus } from '../../read/model.ts'
 
 export const adaptation = [
   teach(
@@ -49,7 +29,7 @@ The mechanism has not changed at all. It still predicts the next token. But now,
 
 Quality beats quantity here. A small set of careful examples can do better than a large set of sloppy ones, because the model copies sloppiness just as faithfully.`,
         bars('Pretraining|Fine-tuning', [100, 1], 'Not to scale. The real gap is far larger'),
-        race(
+        lengths(
           'Pretraining:10000000|SFT:10000',
           'million tokens',
           'Example sizes. The second stage is a rounding error next to the first, and it changes the behavior completely.',
@@ -60,7 +40,7 @@ Quality beats quantity here. A small set of careful examples can do better than 
         `A base model can write as anyone: a professor, a troll, a cookbook. It doesn't have a voice of its own. It continues whichever voice the text suggests.
 
 Fine-tuning picks one of them and makes it the default. The other voices don't disappear. Ask for a pirate and you'll still get a pirate, but without the request you get the assistant.`,
-        cards(
+        tiles(
           'Base model, given "Dear Sir or Madam"=…I am writing to complain about the noise from your rooftop bar.|Assistant, given "Dear Sir or Madam"=It looks like you\'re starting a formal letter. What is it about?',
         ),
       ),
@@ -116,7 +96,7 @@ Think of an exam. You read the questions carefully, and nobody gives you marks f
         `Even without marks, the question shapes the update. The model wrote its reply *because of* the question, so the correction flows back through the parts that read it.
 
 Change the question and keep the reply, and the weights would move in a different way. All that's missing is the pressure to predict the question itself.`,
-        walk(
+        story(
           'Read=The model reads *Add 2+3* in full.|Guess=It gives *5* a chance of 60%.|Correct=The push starts at *5* and flows back.|Reach=It also adjusts how the model read *Add*, *2* and *3*.',
         ),
       ),
@@ -134,7 +114,7 @@ That may be fine, or it may be why your model has become so talkative. Some team
         `Look at the end marker in that example. It is graded too, and that matters more than you might guess. Leave it out and the model never learns when to stop. It gives a fine answer and then cheerfully carries on, sometimes inventing your next question for you.
 
 If a fine-tuned model rambles, check whether the end marker was part of what it was graded on.`,
-        flip(
+        compare(
           'End marker graded="The answer is 5." And then it stops.',
           'End marker left out="The answer is 5. USER: Add 7+1. ASSISTANT: 8. USER: Add …"',
         ),
@@ -254,7 +234,7 @@ And if the original gets a new version, you start again with all ten.`,
         `If you can only afford a few blocks, the usual choice is the last ones. The early blocks do general work that every task needs, such as sorting out grammar. The late ones are closer to the answer and to its style.
 
 It's a rule of thumb, and you can test it cheaply: train the last two, then the first two, and compare.`,
-        parts(
+        labels(
           'stack',
           'Output=Turns the final vector into scores.|Block 4=Closest to the answer. A common choice for training.|Block 3=Next in line if you have the memory.|Block 2=General work. Usually left frozen.|Block 1=Basic patterns that every task needs.',
         ),
@@ -346,7 +326,7 @@ This is why you can adapt a large model on a single graphics card, and why the r
         `You don't have to put notes on every page. The common choice is to add them to the attention grids, where the model decides what to look at, and often to the feed-forward grids too.
 
 More notes in more places can do more. If a small adapter doesn't get you there, try adding it to more layers before you raise the rank.`,
-        parts(
+        labels(
           'stack',
           'Feed-forward=A good second place. Helpful when the content itself has to change.|Attention=The usual first place. A small change here shifts what the model pays attention to.|Embedding table=Usually left alone, unless you add new tokens.',
         ),
@@ -396,7 +376,7 @@ This makes LoRA easy to undo, and easy to compare. If the adapted model misbehav
         `Once you are happy with an adapter, you can fold it in. Multiply the two thin grids, add the result to the frozen weights, and throw the side road away. The model runs as fast as it did before.
 
 If you serve many customers, you may prefer to keep the notes separate. One copy of the big model stays in memory, and each request brings its own small file.`,
-        flip(
+        compare(
           'Side road=Two extra multiplications for each layer. You can switch the notes for every request.',
           "Folded in=No extra work at all. You can't easily take the notes out again.",
           machine('x', 'Frozen W|Thin × thin', 'Sum'),
@@ -408,7 +388,7 @@ If you serve many customers, you may prefer to keep the notes separate. One copy
         `At the beginning of training, one of the two thin grids is filled with zeros. Multiply anything by zero and you get zero, so the side road adds nothing at first.
 
 That's on purpose. The adapted model begins as an exact copy of the original and moves away from it step by step. You never start from something broken.`,
-        walk(
+        story(
           'Step 0=The side road adds [0, 0]. This is the original model.|Step 100=It adds something small. The tone starts to shift.|Step 2,000=The notes are complete, and the frozen weights have not moved at all.',
         ),
       ),
@@ -479,7 +459,7 @@ If some letters are in the mix, any nudge that hurts them gets pushed back in th
         `Mixing in old examples isn't the only remedy. You can take smaller steps, so nothing moves far. You can stop earlier. You can use an adapter, which leaves the original weights untouched.
 
 They all do the same thing in the end: they limit how far the model can move from where it started. That's also their price, because sometimes you *want* it to move.`,
-        cards(
+        tiles(
           'Smaller learning rate=Everything shifts a little less. Cheap to try.|Fewer steps=Stop when the new skill is good enough.|An adapter=The old model is still there underneath, and you can switch back.',
         ),
       ),
@@ -526,7 +506,7 @@ Without the first number, you'll be left with "it feels better". That feeling is
           'Before:1.5:3|After prompt:5:5.6|After training:8.5:8',
           'Before>After prompt|After prompt>After training',
         ),
-        walk(
+        story(
           'Measure=The format breaks in 18 of 100 test replies.|Train=Use 2,000 good examples, none of them from the test.|Measure again=It breaks in 3 of the same 100.|Check the rest=Everyday tasks score the same as before. Now you can say it helped.',
         ),
       ),
@@ -535,7 +515,7 @@ Without the first number, you'll be left with "it feels better". That feeling is
         `Think of these tools as a ladder. Every rung costs more, takes longer and is harder to undo. You climb only when the rung you're on has clearly failed.
 
 People often skip to the top, because training sounds like the serious option. Many weeks have been spent on tuning a model that needed one better sentence.`,
-        parts(
+        labels(
           'stack',
           'Full fine-tuning=Weeks and many examples. For a large and lasting change.|LoRA=Days. For a steady habit or style.|Lookup=Hours or days. For facts that change.|Examples in the prompt=Minutes. For a format that is hard to describe.|A clearer instruction=Seconds. Always try this first.',
         ),

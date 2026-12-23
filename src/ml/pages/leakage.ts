@@ -1,25 +1,5 @@
 import { bars } from '../../llm/model.ts'
-import {
-  cards,
-  chips,
-  choose,
-  code,
-  dial,
-  fit,
-  flip,
-  formula,
-  guess,
-  lesson,
-  lines,
-  machine,
-  page,
-  parts,
-  ruler,
-  strip,
-  table,
-  versus,
-  walk,
-} from '../../read/model.ts'
+import { chips, choose, code, compare, dial, fit, formula, guess, labels, lesson, lines, machine, page, ruler, story, strip, table, tiles, versus } from '../../read/model.ts'
 
 export const leakage = [
   lesson(
@@ -53,7 +33,7 @@ The score on those rows is the honest one. The skill you’re measuring, doing w
         `Which rows go in the envelope? Not the last 200 in the file. Files are often sorted, by date or by name or by price. Take the last fifth of a price list, and you’ll test on nothing but villas.
 
 Shuffle first, then cut. There are a few cases where shuffling is wrong, and you’ll meet them soon.`,
-        flip(
+        compare(
           'The last rows=Train on cheap homes, test on villas. The score says more about the sorting than about the model.',
           'Shuffled=Both parts contain a bit of everything.',
           strip('low|low|mid|mid|high|high', [4, 5], 'train|train|train|train|test|test'),
@@ -65,7 +45,7 @@ Shuffle first, then cut. There are a few cases where shuffling is wrong, and you
         `Most people don’t cheat on purpose. They look at the test score, frown, change a setting and look again. After thirty rounds the setting that happened to suit those rows has won.
 
 Nothing was memorized, and still the test is used up. It has become one more thing the model was fitted to, with you as the messenger.`,
-        walk(
+        story(
           'First look=71%. Hmm. Let’s try a deeper tree.|Fifth look=74%. Better! Keep that.|Thirtieth look=79%. Time to celebrate.|Next month=On fresh data it scores 72%. The rest was luck, collected one look at a time.',
         ),
       ),
@@ -95,7 +75,7 @@ So the data is cut into three. The model learns from the first part. You compare
         `Some numbers are found by the program, and some have to be set by you before it starts. How deep may the tree grow? How long should it train? Training can’t answer these, because on the training rows *deeper* and *longer* always look better.
 
 That’s what the validation set is for. Try a few values, and keep the one that does best on rows the model didn’t learn from.`,
-        walk(
+        story(
           'Depth 2=Training error 21%, validation error 22%.|Depth 6=Training error 9%, validation error 13%.|Depth 20=Training error 0%, validation error 24%.|Choose=Depth 6 wins. By training error alone, you’d have picked depth 20.',
         ),
       ),
@@ -157,7 +137,7 @@ The doctors had already found the pneumonia. The model just read their prescript
         `There is one question that catches most leaks. For every column, ask: *at the moment I need the prediction, is this already written down?*
 
 The data won’t tell you. In the table, a value entered three weeks later sits right next to one from the first day. You have to find out how each column gets filled, and that usually means talking to someone.`,
-        walk(
+        story(
           'Checkout=Price, category, country, day. All of it is known.|Two days later=The parcel arrives, and a delivery time appears.|Two weeks later=The customer sends it back. *Reason* and *refund date* get filled in.|A year later=You download the table. Everything is there, side by side, as if it had always been.',
         ),
       ),
@@ -168,7 +148,7 @@ The data won’t tell you. In the table, a value entered three weeks later sits 
         `The obvious leaks have names like *refund date*. The sneaky ones look harmless. A customer number, for example, can leak if refunds were moved to a separate system with its own numbering.
 
 Or take photos of skin spots, where the serious ones had a ruler next to them. A model learned that rulers are dangerous.`,
-        cards(
+        tiles(
           'Row number in the file=Someone sorted the file by outcome. The first half is all *yes*.|Number of support calls=Counted until today, including the calls about the refund.|Hospital department=The patient was moved to the lung ward because of the diagnosis.',
         ),
       ),
@@ -209,7 +189,7 @@ Every test photo has nine near twins in the training set. The model only has to 
         `We tend to treat every row as a fresh, separate fact. Often it isn’t. Several visits by the same patient, several readings from the same machine, several reviews by the same customer: they share something.
 
 That shared thing is a *group*. If you want your model to work for new members, you have to test it on new members.`,
-        parts(
+        labels(
           'nest',
           'Hospital=Patients in one hospital share its equipment and its habits.|Patient=All visits of one person share that person’s body.|Visit=Several measurements from one morning share the same mood and the same breakfast.',
         ),
@@ -221,7 +201,7 @@ That shared thing is a *group*. If you want your model to work for new members, 
         `The fix takes one extra step. First divide the *people* into two lists. Then send every row to the side where its person is.
 
 The score usually drops when you do this, sometimes by a lot. That isn’t damage. It’s the first time you’re seeing the real number.`,
-        flip(
+        compare(
           'Split by photo=Ana is on both sides. The test says 97%.',
           'Split by person=Ana is only in training, Cleo only in the test. It says 81%.',
           strip('Ana|Ana|Ben|Ben|Ana|Ben', [4, 5], 'train|train|train|train|test|test'),
@@ -283,7 +263,7 @@ You’re putting the model where it’ll stand later: with the past behind it an
         `A single cut can be unlucky. Perhaps your test month was December, and December is always strange. So you repeat it: predict April from the months before, then May, then June, and average the results.
 
 This is called a [[backtest]]. It shows whether a method works in general or just had one good month.`,
-        walk(
+        story(
           'Round 1=Train on January to March, predict April.|Round 2=Train on January to April, predict May.|Round 3=Train on January to May, predict June.|Average=Three honest forecasts, three errors, one fair score.',
         ),
       ),
@@ -343,7 +323,7 @@ The effect is usually small. In some cases, with few rows or many columns, it’
         `It helps to think of the model as more than the clever part at the end. The average you subtract, the words you keep, the value you fill in: all of that was *learned* from data.
 
 So treat it as one package. Fit the package on the training rows, freeze it, and send everything else through unchanged.`,
-        parts(
+        labels(
           'row',
           'Fill gaps=Learns a typical value for each column.|Scale=Learns an average and a spread.|Model=Learns the weights.',
         ),
@@ -406,7 +386,7 @@ Neither one is *true*. You don’t know the real value. You’re picking a numbe
         `Before you fill anything, ask why the value isn’t there. If a sensor fails at random, the gaps mean nothing. But if people with high incomes tend to leave the income field blank, then the *blank itself* is a clue.
 
 A cheap way to keep that clue is an extra column that says *was missing: yes or no*. The model can then decide whether it matters.`,
-        cards(
+        tiles(
           'The scale’s battery died=Random. Fill it in and move on.|No blood test on file=The doctor saw no reason for one. The patient probably looked fine.|No “last login” date=This person has never logged in. That’s a fact and not a gap.',
         ),
       ),
@@ -432,7 +412,7 @@ So look at the most common value in every column before you begin. A suspicious 
         `This unit was about one idea in several costumes. A test is only worth something if the model couldn’t have known the answers.
 
 It can find out in three ways. The same *rows* are on both sides. *Related* rows are on both sides. Or a *column* carries the answer. Check for all three, every time.`,
-        parts(
+        labels(
           'row',
           'Same rows=Testing on the training data. The model remembers.|Related rows=Same person, same machine, same afternoon.|Same knowledge=A column filled in too late, or an average taken over everything.',
         ),
@@ -453,7 +433,7 @@ Whatever is new on that day should be new in your test. It’s the only rule in 
         `Most leaks happen because things were done in the wrong order. Someone cleaned, scaled and picked columns first, using everything, and split at the end. By then it was too late.
 
 Split first. It feels strange to cut up data you haven’t even looked at, and it saves you from nearly every mistake in this unit.`,
-        walk(
+        story(
           'Split=Decide who or what must be new, and put the test away.|Look=Explore the training part as much as you like.|Prepare=Learn averages and fillers from training only.|Choose=Compare versions on the validation part.|Test=Open the envelope once.',
         ),
       ),
