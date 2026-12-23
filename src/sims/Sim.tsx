@@ -31,6 +31,13 @@ const views: { [K in SimName]?: View<K> } = {
   hash: lazy(() => import('./Algorithms').then((m) => ({ default: m.Hash }))),
   calls: lazy(() => import('./Algorithms').then((m) => ({ default: m.Calls }))),
   queens: lazy(() => import('./Algorithms').then((m) => ({ default: m.Queens }))),
+  sched: lazy(() => import('./System').then((m) => ({ default: m.Sched }))),
+  paging: lazy(() => import('./System').then((m) => ({ default: m.Paging }))),
+  threads: lazy(() => import('./System').then((m) => ({ default: m.ThreadsSim }))),
+  dine: lazy(() => import('./System').then((m) => ({ default: m.Dine }))),
+  heap: lazy(() => import('./System').then((m) => ({ default: m.HeapSim }))),
+  disk: lazy(() => import('./System').then((m) => ({ default: m.Disk }))),
+  translate: lazy(() => import('./System').then((m) => ({ default: m.Translate }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

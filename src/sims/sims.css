@@ -770,3 +770,82 @@
   font-weight: 700;
   cursor: pointer;
 }
+.sorts .sim-stage {
+  flex: 1 0 100%;
+}
+.sim select {
+  width: auto;
+}
+.sim-bad {
+  color: #c2321a;
+  font-weight: 780;
+}
+[data-theme='dark'] .sim-bad {
+  color: #ff9d8a;
+}
+.threads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em;
+}
+.threads section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 0.6em;
+  min-width: 0;
+  padding: 0.6em 0.7em 0.8em;
+  border-radius: 0.8em;
+}
+.threads h4,
+.threads ol {
+  margin: 0;
+  padding: 0;
+}
+.threads li {
+  list-style: none;
+  padding: 0.25em 0.5em;
+  border: 2px solid transparent;
+  border-radius: 0.4em;
+}
+.threads li code {
+  font-size: 0.86em;
+  white-space: pre-wrap;
+  background: none;
+  padding: 0;
+}
+.threads li.here {
+  background: var(--bg);
+  border-color: var(--ink);
+}
+.threads li.past {
+  opacity: 0.5;
+}
+.threads-box {
+  font-size: 0.86em;
+}
+.threads-mem {
+  background: color-mix(in srgb, #7fe5b4 40%, var(--bg));
+  border-color: var(--ink);
+}
+.threads-path {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em;
+  min-height: 1.9em;
+}
+.threads-path i {
+  min-width: 1.8em;
+  padding: 0.15em 0.3em;
+  border-radius: 0.35em;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+}
+.heap-hole {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
