@@ -608,6 +608,10 @@ progress::-moz-progress-bar {
   display: grid;
   place-content: center;
 }
+/* Anything that gets the focus stops above the fixed bar. */
+html:has(.checkbar) {
+  scroll-padding-bottom: calc(clamp(75px, 10.7vh, 112px) + 14px);
+}
 .checkbar {
   position: fixed;
   bottom: 0;

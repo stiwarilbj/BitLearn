@@ -1,4 +1,5 @@
-import { answerFirst, launch, pages, read } from './solve.mjs'
+import { answerFirst, launch, pages, reach, read } from './solve.mjs'
+import { samples } from '../src/run/samples.ts'
 import { lessons } from '../src/course.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
@@ -137,20 +138,17 @@ try {
   await button('Undo').click()
   await page.getByText(/After 0 updates/).waitFor()
   await go('labs/7')
-  for (const [name, pattern] of [
-    ['Linear regression', /Week 4 → 24/],
-    ['Squared loss', /Mean loss 14.66/],
-    ['Precision and recall', /Precision 0.75/],
-  ]) {
-    await button(name).click()
-    await button('Run Python').click()
-    await find('pre').filter({ hasText: pattern }).waitFor()
+  for (const [title, r] of samples) {
+    if (!r.want) continue
+    await page.locator('.run-picks button').filter({ hasText: title }).click()
+    await reach(page.locator('.run-play'))
   }
+  await page.locator('.run-picks button').first().click()
   await page.getByLabel('Python code').fill('print(5 ** 2)')
-  await button('Run Python').click()
-  await find('pre').filter({ hasText: '25' }).waitFor()
+  await button('Run').click()
+  await page.locator('.run-out').filter({ hasText: /^25$/ }).waitFor()
   console.log(
-    'PASS 88 completions, search, practice, theme, rewind, neural training and all Python samples offline',
+    'PASS 88 completions, search, practice, theme, rewind, neural training and all playground samples offline',
   )
   await go('map')
   await page.getByRole('combobox').selectOption('3')

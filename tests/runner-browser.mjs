@@ -1,0 +1,154 @@
+// The code editor in a real browser: typing, stopping, errors, web pages, and what a program can't reach.
+import assert from 'node:assert/strict'
+import { launch, reach } from './solve.mjs'
+import { samples } from '../src/run/samples.ts'
+
+const base = process.env.BASE_URL || 'http://127.0.0.1:4173/'
+const browser = await launch()
+const errors = []
+async function open(options = {}, dark = false) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options })
+  const page = await context.newPage()
+  page.setDefaultTimeout(15000)
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (e) => e.type() === 'error' && errors.push(e.text()))
+  // This also runs inside the framed web page, which has no storage.
+  await page.addInitScript(
+    (d) => top === self && localStorage.setItem('bitlearn.theme', d),
+    dark ? 'dark' : 'light',
+  )
+  await page.goto(base + '#labs/7')
+  await page.locator('.run-picks').waitFor()
+  const pick = (lang) =>
+    page
+      .locator('.run-picks button')
+      .nth(samples.findIndex((s) => s[1].lang === lang))
+      .click()
+  const box = page.locator('.run-editor textarea')
+  const run = async (code) => {
+    if (code !== undefined) await box.fill(code)
+    await page.locator('.run-go').click()
+    await page.locator('.run[data-state=done]').waitFor()
+    return page.locator('.run-screen').innerText()
+  }
+  return { page, pick, box, run, end: () => context.close() }
+}
+const jobs = {
+  async 'typing, keys and the change marks'() {
+    const { page, box, end } = await open()
+    await box.fill('')
+    await box.click()
+    await page.keyboard.type('for i in range(3):\nprint(i)')
+    assert.equal(await box.inputValue(), 'for i in range(3):\n    print(i)', 'indents after a colon')
+    await page.keyboard.press('Control+Enter')
+    await page.locator('.run[data-state=done]').waitFor()
+    assert.equal(await page.locator('.run-screen').innerText(), '0\n1\n2')
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await box.inputValue(), 'for i in range(3):\nprint(i)')
+    await page.getByText('You changed the code.').waitFor()
+    await page.keyboard.press('Escape')
+    assert(await page.locator('.run-go').evaluate((e) => e === document.activeElement), 'Escape leaves')
+    await page.getByRole('button', { name: 'Reset' }).click()
+    assert.equal(await box.inputValue(), samples[0][1].code)
+    await end()
+  },
+  async 'the output follows the code'() {
+    const { pick, run, end } = await open()
+    const checks = {
+      python: ['print(sum([1, 2, 3]) * 7)', '42'],
+      js: ['console.log([3, 1, 2].sort().join("-"))', '1-2-3'],
+      c: ['#include <stdio.h>\nint main() {\n  printf("%d", 6 * 7);\n  return 0;\n}', '42'],
+      shell: ['echo one two three | wc -w', /3$/],
+      sql: ['SELECT 40 + 2 AS answer;', /42/],
+    }
+    for (const [lang, [code, want]] of Object.entries(checks)) {
+      await pick(lang)
+      const got = (await run(code)).trim()
+      assert(want instanceof RegExp ? want.test(got) : got === want, lang + ' printed ' + got)
+      const next = (
+        await run(code.replace(/42|40|three|2, 3|3, 1, 2|7/, (x) => (x === 'three' ? '' : '9')))
+      ).trim()
+      assert.notEqual(next, got, lang + ' prints the same after a change')
+    }
+    await end()
+  },
+  async 'endless loops can be stopped, and errors name their line'() {
+    const { page, pick, box, run, end } = await open()
+    for (const [lang, loop] of [
+      ['python', 'while True:\n    pass'],
+      ['js', 'while (true) {}'],
+      ['c', 'int main() {\n  while (1) {}\n}'],
+    ]) {
+      await pick(lang)
+      await box.fill(loop)
+      await page.locator('.run-go').click()
+      await page.waitForTimeout(300)
+      await page.getByRole('button', { name: 'Stop' }).click()
+      await page.locator('.run[data-state=done]').waitFor()
+    }
+    await pick('python')
+    assert.match(await run('print(1)\nx = [1, 2\nprint(x)'), /Line [23]:/)
+    assert.match(await run('print(1)\nprint(nothing)'), /1\s+Line 2: NameError/)
+    assert.equal(await page.locator('.run-line.wrong').count(), 1)
+    assert.equal(await run('print("works again")'), 'works again')
+    await end()
+  },
+  async 'a program can’t reach saved progress or the page'() {
+    const { page, pick, run, end } = await open()
+    await page.evaluate(() => localStorage.setItem('bitlearn.ml.1', '{"v":1,"work":{},"stars":{}}'))
+    await pick('js')
+    assert.match(
+      await run('console.log(typeof localStorage, typeof document, typeof window)'),
+      /^undefined undefined/,
+    )
+    await pick('html')
+    await page
+      .locator('.run-editor textarea')
+      .fill(
+        '<p id="a">hi</p>\n<script>\ntry { localStorage.length; console.log("open") } catch { console.log("closed") }\ntry { parent.document.title; console.log("open") } catch { console.log("closed") }\n</script>',
+      )
+    await page.locator('.run-go').click()
+    await page.locator('.run-out').nth(1).waitFor()
+    assert.deepEqual(await page.locator('.run-out').allInnerTexts(), ['closed', 'closed'])
+    await page.frameLocator('.run iframe').locator('#a').filter({ hasText: 'hi' }).waitFor()
+    await end()
+  },
+  async 'all samples on a phone in the dark, without sideways scrolling'() {
+    const { page, end } = await open({ viewport: { width: 360, height: 780 }, hasTouch: true }, true)
+    for (const [i, [title, r]] of samples.entries()) {
+      await page.locator('.run-picks button').nth(i).click()
+      if (r.want)
+        await reach(page.locator('.run-play')).catch(async () =>
+          assert.fail(title + ': ' + (await page.locator('.run-screen').innerText())),
+        )
+      else {
+        // This page has a button of its own. The change makes every press count five times.
+        await page.getByRole('button', { name: 'Change it for me' }).click()
+        const inner = page.frameLocator('.run iframe')
+        await inner.getByRole('button').tap()
+        await inner.locator('#count').filter({ hasText: /^5$/ }).waitFor()
+      }
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      assert(wide <= 0, title + ' scrolls sideways by ' + wide)
+      const ink = await page.locator('.run-editor textarea').evaluate((e) => {
+        const [a, b] = [e, e.previousElementSibling].map((x) => getComputedStyle(x))
+        return [a.font === b.font, a.lineHeight === b.lineHeight, a.padding === b.padding]
+      })
+      assert.deepEqual(ink, [true, true, true], title + ': the colors don’t sit on the text')
+    }
+    await end()
+  },
+}
+const failed = []
+await Promise.all(
+  Object.entries(jobs).map(([name, job]) =>
+    job().then(
+      () => console.log('PASS', name),
+      (e) => failed.push(name + ': ' + e.message),
+    ),
+  ),
+)
+await browser.close()
+assert.deepEqual(failed, [])
+assert.deepEqual(errors, [])
+console.log('Code editor suite passed')

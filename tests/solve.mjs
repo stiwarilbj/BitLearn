@@ -40,6 +40,7 @@ export async function solve(page, d) {
   if (d.kind === 'build')
     for (const [i, on] of [...key].entries())
       if (on === '1') await board.locator('.play-pieces button').nth(i).click()
+  if (d.kind === 'run') await reach(page.locator('.play'))
   if (d.kind === 'rank') {
     const order = startRank(d)
     for (const i of digits(order.length))
@@ -73,11 +74,21 @@ export const pages = (l, part) => taught[l.id]?.[part] ?? []
 // Whether the first question still shows the diagram of its lesson.
 export const pictured = (l) => !opening(l) || !!opening(l).look
 
+// Run a program with the suggested change and wait until it prints what the task asks for.
+export async function reach(root) {
+  await root.getByRole('button', { name: 'Change it for me' }).evaluate((e) => e.click())
+  await root.locator('.run[data-won]').waitFor()
+}
 // Use the interactive part of a page once and make sure that it reacts. The goals of the
 // simulators are reached in sims-browser.mjs.
 const touch = async (page) => {
   await page.locator('.rd-touch .sim-wait').waitFor({ state: 'detached' })
   await page.locator('.rd-touch').locator('button, input').first().waitFor()
+  if (await page.locator('.rd-touch .run').count())
+    return reach(page.locator('.rd-touch')).then(
+      () => true,
+      () => false,
+    )
   return page.locator('.rd-touch').evaluate(async (box) => {
     const all = [...box.querySelectorAll('button:enabled')]
     const last = all.at(-1)

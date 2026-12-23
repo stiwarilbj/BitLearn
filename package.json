@@ -17,7 +17,8 @@
     "test:arch": "node --experimental-strip-types tests/arch-browser.mjs",
     "test:os": "node --experimental-strip-types tests/os-browser.mjs",
     "test:language": "node --experimental-strip-types tests/language-browser.mjs",
-    "test:sims": "node --experimental-strip-types tests/sims-browser.mjs"
+    "test:sims": "node --experimental-strip-types tests/sims-browser.mjs",
+    "test:runner": "node --experimental-strip-types tests/runner-browser.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
