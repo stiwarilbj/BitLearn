@@ -189,6 +189,21 @@ try {
   await page2.getByRole('button', { name: 'Close', exact: true }).click()
   await page2.getByRole('button', { name: 'Review course' }).waitFor()
   console.log('PASS map, authoring, fresh browser progress transfer')
+  // Lesson styles load later, so a list must look right without them.
+  const fresh = await browser.newPage()
+  await fresh.goto(url + '#labs')
+  await fresh.locator('.listitem svg').first().waitFor()
+  const wide = await fresh
+    .locator('.listitem')
+    .evaluateAll((all) =>
+      all
+        .filter((e) =>
+          [...e.querySelectorAll('svg, img')].some((x) => x.getBoundingClientRect().width > 70),
+        )
+        .map((e) => e.textContent),
+    )
+  assert.deepEqual(wide, [], 'icons are too large when Labs is the first page')
+  console.log('PASS Labs as the first page')
   assert.deepEqual(errors, [])
   console.log('PASS no console or page errors')
 } finally {

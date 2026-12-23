@@ -226,6 +226,7 @@ export function Maze({ set }: { set: Sims['maze'] }) {
         }}
       />
       <Stage
+        columns={wide}
         h={side * high}
         live
         label="A map of squares. Choose a square to build or remove something."
@@ -237,6 +238,7 @@ export function Maze({ set }: { set: Sims['maze'] }) {
           return (
             <Hit
               key={i}
+              cell={i}
               at={`translate(${x} ${y})`}
               label={`Row ${Math.floor(i / wide) + 1}, column ${(i % wide) + 1}: ${i === s ? 'start' : i === g ? 'goal' : c === '#' ? 'wall' : c === '~' ? 'mud' : 'free'}`}
               run={() => tap(i)}
@@ -912,12 +914,13 @@ export function Queens({ set }: { set: Sims['queens'] }) {
       <Goal
         now={{ queens: placed.length, clashes: pairs.length, tries: at, solved: +(solved && !at) }}
       />
-      <Stage h={n * s + 12} live label={`A board with ${n} by ${n} squares`}>
+      <Stage key={n} columns={n} h={n * s + 12} live label={`A board with ${n} by ${n} squares`}>
         {range(n * n).map((i) => {
           const [r, c] = [Math.floor(i / n), i % n]
           return (
             <Hit
               key={i}
+              cell={i}
               label={`Row ${r + 1}, column ${c + 1}${rows[r] === c ? ', queen' : ''}`}
               run={() => {
                 turn(false)

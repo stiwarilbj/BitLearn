@@ -215,7 +215,7 @@ export const tales: Record<string, Tale> = {
 }
 export const begin = (tale: string): Base => ({
   time: 0,
-  said: tales[tale].about,
+  said: 'You decide who goes first.',
   data: Object.fromEntries(Object.entries(tales[tale].start).map(([k, v]) => [k, [{ v, at: -1 }]])),
   tx: [0, 1].map(() => ({ pc: 0, start: -1, reg: {}, mine: {}, seen: [], state: 'open' })),
 })

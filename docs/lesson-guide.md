@@ -49,10 +49,21 @@ Explanations have something to touch, and questions have something to read.
 | `flip` | Compare before and after, with a picture each | `flip('Before=…', 'After=…', show, show)` |
 | `cards` | Turn over a myth, a symptom or a case | `cards('More threads are faster=…\|…')` |
 | `race` | Feel a difference in time or size | `race('Memory:100\|Disk:9000', 'ns', '…')` |
+| `sim` | Build, run or break the real thing | `sim('net', { data: 'circle', layers: [1] }, 'Get 98% right.', 'accuracy>=98')` |
 
 - Neighboring pages in a lesson never use the same part, and a unit uses at least five kinds.
 - At most 15% of the pages have text and nothing else. Give the others a picture: `lines`, `lanes`, `code`, `waffle`, `branch`, `ruler`, `strip`, `venn`, `cloud`, `board`, `table`, a figure from the course, or `own` for the lesson’s own diagram.
 - The example numbers have to be right at every setting. If they are made up, say so on the page.
+
+**Simulators come first.** If the idea can be run, use `sim` and not a card or a quiz. A reader who adds three neurons and sees the border bend has understood more than one who picked the right answer. There are 42 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+
+- Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
+- The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
+- Repair tasks work well: a program with a wrong line, a circuit without its last gate, a query that counts twice.
+- The task shouldn’t be done when the page opens, and the text around it has to stay true if the reader skips it.
+- Show only the controls the task needs. The others wait under “More to try”.
+- Record a solution in `tests/moves.mjs` under `'<lesson> <page title>'`. The steps are the labels a reader would press, for example `'More: Neurons*2 > Train'`.
+- If no simulator fits, build one from the parts in `src/sims/kit.tsx`. The model goes into a `.ts` file without any drawing, so that Node can test it.
 
 **On questions.** Each question has 15 to 48 words above it that say what to look at and why, without giving the answer away. After the answer comes the reason. When a sort, match, spot or rank needs it, add a short reason for each piece.
 
@@ -101,6 +112,7 @@ Things that trip up the builders:
 | Explanation pages | `src/<course>/pages/`, one file per unit, collected in `index.ts` |
 | Terms with a definition | `terms.ts` in the same folder |
 | Page layout, pictures and interactive parts | `src/read/` |
+| Simulators, their settings and the gallery | `src/sims/` |
 | Which course loads which pages | `src/read/library.ts` |
 | Question formats | `src/play/model.ts` and `src/play/Play.tsx` |
 | New openers for the other six courses | `src/play/<course>.ts`, by lesson ID. The text above a question comes from the lesson’s pages |
@@ -111,4 +123,4 @@ To add pages to a course, write them with `lesson()` from `src/read/model.ts`, e
 
 ## Before you publish
 
-Run `npm test` and `npm run build`, then the browser suite of the course you changed. `tests/pages.test.mjs` checks the page ratio, page lengths, defined terms, claims, answers, variety, and each interactive part at every setting. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
+Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `tests/pages.test.mjs` checks the page ratio, page lengths, defined terms, claims, answers, variety, and each interactive part at every setting. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.

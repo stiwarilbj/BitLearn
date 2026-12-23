@@ -202,9 +202,6 @@
 .sim > .sim-stage {
   margin: 0 auto;
 }
-.sim-stage.small {
-  max-width: 230px;
-}
 .sim-stage.tap {
   cursor: crosshair;
 }
@@ -908,6 +905,12 @@
 }
 .gates-table tr.here td {
   background: color-mix(in srgb, #ffcf4a 30%, var(--bg));
+}
+.gates-table td {
+  white-space: nowrap;
+}
+.sim-goal code {
+  white-space: nowrap;
 }
 .gates-table .fine {
   color: var(--accent);

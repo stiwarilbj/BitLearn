@@ -74,16 +74,36 @@ export const pages = (l, part) => taught[l.id]?.[part] ?? []
 // Whether the first question still shows the diagram of its lesson.
 export const pictured = (l) => !opening(l) || !!opening(l).look
 
-// Use the interactive part of a page once and make sure that it reacts.
-const touch = (page) =>
-  page.locator('.rd-touch').evaluate(async (box) => {
-    const before = box.innerHTML
+// Use the interactive part of a page once and make sure that it reacts. The goals of the
+// simulators are reached in sims-browser.mjs.
+const touch = async (page) => {
+  await page.locator('.rd-touch .sim-wait').waitFor({ state: 'detached' })
+  await page.locator('.rd-touch').locator('button, input').first().waitFor()
+  return page.locator('.rd-touch').evaluate(async (box) => {
     const all = [...box.querySelectorAll('button:enabled')]
-    const last = all[all.length - 1]
-    ;(last.getAttribute('aria-pressed') === 'true' ? all[0] : last).click()
-    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
-    return box.innerHTML !== before && !/undefined|NaN/.test(box.textContent)
+    const last = all.at(-1)
+    const slide = (e) => {
+      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+      set.call(e, e.value === e.max ? e.min : e.max)
+      e.dispatchEvent(new Event('input', { bubbles: true }))
+    }
+    const parts = box.querySelector('.sim')
+      ? [
+          ...box.querySelectorAll('[data-main]:enabled'),
+          ...box.querySelectorAll('[type=range]:enabled'),
+          ...all,
+        ]
+      : [last.getAttribute('aria-pressed') === 'true' ? all[0] : last]
+    for (const e of parts) {
+      const before = box.innerHTML
+      if (e.type === 'range') slide(e)
+      else e.click()
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+      if (box.innerHTML !== before) return !/undefined|NaN/.test(box.textContent)
+    }
+    return false
   })
+}
 // Read explanation pages, checking that each one appears in turn.
 export async function read(page, list) {
   for (const p of list) {
