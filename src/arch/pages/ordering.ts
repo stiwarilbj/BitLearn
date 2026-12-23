@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -150,9 +150,15 @@ A processor is in the same situation. It’s written something, and the value’
         `Usually, it’s only a moment. Values are passed on as fast as the cache can take them.
 
 So it’s nearly always over before anybody looks. *Nearly* always.`,
-        guess(
-          'How long does a value typically wait?',
-          'About a second=That’d be billions of cycles.|*A few to a few hundred cycles=Yes. It depends on whether the line is there, or whether another core has it.|Until the program ends=No. It’s emptied all the time, on its own.',
+        python(
+          `after = 10  # ticks on the list, try 100
+ghz = 4
+
+# Very short for you, very long for another core.
+print("invisible for", after / ghz, "ns")`,
+          'Clear the list after `100` ticks.',
+          'after = 10 ~> after = 100',
+          '25.0 ns',
         ),
       ),
     ],
@@ -269,9 +275,15 @@ They’re weaker than a full [[memory fence]], and cheaper. On Intel processors,
         `The writer does everything right: first the data, then the flag. But the reader forgets their part of the contract.
 
 It’s a handshake, and that takes two.`,
-        guess(
-          'What can happen without the acquire?',
-          'Nothing, the writer did it right=That’s only half of the contract.|*The reader may have read the data too early=Yes. The processor read ahead, before it looked at the flag, and got something old.|The flag is never seen=It is seen. But that isn’t enough.',
+        python(
+          `release = True
+acquire = False  # try True
+
+# One half keeps the order while writing, the other while reading.
+print("safe" if release and acquire else "it may still go wrong")`,
+          'Give the reader its half: set `acquire` to `True`.',
+          'acquire = False ~> acquire = True',
+          'safe',
         ),
       ),
       page(
@@ -319,9 +331,15 @@ That’s a [[race condition]]. No error message, no crash. There are just 10 dol
         `The core has to be sure that nobody gets in between. It already has everything it needs for this.
 
 It costs about 20 cycles, more if the line has to be fetched first. That’s a lot for an addition, but cheap compared with a lock.`,
-        guess(
-          'How can it be done?',
-          'All other cores are stopped=That would be far too expensive.|*It holds on to the line until it’s done=Yes. It gets it as *modified*, does all three steps, and only then answers the others.|It’s repeated until it’s right=Some chips really do it like that, but this is the more common way.',
+        python(
+          `holds = True  # does the core keep the line? try False
+
+# As long as it holds on, the other one has to wait.
+result = 5 + (2 if holds else 1)
+print("result:", result, "lost:", 7 - result)`,
+          'Let go of the line in between: set `holds` to `False`.',
+          'holds = True ~> holds = False',
+          'lost: 1',
         ),
       ),
       page(
@@ -418,9 +436,17 @@ Nothing was lost, and nobody was locked out. A only had to go around once more.`
         `What if somebody’s always faster?
 
 In practice, you wait a little longer after each failure. That gives the others a chance to finish, and it’s the same trick that Wi-Fi uses.`,
-        guess(
-          'Is that possible?',
-          'No, everyone gets their turn=There’s no line, so nobody’s guaranteed a turn.|*For one, yes. For all of them, no=Yes. If I fail, it’s because someone else succeeded. So there’s always progress, just not always for me.|Yes, everything can come to a standstill=That happens with locks, but not here.',
+        python(
+          `cores = 2  # try 3
+
+waiting, rounds = cores, 0
+while waiting:
+    rounds += 1
+    waiting -= 1  # in every round, exactly one gets through
+print("rounds:", rounds)`,
+          'Watch `3` of them.',
+          'cores = 2 ~> cores = 3',
+          'rounds: 3',
         ),
       ),
       page(

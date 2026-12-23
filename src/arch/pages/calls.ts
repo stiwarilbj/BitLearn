@@ -1,8 +1,8 @@
+import { python, c } from '../../run/model.ts'
 import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lengths,
@@ -33,9 +33,16 @@ A processor that calls a function does the same. It jumps to another place, but 
         `A function like *print* is called from hundreds of places. If it ended with a fixed jump, it could go back to only one of them.
 
 So the way back has to be handed over with each call. A function doesn’t know who’s calling. It only gets a note.`,
-        guess(
-          'How does the function know where to go back to?',
-          'It’s written in the function=Then it could have only one caller.|*The caller passes the address on=Yes. Each call brings its own note.|It searches for the call=There may be hundreds, and all of them look alike.',
+        python(
+          `note = False  # try True
+callers = [84, 124]  # two places that call the same function
+
+here = callers[1]
+# A normal jump always goes to the same address.
+print("back to", here if note else callers[0], "expected", here)`,
+          'Write it down: set `note` to `True`.',
+          'note = False ~> note = True',
+          'back to 124',
         ),
       ),
     ],
@@ -192,9 +199,20 @@ RET`,
         `What if a function calls itself and never stops? Each call takes another frame, and the pile gets longer and longer.
 
 A certain website for programmers is named after this error. You’ve probably been there.`,
-        guess(
-          'What happens in the end?',
-          'It runs forever=It would need infinitely much space for that.|*The space for the stack runs out=Yes. It’s called a *stack overflow*, and the program is stopped.|The oldest frames are deleted=Then nobody would find the way back.',
+        python(
+          `def down(n):
+    if n == -1:  # it skips this one, try n == 0
+        return "done"
+    # Two steps at a time, starting from 10
+    return down(n - 2)
+
+try:
+    print(down(10))
+except RuntimeError:
+    print("the space for the desks ran out")`,
+          'Give it an end: use `n == 0`.',
+          'if n == -1: ~> if n == 0:',
+          'done',
         ),
       ),
       page(
@@ -306,9 +324,23 @@ On some processors, it simply takes longer. On others, the program is stopped.`,
         `A record has one letter, with 1 byte, and one number, with 4 bytes. How large is it?
 
 You can’t see these holes in your program. The compiler puts them in without telling you.`,
-        guess(
-          'What do you think?',
-          '5 bytes=It could be. But then the number would start at 1 and be in the wrong place.|*8 bytes=Yes. After the letter, there are 3 empty bytes, so that the number starts at 4.|4 bytes=That’s only enough for the number.',
+        c(
+          `#include <stdio.h>
+
+struct pair {
+  char a; // one byte, try int
+  int b;  // wants to start at a multiple of four
+};
+
+int main() {
+  int needed = sizeof(((struct pair *)0)->a) + sizeof(int);
+  int size = sizeof(struct pair);
+  printf("size: %d, unused: %d\\n", size, size - needed);
+  return 0;
+}`,
+          'Make the first one larger: use `int a`.',
+          'char a; ~> int a;',
+          'size: 8, unused: 0',
         ),
       ),
       page(
@@ -410,9 +442,20 @@ The first and the third come from the program itself. The second one comes from 
         `Imagine an instruction that changes two registers, and in the middle, there’s an interruption. One is new, the other is old.
 
 The rule for it is simple: an instruction is either done completely, or it hasn’t happened.`,
-        guess(
-          'What happens if it’s repeated?',
-          'It’s fine, it does the same thing again=If it adds something, it’d be added twice.|*The result may be wrong=Yes. So everything it has started must be undone first.|The processor notices=It can’t tell from the values.',
+        python(
+          `undo = False  # try True
+pointer = 0
+
+pointer += 1  # first half: move on
+# ... then the page is missing, and the instruction starts over
+if undo:
+    pointer -= 1
+pointer += 1
+print("pointer:", pointer, "as it should be" if pointer == 1
+      else "- moved twice!")`,
+          'Undo the first half: set `undo` to `True`.',
+          'undo = False ~> undo = True',
+          '1 as it should',
         ),
       ),
       page(
@@ -464,9 +507,14 @@ And since the stack can hold as many as you like, it works with a hundred calls 
         `A function that doesn’t call anybody else is called a *leaf*, like the outermost end of a tree.
 
 Many calls end in a leaf. That’s why the link register is worth it, although it can hold only one address.`,
-        guess(
-          'Does a leaf have to save its return address?',
-          'Yes, every function must=Only if someone could overwrite it.|*No=Right. It doesn’t call anyone, so its note stays untouched. That saves two trips to memory.|Only if it’s long=Its length doesn’t matter.',
+        python(
+          `calls = {"A": ["B"], "B": []}  # try ["C"] for B
+
+# Whoever calls nobody keeps the note in the register.
+print("have to save:", [f for f in calls if calls[f]])`,
+          'Let B call someone, too: `"B": ["C"]`.',
+          '"B": [] ~> "B": ["C"]',
+          "['A', 'B']",
         ),
       ),
       page(

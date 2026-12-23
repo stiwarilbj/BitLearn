@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lengths,
   lesson,
@@ -182,9 +182,17 @@ You don’t need to know the carry for this. All 64 columns can find out at the 
         `Four columns together can be seen as one large column. It passes a carry on if *all four* do.
 
 That’s how the [[carry lookahead]] works: groups of 4, then groups of 16, then of 64. As in a company, not everyone has to talk to everyone.`,
-        guess(
-          'Columns, from left: pass, pass, make, pass. Does a carry come out?',
-          'Only if one comes in on the right=The third column makes one of its own.|*Yes, always=Right. The third one makes it, and the two to its left pass it on.|No, never=There’s nothing that would stop it.',
+        python(
+          `columns = "PPGP"  # from the left, G makes and P passes, try "PKGP"
+
+carry = False
+for what in reversed(columns):
+    # K swallows whatever arrives from the right.
+    carry = what == "G" or (what == "P" and carry)
+print("comes out:", "yes" if carry else "no", "for", columns)`,
+          'Swallow it on the way: use `"PKGP"`.',
+          'columns = "PPGP" ~> columns = "PKGP"',
+          'comes out: no',
         ),
       ),
       page(
@@ -282,9 +290,17 @@ The adder doesn’t know what you mean. It just adds. So it reports both: *carry
         `You can’t see it in the result alone. But the signs give it away.
 
 So the circuit has to look at only three bits: the first one of A, of B and of the result.`,
-        guess(
-          'Two positive numbers are added. When do you know that something went wrong?',
-          'If the result is odd=That says nothing about its size.|*If the result is negative=Yes. Two positives can’t make a negative. So it must have jumped.|If a carry falls out=That happens with correct results as well, such as −1 + 2.',
+        python(
+          `a = 6
+b = 4  # try -3
+
+result = (a + b + 8) % 16 - 8  # what's left in four bits
+# Two of the same sign can't end up with the other one.
+strange = (a >= 0) == (b >= 0) and (result >= 0) != (a >= 0)
+print(a, "+", b, "=", result, "- wrong!" if strange else "- fine")`,
+          'Add a negative one: `b = -3`.',
+          'b = 4 ~> b = -3',
+          'fine',
         ),
       ),
       page(

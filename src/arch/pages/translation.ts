@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -47,9 +47,15 @@ In hex, that’s as easy as it gets: the last three digits stay, and everything 
         `Only the front part is translated. Can that be right?
 
 It’s the same with a book that’s been moved to another shelf. The page numbers in it don’t change.`,
-        guess(
-          'Why is the offset not translated?',
-          'It’s been forgotten=No, it’s on purpose.|*A page moves as a whole=Yes. The 100th byte in the page is still the 100th byte in the frame.|It’s too small=It has 12 bits. That isn’t the reason.',
+        python(
+          `frame = 9  # try 3
+page_size = 16
+
+# The bytes of a page move together, like pages in a book.
+print([frame * page_size + n for n in range(3)])`,
+          'Move the page to frame `3`.',
+          'frame = 9 ~> frame = 3',
+          '[48, 49, 50]',
         ),
       ),
       page(
@@ -143,9 +149,15 @@ A [[page table]] is built the same way. One list for all the pages of a program 
         `A program can use 48-bit addresses. With pages of 4 kilobytes, that’s 68 billion pages.
 
 Most programs use only a tiny part of it. With a tree, a few kilobytes are enough.`,
-        guess(
-          '8 bytes for each page. How large would one single list be?',
-          'About 5 megabytes=It’s a hundred thousand times more.|*Half a terabyte=Yes. For each program! That’s many times more than the whole memory.|About 5 gigabytes=It’s still a hundred times more.',
+        python(
+          `bits = 48  # try 32
+
+rows = 2 ** (bits - 12)  # one row for every page
+size = rows * 8 / 1024 ** 3
+print(round(size, 3), "GB for each program")`,
+          'Use `32` bits, like in the past.',
+          'bits = 48 ~> bits = 32',
+          '0.008 GB',
         ),
       ),
     ],
@@ -244,9 +256,16 @@ That’s how a processor talks to devices. Certain addresses don’t lead to mem
         `You could have special instructions for every device. Why take this detour?
 
 So the processor doesn’t have to know what a mouse is. It just writes a number to an address, and someone out there understands it.`,
-        guess(
-          'What’s the advantage?',
-          'It’s faster=On the contrary, it’s rather slow.|*LOAD and STORE are enough=Yes. For every device that will ever be invented, no new instructions are needed.|It saves memory=It even uses up a few addresses.',
+        python(
+          `devices = {200: "lamp"}  # add 301: "fan"
+
+for address, name in devices.items():
+    print("STORE to", address, "controls the", name)
+# LOAD and STORE are enough for all of them.
+print("new instructions:", 0)`,
+          'Add another device: `301: "fan"`.',
+          'devices = {200: "lamp"} ~> devices = {200: "lamp", 301: "fan"}',
+          'controls the fan',
         ),
       ),
     ],
@@ -435,9 +454,16 @@ The whole way takes about ten microseconds. On a server, it happens a million ti
         `The card has set its mark. The data should be there. Why should you be careful anyway?
 
 You’ll meet this again very soon, between two cores. It’s the same puzzle: *done* and *visible* aren’t the same thing.`,
-        guess(
-          'What could be seen?',
-          'Nothing at all=Something is always there.|*What was in the buffer before=Yes. Either it’s still in the cache, or the mark overtook the data on the way.|The next packet=It gets a buffer of its own.',
+        python(
+          `wait = False  # look at "ready" first? try True
+buffer = ["yesterday's packet", "the new one"]
+ready = 1 if wait else 0
+
+# What was there before is still there until it's overwritten.
+print("you see:", buffer[ready])`,
+          'Wait for it: set `wait` to `True`.',
+          'wait = False ~> wait = True',
+          'the new one',
         ),
       ),
       page(

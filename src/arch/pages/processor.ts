@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   choose,
@@ -5,7 +6,6 @@ import {
   dial,
   flip,
   formula,
-  guess,
   labels,
   lanes,
   lesson,
@@ -69,9 +69,15 @@ It’s never *thinking*. It’s only very, very fast at doing very simple things
         `In principle, you could now build a processor. It would be slow, but it’d work.
 
 Everything that follows in this course answers a single question: how can this circle go faster, without anyone noticing that something has changed?`,
-        guess(
-          'Where does this machine spend most of its time?',
-          'Calculating=An addition is one of the quickest things it does.|*Waiting for memory=Yes. In every round, at least once, and often twice.|Decoding=That’s only a handful of gates.',
+        python(
+          `memory = 80  # ns for each trip, try 4
+compute = 2  # ns for the work itself
+
+# A lot of a chip is there just to make this smaller.
+print("waiting:", round(100 * memory / (memory + compute)), "%")`,
+          'Use a faster memory: `memory = 4`.',
+          'memory = 80 ~> memory = 4',
+          'waiting: 67 %',
         ),
       ),
     ],
@@ -113,9 +119,18 @@ Such a table with a handful of rows can always be turned into gates. That’s ho
         `During a LOAD, the adder is still connected. It adds the old accumulator and whatever comes from memory, and a sum comes out that nobody has asked for.
 
 In hardware, it’s often easier to let everything calculate and pick the right result at the end.`,
-        guess(
-          'Is that a problem?',
-          'Yes, it might get stored=Only if its switch is on.|*No, nobody picks it up=Yes. As long as it isn’t written anywhere, a wrong number does no harm.|Yes, it takes longer=It’s calculated at the same time, on the side.',
+        python(
+          `register, other = 12, 7
+take = 0  # the signal for the register, try 1
+
+result = register + other  # it always calculates something
+if take:
+    register = result
+# Without the signal, the result just disappears.
+print("adder:", result, " register:", register)`,
+          'Let the register take it: `take = 1`.',
+          'take = 0 ~> take = 1',
+          'register: 19',
         ),
       ),
       page(
@@ -209,9 +224,18 @@ The [[accumulator]] is this display. Each ADD takes what’s there, adds somethi
         `The output of the adder leads back to the register, and the register leads into the adder. Isn’t that an endless loop?
 
 It’s the clock that saves us. Between two ticks, the sum can only get as far as the door of the register.`,
-        guess(
-          'What would happen without a clock?',
-          'The same thing=Then nobody would need a register.|*It would keep adding forever=Yes. The new sum would go right back in and be added again.|Nothing would come out=Oh yes, a lot would. Far too much.',
+        python(
+          `clock = True  # try False
+total = 0
+
+# Without a clock, the new total runs right back into the adder.
+rounds = 1 if clock else 100
+for _ in range(rounds):
+    total += 7
+print("total:", total, "after one instruction")`,
+          'Take away the clock: set `clock` to `False`.',
+          'clock = True ~> clock = False',
+          'total: 700',
         ),
       ),
     ],
@@ -279,9 +303,17 @@ Two multiplexers, one adder, two registers. You could draw it on the back of an 
         `You want a new command: SUBTRACT. What do you have to build?
 
 That’s how instruction sets grow. A new command is often just a new combination of old switches.`,
-        guess(
-          'What’s needed for it?',
-          'A second machine next to the first=Almost everything can be reused.|*An XOR before the adder and one more signal=Yes. You know the trick from the ALU: flip the bits and add one.|Nothing, it’s the same as ADD=The adder has to be told that it should subtract.',
+        python(
+          `a, b = 9, 4
+minus = 0  # a single extra signal, try 1
+
+# XOR flips all the bits of b, and the signal adds the 1.
+other = b ^ (15 * minus)
+result = (a + other + minus) % 16
+print(a, "-" if minus else "+", b, "=", result)`,
+          'Subtract: set `minus` to `1`.',
+          'minus = 0 ~> minus = 1',
+          '9 - 4 = 5',
         ),
       ),
       page(
@@ -328,9 +360,18 @@ So a STORE is a serious matter. It’s the only one of our four commands that le
         `Reading works without an edge. You give an address, and a moment later, the value is there.
 
 In this respect, memory is like a book: a thousand people can read a page at the same time, but only one may write on it.`,
-        guess(
-          'Why does reading need no permission?',
-          'It’s faster than writing=That’s often true, but it’s not the reason.|*It doesn’t change anything=Yes. If you read a cell by mistake, it’s still the same afterward.|It’s less important=It happens far more often than writing.',
+        python(
+          `memory = {4: "a letter"}
+write = False  # try True
+
+on_the_wires = "garbage"  # there's always something there
+if write:
+    memory[4] = on_the_wires
+print("memory:", memory[4],
+      "" if memory[4] == "a letter" else "- the letter is gone")`,
+          'Write by accident: `write = True`.',
+          'write = False ~> write = True',
+          'is gone',
         ),
       ),
       page(
@@ -383,9 +424,16 @@ At first glance, that’s a loss. But not every instruction needs all the steps.
         `A single cycle with 9 ns would be faster than three with 5. Still, all fast processors work with short steps.
 
 This idea is so good that it gets a unit of its own: the *pipeline*. Until then, just remember that short steps are the condition for it.`,
-        guess(
-          'What’s the advantage?',
-          'It saves power=Hardly. More registers are needed.|*While one step is running, the others are free=Yes. The fetching part could already get the next instruction.|It’s easier to build=On the contrary.',
+        python(
+          `overlap = False  # try True
+instructions, steps, tick = 100, 3, 4
+
+# While one is being decoded, the next is already being fetched.
+ticks = steps + instructions - 1 if overlap else instructions * steps
+print("done after", ticks * tick, "ns")`,
+          'Overlap them: set `overlap` to `True`.',
+          'overlap = False ~> overlap = True',
+          '408',
         ),
       ),
       page(

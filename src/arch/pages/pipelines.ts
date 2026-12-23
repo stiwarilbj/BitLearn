@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
   flip,
-  guess,
   labels,
   lesson,
   lines,
@@ -119,9 +119,15 @@ OR R3, R0, 3`,
         `In a perfect world, the hose is always full. In reality, there are gaps again and again: something isn’t there yet, or somebody guessed wrong.
 
 So the rest of this unit and the next one are only about this: keeping the pipeline full.`,
-        guess(
-          'A gap of 3 cycles occurs at every tenth instruction. How much slower does it get?',
-          'Hardly at all, it’s rare=Ten instructions take 13 cycles instead of 10. That adds up.|*About 30%=Yes. 13 cycles instead of 10.|Three times as slow=Only one in ten is affected.',
+        python(
+          `gap = 3  # ticks lost each time, try 1
+every = 10  # instructions between two gaps
+
+# One tick for each instruction, plus the empty ones
+print(round(100 * gap / every), "% slower")`,
+          'Shorten the gap: `gap = 1`.',
+          'gap = 3 ~> gap = 1',
+          '10 % slower',
         ),
       ),
       page(
@@ -212,9 +218,16 @@ In a [[pipeline]], that’s called a [[hazard]], more precisely a *structural* o
         `Look at the highlighted cycle in the picture. The LOAD is in M and wants to read its data. The fourth instruction is in F and wants to be fetched. Both go to memory.
 
 If the fourth one waits for a cycle, all the ones behind it wait as well. It’s the same as in a line at the checkout.`,
-        guess(
-          'Who should go first?',
-          'The fourth, it’s newer=Then the LOAD would block everything between them.|*The LOAD=Yes. It’s further along. If it stops, everything behind it stops, too.|Both, at the same time=With a single door, that’s not possible.',
+        python(
+          `first = "load"  # who goes through the door first? try "fetch"
+line = ["add 4", "add 3", "add 2", "load"]  # the front is on the right
+
+# If the one at the front waits, the whole line waits with it.
+waits = "load" if first == "fetch" else "add 4"
+print("stuck behind it:", len(line[:line.index(waits)]))`,
+          'Let the load wait: `first = "fetch"`.',
+          'first = "load" ~> first = "fetch"',
+          'stuck behind it: 3',
         ),
       ),
     ],
@@ -379,9 +392,14 @@ An addition has its result after E. A LOAD has it only after M, because it has t
         `Let’s see why there’s no way around it.
 
 That’s called a *load-use hazard*. The gap is always one cycle here. On a deeper pipeline, it’s four or five.`,
-        guess(
-          'Why not send the value one cycle earlier?',
-          'The wire is too long=The distance isn’t the problem.|*It doesn’t exist yet=Yes. You can’t hand over what you don’t have.|Nobody’s thought of it=People have thought about it for fifty years.',
+        python(
+          `between = 0  # other instructions after the load, try 1
+
+# The gap is there anyway. It might as well be useful.
+print("lost:", max(0, 1 - between))`,
+          'Put something else in between: `between = 1`.',
+          'between = 0 ~> between = 1',
+          'lost: 0',
         ),
       ),
     ],

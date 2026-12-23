@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   dial,
   formula,
-  guess,
   labels,
   lanes,
   lesson,
@@ -111,9 +111,17 @@ If a line holds eight numbers, only the first one has to wait. The other seven a
         `If neighbors are so useful, why not fetch a whole kilobyte?
 
 64 bytes have been the usual size for more than twenty years. It’s the compromise that everyone has settled on.`,
-        guess(
-          'What’s wrong with very long lines?',
-          'Nothing, more is better=It takes longer to fetch them, and each one takes up room.|*The cache fills up with things nobody needs=Yes. If you’re only looking for one number, 1,023 bytes are wasted.|Memory can’t do that=It could. It’d even be quite efficient.',
+        python(
+          `block = 4  # numbers in each block, try 32
+used_from_each = 2  # your program jumps around
+
+places = 64 // block
+# Fewer blocks fit, and most of each one is never needed.
+print("blocks:", places, " unused:",
+      round(100 * (block - used_from_each) / block), "%")`,
+          'Take blocks of `32`.',
+          'block = 4 ~> block = 32',
+          'unused: 94 %',
         ),
       ),
       page(
@@ -175,9 +183,16 @@ With powers of two, nobody has to divide. The last four bits are the remainder, 
         `A line has 64 bytes, not 60. A page has 4,096, not 4,000.
 
 That’s why you keep running into the same numbers in computing. Nobody chose them because they’re pretty.`,
-        guess(
-          'What would be the problem with 60?',
-          'It doesn’t look nice=It’d be perfectly fine for people.|*You’d have to divide for real=Yes. A division takes many cycles. Cutting off bits takes none.|Memory comes only in powers of two=That’s mostly a consequence of it, not the reason.',
+        python(
+          `size = 60  # try 64
+
+# A power of two has a single 1 in it.
+single = bin(size).count("1") == 1
+print(bin(size), "- just cut the bits" if single
+      else "- you'd have to divide for real")`,
+          'Use blocks of `64` bytes.',
+          'size = 60 ~> size = 64',
+          'just cut the bits',
         ),
       ),
       page(
@@ -212,9 +227,15 @@ You find every letter at once, without searching. But two people can end up with
         `Why this strict rule? You could just put each block wherever there’s space.
 
 Searching a million places would take longer than going to memory. The rule is crude, but it’s instant.`,
-        guess(
-          'What’s the problem with “wherever there’s space”?',
-          'It wastes room=On the contrary. It’d use the room perfectly.|*You’d have to look everywhere=Yes. For each access, every label would have to be compared.|It can’t be built=It can, for a few dozen places. For thousands, it’s too large and too hot.',
+        python(
+          `fixed = True  # try False
+places = 512
+
+# One look, or a look at every single place
+print("looks:", 1 if fixed else places)`,
+          'Allow any place: set `fixed` to `False`.',
+          'fixed = True ~> fixed = False',
+          'looks: 512',
         ),
       ),
     ],
@@ -282,9 +303,15 @@ All of it takes about a nanosecond. The data is even read at the same time as th
         `When you switch a computer on, there’s nothing sensible in the cache, just random bits. Or another program was here a moment ago.
 
 It’s a single bit for 512 bits of data. Without it, you couldn’t trust anything in there.`,
-        guess(
-          'How does the cache know what it can trust?',
-          'It’s filled with zeros first=A zero would also be a possible value.|*Each line has a bit for “valid”=Yes. At the start, it’s off everywhere. The bit is turned on with the first real data.|It checks with memory=Then it wouldn’t need to be a cache.',
+        python(
+          `valid = 0  # right after switching on, try 1
+label = 5  # some random leftover
+
+# Without this bit, garbage could look like a hit.
+print("hit" if valid and label == 5 else "miss, fetch it")`,
+          'Trust it: set `valid` to `1`.',
+          'valid = 0 ~> valid = 1',
+          'hit',
         ),
       ),
       page(
@@ -479,9 +506,16 @@ There are tools that count misses while a program is running. On Linux, it’s c
         `You now know everything it needs to do its job.
 
 One question is still open: if there are several places, and all of them are taken, who has to go?`,
-        guess(
-          'Which part of the address says whose data is in a line?',
-          'The offset=It says which byte within the line.|The set index=It says where to look.|*The tag=Yes. It’s compared with the label on the line.',
+        python(
+          `place = {"valid": 1, "label": 5, "data": 42}
+wanted = 5  # the front part of the address, try 9
+
+# The place comes from the middle, and the label from the front.
+print("mine:" if place["label"] == wanted else "somebody else's:",
+      place["data"])`,
+          'Ask for another label: `wanted = 9`.',
+          'wanted = 5 ~> wanted = 9',
+          "somebody else's",
         ),
       ),
     ],

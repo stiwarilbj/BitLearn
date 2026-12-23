@@ -17,7 +17,7 @@
 | DSA to Pass Interviews               | 262      | 45                    | 42%  | 31%   | 28%      | gone    |
 | Large Language Models                | 233      | 121                   | 43%  | 30%   | 27%      | gone    |
 | Operating Systems                    | 329      | 130                   | 43%  | 28%   | 30%      | gone    |
-| Computer Architecture                | 69       | 42                    | 41%  | 28%   | 30%      | next    |
+| Computer Architecture                | 330      | 180                   | 41%  | 28%   | 30%      | gone    |
 | CS Concepts for Technical Interviews | 66       | 28                    | 42%  | 28%   | 30%      | next    |
 | System Design Interviews             | 64       | 8                     | 43%  | 29%   | 29%      | next    |
 | AI Agents and Agentic Systems        | 32       | 32                    | 43%  | 29%   | 29%      | next    |

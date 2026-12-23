@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -6,7 +7,6 @@ import {
   dial,
   flip,
   gate,
-  guess,
   lesson,
   lines,
   links,
@@ -109,9 +109,16 @@ The output is the opposite of the input. So with two switches, you’ve built a 
         `You could save one of the switches and put a resistor in its place. Early chips did that. What was the price?
 
 In CMOS, one path is always blocked. Current flows only for a moment, when it’s switched.`,
-        guess(
-          'What’s the problem?',
-          'It gives wrong results=The results were right.|*Current flows all the time=Yes. In one of the two states, there’s a path all the way from top to bottom, and it heats the room.|It’s too large=A resistor takes up space, but heat was the greater evil.',
+        python(
+          `pair = False  # try True
+inputs = [1, 0, 1, 1, 0, 1, 0, 1, 1, 1]
+
+# With one switch and a resistor, current flows at every 1.
+flows = 0 if pair else sum(inputs)
+print("current flows:", flows * 100 // len(inputs), "% of the time")`,
+          'Use both switches: set `pair` to `True`.',
+          'pair = False ~> pair = True',
+          'current flows: 0 %',
         ),
       ),
       page(
@@ -252,9 +259,17 @@ It’s known as De Morgan’s law. You’ll need it in programming, whenever an 
         `Alarms are the classic case. One sensor is enough: window, door or smoke. In a processor, it’s the same.
 
 Many small signals become one large one.`,
-        guess(
-          'A number is stored in 8 bits. How do you find out that it’s not zero?',
-          'Compare it with every other number=That would be 255 comparisons.|*An OR over all the bits=Yes. If any one of them is on, the number isn’t zero.|An AND over all the bits=That tells you whether all of them are on.',
+        python(
+          `number = 0b00010000  # try 0b00000000
+
+any_bit = 0
+for place in range(8):
+    # One single 1 is enough to turn it on.
+    any_bit |= number >> place & 1
+print("zero:", "no" if any_bit else "yes")`,
+          'Set all the bits to zero: `0b00000000`.',
+          '0b00010000 ~> 0b00000000',
+          'zero: yes',
         ),
       ),
     ],
@@ -293,9 +308,17 @@ That’s why this gate shows up so often, although it needs more transistors tha
         `Take a letter in bits and a key that’s just as long. XOR the two, and you get gibberish. How do you get the letter back?
 
 Many real ciphers end with exactly this step. The hard part is finding a good key.`,
-        guess(
-          'What do you think?',
-          'With a different gate=You don’t need another one.|*XOR with the same key again=Yes. Whatever was flipped is flipped back.|It can’t be undone=With AND, that would be true. With XOR, nothing is lost.',
+        python(
+          `key = 42
+number = ord("i")
+
+for k in [key, key]:  # try [key]
+    # The second time, it cancels itself out.
+    number ^= k
+print("reads:", chr(number))`,
+          'Add the key only once: use `[key]`.',
+          '[key, key] ~> [key]',
+          'reads: C',
         ),
       ),
       page(
@@ -347,9 +370,19 @@ Two gates in this circuit do only that: they turn an input around. The third one
         `If one brick is enough, why are there others in modern chips?
 
 The computer that flew to the Moon was built from a single type of gate, a NOR with three inputs. Fewer types meant fewer things that could break.`,
-        guess(
-          'What’s the advantage of several kinds?',
-          'With only one, it doesn’t work=It would work.|*You need fewer transistors and less time=Yes. An XOR made of NANDs takes four gates, three of them one after another.|It looks nicer=Nobody will ever see it.',
+        python(
+          `only_nand = True  # try False
+
+# What a full adder needs, for one column
+gates = {"xor": 2, "and": 2, "or": 1}
+nands = {"xor": 4, "and": 2, "or": 3}
+
+total = sum(n * (nands[g] if only_nand else 1)
+            for g, n in gates.items())
+print("gates:", total)`,
+          'Use every kind of gate: set `only_nand` to `False`.',
+          'only_nand = True ~> only_nand = False',
+          'gates: 5',
         ),
       ),
       page(
@@ -449,9 +482,18 @@ Look at the smallest sums there are: 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 10. In binary
         `Cover up the *Sum* column and look at only the carry. Then do it the other way around.
 
 No new circuit is needed. The two gates were already there, and nobody had told them that they could add.`,
-        guess(
-          'Which gates are these?',
-          'Carry is OR, sum is AND=OR would be 1 in three rows.|*Carry is AND, sum is XOR=Yes. Both ones: carry. Exactly one: sum.|Both are XOR=The carry is 1 only if both are.',
+        python(
+          `column = [0, 0, 0, 1]  # try [0, 1, 1, 0]
+gates = {"and": lambda a, b: a & b, "or": lambda a, b: a | b,
+         "xor": lambda a, b: a ^ b}
+
+for name, gate in gates.items():
+    # Every gate has its own column of four results.
+    if [gate(a, b) for a in (0, 1) for b in (0, 1)] == column:
+        print("it's", name)`,
+          'Look at the second column: use `[0, 1, 1, 0]`.',
+          '[0, 0, 0, 1] ~> [0, 1, 1, 0]',
+          'xor',
         ),
       ),
     ],

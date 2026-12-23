@@ -1,9 +1,9 @@
+import { python, js, c } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   choose,
   compare,
   dial,
-  guess,
   labels,
   lesson,
   links,
@@ -57,9 +57,20 @@ Watch the last switch. For every odd number it's on, and for every even number i
         `You could build a computer with ten voltages, one for each digit. People have tried it. What went wrong?
 
 Two states are the most robust choice. Everything else in this course is built on top of it, layer by layer.`,
-        guess(
-          'What’s the problem with ten levels?',
-          'Nobody can count to ten in electricity=You can. It’s just not reliable.|*A little noise turns a 6 into a 7=Yes. With only *low* and *high*, there’s plenty of room in between.|It would be too slow=Speed isn’t the main reason.',
+        python(
+          `levels = 10  # try 2
+noise = 0.08  # volts that come on top
+
+step = 1.0 / (levels - 1)
+wrong = 0
+for digit in range(levels):
+    # The reader takes the nearest level.
+    read = round((digit * step + noise) / step)
+    wrong += read != digit
+print("read wrong:", wrong, "of", levels)`,
+          'Use only `2` levels.',
+          'levels = 10 ~> levels = 2',
+          'wrong: 0',
         ),
       ),
     ],
@@ -113,9 +124,21 @@ The numbers explode. This is good news: a few more bits, and you’ll never run 
         `More often, you know how many things there are and look for the number of bits. A year has 366 days at most. How many bits does a day need?
 
 Mathematicians call this the *logarithm to the base 2*. You can just call it: how many times do I have to double?`,
-        guess(
-          'What do you think?',
-          '8 bits=That’s 256 patterns. December would have no numbers.|*9 bits=Yes. 512 patterns are the first number that’s large enough.|366 bits=That would be one lantern per day. You only need the combinations.',
+        c(
+          `#include <stdio.h>
+
+int main() {
+  int things = 300; // try 366, then 513
+  int bits = 0;
+
+  // Double it until everything has a number.
+  for (int room = 1; room < things; room *= 2) bits++;
+  printf("%d bits for %d things\\n", bits, things);
+  return 0;
+}`,
+          'Store a full year of days: `366`.',
+          'int things = 300; ~> int things = 366;',
+          '9 bits for 366',
         ),
       ),
       page(
@@ -230,9 +253,16 @@ Notice the trick: capital and small letters differ by exactly 32. That’s a sin
         `You’ve probably received a message with strange characters in it, such as *CafÃ©*. What happened?
 
 Nothing was lost. If you read it with the right table, everything’s there again.`,
-        guess(
-          'What do you think?',
-          'Bits got lost on the way=Then more than one letter would be broken.|*Written with one table, read with another=Yes. The é takes two bytes, and somebody read them as two letters.|The sender mistyped=Nobody types Ã by accident.',
+        js(
+          `const table = 'latin1' // try 'utf-8'
+const bytes = new TextEncoder().encode('café')
+
+console.log(bytes.length, 'bytes for 4 letters')
+// The bytes are fine. Only the table is the wrong one.
+console.log('reads:', new TextDecoder(table).decode(bytes))`,
+          "Read it with the right table: `'utf-8'`.",
+          "const table = 'latin1' ~> const table = 'utf-8'",
+          'reads: café',
         ),
       ),
       page(
@@ -284,9 +314,16 @@ The names come from *Gulliver’s Travels*. There, two nations go to war over wh
         `A machine stores 0x0102, which is 258, the small part first. The other one reads the cells the other way around.
 
 There’s no error message. It’s just the wrong number, and that’s what makes it nasty.`,
-        guess(
-          'Which number does it see?',
-          '258, it’s the same bytes=The same bytes, but in the wrong roles.|*513=Yes. It reads 0x0201: 2 × 256 + 1.|An error=It’s a perfectly valid number. Nobody complains.',
+        js(
+          `const reads = false // is the big end first? try true
+const memory = new DataView(new ArrayBuffer(2))
+
+memory.setUint16(0, 258, false) // false: the big end first
+// The other machine starts at the other end.
+console.log('reads', memory.getUint16(0, !reads))`,
+          'Agree on one order: set `reads` to `true`.',
+          'const reads = false ~> const reads = true',
+          'reads 258',
         ),
       ),
       page(
@@ -338,9 +375,20 @@ It's like the mileage counter in an old car: after the highest number, it jumps.
         `The simple way would be to use the first bit as a sign: 0 for plus, 1 for minus. Early computers did that. Then 0000 is zero, and 1000 is *minus* zero.
 
 And there’s a second advantage, which you’ll see when we get to adding: the circuit doesn’t have to know about signs at all.`,
-        guess(
-          'What’s the trouble with two zeros?',
-          'They take up too much space=It’s only one pattern of many.|*Every comparison gets complicated=Yes. Is minus zero equal to zero? The circuit would need a special case each time.|Nothing, it’s fine=It worked, but nobody liked it.',
+        python(
+          `own_sign = True  # the first bit only says "minus", try False
+
+zeros = []
+for n in range(16):
+    bits = "".join(str(n >> i & 1) for i in (3, 2, 1, 0))
+    size = n & 7
+    value = size if own_sign else size - (n & 8)
+    if value == 0:
+        zeros.append(bits)
+print("zeros:", zeros)`,
+          'Use the other way: set `own_sign` to `False`.',
+          'own_sign = True ~> own_sign = False',
+          "zeros: ['0000']",
         ),
       ),
       page(
@@ -406,9 +454,15 @@ The processor can’t tell from the bits. That’s why there are two separate in
         `If a big number has to move into a small house, bits are cut off on the left. What can go wrong?
 
 In 1996, a European rocket exploded 40 seconds after its launch. A large number had been squeezed into 16 bits.`,
-        guess(
-          'You cut 0001 0011, which is 19, down to four bits. What’s left?',
-          '19=The largest part has just been cut off.|*3=Yes. The 16 is gone, and there’s no warning.|1=The right part is kept, not the left one.',
+        python(
+          `keep = 4  # try 5
+number = 0b00010011  # 19
+
+# What sticks out in front is simply gone.
+print("is left:", number % 2 ** keep)`,
+          'Keep more: cut it down to `5` bits.',
+          'keep = 4 ~> keep = 5',
+          'is left: 19',
         ),
       ),
     ],

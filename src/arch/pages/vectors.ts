@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   lesson,
   links,
   page,
@@ -223,9 +223,14 @@ It’s called [[divergence]]. Nothing breaks, it only takes longer.`,
         `Not every *if* is bad.
 
 So it isn’t about *whether* there’s a branch, but about whether the *neighbors* agree. In a picture, they usually do.`,
-        guess(
-          'When does an if cost nothing at all?',
-          'If it’s short=Then it’s cheap, but not free.|*If all 32 in the group go the same way=Yes. The other side is simply skipped.|If exactly half go each way=That’s the worst case.',
+        python(
+          `answers = [1] * 31 + [0]  # try [1] * 32
+
+# A single one is enough to make everyone walk both ways.
+print("ways:", len(set(answers)), "for", len(answers), "threads")`,
+          'Let all of them say yes: `[1] * 32`.',
+          '[1] * 31 + [0] ~> [1] * 32',
+          'ways: 1',
         ),
       ),
       page(
@@ -390,9 +395,15 @@ In a modern language model, that’s many billions of such steps for *each word*
         `In an [[accelerator]], thousands of these units sit next to each other. The numbers wander from one to the next, like buckets in a chain.
 
 Each number is fetched from memory once and used hundreds of times. That’s the real trick, more than the calculating itself.`,
-        guess(
-          'What’s the advantage of handing them on?',
-          'It looks nice=It does. But that’s not why.|*Fewer trips to memory=Yes. A trip to memory takes a hundred times more energy than the multiplication.|The numbers get more precise=They stay exactly the same.',
+        python(
+          `hand_on = False  # try True
+calculators = 16  # in a grid of 4 x 4
+
+# Each value gets fetched once and then goes from one to the next.
+print("trips:", 4 if hand_on else calculators, "for each group")`,
+          'Hand the values on: set `hand_on` to `True`.',
+          'hand_on = False ~> hand_on = True',
+          'trips: 4',
         ),
       ),
       page(

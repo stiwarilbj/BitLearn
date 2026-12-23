@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   chips,
   code,
   compare,
   dial,
-  guess,
   labels,
   lengths,
   lesson,
@@ -48,9 +48,16 @@ A program for one of them can’t run on the other. It’s like handing a French
         `A program from 1995 still runs on a PC you buy today. How’s that possible, with completely different technology inside?
 
 It’s a blessing and a burden: even mistakes from back then have to be kept, because someone might rely on them.`,
-        guess(
-          'What do you think?',
-          'The programs are updated=Nobody has touched many of them for decades.|*Every new chip keeps the old contract, too=Yes. New commands are added, but the old ones keep working.|There’s an old chip inside=That was done now and then, but it isn’t necessary.',
+        python(
+          `old = {"load", "add", "store"}
+new = old | {"addFour"}  # try {"addFour"}
+
+# Everything from before has to be in there.
+print("old programs", "still run" if old <= new
+      else "don't run anymore")`,
+          'Drop the old ones: use `new = {"addFour"}`.',
+          'new = old | {"addFour"} ~> new = {"addFour"}',
+          "don't run",
         ),
       ),
       page(
@@ -329,9 +336,17 @@ A processor has a finger like that. It’s a register, and it’s called the [[p
         `Here’s something remarkable: instructions are in the same [[memory]] as the numbers they work on.
 
 This idea is from 1945. It means that a computer can load a new program without anyone having to change its wiring. And a program can write another one, which is what a compiler does.`,
-        guess(
-          'How does the processor know whether a byte is a number or an instruction?',
-          'Instructions are marked=There’s no marking. A byte is a byte.|*It doesn’t=Yes. Whatever the PC points to is carried out as an instruction.|It guesses by its value=Every value could be both.',
+        python(
+          `memory = [0b00000011, 0b11000000, 65]  # two instructions, one "A"
+counter = 0  # try 2
+
+code = memory[counter]
+names = ["LOAD", "ADD", "STORE", "HALT"]
+# It doesn't ask. Whatever is here gets run.
+print("runs:", names[code >> 6], code & 63)`,
+          'Start at the data: `counter = 2`.',
+          'counter = 0 ~> counter = 2',
+          'runs: ADD 1',
         ),
       ),
     ],
@@ -395,9 +410,15 @@ If the condition isn’t met, simply nothing happens, and the [[program counter]
         `Backward is negative, so the distance is stored in two’s complement. With 16 bits, you get 32,768 in each direction.
 
 And if it’s further away? Then the compiler puts the full address in a register and jumps to that.`,
-        guess(
-          'Most jumps are short. Why?',
-          'Because long ones are slow=The distance makes hardly any difference.|*Because loops and ifs are usually small=Yes. They seldom span more than a few dozen lines.|Because it’s a rule=There’s no such rule. It just turns out that way.',
+        python(
+          `bits = 8  # try 16
+
+# Half of the patterns go back, the other half go forward.
+low, high = -(2 ** (bits - 1)), 2 ** (bits - 1) - 1
+print("from", low, "to", high)`,
+          'Allow `16` bits for the distance.',
+          'bits = 8 ~> bits = 16',
+          '-32768 to 32767',
         ),
       ),
       page(

@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   compare,
   flip,
-  guess,
   labels,
   lanes,
   lesson,
@@ -52,9 +52,17 @@ On average, real programs reach two or three per cycle on a core that could do e
         `Why not start a hundred at once? Then every program would be done in no time.
 
 It’s a race against the program. At some point, there’s just nothing left that could be done at the same time.`,
-        guess(
-          'What speaks against it?',
-          'Nobody needs it=There’s always a use for speed.|*There’s hardly anything independent to find=Yes. Every fifth instruction is a branch, and most of the others depend on each other.|It isn’t possible=It could be built, but it’d be huge and mostly idle.',
+        python(
+          `width = 4  # try 8
+independent = [2, 1, 4, 2, 1, 3, 2, 3]  # found in each tick
+
+started = sum(min(n, width) for n in independent)
+# More places don't help if there's nobody to fill them.
+print("started:", started, "used:",
+      round(100 * started / (width * len(independent))), "%")`,
+          'Double the width: `8`.',
+          'width = 4 ~> width = 8',
+          'used: 28 %',
         ),
       ),
       page(
@@ -190,9 +198,15 @@ Instructions sit in such a waiting room, the [[issue queue]]. When a result is f
         `An instruction is ready when all of its inputs are there. Not earlier, and not later.
 
 A real queue has a hundred or more places, and each of them listens to every call. It’s one of the hottest spots on the chip.`,
-        guess(
-          'Three are waiting. The first needs P3 and P8, the second only P3, the third only P9. P3 is called. Who can start?',
-          'All three=The third one needs something else entirely.|*Only the second=Yes. The first one still lacks P8.|The first and the second=The first one needs two values.',
+        python(
+          `called = "P3"  # try "P9"
+needs = {"first": ["P3", "P8"], "second": ["P3"], "third": ["P9"]}
+
+# Everything it needs has to be the one that was called.
+print("can start:", [n for n in needs if needs[n] == [called]])`,
+          'Call `P9` instead.',
+          'called = "P3" ~> called = "P9"',
+          "can start: ['third']",
         ),
       ),
     ],
@@ -261,9 +275,18 @@ Working is chaos, finishing is order. From the outside, it looks as if everythin
         `Wouldn’t it be faster if everyone became official as soon as they’re done?
 
 It’s also needed for wrong guesses. Whatever comes after the wrong branch is simply crossed off the list.`,
-        guess(
-          'What could go wrong?',
-          'Nothing, the results are right=They are. But that isn’t everything.|*An older one could still fail=Yes. Then nothing after it may have happened. If it’s already official, there’s no way back.|The list would get too long=On the contrary, it would be shorter.',
+        python(
+          `fails = "b"  # try None
+order = ["a", "b", "c"]
+already_official = ["a", "c"]  # c was in a hurry
+
+late = order.index(fails) if fails else 99
+# After an error in b, c should never have happened.
+wrong = [x for x in already_official if order.index(x) > late]
+print("can't be undone:" if wrong else "all good", *wrong)`,
+          'Take away the error: `fails = None`.',
+          'fails = "b" ~> fails = None',
+          'all good',
         ),
       ),
       page(
@@ -314,9 +337,18 @@ So a program doesn’t have to wait for its own stores. That’s a big win, sinc
         `In front of the load, there’s a store whose address is still being calculated. Is it the same one?
 
 Processors guess here as well. They even remember which loads were wrong before, and let those wait next time.`,
-        guess(
-          'What does the load do?',
-          'Always wait, to be safe=It would be right, but in 99 of 100 cases for nothing.|*Go ahead and check later=Yes. It’s nearly always a different address. If it isn’t, the load is repeated.|Ask the programmer=They’ve no idea about any of this.',
+        python(
+          `store_to = 80  # turns out later, try 40
+load_from = 40
+
+# The load didn't wait. It took a chance and read right away.
+if store_to == load_from:
+    print("bad luck, do it again")
+else:
+    print("lucky, a lot of time saved")`,
+          'Let it be the same address: `store_to = 40`.',
+          'store_to = 80 ~> store_to = 40',
+          'do it again',
         ),
       ),
       page(
@@ -362,9 +394,18 @@ What the operating system finds then is called a [[precise exception]]. Seen fro
         `Here’s a special case. The faulty instruction is on the wrong path of a branch.
 
 It sounds like a detail, but it’s essential. Otherwise, programs would crash because of things they never did.`,
-        guess(
-          'A division by zero happens on a path that was guessed wrong. What should happen?',
-          'The program crashes=It never would have gone there.|*Nothing=Yes. It’s crossed off before it’s ever its turn, and nobody hears about it.|A warning=Nobody could make sense of it.',
+        python(
+          `right = False  # was this way guessed right? try True
+error = "divided by zero"
+
+# The error waits in line like everything else.
+if right:
+    print("report the error:", error)
+else:
+    print("thrown away, nobody ever hears of it")`,
+          'Let the guess be right: set `right` to `True`.',
+          'right = False ~> right = True',
+          'report the error',
         ),
       ),
       page(

@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   compare,
   dial,
   flip,
-  guess,
   labels,
   lesson,
   links,
@@ -48,9 +48,17 @@ The switches only give a push. What's stored is in the circle, and as long as th
         `The circle holds its bit very well. Too well, perhaps?
 
 It’s the same with a light switch that has a spring: it stays on either side, but you can push it over.`,
-        guess(
-          'How do you store a new bit in it?',
-          'You can’t=Then it would be a very boring memory.|*Push harder than the circle for a moment=Yes. For a short time, a strong signal overrides it. Then the circle holds the new value.|Switch the power off and on=That deletes everything, but doesn’t store anything.',
+        python(
+          `strength = 1  # of the wire from outside, try 2
+circle = 1  # the circle holds on this strongly
+stored, new = 0, 1
+
+if strength > circle:
+    stored = new  # and from now on, the circle holds this one
+print("stored:", stored)`,
+          'Push harder: `strength = 2`.',
+          'strength = 1 ~> strength = 2',
+          'stored: 1',
         ),
       ),
       page(
@@ -111,9 +119,15 @@ That’s why nearly everything in a chip works at the edge. It’s much easier t
         `How do you build a camera? From two doors that are never open at the same time.
 
 It’s like an airlock on a spaceship. There’s never a direct way from outside to inside.`,
-        guess(
-          'Clock low: the first is open. Clock high: the second is open. When does something new get out?',
-          'All the time=There’s always one door closed.|*At the moment the clock rises=Yes. Then the first one closes, and the second one shows what it caught.|Never=It takes turns, so it does get through.',
+        python(
+          `clock = 1  # try 0
+
+# One of the two is always closed, so nothing runs through.
+print("first door:", "closed" if clock else "open")
+print("second door:", "open" if clock else "closed")`,
+          'Look at it while the clock is `0`.',
+          'clock = 1 ~> clock = 0',
+          'first door: open',
         ),
       ),
     ],
@@ -169,9 +183,16 @@ All the bits change at the same instant. You’ll never see a number that’s ha
         `Your processor has *4 gigahertz*. How long is the time between two clicks?
 
 In this time, light travels about 7 centimeters. That’s one of the reasons why chips are small.`,
-        guess(
-          'What’s your guess?',
-          'A millionth of a second=That was the state of the art around 1980.|A billionth of a second=That would be 1 gigahertz.|*A quarter of a billionth=Yes, 0.25 nanoseconds. And in this time, a whole step of work has to be done.',
+        python(
+          `ghz = 4  # try 1
+
+tick = 1 / ghz  # in billionths of a second
+print("one tick:", tick, "billionths of a second")
+# That's how far light gets in this time.
+print("light travels", round(tick * 30, 1), "cm")`,
+          'Slow it down to `1` GHz.',
+          'ghz = 4 ~> ghz = 1',
+          '30.0 cm',
         ),
       ),
     ],
@@ -230,9 +251,17 @@ That’s how an instruction says: *put the result in register 5*. In the end, a 
         `If a register shouldn’t change, couldn’t you simply cut off its clock?
 
 In fact, it’s done for large parts of the chip that have nothing to do for a while. It saves a lot of power, and it needs great care.`,
-        guess(
-          'What’s the danger?',
-          'The register forgets its value=It holds on to it without a clock.|*A cut at the wrong moment looks like an edge=Yes. A tiny, unwanted click, and something wrong is stored.|There’s none=If it’s done carelessly, there is.',
+        python(
+          `clock = [0, 0, 0, 0, 1, 1, 1, 1]
+cut_at = 5  # hold the clock at 0 for a moment, try 2
+
+line = [0 if i == cut_at else c for i, c in enumerate(clock)]
+# Cutting into the high part makes a second edge.
+edges = sum(1 for a, b in zip(line, line[1:]) if (a, b) == (0, 1))
+print("edges:", edges, "(there should be just one)")`,
+          'Cut it off at a safe moment: `cut_at = 2`.',
+          'cut_at = 5 ~> cut_at = 2',
+          'edges: 1',
         ),
       ),
     ],
@@ -283,9 +312,16 @@ Remember: a slow chip can be saved by a slower clock. A chip with a hold problem
         `A hold problem happens right after the edge, and it doesn’t matter when the next one comes.
 
 It sounds odd: sometimes you have to slow down a path on purpose so that the chip works.`,
-        guess(
-          'How do engineers fix it?',
-          'With a higher voltage=That would make the data even faster.|*They put a few extra gates in the way=Yes. The data gets a small detour so that it doesn’t arrive too soon.|They leave out the flip-flop=Then it’s not a memory anymore.',
+        python(
+          `extra = 0  # ns through some additional gates, try 0.2
+way, hold = 0.1, 0.2  # ns
+
+# Both sides belong to the same edge, whatever the clock speed.
+arrives = way + extra
+print("too early" if arrives < hold else "fine")`,
+          'Put gates in the way: `extra = 0.2`.',
+          'extra = 0 ~> extra = 0.2',
+          'fine',
         ),
       ),
     ],
@@ -344,9 +380,15 @@ So a faster processor isn’t one where someone turned a knob. It’s one with s
         `You make path A twice as fast, with a lot of effort. The slowest one is path B.
 
 Then B becomes shorter and somebody else is the slowest. It never ends. Engineers spend months on this.`,
-        guess(
-          'How much faster is the chip?',
-          'Twice as fast=Only path A is. Nobody was waiting for it.|*Not at all=Yes. The clock still has to wait for B.|A little=Not even that. The clock follows only the slowest one.',
+        python(
+          `slow = 9  # ns, the critical path, try 5
+others = [6, 3]  # try 1 instead of the 3
+
+# Only the longest one counts.
+print("tick:", max([slow] + others), "ns")`,
+          'Improve the slow one: `slow = 5`.',
+          'slow = 9 ~> slow = 5',
+          'tick: 6 ns',
         ),
       ),
     ],
@@ -395,9 +437,17 @@ Look at the circle: state, logic, new state. A processor is nothing else, only w
         `In many countries, a traffic light has four states: red, red with yellow, green, yellow. How many flip-flops does it need?
 
 If you have five states, you need three, and three patterns are left over. A careful designer decides what should happen there, too, just in case.`,
-        guess(
-          'What do you think?',
-          'Four, one per state=You can do that. It’s even done for speed. But fewer are possible.|*Two=Yes. Two bits have four patterns, one for each state.|One=That’s only enough for on and off.',
+        python(
+          `states = 3  # try 6
+
+bits = 0
+while 2 ** bits < states:
+    # Each additional bit doubles what you can tell apart.
+    bits += 1
+print("bits:", bits, " unused patterns:", 2 ** bits - states)`,
+          'Give it `6` states.',
+          'states = 3 ~> states = 6',
+          'bits: 3',
         ),
       ),
     ],
@@ -425,9 +475,16 @@ A phone has dozens of parts, each with its own [[clock]]. If a signal goes from 
         `A change right at the edge, and a flip-flop becomes [[metastable]]. With one clock, you can prevent it by careful planning. With two, you can’t.
 
 So the question isn’t how to avoid it. It’s how to live with it.`,
-        guess(
-          'How often does it happen?',
-          'Practically never=With millions of changes per second, even rare things happen all the time.|*Again and again, with certainty=Yes. The two clocks drift past each other, and every position occurs at some point.|Only if the chip is broken=A perfectly healthy chip has this, too.',
+        python(
+          `per_second = 100_000_000  # signals, try 1000
+window = 1e-6  # part of the time that's a bad moment
+
+hits = per_second * window * 86400
+# Rare for one signal, but there are so many of them.
+print("bad moments a day:", round(hits))`,
+          'Use a much slower clock: `per_second = 1000`.',
+          'per_second = 100_000_000 ~> per_second = 1000',
+          '/a day: 86$/',
         ),
       ),
     ],

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   balance,
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   lesson,
   lines,
   loop,
@@ -47,9 +47,14 @@ Two programs can do the same number of calculations and still need completely di
         `How many operations per byte does your own program do? You can hardly tell from the code.
 
 Experienced people get this wrong as well. That’s why they measure first.`,
-        guess(
-          'A loop says: total = total + list[i]. What does it do for 8 bytes?',
-          'Nothing much=It does do something.|*One addition=Yes. 1 operation for 8 bytes, so 0.125. It’ll nearly always be waiting for memory.|Eight additions=There’s only one for each number.',
+        python(
+          `size = 8  # bytes in each number, try 1
+
+# total = total + list[i] is one addition for each number.
+print("operations per byte:", 1 / size)`,
+          'Use small numbers: `size = 1`.',
+          'size = 8 ~> size = 1',
+          '1.0',
         ),
       ),
       page(
@@ -154,9 +159,16 @@ Even perfect work on a small piece can lose against so-so work on a large one.`,
         `A profiler shows where the time goes. It can even tell you *why* a line is slow.
 
 You now know all of these causes. When you started this course, they’d have been just strange words in a table.`,
-        guess(
-          'Many cycles, few instructions, many L3 misses. What’s the cause?',
-          'Too many branches=Then there’d be many wrong guesses.|*It’s waiting for memory=Yes. Now ask why: too much data, the wrong order, or pointers?|Too little computing power=Then the units would be busy, and there’d be many instructions per cycle.',
+        python(
+          `misses = 40  # for every 1000 instructions, try 1
+per_tick = 0.3 if misses > 10 else 2.5
+
+# Few instructions and many misses: it's standing around.
+print("instructions per tick:", per_tick)
+print("it", "waits for memory" if misses > 10 else "has enough to do")`,
+          'Let it find its data: `misses = 1`.',
+          'misses = 40 ~> misses = 1',
+          'has enough to do',
         ),
       ),
       page(
@@ -394,9 +406,16 @@ HALT`,
         `What if you add 250 and 10?
 
 The register has eight bits, and the ninth falls off the edge. You’ve known that since the first unit. It hasn’t lost any of its importance.`,
-        guess(
-          'What’s in the 8-bit register after that?',
-          '260=That needs nine bits.|*4=Yes. 260 − 256 = 4. The carry is lost, unless someone looks at the flag.|255=It would stop there only if it had been built that way.',
+        python(
+          `a, b = 200, 100  # try 50
+
+# Eight bits go up to 255 and then start over at 0.
+total = (a + b) % 256
+print("register:", total, "- it fits" if total == a + b
+      else "- something fell off")`,
+          'Add less: `50`.',
+          'a, b = 200, 100 ~> a, b = 200, 50',
+          'it fits',
         ),
       ),
       page(

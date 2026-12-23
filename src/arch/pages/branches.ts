@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
   code,
   compare,
   dial,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -36,9 +36,16 @@ A processor has the same problem at every *if*. The condition is only known a fe
         `Every fifth or sixth instruction is a [[branch]]. In a modern pipeline, it takes about 15 cycles until the answer’s there.
 
 So it guesses. That’s called [[branch prediction]]. Whatever it does until the answer’s there is only provisional.`,
-        guess(
-          'What would happen if it always waited?',
-          'It’d be a bit slower=It’s much more than a bit.|*It would mostly be waiting=Yes. 5 instructions, then 15 cycles of nothing, over and over.|Nothing, that’s how it’s done=No fast processor can afford that.',
+        python(
+          `right = 0  # percent, 0 means it always waits, try 90
+wait = 2  # ticks lost each time
+
+# About every fifth instruction is a branch.
+average = 1 + 0.2 * (100 - right) / 100 * wait
+print("ticks for each instruction, on average:", average)`,
+          'Guess right nine times out of ten: `right = 90`.',
+          'right = 0 ~> right = 90',
+          'average: 1.04',
         ),
       ),
     ],
@@ -220,9 +227,19 @@ That's one mistake per run instead of two. Just one more bit has cut it in half.
         `If two bits are better than one, would three be better still?
 
 People have tried it all. Two bits are a sweet spot, and you’ll find them in many places on a chip.`,
-        guess(
-          'What do you think?',
-          'Yes, the more the better=It’d take longer to notice real changes.|*Hardly=Right. It gets more patient, but also slower to learn. The gain is tiny.|No, one bit is better=You’ve seen that it’s too jumpy.',
+        python(
+          `steps = 4  # try 16
+really = "T" * 20 + "N" * 20
+
+at, mistakes = steps - 1, 0
+for answer in really:
+    mistakes += (at >= steps // 2) != (answer == "T")
+    at = min(steps - 1, at + 1) if answer == "T" else max(0, at - 1)
+# Patience helps against exceptions, but hurts when things change.
+print("mistakes:", mistakes)`,
+          'Make it much more patient: `steps = 16`.',
+          'steps = 4 ~> steps = 16',
+          'mistakes: 8',
         ),
       ),
       page(
@@ -271,9 +288,16 @@ So don't keep just one counter. Keep one for each history. Then it's no longer a
         `It gets even better: one branch often tells you something about the next one.
 
 That’s why good predictors look at the last few *hundred* branches, whichever ones they were.`,
-        guess(
-          'First: if x > 10. Shortly after: if x > 5. The first one was true. And the second?',
-          'You can’t know that=Think about what x must be.|*It’s true as well=Yes. The history of one branch gives away the other.|It’s false=If x is over 10, it’s also over 5.',
+        python(
+          `x = 12  # try 7
+
+first = x > 10
+# If it's more than 10, it's more than 5 as well.
+print("first:", first)
+print("second:", "yes, for sure" if first else "must be checked")`,
+          'Let the first one be no: `x = 7`.',
+          'x = 12 ~> x = 7',
+          'second: must be checked',
         ),
       ),
       page(
@@ -324,9 +348,20 @@ If the address is in there, the processor knows three things at once: that it’
         `Most branches always go to the same place. But one kind doesn’t.
 
 The solution is lovely: a small [[stack]] inside the processor. With each call, the return address goes on it, and with each return, it comes off.`,
-        guess(
-          'Which one has a different target each time?',
-          'The end of a loop=It always goes back to the same place.|*The return from a function=Yes. It goes to wherever the call came from.|An if=It has two ways, but they’re always the same two.',
+        python(
+          `use_stack = False  # try True
+calls_from = [104, 208, 312]  # one function, three callers
+
+right, last = 0, None
+for back_to in calls_from:
+    # A call leaves the way back on the stack.
+    guess = back_to if use_stack else last
+    right += guess == back_to
+    last = back_to
+print("right:", right, "of", len(calls_from))`,
+          'Use a stack: set `use_stack` to `True`.',
+          'use_stack = False ~> use_stack = True',
+          'right: 3 of 3',
         ),
       ),
       page(
@@ -365,9 +400,21 @@ After a [[misprediction]], it’s the same. The instructions behind the branch a
         `The wrong instructions have already calculated something. How do you undo that?
 
 It’s just like writing in pencil. Only when you’re sure do you go over it in ink.`,
-        guess(
-          'How is it undone?',
-          'By calculating backward=For many operations, that isn’t even possible.|*It was never final=Yes. Their results were only on scratch paper, not in the real registers and not in memory.|The program is restarted=That would take far too long.',
+        python(
+          `known = False  # is the "if" decided? try True
+done = ["add", "if", "mul"]
+
+final = []
+for step in done:
+    if step == "if":
+        if not known:
+            break  # nothing gets past it
+        continue
+    final.append(step)
+print("final:", final)`,
+          'Add the check for the “if”: set `known` to `True`.',
+          'known = False ~> known = True',
+          "final: ['add', 'mul']",
         ),
       ),
     ],
@@ -420,9 +467,17 @@ You can turn any of these three knobs. The compiler can avoid branches, the pred
         `Here’s a famous puzzle. A program adds up all the numbers over 128 in a long list. If you *sort* the list first, it runs several times faster. It’s the same numbers, with the same sum.
 
 You now know more about this than most programmers. It’s one of the most-read questions on the internet about programming.`,
-        guess(
-          'Why is it faster when it’s sorted?',
-          'The numbers are added faster=An addition always takes the same time.|*The branch becomes predictable=Yes. First always no, then always yes. Unsorted, it’s like tossing a coin.|There are fewer numbers=It’s exactly the same ones.',
+        python(
+          `numbers = [3, 9, 1, 8, 2, 7, 4, 6]  # try sorted([...])
+
+answers = ["yes" if n > 5 else "no" for n in numbers]
+# "Like last time" is wrong at every change.
+changes = sum(1 for a, b in zip(answers, answers[1:]) if a != b)
+print(" ".join(answers))
+print("changes:", changes)`,
+          'Sort it first: use `sorted(...)`.',
+          'numbers = [3, 9, 1, 8, 2, 7, 4, 6] ~> numbers = sorted([3, 9, 1, 8, 2, 7, 4, 6])',
+          'changes: 1',
         ),
       ),
     ],

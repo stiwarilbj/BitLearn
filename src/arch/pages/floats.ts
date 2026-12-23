@@ -1,3 +1,4 @@
+import { python, js } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   balance,
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -204,9 +204,17 @@ So *button* and *floor* always differ by 2. No minus sign is needed. The [[expon
         `We already have a way to write negative numbers. Why a second one?
 
 It’s a small thing, but it saves a whole circuit: sorting and comparing decimal numbers is as fast as with whole numbers.`,
-        guess(
-          'What’s the advantage of the bias?',
-          'It’s more accurate=It’s just another way of writing the same number.|*You can compare like whole numbers=Yes. A larger exponent always looks larger, so the bits sort themselves.|It saves a bit=Both need the same number of bits.',
+        python(
+          `bias = 3  # try 0
+small, large = -1, 2  # two exponents
+
+# As plain bits, a negative one looks like a large number.
+a, b = (small + bias) % 8, (large + bias) % 8
+print("stored:", a, "and", b)
+print("in order" if a < b else "the wrong way around")`,
+          'Compare without the shift: set `bias` to `0`.',
+          'bias = 3 ~> bias = 0',
+          'wrong',
         ),
       ),
       page(
@@ -254,9 +262,16 @@ So a float is accurate to about seven digits everywhere, no matter how large it 
         `At some point, the gap is larger than 1. For a float, it happens at 16,777,216.
 
 The same happens with *double*, only much later, at about 9 quadrillion. JavaScript has to live with that, since it uses nothing else for its normal numbers.`,
-        guess(
-          'What’s 16,777,216 + 1 in a float?',
-          '16,777,217=That number doesn’t exist in this format.|*16,777,216=Yes. The next one would be 16,777,218. The 1 falls through the gap.|An error=It’s calculated without any warning.',
+        js(
+          `const n = 16777216 // try 16777215
+
+// fround rounds to a float with 32 bits.
+const next = Math.fround(Math.fround(n) + 1)
+console.log(n, '->', next)
+console.log(next === n ? 'the 1 is lost' : 'the 1 fits')`,
+          'Start one earlier: `16777215`.',
+          'const n = 16777216 ~> const n = 16777215',
+          '16777215 -> 16777216',
         ),
       ),
       page(
@@ -365,9 +380,18 @@ The gap is now filled with small, equal steps down to 0. They pay for it with di
         `Two numbers, a and b, are different but very close together. You calculate a − b and then divide by it.
 
 With subnormal numbers, there’s a promise you can rely on: if a and b differ, a − b is never zero.`,
-        guess(
-          'What could go wrong without tiny numbers?',
-          'Nothing, the difference is just small=It might be too small to be stored.|*The difference becomes 0, and you divide by it=Yes. Although a and b were different.|The result gets too large to print=It wouldn’t even get that far.',
+        js(
+          `const tiny = true // try false
+const a = 3e-308
+const b = 2.3e-308
+
+let gap = a - b
+if (!tiny && gap < 2.2e-308) gap = 0 // too small, so it's zero
+// You checked that a and b differ, and still ...
+if (a !== b) console.log('1 / gap =', 1 / gap)`,
+          'Turn off the tiny numbers: set `tiny` to `false`.',
+          'const tiny = true ~> const tiny = false',
+          '1 / gap = Infinity',
         ),
       ),
       page(
@@ -415,9 +439,14 @@ That’s useful: you see at the end that something went wrong along the way. You
         `There’s one thing NaN does that nothing else does.
 
 It looks odd, but there’s a reason: two calculations that both failed don’t have the same *result*. They only have the same problem.`,
-        guess(
-          'Two values are both “not a number”. Are they equal?',
-          'Yes, everything’s equal to itself=Everything except this.|*No=Right. That’s how you recognize it: it’s the only value that isn’t equal to itself.|It depends=The standard is strict about it. It’s always no.',
+        js(
+          `const x = Number('five') // try '5'
+
+// "Not a number" isn't even equal to itself.
+console.log('x:', x, 'equal:', x === x)`,
+          "Compare normal numbers: use `Number('5')`.",
+          "const x = Number('five') ~> const x = Number('5')",
+          'equal: true',
         ),
       ),
       page(
@@ -462,9 +491,16 @@ For −5, you’d flip only the first bit. That’s different from whole numbers
         `And the other way around? Someone gives you 0 011 1000.
 
 If you can do this with 8 bits, you can do it with 32 and 64. It’s only more to write.`,
-        guess(
-          'Which number is it?',
-          '3=The exponent is stored with a bias of 3. Did you subtract it?|*1.5=Yes. The exponent is 3 − 3 = 0, and 1.1 in binary is 1.5.|0.5=Don’t forget the hidden 1 in front.',
+        python(
+          `byte = "0011 1000".replace(" ", "")  # try "0100 1000"
+
+power = int(byte[1:4], 2) - 3
+# The 1 in front of the point isn't stored, everyone knows it.
+digits = 1 + int(byte[4:], 2) / 16
+print(digits, "x 2^" + str(power), "=", digits * 2.0 ** power)`,
+          'Raise the exponent: `"0100 1000"`.',
+          '"0011 1000" ~> "0100 1000"',
+          '3.0',
         ),
       ),
       page(

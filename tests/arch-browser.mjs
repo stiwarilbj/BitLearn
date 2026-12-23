@@ -1,4 +1,6 @@
-import { answerFirst, launch, missFirst, pages, pictured, read } from './solve.mjs'
+import { cross, launch, read } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import assert from 'node:assert/strict'
 import { architecture as course } from '../src/courses.ts'
 import { archLabs as labMenu } from '../src/arch/course.ts'
@@ -19,12 +21,6 @@ try {
   const loc = (s) => page.locator(s)
   const button = (name) => page.getByRole('button', { name, exact: true })
   const click = (name) => button(name).click()
-  const tap = (l) => l.evaluate((e) => e.click())
-  const next = () => tap(loc('.checkbar .pill:enabled'))
-  const passed = async () => {
-    await next()
-    await loc('.feedback.good').waitFor()
-  }
   const follow = async (hash) => {
     await page.goto(url + '#' + hash)
     await page.waitForURL(url + '#' + hash)
@@ -37,88 +33,9 @@ try {
   assert.equal(await page.title(), 'Computer Architecture · BitLearn')
   assert.equal(await loc('vite-error-overlay,[data-nextjs-dialog-overlay]').count(), 0)
   assert.equal(await loc('.unit').count(), 20)
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 45000 })
-  await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await missFirst(page, course.lessons[0])
-  const modes = {}
-  for (const l of course.lessons) {
-    try {
-      await page.waitForURL(url + '#lesson/' + l.id)
-      await answerFirst(page, l)
-      if (l.id === 551) {
-        await click('Play visualization')
-        await button('Pause visualization').waitFor()
-        await click('Reset visualization')
-      }
-      assert.equal(await loc('.lm-preview .lm-figure').count(), pictured(l) ? 1 : 0)
-      await passed()
-      await next()
-      await read(page, pages(l, 'between'))
-      await page.getByText(l.task[0], { exact: true }).waitFor()
-      await loc('.lm-work').waitFor()
-      const d = l.demo
-      modes[d.mode] = (modes[d.mode] || 0) + 1
-      if (l.id === 545) {
-        await click('Bit 3')
-        await click('Bit 1')
-        await page.getByText(/weights add up to 10/).waitFor()
-        await click('Reset visualization')
-        assert.equal(await button('Bit 3').getAttribute('aria-pressed'), 'false')
-        await click('Bit 2')
-        await click('Check answer')
-        await click('Show why')
-        await page.getByText('How it works').waitFor()
-        await click('Reset visualization')
-        assert.ok(await button('Check answer').isDisabled())
-      }
-      if (l.id === 545) {
-        for (const bit of [3, 2, 0]) await click('Bit ' + bit)
-        assert.equal(await page.getByRole('slider').inputValue(), '13')
-      } else if (d.mode === 'tune') await page.getByRole('slider').fill(d.key)
-      else if (d.mode === 'swap') await tap(loc('.lm-work .lm-switches button').nth(+d.key))
-      else {
-        for (const [j, n] of Array.from(d.key).entries()) {
-          const item = loc('.lm-piece').nth(+n)
-          await tap(item)
-          if (l.id === 568 && j === 0) {
-            await click('Undo')
-            assert.equal(await loc('.lm-piece[aria-pressed=true]').count(), 0)
-            await tap(item)
-          }
-          if (l.id === 704 && j === 4) {
-            await page.reload()
-            await loc('.lm-work').waitFor()
-            assert.equal(await loc('.lm-piece[aria-pressed=true]').count(), 5)
-          }
-        }
-      }
-      if (l.id === 552)
-        assert.equal(
-          await loc('.lm-work .ca-swatch').getAttribute('aria-label'),
-          'Pixel preview · rgb(182, 146, 85)',
-        )
-      if (l.id === 609) assert.equal(await page.getByRole('slider').getAttribute('min'), '1')
-      await passed()
-      assert.ok((await loc('.lm-work button:enabled,.lm-work input:enabled').count()) === 0)
-      await next()
-      await read(page, pages(l, 'after'))
-      if (l.id % 8 === 0) console.log('PASS', course.units[l.unit])
-    } catch (e) {
-      console.log(
-        'FAIL',
-        l.id,
-        l.title,
-        page.url(),
-        (await loc('body').innerText()).slice(-600),
-        errors.slice(-2),
-      )
-      throw e
-    }
-  }
-  await page.waitForURL(url + '#' + course.path)
-  await button('Review course').waitFor()
+  await cross(page, url, course)
   await page.getByRole('link', { name: 'Practice' }).click()
   await page.getByText(/160 of 160/).waitFor()
   await click('Bookmarks')
@@ -135,7 +52,14 @@ try {
   await page.getByLabel('Choose a concept').selectOption('6')
   await loc('.tree .pill').click()
   await page.waitForURL(url + '#lesson/593')
-  await read(page, pages(course.lessons[48], 'before'))
+  const told = pagesOf(taught[course.lessons[48].id])
+  await read(
+    page,
+    told.slice(
+      0,
+      told.findLastIndex((p) => p.hands),
+    ),
+  )
   await loc('.lm-link').click()
   await page.waitForURL(url + '#labs/cpu')
   await click('All labs')
@@ -240,7 +164,6 @@ try {
   assert.deepEqual(errors, [])
   console.log(
     'PASS all 160 architecture lessons offline, eleven labs, retry, undo, reload, bookmarks, practice, maps and console',
-    modes,
   )
 } finally {
   await browser.close()

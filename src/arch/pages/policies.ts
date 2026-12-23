@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
   code,
   compare,
   dial,
-  guess,
   lengths,
   lesson,
   lines,
@@ -49,9 +49,19 @@ B had been there longer than C. But it was *used* again in the meantime, and tha
         `A cache has room for three. The program reads A, B, C, D, over and over.
 
 It’s a famous weakness. The best possible rule would get two out of three. This one gets none.`,
-        guess(
-          'How many hits are there with LRU?',
-          'Three of four=You’d think so. But play it through.|*Not a single one=Yes. Each one is thrown out just before it’s needed again.|Two of three=Only a rule that knows the future could do that.',
+        python(
+          `memory, hits = [], 0
+for page in [1, 2, 3, 4] * 3:  # four pages, three places
+    if page in memory:
+        hits += 1
+        memory.remove(page)
+    elif len(memory) == 3:
+        memory.pop(0)  # the oldest, try pop() for the newest
+    memory.append(page)
+print("hits:", hits, "of 12")`,
+          'Throw out the newest one instead: use `memory.pop()`.',
+          'memory.pop(0) ~> memory.pop()',
+          'hits: 6',
         ),
       ),
       page(
@@ -212,9 +222,17 @@ Fetching first is called [[write allocate]]. It goes well with write-back, and t
         `To write 8 bytes, 64 are fetched first. Why?
 
 If a program overwrites the entire line, though, all the fetching was for nothing. There are special instructions for that. Copy functions use them for large blocks.`,
-        guess(
-          'Why does the line have to be read first?',
-          'To check whether it’s the same=Nobody checks that.|*Because the other 56 bytes are needed as well=Yes. A line can only be valid as a whole. If you know only 8 bytes, the rest is missing.|It’s a mistake that nobody has fixed=It’s on purpose, and it makes sense.',
+        python(
+          `changed = 8  # bytes that you write, try 64
+line = 64
+
+# If you overwrite everything, the old content doesn't matter.
+left = line - changed
+print("fetch the old line:", "for " + str(left) + " bytes" if left
+      else "not needed")`,
+          'Change the whole line: `64` bytes.',
+          'changed = 8 ~> changed = 64',
+          'not needed',
         ),
       ),
       page(
@@ -249,9 +267,16 @@ A processor has three stops like that. They’re called [[L1|L1, L2, L3]], L2 an
         `You could just build a single cache with 30 megabytes. What speaks against it?
 
 So you need several. A small one that’s fast, and larger ones behind it that catch what falls through.`,
-        guess(
-          'What’s the problem?',
-          'It would cost too much=You’ve got the 30 megabytes on the chip anyway.|*Every hit would be slow=Yes. The larger it is, the longer the wires. Even the most common case would take 60 cycles.|It would be too hot=A little. But that’s not the main reason.',
+        python(
+          `levels = 1  # try 2
+large = 14  # ticks for a large cache, near or far
+
+# A small one in front answers nine out of ten.
+average = large if levels == 1 else 2.1 + 0.1 * large
+print("average:", round(average, 1), "ticks")`,
+          'Split it: set `levels` to `2`.',
+          'levels = 1 ~> levels = 2',
+          'average: 3.5',
         ),
       ),
     ],
@@ -423,9 +448,18 @@ A cache can do that as well. It’s called [[prefetching]]: getting something be
         `The hardware guesses. If you read lines 10, 11 and 12, what’s next?
 
 That’s why going through a list from front to back is so fast. It’s not only that neighbors come along. The next ones are already on their way.`,
-        guess(
-          'When does this guessing work badly?',
-          'With very long lists=They’re ideal for it.|When going backward=Good prefetchers notice that, too.|*With a linked list=Yes. Each element says where the next one is. You can’t know that before you’ve read it.',
+        python(
+          `kind = "list"  # try "array"
+seen = [100, 104]
+
+if kind == "array":
+    print("next:", seen[1] + (seen[1] - seen[0]))
+else:
+    # The next address is inside the element we don't have yet.
+    print("next: no idea before the last one is here")`,
+          'Use an array: `"array"`.',
+          'kind = "list" ~> kind = "array"',
+          'next: 108',
         ),
       ),
     ],

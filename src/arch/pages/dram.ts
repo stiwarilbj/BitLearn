@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars, heat } from '../../llm/model.ts'
 import {
   chips,
   compare,
   dial,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -34,9 +34,16 @@ The second one is simpler: a tiny bucket for charge, with a lid. Full means 1, e
         `What if a computer’s 16 gigabytes were all made of SRAM?
 
 A bit of the best, and a lot of what’s cheap. You’ll find this pattern everywhere in computers, down to the disk.`,
-        guess(
-          'What would happen?',
-          'It would be extremely fast=Not even that. It would be so large that the distances alone would make it slow.|*It’d be huge and cost thousands=Yes. The chip alone would be as large as your palm, and hot.|Nothing much=The difference is enormous.',
+        python(
+          `gb = 16  # try 1
+
+# The fast kind needs six switches for each bit, not just one.
+billions = gb * 8 * 6
+print(gb, "GB:", billions, "billion switches")
+print("a whole processor has about 30 billion")`,
+          'Take a smaller one: `1` GB.',
+          'gb = 16 ~> gb = 1',
+          '48 billion switches',
         ),
       ),
     ],
@@ -95,9 +102,15 @@ So each time you read, you also write. Refreshing is nothing but reading without
         `While a part of the memory is being refreshed, nobody can read from it.
 
 It’s the price for having only one transistor. With SRAM, that isn’t necessary, but you’d need six times as many.`,
-        guess(
-          'How much time is lost to this?',
-          'More than half=Then nobody would use it.|*A few percent=Yes. About 3 to 5%. But if you’re unlucky, your read has to wait for just that.|None at all=It happens in between, but it does take time.',
+        python(
+          `rows = 8192  # try 16384
+each = 0.35  # microseconds to refresh one row
+period = 64_000  # microseconds, by then everyone had a turn
+
+print("busy:", round(100 * rows * each / period, 1), "% of the time")`,
+          'Take twice the rows: `16384`.',
+          'rows = 8192 ~> rows = 16384',
+          'busy: 9.0 %',
         ),
       ),
       page(
@@ -146,9 +159,15 @@ Researchers have used that for a trick. They cooled the memory of a running lapt
         `You only wanted 64 bytes, and 8,000 are opened. What a waste, isn’t it?
 
 And it’s a chance. As long as the row is open, the other bytes in it are quick to get.`,
-        guess(
-          'Why is it done anyway?',
-          'Because programs always need everything=They rarely do.|*Because they all share one wire for the lid=Yes. One wire per row and one per column: that’s how a billion cells can be reached with few wires.|Because it saves power=It costs power.',
+        python(
+          `needed = 64  # bytes, try 8192
+row = 8192
+
+# All the cells of a row hang on the same wire.
+print("used:", round(100 * needed / row, 1), "% of the open row")`,
+          'Use all of it: `needed = 8192`.',
+          'needed = 64 ~> needed = 8192',
+          '100.0 %',
         ),
       ),
     ],
@@ -260,9 +279,20 @@ A memory chip has 16 or 32 [[banks|bank]] like that. Each can open a row of its 
         `The addresses are dealt out like cards: the first line to bank 0, the next to bank 1, and so on.
 
 You don’t have to do anything for this. The memory controller deals out the addresses on its own.`,
-        guess(
-          'Why not fill one bank after the other?',
-          'It would work just as well=For a single read, yes. But look at a longer list.|*Neighbors would all be in the same bank=Yes. If you read a list, one bank would have to do everything, while 15 are idle.|Banks would wear out=DRAM hardly wears out.',
+        python(
+          `deal = True  # like cards, one for each bank, try False
+
+counts = [0, 0, 0, 0]
+for line in range(8):  # eight lines of a list, read in a row
+    bank = line % 4 if deal else line // 1000
+    counts[bank] += 1
+
+for bank, n in enumerate(counts):
+    # One bank with all the work means three that stand idle.
+    print("bank", bank, "has", n, "reads")`,
+          'Fill one bank after the other: set `deal` to `False`.',
+          'deal = True ~> deal = False',
+          'bank 0 has 8',
         ),
       ),
     ],
@@ -403,9 +433,16 @@ It’s a law from queueing theory, named after John Little: *on the way = arriva
         `What if each request depends on the answer to the last one?
 
 So a list in an array can be ten times faster than a linked list with the same contents, once it doesn’t fit in the cache any more.`,
-        guess(
-          'You follow a chain of pointers. How many requests can be under way at once?',
-          'As many as you like=You’d have to know where to go next.|*Only one=Yes. The next address is in the answer. So the full 80 ns are paid each time.|Two=It’d be nice, but the address isn’t there yet.',
+        python(
+          `kind = "list"  # try "array"
+answer, items = 60, 6
+
+# In a list, each answer tells you what to ask next.
+rounds = items if kind == "list" else 1
+print("about", rounds * answer, "ns for all of them")`,
+          'Use an array: set `kind` to `"array"`.',
+          'kind = "list" ~> kind = "array"',
+          'about 60 ns',
         ),
       ),
       page(
@@ -439,9 +476,15 @@ Each of the first three steps takes about 15 nanoseconds. Together, that’s abo
         `15 nanoseconds for opening a row, and it’s been like that for 25 years. Why hasn’t it gotten better?
 
 Bandwidth can be bought. You just build more wires. [[Latency|latency]] can’t. That’s one of the most important facts about computers.`,
-        guess(
-          'What’s the reason?',
-          'Nobody’s working on it=Whole companies do nothing else.|*Tiny buckets on long wires=Yes. Some tens of thousands of electrons have to move a wire that’s thousands of times larger. That takes time.|It’s fast enough=It’s one of the biggest bottlenecks there is.',
+        python(
+          `from_ = "main memory"  # try "cache"
+length = {"main memory": 512, "cache": 1}  # cells on the wire
+
+# A tiny charge has to move a long wire, and that takes a while.
+print(from_ + ":", 14 if length[from_] > 1 else 1, "ns")`,
+          'Read from the small fast memory: `"cache"`.',
+          'from_ = "main memory" ~> from_ = "cache"',
+          '1 ns',
         ),
       ),
     ],

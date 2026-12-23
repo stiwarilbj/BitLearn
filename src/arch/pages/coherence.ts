@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -158,9 +158,16 @@ If two cores keep writing to the same variable, the line flies back and forth li
         `The core has a store buffer, after all. It can put the value in there and go on.
 
 So the wait is mostly hidden. But it’s still there, and in the next unit, it’ll come back to haunt us.`,
-        guess(
-          'Can the core go on working while it waits?',
-          'No, it’s at a standstill=It’d be a pity to waste 80 cycles.|*Yes, with something else=Yes. The value waits in the buffer until the line is there.|Yes, and the others see the new value=They can’t. The value isn’t in the cache yet.',
+        python(
+          `list_ = False  # try True
+answers_take = 30  # ticks
+
+# The write waits on the list, and the core goes on.
+done = answers_take if list_ else 0
+print("done in the meantime:", done, "more instructions")`,
+          'Put the write on a list: set `list_` to `True`.',
+          'list_ = False ~> list_ = True',
+          '30 more instructions',
         ),
       ),
       page(
@@ -370,9 +377,16 @@ That’s why shouting is fine for up to eight or sixteen cores. For anything lar
         `A bit for each core, for each line. How much is that?
 
 So people get creative: one bit for four cores together, or only the first few names, and if there are more, everybody’s asked.`,
-        guess(
-          '64 cores, lines with 64 bytes. How much extra memory does the list need?',
-          'Hardly any=Work it out: 64 bits for each line.|*About 12%=Yes. 8 bytes for 64 bytes. With 1,000 cores, the list would be larger than the data.|As much as the data itself=That’s the case with 512 cores.',
+        python(
+          `line = 64  # bytes, try 128
+cores = 64
+
+# One bit for each core, for every single line
+extra = cores / 8 / line
+print("extra memory:", round(100 * extra, 1), "%")`,
+          'Use larger lines: `128` bytes.',
+          'line = 64 ~> line = 128',
+          '6.2 %',
         ),
       ),
       page(

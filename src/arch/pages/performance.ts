@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   compare,
   dial,
   flip,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -46,9 +46,16 @@ From this perspective, it’s easier to understand why processors do so much to 
         `For decades, the clock got faster every year. Around 2005, it stopped.
 
 Since then, chips have become better in other ways: more work per tick, and more cores.`,
-        guess(
-          'Why?',
-          'Nobody needed it any more=Oh yes, they did.|*The chips got too hot=Yes. A faster clock needs a higher voltage, and power grows with its square.|Light is too slow=It’s a limit, but heat came first.',
+        python(
+          `volts = 1.4  # try 0.8
+ghz = 5
+
+# The voltage counts twice, because it's squared.
+heat = 16.3 * volts * volts * ghz
+print("heat:", round(heat), "watts")`,
+          'Use a lower voltage: `0.8`.',
+          'volts = 1.4 ~> volts = 0.8',
+          'heat: 52',
         ),
       ),
       page(
@@ -260,9 +267,15 @@ Eight gigahertz, and that’s been achieved only with liquid nitrogen. It would 
         `In 2000, one manufacturer bet everything on the clock. The chips had impressive numbers on the box, but they did little per tick.
 
 In the end, the manufacturer went back to an older, slower design and developed it further. Its descendants are in laptops to this day.`,
-        guess(
-          'What did the competitor do?',
-          'They built an even faster clock=They couldn’t keep up with that.|*They built slower chips that did more per tick=Yes. And since customers look at the gigahertz, they printed a comparison number on the box instead.|They gave up=On the contrary.',
+        python(
+          `ghz = 2
+per_tick = 1  # instructions, try 3
+
+# The other one ran at 4 GHz, with 1 per tick.
+print("billion per second:", ghz * per_tick / 1, "against 4.0")`,
+          'Do more per tick: `per_tick = 3`.',
+          'per_tick = 1 ~> per_tick = 3',
+          '6.0',
         ),
       ),
       page(
@@ -325,9 +338,14 @@ The [[speedup]] says how many times faster it gets. Ten cores bring 5.3. With a 
         `Everything depends on this one part. Even a small one has a big effect.
 
 The limit is one divided by the rest. 10% makes 10, and 1% makes 100.`,
-        guess(
-          'If 5% can’t be sped up, what’s the best you can get, with endless cores?',
-          '95 times as fast=Think of what stays: 5 of 100 seconds.|*20 times as fast=Yes. 100 ÷ 5 = 20. Not one bit more.|There’s no limit=There is: the 5 seconds will always be there.',
+        python(
+          `rest = 5  # percent, try 1
+
+# Imagine that everything else took no time at all.
+print("at most", 100 // rest, "times as fast")`,
+          'Bring the rest down to `1` percent.',
+          'rest = 5 ~> rest = 1',
+          'at most 100',
         ),
       ),
       page(
