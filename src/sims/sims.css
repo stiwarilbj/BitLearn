@@ -849,3 +849,327 @@
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
 }
+.gates-board {
+  fill: var(--shade);
+}
+.gates-wire {
+  fill: none;
+  stroke: #8b93a3;
+  stroke-width: 3;
+}
+.gates-wire.on {
+  stroke: #ff9a3d;
+  stroke-width: 4;
+}
+.gates-glow {
+  fill: none;
+  stroke: #ffe14a;
+  stroke-width: 5;
+  opacity: 0.55;
+}
+.gates-table {
+  overflow-x: auto;
+  justify-self: center;
+  max-width: 100%;
+}
+.gates-table table,
+.sql-table table {
+  border-collapse: collapse;
+}
+.gates-table :is(th, td) {
+  padding: 0.12em 0.8em;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.gates-table th {
+  color: var(--soft);
+  font-size: 0.9em;
+}
+.gates-table tr.here td {
+  background: color-mix(in srgb, #ffcf4a 30%, var(--bg));
+}
+.gates-table .fine {
+  color: var(--accent);
+}
+.gates-table .miss {
+  color: #c2321a;
+}
+[data-theme='dark'] .gates-table .miss {
+  color: #ff9d8a;
+}
+.cpu-side {
+  display: grid;
+  align-content: start;
+  gap: 0.6em;
+}
+.cpu-regs,
+.cpu-mem {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.9em, 1fr));
+  gap: 0.3em;
+}
+.cpu-mem {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.cpu-side div > div {
+  display: grid;
+  justify-items: center;
+  padding: 0.15em;
+  border: 2px solid var(--line);
+  border-radius: 0.4em;
+  background: var(--bg);
+}
+.cpu-side small {
+  color: var(--soft);
+  font-size: 0.74em;
+}
+.cpu-side div > div.stack {
+  background: color-mix(in srgb, #9fc3ff 40%, var(--bg));
+}
+.cpu-side div > div.new {
+  background: #ffcf4a;
+  border-color: #15171b;
+  color: #15171b;
+}
+.cpu-side .new small {
+  color: #15171b;
+}
+.pipe-code {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 24em);
+  margin: 0 auto;
+}
+.sim > .pipe-code {
+  margin: 0 auto;
+}
+.pipe-code button {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.22em 0.8em;
+  border: 2px solid transparent;
+  border-radius: 0.4em;
+  background: var(--shade);
+  color: var(--ink);
+  text-align: left;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+.pipe-code button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: color-mix(in srgb, #ffcf4a 40%, var(--bg));
+}
+.pipe-code code {
+  background: none;
+  padding: 0;
+  font-size: 0.9em;
+}
+.pipe-code small {
+  color: var(--soft);
+}
+.cache-sets {
+  display: grid;
+  gap: 0.3em;
+}
+.cache-sets > div {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2em;
+  border-radius: 0.5em;
+}
+.cache-sets > div.here {
+  background: color-mix(in srgb, #ffcf4a 25%, var(--bg));
+}
+.cache-sets small {
+  flex: 0 0 3.4em;
+  color: var(--soft);
+}
+.cache-sets b {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.15em 0.2em;
+  border: 2px solid var(--line);
+  border-radius: 0.4em;
+  background: var(--bg);
+  font-size: 0.86em;
+  text-align: center;
+}
+.cache-sets b.hit {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.cache-sets b.miss {
+  background: #ffa593;
+  color: #15171b;
+}
+.sim-stage text.bits-digit {
+  font-size: 23px;
+}
+.sim .bits-value {
+  color: var(--ink);
+  font-size: 2.3em;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+.cohere {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em;
+}
+.cohere section {
+  display: grid;
+  gap: 0.4em;
+}
+.cohere h4 {
+  margin: 0;
+  text-align: center;
+}
+.cohere section > div {
+  display: grid;
+  justify-items: center;
+  padding: 0.5em 0.2em;
+  border: 2px solid #15171b;
+  border-radius: 0.7em;
+  color: #15171b;
+  transition: background 0.25s;
+}
+.cohere section > div.off {
+  opacity: 0.65;
+}
+.cohere section > div b {
+  font-size: 1.5em;
+}
+.cohere strong {
+  font-size: 1.15em;
+}
+.predict {
+  display: grid;
+  gap: 0.35em;
+  justify-content: center;
+}
+.predict > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
+.predict small {
+  width: 5em;
+  color: var(--soft);
+}
+.predict i {
+  position: relative;
+  min-width: 2.1em;
+  padding: 0.12em 0.85em 0.12em 0.35em;
+  border: 1.5px solid #15171b;
+  border-radius: 0.4em;
+  background: #7fe5b4;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 800;
+}
+.predict i.miss {
+  background: #ffa593;
+}
+.predict i span {
+  position: absolute;
+  right: 0.25em;
+  bottom: 0;
+  font-size: 0.68em;
+}
+.predict-dial {
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+}
+.predict-dial span {
+  padding: 0.2em 0.6em;
+  border: 2px solid var(--line);
+  border-radius: 0.5em;
+  color: var(--soft);
+  text-align: center;
+}
+.predict-dial .here {
+  border-color: #15171b;
+  background: #ffcf4a;
+  color: #15171b;
+}
+.sql-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35em;
+}
+.sql-steps button {
+  padding: 0.25em 0.7em;
+  border: 2px solid var(--line);
+  border-radius: 2em;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9em;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sql-steps button[aria-pressed='true'] {
+  border-color: #15171b;
+  background: #ffcf4a;
+  color: #15171b;
+}
+.sql-table {
+  justify-self: center;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.sql-table :is(th, td) {
+  padding: 0.22em 0.8em;
+  border: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.sql-table em {
+  color: var(--soft);
+  font-size: 0.86em;
+}
+.sql-table tr.out td {
+  background: color-mix(in srgb, #ffa593 30%, var(--bg));
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+.sql-tables {
+  font-size: 0.92em;
+}
+.sql-tables summary {
+  cursor: pointer;
+  text-align: center;
+}
+.sql-tables ul {
+  margin: 0.4em 0 0;
+  padding-left: 1.2em;
+}
+.tcp-answer {
+  stroke: var(--soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 4;
+}
+.tx-data {
+  justify-self: center;
+}
+.tx-data table {
+  border-collapse: collapse;
+}
+.tx-data :is(th, td) {
+  padding: 0.2em 0.9em;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.tx-data th:first-child {
+  text-align: left;
+}
+.tx-data td.mine {
+  background: #ffcf4a;
+  color: #15171b;
+  font-weight: 800;
+}

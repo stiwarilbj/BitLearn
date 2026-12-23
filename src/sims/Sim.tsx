@@ -5,7 +5,7 @@ import './sims.css'
 
 type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
 // Every group downloads when one of its simulators is opened for the first time.
-const views: { [K in SimName]?: View<K> } = {
+const views: { [K in SimName]: View<K> } = {
   net: lazy(() => import('./Net').then((m) => ({ default: m.NetSim }))),
   code: lazy(() => import('./Code').then((m) => ({ default: m.CodeSim }))),
   hill: lazy(() => import('./Learning').then((m) => ({ default: m.Hill }))),
@@ -38,6 +38,16 @@ const views: { [K in SimName]?: View<K> } = {
   heap: lazy(() => import('./System').then((m) => ({ default: m.HeapSim }))),
   disk: lazy(() => import('./System').then((m) => ({ default: m.Disk }))),
   translate: lazy(() => import('./System').then((m) => ({ default: m.Translate }))),
+  gates: lazy(() => import('./Machine').then((m) => ({ default: m.Gates }))),
+  cpu: lazy(() => import('./Machine').then((m) => ({ default: m.CpuSim }))),
+  pipe: lazy(() => import('./Machine').then((m) => ({ default: m.Pipe }))),
+  cache: lazy(() => import('./Machine').then((m) => ({ default: m.Cache }))),
+  bits: lazy(() => import('./Machine').then((m) => ({ default: m.Bits }))),
+  cohere: lazy(() => import('./Machine').then((m) => ({ default: m.Cohere }))),
+  predict: lazy(() => import('./Machine').then((m) => ({ default: m.Predict }))),
+  sql: lazy(() => import('./Concepts').then((m) => ({ default: m.Sql }))),
+  tcp: lazy(() => import('./Concepts').then((m) => ({ default: m.Tcp }))),
+  tx: lazy(() => import('./Concepts').then((m) => ({ default: m.Tx }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

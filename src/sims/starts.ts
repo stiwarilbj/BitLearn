@@ -69,4 +69,41 @@ print(nums)`,
   heap: { blocks: '8 6 10 7 9 -2 -4' },
   disk: { head: 53, asks: [98, 183, 37, 122, 14, 124, 65, 67] },
   translate: { address: 0x37 },
-} as Partial<Sims> as Sims
+  gates: { circuit: 'half' },
+  cpu: {
+    code: `# Add up the cells 0 to 4
+      MOV  R1, 0
+      MOV  R2, 0
+loop: LOAD R3, [R2]
+      ADD  R1, R1, R3
+      ADD  R2, R2, 1
+      CMP  R2, 5
+      BLT  loop
+      STORE R1, 8
+      HALT`,
+    memory: '4 8 15 16 23',
+  },
+  pipe: {
+    code: `LOAD R1, 0
+LOAD R2, 1
+ADD R3, R1, R2
+LOAD R4, 2
+LOAD R5, 3
+ADD R6, R4, R5`,
+    forward: true,
+  },
+  cache: { walk: 'rows' },
+  bits: { kind: 'plain', value: 45 },
+  cohere: {},
+  predict: { pattern: 'TTTN', kind: 'one' },
+  sql: {
+    query: `SELECT city, COUNT(*) AS n
+FROM customers
+WHERE year = 2026
+GROUP BY city
+HAVING COUNT(*) >= 1
+ORDER BY n DESC`,
+  },
+  tcp: { delay: 5, window: 1 },
+  tx: { story: 'lost', level: 1 },
+}

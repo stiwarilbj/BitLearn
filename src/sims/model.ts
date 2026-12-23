@@ -64,7 +64,7 @@ export type Sims = {
   heap: { fit?: 'first' | 'best' | 'worst' | 'buddy'; blocks?: string }
   disk: { head?: number; asks: number[]; rule?: 'fcfs' | 'near' | 'look' | 'loop' }
   translate: { levels?: 1 | 2; address?: number; tlb?: boolean }
-  gates: { circuit: Circuit }
+  gates: { circuit: Circuit; blank?: boolean }
   cpu: { code: string; memory?: string }
   pipe: { code: string; forward?: boolean; guess?: boolean }
   cache: { size?: number; ways?: number; block?: number; walk?: Walk }
@@ -290,7 +290,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'Tiny processor',
     about: 'Write assembly and watch registers and memory change.',
     course: 'Computer Architecture',
-    numbers: 'halted steps r1 r2 r3 edited',
+    numbers: 'halted steps r1 r2 r3 edited failed',
   },
   pipe: {
     name: 'Pipeline',
@@ -314,7 +314,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'Three cores, one line',
     about: 'Let three cores read and write, and follow the state of each copy.',
     course: 'Computer Architecture',
-    numbers: 'messages owners sharers actions',
+    numbers: 'messages owners sharers actions free',
   },
   predict: {
     name: 'Guess the branch',
