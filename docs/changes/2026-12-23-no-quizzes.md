@@ -20,7 +20,7 @@
 | Computer Architecture                | 330      | 180                   | 41%  | 28%   | 30%      | gone    |
 | CS Concepts for Technical Interviews | 273      | 99                    | 42%  | 28%   | 30%      | gone    |
 | System Design Interviews             | 128      | 72                    | 43%  | 29%   | 29%      | gone    |
-| AI Agents and Agentic Systems        | 32       | 32                    | 43%  | 29%   | 29%      | next    |
+| AI Agents and Agentic Systems        | 96       | 96                    | 43%  | 29%   | 29%      | gone    |
 | Databases & Management               | 80       | 10                    | 43%  | 29%   | 29%      | next    |
 
 ## How it works

@@ -178,6 +178,7 @@ try {
     [704, 'computer-architecture'],
     [816, 'cs-concepts-for-technical-interviews'],
     [880, 'system-design-interviews'],
+    [944, 'ai-agents-and-agentic-systems'],
   ]) {
     await start(a, id)
     await save(a)
@@ -190,34 +191,6 @@ try {
     await click(a, 'Close')
   }
   // Carry a saved setting across devices before exporting all ten courses.
-  await a.goto(url + '#lesson/944')
-  await answerFirst(a, allLessons[943])
-  await click(a, 'Check answer')
-  await click(a, 'Continue')
-  await reach(a, 944, 'between')
-  await a.locator('.ai-control').nth(1).locator('button').nth(1).click()
-  await click(a, 'Bookmark lesson')
-  await click(a, 'Exit lesson')
-  await click(a, 'Sync')
-  await click(a, 'Sync now')
-  await a.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Close')
-  await b.goto(url + '#ai-agents-and-agentic-systems')
-  await click(b, 'Continue course')
-  await b.waitForURL(url + '#lesson/944')
-  assert.equal(
-    await b.locator('.ai-control').nth(1).locator('button[aria-pressed=true]').innerText(),
-    'On',
-  )
-  await b.locator('.ai-control').nth(0).locator('button').nth(6).click()
-  await click(b, 'Check answer')
-  await click(b, 'Back to course')
-  await click(b, 'Sync')
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(a, 'Close')
   await a.goto(url + '#lesson/1024')
   await answerFirst(a, allLessons[1023])
   await click(a, 'Check answer')
