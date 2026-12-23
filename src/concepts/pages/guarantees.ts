@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   choose,
   compare,
   dial,
   flip,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -60,9 +60,15 @@ In the first one, you’d have to send it again. In the second and third, that c
         `Asking again might be dangerous. Not asking could be wrong, too.
 
 You know this trick already, from the unit on transactions. It’s going to come up a third time.`,
-        guess(
-          'What’s the best way out?',
-          'Assume that it failed=Then you may pay twice.|*Ask again with the same request ID=Yes. If it’s been done, you get the old answer. If not, it’s done now.|Assume that it worked=Then the order may never arrive.',
+        python(
+          `then = "ask again"  # with the same number, try "give up"
+
+# Only one of them ends with an answer.
+print("you know for sure" if then == "ask again"
+      else "nobody knows if it was paid")`,
+          'Do nothing: `then = "give up"`.',
+          'then = "ask again" ~> then = "give up"',
+          'nobody knows',
         ),
       ),
       page(
@@ -212,9 +218,15 @@ You don’t even have to choose the same thing for the whole system. The shoppin
         `You’ll hear the CAP theorem explained like that. But is it a good description?
 
 So the honest version is: *when the network’s split, do you want to be right, or do you want to answer?*`,
-        guess(
-          'Can you do without the P, tolerance of network splits?',
-          'Yes, just pick C and A=Then you’d have to order a network that never fails.|*No, networks do fail=Yes. So it’s only about C or A, and only while it’s split.|Only in small systems=As soon as there are two machines, there’s a cable between them.',
+        python(
+          `cut = True  # is the connection broken? try False
+
+# You only have to choose while it's broken.
+print("you get:", "either always right or always an answer"
+      if cut else "both, always right and always an answer")`,
+          'Let the network work: set `cut` to `False`.',
+          'cut = True ~> cut = False',
+          'both',
         ),
       ),
       page(
@@ -252,9 +264,16 @@ That’s [[at least once]]: rather twice than not at all. Almost every message s
         `Every message system would love to promise it. Can’t they simply deliver each message exactly once?
 
 If a product promises *exactly once*, somebody did this work for you. It’s in there somewhere.`,
-        guess(
-          'Why is that so hard?',
-          'Nobody’s ever tried=Many have. There’s a reason why it doesn’t work.|*After a crash, nobody knows if it got through=Yes. You can repeat it, and risk two, or leave it, and risk none.|It’d be too slow=It isn’t about speed.',
+        python(
+          `post = "at most once"  # try "at least once"
+check_doubles = True
+
+# Often enough, and doubles get thrown away: that's the trick.
+print("effect:", "once" if post == "at least once" and check_doubles
+      else "once or never")`,
+          'Deliver as often as it takes, and check for doubles: `"at least once"`.',
+          'post = "at most once" ~> post = "at least once"',
+          '/effect: once$/',
         ),
       ),
     ],
@@ -333,9 +352,19 @@ It’s one of the most common mistakes in design interviews: *we’ll just add r
         `You split the users by their first letter. What could go wrong?
 
 Choosing the key is the most important decision in sharding. It’s also very hard to change afterward.`,
-        guess(
-          'What do you notice first?',
-          'Nothing, it’s simple=Simple, yes. But look at how the letters are distributed.|*Some parts get far too much=Yes. There are many more names with S than with X. That’s called a hot spot.|Names with accents are lost=That could be solved. The problem’s bigger.',
+        python(
+          `by = "country"  # try "number"
+customers = ["US"] * 70 + ["FR"] * 20 + ["IS"] * 10
+
+counts = {}
+for n, country in enumerate(customers):
+    # Numbers are spread evenly, countries never are.
+    part = country if by == "country" else n % 4
+    counts[part] = counts.get(part, 0) + 1
+print("largest part:", max(counts.values()), "of 100")`,
+          'Split by the customer’s number: `by = "number"`.',
+          'by = "country" ~> by = "number"',
+          'largest part: 25',
         ),
       ),
       page(

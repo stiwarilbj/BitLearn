@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
   compare,
   dial,
-  guess,
   labels,
   lesson,
   lines,
@@ -325,9 +325,20 @@ If you take the oldest first, from a *queue*, everything nearby gets its turn be
         `In a tree, there’s only one way to each place. In a graph, there can be many.
 
 If this is missing in your code, it’s the first thing an interviewer notices. And your program never ends.`,
-        guess(
-          'What do you need so that you don’t visit a place twice?',
-          'A counter=It doesn’t tell you where you’ve been.|*A set of places you’ve seen=Yes. And mark them when you put them in line, not when you take them out.|A second queue=It would only get longer.',
+        python(
+          `remember = False  # try True
+roads = {"A": ["B"], "B": ["C"], "C": ["A"]}  # a circle
+
+todo, seen, visits = ["A"], set(), 0
+while todo and visits < 1000:
+    place = todo.pop()
+    visits += 1
+    seen.add(place)
+    todo += [p for p in roads[place] if not remember or p not in seen]
+print("visits:", visits)`,
+          'Remember where you’ve been: set `remember` to `True`.',
+          'remember = False ~> remember = True',
+          'visits: 3',
         ),
       ),
       page(
@@ -423,9 +434,14 @@ Each time is written down once and crossed off once. So on average, it costs nea
         `You could just have a counter that’s set to zero every minute.
 
 That may be good enough! A good answer names both, and asks how exact it has to be.`,
-        guess(
-          'The limit is 100 per minute. What’s the most someone can do in two seconds?',
-          '100=Think about the moment when it’s reset.|*200=Yes. 100 at 0:59, and another 100 at 1:01.|Unlimited=It’s limited, only less strictly than you’d think.',
+        python(
+          `minutes = [100, 100]  # try [30, 30]
+
+# All at the end of one minute, then all at the start of the next
+print("within two seconds:", sum(minutes), "- the limit was 100")`,
+          'Let them come more evenly: `[30, 30]`.',
+          'minutes = [100, 100] ~> minutes = [30, 30]',
+          'within two seconds: 60',
         ),
       ),
       page(

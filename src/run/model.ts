@@ -106,7 +106,7 @@ export function tables(before: string): (Table & { name: string })[] {
     if (!m) return []
     const cell = (s: string) => {
       const x = s.trim()
-      return x === 'NULL' ? null : /^-?\d+(\.\d+)?$/.test(x) ? +x : x
+      return x.toUpperCase() === 'NULL' ? null : /^-?\d+(\.\d+)?$/.test(x) ? +x : x
     }
     return [
       {

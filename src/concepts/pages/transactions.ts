@@ -1,9 +1,9 @@
+import { python, sql } from '../../run/model.ts'
 import {
   balance,
   code,
   compare,
   flip,
-  guess,
   labels,
   lanes,
   lesson,
@@ -44,9 +44,16 @@ The *C* is a little out of place. It’s more your job than the database’s. Yo
         `The frame is always the same: open, change, confirm. What happens if the program crashes in the middle?
 
 Between *BEGIN* and *COMMIT*, nothing’s final. That’s the entire idea, and it carries the financial system.`,
-        guess(
-          'The program dies after the first UPDATE. What’s in the database?',
-          'The money’s been taken=It would be without a transaction.|*Everything’s as it was before=Yes. Without a COMMIT, it’s undone. That’s called a rollback.|Half of it=That’s exactly what atomicity rules out.',
+        sql(
+          `BEGIN;
+UPDATE accounts SET money = money - 30 WHERE name = 'Ann';
+UPDATE accounts SET money = money + 30 WHERE name = 'Ben';
+ROLLBACK; -- never happened, try COMMIT
+SELECT * FROM accounts;`,
+          'Finish it properly: replace `ROLLBACK` with `COMMIT`.',
+          'ROLLBACK; ~> COMMIT;',
+          'Ann | 70',
+          'accounts(name, money): Ann, 100; Ben, 50',
         ),
       ),
       page(
@@ -156,9 +163,15 @@ At the higher levels, A sees the data as it was at the start, no matter what the
         `How can a report run for ten minutes without stopping everybody?
 
 Many databases do it this way. It’s called *MVCC*, and that’s an abbreviation you should have heard of.`,
-        guess(
-          'What’s the trick?',
-          'Everyone has to wait=For ten minutes, nobody could buy anything.|*It keeps old versions of the rows=Yes. The report reads the versions from the time it began. New ones don’t bother it.|It copies the whole database first=For a large one, that would take longer than the report.',
+        python(
+          `started = 5  # try 8
+versions = [(1, 20), (7, 25)]  # (written at, price)
+
+# Take the newest version that was there when you started.
+print("sees:", [v for at, v in versions if at <= started][-1])`,
+          'Start the report later: `started = 8`.',
+          'started = 5 ~> started = 8',
+          'sees: 25',
         ),
       ),
       page(
@@ -210,9 +223,15 @@ That's a [[phantom]]: a new row that also matches the question. If you're asked 
         `A meeting room may only be booked once per hour. You check: is anything there between 2 and 3? No. So you enter your booking.
 
 The solution’s usually a rule in the database itself, for example that periods in the same room may not overlap.`,
-        guess(
-          'Someone else does the same thing at the same moment. What happens?',
-          'One of them has to wait=For what? There’s no row that could be locked.|*The room’s booked twice=Yes. Neither saw the other one. You can’t lock an empty slot like a row.|Both are rejected=By default, nobody notices anything.',
+        sql(
+          `CREATE TABLE room (slot TEXT);
+-- Both looked first and saw that it was free.
+INSERT OR IGNORE INTO room VALUES ('Fri 10:00');
+INSERT OR IGNORE INTO room VALUES ('Fri 10:00');
+SELECT 'booked' AS what, COUNT(*) AS times FROM room;`,
+          'Let the database guard it: add `UNIQUE`.',
+          'slot TEXT ~> slot TEXT UNIQUE',
+          'booked | 1',
         ),
       ),
       page(
@@ -415,9 +434,16 @@ So you say: *I’m the one with order number 4471. Is it there?* With this numbe
         `A small decision with big consequences.
 
 It has to be made *before the first attempt* and be stored somewhere, so that even a restarted app uses the same one again.`,
-        guess(
-          'Who should make up the number?',
-          'The server, when the request comes in=Then the second request would get a new one, and look like a new order.|*The app, before it sends anything=Yes. Only then do both attempts have the same number.|The payment service=It’s only asked later.',
+        python(
+          `made_by = "server"  # try "app"
+tries = ["n1", "n2"] if made_by == "server" else ["n1", "n1"]
+
+# A new number for each try makes them look like two orders.
+print("second try:", "seen before" if tries[0] == tries[1]
+      else "looks like a new order")`,
+          'Let the app make it up before sending: `"app"`.',
+          'made_by = "server" ~> made_by = "app"',
+          'seen before',
         ),
       ),
     ],

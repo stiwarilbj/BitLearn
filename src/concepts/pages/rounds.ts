@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
   flip,
-  guess,
   lanes,
   lesson,
   lines,
@@ -51,9 +51,15 @@ So in this round, first ask: *how many servers are there?* With just one, there�
         `That does exist. It’s called *sticky sessions*. What do you say to it?
 
 It isn’t wrong, but it’s a crutch. Say that it’s a quick fix, and then name the real solution.`,
-        guess(
-          'Where’s the catch?',
-          'There isn’t one=As long as every server lives forever.|*If that server fails, all its carts are gone=Yes. And you can’t restart it without annoying people.|It’s forbidden=It’s quite common, and sometimes good enough.',
+        python(
+          `down = None  # try 1
+carts_on = {0: ["Ann"], 1: ["Bo"], 2: ["Cy"]}
+
+# It works fine, until one of them needs a restart.
+print("carts lost:", carts_on.get(down, []))`,
+          'Let server 1 fail: `down = 1`.',
+          'down = None ~> down = 1',
+          "lost: ['Bo']",
         ),
       ),
       page(
@@ -140,9 +146,17 @@ You could ask the last one. But they only passed on what they heard. So you go a
         `There are five places between the source and the screen. Which one do you look at first?
 
 That’s bisecting again. It works in space just as it does in time.`,
-        guess(
-          'Where do you begin?',
-          'At the screen=You already know that it’s wrong there.|*In the middle=Yes. If it’s right there, the mistake’s behind it. If it’s wrong, it’s in front.|Anywhere=With luck, that works, too. But luck isn’t a plan.',
+        python(
+          `stations = 8  # try 1000
+
+left, looks = stations, 0
+while left > 1:
+    left = -(-left // 2)  # half of them are out
+    looks += 1
+print("looks:", looks)`,
+          'Take a longer path: `1000` stations.',
+          'stations = 8 ~> stations = 1000',
+          'looks: 10',
         ),
       ),
     ],
@@ -253,9 +267,15 @@ If you’re shown code like this, look for a list that’s only ever added to. T
         `You write batch after batch over the network. The customer has a slow connection. Where does the data go in the meantime?
 
 You’ve heard of this one: *backpressure*. Every pipe needs a way to say *stop*.`,
-        guess(
-          'What happens?',
-          'It gets lost=TCP doesn’t lose anything.|*It piles up in your memory=It does if nobody stops you. A good library makes you wait until there’s room again.|The customer’s computer stores it=It hasn’t even got it yet.',
+        python(
+          `wait = False  # try True
+read, sent = 50, 10  # MB per second
+
+# If you don't wait, everything unsent stays with you.
+print("piled up:", 0 if wait else (read - sent) * 10, "MB")`,
+          'Wait for the receiver: set `wait` to `True`.',
+          'wait = False ~> wait = True',
+          'piled up: 0 MB',
         ),
       ),
       page(
@@ -310,9 +330,15 @@ The big customer hardly loses anything. For the small one, it changes everything
         `It’s the first idea most people have. What’s wrong with it?
 
 A gap that’s there gets filled. So you need a rule, not just more room.`,
-        guess(
-          'What happens with twice as many servers?',
-          'The problem’s solved=Until the next import.|*The big one just fills up twice as many=Yes. If nobody stops them, they take whatever’s there.|It gets slower=It gets faster. But the unfairness stays.',
+        python(
+          `servers = 2  # try 20
+big_customer = 1000  # jobs, all at once
+
+# More servers make the line faster, but it's still in front.
+print("others wait:", big_customer // servers, "rounds")`,
+          'Take ten times as many: `servers = 20`.',
+          'servers = 2 ~> servers = 20',
+          '/others wait: 50 r/',
         ),
       ),
       page(
@@ -347,9 +373,15 @@ Changing a database while people are using it is a [[migration]]. It works just 
         `Renaming a column takes a millisecond. So why all this effort?
 
 There’s always a moment when both are running. You can’t avoid it. You can only be ready for it.`,
-        guess(
-          'What happens during the update?',
-          'Nothing. It’s only a millisecond=For the database, yes. But who’s asking it?|*The old servers ask for a name that’s gone=Yes. Ten servers aren’t updated in the same second. Until then, there are errors.|All the data’s lost=It’s all still there, only under a new name.',
+        python(
+          `seconds = 0  # until the last server is new, try 300
+requests = 50  # per second, for the old servers
+
+# In reality, it's never zero.
+print("errors:", seconds * requests)`,
+          'Update the servers one by one: `seconds = 300`.',
+          'seconds = 0 ~> seconds = 300',
+          'errors: 15000',
         ),
       ),
     ],

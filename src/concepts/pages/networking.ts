@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   choose,
   code,
   compare,
   flip,
-  guess,
   labels,
   lanes,
   lengths,
@@ -38,9 +38,15 @@ On the internet, it’s the same with [[DNS]]. A name like *example.com* leads t
         `You’ll often hear that a DNS change takes a day to *spread across the internet*. Is that true?
 
 Nothing’s being spread. The old answers simply expire, one by one.`,
-        guess(
-          'How long does it really take?',
-          'Always 24 hours=That number comes from long TTLs in the past.|*As long as the TTL you had before the change=Yes. In the worst case, someone looked it up a second before you changed it.|It’s immediate=For anyone who hasn’t asked before, yes.',
+        python(
+          `before = 5  # minutes, before you changed anything, try 24 * 60
+now = 5  # the new, short time doesn't matter yet
+
+# Everyone still goes by what they were told back then.
+print("up to", round(max(before, now) / 60, 1), "hours")`,
+          'Take the time you had before: `before = 24 * 60`.',
+          'before = 5 ~> before = 24 * 60',
+          'up to 24.0 hours',
         ),
       ),
     ],
@@ -107,9 +113,15 @@ It’s called a [[resolver]]. Your internet provider runs one, and so do Google 
         `Billions of devices, and only 13 names for root servers. How does that work?
 
 A cache in the right place can take nearly all the load off a central server. Remember that for design questions.`,
-        guess(
-          'Why does it hold up?',
-          'They’re giant computers=They aren’t small. But that isn’t the reason.|*Hardly anyone has to ask them=Yes. The answer for .com is valid for two days. A resolver asks once and then knows it.|Only companies may ask=Anyone may.',
+        python(
+          `remembered = 99.9  # percent, try 0
+questions = 1_000_000  # each second
+
+# Almost everyone knows by heart who takes care of .com.
+print("at the root:", round(questions * (100 - remembered) / 100))`,
+          'Let nobody remember it: `remembered = 0`.',
+          'remembered = 99.9 ~> remembered = 0',
+          'at the root: 1000000',
         ),
       ),
       page(
@@ -159,9 +171,16 @@ The larger the number, the smaller the area. It takes some getting used to.`,
         `No sign fits? Then there’s one more: *all other directions*.
 
 Your router at home knows hardly more than that. Whatever isn’t in the house goes to the provider.`,
-        guess(
-          'How is “all other directions” written?',
-          '255.255.255.255=That’s a different special address.|*0.0.0.0/0=Yes. Zero bits have to match, so it fits every address. And it’s the least exact one.|10.0.0.0/8=It only fits addresses that begin with 10.',
+        python(
+          `default = "D"  # 0.0.0.0/0 fits everything, try None
+known = {"10": "A"}
+to = "8.8.8.8"
+
+# Without it, a router knows nothing about the rest of the world.
+print(known.get(to.split(".")[0]) or default or "no way there")`,
+          'Take away the last sign: `default = None`.',
+          'default = "D" ~> default = None',
+          'no way there',
         ),
       ),
       page(
@@ -213,9 +232,15 @@ If at least one of them is different, it’s a different connection. That’s th
         `*A port number has 16 bits. So a server can have at most 65,535 connections, right?* It’s a trap, and a popular one.
 
 Limits do exist, but somewhere else: memory, and the number of open files.`,
-        guess(
-          'Is that right?',
-          'Yes, one port for each=The server doesn’t use up any ports. It’s always 443.|*No, that’s only the limit for one client=Yes. *One* client can open about that many to *one* server. But there can be any number of clients.|No, it’s 1,024=Those are the ports with reserved numbers.',
+        python(
+          `clients = 1  # try 1000
+ports = 65535 - 1023  # that one client can use
+
+# The server doesn't use up any new ports for this.
+print("possible conversations with one door:", clients * ports)`,
+          'Bring `1000` clients.',
+          'clients = 1 ~> clients = 1000',
+          '64512000',
         ),
       ),
       page(
@@ -267,9 +292,16 @@ No fast connection helps against this. It’s distance, and light can only go so
         `Why don’t they simply begin counting at 0?
 
 You won’t be asked that in every interview. But it’s a nice example of how security hides in small things.`,
-        guess(
-          'What’s the point of the random number?',
-          'It’s faster=It makes no difference to the speed.|*So a stranger can’t guess it and join in=Yes. Whoever knows the number could slip in packets.|There’s no reason=With a fixed one, old packets and attackers would have it easy.',
+        python(
+          `import random
+random_start = True  # try False
+number = random.randrange(1_000_000_000) if random_start else 1000
+
+# A stranger who can't listen has to guess the number.
+print("the stranger is in" if number == 1000 else "wrong number, out")`,
+          'Always start at the same number: set `random_start` to `False`.',
+          'random_start = True ~> random_start = False',
+          'the stranger is in',
         ),
       ),
       page(
@@ -373,9 +405,15 @@ You’ve probably never noticed. With a delay of a second, though, you’d keep 
         `Many people say yes, and that’s not quite right.
 
 A good way to put it: *UDP doesn’t make you wait for things you no longer need*.`,
-        guess(
-          'Does a UDP packet travel faster?',
-          'Yes=It’s the same cable and the same light.|*No, but nobody has to wait for lost ones=Yes. The advantage is in what’s left out: no handshake, no waiting for order.|It’s slower=Not on its way, either.',
+        python(
+          `lost = 2  # packets, try 0
+trip = 50  # ms, the same for both
+
+# TCP sends a lost one again, and that takes another round trip.
+print("UDP:", trip, "ms, TCP:", trip + lost * 2 * trip, "ms")`,
+          'Lose none of them: `lost = 0`.',
+          'lost = 2 ~> lost = 0',
+          'UDP: 50 ms, TCP: 50 ms',
         ),
       ),
       page(

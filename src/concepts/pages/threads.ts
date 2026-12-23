@@ -1,3 +1,4 @@
+import { python, js } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   labels,
   lanes,
   lesson,
@@ -274,9 +274,17 @@ If you see *if* before a *wait* in an interview, say something. There’s a good
         `The thread looks: empty. It wants to go to sleep. Right at that moment, something arrives, and there’s a call.
 
 That’s why *let go of the lock* and *fall asleep* are a single step. Nobody can slip in between.`,
-        guess(
-          'What if looking and sleeping were two separate steps?',
-          'It would wake up anyway=The call is already over. Nobody repeats it.|*It sleeps through the call=Yes. It’s called a lost wakeup. It may sleep forever.|It would get two loaves=It gets none at all.',
+        python(
+          `in_one_step = False  # try True
+
+if in_one_step:
+    print("looks and lies down, call comes: wakes up")
+else:
+    # The call comes exactly between the two.
+    print("looks, call comes, lies down: sleeps forever")`,
+          'Do both in one step: set `in_one_step` to `True`.',
+          'in_one_step = False ~> in_one_step = True',
+          'wakes up',
         ),
       ),
       page(
@@ -325,9 +333,20 @@ That’s the weak spot. One slow function, and *everyone* feels it, even those w
         `Many people think that it makes something run in parallel. It doesn’t.
 
 So without a waiting point, there’s no switch. A loop with a million rounds and no *await* in it blocks everything.`,
-        guess(
-          'What does it say?',
-          'Do this on another core=It all stays on the same thread.|*I’m waiting here, let others go first=Yes. It’s a place where the loop may switch.|Stop everything until it’s done=Only this one task stops. The others go on.',
+        js(
+          `const order = []
+const tea = async () => {
+  await null // I'm waiting, others may go on
+  order.push('tea')
+}
+tea() // try await tea()
+order.push('toast')
+await null
+await null
+console.log(order.join())`,
+          'Wait for the first one: put `await` in front of `tea()`.',
+          'tea() // ~> await tea() //',
+          'tea,toast',
         ),
       ),
       page(
@@ -374,9 +393,18 @@ Without one of these, it isn’t *probably fine*. It’s undefined.`,
         `A loop is waiting for a flag, and it never ends, although another thread has set it long ago.
 
 In a debugger, it works, because that turns the optimizing off. That’s how you recognize this kind of bug.`,
-        guess(
-          'What’s happened?',
-          'The other thread has crashed=The flag was set. It has done its job.|*The compiler reads the flag only once=Yes. It sees that nothing in the loop changes it, and moves the reading out.|The flag was set too early=Then it’d be true all the more.',
+        python(
+          `volatile = False  # really look each time? try True
+
+remembered = False  # looked at once, before the loop
+for n in range(1, 100):
+    flag = n >= 3  # another thread raises it in round 3
+    if flag if volatile else remembered:
+        break
+print("stops after", n, "rounds" if volatile else "rounds, too late")`,
+          'Read it each time: set `volatile` to `True`.',
+          'volatile = False ~> volatile = True',
+          'stops after 3 rounds',
         ),
       ),
       page(
@@ -445,9 +473,17 @@ After that, everything else is easier. For each idea, you only have to ask: does
         `The unit in four questions.
 
 From threads to something that comes up in *every* interview: how fast is it, and what do you store things in?`,
-        guess(
-          'A program is hanging, and the processor is idle. What’s your first suspicion?',
-          'An endless loop=Then the processor would be at 100%.|*A deadlock=Yes. Everyone’s waiting, and nobody’s computing.|A race condition=That gives wrong results, but it doesn’t hang.',
+        python(
+          `cpu = 0  # percent, try 100
+answers = False
+
+if not answers:
+    # Quiet and stuck, or busy and stuck: two very different bugs
+    print("first suspicion:",
+          "an endless loop" if cpu > 90 else "a deadlock")`,
+          'Keep the processor busy: `cpu = 100`.',
+          'cpu = 0 ~> cpu = 100',
+          'an endless loop',
         ),
       ),
     ],

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lanes,
   lesson,
   lines,
@@ -53,9 +53,15 @@ It's the *same* number of visitors, and suddenly there's no room. That's how a s
         `500 queries per second, and each one takes 10 ms. How many connections do you need?
 
 You’ve done in one line what other people solve by trial and error.`,
-        guess(
-          'What do you say?',
-          '500, one for each=Then 495 of them would be idle.|*5, and a few more as a reserve=Yes. 500 × 0.01 = 5. With some reserve, you’d take 10.|50=That’s ten times as many as you’d need on average.',
+        python(
+          `queries = 100  # per second
+takes = 0.05  # seconds, try 0.01
+
+# A few more on top, for the rush in between
+print("needed:", round(queries * takes), "and a small reserve")`,
+          'Make each query faster: `takes = 0.01`.',
+          'takes = 0.05 ~> takes = 0.01',
+          'needed: 1',
         ),
       ),
       page(
@@ -107,9 +113,16 @@ p50 is what it’s usually like. The high ones, such as p99, are what people com
         `A shop looks at its p99 and thinks: *that’s only one percent.* Who might it be?
 
 Amazon noticed this years ago. That’s why they look at even higher percentiles.`,
-        guess(
-          'What do you suspect?',
-          'People with a slow connection=Them, too. But there’s something worse.|*Often the best customers=Yes. Someone with 500 orders in their account has more data, and so everything takes longer.|Bots=Perhaps a few. But that’s not a comforting thought.',
+        python(
+          `slower_than = 0  # ms, try 1000
+people = [(80, 2), (90, 1), (100, 3), (2400, 50)]  # (ms, orders)
+
+orders = [n for ms, n in people if ms > slower_than]
+# Whoever has a lot of data often waits the longest.
+print("orders each:", sum(orders) / len(orders))`,
+          'Look at the slow ones only: `slower_than = 1000`.',
+          'slower_than = 0 ~> slower_than = 1000',
+          'orders each: 50.0',
         ),
       ),
       page(
@@ -214,9 +227,15 @@ If it's only a rush, the queue catches it and is empty again later. If it's a fl
         `There are 6,000 jobs in the queue, and 40 are done every second.
 
 By then, many of them have given up, and you’re working for nobody. That’s why a good queue has a limit.`,
-        guess(
-          'How long until a new one gets its turn?',
-          'Right away=First come 6,000 others.|*Two and a half minutes=Yes. 6,000 ÷ 40 = 150 seconds.|40 seconds=That’s the speed, not the waiting time.',
+        python(
+          `limit = 6000  # jobs in line, try 100
+done = 40  # per second
+
+# Rather turn someone away at once than let them wait for nothing
+print("the last one waits", limit / done, "s")`,
+          'Allow only `100` in line.',
+          'limit = 6000 ~> limit = 100',
+          '2.5 s',
         ),
       ),
       page(
@@ -265,9 +284,14 @@ A break that gets longer isn't enough. They'd still march in step. Add some chan
         `There are three layers one above the other. Which one should do it?
 
 The others pass on the error right away. That way, two attempts stay two attempts.`,
-        guess(
-          'What do you suggest?',
-          'All of them, just to be safe=Then the numbers get multiplied.|*Only one, and best the top one=Yes. It knows whether it’s still worth it, since the user’s right behind it.|None=A short hiccup would then be an error every time.',
+        python(
+          `layers = 3  # that try again, try 1
+
+# If only one of them repeats, it adds up instead of multiplying.
+print("at most", 3 ** layers, "calls for one click")`,
+          'Only let one do it: `layers = 1`.',
+          'layers = 3 ~> layers = 1',
+          '3 calls',
         ),
       ),
       page(
@@ -372,9 +396,14 @@ Each additional nine costs about ten times as much effort. So always ask: *who�
         `Your page needs three services, and each one is up 99.9% of the time.
 
 That’s why you can’t promise more than the services you depend on. Unless you can do without them for a while.`,
-        guess(
-          'How often is your page up?',
-          '99.9%, like the others=That’d only be true if they always failed at the same time.|*About 99.7%=Yes. 0.999 × 0.999 × 0.999. The gaps add up.|99.97%=It gets less, and not more.',
+        python(
+          `services = 3  # each is up 99.9% of the time, try 10
+
+# All of them have to be up at the same moment.
+print("your page is up:", round(100 * 0.999 ** services, 1), "%")`,
+          'Depend on `10` of them.',
+          'services = 3 ~> services = 10',
+          '99.0 %',
         ),
       ),
       page(
@@ -436,9 +465,16 @@ Each one passes on only what’s left. Many frameworks, gRPC for example, do thi
         `The client has given up, and the page is closed. What does the database do?
 
 Under heavy load, it gets worse and worse: the longer it takes, the more people leave, and the more work is wasted.`,
-        guess(
-          'What do you think?',
-          'It notices and stops=Only if somebody tells it to.|*It goes on calculating=Yes. It’s working on an answer that nobody’s waiting for.|It sends an error=To whom? Nobody’s there any more.',
+        python(
+          `tell = False  # try True
+report, customer_leaves = 30, 1  # seconds
+
+# Without a word, it goes on calculating to the end.
+print("the server stops after",
+      customer_leaves if tell else report, "s")`,
+          'Tell the others when the customer leaves: set `tell` to `True`.',
+          'tell = False ~> tell = True',
+          'stops after 1 s',
         ),
       ),
       page(

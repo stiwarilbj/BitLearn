@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   dial,
   flip,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -54,9 +54,16 @@ So a process can’t even *name* the memory of another one. There’s nothing to
         `Yes, if both want to. The operating system can enter the same [[frame]] in both maps.
 
 It’s the fastest way for two processes to talk. But then you’re also back to all the trouble that threads have.`,
-        guess(
-          'Does the shared memory have the same address in both?',
-          'Yes, it has to=It may, but it doesn’t have to.|*Not necessarily=Yes. In one, it can be 1000, and in the other 7000. Only the frame is the same.|No, never=By chance or by choice, it can be.',
+        python(
+          `shared_at = {"A": 0x5000, "B": 0x9000}  # try the same for B
+pointer = 0x5008  # A wrote this into the shared memory
+
+# For B, it only makes sense if the area starts at the same place.
+ok = shared_at["B"] <= pointer < shared_at["B"] + 0x1000
+print("the pointer", "works" if ok else "leads B to nowhere")`,
+          'Give B the same address: `0x5000`.',
+          '0x9000 ~> 0x5000',
+          'the pointer works',
         ),
       ),
       page(
@@ -110,9 +117,17 @@ The name *t* lived for a microsecond. The list may live for years.`,
         `In Python and Java, you don’t have to think about it. In C, you decide yourself, and you can get it wrong.
 
 That’s a favorite question for jobs with C or C++: *what’s wrong with this function?*`,
-        guess(
-          'A C function returns the address of a local array. What happens?',
-          'Nothing special=It’s one of the best-known mistakes there is.|*The caller gets an address that’s gone=Yes. The next call will overwrite it. It may even work for a while.|The array moves to the heap=C doesn’t do that on its own.',
+        python(
+          `keep = False  # C has "static" for this, try True
+frame = {"numbers": 7}
+
+if not keep:
+    # When the function returns, its desk gets wiped.
+    frame = {"numbers": "leftovers of the next function"}
+print("still there:" if keep else "found:", frame["numbers"])`,
+          'Keep it after the return: set `keep` to `True`.',
+          'keep = False ~> keep = True',
+          'still there: 7',
         ),
       ),
       page(
@@ -165,9 +180,16 @@ Neither of them notices anything. Only this first write takes a bit longer than 
         `The best-known example is Redis, a database that keeps everything in memory.
 
 Mention an example like this, and it’s clear that you don’t just know the definition.`,
-        guess(
-          'How does it save 20 GB to disk without stopping?',
-          'It stops for a moment=20 GB would take far too long.|*It forks, and the child saves a frozen copy=Yes. The parent keeps working. Only pages that change in the meantime are copied.|It saves only the changes=It can do that, too, but this is how the full copy is made.',
+        python(
+          `fork = True  # try False
+gigabytes = 20
+
+# A fork only copies the map. A real copy has to move everything.
+seconds = 0.02 if fork else gigabytes * 1.0
+print("the database stands still:", seconds, "s")`,
+          'Copy it all at once: set `fork` to `False`.',
+          'fork = True ~> fork = False',
+          'stands still: 20.0 s',
         ),
       ),
       page(
@@ -217,9 +239,17 @@ Only the last one is an error. So a page fault is completely normal, and there a
         `A new page could just contain whatever happens to be in there. Clearing it costs time, after all.
 
 Security questions like this often hide in ordinary topics. It’s worth keeping an eye out for them.`,
-        guess(
-          'Why does the kernel clear it anyway?',
-          'So programs can rely on zeros=It’s nice, but not the main reason.|*Old passwords could still be in there=Yes. The frame may have belonged to another process a moment ago.|Because the hardware requires it=The hardware doesn’t care.',
+        python(
+          `clear = False  # try True
+page = ["pass", "word", "1234"]  # from the program before you
+
+if clear:
+    page = [0, 0, 0]
+# Without clearing, you could read what others left behind.
+print("your new page:", page)`,
+          'Clear it first: set `clear` to `True`.',
+          'clear = False ~> clear = True',
+          '[0, 0, 0]',
         ),
       ),
       page(
@@ -324,9 +354,14 @@ There’s a rule of thumb for this: *cores × (1 + waiting ÷ computing)*. Here,
         `Why not a thousand threads, just to be safe?
 
 So the size of a pool is always a decision, never a default. If you’re asked for one, ask about the waiting time first.`,
-        guess(
-          'What’s the problem?',
-          'There isn’t one=Try it with a real server.|*Each one costs memory, and switching takes time=Yes. And the database behind it may not be able to handle a thousand at once.|The computer allows only 100=It’d allow far more.',
+        python(
+          `threads = 100  # try 2000
+
+# Each one gets its own stack, whether it does anything or not.
+print("memory just for the stacks:", threads * 1, "MB")`,
+          'Start `2000` of them.',
+          'threads = 100 ~> threads = 2000',
+          '2000 MB',
         ),
       ),
       page(

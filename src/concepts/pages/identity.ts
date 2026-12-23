@@ -1,8 +1,8 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   flip,
-  guess,
   labels,
   lanes,
   lesson,
@@ -36,9 +36,17 @@ export const identity = [
         `You’re signed in and look at your invoice at */invoices/1041*. What happens if you change the number to 1042?
 
 This is number one on the OWASP list of the most dangerous flaws in web applications. It isn’t clever hacking. It’s someone changing a number.`,
-        guess(
-          'What do you hope for, and what do you often get?',
-          'An error, nearly always=You’d hope so.|*Far too often, someone else’s invoice=Yes. The server checks that you’re signed in, and forgets to check whether it’s yours.|The home page=That would at least be harmless.',
+        python(
+          `check_owner = False  # try True
+invoices = {41: "Ann", 42: "Bo"}
+me, wanted = "Ann", 42  # just one more than Ann's own number
+
+mine = invoices[wanted] == me
+print("404" if check_owner and not mine
+      else "here's the invoice of " + invoices[wanted])`,
+          'Ask who it belongs to: set `check_owner` to `True`.',
+          'check_owner = False ~> check_owner = True',
+          '404',
         ),
       ),
     ],
@@ -150,9 +158,16 @@ All three cost you nothing but a few words. If you see a session cookie without 
         `*SameSite* has two useful settings. What’s the catch with the strict one?
 
 *Lax* is therefore the usual choice, and by now the default in many browsers. *Strict* is for the bank.`,
-        guess(
-          'You click on a link to your shop in an email. With Strict, what do you see?',
-          'Everything as usual=The click came from somewhere else.|*You’re signed out=Yes. The cookie isn’t sent along, because you came from another site. Click on anything in the shop, and you’re back.|An error=It works, only without knowing who you are.',
+        python(
+          `rule = "Lax"  # try "Strict"
+comes_from = "a link in an email"
+
+# Strict doesn't even trust your own click from the outside.
+print("in the shop, you're", "signed out" if rule == "Strict"
+      else "still signed in")`,
+          'Take the strict one: `"Strict"`.',
+          'rule = "Lax" ~> rule = "Strict"',
+          'signed out',
         ),
       ),
       page(
@@ -208,9 +223,14 @@ With *OR 1 = 1*, the condition is true for every row. The attacker gets everybod
         `You could remove everything dangerous from the input. Why isn’t that enough?
 
 A [[prepared statement]] solves it for good: the query and the values take separate paths.`,
-        guess(
-          'What’s the problem with filtering?',
-          'It’s too slow=It’d be quick enough.|*You’ll always forget something=Yes. And Ms. O’Brien can’t sign up any more. It’s better not to mix them in the first place.|It’s forbidden=Nobody forbids it. It just isn’t reliable.',
+        python(
+          `typed = "x' OR 1=1"  # try "O'Brien"
+
+# The filter also breaks what was perfectly fine.
+print("searches for:", typed.replace("'", ""))`,
+          'Search for a real person: `"O\'Brien"`.',
+          'typed = "x\' OR 1=1" ~> typed = "O\'Brien"',
+          'OBrien',
         ),
       ),
       page(
@@ -259,9 +279,16 @@ Most frameworks do that for you. Your job is not to turn it off when it’s anno
         `Browsers don’t send many cookies to other sites any more by default. Isn’t the problem solved, then?
 
 In security, one wall is rarely enough. If one has a hole, the next one should be behind it.`,
-        guess(
-          'Can you do without the token?',
-          'Yes, SameSite is enough=It helps a lot. But older browsers and subdomains are gaps.|*Better not. Use both=Yes. Two layers, each of which covers for the other. It’s called defense in depth.|Yes, with HTTPS=HTTPS protects the way there. It’s got nothing to do with intent.',
+        python(
+          `browser = "new"  # try "old"
+cookie_rule_works = browser == "new"
+
+# Two locks are better than one, in case one is missing.
+print("stops it:", "the cookie rule and the token"
+      if cookie_rule_works else "only the token")`,
+          'Look at an older browser: `browser = "old"`.',
+          'browser = "new" ~> browser = "old"',
+          'only the token',
         ),
       ),
       page(
@@ -313,9 +340,14 @@ You can test it on your own site: copy the cookie, sign out, and use it again. I
         `A JWT carries everything within itself: who you are and how long it’s valid. The server doesn’t store anything. How do you sign out?
 
 It’s the best-known disadvantage of JWTs, and the follow-up question comes nearly every time.`,
-        guess(
-          'What’s the problem?',
-          'There isn’t one=Think about who could be asked whether it’s still valid.|*You can’t take it back=Yes. It’s valid until it expires. So you make it short, about 15 minutes, or keep a list of blocked ones.|It’s too long=It’s a bit longer than a normal number. That isn’t the problem.',
+        python(
+          `minutes = 1440  # how long a token is valid, try 15
+
+# Nobody keeps a list, so nobody can cross it off.
+print("a stolen one works for up to", minutes, "minutes")`,
+          'Make them expire sooner: `minutes = 15`.',
+          'minutes = 1440 ~> minutes = 15',
+          '15 minutes',
         ),
       ),
       page(
@@ -408,9 +440,16 @@ Rights can change at *any* time. So the question’s never *were you allowed to?
         `In the browser, the *Save* button’s gone gray. Is that enough?
 
 The button’s there for the *user*, so that they don’t type for nothing. The check on the server’s there for *safety*. You need both, for different reasons.`,
-        guess(
-          'Someone still wants to save. Can they?',
-          'No, the button’s off=A button’s only a picture. You can send the request without it.|*Yes, if the server doesn’t check=Right. Two lines in the console are enough.|Only an admin=The browser doesn’t know who’s an admin. It only says what it was told.',
+        python(
+          `server_checks = False  # try True
+button = "gray"
+
+# You don't need the button to send a request.
+print("sent without the button:",
+      "refused" if server_checks else "saved anyway")`,
+          'Let the server check, too: set `server_checks` to `True`.',
+          'server_checks = False ~> server_checks = True',
+          'refused',
         ),
       ),
     ],

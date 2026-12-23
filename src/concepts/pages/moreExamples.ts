@@ -911,8 +911,8 @@ SELECT COUNT(*) AS letters_to_send FROM outbox;`,
         'Remove the `--` in front of the second INSERT.',
         '-- INSERT INTO outbox ~> INSERT INTO outbox',
         'letters_to_send\n1',
-        `CREATE TABLE orders (id, item);
-CREATE TABLE outbox (id, text, status);`,
+        `orders(id, item):
+outbox(id, text, status):`,
       ),
     ),
   ],

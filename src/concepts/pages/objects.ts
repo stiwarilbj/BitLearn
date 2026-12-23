@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import { bars, heat } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
-  guess,
   lanes,
   lesson,
   links,
@@ -57,9 +57,17 @@ print(len(a))`,
         `This one shows up in every other Python interview. What does the second call print?
 
 If you see a list or a dictionary as a default value, you’ve found the bug. The usual cure is *None*, with a new list made inside the function.`,
-        guess(
-          'add(1) gives one item. What does add(2) give?',
-          'A list with only 2=It would if a new list were made each time.|*A list with 1 and 2=Yes. The default list is made once, when the function is defined.|An error=It runs without complaint. That’s what’s so nasty.',
+        python(
+          `def add(item, basket=[]):
+    # This list was made only once, when the function was defined.
+    basket.append(item)
+    return basket
+
+add(1)
+print(add(2))`,
+          'Make a new list instead: `basket = basket + [item]`.',
+          'basket.append(item) ~> basket = basket + [item]',
+          '[2]',
         ),
       ),
       page(
@@ -162,9 +170,16 @@ With types, it’s the same. The compiler checks whether a function called *writ
         `There’s a name for it: the *Liskov substitution principle*. In plain words: if someone expects a bird, any bird must do.
 
 Two questions are enough to check it. Does it ask for *more* than was agreed? Does it deliver *less*?`,
-        guess(
-          'Penguin is a Bird, and Bird has fly(). What’s wrong?',
-          'Nothing. A penguin is a bird=In biology, yes. In the program, someone will call *fly()*.|*Bird promises more than a penguin can keep=Yes. Not every bird can fly, so the promise was too big.|Penguin needs a fly() that does nothing=Then it’s silently wrong, and that’s worse.',
+        python(
+          `birds = ["eagle", "penguin"]  # who promises to fly?
+can_fly = ["eagle", "swallow"]
+
+broken = [b for b in birds if b not in can_fly]
+# Better not to promise it than to break it.
+print("broken promise:" if broken else "all of them fly", *broken)`,
+          'Turn it around: only flying birds promise `fly`.',
+          'birds = ["eagle", "penguin"] ~> birds = ["eagle", "swallow"]',
+          'all of them fly',
         ),
       ),
     ],
@@ -312,9 +327,22 @@ You write *open* once, and the closing comes for free. It doesn’t get any bett
         `It’ll clean up at some point, and files get closed along the way. So why not simply wait for that?
 
 Memory can wait. Files, connections and [[locks|lock]] can’t.`,
-        guess(
-          'What’s the problem with “at some point”?',
-          'It never closes files=In many languages, it does, eventually.|*There may be no open files left before that=Yes. Often, only about a thousand are allowed at once.|It takes too much memory=An open file takes hardly any.',
+        python(
+          `close = False  # try True
+allowed, open_, n = 1024, 0, 0
+
+for n in range(1, 5001):
+    open_ += 1
+    if open_ > allowed:
+        print("too many open files at number", n)
+        break
+    if close:
+        open_ -= 1  # you never know when a cleaner would do it
+else:
+    print("opened", n, "files")`,
+          'Close them right away: set `close` to `True`.',
+          'close = False ~> close = True',
+          'opened 5000 files',
         ),
       ),
       page(
@@ -473,9 +501,16 @@ print(len(a[0]))`,
         `In a shop, the order stores the address. A month later, the customer moves. What’s on the old invoice?
 
 That’s not a detail. An invoice is a document, and it mustn’t change afterward.`,
-        guess(
-          'The order refers to the customer’s address object. What does the invoice show?',
-          'The old address=Only if it had been copied at the time.|*The new one=Yes. History has been rewritten without anyone noticing.|Both=There’s only one object, so only one can be shown.',
+        python(
+          `customer = {"address": ["Rome"]}
+invoice = customer["address"]  # a link, not a copy
+
+customer["address"][0] = "Oslo"  # Ann moves in May
+# The invoice from March should still say what it said.
+print("invoice:", invoice[0])`,
+          'Copy it when you order: `list(customer["address"])`.',
+          'invoice = customer["address"] ~> invoice = list(customer["address"])',
+          'invoice: Rome',
         ),
       ),
       page(

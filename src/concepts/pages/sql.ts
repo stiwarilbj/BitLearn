@@ -1,9 +1,9 @@
+import { sql as query, python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
-  guess,
   lesson,
   links,
   note,
@@ -222,9 +222,19 @@ You couldn’t do it the other way around. You can’t count a pile that doesn�
         `You give a column a new name with *AS total*. In the WHERE, the database doesn’t know it. In the ORDER BY, it does. Why?
 
 If you know the order, you don’t have to remember any of these rules. You can work them out.`,
-        guess(
-          'What’s the reason?',
-          'It’s a bug=It’s like that in almost every database, and on purpose.|*The WHERE runs before the SELECT=Yes. The name doesn’t exist yet. When sorting, it does.|The name’s too short=The length doesn’t matter.',
+        python(
+          `used_in = "WHERE"  # try "ORDER BY"
+
+known = []
+for step in ["FROM", "WHERE", "GROUP BY", "SELECT", "ORDER BY"]:
+    if step == "SELECT":
+        known.append("total")  # SUM(price) AS total happens here
+    if step == used_in:
+        print(step, "knows" if "total" in known else "has no idea about",
+              "total")`,
+          'Use the name for sorting: `used_in = "ORDER BY"`.',
+          'used_in = "WHERE" ~> used_in = "ORDER BY"',
+          'ORDER BY knows total',
         ),
       ),
       page(
@@ -275,9 +285,16 @@ You don’t have to know the names. But you should be able to come up with an ex
         `On an old invoice, there’s the price at that time. Today, the product costs more. Should the invoice only point to the product?
 
 So ask yourself: *is it the same fact, or a different one that only happens to look the same?*`,
-        guess(
-          'What do you think?',
-          'Yes, each fact only once=Then all your old invoices would change with every new price.|*No, the price back then is a fact of its own=Yes. “What it cost on May 3” never changes again.|It makes no difference=The tax office sees it differently.',
+        query(
+          `-- The lamp was 20 dollars back then. Today it's 25.
+SELECT thing, things.price AS price -- try orders.price
+FROM orders
+JOIN things ON things.name = orders.thing;`,
+          'Look at what was paid: use `orders.price`.',
+          'things.price ~> orders.price',
+          '/^lamp \\| 20$/',
+          `orders(thing, price): lamp, 20
+things(name, price): lamp, 25`,
         ),
       ),
       page(
@@ -326,9 +343,15 @@ A rule of thumb: columns that you check with *=* come first. The one with a rang
         `You already have one on *(name, year)*. Now you need one for *name* alone. What do you do?
 
 In real life, there are often three or four indexes too many. Every one of them has to be updated with each change.`,
-        guess(
-          'Which is right?',
-          'Create a second one=You’d have the same thing twice.|*Nothing. The first one can do that already=Yes. It’s sorted by name first. The phone book can also find “all the Millers”.|Delete the first and create a new one=Then you’d lose the search with the year.',
+        query(
+          `CREATE INDEX by_both ON sales (shop, day);
+EXPLAIN QUERY PLAN
+-- The same index helps with one column and with both.
+SELECT * FROM sales WHERE shop = 'B';`,
+          "Search by both: `shop = 'B' AND day = 3`.",
+          "WHERE shop = 'B' ~> WHERE shop = 'B' AND day = 3",
+          '(shop=? AND day=?)',
+          'sales(shop, day): A, 1; B, 2; B, 3',
         ),
       ),
       page(

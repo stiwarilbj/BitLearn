@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   code,
   compare,
   dial,
   flip,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -99,9 +99,15 @@ The second one gets it in a millisecond. The first one has paid for everybody.`,
         `Somebody asks for product 999999 over and over. It doesn’t exist.
 
 It sounds odd to store *nothing*. But otherwise, anyone can go right past your cache.`,
-        guess(
-          'What happens with each request?',
-          'The cache answers=It has nothing stored under this name.|*It goes all the way to the database=Yes. That’s why you also store “doesn’t exist”, but only briefly.|There’s an error=It’s a perfectly normal question with a boring answer.',
+        python(
+          `keep_empty = False  # try True
+requests = 1000  # all for a page that doesn't exist
+
+# Without a note, each one has to find that out again.
+print(1 if keep_empty else requests, "reach the database")`,
+          'Remember the empty answer: set `keep_empty` to `True`.',
+          'keep_empty = False ~> keep_empty = True',
+          '1 reach',
         ),
       ),
       page(
@@ -154,9 +160,18 @@ From 1 second to 10 makes a huge difference. From 5 minutes to an hour, you hard
         `You start the server at midnight and fill the cache. Everything gets a TTL of one hour. What happens at 1 a.m.?
 
 That’s why you add a bit of chance: 60 minutes, plus or minus 5. It’s called *jitter*, and it’s one line of code.`,
-        guess(
-          'What do you expect?',
-          'Nothing special=Think about when each entry expires.|*Everything expires at once=Yes. The database gets everything at the same moment, every hour on the hour.|The cache gets faster=It’s empty at that moment.',
+        python(
+          `spread = 0  # seconds, try 30
+
+ends = {}
+for n in range(100):
+    until = 60 + (n % spread if spread else 0)
+    ends[until] = ends.get(until, 0) + 1
+# If everything expires together, everyone runs at once.
+print("busiest second:", max(ends.values()), "at the database")`,
+          'Spread them out a little: `spread = 30`.',
+          'spread = 0 ~> spread = 30',
+          'busiest second: 4',
         ),
       ),
       page(
@@ -211,9 +226,18 @@ For a moment, the old value’s visible. But then it’s gone, and nothing bring
         `Why not simply write the new value into the cache right away?
 
 If you delete, there’s no order to get wrong. The next one fetches whatever’s true then.`,
-        guess(
-          'Two people change it at almost the same time, to 8 and then to 9. What can happen?',
-          'Nothing, 9 wins=In the database, yes. In the cache, they may arrive the other way around.|*The cache ends up with 8=Yes. The two messages overtake each other, and the older one wins.|Both are lost=Both get there. It’s only the order that’s wrong.',
+        python(
+          `how = "overwrite"  # try "delete"
+database, cache = None, None
+
+for price in (8, 9):
+    database = price
+for price in (9, 8):  # they reach the cache the other way around
+    cache = price if how == "overwrite" else None
+print("database:", database, " cache:", cache or "empty, all good")`,
+          'Delete instead of writing: `how = "delete"`.',
+          'how = "overwrite" ~> how = "delete"',
+          'cache: empty',
         ),
       ),
       page(
@@ -311,9 +335,16 @@ The [[round trip]] remains, though. It’s only the bytes that are saved. If you
         `For scripts and images, there’s something even better. You put the version in the *file name*: *app.8f3a.js*.
 
 Nearly every modern website works like this. Look at the source code of a page some time, and you’ll see names like that everywhere.`,
-        guess(
-          'How long can the browser keep app.8f3a.js?',
-          'A few minutes=You could. But it’s not necessary.|*Forever=Yes. If the content changes, it gets a new name. This name always means the same thing.|Not at all=That would be the waste you want to avoid.',
+        python(
+          `content = "color: blue"  # try "color: red"
+
+# The name is made from the content, so it never goes stale.
+name = "app." + str(sum(ord(c) for c in content)) + ".css"
+print(name, "- known, keep it" if name == "app.1057.css"
+      else "- new name, so it gets loaded")`,
+          'Change the file: `"color: red"`.',
+          'content = "color: blue" ~> content = "color: red"',
+          'new name',
         ),
       ),
       page(
@@ -364,9 +395,18 @@ With the first rule, your favorite jacket goes, which you’ve worn every day fo
         `Somebody exports the entire database once. A million entries are read, each one a single time.
 
 That’s why there are cleverer rules. *LFU* counts how often something’s used. And many databases put new entries only in the middle of the list at first.`,
-        guess(
-          'What’s in the LRU cache afterward?',
-          'The popular entries=They’ve long been pushed out.|*Only things nobody needs again=Yes. A single pass flushes out everything that was useful.|Nothing=It’s full to the brim, only with the wrong things.',
+        python(
+          `only_repeats = False  # try True
+cache = ["home", "login"]  # needed all the time
+
+for page in ["archive 1", "archive 2", "archive 3"]:
+    # A search engine reads everything exactly once.
+    if not only_repeats:
+        cache = (cache + [page])[-2:]
+print("cache:", cache)`,
+          'Only let in what’s been asked for twice: set it to `True`.',
+          'only_repeats = False ~> only_repeats = True',
+          "cache: ['home', 'login']",
         ),
       ),
       page(

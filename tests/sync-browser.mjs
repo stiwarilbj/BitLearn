@@ -176,6 +176,7 @@ try {
     [400, 'large-language-models'],
     [544, 'operating-systems'],
     [704, 'computer-architecture'],
+    [816, 'cs-concepts-for-technical-interviews'],
   ]) {
     await start(a, id)
     await save(a)
@@ -187,34 +188,7 @@ try {
     await save(b)
     await click(a, 'Close')
   }
-  // Carry a partial concepts challenge across two profiles and a backup.
-  await a.goto(url + '#lesson/816')
-  await answerFirst(a, allLessons[815])
-  await click(a, 'Check answer')
-  await click(a, 'Continue')
-  await reach(a, 816, 'between')
-  for (const i of [4, 1, 3, 5, 6]) await a.locator('.lm-piece').nth(i).click()
-  await click(a, 'Bookmark lesson')
-  await click(a, 'Exit lesson')
-  await click(a, 'Sync')
-  await click(a, 'Sync now')
-  await a.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Close')
-  await b.goto(url + '#cs-concepts-for-technical-interviews')
-  await click(b, 'Continue course')
-  await b.waitForURL(url + '#lesson/816')
-  await b.locator('.lm-work').waitFor()
-  assert.equal(await b.locator('.lm-piece[aria-pressed=true]').count(), 5)
-  for (const i of [0, 7, 2]) await b.locator('.lm-piece').nth(i).click()
-  await click(b, 'Check answer')
-  await click(b, 'Back to course')
-  await click(b, 'Sync')
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
   // Carry a saved capacity setting across devices before exporting all ten courses.
-  await click(a, 'Close')
   await a.goto(url + '#lesson/880')
   await answerFirst(a, allLessons[879])
   await click(a, 'Check answer')

@@ -1,8 +1,8 @@
+import { python } from '../../run/model.ts'
 import {
   branch,
   code,
   flip,
-  guess,
   labels,
   lanes,
   lesson,
@@ -45,9 +45,15 @@ If your *delete* link is a GET, any of these can press it.`,
         `With each visit, a counter goes up, and a line is written to a log. Is GET even allowed to do that?
 
 What matters is what the *visitor* wanted. Nobody opens an article to fill your log.`,
-        guess(
-          'What do you think?',
-          'No, nothing may change=Then even a log would be forbidden.|*Yes, as long as the visitor didn’t ask for it=Yes. Side effects like logs and counters are fine.|Only with permission=There’s nothing in the rules about that.',
+        python(
+          `also = "count"  # what happens on the side, try "delete"
+harmless = ["count", "write to the log", "fill the cache"]
+
+# What counts is what the visitor asked for.
+print("okay" if also in harmless else "not okay, nobody asked for that")`,
+          'Let the visit change what the visitor sees: set `also` to `"delete"`.',
+          'also = "count" ~> also = "delete"',
+          'not okay',
         ),
       ),
       page(
@@ -154,9 +160,15 @@ Whoever answers everything with 200 and writes *error* in the text takes this ch
         `They’re mixed up all the time. One means *who are you?*, and the other *I know who you are, and no*.
 
 The first one is called *Unauthorized*, although it’s about signing in. That was an unfortunate choice, and now it’s too late.`,
-        guess(
-          'You’re signed in, and open someone else’s invoice. Which one?',
-          '401=It would mean that you should sign in.|*403=Yes. They know who you are. You just aren’t allowed. Some send a 404, so you don’t even learn that it exists.|500=Nothing’s broken here.',
+        python(
+          `signed_in = True  # try False
+may_see_it = False
+
+# 401: I don't know you. 403: I know you, but no.
+print(200 if signed_in and may_see_it else 403 if signed_in else 401)`,
+          'Forget to sign in: `signed_in = False`.',
+          'signed_in = True ~> signed_in = False',
+          '401',
         ),
       ),
       page(
@@ -207,9 +219,16 @@ Even *http* and *https* of the same site count as two different ones.`,
         `*CORS protects my server.* You’ll hear that a lot. Is it true?
 
 [[CORS]] loosens a rule in the *browser*. If your server needs protection, it has to check for itself who’s asking.`,
-        guess(
-          'Someone sends a request with curl. Does CORS stop them?',
-          'Yes=Curl isn’t a browser. It doesn’t care about it.|*No=Right. The rule only applies in the browser, and it protects the visitor.|Only with POST=Not then, either.',
+        python(
+          `client = "curl"  # try "browser"
+allowed = False
+
+# The rule is kept by the browser. Nobody else has to.
+print("stopped" if client == "browser" and not allowed
+      else "gets everything")`,
+          'Come with a browser: `"browser"`.',
+          'client = "curl" ~> client = "browser"',
+          'stopped',
         ),
       ),
       page(
@@ -259,9 +278,14 @@ With HTTP/2, most of this isn’t needed any more. Some of it even does harm.`,
         `A page has one large file, and nothing else. Is HTTP/2 any faster?
 
 Whenever someone recommends something, ask yourself: *which wait does it take away?*`,
-        guess(
-          'What do you expect?',
-          'Yes, it’s newer=Newer alone doesn’t transfer anything faster.|*Hardly. There’s nobody to take turns with=Right. The advantage comes from many small files at once.|No, it’s slower=Not that, either. It’s about the same.',
+        python(
+          `files = 1  # try 20
+
+# With just one, there's nobody to take turns with.
+print("taking turns helps" if files > 1 else "no difference at all")`,
+          'Send `20` small files.',
+          'files = 1 ~> files = 20',
+          'taking turns helps',
         ),
       ),
       page(
@@ -316,9 +340,19 @@ Cursors are also faster, by the way. With *OFFSET 100000*, the database has to c
         `You sort by time, and two posts have the same second. The cursor says: *everything older than 12:00:05*.
 
 It’s one of those details that separate *works most of the time* from *works*.`,
-        guess(
-          'What can go wrong?',
-          'Nothing=Look at what happens to the second one.|*One of them is skipped=Yes. That’s why you add the ID: older than 12:00:05, or the same time and a smaller ID.|Both appear twice=With “older than”, neither comes again.',
+        python(
+          `posts = [{"id": 1, "time": 9}, {"id": 4, "time": 8},
+         {"id": 2, "time": 8}, {"id": 3, "time": 7}]
+key = lambda p: p["time"]  # 4 and 2 have the same time
+
+last = posts[1]  # the end of the first page
+# Whoever has the same time as the last one gets lost.
+rest = [p["id"] for p in posts if key(p) < key(last)]
+print("next:", rest)
+print("number 2 is", "fine" if 2 in rest else "lost")`,
+          'Add the number as a second key: `(p["time"], p["id"])`.',
+          'key = lambda p: p["time"] ~> key = lambda p: (p["time"], p["id"])',
+          'number 2 is fine',
         ),
       ),
       page(
@@ -408,9 +442,14 @@ With one word, *defer*, a script steps aside. It’s one of the cheapest improve
         `The HTML takes 40 ms. Then the CSS starts, and takes 300. A script runs for 200 ms after that.
 
 You can see this for your own site, too: press F12 and open *Network*. It’s fun, and you’ll find something every time.`,
-        guess(
-          'When do you see something?',
-          'After 40 ms=By then, only the text is there. The browser’s waiting for the CSS.|*After about 540 ms=Yes. 40 + 300 + 200. Nothing runs side by side here.|After 300 ms=The HTML has to be there first, and the script comes last.',
+        python(
+          `html, styles, draw = 200, 300, 40  # ms, try 60 for the styles
+
+# They follow one another, so the times add up.
+print("you see something after", html + styles + draw, "ms")`,
+          'Load the styles faster: `60`.',
+          '200, 300, 40 ~> 200, 60, 40',
+          'after 300 ms',
         ),
       ),
       page(

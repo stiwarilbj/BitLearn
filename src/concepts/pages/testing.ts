@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   balance,
@@ -5,7 +6,6 @@ import {
   code,
   dial,
   flip,
-  guess,
   lengths,
   lesson,
   lines,
@@ -49,9 +49,17 @@ A test that takes half an hour is run once a day. One that takes a second is run
         `Free shipping from $50. What do you test? $20 and $80 would both work, even if there’s a mistake in there.
 
 It’s called an [[off-by-one]] error. Always test *right at* the limit, and just next to it.`,
-        guess(
-          'Someone wrote > instead of >=. Which value shows it?',
-          '$49=Both versions say no here.|*$50=Yes. Only right at the limit do the two give different answers.|$51=Both versions say yes here.',
+        python(
+          `test = 80  # try 50
+
+wrong_rule = test > 50
+right_rule = test >= 50
+# Both rules agree everywhere, except at one single value.
+print("mistake found" if wrong_rule != right_rule
+      else "nothing noticed")`,
+          'Test exactly at the edge: `test = 50`.',
+          'test = 80 ~> test = 50',
+          'found',
         ),
       ),
       page(
@@ -151,9 +159,17 @@ You don’t have to know what comes out. You only have to know what *must never 
         `You’ve tested your function with *Anna*, *Ben* and *Cy*. Now the computer has a go.
 
 And then comes the best part: it makes the input smaller and smaller until only the bare minimum is left that still goes wrong.`,
-        guess(
-          'Which names will it try?',
-          'Common ones=It doesn’t know what’s common.|*An empty one, 500 characters, an emoji=Yes. All the things that nobody thinks of when testing.|Always the same ones=It takes new ones each time, and remembers those that failed.',
+        python(
+          `name = "Ann"  # try ""
+
+# Nobody thinks of the empty one. A computer does.
+try:
+    print("initial:", name[0])
+except IndexError:
+    print("crash: there is no first letter")`,
+          'Try a name without any letters: `""`.',
+          'name = "Ann" ~> name = ""',
+          'crash',
         ),
       ),
       page(
@@ -337,9 +353,14 @@ You go and get a coffee, and when you’re back, you know which change it was, a
         `Halving needs one thing: *before, everything’s good, and after, everything’s bad*. If a bug only shows up sometimes, a good result might be pure luck. Then test each version several times.
 
 It also works for things other than versions, by the way. Is one of 200 lines in a file causing the crash? Delete the first half. Is it still crashing? This way of thinking is one of the most useful tools you’ll ever have, and it’s free.`,
-        guess(
-          'A bug appears in only one of two runs. How often do you test each version?',
-          'Once, as always=Then you’ll take a bad version for a good one half of the time.|*Several times, such as seven=Yes. With seven, you’ll overlook it in fewer than 1 of 100 cases.|Never. It’s hopeless=It’s only a bit more work.',
+        python(
+          `times = 1  # for each version, try 7
+
+# The bug only shows up in every second run.
+print("wrongly called good:", round(100 * 0.5 ** times), "%")`,
+          'Test each one `7` times.',
+          'times = 1 ~> times = 7',
+          '1 %',
         ),
       ),
     ],
@@ -378,9 +399,19 @@ Averaging the two averages would give 60 every time, no matter how much is going
         `Every single customer group got faster last month. Still, the average is higher. Is that possible?
 
 This is called *Simpson’s paradox*. If a number surprises you, take it apart by groups.`,
-        guess(
-          'How can that be?',
-          'It’s a mistake in the calculation=You could check it for hours. It’s right.|*There are more slow customers now=Yes. The groups got faster, but the slow group has grown.|It isn’t possible=It is, and it happens surprisingly often.',
+        python(
+          `before = [(9, 100), (1, 400)]  # (customers, ms)
+after = [(5, 90), (5, 380)]  # both groups got faster
+
+def average(groups):
+    return sum(n * ms for n, ms in groups) / sum(n for n, ms in groups)
+
+print("before, average:", average(before))
+# There are simply more people in the slow group now.
+print("after, average:", average(after))`,
+          'Bring as many slow ones as before: `9` and `1`.',
+          '(5, 90), (5, 380) ~> (9, 90), (1, 380)',
+          'average: 119',
         ),
       ),
       page(
@@ -433,9 +464,15 @@ During a [[rollout]], you get this comparison for free: a few people have the ne
         `The new version’s slow, and customers are complaining. What do you do first?
 
 Many people answer with *I’d look for the bug*. But in the meantime, all your customers are waiting.`,
-        guess(
-          'What do you do first?',
-          'Look for the cause=It may take hours. Until then, it’s slow for everyone.|*Go back to the old version=Yes. And look for the cause afterward, in peace.|Add more servers=It may help a little. But you don’t know that.',
+        python(
+          `first = "look for the cause"  # try "go back"
+
+# You can still look for the cause afterward, without the pressure.
+print("customers suffer for", 5 if first == "go back" else 90,
+      "minutes")`,
+          'Go back first: `first = "go back"`.',
+          'first = "look for the cause" ~> first = "go back"',
+          '5 minutes',
         ),
       ),
       page(
