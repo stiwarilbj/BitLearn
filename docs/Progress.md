@@ -30,6 +30,7 @@ Newest first.
 
 ### 2026-12-23
 
+- **Oversized icons fixed.** Labs icons filled the screen when Labs was the first page you opened, and some course titles wrapped. [Details](changes/2026-12-23-first-visit-styles.md)
 - **Simulators in seven courses.** Built 42 of them and put them on 212 pages, in place of quiz-like parts. You can add layers to a neural network, step through Python, crash servers, schedule threads, wire up gates or run a query in slow motion. Each page sets a task that a browser test proves can be done. All of them are also in a gallery under Labs. [Details](changes/2026-12-23-simulators.md)
 
 ### 2026-12-22

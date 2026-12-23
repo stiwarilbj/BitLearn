@@ -837,6 +837,45 @@ textarea {
   height: 60px;
   object-fit: contain;
 }
+/* These live here and not with their courses, because people see them before a lesson loads. */
+.summary.interviews h1 {
+  font-size: calc(49 * var(--s));
+  letter-spacing: -0.036em;
+}
+@media (max-width: 970px) {
+  .summary.interviews h1 {
+    font-size: clamp(27px, 7vw, 40px);
+  }
+}
+.lm-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  flex-wrap: wrap;
+  margin: 1.55em auto 0;
+  text-align: center;
+  color: var(--accent);
+  width: fit-content;
+  font-size: clamp(16px, 0.62em, 20px);
+  font-weight: 720;
+}
+.lm-link svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.listitem svg.lm-art {
+  width: 56px;
+  height: auto;
+  margin-left: 0;
+}
+.row .art:is(.lm-art, .dsa-art) {
+  transform: none;
+  flex-shrink: 0;
+}
+.row .art.dsa-art {
+  overflow: visible;
+}
 .actions,
 .tabs {
   gap: 10px;

@@ -1,7 +1,3 @@
-.summary.interviews h1 {
-  font-size: calc(49 * var(--s));
-  letter-spacing: -0.036em;
-}
 .dsa-board {
   font-size: clamp(18px, 0.82em, 27px);
   text-align: center;
@@ -359,11 +355,6 @@ button.dsa-cell:not(:disabled):hover {
   min-width: 65px;
   max-width: 240px;
 }
-@media (max-width: 970px) {
-  .summary.interviews h1 {
-    font-size: clamp(27px, 7vw, 40px);
-  }
-}
 @media (max-width: 580px) {
   .dsa-board {
     font-size: clamp(14px, 4.5vw, 19px);
@@ -399,12 +390,6 @@ button.dsa-cell:not(:disabled):hover {
   .dsa-cell {
     transition: none;
   }
-}
-
-.row .art.dsa-art {
-  transform: none;
-  flex-shrink: 0;
-  overflow: visible;
 }
 
 button.dsa-cell:active:not(:disabled) {

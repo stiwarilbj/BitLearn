@@ -1,11 +1,3 @@
-.row .art.lm-art {
-  transform: none;
-  flex-shrink: 0;
-}
-.listitem .lm-art {
-  width: 56px;
-  height: auto;
-}
 .lm-question > p {
   font-size: 0.9em;
 }
@@ -50,7 +42,6 @@
 .lm-slider,
 .lm-selection,
 .lm-picks,
-.lm-link,
 .lm-plane,
 .lm-lab-actions,
 .lm-lab-nav {
@@ -285,7 +276,6 @@
 }
 .lm-icon svg,
 .lm-selection svg,
-.lm-link svg,
 .lm-lab-actions svg,
 .lm-lab-nav svg {
   width: 1.15em;
@@ -334,14 +324,6 @@
 .lm-demo button:disabled:not([aria-pressed]),
 .lm-lab button:disabled {
   opacity: 0.45;
-}
-.lm-link {
-  margin: 1.55em auto 0;
-  text-align: center;
-  color: var(--accent);
-  width: fit-content;
-  font-size: clamp(16px, 0.62em, 20px);
-  font-weight: 720;
 }
 .lm-lab .lm-link {
   font-size: 0.94em;
@@ -481,10 +463,6 @@
   .lm-ribbon b.active {
     transform: none;
   }
-}
-
-.listitem svg.lm-art {
-  margin-left: 0;
 }
 .lm-lab .lm-fields .lm-slider {
   flex-wrap: wrap;

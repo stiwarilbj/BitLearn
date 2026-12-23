@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-23 | [Oversized icons on the first visit](2026-12-23-first-visit-styles.md) | Labs and four course pages now look right before any lesson has been opened |
 | 2026-12-23 | [Simulators in seven courses](2026-12-23-simulators.md) | 42 simulators on 212 pages: build a neural network, step through code, crash servers, wire up gates. Plus a gallery under Labs |
 | 2026-12-22 | [System Design Interviews](2026-12-22-system-design-interviews.md) | 64 lessons, eight design studios, editable Python and a complete course review |
 | 2026-12-22 | [Explanations in CS Concepts for Technical Interviews](2026-12-22-concepts-pages.md) | 463 explanation pages, 148 terms, and how to phrase an answer in an interview. All seven courses now teach |
