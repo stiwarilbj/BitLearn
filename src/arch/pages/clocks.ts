@@ -10,6 +10,7 @@ import {
   page,
   parts,
   runs,
+  sim,
   strip,
   versus,
   walk,
@@ -28,11 +29,14 @@ So the output doesn’t depend only on the input. Something inside remembers. Su
       ),
       page(
         'How does a wire remember?',
-        `Feed the output back to the input. Then the circuit talks to itself.
+        `Feed the output back to the input. Then the circuit talks to itself. Here, two gates are connected in a circle, and each one holds the other one in place. At the moment, the lamp is on, although no switch is.
 
-Two NOTs in a circle are enough. As long as there’s power, they hold on to their bit. That’s the principle of the fast memory in your processor.`,
-        walk(
-          'Start=The first NOT gets a 0 and makes a 1 of it.|Around=The second NOT gets this 1 and makes a 0 of it.|Back=The 0 goes back to the first one. It fits!|Forever=The circle confirms itself. The bit stays.',
+The switches only give a push. What's stored is in the circle, and as long as there's power, it stays there. That's the principle of the fast memory in your processor.`,
+        sim(
+          'gates',
+          { circuit: 'latch' },
+          'Turn the lamp off, and make it *stay* off when all the switches are off again.',
+          'lit=0 on=0',
         ),
       ),
     ],

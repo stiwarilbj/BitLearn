@@ -8,12 +8,12 @@ import {
   guess,
   lesson,
   links,
-  loop,
   page,
   parts,
   race,
   ruler,
   runs,
+  sim,
   stack,
   strip,
   table,
@@ -277,11 +277,19 @@ With a linked list, you’d have to go from one to the next. That’s the reason
     [
       page(
         'A single instruction',
-        `This calculation is needed so often that it’s built in. An instruction can read *base plus offset* in one go.
+        `This calculation is needed so often that it's built in. An instruction can read *base plus index* in one go. In this program, the list starts at cell 4, and R2 says which element you want.
 
-The multiplication is cheap, too. The size is mostly 1, 2, 4 or 8, so a shift is enough.`,
-        walk(
-          'Base=The register R1 holds the start of the array, 400.|Index=R2 says which element: 2.|Shift=2 × 8 is a shift by three places: 16.|Add=400 + 16 = 416. That’s where it reads.',
+The first one has the number 0, which is why so many languages count like that. In this little machine, each number fills one cell. If it's 4 or 8 bytes long, the index has to be multiplied first, and that's only a shift.`,
+        sim(
+          'cpu',
+          {
+            code: `MOV R1, 4
+MOV R2, 1
+LOAD R3, [R1 + R2]`,
+            memory: '0 0 0 0 10 20 30 40 50',
+          },
+          'Run it once. Then change the index so that R3 gets the 50.',
+          'r3=50 halted=1',
         ),
       ),
       page(
@@ -393,10 +401,23 @@ And if it’s further away? Then the compiler puts the full address in a registe
       ),
       page(
         'The most important line',
-        `Think of a program that adds up a million numbers. It has perhaps ten instructions. Without a jump back, there’d have to be millions of them.
+        `Think of a program that adds up a million numbers. It has perhaps ten instructions. Without a jump back, there'd have to be millions of them. Here's a small one that adds 1, 2 and 3.
 
-The ability to go back is what makes a computer more than a calculator. *Do this until* is a very small idea with very large consequences.`,
-        loop('Add|Count down|Zero yet?'),
+The ability to go back is what makes a computer more than a calculator. *Do this until* is a very small idea with very large consequences. The program doesn't get a single line longer, no matter how far it counts.`,
+        sim(
+          'cpu',
+          {
+            code: `MOV R1, 0
+MOV R2, 1
+again:
+ADD R1, R1, R2
+ADD R2, R2, 1
+CMP R2, 3
+BLE again`,
+          },
+          'Change a single number so that it adds everything from 1 to 10. That makes 55.',
+          'r1=55 halted=1',
+        ),
       ),
     ],
     [],

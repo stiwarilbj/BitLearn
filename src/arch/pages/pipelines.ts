@@ -12,6 +12,7 @@ import {
   parts,
   ruler,
   runs,
+  sim,
   table,
   versus,
   walk,
@@ -95,22 +96,19 @@ And when you turn it off, a bit more comes out. A [[pipeline]] fills and drains 
       ),
       page(
         'Is it really five times as fast?',
-        `With five stages, you’d hope for five times the speed. For a short program, you don’t get it.
+        `Without overlap, three instructions would take 15 cycles. In this pipeline, it's 7. With five stages, you'd hope for five times the speed. For such a short program, you don't get it.
 
-The longer it runs, the closer it gets to 5. But it never quite reaches it.`,
-        dial(
-          'Instructions',
-          '1|2|5|*20|1000',
-          (n) =>
-            'For {} instruction' +
-            (n > 1 ? 's' : '') +
-            ', it takes ' +
-            (n + 4) +
-            ' cycles instead of ' +
-            5 * n +
-            '. That’s **' +
-            fmt((5 * n) / (n + 4)) +
-            ' times** as fast.',
+Each additional instruction costs only one more cycle. The four cycles at the start are always lost, but the longer the program runs, the less they matter. So it gets closer and closer to 5, and it never quite reaches it.`,
+        sim(
+          'pipe',
+          {
+            code: `OR R1, R0, 1
+OR R2, R0, 2
+OR R3, R0, 3`,
+            forward: true,
+          },
+          'Add instructions until ten of them need only 14 cycles together.',
+          'count>=10 cycles<=14',
         ),
       ),
     ],
@@ -273,14 +271,20 @@ Nothing would crash. It would simply calculate with an old number. That’s the 
     [
       page(
         'Holding on',
-        `The simplest solution is to wait. SUB stays where it is until the value has arrived.
+        `The simplest solution is to wait. SUB stays where it is until the value of R3 has arrived. Such a pause is a [[stall]]. In the picture, that's the part where D gets longer.
 
-Such a pause is a [[stall]]. The empty slots that arise from it move on through the pipeline like air in a water pipe, and they’re called [[bubbles|bubble]].`,
-        flip(
-          'Without waiting=SUB reads too early and calculates with an old number.',
-          'With waiting=SUB stays in D for two more cycles. The result is right, but late.',
-          runs('ADD:F D E M W - - -|SUB:- F D E M W - -', [2], true),
-          runs('ADD:F D E M W - - -|SUB:- F D D D E M W', [2, 3, 4], true),
+The empty slots that arise from it move on through the pipeline like air in a water pipe, and they're called [[bubbles|bubble]]. But why should everyone wait for SUB? The other two lines have nothing to do with R3.`,
+        sim(
+          'pipe',
+          {
+            code: `ADD R3, R1, R2
+SUB R5, R3, R4
+OR R6, R1, R2
+AND R7, R1, R4`,
+            forward: false,
+          },
+          'Tap a line and move it, until nobody has to wait anymore.',
+          'stalls=0 count=4',
         ),
       ),
       page(
@@ -313,14 +317,20 @@ In a [[pipeline]], this is called [[forwarding]]. The result goes from the outpu
       ),
       page(
         'What it saves',
-        `Without the shortcut, SUB waits for two cycles. With it, none.
+        `In this program, each line needs the result of the one before. Without the shortcut, everyone waits for two cycles, again and again. Moving the lines doesn't help either, because the order matters here.
 
-Every third or fourth instruction uses the result of the one right before it. So this small wire is one of the best investments in the whole chip.`,
-        flip(
-          'Without it=SUB waits until R3 has been written.',
-          'With it=SUB gets the value as soon as it exists.',
-          runs('ADD:F D E M W - - -|SUB:- F D D D E M W', [], true),
-          runs('ADD:F D E M W - - -|SUB:- F D E M W - -', [2, 3], true),
+With the shortcut, the gaps are gone. Every third or fourth instruction uses the result of the one right before it. So this small wire is one of the best investments in the whole chip.`,
+        sim(
+          'pipe',
+          {
+            code: `ADD R3, R1, R2
+SUB R5, R3, R4
+OR R6, R5, R1
+AND R7, R6, R4`,
+            forward: false,
+          },
+          'Get rid of all six lost cycles without touching the program.',
+          'stalls=0 count=4',
         ),
       ),
     ],
@@ -377,14 +387,19 @@ That’s called a *load-use hazard*. The gap is always one cycle here. On a deep
     [
       page(
         'With another one in between',
-        `What if there’s an instruction between them that has nothing to do with it?
+        `Here, the shortcut is already built in, and still one cycle is lost. SUB wants R3 at the same moment in which LOAD is still getting it from memory. But look at the third line. It has nothing to do with R3.
 
-The bubble hasn’t disappeared. It’s been *filled* with useful work. Remember this trick: you’ll do it yourself in the next lesson.`,
-        flip(
-          'Back to back=LOAD, then SUB: one cycle is **lost**.',
-          'One in between=LOAD, OR, then SUB: **nothing** is lost.',
-          runs('LOAD:F D E M W - - -|SUB:- F D - E M W -|OR:- - F - D E M W', [3], true),
-          runs('LOAD:F D E M W - - -|OR:- F D E M W - -|SUB:- - F D E M W -', [], true),
+The bubble hasn't disappeared. It's been *filled* with useful work. Remember this trick: you'll do it yourself in the next lesson, with a longer program.`,
+        sim(
+          'pipe',
+          {
+            code: `LOAD R3, 4
+SUB R5, R3, R4
+OR R6, R1, R2`,
+            forward: true,
+          },
+          'Change the order so that no cycle is lost.',
+          'stalls=0 count=3',
         ),
       ),
       page(
@@ -418,17 +433,22 @@ It’s the same recipe, with the same steps. Only the order is smarter. This is 
       ),
       page(
         'A bit of puzzling',
-        `You write two sums, one below the other. Translated literally, it looks like this.
+        `You write two sums, one below the other. Translated literally, it looks like this. After each second LOAD, there's a gap, because the ADD needs the number that's only just arriving.
 
-You wrote it one way, and the machine does it in another. As long as the result is the same, that’s allowed.`,
-        flip(
-          'As written=After each second LOAD, there’s a gap: **two bubbles**.',
-          'Rearranged=All four LOADs first, then the ADDs: **no bubble**.',
-          code(
-            'LOAD R1, a\nLOAD R2, b\nADD  R3, R1, R2    # waits\nLOAD R4, c\nLOAD R5, d\nADD  R6, R4, R5    # waits',
-            [2, 5],
-          ),
-          code('LOAD R1, a\nLOAD R2, b\nLOAD R4, c\nLOAD R5, d\nADD  R3, R1, R2\nADD  R6, R4, R5', []),
+With all four LOADs first, there's no gap at all. You wrote it one way, and the machine does it in another. As long as the result is the same, that's allowed. This is what a compiler does for you all day long.`,
+        sim(
+          'pipe',
+          {
+            code: `LOAD R1, 0
+LOAD R2, 1
+ADD R3, R1, R2
+LOAD R4, 2
+LOAD R5, 3
+ADD R6, R4, R5`,
+            forward: true,
+          },
+          'Two cycles are lost. Rearrange the lines until none are.',
+          'stalls=0 count=6',
         ),
       ),
     ],

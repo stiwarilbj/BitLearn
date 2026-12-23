@@ -3,7 +3,6 @@ import {
   cards,
   code,
   dial,
-  flip,
   formula,
   guess,
   lanes,
@@ -13,6 +12,7 @@ import {
   parts,
   runs,
   shelf,
+  sim,
   strip,
   versus,
   waffle,
@@ -42,11 +42,14 @@ This habit of programs is called [[locality]]. If it didn’t exist, the compute
     [
       page(
         'What happens on a miss?',
-        `A value isn’t there. The processor fetches it, passes it on, and keeps a copy at the same time.
+        `This is a memory with 64 numbers and a small cache for 16 of them. Tap a number to read it. If it isn't in the cache, the processor fetches it, passes it on, and keeps a copy at the same time.
 
-Nobody has to tell the cache what’s important. It simply keeps whatever was used last.`,
-        walk(
-          'Look=Is it in the cache? No.|Fetch=Memory delivers it. This takes about 100 times as long.|Keep=A copy goes into the cache. Something else may have to leave.|Next time=The same question. This time, it’s a hit.',
+It even takes along the neighbors on the same line. Nobody has to tell the cache what's important. It simply keeps whatever was used last. Read the same few numbers again and again, and you never have to go to memory.`,
+        sim(
+          'cache',
+          { size: 16, ways: 1, block: 4, walk: 'rows' },
+          'Choose numbers so that at least six reads are hits, with no more than two misses.',
+          'hits>=6 misses<=2',
         ),
       ),
       page(
@@ -90,20 +93,14 @@ A cache does the same. It never fetches a single byte. It always takes a block o
       ),
       page(
         'Does it pay off?',
-        `You read a list of numbers with 8 bytes each. A line has 64 bytes.
+        `A program reads 64 numbers, one after the other. This cache fetches exactly one number at a time, and so there isn't a single hit. After all, nobody has been there before.
 
-Seven of eight reads are free, and you’ve never been there before. That’s what being close is worth.`,
-        walk(
-          '1st=A miss. The whole line is fetched.|2nd to 8th=All hits. They came along.|9th=A new line, so a miss.|So=Only every **8th** read is slow.',
-          (i) =>
-            strip(
-              [
-                'miss|-|-|-|-|-|-|-',
-                'miss|hit|hit|hit|hit|hit|hit|hit',
-                'miss|-|-|-|-|-|-|-',
-                'miss|hit|hit|hit|hit|hit|hit|hit',
-              ][i],
-            ),
+If a line holds eight numbers, only the first one has to wait. The other seven are already there when their turn comes. That's 88% hits, although you've never read any of them before. That's what being close is worth.`,
+        sim(
+          'cache',
+          { size: 16, ways: 1, block: 1, walk: 'rows' },
+          'Make the lines longer until at least 85% of the reads are hits.',
+          'rate>=85',
         ),
       ),
     ],
@@ -453,14 +450,14 @@ You’d expect the third read to be a hit. It’s only a moment ago, after all. 
     [
       page(
         'With two places',
-        `Now with two ways: 4 sets with 2 places each. It’s exactly the same size.
+        `This program reads from two rows in turn. By bad luck, both belong in the same places. So each one throws the other out, just before it's needed again. Not a single hit, and most of the cache is empty.
 
-There’s no more room than before, only more choice. That’s enough to end the fight.`,
-        flip(
-          'One place each=1, 9, 1, 9: **four misses**.',
-          'Two places each=1, 9, 1, 9: two misses, then **only hits**.',
-          strip('-|9|-|-|-|-|-|-', [1], '0|1|2|3|4|5|6|7'),
-          strip('-|-|1|9|-|-|-|-', [2, 3], 'set 0||set 1||set 2||set 3|'),
+There's no more room than before, only more choice. Two places in each set are enough to end the fight. It's the cheapest repair there is for this kind of problem.`,
+        sim(
+          'cache',
+          { size: 16, ways: 1, block: 4, walk: 'pair' },
+          'Keep the size of 16 numbers, and still get more than 80% hits.',
+          'rate>80 size=16',
         ),
       ),
       page(

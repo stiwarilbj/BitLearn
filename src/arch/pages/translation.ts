@@ -12,6 +12,7 @@ import {
   page,
   parts,
   runs,
+  sim,
   stack,
   strip,
   table,
@@ -83,12 +84,15 @@ A program uses the same few pages again and again. So the processor remembers th
         links('Page 2|Page 7|Page 9', 'Frame 5|Frame 1|Frame 3', '0>0|1>1|2>2', 'By heart|Really there'),
       ),
       page(
-        'What if it isn’t there?',
-        `The TLB doesn’t know the page. Then someone has to look it up in the table, and that’s in memory.
+        "What if it isn't there?",
+        `This TLB remembers three pages. If it doesn't know a page, someone has to look it up in the table, and that's in memory. Flip a bit on the left, and you're on a different page. Then press *Look it up*.
 
-If it’s there, it costs next to nothing. If it isn’t, it can take as long as a hundred instructions.`,
-        walk(
-          'Ask=Page 40? The TLB doesn’t know it.|Look up=A small circuit reads the *page table*. This takes several trips.|Remember=The answer goes into the TLB. An old one has to go.|Go on=The access is repeated. This time, it’s a hit.',
+If it's there, it costs next to nothing. If it isn't, it can take as long as a hundred instructions. So a program that jumps to a new page all the time is slow, even if everything it needs is in memory.`,
+        sim(
+          'translate',
+          { address: 0x00, tlb: true },
+          'Be as mean as you can: look up five addresses, and let the TLB know none of them.',
+          'asked>=5 hits=0',
         ),
       ),
     ],

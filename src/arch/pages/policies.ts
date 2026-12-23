@@ -13,6 +13,7 @@ import {
   race,
   ruler,
   runs,
+  sim,
   stack,
   strip,
   table,
@@ -293,14 +294,14 @@ A matrix is stored row by row, just like a text. If you go along the rows, you r
       ),
       page(
         'Two loops, swapped',
-        `Both programs add up all the numbers. Only the order of the two loops is different.
+        `The program adds up all the numbers, column by column. Let it run and look at the hits. By the time it comes back to the first row, its line has long been thrown out.
 
-With a matrix of 8,192 by 8,192 numbers, the second one took *four times* as long in our test. On other machines, it’s ten times. There’s hardly a cheaper way to make a program faster.`,
-        flip(
-          'Row by row=Neighbor after neighbor. **1 miss** in 16 reads.',
-          'Column by column=Each step jumps to another row. Nearly **every** read is a miss.',
-          code('for r in range(n):\n    for c in range(n):\n        s += a[r][c]', [0, 1]),
-          code('for c in range(n):\n    for r in range(n):\n        s += a[r][c]', [0, 1]),
+Only the order of the two loops is different, and the sum is the same. With a matrix of 8,192 by 8,192 numbers, going by columns took *four times* as long in our test. There's hardly a cheaper way to make a program faster.`,
+        sim(
+          'cache',
+          { size: 16, ways: 1, block: 4, walk: 'columns' },
+          "Don't change the cache. Find an order that reads the same 64 numbers with 75% hits.",
+          'rate>=75 size=16 ways=1 block=4',
         ),
       ),
     ],

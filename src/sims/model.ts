@@ -66,7 +66,7 @@ export type Sims = {
   heap: { fit?: 'first' | 'best' | 'worst' | 'buddy'; blocks?: string }
   disk: { head?: number; asks: number[]; rule?: 'fcfs' | 'near' | 'look' | 'loop' }
   translate: { levels?: 1 | 2; address?: number; tlb?: boolean }
-  gates: { circuit: Circuit; blank?: boolean }
+  gates: { circuit: Circuit; blank?: boolean; miss?: string }
   cpu: { code: string; memory?: string }
   pipe: { code: string; forward?: boolean; guess?: boolean }
   cache: { size?: number; ways?: number; block?: number; walk?: Walk }
@@ -292,7 +292,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'Circuit board',
     about: 'Wire up logic gates and flip the switches.',
     course: 'Computer Architecture',
-    numbers: 'gates wires match',
+    numbers: 'gates wires match lit on',
   },
   cpu: {
     name: 'Tiny processor',

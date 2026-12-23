@@ -15,6 +15,7 @@ import {
   page,
   parts,
   ruler,
+  sim,
   strip,
   table,
   versus,
@@ -61,12 +62,20 @@ And in between? There’s nothing. A number like 0.3 can’t be reached with two
     [
       page(
         'The number that never works',
-        `One tenth. For us, that’s the simplest thing in the world. In binary, it turns into 0.0001100110011…, and it never ends.
+        `One tenth. For us, that's the simplest thing in the world. In binary, it turns into 0.0001100110011…, and it never ends. So the computer cuts it off somewhere. Add it up ten times, and see what comes out.
 
-It’s like one third in our own system: 0.333…, and so on forever. Whether a number is *simple* depends on the base.`,
-        guess(
-          'What happens if you store 0.1 in a computer?',
-          'It’s stored exactly=It would need infinitely many bits.|*It’s cut off and slightly wrong=Yes. What’s stored is about 0.1000000000000000056.|You get an error=Nobody tells you. You only notice it later.',
+The missing crumb is tiny, but the question *is it 1?* gets the answer *no*. It's like one third in our own system: 0.333…, and so on forever. Whether a number is *simple* depends on the base. If it has to be exact, count in whole steps and divide at the end.`,
+        sim(
+          'code',
+          {
+            code: `total = 0
+for i in range(10):
+    total = total + 0.1
+print(total == 1)
+print(total)`,
+          },
+          'Change the program so that it adds up to exactly 1. One way: add whole tenths, and divide once at the end.',
+          'answer=1 ended=1',
         ),
       ),
       page(
@@ -338,14 +347,14 @@ In our tiny format, the smallest normal number is 0.25. The next one up is only 
       ),
       page(
         'Leave out the 1',
-        `The solution: if the stored exponent is 0, the hidden 1 becomes a hidden 0. These numbers are called [[subnormal]].
+        `The solution: if the stored exponent is 0, the hidden 1 becomes a hidden 0. These numbers are called [[subnormal]]. Below is our tiny format again: one bit for the sign, three for the exponent, four for the digits.
 
-They pay for it with digits. The closer to zero, the fewer of them are left. But it’s better to have a coarse number than none.`,
-        flip(
-          'Without them=Between 0 and 0.25, there’s nothing.',
-          'With them=The gap is filled with small, equal steps down to 0.',
-          steps16(false),
-          steps16(true),
+The gap is now filled with small, equal steps down to 0. They pay for it with digits. The closer to zero, the fewer of them are left. But it's better to have a coarse number than none.`,
+        sim(
+          'bits',
+          { kind: 'float', value: 0x10 },
+          "Find the smallest number that's still larger than zero.",
+          'value>0 value<0.02',
         ),
       ),
     ],
@@ -433,12 +442,10 @@ The two count as equal. Still, there’s a difference: 1 ÷ +0 is plus infinity,
     [
       page(
         'Taking a number apart',
-        `Let’s pack 5 into our tiny format with 8 bits: one for the sign, three for the exponent, four for the digits.
+        `Let's pack 5 into our tiny format with 8 bits: one for the sign, three for the exponent, four for the digits. In binary, 5 is 101. Move the point until only one digit is in front of it, and you get 1.01 × 2².
 
-It’s always the same recipe. The only thing you have to think about is where the point goes.`,
-        walk(
-          'Binary=5 is 101.|Shift=1.01 × 2². One digit is in front of the point.|Sign=Plus, so 0.|Exponent=2 plus the bias of 3 is 5, or 101.|Digits=After the point, there’s 01. Filled up, that’s 0100.',
-        ),
+The rest is always the same recipe. The scale is 2, and with the bias of 3, a 5 gets stored: 101. The first 1 stays hidden, so the digits are 0100. The only thing you have to think about is where the point goes.`,
+        sim('bits', { kind: 'float', value: 0x30 }, 'Set the bits so that they mean 5.', 'value=5'),
       ),
       page(
         'And the result',

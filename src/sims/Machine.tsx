@@ -39,8 +39,14 @@ import {
 const spot = (at: number) => [104 + Math.floor(at / 4) * 78, 14 + (at % 4) * 62]
 export function Gates({ set }: { set: Sims['gates'] }) {
   const load = (c: Circuit): Board => {
-    const b = circuits[c].board
-    return set.blank ? { ...b, gates: [], wires: [] } : b
+    const b = circuits[c].board,
+      gone = (set.miss ?? '').split(' ')
+    if (set.blank) return { ...b, gates: [], wires: [] }
+    return {
+      ...b,
+      gates: b.gates.filter((g) => !gone.includes(g.id)),
+      wires: b.wires.filter((w) => !gone.includes(w.from) && !gone.includes(w.to)),
+    }
   }
   const [name, open] = useState<Circuit>(set.circuit),
     [b, build] = useState(() => load(set.circuit)),
@@ -60,6 +66,12 @@ export function Gates({ set }: { set: Sims['gates'] }) {
       26 + (i * 218) / Math.max(1, b.inputs.length - 1 || 1) + (b.inputs.length < 2 ? 100 : 0),
     outY = (i: number) => 132 + (i - (b.outputs.length - 1) / 2) * 76
   const gate = (id: string) => b.gates.find((g) => g.id === id)
+  // "NAND", or "NAND 2" if there are several of them.
+  const call = (id: string) => {
+    const g = gate(id),
+      same = b.gates.filter((k) => k.kind === g?.kind)
+    return g ? g.kind + (same.length > 1 ? ' ' + (same.indexOf(g) + 1) : '') : id
+  }
   const start = (id: string) => {
     const g = gate(id)
     if (g) return [spot(g.at)[0] + 54, spot(g.at)[1] + 20]
@@ -90,7 +102,7 @@ export function Gates({ set }: { set: Sims['gates'] }) {
         at={`translate(${x} ${y})`}
         label={
           held
-            ? `Connect ${held} to ${name}`
+            ? `Connect ${call(held)} to ${name}`
             : wire
               ? `Remove the wire to ${name}`
               : `${name}, without a wire`
@@ -110,7 +122,7 @@ export function Gates({ set }: { set: Sims['gates'] }) {
   const from = (id: string, x: number, y: number) => (
     <Hit
       at={`translate(${x} ${y})`}
-      label={held === id ? 'Let go of this wire' : `Start a wire at ${id}`}
+      label={held === id ? 'Let go of this wire' : `Start a wire at ${call(id)}`}
       on={held === id}
       run={() => hold(held === id ? '' : id)}
     >
@@ -125,6 +137,8 @@ export function Gates({ set }: { set: Sims['gates'] }) {
           gates: b.gates.length,
           wires: b.wires.length,
           match: plan.want ? Math.round((100 * fine) / rows.length) : NaN,
+          lit: b.outputs.filter((o) => v[o]).length,
+          on: b.inputs.filter((i) => on[i]).length,
         }}
       />
       <p className="sim-say">{plan.say}</p>
@@ -167,7 +181,7 @@ export function Gates({ set }: { set: Sims['gates'] }) {
             <g key={g.id}>
               <Hit
                 at={`translate(${x} ${y})`}
-                label={`Take out the ${g.kind} gate`}
+                label={`Take out the gate ${call(g.id)}`}
                 run={() => {
                   hold('')
                   apply({
@@ -186,8 +200,12 @@ export function Gates({ set }: { set: Sims['gates'] }) {
                   {g.kind}
                 </text>
               </Hit>
-              <Pin to={g.id} pin={0} name={`the ${g.kind === 'NOT' ? '' : 'upper '}pin of ${g.kind}`} />
-              {g.kind !== 'NOT' && <Pin to={g.id} pin={1} name={`the lower pin of ${g.kind}`} />}
+              <Pin
+                to={g.id}
+                pin={0}
+                name={`the ${g.kind === 'NOT' ? '' : 'upper '}pin of ${call(g.id)}`}
+              />
+              {g.kind !== 'NOT' && <Pin to={g.id} pin={1} name={`the lower pin of ${call(g.id)}`} />}
               {from(g.id, x + 54, y + 20)}
             </g>
           )
@@ -218,7 +236,7 @@ export function Gates({ set }: { set: Sims['gates'] }) {
       </Say>
       <Row>
         {plan.kinds.map((k) => (
-          <Do key={k} off={free === undefined} run={() => add(k)}>
+          <Do key={k} off={free === undefined} run={() => add(k)} label={`Add a gate: ${k}`}>
             <Plus />
             {k}
           </Do>

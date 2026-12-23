@@ -12,6 +12,7 @@ import {
   page,
   race,
   runs,
+  sim,
   strip,
   versus,
   waffle,
@@ -99,11 +100,14 @@ With ten steps each, it’s 184,756. No one can test all of these. That’s why 
     [
       page(
         'Going through all of them',
-        `A small example. A: *a = 1*, then *print b*. B: *b = 2*. At the start, everything is 0.
+        `Two threads add 1 to the same number, with three steps each. That makes 20 possible orders. You can play them all through by hand, and the simulator remembers which ones you've already had.
 
-If you’ve found every possible order, you know everything that can happen. For small programs, that’s the best method there is.`,
-        walk(
-          'Order 1=a = 1, print b, b = 2. It prints **0**.|Order 2=a = 1, b = 2, print b. It prints **2**.|Order 3=b = 2, a = 1, print b. It prints **2**, too.|So=0 or 2 can come out. Never anything else.',
+If you know every possible order, you know everything that can happen. For small programs, that's the best method there is. Here, only 2 of the 20 are right: one thread first, and then the other.`,
+        sim(
+          'threads',
+          { program: 'count' },
+          'Try three different orders, and let at least two of them go wrong.',
+          'tried>=3 broken>=2',
         ),
       ),
       page(
@@ -196,11 +200,14 @@ It’s the same with two cores. Each one writes something, and then looks at wha
       ),
       page(
         'This used to work',
-        `For decades, this idea was used to build locks: *I want in. Do you want in, too?*
+        `For decades, this idea was used to build locks: *I want in. Do you want in, too?* Each thread raises its flag and then looks at the other one. In every order you can think of, at least one of them should see a 1.
 
-It’s in every textbook, and it’s correct on paper. On a modern processor, it no longer works without a fence.`,
-        walk(
-          'A’s flag=A raises its flag. It lands in A’s buffer.|B’s flag=B raises its flag. It lands in B’s buffer.|A looks=B’s flag is still down. In you go!|B looks=A’s flag is down, too. In you go! **Now both are inside.**',
+But a flag that's been raised stays in the store buffer for a while, and nobody else can see it there. So both look, both see a 0, and both go in. It's in every textbook, and it's correct on paper. On a modern processor, it needs a fence.`,
+        sim(
+          'threads',
+          { program: 'flags' },
+          'Let both threads see a 0, and send the buffers only after that.',
+          'wrong=1',
         ),
       ),
     ],

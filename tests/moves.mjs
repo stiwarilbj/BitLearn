@@ -191,4 +191,64 @@ export const moves = {
     'Cells to ask for=3 > Ask for 3 > Cells to ask for=5 > Ask for 5 > Cells to ask for=9 > Ask for 9',
   '506 Not quite the best': 'Up, then down',
   '507 Ride along': 'Up, then down',
+  '545 Try all sixteen': 'Bit worth 64 > Bit worth 8 > Bit worth 2 > Bit worth 1 is',
+  '547 Sixteen digits': '@0.4375,0.5 > @0.805,0.5 > @0.9275,0.5',
+  '550 The whole circle': '+ 1*3',
+  '557 Build one yourself':
+    'Add a gate: NOT > Start a wire at AND 1 > Connect AND 1 to the pin of NOT > Start a wire at NOT > Connect NOT to the lower pin of AND 2',
+  '558 Build a NOT':
+    'Add a gate: NAND > Start a wire at b > Connect b to the upper pin of NAND 3 > Start a wire at b > Connect b to the lower pin of NAND 3 > Start a wire at NAND 3 > Connect NAND 3 to the lower pin of NAND 2',
+  '560 A half adder':
+    'Add a gate: AND > Start a wire at a > Connect a to the upper pin of AND > Start a wire at b > Connect b to the lower pin of AND > Start a wire at AND > Connect AND to the lamp carry',
+  '561 How does a wire remember?': 'Switch reset is off > Switch reset is on',
+  '569 Two halves make a whole':
+    'Add a gate: OR > Start a wire at AND 1 > Connect AND 1 to the upper pin of OR > Start a wire at AND 2 > Connect AND 2 to the lower pin of OR > Start a wire at OR > Connect OR to the lamp carry',
+  '570 Watch it run': 'Switch a0 > Switch b0 > Switch a1',
+  '572 How do you get the negative?': 'Flip all > + 1',
+  '574 How far would you like to go?': 'Shift left*5',
+  '577 The number that never works':
+    'Edit the code > Python code~total + 0.1~total + 1 > Python code~print(total == 1)~total = total / 10\nprint(total == 1) > Run this version > Step=999',
+  '582 Leave out the 1': 'Shift right*4',
+  '584 Taking a number apart': '+ 1*36',
+  '589 A single instruction':
+    'Edit the program > Program~MOV R2, 1~MOV R2, 4 > Use this program > Step=999',
+  '591 The most important line':
+    'Edit the program > Program~CMP R2, 3~CMP R2, 10 > Use this program > Step=999',
+  '596 Adding up a list':
+    'Edit the program > Program~LOAD R2, 2\nADD R1, R1, R2~LOAD R2, 2\nADD R1, R1, R2\nLOAD R2, 3\nADD R1, R1, R2 > Use this program > Step=999',
+  '601 Three moments':
+    'Edit the program > Program~CALL double~CALL double\nCALL double\nCALL double > Use this program > Step=999',
+  '602 Push and pop':
+    'Edit the program > Program~POP R2\nPOP R1~POP R1\nPOP R2 > Use this program > Step=999',
+  '603 A function that calls itself':
+    'Edit the program > Program~MOV R1, 3~MOV R1, 5 > Use this program > Step=999',
+  '618 Is it really five times as fast?': 'Add an OR*7',
+  '621 Holding on': 'SUB R5, R3, R4 > Move down*2',
+  '622 What it saves': 'Hand results over',
+  '623 With another one in between': 'OR R6, R1, R2 > Move up',
+  '624 A bit of puzzling': 'ADD R3, R1, R2 > Move down*2',
+  '625 Guess, then check': 'Guess jumps right',
+  '626 How long is the loop?': 'Add a branch*4',
+  '627 Too quick to judge': 'Remove a branch*3 > Branch 2 jumps',
+  '628 One up, one down': 'Two bits',
+  '629 Remember the pattern': 'Two bits and a history',
+  '641 What happens on a miss?':
+    'Read row 0, column 0 > Read row 0, column 1 > Read row 0, column 2 > Read row 0, column 3 > Read row 0, column 0 > Read row 0, column 1 > Read row 0, column 2',
+  '642 Does it pay off?': 'Numbers per line=3 > To the end',
+  '648 With two places': 'Places per set=1 > To the end',
+  '654 Two loops, swapped': 'Row by row > To the end',
+  '666 What if it isn’t there?':
+    'Look it up > Bit 4 of > Look it up > Bit 5 of > Look it up > Bit 6 of > Look it up > Bit 7 of > Look it up',
+  '674 How they change': 'Core A writes > Core B reads > Core C reads',
+  '678 How bad is it?': 'On two lines > Core A writes*5 > Core B writes*5',
+  '680 The most expensive pattern':
+    'Core A writes > Core B writes > Core A writes > Core B writes > Core A writes > Core B writes > Core A writes > Core B writes',
+  '682 Going through all of them':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A*2 > Run the next line of thread B*2 > Start over > Run the next line of thread B > Run the next line of thread A > Run the next line of thread B*2 > Run the next line of thread A*2 > Start over > Run the next line of thread A*3 > Run the next line of thread B*3',
+  '684 This used to work':
+    'Run the next line of thread A > Run the next line of thread B > Run the next line of thread A > Run the next line of thread B > Buffer holds > Buffer holds',
+  '700 What does it bring?':
+    'Edit the program > Program~ADD R1, R1, R3\nADD R2, R2, 1~ADD R1, R1, R3\nLOAD R3, [R2 + 1]\nADD R1, R1, R3\nADD R2, R2, 2 > Use this program > Step=999',
+  '703 Instruction by instruction':
+    'Edit the program > Program~LOAD R2, 0~LOAD R2, 1 > Use this program > Step=999',
 }

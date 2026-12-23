@@ -13,6 +13,7 @@ import {
   machine,
   page,
   ruler,
+  sim,
   stack,
   strip,
   table,
@@ -296,13 +297,15 @@ Many real ciphers end with exactly this step. The hard part is finding a good ke
         ),
       ),
       page(
-        'Letter by letter',
-        `Watch it work with a secret of four bits and a key of the same length.
+        'Build one yourself',
+        `How do you make this gate from the ones you already know? Say it in words first: *at least one is on, but not both*. The first half is an OR. The second half is an AND, turned around.
 
-Twice the same thing, and you’re back at the start. It’s like turning a light switch twice.`,
-        walk(
-          'Letter=The secret is 1 0 1 1.|Key=The key is 0 1 1 0.|Send=XOR gives 1 1 0 1. Anyone may see that.|Read=XOR with the key again: 1 0 1 1. There it is.',
-          (i) => strip(['1|0|1|1', '0|1|1|0', '1|1|0|1', '1|0|1|1'][i], i === 2 ? [0, 1, 2, 3] : []),
+And the *but* in the middle is another AND, because both halves have to be true. That's how most circuits come about. Someone puts a rule into words, and each word becomes a gate.`,
+        sim(
+          'gates',
+          { circuit: 'xor', miss: 'g3' },
+          'The NOT is missing. Put it in and wire it up, so that the lamp follows the rule in every row.',
+          'match=100',
         ),
       ),
     ],
@@ -325,12 +328,14 @@ For circuits, there’s a brick like that: [[NAND]], an AND that’s turned upsi
       ),
       page(
         'Build a NOT',
-        `A NOT has only one input, and a NAND has two. What do you do with the second one?
+        `A NOT has only one input, and a NAND has two. What do you do with the second one? Connect the same wire to both. Then the gate sees either 0 and 0, which gives 1, or 1 and 1, which gives 0.
 
-The other gates work in a similar way. An OR takes three of them.`,
-        walk(
-          'The idea=Connect both inputs to the same wire.|Input 0=NAND sees 0 and 0. The output is 1.|Input 1=NAND sees 1 and 1. The output is 0.|Done=Turned around in both cases. That’s a NOT!',
-          (i) => gate('NAND', ['00', '00', '11', '11'][i], 'In|In'),
+Two gates in this circuit do only that: they turn an input around. The third one does the rest. So three identical bricks make an OR.`,
+        sim(
+          'gates',
+          { circuit: 'nand', miss: 'g2' },
+          'One brick is missing. Put it back, so that the lamp is on whenever *a* or *b* is on.',
+          'match=100',
         ),
       ),
     ],
@@ -451,18 +456,14 @@ No new circuit is needed. The two gates were already there, and nobody had told 
     [
       page(
         'A half adder',
-        `Put both gates next to each other and give them the same inputs. That’s a [[half adder]].
+        `Put both gates next to each other and give them the same inputs. That's a [[half adder]]. One lamp shows the sum, and the other shows the [[carry]].
 
-The two wires split at the dots. Electricity doesn’t get used up like water, so both gates see the full signal.`,
-        choose(
-          '0 + 0|0 + 1|1 + 0|1 + 1',
-          [
-            '{} gives 0, carry 0.',
-            '{} gives **1**, carry 0.',
-            '{} gives **1**, carry 0.',
-            '{} gives 0, **carry 1**. In binary, that’s 10.',
-          ],
-          (i) => gate('XOR|AND', ['00', '01', '10', '11'][i], 'A|B', 'Sum|Carry'),
+From each switch, two wires go out. Electricity doesn't get used up like water, so both gates see the full signal. Try all four combinations with the switches, and you've watched a circuit do its first math.`,
+        sim(
+          'gates',
+          { circuit: 'half', miss: 'g2' },
+          'The gate for the carry is missing. Which one is it? Put it in and connect it.',
+          'match=100',
         ),
       ),
       page(

@@ -11,6 +11,7 @@ import {
   parts,
   ruler,
   runs,
+  sim,
   strip,
   table,
   versus,
@@ -46,15 +47,10 @@ Ten fingers gave us ten digits. A computer has switches, and a switch has two po
     [
       page(
         'Try all sixteen',
-        `With four switches, you can make any number from 0 to 15.
+        `With four switches, you can make any number from 0 to 15. Eight of them already reach 255, and here they are. Each one has its worth written on it, and the number is simply the sum of all that are on.
 
-Watch the last switch. For every odd number it’s on, and for every even number it’s off.`,
-        dial(
-          'Number',
-          [0, 15, 6],
-          (n) => '{} is **' + n.toString(2).padStart(4, '0') + '** in binary.',
-          (n) => switches(n),
-        ),
+Watch the last switch. For every odd number it's on, and for every even number it's off. So a computer can tell whether a number is odd by looking at a single wire.`,
+        sim('bits', { kind: 'plain', value: 6 }, 'Set the switches so that they show 77.', 'value=77'),
       ),
       page(
         'Why only two?',
@@ -156,20 +152,10 @@ Long rows of zeros and ones are fine for a machine and terrible for people. So p
       ),
       page(
         'Sixteen digits',
-        `Four bits have sixteen patterns. Our ten digits aren’t enough for that, so after 9 come the letters A to F.
+        `Four bits have sixteen patterns. Our ten digits aren't enough for that, so after 9 come the letters A to F. Below, the left four bits make the first digit, and the right four make the second.
 
-If you see something like *0x2F*, the 0x only means: what follows is hexadecimal.`,
-        dial(
-          'Number',
-          [0, 15, 12],
-          (n) =>
-            '{} is **' +
-            n.toString(16).toUpperCase() +
-            '** in hexadecimal and ' +
-            n.toString(2).padStart(4, '0') +
-            ' in binary.',
-          (n) => switches(n),
-        ),
+If you see something like *0x2F*, the 0x only means: what follows is hexadecimal. Notice that each half minds its own business. You can change one digit without ever touching the other.`,
+        sim('bits', { kind: 'hex', value: 0x2f }, 'Flip bits until the byte reads *3C*.', 'value=60'),
       ),
     ],
     [
@@ -335,19 +321,14 @@ The IOU and 5 dollars make minus 3. That’s how computers store negative number
       ),
       page(
         'The whole circle',
-        `Go through all the patterns, and watch what happens after 7.
+        `Count upward one by one, and watch the bit on the far left. As long as it's off, everything's as usual. As soon as it's on, it counts −128, and the number suddenly drops.
 
-It’s like the mileage counter in an old car: after the highest number, it jumps. Here it jumps to the lowest.`,
-        dial(
-          'Pattern',
-          [0, 15, 7],
-          (n) =>
-            'Pattern number {} is ' +
-            n.toString(2).padStart(4, '0') +
-            '. With a sign, it’s worth **' +
-            (n > 7 ? '−' + (16 - n) : n) +
-            '**.',
-          (n) => strip([...n.toString(2).padStart(4, '0')].join('|'), [0], '−8|4|2|1'),
+It's like the mileage counter in an old car: after the highest number, it jumps. Here it jumps to the lowest. With four bits, the edge is between 7 and −8, and with eight, it's a bit further away.`,
+        sim(
+          'bits',
+          { kind: 'signed', value: 125 },
+          'Count up until you fall off the edge.',
+          'value=-128',
         ),
       ),
     ],
