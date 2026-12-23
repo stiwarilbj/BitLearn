@@ -1,6 +1,25 @@
 import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import { arcs, code, compare, dial, formula, guess, labels, lines, loop, machine, page, sim, stack, steps, story, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lines,
+  loop,
+  machine,
+  page,
+  sim,
+  stack,
+  steps,
+  story,
+  teach,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const words = 'The|fox|ran|because|it'
 export const blocks = [
@@ -511,7 +530,7 @@ Translation systems sometimes join the two, with a decoder that also looks acros
         `Try to say what happens in a block without looking back. If you can explain it to somebody, you understand it.
 
 Two halves, the same pattern in each: tidy up, do the work, add the result to the road.`,
-        story(
+        walk(
           'Tidy up=Normalize a copy of each vector.|Gather=Attention lets each word read the ones before it.|Add=The result joins the road.|Tidy up again=Normalize the new sum.|Think=The feed-forward network works on each word alone.|Add again=The block is done, and the next one starts.',
         ),
       ),

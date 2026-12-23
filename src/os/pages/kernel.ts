@@ -1,5 +1,30 @@
 import { fmt } from '../../llm/model.ts'
-import { balance, branch, choose, code, compare, dial, guess, labels, lanes, lengths, lesson, links, note, page, runs, shelf, stack, steps, story, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  links,
+  note,
+  page,
+  runs,
+  shelf,
+  stack,
+  steps,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const kernel = [
   lesson(
@@ -486,7 +511,7 @@ Another program has the core now. Perhaps ours goes next, perhaps in a few milli
         `One more shortcut. The kernel keeps blocks it has read in memory, in case somebody asks again.
 
 So the same line of code can take a microsecond or many milliseconds. If a program is slow only the first time, now you know why.`,
-        compare(
+        flip(
           'First time=The photo has to come from the disk. The program sleeps, and others use the core.',
           'Second time=The photo is still in the kernel’s memory. It’s copied, and the program goes on without a pause.',
           lanes('Program|Kernel|Disk', '0>1 Read|1>2 Fetch|2>1 Data|1>0 Here'),

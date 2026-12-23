@@ -1,6 +1,24 @@
 import { bars, curve, heat, nums, probs, ribbon, swap, tune } from '../model.ts'
 import { build, fill, match, place, sketch, spot } from '../../play/model.ts'
-import { arcs, balance, choose, compare, dial, formula, guess, lengths, lines, machine, page, steps, story, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  arcs,
+  balance,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lines,
+  machine,
+  page,
+  steps,
+  story,
+  talk,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 const rows = 'A|B|C|D|E|F'
 const mask = (see: (i: number, j: number) => boolean) =>

@@ -1,5 +1,26 @@
 import { bars } from '../../llm/model.ts'
-import { chips, choose, code, compare, dial, fit, formula, guess, labels, lesson, lines, machine, page, ruler, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  chips,
+  choose,
+  code,
+  compare,
+  dial,
+  fit,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  machine,
+  page,
+  ruler,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const leakage = [
   lesson(
@@ -433,7 +454,7 @@ Whatever is new on that day should be new in your test. It’s the only rule in 
         `Most leaks happen because things were done in the wrong order. Someone cleaned, scaled and picked columns first, using everything, and split at the end. By then it was too late.
 
 Split first. It feels strange to cut up data you haven’t even looked at, and it saves you from nearly every mistake in this unit.`,
-        story(
+        walk(
           'Split=Decide who or what must be new, and put the test away.|Look=Explore the training part as much as you like.|Prepare=Learn averages and fillers from training only.|Choose=Compare versions on the validation part.|Test=Open the envelope once.',
         ),
       ),

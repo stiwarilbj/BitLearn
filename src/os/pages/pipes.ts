@@ -1,5 +1,26 @@
 import { fmt } from '../../llm/model.ts'
-import { code, compare, dial, guess, labels, lanes, lesson, lines, links, loop, machine, page, runs, steps, story, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  links,
+  loop,
+  machine,
+  page,
+  runs,
+  steps,
+  story,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const pipes = [
   lesson(
@@ -280,7 +301,7 @@ But a whiteboard doesn’t say when you’re done writing. Your colleague may be
         `A camera delivers pictures of 8 MB, 60 of them per second. Another process is to display them.
 
 For small messages, it doesn’t matter. For video, it’s the difference between smooth and stuttering.`,
-        compare(
+        flip(
           'Through a pipe=Each picture is copied into the kernel and out again. That’s about 1 GB per second, just for copying.',
           'With shared memory=The camera writes the picture once. The display reads it right there. Nothing is copied.',
           lanes('Camera|Kernel|Display', '0>1 Picture|1>2 Picture'),

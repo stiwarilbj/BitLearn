@@ -1,5 +1,26 @@
 import { bars } from '../../llm/model.ts'
-import { code, compare, dial, guess, lanes, lesson, lines, links, machine, note, page, runs, stack, steps, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lesson,
+  lines,
+  links,
+  machine,
+  note,
+  page,
+  runs,
+  stack,
+  steps,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const rounds = [
   lesson(
@@ -16,7 +37,7 @@ Four steps nearly always help: *repeat what you’ve understood*. *Ask a questio
         `You tell one waiter: *no milk, please*. The other one brings the coffee, with milk. The first one remembered it *in their head*. If they’d written it on the order, everyone would have known.
 
 So in this round, first ask: *how many servers are there?* With just one, there’d be no problem at all.`,
-        compare(
+        flip(
           'In their head=Works, as long as **the same one** always comes.',
           'On the order=Works with **any** of them, and even if one goes home.',
           links('You|You again', 'Waiter 1|Waiter 2', '0>0|1>1'),
@@ -68,7 +89,7 @@ So everyone’s *waiting*. The only question is what for. You can work out this 
         `Three people sit at a round table. Between them, there are three forks. To eat, each one needs two. Each takes the fork on their left.
 
 It’s a famous puzzle from 1965. You already know the way out: *one fewer at the table*, or *everyone takes them in the same order*.`,
-        story(
+        walk(
           'First=Everyone takes one. Three forks, three hands.|Second=Everyone reaches for another. **There are none left.**|Wait=Everyone waits for someone else to put theirs down.|Forever=Nobody’s going to. No one can eat with one fork.',
         ),
       ),
@@ -182,7 +203,7 @@ Whichever way around you do it, there’s a gap. Changing the order doesn’t cl
         `The trick is to make *one* step out of the two.
 
 The [[outbox]] is a very ordinary table. What sends the messages is called a [[relay]].`,
-        story(
+        walk(
           'Save=The order *and* a row that says “to be sent”. **In one transaction.**|Crash=Doesn’t matter. The row’s there.|Send=A small program looks for rows like that and sends them.|Check off=When it’s arrived, the row’s marked as done.',
         ),
       ),
@@ -218,7 +239,7 @@ That’s what happens in this round. *But we’re reading in batches!* say the d
         `Both versions read a hundred rows at a time. What’s the difference?
 
 If you’re shown code like this, look for a list that’s only ever added to. That’s nearly always it.`,
-        compare(
+        flip(
           'With a bucket=*rows* **gets longer and longer**. It’s all written at the end.',
           'Without one=Each batch is written **right away**, and forgotten.',
           code('rows = []\nfor batch in read(100):\n    rows += batch      # grows!\nwrite(rows)', [2]),
@@ -375,7 +396,7 @@ Take a breath. You don’t need a brilliant idea. You’ve got everything alread
       ),
       page(
         'Ask first',
-        `What do you want to know before you draw anything? Tap a question to see what it changes.
+        `What do you want to know before you draw anything? Each of these questions can change the whole design.
 
 Two minutes of questions save you twenty minutes in the wrong direction. And they show that you’d do the same at work.`,
         tiles(
@@ -389,7 +410,7 @@ Two minutes of questions save you twenty minutes in the wrong direction. And the
         `Follow one person on their way through. At each station, there’s something you already know.
 
 If you can explain why each piece is there, you’ve understood the course.`,
-        story(
+        walk(
           'Wait=Only as many get in as the system can take. (Capacity)|Choose=The list of seats comes from the cache. It may be a little old. (Caches)|Reserve=“Take it, **if** it’s free.” One command. (Transactions)|Pay=With an idempotency key, so it’s never twice. (Guarantees)|Email=Through the outbox, so it’s never lost. (Messages)',
         ),
       ),

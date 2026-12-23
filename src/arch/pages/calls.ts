@@ -1,4 +1,22 @@
-import { code, compare, dial, guess, labels, lanes, lengths, lesson, page, runs, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  page,
+  runs,
+  sim,
+  stack,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const calls = [
   lesson(
@@ -345,7 +363,7 @@ There’s only one way to switch from the first to the second, and it leads stra
         `Notice how little the program can influence.
 
 The address of the entrance was set when the computer started. No program can get at it later.`,
-        story(
+        walk(
           'Ask=The program puts a number in a register. 56 stands for “open”.|Trap=The processor notes the PC and switches the mode.|Entrance=It jumps to a **fixed** address, always the same one.|Check=The operating system looks: is the request okay?|Back=Mode and PC are restored.',
         ),
       ),
@@ -435,7 +453,7 @@ Many processors have such a note: the [[link register]]. It’s quick because it
         `The solution is a pile. Before you write on the note, you put its old content on the [[stack]].
 
 And since the stack can hold as many as you like, it works with a hundred calls inside each other.`,
-        story(
+        walk(
           'Call A=The note says: back to 24.|A saves=24 goes on the stack.|Call B=The note now says: back to 310.|B ends=It uses the note and returns to 310.|A ends=It takes 24 from the stack and returns to Main.',
         ),
       ),

@@ -1,5 +1,26 @@
 import { bars, curve, fmt } from '../../llm/model.ts'
-import { balance, branch, choose, code, compare, dial, fit, formula, guess, lengths, lesson, lines, loop, page, ruler, sim, story, strip, tiles, versus } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  fit,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  ruler,
+  sim,
+  story,
+  strip,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const optimization = [
   lesson(

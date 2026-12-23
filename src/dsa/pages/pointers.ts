@@ -1,6 +1,23 @@
 import { sum } from '../../llm/model.ts'
 import { row, tall } from './boards.ts'
-import { choose, code, compare, dial, formula, guess, lengths, lesson, lines, page, sim, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  page,
+  sim,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const pointers = [
   lesson(
@@ -172,7 +189,7 @@ So you work [[in place]]. One hand moves along the shelf and looks at every book
         `Here they are with the numbers 3, 3, 5, 8, 8. The green frame shows what has been written so far.
 
 The reading hand always moves. The writing hand moves only when something is worth keeping.`,
-        walk(
+        story(
           'First 3=Keep it. The next free slot is 1.|Second 3=The same as before. Skip it.|Then 5=New. Write it into slot 1.|Then 8=New. Write it into slot 2.|Last 8=Skip it. Three values are left.',
           (i) =>
             strip(
@@ -366,7 +383,7 @@ In *R O S E S*, the first four letters are all different. Then comes a second S,
         `When S comes back, the first S has to leave. Everything before it leaves, too, since a stretch has no holes.
 
 A [[dictionary]] with the last position of each letter tells you how far to jump. You don’t have to move one step at a time.`,
-        walk(
+        story(
           'R O S E=All different. Length 4.|S again=The last S was at position 2, so the new start is 3.|E S=The stretch goes on from here. The best is still 4.',
           (i) =>
             row(
@@ -448,7 +465,7 @@ The first three make 21, so that’s enough. But is it the shortest run? Once yo
         `Extend the window on the right until it’s enough. Then remove evenings on the left for as long as it still is.
 
 The answer is two evenings, 10 and 9. The window found it on the way, without ever going back.`,
-        walk(
+        story(
           '8, 3, 10=21 pages. Enough, with 3 evenings.|Without 8=13 pages. Too few, so grow again.|Add 9=22 pages. Enough, still 3 evenings.|Without 3=19 pages. Exactly enough, with 2 evenings.|Without 10=9 pages. Too few. Adding 2 doesn’t help.',
           (i) => tall('8 3 10 9 2', [[0, 1, 2], [1, 2], [1, 2, 3], [2, 3], [3]][i]),
         ),
@@ -509,7 +526,7 @@ So you can’t simply take the widest pair, and you can’t take the two highest
         `The walls are 4, 8, 3, 7, 5. Begin with the widest pair, and at every step, let go of the lower wall.
 
 The very first pair won. You can’t know that in advance, so you keep the best and go on to the end.`,
-        walk(
+        story(
           '4 and 5=4 high, 4 wide: 16. Give up the 4.|8 and 5=5 high, 3 wide: 15. Give up the 5.|8 and 7=7 high, 2 wide: 14. Give up the 7.|8 and 3=3 high, 1 wide: 3. The best was 16.',
           (i) =>
             tall(

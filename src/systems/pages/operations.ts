@@ -1,5 +1,23 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { branch, choose, compare, dial, formula, guess, labels, lanes, lesson, lines, loop, note, page, sim, stack, story, waffle } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  loop,
+  note,
+  page,
+  sim,
+  stack,
+  story,
+  waffle,
+} from '../../read/model.ts'
 
 export const operations = [
   lesson(
@@ -362,7 +380,7 @@ A [[trace]] is a tracking number for a request. It’s created at the front door
         'Spans inside spans',
         `Each piece of work writes down when it started, when it ended and *who asked for it*. Such a piece is called a [[span]]. Together, they form a tree with the user’s click at the top.
 
-Tap the pieces of this one. Which would you look at first?`,
+Which of these pieces would you look at first?`,
         labels(
           'nest',
           'Page, 480 ms=The whole request, as the user saw it.|Shop service, 460 ms=Nearly all of it was spent in here.|Stock service, 410 ms=And nearly all of that was spent waiting for this one.|Database, 395 ms=Here it is. One query took most of the time.',

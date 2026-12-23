@@ -75,7 +75,7 @@ function Story({ a }: { a: Of<'story'> }) {
             )}
             <div>
               <b>
-                {art[i] !== String(i + 1) && <small>{i + 1}</small>}
+                {(a.view || art[i] !== String(i + 1)) && <small>{i + 1}</small>}
                 <Inline text={name} />
               </b>
               <span>
@@ -94,6 +94,9 @@ function Bars({ a }: { a: Of<'bars'> }) {
   const all = a.bars.map((b) => +b[1]),
     top = Math.max(...all),
     low = Math.min(...all.filter((n) => n > 0))
+  const long = /^(?!.* per ).*second|minute|hour|day|week|month|year|^ms$|^ns$|µs|cycle/.test(a.unit)
+    ? 'long'
+    : 'much'
   const art = icons(a.bars.map((b) => [b[0], '']))
   return (
     <figure className="st-bars">
@@ -109,10 +112,10 @@ function Bars({ a }: { a: Of<'bars'> }) {
               <i />
             </i>
             <b>
-              {(+value).toLocaleString('en-US')} {a.unit}
+              {(+value).toLocaleString('en-US')} {+value === 1 ? a.unit.replace(/s$/, '') : a.unit}
               {times >= 1.5 && (
                 <small>
-                  {(times < 10 ? times : Math.round(times)).toLocaleString('en-US')} times as much
+                  {(times < 10 ? times : Math.round(times)).toLocaleString('en-US')} times as {long}
                 </small>
               )}
             </b>

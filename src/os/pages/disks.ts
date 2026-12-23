@@ -1,5 +1,26 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { choose, compare, dial, formula, guess, lengths, lesson, links, page, ruler, runs, sim, steps, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  links,
+  page,
+  ruler,
+  runs,
+  sim,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const disks = [
   lesson(

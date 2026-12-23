@@ -1,5 +1,27 @@
 import { bars } from '../../llm/model.ts'
-import { code, compare, dial, guess, lanes, lengths, lesson, lines, links, loop, machine, page, runs, stack, story, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
+import {
+  code,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  lines,
+  links,
+  loop,
+  machine,
+  page,
+  runs,
+  stack,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const processes = [
   lesson(
@@ -18,7 +40,7 @@ This course works like that. You’ll get the idea first, then the follow-up que
         `*I left it in room 120* only helps if you know which hotel. A [[process]] is like a hotel of its own. Its [[virtual addresses|virtual address]] are room numbers that mean something only in there.
 
 So a process can’t even *name* the memory of another one. There’s nothing to forbid, because there’s no way to ask.`,
-        compare(
+        flip(
           'Threads=One process, one map. Address 500 is the same place for **both**.',
           'Processes=Two maps. Address 500 leads to **two different** places.',
           links('Thread 1: 500|Thread 2: 500', 'Frame 8', '0>0|1>0'),
@@ -247,7 +269,7 @@ What they have in common: something lives for a long time, and it’s holding on
         `Memory grows by 1% a day. What do you do?
 
 Interviewers like this kind of question, since there’s no single right answer. They want to see whether you have a plan.`,
-        story(
+        walk(
           'Confirm=Does it really keep growing? Or does it level off at some point?|Snapshot=Take a picture of the heap now, and another one in an hour.|Compare=What’s there more of? 40,000 new sessions?|Trace=Who’s holding on to them? A global map.|Fix=Give the entries an expiry date, and measure again.',
         ),
       ),
@@ -399,7 +421,7 @@ A [[thread]] lives in your apartment, and a [[process]] lives next door. Wheneve
         `In the past, a browser was a single process. One broken page, and all your tabs were gone.
 
 It takes more memory, and people complain about that. But hardly anyone would want to go back.`,
-        compare(
+        flip(
           'Before=All the tabs in **one** process. One crashes, all of them are gone.',
           'Today=Each site in a process of **its own**. One crashes, and you see a sad face in one tab.',
           machine('Mail|Bank|Broken page', 'ONE Process', 'All gone'),

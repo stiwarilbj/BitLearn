@@ -1,5 +1,23 @@
 import { bars } from '../../llm/model.ts'
-import { branch, chips, code, compare, dial, guess, lesson, links, page, runs, shelf, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  code,
+  compare,
+  dial,
+  guess,
+  lesson,
+  links,
+  page,
+  runs,
+  shelf,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const vectors = [
   lesson(

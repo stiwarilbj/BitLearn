@@ -1,5 +1,28 @@
 import { bars } from '../../llm/model.ts'
-import { choose, compare, dial, guess, lanes, lengths, lesson, links, note, page, ruler, runs, sim, stack, steps, story, strip, table, tiles, venn, versus } from '../../read/model.ts'
+import {
+  choose,
+  compare,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  links,
+  note,
+  page,
+  ruler,
+  runs,
+  sim,
+  stack,
+  steps,
+  strip,
+  table,
+  tiles,
+  venn,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const guarantees = [
   lesson(
@@ -75,7 +98,7 @@ Nothing’s broken. You wrote to the main copy and read from another one, and th
         `Most apps read a hundred times as often as they write.
 
 So you want to keep the copies. You only need to take better care of those who’ve just changed something.`,
-        compare(
+        flip(
           'Everything at the primary=**Always right.** But one machine has to do it all.',
           'Read from copies=The work’s **spread out**. But some answers are a little old.',
           bars('Primary', [100], 'Load', '', 100),
@@ -411,7 +434,7 @@ That’s why *I’ll check right before I write* isn’t enough either. The paus
         `With each new lease, there’s a higher number. Whoever writes shows it.
 
 This is a [[fencing token]]. The trick: it’s the *store* that remembers and checks, and nobody has to trust anyone.`,
-        story(
+        walk(
           'A=Gets the lease, with number **33**. And falls asleep.|B=Gets the lease, with number **34**. Writes. The store remembers 34.|A wakes up=And writes, with number 33.|Store=33 is less than 34. **Rejected.**',
         ),
       ),

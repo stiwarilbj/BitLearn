@@ -1,5 +1,25 @@
 import { fmt } from '../../llm/model.ts'
-import { branch, choose, code, compare, dial, formula, guess, lanes, lesson, note, page, sim, story, strip, table, talk, tiles, venn, versus } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  lanes,
+  lesson,
+  note,
+  page,
+  sim,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  venn,
+  versus,
+} from '../../read/model.ts'
 
 export const updates = [
   lesson(

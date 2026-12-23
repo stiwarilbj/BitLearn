@@ -1,5 +1,26 @@
 import { bars } from '../../llm/model.ts'
-import { branch, choose, code, compare, dial, formula, guess, labels, lengths, lesson, lines, links, machine, page, ruler, runs, sim, strip, table, tiles } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lengths,
+  lesson,
+  lines,
+  links,
+  machine,
+  page,
+  ruler,
+  runs,
+  sim,
+  strip,
+  table,
+  tiles,
+} from '../../read/model.ts'
 
 const bit = (n: number, w = 4) => n.toString(2).padStart(w, '0').split('').join(' ')
 const column = (a: number, b: number, hot: number[] = [], w = 4) => {

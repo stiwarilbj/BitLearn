@@ -103,10 +103,11 @@ standard = new Map(
 const escapes: Record<string, string> = { n: '\n', t: '\t', '0': '\0', r: '\r', a: '\x07' }
 // Text is stored as UTF-8 bytes, one character of the string for each byte.
 const plain = (s: string) =>
-  String.fromCharCode(...new TextEncoder().encode(s.slice(1, -1)))
-    .replace(/\\(x[\da-fA-F]{1,2}|.)/g, (_, c: string) =>
+  String.fromCharCode(...new TextEncoder().encode(s.slice(1, -1))).replace(
+    /\\(x[\da-fA-F]{1,2}|.)/g,
+    (_, c: string) =>
       c[0] === 'x' && c.length > 1 ? String.fromCharCode(parseInt(c.slice(1), 16)) : (escapes[c] ?? c),
-    )
+  )
 const words = new Set(
   'void char short int long float double signed unsigned struct enum const static bool size_t'.split(
     ' ',

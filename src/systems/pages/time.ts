@@ -1,5 +1,27 @@
 import { fmt } from '../../llm/model.ts'
-import { branch, choose, cloud, code, compare, dial, guess, lanes, lesson, note, page, ruler, sim, steps, story, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  cloud,
+  code,
+  compare,
+  dial,
+  guess,
+  lanes,
+  lesson,
+  note,
+  page,
+  ruler,
+  sim,
+  steps,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>

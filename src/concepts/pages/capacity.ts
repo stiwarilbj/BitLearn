@@ -1,5 +1,28 @@
 import { bars } from '../../llm/model.ts'
-import { branch, choose, compare, dial, formula, guess, lanes, lesson, lines, loop, machine, note, page, runs, sim, steps, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  lanes,
+  lesson,
+  lines,
+  loop,
+  machine,
+  note,
+  page,
+  runs,
+  sim,
+  steps,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const capacity = [
   lesson(

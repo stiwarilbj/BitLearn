@@ -1,4 +1,26 @@
-import { balance, choose, cloud, compare, dial, guess, lanes, lengths, lesson, lines, page, runs, shelf, sim, stack, steps, story, strip, table, versus, walk } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  cloud,
+  compare,
+  dial,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  lines,
+  page,
+  runs,
+  shelf,
+  sim,
+  stack,
+  steps,
+  story,
+  strip,
+  table,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const paging = [
   lesson(
@@ -12,7 +34,7 @@ export const paging = [
       ),
       page(
         'How big is the difference?',
-        `Numbers like these are hard to picture. So let’s race them.
+        `Numbers like these are hard to picture. Side by side, they make more sense.
 
 A program can have a million minor faults and still be quick. A few thousand major ones, and you’ll be drumming your fingers on the table.`,
         lengths(

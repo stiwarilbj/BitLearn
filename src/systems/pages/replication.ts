@@ -1,5 +1,30 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { balance, branch, choose, code, compare, dial, formula, guess, labels, lanes, lengths, lesson, machine, note, page, ruler, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  machine,
+  note,
+  page,
+  ruler,
+  sim,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -332,7 +357,7 @@ This time, the change wasn’t yours. So *read your writes* wouldn’t have help
         `The method is the one you already know, with a small addition. After every read, compare the version you got with your floor. If it’s higher, that’s your new floor.
 
 You never need to know what the newest version in the world is. You only need to know what *you’ve* seen.`,
-        story(
+        walk(
           'Start=You’ve seen nothing. Floor 0.|Read 1=Version 4. The floor is now 4.|Read 2=Version 7. The floor is now 7.|Read 3=A copy offers version 5. No thanks, ask another one.',
         ),
       ),

@@ -1,5 +1,26 @@
 import { bars } from '../../llm/model.ts'
-import { chips, code, compare, dial, guess, labels, lengths, lesson, links, page, ruler, runs, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  chips,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lengths,
+  lesson,
+  links,
+  page,
+  ruler,
+  runs,
+  sim,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const instructions = [
   lesson(
@@ -320,7 +341,7 @@ This idea is from 1945. It means that a computer can load a new program without 
         `If the finger slips onto a shopping list, a cook would notice. A processor wouldn’t.
 
 Attackers have used exactly that. So today, areas with data are marked *not to be executed*.`,
-        story(
+        walk(
           'A mistake=A wrong address ends up in the PC.|Fetch=There, someone’s text is stored. The processor reads it.|Decode=The letter “H” happens to be a valid command.|Execute=It’s carried out. After that, anything can happen.',
         ),
       ),
@@ -427,7 +448,7 @@ In the beginning, people wrote programs like this, bit by bit, with switches on 
         `Two numbers are in the cells 4 and 5, and the sum should go to cell 6. The [[accumulator]] is the only register this machine has.
 
 Now you see why it’s called that. Everything accumulates in it.`,
-        story(
+        walk(
           'LOAD 4=0000 0100: the accumulator gets what’s in cell 4.|ADD 5=0100 0101: the number from cell 5 is added.|STORE 6=1000 0110: the sum goes to cell 6.|HALT=1100 0000: done.',
         ),
       ),

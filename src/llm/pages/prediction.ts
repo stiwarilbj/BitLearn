@@ -1,6 +1,26 @@
 import { curve, fmt, heat, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import { arcs, chips, choose, compare, dial, guess, live, loop, machine, note, page, sim, stack, steps, story, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  arcs,
+  chips,
+  choose,
+  compare,
+  dial,
+  guess,
+  live,
+  loop,
+  machine,
+  note,
+  page,
+  sim,
+  stack,
+  steps,
+  talk,
+  teach,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const prediction = [
   teach(
@@ -504,7 +524,7 @@ The [[transformer]] layers are where they part ways. Each layer lets a token gat
         `Take one word and follow it through the layers in two different sentences. The path is the same, and so are the weights. The company it keeps is not.
 
 This is why people speak of a token's *representation* at a certain layer. It isn't fixed. It is what the model has made of that word so far.`,
-        story(
+        walk(
           'Table=Both copies of *bank* get exactly the same list of numbers.|Early layers=Each one picks up its nearest neighbors, such as *river* or *loan*.|Middle layers=The lists have drifted apart. One leans toward water, the other toward money.|Last layer=Each list now scores a different set of next words.',
         ),
       ),

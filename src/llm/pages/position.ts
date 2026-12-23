@@ -1,6 +1,27 @@
 import { fmt, heat, nums, plane, ribbon, rotate, swap, tune } from '../model.ts'
 import { place, sketch, sort, spot } from '../../play/model.ts'
-import { arcs, chips, choose, compare, dial, formula, guess, labels, lines, machine, page, ruler, sim, steps, story, talk, teach, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  arcs,
+  chips,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lines,
+  machine,
+  page,
+  ruler,
+  sim,
+  steps,
+  story,
+  talk,
+  teach,
+  tiles,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 const letters = 'A|B|C|D|E'
 const turn = (deg: number, r = 1) => rotate(r, 0, (deg * Math.PI) / 180)

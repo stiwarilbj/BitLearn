@@ -1,4 +1,28 @@
-import { choose, code, compare, dial, guess, labels, lanes, lengths, lesson, loop, machine, note, page, runs, sim, stack, steps, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  loop,
+  machine,
+  note,
+  page,
+  runs,
+  sim,
+  stack,
+  steps,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const threads = [
   lesson(
@@ -450,7 +474,7 @@ The best lock is the one you don’t need. So first ask: does it have to be shar
         `It’s always the same five steps. Remember them, and you can speed up many a program.
 
 The only dangerous spot is between *count* and *add*. If somebody adds too early, a part is missing. A [[join]] makes sure that doesn’t happen.`,
-        story(
+        walk(
           'Split=Cut the pile into equal parts.|Count=Every thread counts its own part. Nobody disturbs anybody.|Join=Wait until all of them are done.|Add=One thread adds up the parts.|Publish=Only now may anyone see the result.',
         ),
       ),

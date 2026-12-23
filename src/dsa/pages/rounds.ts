@@ -1,5 +1,24 @@
 import { row, spans, squares, tree } from './boards.ts'
-import { branch, choose, code, dial, guess, labels, lesson, note, page, ruler, sim, steps, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  dial,
+  guess,
+  labels,
+  lesson,
+  note,
+  page,
+  ruler,
+  sim,
+  steps,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const rounds = [
   lesson(
@@ -75,7 +94,7 @@ It sounds like a question about *repairing*. But where you repair doesn’t matt
         `Rewriting a task is half of the work. *The longest clean stretch after one repair* is the same as *the longest stretch with at most one zero*.
 
 With the new sentence, it’s a [[window]]. You’ve done this before.`,
-        walk(
+        story(
           'Grow=Four samples, and one zero inside. That’s allowed. Length 4.|Next sample=A second zero. Too many.|Shrink=Move the left edge past the first zero.|Grow again=Three samples, one zero. The best is still 4.',
           (i) =>
             row(
@@ -235,7 +254,7 @@ If that one isn’t free, none of them is. So a host needs only one fact at any 
         `Four bookings, sorted by their start: 0–4, 1–3, 3–5 and 6–8.
 
 At 3, table B had just become free. That’s allowed, because a booking ends *before* the next one begins.`,
-        walk(
+        story(
           '0–4=Nothing is open yet. Take table A.|1–3=A is busy until 4. Open table B.|3–5=B is free at 3. Use it again.|6–8=A has been free since 4. Use it again.',
           (i) => note('Busy until', ['A: 4', 'B: 3|A: 4', 'A: 4|B: 5', 'B: 5|A: 8'][i]),
         ),
@@ -288,7 +307,7 @@ So leave crumbs. When the search enters a square, it notes where it came from. O
         `The notes point backward. So you begin at the goal and ask: *who brought me here?* Here’s a smaller map, with only B and D on the way.
 
 Turn the list around at the end. It’s one line, and people forget it all the time.`,
-        walk(
+        story(
           'At G=The note says: from D.|At D=The note says: from B.|At B=The note says: from S.|At S=No note. This is the start. Turn it around: S, B, D, G.',
           (i) => strip(['G', 'G|D', 'G|D|B', 'S|B|D|G'][i], [i === 3 ? 0 : i]),
         ),
@@ -372,7 +391,7 @@ Up to 5 days, A has no influence at all. This room to move is called [[slack]].`
         `A flyer needs a plan (2 days), then a design (4) and a text (1), and finally printing (3).
 
 Go through the tasks in [[topological order]]. Then everything a task needs has been computed before it’s that task’s turn.`,
-        walk(
+        story(
           'Plan=Starts at 0, finished on day 2.|Design=Starts after the plan, finished on day 6.|Text=Starts after the plan, finished on day 3.|Print=Needs both, so it starts on day 6. Finished on day 9.',
           (i) => spans('0-2 2-6 2-3 6-9', [i]),
         ),
@@ -420,7 +439,7 @@ You decide from left to right: cut after one digit or after two. Each decision l
         `How many ways are there to read 121? Work your way through the beginnings of the message.
 
 The last letter is either one digit or two. The ways to read what’s in front of it have already been counted.`,
-        walk(
+        story(
           'Nothing yet=One way to read nothing.|1=A. One way.|12=1, 2 or 12. Two ways.|121=End with 1: two ways. End with 21: one way. Together, three.',
           (i) => strip(['1|-|-|-', '1|1|-|-', '1|1|2|-', '1|1|2|3'][i], [i], 'start|1|12|121'),
         ),
@@ -495,7 +514,7 @@ Whenever a [[greedy]] rule fails, ask yourself what you’d have to know about t
         `Four jobs, sorted by their end: 0–3 for 5, 2–5 for 6, 4–7 for 5, and 5–8 for 7. For each one, compare the best without it to the best with it.
 
 It’s the suitcase and the shifts again. The only new thing is that *the best before it* means: up to the last job that has ended by then.`,
-        walk(
+        story(
           '0–3=Take it: 5. Best: 5.|2–5=Leave it: 5. Take it: 6. Best: 6.|4–7=Leave it: 6. Take it: 5 + 5 = 10. Best: 10.|5–8=Leave it: 10. Take it: 7 + 6 = 13. Best: 13.',
           (i) => spans('0-3 2-5 4-7 5-8', [[0], [1], [0, 2], [1, 3]][i]),
         ),

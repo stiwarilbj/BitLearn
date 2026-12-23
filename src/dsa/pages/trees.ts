@@ -1,5 +1,21 @@
 import { tree } from './boards.ts'
-import { choose, code, compare, dial, guess, lesson, page, sim, stack, strip, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  lesson,
+  page,
+  sim,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const trees = [
   lesson(
@@ -16,7 +32,7 @@ Folders on your computer are a tree. So are a family’s descendants, a company�
         `How high is this tree? You could trace every path. Or you do what a lazy boss does: ask your two children how high *they* are, take the larger number and add one.
 
 Every node asks the same question. The ones at the bottom answer first, and the answers travel up.`,
-        walk(
+        story(
           'The leaves=C, D and E have nobody below them. Height 1.|B asks=D says 1, and E says 1. So B says 2.|A asks=B says 2, and C says 1. So A says 3.',
           (i) => tree('A B C D E', [[2, 3, 4], [1], [0]][i]),
         ),
@@ -115,7 +131,7 @@ If you delete a folder, you remove the files before the folder. Children first: 
         `You can also walk with a pile of *things still to do*. Take the top one, write it down, and put its children on the pile. The right one goes first, so that the left one ends up on top.
 
 That’s what recursion does behind the scenes. The computer keeps the pile for you.`,
-        walk(
+        story(
           'Take A=Write A. Put C on the pile, then B.|Take B=Write B. Put E on the pile, then D.|Take D=Write D. It has no children.|Take E, then C=Write both. The pile is empty: A, B, D, E, C.',
           (i) => stack(['B|C', 'D|E|C', 'E|C', 'empty'][i], 0),
         ),
@@ -225,7 +241,7 @@ This is called [[level order]]. It needs a [[queue]]: whoever you discover first
         `Take somebody from the front, and send their children to the back.
 
 Look at the second step. D and E are already waiting, although C hasn’t had its turn. Two levels are in line at the same time.`,
-        walk(
+        story(
           'Begin=Only A is waiting.|Take A=Its children B and C join.|Take B=Its children D and E join, behind C.|Take C=No children. D and E are left.',
           (i) => strip(['A', 'B|C', 'C|D|E', 'D|E'][i], [0]),
         ),
@@ -405,7 +421,7 @@ In a [[tree]], that’s the *lowest* [[common ancestor]]. The root is always one
         `If every node knows its parent, you can simply walk up. Let’s do it for F and G.
 
 It’s the same trick as with repeated values: remember one path in a [[set]] and look for the first match on the other.`,
-        walk(
+        story(
           'Up from F=F, C, A. Remember all three.|Start at G=Is G among them? No.|One up: C=Is C among them? Yes. That’s the one.',
           (i) => tree('A B C D E F G', [[5, 2, 0], [6], [2]][i]),
         ),
@@ -483,7 +499,7 @@ The first number goes up to the parent. The second one is just compared with the
         `Count the steps along the longest arm below each node.
 
 Every node does a tiny bit of work, and one walk through the tree is enough.`,
-        walk(
+        story(
           'D, E, C=No arms. They score 0.|B=One step down on each side. It scores 1 + 1 = 2.|A=Two steps down on the left, one on the right. It scores 2 + 1 = 3.',
           (i) =>
             tree(

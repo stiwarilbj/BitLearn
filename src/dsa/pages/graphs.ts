@@ -1,5 +1,24 @@
 import { net, squares } from './boards.ts'
-import { branch, chips, choose, code, compare, dial, guess, lesson, loop, map, note, page, sim, strip, table, tiles, walk } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  lesson,
+  loop,
+  map,
+  note,
+  page,
+  sim,
+  story,
+  strip,
+  table,
+  tiles,
+  walk,
+} from '../../read/model.ts'
 
 export const graphs = [
   lesson(
@@ -148,7 +167,7 @@ In a [[graph]], such a circle is called a [[connected component]]. Counting them
         `You don’t need a new algorithm. Take any search you like, and wrap a loop around it.
 
 Three starts, three groups. Each node was marked exactly once.`,
-        walk(
+        story(
           'Start with Ana=Ana leads to Ben and Cal. Group 1.|Then Dan=The next one without a mark. Dan leads to Eve. Group 2.|Then Fay=The last one without a mark. Nobody else is connected. Group 3.',
           (i) => net('Ana Ben Cal Dan Eve Fay', '01 12 34', [[0, 1, 2], [3, 4], [5]][i]),
         ),
@@ -281,7 +300,7 @@ An order that respects all of that is a [[topological order]]. University course
         `Write down for each task how many others it’s waiting for. Whoever is at zero can go.
 
 Finishing a task lowers the number for everyone behind it. When a number drops to zero, that task joins the line.`,
-        walk(
+        story(
           'Start=Only shopping is at zero.|Shopping done=Dough and cream drop to zero.|Dough done=The cake still waits for the cream.|Cream done=Now the cake can go.',
           (i) =>
             note(
@@ -352,7 +371,7 @@ Let every club have one speaker. Everybody knows someone who’s closer to the s
         `To merge two clubs, only the *speakers* have to talk. One of them starts to follow the other. The members don’t even need to know.
 
 At the end, Dan points to Cleo, and Cleo points to Ana. Two steps, and Dan knows his speaker.`,
-        walk(
+        story(
           'At first=Everybody speaks for themselves. Four clubs.|Ben joins Ana=Three clubs.|Dan joins Cleo=Two clubs.|Cleo follows Ana=One club, although only a single arrow has changed.',
           (i) =>
             note(
@@ -427,7 +446,7 @@ If groups only ever grow, use it. If they also fall apart, you need to search th
         `[[Dijkstra’s algorithm]] keeps a list of the best distances so far. Then it always finishes the closest open place. From the lake, there’s also a farm 3 miles on, and from the park, it’s 8.
 
 Did you notice how the lake went from 7 to 4? A distance may improve until the place is finished. After that, never again.`,
-        walk(
+        story(
           'Home=0 miles. Park: 2. Lake: 7.|Park is closest=Finished at 2. The lake via the park: 4. Farm: 10.|Lake is closest=Finished at 4. The farm via the lake: 7.|Farm=Finished at 7. That’s everything.',
           (i) =>
             note(
@@ -513,7 +532,7 @@ The way from a room to the exit is as long as the way back. That’s all it take
         `A corridor with exits at both ends of a stretch. Both send out a wave at the same time.
 
 Where the waves meet, the nearest exit changes. You didn’t compute that border. It appeared by itself.`,
-        walk(
+        story(
           'Round 0=The exits are at 0.|Round 1=Their neighbors get a 1.|Round 2=The next ones get a 2.|Round 3=The two waves meet at the 3.',
           (i) =>
             strip(

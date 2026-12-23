@@ -1,5 +1,19 @@
 import { bars, heat } from '../../llm/model.ts'
-import { dial, formula, guess, lengths, lesson, lines, page, sim, steps, story, table, tiles, versus } from '../../read/model.ts'
+import {
+  dial,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  page,
+  sim,
+  steps,
+  story,
+  table,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const evaluation = [
   lesson(

@@ -1,5 +1,27 @@
 import { bars } from '../../llm/model.ts'
-import { code, compare, dial, guess, lanes, lengths, lesson, lines, links, machine, note, page, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  lines,
+  links,
+  machine,
+  note,
+  page,
+  sim,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const freshness = [
   lesson(
@@ -175,7 +197,7 @@ Then you change the list. The sign will stay wrong until somebody notices. To [[
         `Now you change the list first and then take down the sign.
 
 For a moment, the old value’s visible. But then it’s gone, and nothing brings it back. *Briefly wrong* is much better than *permanently wrong*.`,
-        compare(
+        flip(
           'Clear, then change=Someone can fill in the **old value** in between. It stays.',
           'Change, then clear=For a moment, the old one’s there. After that, everyone gets **the new one**.',
           strip('clear|old again|change', [1]),
@@ -227,7 +249,7 @@ It sounds silly, but servers do exactly this. A popular entry expires, and thous
         `One person calls: *I’m making some!* The others wait. That’s all it takes.
 
 It’s called *request coalescing* or *single flight*. With one server, it’s ten lines of code.`,
-        story(
+        walk(
           'Empty=A thousand requests notice: it’s gone.|First=The first one makes a note: *I’m getting it.*|Others=999 see the note and wait.|Back=The value’s there. **All thousand** get it, and the database has worked once.',
         ),
       ),
@@ -276,7 +298,11 @@ That’s what a browser does. The label for the version is called [[ETag]].`,
         `A photo has 2 MB. The question and the answer have half a kilobyte altogether.
 
 The [[round trip]] remains, though. It’s only the bytes that are saved. If you want to save the trip as well, you need a longer expiry time.`,
-        lengths('Ask first:0.5|Download it again:2000', 'kilobytes', 'A question is lighter than a photo.'),
+        lengths(
+          'Ask first:0.5|Download it again:2000',
+          'kilobytes',
+          'A question is lighter than a photo.',
+        ),
       ),
     ],
     [
@@ -387,7 +413,7 @@ It’s one of the most embarrassing bugs there is, because it can’t be undone.
         `Everything that changes the *answer*. Ask yourself: if I change this, does something different come out?
 
 Everything that’s in the key makes the cache safer. But it also makes hits rarer. For a page that only one person sees, a shared cache isn’t worth it anyway.`,
-        compare(
+        flip(
           'Key: /home=German visitors get the **English** page, depending on who came first.',
           'Key: /home + language=One copy for each language. **Everyone gets the right one.**',
           links('Visitor (en)|Visitor (de)', 'Page (en)', '0>0|1>0'),

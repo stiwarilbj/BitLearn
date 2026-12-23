@@ -1,5 +1,22 @@
 import { row, squares } from './boards.ts'
-import { branch, chips, choose, code, dial, guess, lengths, lesson, lines, loop, page, sim, strip, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  choose,
+  code,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  sim,
+  story,
+  strip,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const choices = [
   lesson(
@@ -162,7 +179,7 @@ That crossing out is what gives [[backtracking]] its name. There’s one noteboo
         `Follow the notes while you explore a small maze with a dead end.
 
 When you’re back at a junction, the notes are exactly as they were when you left it. You can rely on that at every point.`,
-        walk(
+        story(
           'Go left=The notes say: left.|Go up=left, up. A dead end.|Go back=Cross out “up”: left.|Go down=left, down. The exit!',
           (i) => strip(['left|-', 'left|up', 'left|-', 'left|down'][i], [[0], [1], [0], [1]][i]),
         ),
@@ -305,7 +322,7 @@ But if you may take *two*, then two chocolate cookies are a real option. The sam
         `Let’s list the selections from A, A and B. We go through the first choice, then the second.
 
 Skip a copy among *siblings*, meaning choices at the same junction. Going deeper with a second A is fine.`,
-        walk(
+        story(
           'First A=A new branch at the top level. Selections with at least one A.|Then an A=One level deeper. That gives AA, and it’s new, so keep it.|Other A=Back at the top level. It would give the same branch again. Skip it.|Then B=Still the top level. A new branch.',
           (i) => row('A A B', [[0], [0, 1], [1], [2]][i]),
         ),

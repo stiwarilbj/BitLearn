@@ -1,5 +1,24 @@
 import { bars } from '../../llm/model.ts'
-import { code, dial, formula, guess, labels, lanes, lesson, links, page, runs, shelf, sim, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  code,
+  dial,
+  formula,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  links,
+  page,
+  runs,
+  shelf,
+  sim,
+  story,
+  strip,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const caches = [
   lesson(

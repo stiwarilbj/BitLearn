@@ -1,5 +1,20 @@
 import { row, spans, tree } from './boards.ts'
-import { choose, code, compare, dial, guess, lengths, lesson, lines, page, sim, strip, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  page,
+  sim,
+  story,
+  strip,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const greedy = [
   lesson(
@@ -172,7 +187,7 @@ Now count. If exactly two are on the left, your number is the third largest, and
         `We’re looking for the second largest of 5, 9, 2, 8, 7.
 
 On average, the work is linear, because the part you continue with keeps getting smaller. With bad luck, it’s n². Picking the number at random makes bad luck very unlikely.`,
-        walk(
+        story(
           'Split at 7=Larger: 9, 8. Smaller: 5, 2. So 7 is third.|Go left=We want the second, so it must be 9 or 8.|Split at 8=Larger: only 9. So 8 is the second largest.',
           (i) => row(['9 8 7 5 2', '9 8', '9 8'][i], [[2], [0, 1], [1]][i]),
         ),
@@ -315,7 +330,7 @@ Once they’re sorted by their start, a range can only touch the block you’re 
         `Keep one block open, and remember where it ends. That’s the only thing you need to know about the past.
 
 The third range is the interesting one. It’s hidden inside the block and changes nothing.`,
-        walk(
+        story(
           '0–3=The first block: 0 to 3.|2–5=Starts before 3. The block now ends at 5.|3–4=Starts before 5 and ends before 5. No change.|7–9=Starts after 5. Close the block, and open a new one.',
           (i) => spans('0-3 2-5 3-4 7-9', [[0], [0, 1], [0, 1, 2], [3]][i]),
         ),
@@ -379,7 +394,7 @@ You don’t even need to know *who* is there. Coming in is plus one, and leaving
         `Three meetings: 0–3, 1–2 and 2–5. Nothing interesting happens between the times when somebody comes or goes.
 
 So you sort the *moments*, not the meetings. Six moments, one counter.`,
-        walk(
+        story(
           'At 0=One begins. 1 room.|At 1=Another begins. 2 rooms.|At 2=One ends, one begins. Still 2 rooms.|At 3 and 5=One ends, then the last one. The peak was 2.',
           (i) => spans('0-3 1-2 2-5', [[0], [0, 1], [0, 2], [2]][i]),
         ),
@@ -486,7 +501,7 @@ Does anything break? No. Yours is over at least as early, so everything after it
         `Six concerts, sorted by their end: 1–4, 3–5, 0–6, 5–7, 6–10, 8–11.
 
 One pass, and only one number to remember: when you’re free again. Nobody had to compare whole schedules.`,
-        walk(
+        story(
           '1–4=Take it. You’re free at 4.|3–5 and 0–6=Both start before 4. Skip them.|5–7=Starts after 4. Take it. You’re free at 7.|6–10=Starts before 7. Skip it.|8–11=Take it. Three concerts.',
           (i) => spans('1-4 3-5 0-6 5-7 6-10 8-11', [[0], [0], [0, 3], [0, 3], [0, 3, 5]][i]),
         ),
@@ -528,7 +543,7 @@ Can you get to the last stone? There are many ways to jump, and trying them all 
         `Ask only one question at each stone: what’s the farthest one I could reach by now?
 
 You didn’t choose a route. You only pushed a border forward. Everything up to the border is reachable.`,
-        walk(
+        story(
           'Stone 0=0 + 3. The border is at 3.|Stone 1=1 + 1 = 2. Not farther than 3.|Stone 2=2 + 0 = 2. Still 3.|Stone 3=3 + 2 = 5. That’s past the end.',
           (i) =>
             row(

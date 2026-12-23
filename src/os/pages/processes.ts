@@ -1,5 +1,26 @@
 import { fmt } from '../../llm/model.ts'
-import { branch, code, compare, dial, guess, labels, lanes, lesson, lines, links, loop, note, page, runs, steps, story, strip, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  links,
+  loop,
+  note,
+  page,
+  runs,
+  steps,
+  story,
+  strip,
+  tiles,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 export const processes = [
   lesson(

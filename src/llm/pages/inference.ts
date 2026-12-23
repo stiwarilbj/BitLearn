@@ -1,7 +1,24 @@
 import { bars, budget, fmt, heat, nums, ribbon, swap, tune } from '../model.ts'
 import { memory } from '../math.ts'
 import { build, match, place, rank, sort, spot } from '../../play/model.ts'
-import { choose, compare, dial, formula, guess, labels, lengths, live, machine, page, sim, story, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lengths,
+  live,
+  machine,
+  page,
+  sim,
+  story,
+  talk,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const inference = [
   teach(

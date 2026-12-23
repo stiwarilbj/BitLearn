@@ -1,6 +1,28 @@
 import { bars, budget, curve, fmt, heat, ribbon, swap, tune } from '../model.ts'
 import { fill, match, place, sketch, sort, spot } from '../../play/model.ts'
-import { balance, box, choose, compare, dial, formula, guess, labels, lengths, lines, machine, page, shelf, sim, steps, story, strip, teach, venn, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  box,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lengths,
+  lines,
+  machine,
+  page,
+  shelf,
+  sim,
+  steps,
+  story,
+  strip,
+  teach,
+  venn,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 export const scale = [
   teach(

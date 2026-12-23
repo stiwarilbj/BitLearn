@@ -1,5 +1,24 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { compare, dial, formula, guess, labels, lesson, lines, page, ruler, runs, story, table, tiles, versus, waffle, waves } from '../../read/model.ts'
+import {
+  compare,
+  dial,
+  flip,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  page,
+  ruler,
+  runs,
+  story,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+  waves,
+} from '../../read/model.ts'
 
 export const performance = [
   lesson(
@@ -16,7 +35,7 @@ On a processor, it’s called [[frequency]], and it’s given in gigahertz. One 
         `You can’t imagine a nanosecond. So let’s stretch time a bit: say one tick lasts a whole second.
 
 From this perspective, it’s easier to understand why processors do so much to avoid waiting.`,
-        story(
+        walk(
           'Tick=A simple addition: 1 second.|Memory=Fetching a value from main memory: 4 minutes.|SSD=Reading from the drive: about 3 days.|Internet=A message to another continent and back: 13 years.',
         ),
       ),
@@ -124,7 +143,7 @@ With instructions, it’s the same. A program may consist mostly of quick additi
         `You could make the quick ones twice as fast, or the slow ones. Both take equally long to develop.
 
 This one rule has shaped the history of processors: *make the common case fast*. And *common* means: where the time goes.`,
-        compare(
+        flip(
           'The quick ones=0.4 + 1.2 = **1.6 ticks**. It’s 1.25 times as fast.',
           'The slow ones=0.8 + 0.6 = **1.4 ticks**. It’s 1.43 times as fast.',
           bars('Quick|Memory', [0.4, 1.2], 'Ticks per instruction'),
@@ -369,7 +388,7 @@ So large parts are always dark. That’s led to an odd idea: if you can’t use 
         `Here’s why your phone has eight cores. Take one core and cut its clock and voltage by 20%.
 
 Nearly the same power, 60% more work. If the work can be split, that is. You’ve just seen what happens if it can’t.`,
-        story(
+        walk(
           'One core=100% speed at 100% power.|Slower=80% speed. Power: 0.8 × 0.8 × 0.8 = 51%.|Two of them=160% speed at 102% power.',
         ),
       ),
@@ -397,7 +416,7 @@ Nearly the same power, 60% more work. If the work can be split, that is. You’v
         `One strategy sounds paradoxical: go full speed, so that you can go back to sleep as soon as possible.
 
 It doesn’t always work out. If the fast mode needs *much* more voltage, it’s better to take it slow.`,
-        compare(
+        flip(
           'Slow and steady=10 seconds at 3 watts, no sleep: **30 joules**.',
           'Fast=4 seconds at 6 watts, then 6 seconds asleep at 0.2 watts: about **25 joules**.',
           lines('Watts:3 3 3 3 3 3', 'Time', 'Power'),

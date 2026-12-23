@@ -1,5 +1,28 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { balance, choose, dial, guess, labels, lesson, lines, loop, note, page, ruler, runs, sim, stack, steps, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  dial,
+  guess,
+  labels,
+  lesson,
+  lines,
+  loop,
+  note,
+  page,
+  ruler,
+  runs,
+  sim,
+  stack,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const scheduling = [
   lesson(

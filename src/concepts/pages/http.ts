@@ -1,4 +1,23 @@
-import { branch, code, compare, guess, labels, lanes, lesson, lines, links, page, runs, steps, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  links,
+  page,
+  runs,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const http = [
   lesson(
@@ -71,7 +90,7 @@ Now imagine a vending machine. Pressing twice gives you two bottles, and you pay
         `You delete a post, and the connection drops. You try again and get a 404. Was that not idempotent?
 
 It’s about the *state* on the server, not about the answer. That’s the detail people like to ask about.`,
-        compare(
+        flip(
           'First time=The post’s deleted. Answer: **200**',
           'Second time=There’s nothing to delete. Answer: **404**. The post is just as gone as before.',
           strip('post 7|post 8|post 9', [2]),
@@ -283,7 +302,7 @@ If you’d written down the *last sentence*, you’d have found your place. That
         `Both are common, and you’ll come across both.
 
 Cursors are also faster, by the way. With *OFFSET 100000*, the database has to count its way through a hundred thousand rows, just to throw them away.`,
-        compare(
+        flip(
           'By position=“Skip 20, give me 10.” Simple, and you can **jump to page 7**. But it slips.',
           'By cursor=“Give me 10 after number 812.” **Never slips.** But there’s no page 7.',
           code('SELECT * FROM posts\nORDER BY id DESC\nLIMIT 10 OFFSET 20', [2]),
@@ -342,7 +361,7 @@ The third one is nasty. It looks like nothing, and at midnight, it breaks things
         `You want *name* to become *display_name*. It works, if you have patience.
 
 It’s the same pattern as with databases, later in this course: *add, move over, remove*.`,
-        story(
+        walk(
           'Add=Send both, *name* and *display_name*, with the same content.|Announce=Write it in the documentation, and name a date.|Count=Who’s still reading the old one? Look in your logs.|Remove=When nobody’s left, take out the old one.',
         ),
       ),

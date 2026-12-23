@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { branch, choose, code, compare, dial, guess, lanes, lengths, lesson, map, note, page, story, strip, table, talk, tiles, waffle, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  map,
+  note,
+  page,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -454,7 +474,7 @@ In one minute, 200,000 people will press the same button. Some of them will pres
         'What will go wrong',
         `Something will. You don’t know what, but you know what each failure *looks like* and what the system will do about it.
 
-Go through them once more. For each one, try to name the protection before you turn the card.`,
+Here are four of them, each with the protection that takes care of it.`,
         tiles(
           'A reply gets lost=The same request ID brings back the saved ticket.|A leader dies=The others elect a new one that has every confirmed sale.|A copy is behind=The version floor keeps the buyer away from it.|Too many people=Extras are turned off, and the rest get a time to come back.',
         ),

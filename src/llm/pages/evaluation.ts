@@ -1,6 +1,25 @@
 import { bars, curve, fmt, heat, pct, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import { balance, box, choose, compare, dial, guess, lengths, lines, machine, page, steps, story, strip, talk, teach, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  box,
+  choose,
+  compare,
+  dial,
+  guess,
+  lengths,
+  lines,
+  machine,
+  page,
+  steps,
+  story,
+  strip,
+  talk,
+  teach,
+  tiles,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 const lost = [0.96, 0.88, 0.7, 0.52, 0.65, 0.82, 0.94]
 export const evaluation = [

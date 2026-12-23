@@ -1,6 +1,27 @@
 import { bars, curve, fan, fmt, heat, probs, softmax, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sketch, sort } from '../../play/model.ts'
-import { arcs, choose, code, compare, dial, formula, guess, lengths, lines, live, page, sim, stack, steps, story, strip, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  arcs,
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lines,
+  live,
+  page,
+  sim,
+  stack,
+  steps,
+  story,
+  strip,
+  talk,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const attention = [
   teach(

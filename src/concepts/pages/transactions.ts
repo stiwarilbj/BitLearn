@@ -1,4 +1,21 @@
-import { balance, code, compare, guess, labels, lanes, lesson, note, page, sim, stack, story, strip, table, tiles } from '../../read/model.ts'
+import {
+  balance,
+  code,
+  compare,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  note,
+  page,
+  sim,
+  stack,
+  strip,
+  table,
+  tiles,
+  walk,
+} from '../../read/model.ts'
 
 export const transactions = [
   lesson(
@@ -12,7 +29,7 @@ A [[transaction]] is the table at the notary’s. Either both keys change hands,
       ),
       page(
         'Four letters',
-        `Tap each one. And with each, think of a disaster it prevents.
+        `With each one, think of a disaster it prevents.
 
 The *C* is a little out of place. It’s more your job than the database’s. You name the rules, and it enforces them.`,
         labels(
@@ -83,7 +100,7 @@ B has now seen money that never existed, and may already have sent off the goods
         `Does everyone have to wait until the other one is done?
 
 In PostgreSQL, a dirty read isn’t possible at all, even if you ask for it.`,
-        compare(
+        flip(
           'With locks=Whoever reads **waits** until the writer has finished.',
           'With versions=The old version’s still there. Whoever reads gets **the last confirmed one**, right away.',
           lanes('Writer|Reader', '0 Changes it|1 Waits|0 Commits|1 Reads the new one'),
@@ -359,7 +376,7 @@ On old hard drives, it was a factor of a hundred. Even with an SSD, it’s well 
         `The server restarts. In the table, there are old values, because it hadn’t gotten around to it yet.
 
 It takes a few seconds, and then everything’s as it should be. That’s what the *D* in ACID is made of.`,
-        story(
+        walk(
           'Read=The database opens the log at the last point where everything was saved.|Repeat=Everything after that’s done again, in the same order.|Undo=Whatever has no COMMIT doesn’t count.|Open=Now customers may come back in.',
         ),
       ),

@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { branch, compare, dial, guess, labels, lesson, lines, links, machine, page, sim, stack, steps, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  compare,
+  dial,
+  guess,
+  labels,
+  lesson,
+  lines,
+  links,
+  machine,
+  page,
+  sim,
+  stack,
+  steps,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const structures = [
   lesson(

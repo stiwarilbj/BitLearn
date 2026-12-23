@@ -1,5 +1,28 @@
 import { bars } from '../../llm/model.ts'
-import { choose, compare, dial, formula, guess, labels, lanes, lesson, lines, links, loop, machine, page, runs, sim, stack, story, strip, table, tiles, walk, waves } from '../../read/model.ts'
+import {
+  choose,
+  compare,
+  dial,
+  flip,
+  formula,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  links,
+  loop,
+  machine,
+  page,
+  runs,
+  sim,
+  stack,
+  strip,
+  table,
+  tiles,
+  walk,
+  waves,
+} from '../../read/model.ts'
 
 export const processor = [
   lesson(
@@ -28,7 +51,7 @@ You’ll build both of them in this unit, with parts you know: registers, an [[A
         `Let’s follow a single instruction, *ADD 5*. It’s in cell 1 of the memory.
 
 Each part does one small thing. Not one of them knows the whole story.`,
-        story(
+        walk(
           'PC=The program counter says 1. This number goes to the memory.|Fetch=Memory returns the byte 0100 0101. It’s kept in a register of its own.|Decode=01 means ADD. The switches are set.|Execute=The value from cell 5 and the accumulator meet in the ALU.|Finish=The sum goes into the accumulator, and the PC becomes 2.',
         ),
       ),
@@ -136,7 +159,7 @@ Memory with one door is like that. In each round, it’s needed twice: once for 
         `The memory just gets an address. It has no idea whether that’s for an instruction or a number.
 
 You know this part. It’s a multiplexer, and the control unit operates its select bit.`,
-        compare(
+        flip(
           'In the first half=The address comes from the **program counter**. What comes back is an instruction.',
           'In the second half=The address comes from the **instruction itself**. What comes back is a number.',
           links('PC|Operand', 'Memory', '0>0'),

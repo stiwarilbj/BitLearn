@@ -1,6 +1,23 @@
 import { bars, dot, fmt, heat, plane, swap, tune } from '../model.ts'
 import { build, fill, match, place, rank, sort } from '../../play/model.ts'
-import { arcs, compare, dial, formula, guess, labels, lengths, lines, machine, map, page, sim, stack, story, teach, versus } from '../../read/model.ts'
+import {
+  arcs,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lengths,
+  lines,
+  machine,
+  map,
+  page,
+  sim,
+  stack,
+  story,
+  teach,
+  versus,
+} from '../../read/model.ts'
 
 export const vectors = [
   teach(

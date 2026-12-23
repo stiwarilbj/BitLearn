@@ -1,4 +1,27 @@
-import { choose, code, compare, dial, formula, guess, labels, lesson, links, machine, note, page, shelf, sim, stack, steps, story, strip, table, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lesson,
+  links,
+  machine,
+  note,
+  page,
+  shelf,
+  sim,
+  stack,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 export const addresses = [
   lesson(

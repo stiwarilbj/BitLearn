@@ -1,5 +1,24 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { branch, chips, choose, cloud, compare, dial, guess, lengths, lesson, lines, loop, page, sim, steps, story, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  choose,
+  cloud,
+  compare,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  sim,
+  steps,
+  story,
+  tiles,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 // The chance, in percent, that a majority of n independent voters is right if each is right 70% of the time.
 const crowd = (n: number) => {

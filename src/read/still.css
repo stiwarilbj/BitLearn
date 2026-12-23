@@ -187,13 +187,13 @@
 .st-story i {
   position: relative;
 }
-.st-story div,
-.st-comic div:last-child {
+.st-story li > div,
+.st-comic li > div:last-child {
   display: grid;
   gap: 0.15em;
 }
-.st-story small,
-.st-comic small {
+.st-story b > small,
+.st-comic li > div:last-child small {
   display: inline-grid;
   place-content: center;
   min-width: 1.6em;
@@ -261,6 +261,12 @@
   min-height: 0;
   margin: 0;
   font-size: 0.82em;
+}
+.st-compare .rd-board,
+.st-comic li > .rd-board {
+  display: block;
+  width: 100%;
+  margin: auto;
 }
 @container (min-width: 600px) {
   .st-comic {

@@ -1,4 +1,28 @@
-import { branch, chips, choose, cloud, compare, dial, guess, labels, lesson, lines, loop, machine, page, ruler, stack, steps, story, table, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  choose,
+  cloud,
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lesson,
+  lines,
+  loop,
+  machine,
+  page,
+  ruler,
+  stack,
+  steps,
+  story,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const basics = [
   lesson(
@@ -292,7 +316,7 @@ There’s an easy test. Take the average of two values and see whether it means 
         `Some questions can be put either way. *How many days until this machine fails?* is regression. *Will it fail this week?* is classification, about the same machine.
 
 The second one is easier to learn and often all you need. If the only decision is whether to send a technician, nobody cares about day 41 versus day 43.`,
-        compare(
+        flip(
           'How many days?=Hard to learn. You may only need it if you plan spare parts months ahead.',
           'This week, yes or no?=Easier, and it matches the decision: send someone, or don’t.',
         ),
@@ -323,7 +347,7 @@ The second one is easier to learn and often all you need. If the only decision i
         `The program begins with random numbers, so its first guesses are silly. That’s fine. Each comparison with the right answer says which way to adjust, and by how much.
 
 It’s a slow and patient way to learn. Nothing is ever understood in one flash. The mistakes just keep getting smaller.`,
-        story(
+        walk(
           'Guess=The message says *You won a prize*. The model says 20% spam.|Compare=The answer on the back of the card is *spam*. Not good.|Adjust=The word *prize* gets a bit more weight.|Next=The next message with *prize* gets 35%. Better, and there are many cards to go.',
         ),
       ),
@@ -452,7 +476,7 @@ Often you’ll have to ask something back. *Unhappy* according to what? If nobod
         `There’s a third question that people forget, and it’s about *when*. A table shows all columns next to each other, as if you had learned everything at once. In reality, some of them were filled in later.
 
 If a clue only shows up after the answer is known, you can’t use it, however well it works on paper. That mistake has a name, and the next unit is about it.`,
-        story(
+        walk(
           '7:55=You know the route, the weather and the day of the week.|8:00=You need the prediction. This is the moment that counts.|8:20=The road is suddenly blocked.|8:47=You arrive. Now the arrival time is known, and it’s no use anymore.',
         ),
       ),

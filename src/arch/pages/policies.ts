@@ -1,5 +1,26 @@
 import { bars } from '../../llm/model.ts'
-import { branch, code, compare, dial, guess, lengths, lesson, lines, links, page, ruler, runs, sim, stack, story, strip, table, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  compare,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  links,
+  page,
+  ruler,
+  runs,
+  sim,
+  stack,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const policies = [
   lesson(
@@ -147,7 +168,7 @@ Nearly every large cache uses write-back. The connection to memory is the bottle
         `If a line has to go, does it have to be written to memory first? Only if it’s been changed. Someone has to remember that.
 
 So reading is cheaper than writing, even at the end. A line that was only read can simply be dropped.`,
-        story(
+        walk(
           'Loaded=The line is the same as in memory. The *dirty* bit is off.|Changed=The program writes to it. The bit is turned on.|Out=The line has to go. The bit is on, so it’s written back first.|Unchanged=If the bit is off, it’s just thrown away.',
         ),
       ),
@@ -240,7 +261,7 @@ So you need several. A small one that’s fast, and larger ones behind it that c
         `1,000 reads. Let’s see where they end up.
 
 25% misses in L2 sounds terrible. But only 1 of 100 has to go to memory. Always ask: *percent of what?*`,
-        story(
+        walk(
           'L1=1,000 questions, and 40 aren’t there.|L2=40 questions, and 10 aren’t there. That’s 25% **of its own**.|Memory=10 of the 1,000 get this far. That’s 1% **of all**.',
         ),
       ),

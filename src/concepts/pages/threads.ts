@@ -1,5 +1,27 @@
 import { bars } from '../../llm/model.ts'
-import { branch, code, compare, dial, guess, labels, lanes, lesson, links, loop, machine, page, runs, sim, stack, story, strip, talk, tiles, versus } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  links,
+  loop,
+  machine,
+  page,
+  runs,
+  sim,
+  stack,
+  strip,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const threads = [
   lesson(
@@ -232,7 +254,7 @@ Threads wait for such calls with a [[condition variable]]. And they have to look
         `It’s a single word, and it’s the most common mistake here.
 
 If you see *if* before a *wait* in an interview, say something. There’s a good chance it was put there on purpose.`,
-        compare(
+        flip(
           'With if=You look once and then sleep. After waking up, you **just reach out**.',
           'With while=After waking up, you **look again**. If it’s empty, you go back to sleep.',
           code(
@@ -289,7 +311,7 @@ An [[event loop]] works like this. A single thread starts something, moves on, a
         `At one table, someone wants the roast carved right there. It takes ten minutes.
 
 That’s the weak spot. One slow function, and *everyone* feels it, even those who only want a glass of water.`,
-        compare(
+        flip(
           'Only waiting=A hundred requests, each waiting 50 ms: done after about **50 ms**.',
           'Only computing=A hundred requests, each computing for 50 ms: the last one is done after **5 seconds**.',
           bars('Last one done', [50], 'Milliseconds', '', 5000),
@@ -391,7 +413,7 @@ So don’t decide by what you *saw*, but by what you *got*. With concert tickets
         `In a database, checking and changing can be a single command.
 
 It’s the same trick everywhere: don’t ask first and then act. *Act, and see if it worked.*`,
-        story(
+        walk(
           'Command=“Take one off, **if** there’s at least one left.”|Ann=It works. 1 row changed. She gets it.|Ben=The condition is no longer true. 0 rows changed.|Answer=The program looks at the number: 1 means *booked*, 0 means *sold out*.',
         ),
       ),

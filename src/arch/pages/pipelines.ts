@@ -1,5 +1,23 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { code, compare, dial, guess, labels, lesson, lines, links, page, ruler, runs, sim, story, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lesson,
+  lines,
+  links,
+  page,
+  ruler,
+  runs,
+  sim,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 const mark = (n: number) => 'F D E M W'.split(' ')[n]
 const lane = (from: number, n: number) =>
@@ -31,7 +49,7 @@ Between the stages, there are registers. They hold what the next one needs, so t
         `Here are three instructions, first one after another and then overlapping.
 
 Each instruction still takes five cycles. What’s changed is how many are under way at the same time.`,
-        compare(
+        flip(
           'Without a pipeline=After 10 cycles, only **two** are finished.',
           'With a pipeline=After 7 cycles, **all three** are finished.',
           runs('First:F D E M W - - - - -|Second:- - - - - F D E M W', [], true),
@@ -154,7 +172,7 @@ In the end, it’s about where you put the registers. You move them a bit to the
         `Between two stages, there’s a register, and it takes a bit of time as well. Say half a nanosecond.
 
 At some point, the registers take up more time than the work. Then further cutting brings only heat.`,
-        story(
+        walk(
           '1 stage=10 ns of work + 0.5 = 10.5 ns per tick.|2 stages=5 + 0.5 = 5.5 ns.|5 stages=2 + 0.5 = 2.5 ns.|20 stages=0.5 + 0.5 = 1 ns. Half of it is just registers.',
         ),
       ),

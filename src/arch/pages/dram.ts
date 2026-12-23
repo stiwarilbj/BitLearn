@@ -1,5 +1,23 @@
 import { bars, heat } from '../../llm/model.ts'
-import { chips, compare, dial, formula, guess, labels, lesson, lines, page, runs, stack, steps, story, tiles, versus, waves } from '../../read/model.ts'
+import {
+  chips,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  page,
+  runs,
+  stack,
+  steps,
+  story,
+  tiles,
+  versus,
+  walk,
+  waves,
+} from '../../read/model.ts'
 
 export const dram = [
   lesson(
@@ -140,7 +158,7 @@ And it’s a chance. As long as the row is open, the other bytes in it are quick
         `How does a number turn into one of billions of cells?
 
 The row and the column even use the same wires, one after the other. That saves pins on the chip, and the time it costs has to be paid anyway.`,
-        story(
+        walk(
           'Split=The address is split into bank, row and column.|Row=The row is sent first. It’s opened, and that takes about 15 ns.|Column=Then the column. From the open row, the right piece is picked.|Data=The bytes come out.',
         ),
       ),
@@ -327,7 +345,7 @@ So if it says *6400* on the package, that’s the number of transfers. The clock
         `The way there is long. It’d be silly to ask for each piece separately.
 
 That’s a [[burst]], and it’s exactly as long as a cache line. That’s no accident. The two were made for each other.`,
-        story(
+        walk(
           'Ask=The address is sent once.|Wait=The row is opened and the column picked. About 30 ns.|1st=The first 8 bytes arrive.|Then=The other 7 pieces follow, one per beat. That’s 1 ns in total.',
         ),
       ),
@@ -412,7 +430,7 @@ When it’s full, even the best core can’t ask for any more. That’s why one 
         `Now let’s go through the most expensive case once from start to finish: the wrong row is open.
 
 Each of the first three steps takes about 15 nanoseconds. Together, that’s about 200 cycles for a processor.`,
-        story(
+        walk(
           'Close=PRECHARGE. Row A is put away, and the wires are made neutral.|Open=ACTIVATE. Row B flows into the buffer.|Pick=READ. The column is chosen.|Deliver=The data comes in eight pieces.',
         ),
       ),

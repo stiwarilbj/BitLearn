@@ -1,6 +1,26 @@
 import { fmt } from '../../llm/model.ts'
 import { net, row, squares, tall } from './boards.ts'
-import { choose, code, dial, formula, guess, lengths, lesson, lines, loop, machine, page, sim, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  machine,
+  page,
+  sim,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const foundations = [
   lesson(
@@ -302,7 +322,7 @@ The highest point and the lowest point won’t do if the low one comes last. You
         `Walk along the profile and keep two numbers: the lowest point so far, and the best climb so far.
 
 At each step, you ask *what if the climb ended here?* The best start for it is always the lowest point you’ve passed.`,
-        walk(
+        story(
           '4=Lowest: 4. Best climb: 0.|2=New lowest: 2. Best climb: still 0.|6=6 − 2 = 4. That’s the best so far.|3=3 − 2 = 1. Not better.|9=9 − 2 = 7. New best.',
           (i) => tall('4 2 6 3 9', [i]),
         ),
@@ -425,7 +445,7 @@ A [[brute force|brute force]] solution is that friend. It tries everything, so t
         `Which stretch of 2, −1, 3 has the largest sum? Let’s simply try them all.
 
 Fix the left end, move the right end outward, and add as you go. There are only six stretches.`,
-        walk(
+        story(
           'Start at 2=2, then 2 − 1 = 1, then 1 + 3 = 4. The best is 4.|Start at −1=−1, then −1 + 3 = 2. Still 4.|Start at 3=3. So the answer is 4, the whole list.',
           (i) => row('2 −1 3', [[0, 1, 2], [1, 2], [2]][i]),
         ),

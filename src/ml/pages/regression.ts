@@ -1,5 +1,26 @@
 import { bars, curve } from '../../llm/model.ts'
-import { balance, choose, cloud, compare, dial, fit, formula, guess, lengths, lesson, lines, machine, page, ruler, sim, steps, story, tiles, venn, versus } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  cloud,
+  compare,
+  dial,
+  fit,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  machine,
+  page,
+  ruler,
+  sim,
+  steps,
+  story,
+  tiles,
+  venn,
+  versus,
+} from '../../read/model.ts'
 
 export const regression = [
   lesson(

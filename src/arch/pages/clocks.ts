@@ -1,5 +1,23 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { compare, dial, guess, labels, lesson, links, loop, page, runs, sim, story, strip, tiles, versus, walk, waves } from '../../read/model.ts'
+import {
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lesson,
+  links,
+  loop,
+  page,
+  runs,
+  sim,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+  waves,
+} from '../../read/model.ts'
 
 export const clocks = [
   lesson(
@@ -203,7 +221,7 @@ It’s a [[multiplexer]] in front of the register: new or old? The enable signal
         `A processor has dozens of registers. The same data wire leads to all of them. How does a number get into the right one only?
 
 That’s how an instruction says: *put the result in register 5*. In the end, a number has become a single lit wire.`,
-        story(
+        walk(
           'Number=The instruction says: register 5.|Decoder=It turns the 5 into a signal on wire 5.|Enable=Only register 5 gets its permission.|Edge=The clock ticks for everyone. Only one takes in the new value.',
         ),
       ),
@@ -428,7 +446,7 @@ Each additional stage makes a mistake a billion times less likely, roughly. It�
         `What if you want to send a whole number across, say from 7 to 8? In binary, 0111 becomes 1000. All four bits change.
 
 That’s why people send only a single bit across, *new data is ready*, and leave the number standing still in the meantime.`,
-        compare(
+        flip(
           'Every bit on its own=Some arrive one tick later than others. For a moment, the other side sees 1111, or 0000.',
           'Only one signal=The number stands still. A single bit says: “you can read it now.”',
           strip('1|1|1|1', [0, 1, 2, 3]),

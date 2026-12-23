@@ -1,4 +1,26 @@
-import { branch, choose, code, compare, dial, guess, labels, lanes, lesson, lines, machine, note, page, runs, sim, story, strip, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  machine,
+  note,
+  page,
+  runs,
+  sim,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const locks = [
   lesson(

@@ -1,5 +1,26 @@
 import { bars } from '../../llm/model.ts'
-import { branch, choose, compare, dial, guess, labels, lanes, lesson, lines, links, note, page, runs, steps, story, table, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  links,
+  note,
+  page,
+  runs,
+  steps,
+  story,
+  table,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const diagnosis = [
   lesson(
@@ -396,7 +417,7 @@ Now you know what’s behind them. Let’s go through it one more time, from you
         `The first half takes a few milliseconds. Tap through and see whether you can explain each step.
 
 If one of them seems strange to you, go back to its unit. That’s what the course map is for.`,
-        story(
+        walk(
           'Interrupt=The keyboard reports. The kernel drops everything and picks up the key.|Wake-up=The editor was blocked. Now it’s ready.|Dispatch=The scheduler gives it a core.|Edit=It adds the letter to its text, somewhere on the heap.|Draw=A new picture is made in the back buffer and swapped in.',
         ),
       ),

@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { code, compare, dial, guess, labels, lanes, lesson, links, loop, page, runs, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  links,
+  loop,
+  page,
+  runs,
+  sim,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const translation = [
   lesson(
@@ -135,7 +155,7 @@ Most programs use only a tiny part of it. With a tree, a few kilobytes are enoug
         `The page number is split into pieces. Each piece picks an entry at one level.
 
 This is why the TLB is so important. It takes this whole path and turns it into a single step.`,
-        story(
+        walk(
           '1=The first 9 bits choose one of 512 entries. It says where the next list is.|2=The next 9 bits. Another list.|3=And 9 more.|4=The last 9 bits. Here’s the frame at last.|Data=Now the real address is known.',
         ),
       ),

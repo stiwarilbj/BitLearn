@@ -1,5 +1,22 @@
 import { bars } from '../../llm/model.ts'
-import { choose, compare, dial, guess, labels, lesson, links, page, ruler, runs, sim, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lesson,
+  links,
+  page,
+  ruler,
+  runs,
+  sim,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 const weights = (w: number) => Array.from({ length: w }, (_, i) => 2 ** (w - 1 - i)).join('|')
 const switches = (n: number, w = 4) =>

@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { branch, chips, choose, cloud, compare, dial, formula, guess, labels, lesson, lines, page, sim, steps, story, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  choose,
+  cloud,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  page,
+  sim,
+  steps,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const generalization = [
   lesson(

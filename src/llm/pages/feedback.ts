@@ -1,6 +1,27 @@
 import { bars, fmt, pct, probs, sigmoid, softmax, swap, tune } from '../model.ts'
 import { fill, match, rank, sketch, sort, spot } from '../../play/model.ts'
-import { balance, box, choose, compare, dial, formula, guess, lengths, lines, loop, machine, page, steps, story, talk, teach, tiles, venn, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  box,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lines,
+  loop,
+  machine,
+  page,
+  steps,
+  story,
+  talk,
+  teach,
+  tiles,
+  venn,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 export const feedback = [
   teach(

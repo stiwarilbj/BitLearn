@@ -12,7 +12,28 @@ import {
   tune,
 } from '../model.ts'
 import { match, place, rank, sort, spot } from '../../play/model.ts'
-import { box, choose, compare, dial, formula, guess, lanes, lengths, lines, live, machine, map, page, sim, steps, story, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  box,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  lanes,
+  lengths,
+  lines,
+  live,
+  machine,
+  map,
+  page,
+  sim,
+  steps,
+  story,
+  talk,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 const drinks = 'tea|juice|water|soda'
 const menu = [0.5, 0.3, 0.15, 0.05]

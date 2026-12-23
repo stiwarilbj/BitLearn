@@ -1,5 +1,26 @@
 import { fmt } from '../../llm/model.ts'
-import { branch, choose, code, compare, dial, guess, labels, lengths, lesson, lines, links, note, page, steps, story, strip, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lengths,
+  lesson,
+  lines,
+  links,
+  note,
+  page,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const journal = [
   lesson(
@@ -13,7 +34,7 @@ With *Save*, it’s similar. The word appears quickly, and still the data is oft
       ),
       page(
         'Four stations',
-        `Data comes through four places on its way. Tap each one and see what it can survive.
+        `Data comes through four places on its way, and each one survives a little more than the one before.
 
 Even the disk has a small, fast memory of its own. It reports *done* as soon as the data’s there, though it isn’t really stored yet.`,
         labels(

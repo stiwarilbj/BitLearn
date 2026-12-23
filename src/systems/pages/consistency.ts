@@ -1,4 +1,27 @@
-import { branch, choose, compare, dial, guess, labels, lanes, lengths, lesson, loop, machine, page, ruler, stack, steps, story, strip, table, talk, tiles, versus } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  loop,
+  machine,
+  page,
+  ruler,
+  stack,
+  steps,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const consistency = [
   lesson(
@@ -260,7 +283,7 @@ It’s the *happens before* from the last unit, turned into a promise.`,
         `Ben never mentions Ana’s message in his reply. How does the system know that they’re connected? Because Ben *read* it before he wrote. Everything you’ve read becomes a possible cause of what you write next.
 
 So the system attaches your reading position to your writing.`,
-        story(
+        walk(
           'Read=Ben reads Ana’s message 7.|Write=He writes a reply. It carries the note “needs Ana 7”.|Arrive=The reply reaches Cleo’s server, which only has Ana 6.|Wait=The reply is held until Ana 7 is there. Then both appear.',
         ),
       ),

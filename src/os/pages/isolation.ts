@@ -1,5 +1,26 @@
 import { fmt } from '../../llm/model.ts'
-import { balance, branch, choose, compare, dial, guess, labels, lesson, links, note, page, runs, shelf, stack, story, strip, table, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lesson,
+  links,
+  note,
+  page,
+  runs,
+  shelf,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 export const isolation = [
   lesson(

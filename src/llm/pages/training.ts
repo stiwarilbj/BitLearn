@@ -1,6 +1,27 @@
 import { bars, curve, fmt, nums, ribbon, sigmoid, swap, tune } from '../model.ts'
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
-import { balance, choose, code, compare, dial, formula, guess, lengths, lines, live, loop, machine, page, sim, stack, steps, story, teach, tiles, versus } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lines,
+  live,
+  loop,
+  machine,
+  page,
+  sim,
+  stack,
+  steps,
+  story,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 const drop = (() => {
   let w = -1

@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { balance, branch, cloud, code, compare, dial, guess, lesson, lines, loop, page, shelf, sim, stack, story, tiles, versus } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  cloud,
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  lesson,
+  lines,
+  loop,
+  page,
+  shelf,
+  sim,
+  stack,
+  story,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const design = [
   lesson(
@@ -234,7 +254,7 @@ A larger cache means fewer misses. But if it’s so large that reading takes lon
         `A program with 100 instructions. The original needs 2 cycles for each at 3 gigahertz, so 67 nanoseconds.
 
 The large cache loses, although it has fewer misses. And that’s exactly the point.`,
-        compare(
+        flip(
           'Larger cache=1.8 cycles at 2.5 GHz: 180 ÷ 2.5 = **72 ns**. Slower!',
           'Medium cache=1.85 cycles at 2.9 GHz: 185 ÷ 2.9 = **64 ns**. A little faster.',
           bars('Original|This one', [67, 72], 'Nanoseconds', '', 80),
@@ -414,7 +434,7 @@ Each layer of this course rests on the one below it, and each one hides it a lit
         `Let’s look at 01001101 in our tiny computer: 01 is ADD, and 001101 is 13.
 
 Even the fastest processor in the world does exactly these steps for each instruction. It just does hundreds of them at once.`,
-        story(
+        walk(
           'Address=The PC goes to memory.|Fetch=01001101 comes back.|Decode=Add, address 13.|Read=The value at address 13 is fetched.|Add=The ALU adds it to the ACC.|Save=At the clock edge, the result is stored.',
         ),
       ),

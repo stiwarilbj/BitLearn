@@ -1,4 +1,29 @@
-import { branch, chips, choose, code, compare, dial, guess, labels, lanes, lesson, lines, loop, map, note, page, runs, sim, stack, steps, story, strip, table, tiles, walk } from '../../read/model.ts'
+import {
+  branch,
+  chips,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  loop,
+  map,
+  note,
+  page,
+  runs,
+  sim,
+  stack,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  walk,
+} from '../../read/model.ts'
 
 export const deadlock = [
   lesson(
@@ -71,7 +96,7 @@ All four have to be there together. This list is from 1971, and it’s still in 
       ),
       page(
         'What does each one mean?',
-        `Tap each one, and picture the four cars at the crossing.
+        `As you read each one, picture the four cars at the crossing.
 
 Each of these rules is reasonable by itself. It’s only together that they become a trap.`,
         labels(

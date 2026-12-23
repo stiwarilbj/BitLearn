@@ -1,5 +1,25 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { balance, code, compare, dial, guess, labels, lanes, lengths, lesson, lines, links, machine, page, runs, story, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  balance,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  lines,
+  links,
+  machine,
+  page,
+  runs,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const devices = [
   lesson(
@@ -18,7 +38,7 @@ Of course not. Programs say *print this*, and somewhere there’s a translator w
       ),
       page(
         'Layer by layer',
-        `A request to read a file passes through several offices on its way down. Tap each one.
+        `A request to read a file passes through several offices on its way down.
 
 Each layer only knows its neighbors. If you replace your disk with a different model, only the lowest one changes.`,
         labels(
@@ -445,7 +465,7 @@ Devices ring at whoever’s home. The program that’s running at that moment is
         `A disk has 30 requests in progress. One of them is done. How does the [[driver]] know which one?
 
 The answers often come in a different order. The disk does what’s closest first.`,
-        story(
+        walk(
           'Label=When the driver sends a request, it gives it a number, such as 17.|Remember=In a table, it notes: 17 belongs to program A, and the data goes to this buffer.|Report=The disk says: “17 is done.”|Look up=The driver finds A in the table and wakes it up.',
         ),
       ),

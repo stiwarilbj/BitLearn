@@ -1,6 +1,26 @@
 import { bars, budget, curve, fan, probs, ribbon, softmax, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
-import { arcs, choose, compare, dial, guess, labels, lengths, lines, loop, machine, page, stack, steps, story, strip, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  arcs,
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lengths,
+  lines,
+  loop,
+  machine,
+  page,
+  stack,
+  steps,
+  story,
+  strip,
+  talk,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const cases = [
   teach(

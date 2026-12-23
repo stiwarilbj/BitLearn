@@ -1,5 +1,29 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { balance, chips, choose, code, compare, dial, guess, labels, lanes, lesson, lines, machine, map, note, page, sim, steps, strip, talk, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  balance,
+  chips,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  machine,
+  map,
+  note,
+  page,
+  sim,
+  steps,
+  strip,
+  talk,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>

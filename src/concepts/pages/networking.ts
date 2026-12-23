@@ -1,5 +1,27 @@
 import { bars } from '../../llm/model.ts'
-import { choose, code, compare, guess, labels, lanes, lengths, lesson, links, note, page, runs, sim, stack, steps, story, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  links,
+  note,
+  page,
+  runs,
+  sim,
+  stack,
+  steps,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const networking = [
   lesson(
@@ -176,7 +198,7 @@ A web server is reached on [[port]] 443, always and by everyone. For each connec
       ),
       page(
         'The four numbers',
-        `Every TCP connection is identified by four numbers. Tap each one.
+        `Every TCP connection is identified by four numbers.
 
 If at least one of them is different, it’s a different connection. That’s the whole secret.`,
         labels(
@@ -337,7 +359,7 @@ There’s data that you need complete, like a bank transfer. And there’s data 
         `50 packets per second, and one of them is lost.
 
 You’ve probably never noticed. With a delay of a second, though, you’d keep interrupting each other.`,
-        compare(
+        flip(
           'Wait for it=It’s sent again. The call **stops** for a moment, and is behind from then on.',
           'Skip it=20 ms are missing. The program fills the gap **with something similar**.',
           strip('a|b|wait|wait|c|d', [2, 3]),

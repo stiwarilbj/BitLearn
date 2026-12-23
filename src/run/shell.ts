@@ -11,7 +11,13 @@ type Node = {
   kids: Map<string, Node>
 }
 type Result = { out: string; err: string; code: number }
-type Env = { cwd: string; vars: Map<string, string>; exported: Set<string>; code: number; over?: boolean }
+type Env = {
+  cwd: string
+  vars: Map<string, string>
+  exported: Set<string>
+  code: number
+  over?: boolean
+}
 type Word = { s: string; q: boolean }[]
 type Cmd =
   | { k: 'run'; words: Word[]; into: { op: string; to: Word }[] }
@@ -315,7 +321,12 @@ export function terminal(before: string, code: string): Event[] {
     }
     return add()
   }
-  const copy = (e: Env): Env => ({ ...e, over: false, vars: new Map(e.vars), exported: new Set(e.exported) })
+  const copy = (e: Env): Env => ({
+    ...e,
+    over: false,
+    vars: new Map(e.vars),
+    exported: new Set(e.exported),
+  })
   const glob = (s: string) =>
     new RegExp(
       '^' +

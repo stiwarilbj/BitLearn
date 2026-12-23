@@ -1,5 +1,24 @@
 import { bars, heat } from '../../llm/model.ts'
-import { code, compare, dial, guess, lanes, lesson, links, loop, machine, note, page, sim, stack, story, strip, talk, tiles, versus } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  guess,
+  lanes,
+  lesson,
+  links,
+  loop,
+  machine,
+  note,
+  page,
+  sim,
+  stack,
+  strip,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const objects = [
   lesson(
@@ -327,7 +346,7 @@ That’s [[reference counting]]. Python works like this, and so do Swift and *sh
         `Two rooms, and the key to each one is in the other. Nobody from outside can get in any more.
 
 According to the list, everything’s in order. In reality, nobody will ever get in again.`,
-        story(
+        walk(
           'Start=Two objects. A name leads to the first, and they point to each other.|Counts=The first one has 2, and the second has 1.|The name goes=The first one now has 1. The second still has 1.|Forever=Neither gets to 0. **They stay, although nobody can reach them.**',
         ),
       ),

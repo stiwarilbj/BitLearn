@@ -1,5 +1,27 @@
 import { bars, fmt, probs, sigmoid, softmax } from '../../llm/model.ts'
-import { balance, choose, cloud, code, compare, dial, formula, guess, lengths, lesson, lines, machine, page, ruler, sim, steps, story, table, talk, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  cloud,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  machine,
+  page,
+  ruler,
+  sim,
+  steps,
+  story,
+  table,
+  talk,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 export const classification = [
   lesson(

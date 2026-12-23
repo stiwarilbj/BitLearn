@@ -1,6 +1,27 @@
 import { bars, budget, fmt, plane, probs, ribbon, tune } from '../model.ts'
 import { fill, match, place, rank, sort } from '../../play/model.ts'
-import { box, choose, compare, dial, formula, guess, labels, lengths, machine, map, page, stack, steps, story, talk, teach, tiles, venn, versus } from '../../read/model.ts'
+import {
+  box,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lengths,
+  machine,
+  map,
+  page,
+  stack,
+  steps,
+  story,
+  talk,
+  teach,
+  tiles,
+  venn,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const adaptation = [
   teach(
@@ -506,7 +527,7 @@ Without the first number, you'll be left with "it feels better". That feeling is
           'Before:1.5:3|After prompt:5:5.6|After training:8.5:8',
           'Before>After prompt|After prompt>After training',
         ),
-        story(
+        walk(
           'Measure=The format breaks in 18 of 100 test replies.|Train=Use 2,000 good examples, none of them from the test.|Measure again=It breaks in 3 of the same 100.|Check the rest=Everyday tasks score the same as before. Now you can say it helped.',
         ),
       ),

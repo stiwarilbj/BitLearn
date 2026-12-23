@@ -1,5 +1,24 @@
 import { bars } from '../../llm/model.ts'
-import { branch, code, compare, dial, guess, lanes, lengths, lesson, loop, page, runs, sim, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  loop,
+  page,
+  runs,
+  sim,
+  strip,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const ordering = [
   lesson(
@@ -30,7 +49,7 @@ From inside, everything looks right. Only another core, looking in from outside,
         `So there has to be an agreement: which orders can happen, and which can’t? This is called the [[memory model]].
 
 That’s why there are programs that run for years on a laptop and then fail on a phone. The error was always there. It was just never visible.`,
-        compare(
+        flip(
           'Strict: Intel and AMD=Almost everything stays in order. Only a read may overtake an earlier write.',
           'Loose: Arm=Nearly anything may be swapped, unless you say otherwise. That makes the chip simpler and saves power.',
         ),
@@ -199,7 +218,7 @@ But a flag that's been raised stays in the store buffer for a while, and nobody 
         `What if each of them waits after writing until its flag is visible to everyone?
 
 It’s only one instruction, and it makes the difference between *usually right* and *right*.`,
-        compare(
+        flip(
           'Without a fence=Write, look. The writes may still be on their way. **Both may get in.**',
           'With a fence=Write, **wait**, look. At least one of them sees the other’s flag.',
           runs('A:write look - -|B:write look - -|Visible:- - A B', [], true),
@@ -351,7 +370,7 @@ Nobody has to wait, and nobody has to lock anything. You just try it.`,
         `With CAS, you can build nearly anything: counters, queues, locks, lists.
 
 It’s been proven: with this one instruction, any shared data structure can be built without locks. With plain reading and writing, you can’t.`,
-        story(
+        walk(
           'Read=What does it say now? 20.|Calculate=What should it say? Whatever I like, for example 20 × 2.|Try=CAS: if it still says 20, put in 40.|Failed?=Somebody was faster. Start again from the top.',
         ),
       ),

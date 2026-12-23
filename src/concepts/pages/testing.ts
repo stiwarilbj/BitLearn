@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { balance, chips, code, compare, dial, guess, lengths, lesson, lines, machine, note, page, runs, stack, steps, story, strip, tiles, versus } from '../../read/model.ts'
+import {
+  balance,
+  chips,
+  code,
+  dial,
+  flip,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  machine,
+  note,
+  page,
+  runs,
+  stack,
+  steps,
+  story,
+  strip,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const testing = [
   lesson(
@@ -70,7 +90,7 @@ A [[mock]] is a simulator for one part of your program. It’s quick, and you ca
         `Here’s one you’ll find in many projects. What’s it really checking?
 
 Whenever a test’s green, ask yourself: *what would have to be broken for it to turn red?*`,
-        compare(
+        flip(
           'What it looks like=The test saves a user and checks that they were saved.',
           'What it does=The stand-in always says “saved”. The test checks that it says so. **Your code isn’t even needed.**',
           code('db = Mock()\ndb.save.return_value = "ok"\n\nassert db.save(user) == "ok"', [3]),
@@ -117,7 +137,7 @@ These are *rules* and not examples. With a [[property test]], you write such rul
       ),
       page(
         'Find a rule',
-        `For many functions, one of these four works. Tap them.
+        `For many functions, one of these four works.
 
 You don’t have to know what comes out. You only have to know what *must never happen*.`,
         tiles(
@@ -237,7 +257,7 @@ In the test, you say: *it’s now March 1*. And then: *it’s now March 31*. Tha
         `A profiler shows what the processor’s been doing. But what if it hasn’t been doing anything?
 
 A great many hours have been wasted on making code faster that was only waiting.`,
-        compare(
+        flip(
           'CPU profile=“*parse()* took 60% of the CPU time.” That’s **60% of 30 ms**. Good to know, but no help.',
           'Trace=“850 ms were spent **waiting for the database**.” Now you know where to look.',
           bars('parse|render|other', [18, 8, 4], 'Milliseconds of CPU'),
@@ -399,7 +419,7 @@ With a new version, it’s the same. *Since the update, everything’s slow* cou
         `So let both versions run *at the same time*, on the same traffic.
 
 During a [[rollout]], you get this comparison for free: a few people have the new version, and everyone else still has the old one.`,
-        compare(
+        flip(
           'Yesterday and today=Another day, other customers, a different load. **It could be anything.**',
           'Side by side=Same day, same customers, same load. **Only the version’s different.**',
           versus('Yesterday: Old version; Sunday', 'Today: New version; Monday'),

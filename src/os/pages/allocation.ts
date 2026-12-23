@@ -1,5 +1,25 @@
 import { fmt } from '../../llm/model.ts'
-import { branch, choose, compare, dial, guess, labels, lesson, lines, links, loop, note, page, runs, shelf, sim, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lesson,
+  lines,
+  links,
+  loop,
+  note,
+  page,
+  runs,
+  shelf,
+  sim,
+  strip,
+  table,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const allocation = [
   lesson(

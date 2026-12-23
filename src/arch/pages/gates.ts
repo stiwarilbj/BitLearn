@@ -1,5 +1,27 @@
 import { bars } from '../../llm/model.ts'
-import { branch, choose, compare, dial, gate, guess, lesson, lines, links, machine, page, ruler, sim, stack, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  compare,
+  dial,
+  flip,
+  gate,
+  guess,
+  lesson,
+  lines,
+  links,
+  machine,
+  page,
+  ruler,
+  sim,
+  stack,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const gates = [
   lesson(
@@ -97,7 +119,7 @@ In CMOS, one path is always blocked. Current flows only for a moment, when it’
         `The output isn’t suddenly 1. It’s more like a small bucket that has to be filled: the wire and everything connected to it.
 
 A few trillionths of a second per gate. That’s nothing, until you put fifty of them in a row and want to do it billions of times per second.`,
-        story(
+        walk(
           'At rest=The bucket is empty. The output is 0.|Switch=The upper switch closes. Charge flows in.|Halfway=The voltage is in no man’s land. Nobody should look now.|Full=The bucket is full. The output is a clean 1.',
         ),
       ),
@@ -390,7 +412,7 @@ The trick is the gatekeeper you’ve already met: an AND lets something pass, or
         `A multiplexer turns many into one. A [[decoder]] turns a number into *one of many*: number 5 comes in, and wire 5 lights up.
 
 You’ll meet both when we build a processor. The decoder finds the right register, and the multiplexer brings its value out.`,
-        compare(
+        flip(
           'Decoder=Two bits in, four wires out. Exactly one is lit.',
           'Multiplexer=Four values in, one out.',
           links('10', 'Wire 0|Wire 1|Wire 2|Wire 3', '0>2'),

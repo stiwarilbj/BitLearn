@@ -1,5 +1,29 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { balance, choose, compare, dial, guess, labels, lanes, lengths, lesson, map, page, sim, steps, story, strip, table, talk, tiles, venn, versus, waffle, walk } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  compare,
+  dial,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lesson,
+  map,
+  page,
+  sim,
+  steps,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  venn,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 const grow =
   (who: string, s: string, more = 1) =>
@@ -266,7 +290,7 @@ They can say *yes, according to my list from this morning*. Or they can say *I c
         `The [[CAP theorem]] is this situation in formal clothes. When a network is cut, a system can’t be [[linearizable]] *and* [[available|availability]] at the same time. It has to give up one of them.
 
 Notice the *when*. As long as the line works, the clerk just calls, and nobody has to give up anything.`,
-        compare(
+        flip(
           'Line is up=The clerk calls. The customer gets a correct answer. No conflict.',
           'Line is down=The clerk has to choose: maybe wrong, or no answer.',
           lanes('Customer|Clerk|Head office', '0>1 Is it open?|1>2 Is it?|2>1 Yes|1>0 Yes'),

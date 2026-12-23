@@ -1,5 +1,22 @@
 import { bars } from '../../llm/model.ts'
-import { code, compare, guess, labels, lanes, lesson, links, note, page, stack, story, table, talk, tiles, versus } from '../../read/model.ts'
+import {
+  code,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  links,
+  note,
+  page,
+  stack,
+  story,
+  table,
+  talk,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const identity = [
   lesson(
@@ -31,7 +48,7 @@ This is number one on the OWASP list of the most dangerous flaws in web applicat
         `Not in the button, and not in the address. It belongs where the data comes from.
 
 In the second version, you *can’t* forget it, since it’s in the query itself.`,
-        compare(
+        flip(
           'Fetch only=Get invoice 1042. **And hope that somebody checks.**',
           'Fetch and check=Get invoice 1042, **if it belongs to this customer**.',
           code('SELECT * FROM invoices\nWHERE id = 1042', [1]),
@@ -71,7 +88,7 @@ That’s [[least privilege]]. It’s not about mistrust. It’s about how bad it
         `A small service that sends newsletters is hacked. What can the attacker get at?
 
 In both cases, there was the same hole. Only the size of the disaster is different.`,
-        compare(
+        flip(
           'With all rights=Every customer, every order, every password. And they can **delete everything**.',
           'With few rights=A list of email addresses. **Bad enough**, but that’s all.',
           bars('Can be stolen', [100], 'Percent of the data', '', 100),
@@ -118,7 +135,7 @@ On the web, it’s the [[session]] [[cookie]]. After you’ve signed in, it stan
       ),
       page(
         'Three ways to lose it',
-        `Against each of these, there’s one attribute. Can you guess which?
+        `A cookie can get lost in three ways, and against each of them there’s one attribute.
 
 All three cost you nothing but a few words. If you see a session cookie without them in a code review, say so.`,
         labels(
@@ -177,7 +194,7 @@ A database is just as literal-minded. If you glue names into commands, a clever 
         `Somebody enters their name. Tap to see what comes out.
 
 With *OR 1 = 1*, the condition is true for every row. The attacker gets everybody.`,
-        compare(
+        flip(
           'A harmless name=Someone types **kim**. The query looks for exactly that.',
           'A nasty name=Someone types **x’ OR 1 = 1 --**. Now the query asks a different question.',
           code("SELECT * FROM users\nWHERE name = 'kim'", [1]),
@@ -282,7 +299,7 @@ With a [[session]], it’s the same. If only the browser forgets it, a stolen co
         `Two shops, two *sign out* buttons. From the outside, they look the same.
 
 You can test it on your own site: copy the cookie, sign out, and use it again. If you’re still in, you’ve found something.`,
-        compare(
+        flip(
           'Only the browser=The cookie’s deleted. **A copy of it still works.**',
           'The server, too=The session’s deleted. **Every copy is worthless.**',
           note('On the server', 'Session 7f3: Ann, valid'),
@@ -347,7 +364,7 @@ In 2018, Twitter had to ask all of its 330 million users to change their passwor
         `A request goes through five services. An error occurs in the fourth. How do you find the matching lines?
 
 It’s random, so it says nothing about the person. And still, it leads you to everything you need.`,
-        story(
+        walk(
           'Issue=At the entrance, each request gets a random number: *req-5b1c*.|Pass on=Every service passes it on to the next.|Write=Everyone puts it in front of their log line.|Search=You search for *req-5b1c*, and see **the entire journey**.',
         ),
       ),

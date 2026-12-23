@@ -1,5 +1,22 @@
 import { row, squares, tall } from './boards.ts'
-import { branch, choose, code, dial, guess, lengths, lesson, page, shelf, sim, strip, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  choose,
+  code,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  page,
+  shelf,
+  sim,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const dynamic = [
   lesson(
@@ -50,7 +67,7 @@ The rule changes with the question: *where could I have come from?* If you can a
     [
       page(
         'Four questions for every table',
-        `All the problems in this unit follow the same recipe. Turn the cards for the staircase.
+        `All the problems in this unit follow the same recipe. Here’s how it looks for the staircase.
 
 Say these four aloud in an interview, and the code nearly writes itself. The first one is the hardest, and it’s worth taking your time.`,
         tiles(
@@ -81,7 +98,7 @@ With four days, you can see it. With forty, you’d have to try billions of comb
         `For every day, there are two possibilities. Leave it, and yesterday’s best stays. Take it, and you add its pay to the best from *two* days ago.
 
 You never decided which days to take. You only kept the best total for every day.`,
-        walk(
+        story(
           'Day 1=Pay 3. Best so far: 3.|Day 2=Leave it: 3. Take it: 7. Best: 7.|Day 3=Leave it: 7. Take it: 3 + 4 = 7. Best: 7.|Day 4=Leave it: 7. Take it: 7 + 6 = 13. Best: 13.',
           (i) => strip(['3|-|-|-', '3|7|-|-', '3|7|7|-', '3|7|7|13'][i], [i], '1|2|3|4'),
         ),
@@ -310,7 +327,7 @@ What’s left after crossing out is called a [[subsequence]]. It may have gaps, 
         `Read the numbers 5, 2, 8, 6, 3, 9 from left to right. For each length, remember the smallest ending you’ve seen.
 
 Each number either makes the list longer or improves one entry. At the end, the list has three entries, so the longest rise has length 3.`,
-        walk(
+        story(
           '5=The best single number is 5.|2=Smaller, so better: 2.|8=It can follow the 2. A rise of length 2 ends in 8.|6, then 3=Both improve the second entry. Now it’s 3.|9=It can follow the 3. Length 3.',
           (i) => strip(['5', '2', '2|8', '2|3', '2|3|9'][i], [[0], [0], [1], [1], [2]][i]),
         ),
@@ -450,7 +467,7 @@ A good ratio doesn’t help if it leaves a gap that nothing fits into. If you co
         `Imagine smaller suitcases, from 0 to 4 kilos, and write down the best value for each. Then add one item at a time: 1 kilo worth 2, and 3 kilos worth 5.
 
 The last entry is 5 for the new item, plus 2 for the best use of the remaining kilo.`,
-        walk(
+        story(
           'No items=All suitcases are worth 0.|Item of 1 kilo=Every suitcase from 1 kilo on is worth 2.|Item of 3 kilos=3 kilos: 5. And 4 kilos: 5 + 2 = 7.',
           (i) =>
             strip(
@@ -505,7 +522,7 @@ It’s like a receipt with nothing but the final sum. Luckily, you have all the 
         `The pay was 3, 7, 4 and 6, and the best totals are 3, 7, 7, 13. Start at the end and ask each time: *did this day change anything?*
 
 Backward, there’s no guessing. Each comparison has only one possible explanation, or two that are equally good.`,
-        walk(
+        story(
           'Day 4=13 is more than 7. So you worked, for 6. Jump over day 3.|Day 2=7 is more than 3. So you worked, for 7. Jump over day 1.|Done=Days 2 and 4: 7 + 6 = 13.',
           (i) => strip('3|7|7|13', [[3], [3, 1], [1, 3]][i], 'day 1|day 2|day 3|day 4'),
         ),

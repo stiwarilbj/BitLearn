@@ -1,5 +1,23 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { code, compare, dial, guess, lesson, links, note, page, runs, sim, stack, steps, strip, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  guess,
+  lesson,
+  links,
+  note,
+  page,
+  runs,
+  sim,
+  stack,
+  steps,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const sql = [
   lesson(

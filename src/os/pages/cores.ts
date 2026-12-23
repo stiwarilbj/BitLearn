@@ -1,5 +1,27 @@
 import { fmt } from '../../llm/model.ts'
-import { balance, branch, choose, compare, dial, guess, labels, lengths, lesson, lines, links, map, page, ruler, runs, shelf, steps, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  choose,
+  compare,
+  dial,
+  guess,
+  labels,
+  lengths,
+  lesson,
+  lines,
+  links,
+  map,
+  page,
+  ruler,
+  runs,
+  shelf,
+  steps,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const cores = [
   lesson(

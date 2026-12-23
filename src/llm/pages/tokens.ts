@@ -1,6 +1,29 @@
 import { bars, budget, fmt, ribbon, tune } from '../model.ts'
 import { build, fill, match, place, sketch, sort, spot } from '../../play/model.ts'
-import { box, chips, compare, dial, formula, guess, labels, lanes, lengths, lines, live, machine, note, page, shelf, steps, story, strip, talk, teach, tiles, versus } from '../../read/model.ts'
+import {
+  box,
+  chips,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lanes,
+  lengths,
+  lines,
+  live,
+  machine,
+  note,
+  page,
+  shelf,
+  steps,
+  story,
+  strip,
+  talk,
+  teach,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const tokens = [
   teach(

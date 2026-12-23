@@ -1,6 +1,25 @@
 import { sum } from '../../llm/model.ts'
 import { row } from './boards.ts'
-import { choose, code, compare, dial, formula, guess, labels, lesson, lines, machine, note, page, ruler, sim, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  machine,
+  note,
+  page,
+  ruler,
+  sim,
+  story,
+  strip,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const arrays = [
   lesson(
@@ -109,7 +128,7 @@ If the text is long and the alphabet is small, going through the sheet is even q
         `Now imagine that letters keep arriving, and after each one, you should name the first unique letter so far.
 
 Keep the candidates in a line. When the one at the front has been seen twice, it leaves. Nobody ever returns to the line.`,
-        walk(
+        story(
           'a=First unique letter: a.|b=Still a. The b waits behind it.|a again=The a is out. Now it’s b.|c=Still b. The c waits.',
           (i) => strip(['a', 'a|b', 'b', 'b|c'][i], [0]),
         ),
@@ -139,7 +158,7 @@ From lunch to the beach? Look at two readings and subtract. A [[prefix sum]] is 
         `Let’s do it for a list with 3, 1 and 4. You start with 0, because before the first number, nothing has been added.
 
 Each total needs only the one before it and one new number. You never add anything twice.`,
-        walk('Before=Nothing added yet: 0.|Add 3=0 + 3 = 3.|Add 1=3 + 1 = 4.|Add 4=4 + 4 = 8.', (i) =>
+        story('Before=Nothing added yet: 0.|Add 3=0 + 3 = 3.|Add 1=3 + 1 = 4.|Add 4=4 + 4 = 8.', (i) =>
           strip(['0|-|-|-', '0|3|-|-', '0|3|4|-', '0|3|4|8'][i], [i]),
         ),
       ),
@@ -290,7 +309,7 @@ So use a [[dictionary]] that counts how often each balance occurred. And don’t
         `The list is 1, −1, 2, and we’re looking for stretches with a sum of 2.
 
 Two stretches: the 2 on its own, and the whole list. The second one is easy to miss by eye.`,
-        walk(
+        story(
           'Start=Total 0. We’ve seen it once.|Add 1=Total 1. We’d need −1. Never seen.|Add −1=Total 0. We’d need −2. Never seen. Now 0 has been there twice.|Add 2=Total 2. We need 0, and it was there twice. Two stretches.',
           (i) => note('Totals so far', ['0: 1', '0: 1|1: 1', '0: 2|1: 1', '0: 2|1: 1|2: 1'][i]),
         ),
@@ -421,7 +440,7 @@ Left part times right part. Nobody has to be taken out again, because you were n
         `Let’s do it for 2, 5 and 3. For the first item, there’s nothing on the left, so its left product is 1, the number that changes nothing.
 
 Six multiplications or so, and each result excludes exactly one item. No division anywhere.`,
-        walk(
+        story(
           'From the left=Before 2: 1. Before 5: 2. Before 3: 10.|From the right=After 2: 15. After 5: 3. After 3: 1.|Multiply=1 × 15 = 15. 2 × 3 = 6. 10 × 1 = 10.',
           (i) => strip(['1|2|10', '15|3|1', '15|6|10'][i], i === 2 ? [0, 1, 2] : []),
         ),

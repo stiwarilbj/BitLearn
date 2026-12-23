@@ -389,7 +389,7 @@ const rules: [words: string, icon: LucideIcon][] = [
   ['science|inspect|detail|details', Microscope],
   ['sample|mix|mixture|blend', Beaker],
   ['cut|cuts|split|splits|divide', Scissors],
-  ['chop|drop', Axe],
+  ['chop', Axe],
   ['adapter|firmware|hardware|fix|repair|repairs|tool|tools', Wrench],
   ['build|builds|hammer|construct', Hammer],
   ['combine|join|fits|puzzle|piece|pieces', Puzzle],

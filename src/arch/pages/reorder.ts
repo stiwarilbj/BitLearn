@@ -1,5 +1,23 @@
 import { bars } from '../../llm/model.ts'
-import { code, compare, guess, labels, lanes, lesson, links, page, runs, stack, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  flip,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  links,
+  page,
+  runs,
+  stack,
+  story,
+  strip,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const reorder = [
   lesson(
@@ -83,7 +101,7 @@ So you don’t count *how many* there are. You count *how deep* it goes.`,
         `You want to add up eight numbers. If you do it one after the other, you get a chain of seven.
 
 It’s the same number of additions. But the depth has gone from seven to three.`,
-        compare(
+        flip(
           'One after the other=((a+b)+c)+d … **7 steps**, one behind the other.',
           'In pairs=(a+b), (c+d), (e+f), (g+h), then two more rounds: **3 steps**.',
           runs('Adder:1 2 3 4 5 6 7', [], true),
@@ -184,7 +202,7 @@ A real queue has a hundred or more places, and each of them listens to every cal
         `That’s the heart of the matter: the instructions no longer run in the order in which you wrote them. They run in the order in which their inputs arrive.
 
 This is called [[out-of-order]] execution. Whoever’s ready goes ahead. Whoever’s waiting doesn’t block anyone.`,
-        compare(
+        flip(
           'In order=The LOAD takes 5 cycles, and everyone behind it waits.',
           'Out of order=Whoever doesn’t need the LOAD goes ahead.',
           runs(
@@ -285,7 +303,7 @@ A processor has an outbox like that as well: the [[store buffer]]. Values wait t
         `A store could be on the wrong path. If it had already written to memory, there’d be no way back.
 
 So a program doesn’t have to wait for its own stores. That’s a big win, since writing is slow and nobody needs an answer.`,
-        story(
+        walk(
           'Calculate=Address and value are known. Both go into the buffer.|Wait=Perhaps an earlier branch isn’t decided yet.|Retire=The store is official.|Write=Now it moves to memory, whenever there’s a gap.',
         ),
       ),
@@ -333,7 +351,7 @@ But inside a processor, the ambulance has often been there for a while: later in
         `The trick is to wait. An error isn’t reported when it *occurs*, but when its instruction is up next in the list.
 
 What the operating system finds then is called a [[precise exception]]. Seen from outside, it stopped at exactly one place.`,
-        story(
+        walk(
           'Error=The third instruction fails. It’s only noted in the list.|Wait=The first and the second become official.|Its turn=The third is at the front. *Now* it’s reported.|Clean up=Everything after it is crossed off.',
         ),
       ),

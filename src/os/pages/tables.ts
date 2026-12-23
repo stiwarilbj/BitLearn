@@ -1,5 +1,28 @@
 import { bars, fmt } from '../../llm/model.ts'
-import { balance, branch, choose, compare, dial, formula, guess, labels, lanes, lesson, lines, links, page, shelf, sim, steps, story, strip, tiles, versus, waffle, walk } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  choose,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lanes,
+  lesson,
+  lines,
+  links,
+  page,
+  shelf,
+  sim,
+  steps,
+  story,
+  strip,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const tables = [
   lesson(

@@ -1,5 +1,25 @@
 import { chain, net, row, tall } from './boards.ts'
-import { code, compare, dial, formula, guess, labels, lengths, lesson, loop, note, page, ruler, sim, stack, strip, tiles, versus, walk } from '../../read/model.ts'
+import {
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lengths,
+  lesson,
+  loop,
+  note,
+  page,
+  ruler,
+  sim,
+  stack,
+  story,
+  strip,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const stacks = [
   lesson(
@@ -16,7 +36,7 @@ Brackets are boxes. The one you opened last must be closed first. For that kind 
         `Go through the text from left to right. An opening bracket goes on the pile. A closing one has to fit the bracket on top.
 
 When the text ends, the pile must be empty. Then everything found its partner.`,
-        walk(
+        story(
           'Read {=It opens. Put it on the pile.|Read [=It opens. Put it on top.|Read ]=It fits the [ on top. Take that off.|Read }=It fits the { on top. The pile is empty.',
           (i) => stack(['{', '[|{', '{', 'empty'][i], 0),
         ),
@@ -84,7 +104,7 @@ print("left over:", len(pile) if fits else -1)`,
         `Every letter goes on the pile. Backspace takes the top one away.
 
 At every moment, the pile holds exactly what you see on the screen. That’s the sentence to remember, because it makes the rest obvious.`,
-        walk('c, a, r=The screen shows car.|Backspace=The r is gone: ca.|t=Now it says cat.', (i) =>
+        story('c, a, r=The screen shows car.|Backspace=The r is gone: ca.|t=Now it says cat.', (i) =>
           strip(['c|a|r', 'c|a|-', 'c|a|t'][i], [2]),
         ),
       ),
@@ -133,7 +153,7 @@ Asking each person to look along the whole line takes long. Turn it around inste
         `The numbers are 6, 4, 3, 5, 7. Each one waits until a larger number comes along.
 
 Look at the pile: it’s always sorted, with the smallest on top. That’s why it’s called a [[monotonic stack]]. A newcomer only has to look at the top.`,
-        walk(
+        story(
           '6 arrives=Nobody’s there. It waits.|4 arrives=Smaller than 6. It waits as well.|3 arrives=It waits, too.|5 arrives=It answers 3 and 4. For 6, it’s too small.|7 arrives=It answers 5 and 6. Only 7 is waiting now.',
           (i) => strip(['6', '6|4', '6|4|3', '6|5', '7'][i], [[0], [1], [2], [1], [0]][i]),
         ),
@@ -227,7 +247,7 @@ Two reversals cancel out. Last in, first out, done twice, is first in, first out
         `New arrivals go on the input pile. You serve from the output pile. You only turn the input over when the output is *empty*.
 
 If you turned it earlier, the newcomers would land on top of people who’ve been waiting longer.`,
-        walk(
+        story(
           '1, 2 come=Both are on the input pile.|Serve=The output is empty, so turn it over. 1 leaves.|3 comes=It goes on the input pile. Don’t touch the output.|Serve=2 leaves. It was already on the output pile.|Serve=Empty again, so turn it over. 3 leaves.',
           (i) =>
             note(
@@ -327,7 +347,7 @@ A [[linked list]] works like that. Each [[node]] holds a value and knows where t
       ),
       page(
         'What a node knows',
-        `Tap the three parts. There isn’t much to see, and that’s the charm of it.
+        `It has three parts. There isn’t much to see, and that’s the charm of it.
 
 Inserting something in the middle is cheap: change two arrows. Finding the hundredth item is expensive: follow a hundred of them.`,
         labels(

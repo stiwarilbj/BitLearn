@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { branch, code, compare, dial, guess, lanes, lengths, lesson, links, loop, page, runs, sim, story, strip, table, tiles, waffle } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  compare,
+  dial,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  links,
+  loop,
+  page,
+  runs,
+  sim,
+  story,
+  strip,
+  table,
+  tiles,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const branches = [
   lesson(
@@ -131,7 +151,7 @@ A processor can do that, too. For each [[branch]], it remembers a single bit: di
         `Compared with a fixed guess, that’s real progress. If a branch changes its habits, the prediction follows after one mistake.
 
 It’s perfect for anything that stays the same for a long time and then changes for a long time.`,
-        story(
+        walk(
           'Start=The bit says “jump”.|First=It jumps. The guess was right.|Then=It doesn’t jump. Wrong! The bit flips to “don’t jump”.|From now on=It doesn’t jump again. Right.',
         ),
       ),
@@ -293,7 +313,7 @@ The target is in the instruction. But at this point, the instruction hasn’t ev
         `So the processor keeps a small address book: *the last time I was at 40, it went to 28*. This is the [[branch target buffer]].
 
 If the address is in there, the processor knows three things at once: that it’s a branch, whether it’ll jump, and where to.`,
-        story(
+        walk(
           'Address=The PC says 40.|Look up=Is there an entry for 40? Yes.|Guess=It’ll probably jump.|Target=28. In the very next cycle, it’s fetched from there.',
         ),
       ),

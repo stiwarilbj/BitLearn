@@ -1,5 +1,24 @@
 import { bars } from '../../llm/model.ts'
-import { branch, code, compare, dial, guess, lanes, lengths, lesson, links, page, runs, sim, story, strip, table, tiles, versus, walk } from '../../read/model.ts'
+import {
+  branch,
+  code,
+  compare,
+  dial,
+  flip,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  links,
+  page,
+  runs,
+  sim,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 export const coherence = [
   lesson(
@@ -177,7 +196,7 @@ With write-back caches, that’s everyday life. If a line is [[modified]], memor
         `How does A know that B is looking for something?
 
 This is called [[snooping]]. Every cache listens in and checks: *do I have that?* It takes a lot of comparisons, but it works without anyone in charge.`,
-        story(
+        walk(
           'B asks=B calls out: “I need address 80.”|A listens=A looks: “I have that one, and I’ve changed it!”|A answers=A sends the 42, faster than memory could.|Both share=A and B now have it as *shared*, and memory gets it, too.',
         ),
       ),
@@ -233,7 +252,7 @@ So a small mark, two bits, decides whether 64 bytes have to travel or not.`,
         `A new line is needed, and the old one has been changed. So: first write back the old one, then fetch the new one?
 
 You’ll find this trick everywhere: do what somebody’s waiting for first, and tidy up later.`,
-        compare(
+        flip(
           'In this order=The core waits for **both** trips.',
           'With a small buffer=The old one is put aside, the new one is fetched first. The core waits for only **one** trip.',
           runs('Old:out out out - - -|New:- - - in in in', [], true),

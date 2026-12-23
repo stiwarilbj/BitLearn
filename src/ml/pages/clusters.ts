@@ -1,5 +1,24 @@
 import { bars } from '../../llm/model.ts'
-import { balance, chips, choose, cloud, compare, dial, formula, guess, lengths, lesson, lines, loop, page, ruler, sim, steps, story, tiles } from '../../read/model.ts'
+import {
+  balance,
+  chips,
+  choose,
+  cloud,
+  compare,
+  dial,
+  formula,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  ruler,
+  sim,
+  steps,
+  story,
+  tiles,
+} from '../../read/model.ts'
 
 export const clusters = [
   lesson(

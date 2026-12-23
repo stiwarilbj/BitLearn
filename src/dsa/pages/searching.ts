@@ -1,6 +1,25 @@
 import { sum } from '../../llm/model.ts'
 import { row, tall } from './boards.ts'
-import { choose, code, compare, dial, guess, lengths, lesson, lines, loop, page, ruler, sim, strip, table, talk, tiles, versus, walk } from '../../read/model.ts'
+import {
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  ruler,
+  sim,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const searching = [
   lesson(
@@ -100,7 +119,7 @@ Every version before it works, and every one from there on is broken. You don’
         `Versions 1 to 8, and we know that 8 is broken. Always test the one in the middle.
 
 Look at the second step. Version 6 is broken, and it may be the culprit. If you threw it out, you’d never find the answer.`,
-        walk(
+        story(
           'Test 4=It works. So the bug came later: 5 to 8.|Test 6=Broken. It could be 6 itself. Keep 5 and 6.|Test 5=It works. So it’s version 6.',
           (i) =>
             strip(
@@ -320,7 +339,7 @@ Each half is still sorted. And every number in the first part is larger than eve
         `Look at the middle and compare it with the right end. If it’s larger, there must be a drop between them.
 
 Three looks for six items. If the middle is smaller, it might be the minimum itself, so it stays.`,
-        walk(
+        story(
           'Middle is 8=Larger than 3 at the end. The drop is to the right: positions 3 to 5.|Middle is 1=Smaller than 3. It may be the one. Keep positions 3 and 4.|Middle is 9=Larger than 1. So it’s position 4.',
           (i) =>
             tall(
@@ -396,7 +415,7 @@ So there’s always at least one peak in every range you keep. It’s this promi
         `Here’s a longer mountain range: 2, 5, 3, 4, 6, 8, 7.
 
 Did you notice the 5 near the beginning? It’s a peak as well, and the search never saw it.`,
-        walk(
+        story(
           'Middle is 4=The right neighbor is 6. Go right: positions 4 to 6.|Middle is 8=The right neighbor is 7. Keep the 8: positions 4 and 5.|Middle is 6=The right neighbor is 8. So it’s position 5.',
           (i) => tall('2 5 3 4 6 8 7', [[3], [5], [4]][i]),
         ),
@@ -542,7 +561,7 @@ So you need two things: a range that certainly contains the answer, and a check 
         `The range goes from 1 to 200 pages a day.
 
 Seven tries out of two hundred. And you know that 60 is right because 59 isn’t enough.`,
-        walk(
+        story(
           'Try 100=2 + 1 + 2 = 5 days. In time. Look lower: 1 to 100.|Try 50=3 + 2 + 4 = 9 days. Too slow: 51 to 100.|Try 75=2 + 2 + 3 = 7 days. In time: 51 to 75.|And so on=63 works, 57 doesn’t, 60 works, 59 doesn’t. It’s 60.',
           (i) =>
             ruler(

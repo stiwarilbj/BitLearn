@@ -1,5 +1,32 @@
 import { bars } from '../../llm/model.ts'
-import { balance, chips, choose, cloud, code, compare, dial, formula, guess, labels, lesson, lines, live, machine, map, note, own, page, ruler, sim, story, talk, tiles, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  chips,
+  choose,
+  cloud,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  live,
+  machine,
+  map,
+  note,
+  own,
+  page,
+  ruler,
+  sim,
+  story,
+  talk,
+  tiles,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const neighbors = [
   lesson(
@@ -449,7 +476,7 @@ So the most important choice comes before any model is involved. Which columns, 
         `A model of this kind can fail overnight without anyone touching it. Somebody upstream switched from inches to centimeters. No error message appears, since a number is a number.
 
 The neighbors are different people now, and the predictions are nonsense. Whenever a distance model suddenly acts up, check the units first.`,
-        story(
+        walk(
           'Monday=Height in meters: 1.72 and 1.80 are close together.|Tuesday=An update sends centimeters: 172 and 180.|Wednesday=Height now drowns out every other column.|Thursday=Someone finally looks at the raw data.',
         ),
       ),

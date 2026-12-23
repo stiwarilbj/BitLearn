@@ -1,5 +1,28 @@
 import { bars, fmt, probs } from '../../llm/model.ts'
-import { balance, branch, code, compare, dial, guess, lengths, lesson, lines, loop, page, ruler, steps, story, strip, table, talk, tiles, venn, versus, waffle } from '../../read/model.ts'
+import {
+  balance,
+  branch,
+  code,
+  compare,
+  dial,
+  guess,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  ruler,
+  steps,
+  story,
+  strip,
+  table,
+  talk,
+  tiles,
+  venn,
+  versus,
+  waffle,
+  walk,
+} from '../../read/model.ts'
 
 export const practice = [
   lesson(
@@ -234,7 +257,7 @@ Nobody made a mistake, exactly. There are just two versions of the truth.`,
         `Nothing crashes. No error, no red light. The model receives a number, and it returns a number. The answers are simply worse than they should be, and everybody blames the model.
 
 A typical story: 92% in the lab, 79% live. Three weeks of retraining. Then someone compares the two inputs side by side.`,
-        story(
+        walk(
           'Lab=92%. Everyone is happy.|Live=79%. Everyone is confused.|Three weeks later=Four new models, all of them 79%.|One afternoon=Someone prints what the model really receives. The dates are in another time zone.',
         ),
       ),

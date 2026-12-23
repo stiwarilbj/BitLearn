@@ -1,6 +1,27 @@
 import { bars, fmt, pct, plane, ribbon, swap, tune } from '../model.ts'
 import { place, rank, sort, spot } from '../../play/model.ts'
-import { box, choose, code, compare, dial, guess, labels, lengths, loop, machine, map, page, steps, story, talk, teach, tiles, venn, versus, waffle } from '../../read/model.ts'
+import {
+  box,
+  choose,
+  code,
+  compare,
+  dial,
+  guess,
+  labels,
+  lengths,
+  loop,
+  machine,
+  map,
+  page,
+  steps,
+  story,
+  talk,
+  teach,
+  tiles,
+  venn,
+  versus,
+  waffle,
+} from '../../read/model.ts'
 
 const nums10 = '1|2|3|4|5|6|7|8|9|10'
 const range = (a: number, b: number) => Array.from({ length: b - a }, (_, i) => a + i)

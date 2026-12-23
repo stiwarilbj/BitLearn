@@ -1,5 +1,27 @@
 import { bars } from '../../llm/model.ts'
-import { balance, choose, cloud, code, compare, dial, formula, guess, labels, lesson, lines, links, page, ruler, sim, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  balance,
+  choose,
+  cloud,
+  code,
+  compare,
+  dial,
+  formula,
+  guess,
+  labels,
+  lesson,
+  lines,
+  links,
+  page,
+  ruler,
+  sim,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+  walk,
+} from '../../read/model.ts'
 
 // The first numbers of the tiny format, from zero to a little past the smallest normal one.
 const steps16 = (all: boolean) =>
@@ -269,7 +291,7 @@ If a large and a small number are added in [[floating point]], exactly this happ
         `To add on paper, you write one point below the other. The adder does it, too, and moves the smaller number until it fits.
 
 After that comes the [[rounding]]: the result is moved to the nearest number that can be stored.`,
-        story(
+        walk(
           'Given=1.000 × 2⁴ and 1.000 × 2⁻¹, with three places each.|Line up=The small one becomes 0.00001 × 2⁴.|Add=1.00001 × 2⁴. That’s too many places.|Round=1.000 × 2⁴. The small one is gone.',
         ),
       ),

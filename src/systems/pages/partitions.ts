@@ -1,5 +1,25 @@
 import { bars } from '../../llm/model.ts'
-import { chips, choose, compare, dial, guess, lanes, lengths, lesson, lines, loop, page, shelf, sim, steps, story, strip, table, tiles, versus } from '../../read/model.ts'
+import {
+  chips,
+  choose,
+  compare,
+  dial,
+  guess,
+  lanes,
+  lengths,
+  lesson,
+  lines,
+  loop,
+  page,
+  shelf,
+  sim,
+  steps,
+  story,
+  strip,
+  table,
+  tiles,
+  versus,
+} from '../../read/model.ts'
 
 export const partitions = [
   lesson(
