@@ -13,9 +13,9 @@ import {
   loop,
   page,
   shelf,
+  sim,
   stack,
   versus,
-  waffle,
   walk,
 } from '../../read/model.ts'
 
@@ -189,23 +189,24 @@ A loop has something it does in every round: add one to the counter, check if it
       ),
       page(
         'What does it bring?',
-        `In each round, there’s 1 useful instruction and 3 for the loop itself.
+        `This loop adds up eight numbers. In each round, two instructions do the work, and three only keep the loop going. It takes 43 steps. If you handle two numbers per round, the loop goes around half as often.
 
-There’s a second advantage: the copies are often independent, so the processor can do several at the same time.`,
-        dial(
-          'Copies',
-          '1|2|*4|8',
-          (n) =>
-            'With {} cop' +
-            (n > 1 ? 'ies' : 'y') +
-            ', ' +
-            n +
-            ' of ' +
-            (n + 3) +
-            ' instructions are useful. That’s **' +
-            Math.round((100 * n) / (n + 3)) +
-            '%**.',
-          (n) => waffle('Useful:' + n + '|Loop:3'),
+There's a second advantage: the copies are often independent, so a real processor can do several at the same time. The program gets longer, though, and it needs more registers.`,
+        sim(
+          'cpu',
+          {
+            code: `MOV R1, 0
+MOV R2, 0
+again:
+LOAD R3, [R2]
+ADD R1, R1, R3
+ADD R2, R2, 1
+CMP R2, 8
+BLT again`,
+            memory: '1 2 3 4 5 6 7 8',
+          },
+          'Get the same sum, 36, in 31 steps or fewer. The second number of a round is in `[R2 + 1]`.',
+          'r1=36 steps<=31 halted=1',
         ),
       ),
     ],
@@ -367,25 +368,21 @@ We’ll go through it one last time, with a different program: 7 plus 5.`,
       ),
       page(
         'Instruction by instruction',
-        `What’s in the register, and what’s in memory?
+        `This program should add the numbers in cells 0 and 1 and put the sum in cell 2. But something's wrong. Step through it: what's in the registers, and what's in memory?
 
-At every step, only a single thing changes. That’s how you check a computer, and it’s how you find errors in your own programs.`,
-        walk(
-          'Start=ACC: 0. Address 14: 0.|LOAD=ACC: **7**. Address 14: 0.|ADD=ACC: **12**. Address 14: 0.|STORE=ACC: 12. Address 14: **12**.|HALT=Nothing changes any more.',
-          (i) =>
-            bars(
-              'ACC|Address 14',
-              [
-                [0, 0],
-                [7, 0],
-                [12, 0],
-                [12, 12],
-                [12, 12],
-              ][i],
-              '',
-              '',
-              12,
-            ),
+At every step, only a single thing changes. That's how you check a computer, and it's how you find errors in your own programs. You don't have to be clever. You only have to look closely, one step at a time.`,
+        sim(
+          'cpu',
+          {
+            code: `LOAD R1, 0
+LOAD R2, 0
+ADD R3, R1, R2
+STORE R3, 2
+HALT`,
+            memory: '12 21',
+          },
+          'Find the wrong line and correct it, so that R3 ends at 33.',
+          'r3=33 halted=1',
         ),
       ),
     ],

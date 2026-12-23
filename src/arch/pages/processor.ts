@@ -15,6 +15,7 @@ import {
   page,
   parts,
   runs,
+  sim,
   stack,
   strip,
   table,
@@ -216,12 +217,21 @@ It’s the clock that saves us. Between two ticks, the sum can only get as far a
     [
       page(
         'Adding up a list',
-        `Three numbers are in memory, and you want their sum. Follow the accumulator.
+        `Four numbers are in memory, and you want their sum. Run the program and follow R1. Each time, it goes out into the adder and comes back a little larger. That's the [[accumulator]].
 
-Nothing else is needed: a place where the result grows, and a bit of patience.`,
-        walk(
-          'LOAD=The first number, 4, goes into the accumulator.|ADD=6 more. Now it says 10.|ADD again=5 more. Now it says 15.|STORE=15 is written to memory. In the accumulator, it’s still there.',
-          (i) => strip(['4', '10', '15', '15'][i], [0], 'accumulator'),
+Nothing else is needed: a place where the result grows, and a bit of patience. Our machine from the last unit had only this one register, so it didn't even have to say which one it meant.`,
+        sim(
+          'cpu',
+          {
+            code: `LOAD R1, 0
+LOAD R2, 1
+ADD R1, R1, R2
+LOAD R2, 2
+ADD R1, R1, R2`,
+            memory: '4 8 15 16',
+          },
+          'The number in cell 3 was forgotten. Add two lines, so that R1 ends at 43.',
+          'r1=43 halted=1',
         ),
       ),
       page(

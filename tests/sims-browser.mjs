@@ -23,7 +23,7 @@ async function one({ id, page, a, title }) {
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (e) => e.type() === 'error' && errors.push(e.text()))
   p.setDefaultTimeout(15000)
-  const work = { [id]: { step: 1, at: 1, answer: '0', passed: true, finished: 1, interval: 1, page } }
+  const work = { [id]: { step: 1, at: 1, passed: true, finished: 1, interval: 1, page } }
   await p.addInitScript(
     (saved) => localStorage.setItem('bitlearn.ml.1', saved),
     JSON.stringify({ v: 1, work, stars: {} }),

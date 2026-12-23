@@ -17,9 +17,9 @@ import {
   race,
   ruler,
   runs,
+  sim,
   strip,
   table,
-  walk,
 } from '../../read/model.ts'
 
 const bit = (n: number, w = 4) => n.toString(2).padStart(w, '0').split('').join(' ')
@@ -61,11 +61,14 @@ The right digit stays in the column. The left one is the [[carry]] and moves on.
     [
       page(
         'Two halves make a whole',
-        `You already know the half adder. It adds two bits. For three, you use two of them.
+        `You already know the half adder. It adds two bits. For three, you use two of them, one after the other. The first adds *a* and *b*, and the second adds *c* to that.
 
-Can both carries be on at once? No. If A and B already made one, their sum is 0, and then nothing more can happen in the second half.`,
-        walk(
-          'A and B=The first half adder adds the two digits.|Carry in=The second one adds the carry from the right to that sum.|Sum=What comes out of the second one is the sum bit.|Carry out=If either of the two produced a carry, it moves on. That’s an OR.',
+Both halves may report a carry, and one missing gate has to join them. Can both be on at once? No. If *a* and *b* already made one, their sum is 0, and then nothing more can happen in the second half.`,
+        sim(
+          'gates',
+          { circuit: 'full', miss: 'g5' },
+          'Find the right gate for the two loose ends, and let it switch the lamp for the carry.',
+          'match=100',
         ),
       ),
       page(
@@ -106,12 +109,14 @@ In a simple adder, a [[carry]] moves on in exactly this way. That’s why it’s
       ),
       page(
         'Watch it run',
-        `Let’s add 1 to 0011. It isn’t done in one go.
+        `Two numbers with two bits each come in on the left. *a0* and *b0* are the ones, and *a1* and *b1* are the twos. The first column can't be sure of anything but itself. The second has to wait for its carry.
 
-For a moment, the output was simply wrong. Nobody may look at it until the carry has come to rest.`,
-        walk(
-          'Start=0011, that’s 3. We add 1 on the right.|1st bit=1 + 1 is 0, carry 1. For now, it says 0010.|2nd bit=1 + 1 is 0 again, carry 1. Now it says 0000.|3rd bit=0 + 1 is 1. The carry ends here: **0100**, that’s 4.',
-          (i) => strip(['0|0|1|1', '0|0|1|0', '0|0|0|0', '0|1|0|0'][i], [[], [3], [2], [1]][i]),
+With 3 + 1, the carry runs through everything and comes out at the other end. A real adder has 64 columns. For a moment, its output is simply wrong, and nobody may look at it until the last carry has come to rest.`,
+        sim(
+          'gates',
+          { circuit: 'ripple' },
+          'Add 3 and 1, so that the carry makes it all the way to the last lamp.',
+          'lit=1 on=3',
         ),
       ),
     ],
@@ -211,12 +216,10 @@ With a fixed number of hours, going back 3 is the same as going forward 9. A pro
       ),
       page(
         'How do you get the negative?',
-        `You’re looking for the number that gives zero when you add it. Take 5, which is 0101. If you flip all the bits, you get 1010.
+        `You're looking for the number that gives zero when you add it. Take 5, and flip all the bits. If you add the two, every column has exactly one 1 in it. That's all ones, or −1.
 
-So *flipped* is nearly right, and one more makes it exact. Behind it is the two’s complement you know from the first unit.`,
-        walk(
-          'Add=0101 + 1010. At each place, there’s exactly one 1.|Result=1111. All ones, no matter which number you start with.|One more=1111 + 1 falls over: 0000, and the carry drops out.|So=Flipped plus one is the **negative**. For 5, that’s 1011.',
-        ),
+So *flipped* is nearly right, and one more makes it exact. Behind it is the two's complement you know from the first unit. Try the same with −5, and you're back at 5.`,
+        sim('bits', { kind: 'signed', value: 5 }, 'Turn 5 into −5 with only two buttons.', 'value=-5'),
       ),
     ],
     [
@@ -316,21 +319,14 @@ In binary, the same trick multiplies by *two*. It’s called a [[shift]], and it
       ),
       page(
         'How far would you like to go?',
-        `Take 3, or 11 in binary, and shift it.
+        `Take 3, or 11 in binary, and shift it to the left. Each time, all the digits move one place further, and a zero fills the gap. What does that do to the number?
 
-That’s why compilers never multiply by 8 if they can help it. They shift by three.`,
-        dial(
-          'Places',
-          [0, 5, 1],
-          (n) =>
-            'Shifted by {}, 3 becomes ' +
-            3 * 2 ** n +
-            ', since 3 × ' +
-            2 ** n +
-            ' = **' +
-            3 * 2 ** n +
-            '**.',
-          (n) => strip((3 * 2 ** n).toString(2).padStart(7, '0').split('').join('|')),
+It doubles, just as adding a zero makes a number ten times as large for us. That's why compilers never multiply by 8 if they can help it. They shift by three. If you go too far, the first digits fall off the edge.`,
+        sim(
+          'bits',
+          { kind: 'plain', value: 3 },
+          'Turn 3 into 96 without touching a single bit yourself.',
+          'value=96',
         ),
       ),
     ],

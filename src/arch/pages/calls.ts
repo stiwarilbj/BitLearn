@@ -10,6 +10,7 @@ import {
   parts,
   race,
   runs,
+  sim,
   stack,
   strip,
   table,
@@ -41,11 +42,21 @@ So the way back has to be handed over with each call. A function doesn’t know 
     [
       page(
         'Three moments',
-        `Let’s watch the program counter while a function is being called. The call is at 40, and the function starts at 300.
+        `Let's watch the machine while a function is being called. *CALL* does two things: it writes down which line comes next, and then it jumps. The note goes to the last cell of the memory.
 
-Two instructions are enough for all of this. They’re usually called *call* and *return*.`,
-        walk(
-          'Before=The PC says 40. That’s the call.|Call=44 is noted down, and the PC jumps to 300.|Inside=300, 304, 308: the function runs like any other code.|Return=The PC takes the noted 44. It goes on as if nothing had happened.',
+*RET* reads the note and jumps back. If you call the function from three places, there's a different line number on the note each time. So the same function finds its way home from anywhere.`,
+        sim(
+          'cpu',
+          {
+            code: `MOV R1, 3
+CALL double
+HALT
+double:
+ADD R1, R1, R1
+RET`,
+          },
+          'Call the function from two more lines, so that R1 ends at 24.',
+          'r1=24 halted=1',
         ),
       ),
       page(
@@ -101,11 +112,21 @@ The reason is historical. The program’s other data grows upward, and both coul
     [
       page(
         'Push and pop',
-        `There are only two operations. *Push* puts something on it, and *pop* takes the top one off.
+        `There are only two operations. *PUSH* puts something on it, and *POP* takes the top one off. Step through the program and watch the blue cells: the pile grows from the back of the memory toward the front.
 
-Because it’s always the last one that goes first, no one has to search. That’s why it’s so quick.`,
-        walk(
-          'Start=The pointer is at 200. It’s empty.|Push 7=The pointer goes to 196, and the 7 is written there.|Push 9=The pointer goes to 192, and the 9 is written there.|Pop=The 9 is read, and the pointer goes back to 196.',
+It's always the last one that goes first, so no one has to search. That's why it's so quick. It also means you have to take things off in the opposite order. If you don't, they end up in the wrong place, and here that's exactly what we want.`,
+        sim(
+          'cpu',
+          {
+            code: `MOV R1, 7
+MOV R2, 9
+PUSH R1
+PUSH R2
+POP R2
+POP R1`,
+          },
+          'Use the stack to swap the two numbers. R1 should end at 9, and R2 at 7.',
+          'r1=9 r2=7 halted=1',
         ),
       ),
       page(
@@ -140,12 +161,28 @@ Each call of a function gets such a desk on the stack: the [[stack frame]]. It h
       ),
       page(
         'A function that calls itself',
-        `*fact(3)* calculates 3 × 2 × 1 by calling itself with a smaller number each time.
+        `*fact* multiplies a number by everything below it. It does that by calling itself with a number that's one smaller. Before each call, it puts its own number on the stack.
 
-The same code runs three times over, but each time with a different n. Without separate frames, this would be impossible.`,
-        walk(
-          'fact(3)=n is 3. It needs fact(2) and waits.|fact(2)=n is 2. It needs fact(1) and waits.|fact(1)=n is 1. That’s easy: the result is 1.|Back=2 × 1 = 2, then 3 × 2 = 6.',
-          (i) => stack(['n = 3', 'n = 2|n = 3', 'n = 1|n = 2|n = 3', 'n = 3'][i], 0),
+The same lines run over and over, but each time with a different number. Without a place for each call, this would be impossible. Try it with 9 as well: the 16 cells aren't enough, and the program breaks off.`,
+        sim(
+          'cpu',
+          {
+            code: `MOV R1, 3
+CALL fact
+HALT
+fact:
+CMP R1, 1
+BLE done
+PUSH R1
+SUB R1, R1, 1
+CALL fact
+POP R2
+MUL R1, R1, R2
+done:
+RET`,
+          },
+          'Let it calculate 5 × 4 × 3 × 2 × 1, which is 120.',
+          'r1=120 halted=1',
         ),
       ),
     ],

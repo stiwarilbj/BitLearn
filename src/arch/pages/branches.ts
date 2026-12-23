@@ -13,6 +13,7 @@ import {
   page,
   race,
   runs,
+  sim,
   strip,
   table,
   waffle,
@@ -43,11 +44,22 @@ So it guesses. That’s called [[branch prediction]]. Whatever it does until the
     [
       page(
         'Guess, then check',
-        `The clever part isn’t the guess itself. It’s that nothing bad happens if it’s wrong.
+        `This little loop goes around three times. After each jump, two instructions have been fetched for nothing. They're crossed out in the picture, and the time they took is lost.
 
-You may never see anything of a wrong guess. Only a bit of time is gone.`,
-        walk(
-          'Guess=It says: “probably left”.|Go on=The instructions on the left are fetched and started, but marked as provisional.|Answer=Now the condition is known.|Right=The mark is removed. No time was lost.|Wrong=Everything marked is thrown away, and it starts again on the right.',
+If the processor guesses that the loop goes on, the right instructions are already there. And if it's wrong, nothing bad happens. The wrong ones are thrown away before they've changed anything. Only a bit of time is gone.`,
+        sim(
+          'pipe',
+          {
+            code: `MOV R1, 3
+again: SUB R1, R1, 1
+CMP R1, 0
+BNE again
+MOV R2, 7`,
+            forward: true,
+            guess: false,
+          },
+          'Let it guess, and get through the loop without throwing anything away.',
+          'flushed=0 count>=11',
         ),
       ),
       page(
@@ -91,16 +103,14 @@ This rule has a long name: *backward taken, forward not taken*. It’s right abo
     [
       page(
         'How long is the loop?',
-        `A loop that runs n times makes one mistake: the last time around.
+        `Here, the guess is always *it jumps*. The loop jumps three times and then doesn't, so one guess in four is wrong. T stands for *taken*, and N for *not taken*. How does it look if the loop goes around more often?
 
-For long loops, it’s nearly perfect. But a loop with only three rounds, inside a larger one, makes the same mistake again and again.`,
-        dial(
-          'Rounds',
-          '2|4|*10|100',
-          (n) =>
-            'With {} rounds, the guess “once more” is right **' +
-            Math.round((100 * (n - 1)) / n) +
-            '%** of the time.',
+For long loops, it's nearly perfect. But a loop with only three rounds, inside a larger one, makes the same mistake again and again. It has no memory, so it can't learn from it.`,
+        sim(
+          'predict',
+          { pattern: 'TTTN', kind: 'taken' },
+          'Make the loop longer until the guess is right at least 85% of the time.',
+          'rate>=85',
         ),
       ),
       page(
@@ -148,14 +158,14 @@ It’s perfect for anything that stays the same for a long time and then changes
     [
       page(
         'Too quick to judge',
-        `One rainy day in July, and the forecast says: rain again tomorrow. That’s just as wrong.
+        `One rainy day in July, and the forecast says: rain again tomorrow. That's just as wrong. This predictor always expects the same as last time. After a loop has ended, it makes two mistakes: one at the end and one at the next start.
 
-It has no patience. A single exception turns everything around, and that costs twice.`,
-        flip(
-          'A loop, first run=T T T T N: **one** mistake, at the end.',
-          'Every run after that=T T T T N: **two** mistakes, at the start and at the end.',
-          strip('T|T|T|T|N', [4]),
-          strip('T|T|T|T|N', [0, 4]),
+It has no patience. A single exception turns everything around, and that costs twice. The worst case is a branch that changes every time. Then this method is worse than flipping a coin. It's reliably wrong.`,
+        sim(
+          'predict',
+          { pattern: 'TTTTN', kind: 'one' },
+          'Find a pattern that this predictor gets wrong *every single time*.',
+          'rate=0',
         ),
       ),
       page(
@@ -192,12 +202,14 @@ That’s patience, and it can be built with two bits. It’s called a [[saturati
       ),
       page(
         'One up, one down',
-        `Watch how it reacts to one exception.
+        `In this loop, the predictor with one bit is wrong twice per round. Now give it a counter with four positions, from *surely not* to *surely yes*. One exception moves it by one step, and that's not enough to change its mind.
 
-The loop from the last lesson now makes only *one* mistake per run instead of two. Just one more bit has cut it in half.`,
-        walk(
-          'Start=It’s at 3: surely yes.|N=A surprise. Down to 2. It still says yes.|T=Back to normal. Up to 3.|T=Already at the top. It stays at 3.',
-          (i) => strip('0|1|2|3', [[3], [2], [3], [3]][i]),
+That's one mistake per run instead of two. Just one more bit has cut it in half. Always betting on *jump* would do just as well here, but only here. The counter also handles branches that almost never jump.`,
+        sim(
+          'predict',
+          { pattern: 'TTTTN', kind: 'one' },
+          "Choose a predictor that's right 80% of the time with this loop.",
+          'rate>=80',
         ),
       ),
     ],
@@ -241,14 +253,14 @@ Many branches have such rhythms: every other time, every fourth time, only when 
       ),
       page(
         'Remember the pattern',
-        `So don’t keep just one counter. Keep one for each history.
+        `This branch jumps twice and then doesn't, over and over. For you, it's obvious what comes next. A counter doesn't see it. It only knows that *jump* is more common.
 
-Now it’s no longer about *how often*. It’s about *after what*. The last few outcomes are the [[branch history]].`,
-        flip(
-          'After T=In the past, N always followed. The guess: **N**.',
-          'After N=In the past, T always followed. The guess: **T**.',
-          links('After T|After N', 'Guess T|Guess N', '0>1'),
-          links('After T|After N', 'Guess T|Guess N', '1>0'),
+So don't keep just one counter. Keep one for each history. Then it's no longer about *how often*. It's about *after what*. The last few outcomes are the [[branch history]], and after two jumps, the answer has always been no.`,
+        sim(
+          'predict',
+          { pattern: 'TTN', kind: 'two' },
+          'Find a predictor that sees through the pattern completely.',
+          'rate=100',
         ),
       ),
     ],

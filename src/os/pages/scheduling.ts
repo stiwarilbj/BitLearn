@@ -102,6 +102,7 @@ The core works for 12 ticks, whatever the order. It isn't about speed. It's abou
               [0, 2],
             ],
             policy: 'fifo',
+            edit: true,
           },
           'Keep the rule. Let job A arrive later until the average wait is below 1 tick.',
           'wait<1',

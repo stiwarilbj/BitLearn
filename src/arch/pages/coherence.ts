@@ -12,6 +12,7 @@ import {
   page,
   race,
   runs,
+  sim,
   strip,
   table,
   versus,
@@ -100,12 +101,10 @@ It takes only two bits per line. It’s astonishing how little is enough to keep
     [
       page(
         'How they change',
-        `A line changes its state depending on what you do, and on what *others* do.
+        `Three cores, one line. Its state changes depending on what a core does, and on what the *others* do. Let core A write first, and then let the others read. What happens to the M?
 
-The third step is the unusual one. A core loses something without having done anything itself.`,
-        walk(
-          'I read=I → S. I’ve asked for it, and perhaps others have it, too.|I write=S → M. All the others had to give theirs up.|Someone writes=M → I. Now they’re the only one, and mine’s worthless.',
-        ),
+The unusual thing is that a core can lose something without having done anything itself. As soon as someone else reads, *mine alone* becomes *shared*. And as soon as someone writes, all the other copies are worthless.`,
+        sim('cohere', {}, 'Bring all three cores into the state S.', 'sharers=3'),
       ),
       page(
         'One more letter',
@@ -288,14 +287,14 @@ So it goes back and forth all day long. That’s [[false sharing]]: two cores wa
       ),
       page(
         'How bad is it?',
-        `Two threads, each with its own counter, 20 million times *plus one*. Only the distance between the two counters differs.
+        `Core A keeps changing x, and core B keeps changing y. They have nothing to do with each other, but both are on the same line. Let them work for a while, and count the messages.
 
-That’s one of the meanest errors there is. The program is correct, the code looks perfectly fine, and still it crawls.`,
-        flip(
-          'Side by side=Bytes 0 and 8. The line flies back and forth: **7 times slower**, measured.',
-          'A line apart=Bytes 0 and 64. Nobody’s in anybody’s way.',
-          bars('Side by side|Apart', [7, 1], 'Time'),
-          bars('Side by side|Apart', [7, 1], 'Time'),
+A line apart, nobody's in anybody's way. In our test with 20 million additions, the version side by side was *7 times slower*. That's one of the meanest errors there is. The program is correct, the code looks perfectly fine, and still it crawls.`,
+        sim(
+          'cohere',
+          { split: true },
+          'Find an arrangement in which ten writes need only two messages.',
+          'actions>=10 messages<=2',
         ),
       ),
     ],
@@ -423,12 +422,14 @@ You need only two rules for this. Whoever writes gets M, and everyone else gets 
       ),
       page(
         'The most expensive pattern',
-        `Which pattern makes the most trouble?
+        `You now know all the rules. So turn them around: which pattern makes the most trouble? You have eight reads or writes, and you may spread them over the three cores any way you like.
 
-It’s called *ping-pong*. You’ll find it with locks, with counters, and with any flag that two threads keep changing.`,
-        guess(
-          'What’s the most expensive?',
-          'Both read all the time=That’s free. Both keep an S.|Only A writes=That’s free as well. A keeps its M.|*Both take turns writing=Yes. Each write takes the line away from the other.',
+It's called *ping-pong*. The line has to be handed over every time, because the only correct copy is always at somebody else's place. You'll find it with locks, with counters, and with any flag that two threads keep changing.`,
+        sim(
+          'cohere',
+          {},
+          'Cause at least 15 messages with only eight actions.',
+          'messages>=15 actions<=8',
         ),
       ),
     ],
