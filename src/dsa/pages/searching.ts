@@ -13,6 +13,7 @@ import {
   page,
   race,
   ruler,
+  sim,
   strip,
   table,
   talk,
@@ -59,12 +60,27 @@ And the loop runs while left is *less than or equal* to right. With only \`<\`, 
       ),
       page(
         'Follow the range',
-        `We’re looking for 42 in seven sorted numbers.
+        `We're looking for 42 in seven sorted numbers. The arrows show the range that's still in the race, and \`mid\` is the next guess.
 
-Three looks for seven items. After the first one, four of them were already out of the race.`,
-        walk(
-          'Middle is 23=Too small. Go right, to positions 4 to 6.|Middle is 51=Too large. Only position 4 is left.|Middle is 42=Found it.',
-          (i) => row('4 9 15 23 42 51 60', [[3], [5], [4]][i]),
+Three looks for seven items. After the first one, four of them were already out. If the value isn't there, the range shrinks to nothing, and \`left\` stands exactly where the missing value would belong.`,
+        sim(
+          'code',
+          {
+            code: `nums = [4, 8, 15, 23, 42, 51, 60]
+target = 42
+left, right = 0, len(nums) - 1
+while left <= right:
+    mid = (left + right) // 2
+    if nums[mid] == target:
+        break
+    if nums[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+print("left stopped at", left)`,
+          },
+          "Look for a number that isn't in the list and would belong at the very end, at position 7.",
+          'edited=1 ended=1 answer=7',
         ),
       ),
     ],
@@ -458,12 +474,25 @@ Then the middle never lands on the end that’s supposed to move. Pick one of th
       ),
       page(
         'Find it in ten seconds',
-        `You don’t need a long test to discover this.
+        `You don't need a long test to discover this. Two items are enough. Press Play and watch the range: the middle is the left end, so *set left to the middle* changes nothing, and it goes around forever.
 
-If it survives that, it’ll survive a million items. Longer ranges always pass through these small ones on their way.`,
-        guess(
-          'Which input shows an endless loop most quickly?',
-          'A list with a million items=It would hang as well, but you’d wait and wonder whether it’s just slow.|*A list with two items=Yes. That’s where the middle and the left end meet.|An empty list=The loop doesn’t even start.',
+If your search survives a list with two items, it'll survive a million. Longer ranges always pass through these small ones on their way.`,
+        sim(
+          'code',
+          {
+            code: `nums = [2, 3]
+target = 3
+left, right = 0, len(nums) - 1
+while left < right:
+    mid = (left + right) // 2
+    if nums[mid] > target:
+        right = mid - 1
+    else:
+        left = mid
+print("last fit at", left)`,
+          },
+          'Make the loop end with the right position, which is 1. Round the middle *up*.',
+          'edited=1 ended=1 answer=1',
         ),
       ),
     ],

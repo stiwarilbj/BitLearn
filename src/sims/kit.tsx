@@ -294,7 +294,17 @@ export function Goal({ now }: { now: Record<string, number> }) {
       {won ? <Check /> : <Target />}
       <span>
         <b>{won ? 'You did it. ' : 'Try this: '}</b>
-        {text.split('*').map((s, i) => (i % 2 ? <em key={i}>{s}</em> : s))}
+        {text
+          .split(/(\*[^*]+\*|`[^`]+`)/)
+          .map((s, i) =>
+            s[0] === '*' ? (
+              <em key={i}>{s.slice(1, -1)}</em>
+            ) : s[0] === '`' ? (
+              <code key={i}>{s.slice(1, -1)}</code>
+            ) : (
+              s
+            ),
+          )}
       </span>
     </p>
   )

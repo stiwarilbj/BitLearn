@@ -11,6 +11,7 @@ import {
   loop,
   page,
   race,
+  sim,
   strip,
   versus,
   walk,
@@ -30,10 +31,18 @@ Draw the questions one below the other and you get a [[tree]]. Every path from t
         'One item at a time',
         `You can also build the list without a tree. Begin with the empty bag. For every new item, copy all the bags you have and add the item to the copies.
 
-The old bags stay, and the same number of new ones joins them. So the list doubles.`,
-        walk(
-          'Start=The empty bag.|Camera=Without it, and with it.|Umbrella=The two from before, and both of them with an umbrella.|Boots=The four from before, and all of them with boots.',
-          (i) => chips(['–', '–|C', '–|C|U|CU', '–|C|U|CU|B|CB|UB|CUB'][i]),
+The old bags stay, and the same number of new ones joins them. So the list doubles with each item. That's why ten more items mean a thousand times the work.`,
+        sim(
+          'code',
+          {
+            code: `items = ["camera", "umbrella", "boots"]
+bags = [[]]
+for item in items:
+    bags += [bag + [item] for bag in bags]
+    print(item, len(bags))`,
+          },
+          'How many more items does it take until there are 64 bags? Add them and see.',
+          'edited=1 ended=1 answer=64',
         ),
       ),
     ],
@@ -189,13 +198,32 @@ So make a copy at that very moment. In Python, that’s \`path[:]\`.`,
       ),
       page(
         'With and without the copy',
-        `You’ve found two routes. What does your list of results contain when the program is finished?
+        `This program tries every way to go left or down twice, and saves each route in \`found\`. Watch the colored tags. All the entries in the list have the *same* tag, so it's one notebook, saved four times. At the end, that notebook is empty.
 
-This bug is popular because the program seems to work. It finds the right *number* of routes, and all of them are empty.`,
-        choose('a copy|the list itself', [
-          'If you save {}, the result is **[left, down] and [right, up]**.',
-          'If you save {}, the result is **[ ] and [ ]**. Both point to the same empty notebook.',
-        ]),
+This bug is popular because the program seems to work. It finds the right *number* of routes. \`path[:]\` or \`list(path)\` makes a copy, a photo of the page that nobody changes afterward.`,
+        sim(
+          'code',
+          {
+            code: `found = []
+path = []
+
+def explore():
+    if len(path) == 2:
+        found.append(path)
+        return
+    for step in ["left", "down"]:
+        path.append(step)
+        explore()
+        path.pop()
+
+explore()
+print(found)
+print("steps:", sum(len(p) for p in found))`,
+            objects: true,
+          },
+          'Save a copy, so that all 8 steps are still there at the end.',
+          'edited=1 ended=1 answer=8',
+        ),
       ),
     ],
     [
@@ -475,23 +503,14 @@ The puzzle is from 1848, and it’s still a favorite in interviews. It’s [[bac
       ),
       page(
         'Row by row',
-        `Each row needs exactly one queen. So don’t ask *where on the board?* Ask only *which column in this row?*
+        `Each row needs exactly one queen. So don't ask *where on the board?* Ask only *which column in this row?* Tap the squares to place your queens. A red line shows two that can see each other.
 
-The corner looked fine at first. Only two rows later did it turn out to be a mistake. That’s why you need to be able to go back.`,
-        walk(
-          'Row 1=Try the corner first.|Row 2=The third column is the first safe one.|Row 3=No safe square. Go back.|Restart=The first queen moves to the second column.|It works=Then the fourth, the first and the third column.',
-          (i) =>
-            squares(
-              4,
-              [
-                'Q · · · · · · · · · · · · · · ·',
-                'Q · · · · · Q · · · · · · · · ·',
-                'Q · · · · · Q · · · · · · · · ·',
-                '· Q · · · · · · · · · · · · · ·',
-                '· Q · · · · · Q Q · · · · · Q ·',
-              ][i],
-              [[0], [0, 6], [8, 9, 10, 11], [1], [1, 7, 8, 14]][i],
-            ),
+A corner often looks fine at first, and only two rows later does it turn out to be a mistake. That's why you need to be able to go back. *Play the search* shows how a program does it, one row after the other.`,
+        sim(
+          'queens',
+          { n: 5 },
+          'Place five queens by hand so that none of them can see another.',
+          'solved=1',
         ),
       ),
     ],

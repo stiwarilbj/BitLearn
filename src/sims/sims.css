@@ -389,9 +389,17 @@
 }
 .code-split {
   display: grid;
+  grid-template: 'code' 'bar' 'state' 'out' / minmax(0, 1fr);
   gap: 0.7em;
 }
+.code-bar {
+  display: grid;
+  grid-area: bar;
+  gap: 0.7em;
+}
+/* On a phone, the buttons stay between the code and the values, so they never jump. */
 .code-lines {
+  grid-area: code;
   margin: 0;
   padding: 0.6em 0;
   border-radius: 0.7em;
@@ -435,6 +443,14 @@
 .code-lines code {
   white-space: pre;
 }
+/* The page’s own style for short pieces of code would paint boxes behind every line. */
+.sim :is(.code-lines, .threads, .pipe-code) code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+}
 .code-edit {
   width: 100%;
   resize: vertical;
@@ -444,6 +460,8 @@
   overflow-x: auto;
 }
 .code-out {
+  grid-area: out;
+  margin: 0;
   max-height: 9em;
   overflow: auto;
   padding: 0.5em 0.8em;
@@ -455,6 +473,7 @@
 }
 .code-state {
   display: grid;
+  grid-area: state;
   align-content: start;
   gap: 0.5em;
   min-width: 0;
@@ -557,7 +576,7 @@
 }
 @media (min-width: 900px) {
   .code-split {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template: 'code state' 'bar bar' 'out out' / fit-content(66%) minmax(0, 1fr);
   }
   .sim-split {
     grid-template-columns: 1fr 1fr;

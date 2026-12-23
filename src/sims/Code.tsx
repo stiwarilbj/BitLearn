@@ -167,6 +167,58 @@ export function CodeSim({ set }: { set: Sims['code'] }) {
                 </li>
               ))}
             </ol>
+            <div className="code-bar">
+              <label className="sim-slide">
+                <span>
+                  Step {Math.min(at, last) + 1} of {last + 1}
+                  {run.cut && '+'}
+                </span>
+                <input
+                  type="range"
+                  aria-label="Step"
+                  max={last}
+                  value={Math.min(at, last)}
+                  onChange={(e) => {
+                    turn(false)
+                    move(+e.target.value)
+                  }}
+                />
+              </label>
+              <Row>
+                <Do off={!at || playing} run={() => move(at - 1)}>
+                  <ChevronLeft />
+                  Back
+                </Do>
+                <Do main off={at >= last || playing} run={() => move(at + 1)}>
+                  Next
+                  <ChevronRight />
+                </Do>
+                <Do
+                  off={last < 1}
+                  run={() => {
+                    if (at >= last) move(0)
+                    turn(!playing)
+                  }}
+                >
+                  {playing ? <Pause /> : <Play />}
+                  {playing ? 'Pause' : 'Play'}
+                </Do>
+                <Do
+                  run={() => {
+                    turn(false)
+                    type(code)
+                  }}
+                >
+                  <Pencil />
+                  Edit the code
+                </Do>
+              </Row>
+              {run.cut && at >= last && (
+                <p className="sim-note">
+                  Stopped after {last + 1} steps. Is there a loop that never ends?
+                </p>
+              )}
+            </div>
             <div className="code-state" aria-live="off">
               {(now?.frames ?? []).slice(-4).map((f, d, shown) => {
                 const level = now.frames.length - shown.length + d
@@ -212,62 +264,14 @@ export function CodeSim({ set }: { set: Sims['code'] }) {
                 </section>
               )}
             </div>
+            <pre className="code-out" aria-live="polite">
+              {failed
+                ? out.concat(run.error!.text).join('\n')
+                : now?.back !== undefined
+                  ? out.concat('↩ returns ' + now.back).join('\n')
+                  : out.join('\n') || 'Nothing printed yet'}
+            </pre>
           </div>
-          <pre className="code-out" aria-live="polite">
-            {failed
-              ? out.concat(run.error!.text).join('\n')
-              : now?.back !== undefined
-                ? out.concat('↩ returns ' + now.back).join('\n')
-                : out.join('\n') || 'Nothing printed yet'}
-          </pre>
-          <label className="sim-slide">
-            <span>
-              Step {Math.min(at, last) + 1} of {last + 1}
-              {run.cut && '+'}
-            </span>
-            <input
-              type="range"
-              aria-label="Step"
-              max={last}
-              value={Math.min(at, last)}
-              onChange={(e) => {
-                turn(false)
-                move(+e.target.value)
-              }}
-            />
-          </label>
-          <Row>
-            <Do off={!at || playing} run={() => move(at - 1)}>
-              <ChevronLeft />
-              Back
-            </Do>
-            <Do main off={at >= last || playing} run={() => move(at + 1)}>
-              Next
-              <ChevronRight />
-            </Do>
-            <Do
-              off={last < 1}
-              run={() => {
-                if (at >= last) move(0)
-                turn(!playing)
-              }}
-            >
-              {playing ? <Pause /> : <Play />}
-              {playing ? 'Pause' : 'Play'}
-            </Do>
-            <Do
-              run={() => {
-                turn(false)
-                type(code)
-              }}
-            >
-              <Pencil />
-              Edit the code
-            </Do>
-          </Row>
-          {run.cut && at >= last && (
-            <p className="sim-note">Stopped after {last + 1} steps. Is there a loop that never ends?</p>
-          )}
         </>
       )}
     </>

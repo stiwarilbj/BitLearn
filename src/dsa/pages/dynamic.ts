@@ -2,16 +2,15 @@ import { row, squares, tall } from './boards.ts'
 import {
   branch,
   cards,
-  chips,
   choose,
   code,
   dial,
-  flip,
   guess,
   lesson,
   page,
   race,
   shelf,
+  sim,
   strip,
   table,
   versus,
@@ -30,21 +29,15 @@ The picture shows it. The tree isn’t large because the problem is hard. It’s
       ),
       page(
         'Write it down',
-        `[[Dynamic programming]] is a grand name for a simple habit: solve each small problem *once* and save the result.
+        `This is what happens when you compute the ways to stair 9 by asking again and again. Every circle is a call, and the same questions come up all over the place.
 
-From two hundred million calls to about forty additions. No new hardware, only a list.`,
-        dial('Stairs', '5|10|*20|30|40', (n) => {
-          let a = 1,
-            b = 1
-          for (let i = 2; i < n; i++) [a, b] = [b, a + b]
-          return (
-            'For stair {}, asking again takes **' +
-            (2 * b - 1).toLocaleString('en-US') +
-            ' calls**. Saving takes ' +
-            (n - 2) +
-            ' additions.'
-          )
-        }),
+[[Dynamic programming]] is a grand name for a simple habit: solve each small problem *once* and save the result. For 40 stairs, that's the difference between two hundred million calls and about eighty. No new hardware, only a list.`,
+        sim(
+          'calls',
+          { kind: 'stairs', n: 9 },
+          'Get by with fewer than 20 calls, for the same 9 stairs.',
+          'n=9 calls<20',
+        ),
       ),
     ],
     [
@@ -120,12 +113,24 @@ You need yesterday’s best and the one from the day before. Everything older is
       ),
       page(
         'Every other day?',
-        `Maybe there’s a shortcut. Either all the odd days or all the even ones, and then take the better of the two.
+        `Maybe there's a shortcut. Take either all the odd days or all the even ones, whichever pays more. For these four days, that gives the same result as the table: 13.
 
-A quick idea like that isn’t a bad start. Just try to break it before you rely on it.`,
-        guess(
-          'Does that always give the best result?',
-          'Yes, there are only two patterns=You’re allowed to leave out more than one day between two shifts.|*No=Right. With 9, 1, 1, 9, the best is 18, on the first and the last day.|Only for even lengths=Try 9, 1, 1, 9. That’s an even length, and it fails.',
+A quick idea like that isn't a bad start. Just try to break it before you rely on it. Sometimes, it's worth leaving two days in a row, because the best ones are at both ends.`,
+        sim(
+          'code',
+          {
+            code: `pay = [3, 7, 4, 6]
+before = best = 0
+for p in pay:
+    before, best = best, max(best, before + p)
+odd = pay[0] + pay[2]
+even = pay[1] + pay[3]
+print("table:", best)
+print("every other day:", max(odd, even))
+print("you lose:", best - max(odd, even))`,
+          },
+          'Change the pay of the four days so that the shortcut loses money.',
+          'edited=1 ended=1 answer>=1',
         ),
       ),
     ],
@@ -150,14 +155,23 @@ It’s a [[greedy]] method, and it works because of the way the coins were chose
       ),
       page(
         'Coins of 1, 5 and 6',
-        `In a foreign country, there are coins of 1, 5 and 6. You need to pay 10.
+        `In a foreign country, there are coins of 1, 5 and 6. You need to pay 10. If you always grab the largest coin, you get 6 and four times 1. That's five coins, and 5 + 5 would have been enough.
 
-The first coin looked great and led you into a corner. To be sure, you have to consider each coin.`,
-        flip(
-          'Largest first=6, then 1 + 1 + 1 + 1. That’s five coins.',
-          'The best way=5 + 5. That’s two coins.',
-          chips('6|1|1|1|1'),
-          chips('5|5'),
+To be sure, you have to consider each coin for each amount. That's what this program does. It fills its list from 0 up to 10, and every entry looks back at the smaller ones.`,
+        sim(
+          'code',
+          {
+            code: `coins = [1, 5, 6]
+need = [0]
+for n in range(1, 11):
+    fits = [c for c in coins if c <= n]
+    best = min(need[n - c] for c in fits)
+    need.append(best + 1)
+print(need)
+print("coins for 10:", need[10])`,
+          },
+          'Take one coin out of the list so that paying 10 really takes five coins.',
+          'edited=1 ended=1 answer=5',
         ),
       ),
     ],
@@ -271,13 +285,21 @@ That’s the pattern in all of these problems. You count an enormous number of p
     [
       page(
         'One row is enough',
-        `When you fill in a row, you only need the one above it. So overwrite it. Before the update, \`ways[c]\` still holds the number from above. \`ways[c − 1]\` already holds the one from the left.
+        `To fill in a row, you only need the one above it. So you can use a single list and overwrite it. Before you change an entry, it still holds the number from above. The one to its left has already been updated.
 
-Just don’t forget the closed corners. If you don’t set them to 0, an old number from the row above stays there and lets people walk through walls.`,
-        code(
-          'ways = [1] + [0] * (cols - 1)\nfor row in town:\n    for c in range(cols):\n        if row[c] == "×": ways[c] = 0\n        elif c > 0: ways[c] += ways[c-1]',
-          [3],
-          'Closed means zero, every time',
+The numbers get big quickly, and the work doesn't. You count an enormous number of ways without walking a single one of them.`,
+        sim(
+          'code',
+          {
+            code: `rows, cols = 3, 4
+ways = [1] * cols
+for r in range(1, rows):
+    for c in range(1, cols):
+        ways[c] += ways[c - 1]
+print("ways:", ways[-1])`,
+          },
+          'Find a town with exactly 70 ways from one corner to the other.',
+          'edited=1 ended=1 answer=70',
         ),
       ),
     ],
@@ -456,14 +478,22 @@ The last entry is 5 for the new item, plus 2 for the best use of the remaining k
       ),
       page(
         'From which end?',
-        `You overwrite the same row again and again. The direction decides what you find when you look back.
+        `You overwrite the same list again and again, and the direction decides what you find when you look back. This suitcase holds 4 kilos. The program goes from low to high and claims a value of 8. It has packed the small item four times.
 
-Both are useful. The second one solves the version in which there’s an unlimited supply of every item, like coins.`,
-        flip(
-          'From high to low=The smaller entries are still old. Each item counts once.',
-          'From low to high=The smaller entries have already been updated. The same item is packed again and again.',
-          strip('0|2|2|2|2', [], '0|1|2|3|4'),
-          strip('0|2|4|6|8', [2, 3, 4], '0|1|2|3|4'),
+From high to low, the smaller entries are still old, so each item counts once. Both directions are useful. The other one solves the version with an unlimited supply of every item, like coins.`,
+        sim(
+          'code',
+          {
+            code: `items = [(1, 2), (3, 5)]  # weight, value
+best = [0] * 5
+for weight, value in items:
+    for room in range(weight, 5):
+        packed = best[room - weight] + value
+        best[room] = max(best[room], packed)
+print("best value:", best[4])`,
+          },
+          'Go from high to low with `range(4, weight - 1, -1)`. The right answer is 7.',
+          'edited=1 ended=1 answer=7',
         ),
       ),
     ],

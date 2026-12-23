@@ -530,6 +530,11 @@ export function execute(code: string, limit = 700): Run {
           return null
         },
         discard: ([v]) => (x.map.delete(key(v)), null),
+        pop: () => {
+          const [k, v] = [...x.map][0] ?? fault('KeyError', "'pop from an empty set'")
+          x.map.delete(k)
+          return v[0]
+        },
         remove: ([v]) => (x.map.delete(key(v)) ? null : fault('KeyError', text(v, true))),
         copy: () => table(each(x)),
         clear: () => (x.map.clear(), null),
@@ -798,8 +803,13 @@ export function execute(code: string, limit = 700): Run {
             if (typeof p === 'string') return p
             const v = value(scope, p.x),
               m = p.spec.match(/^(,)?(?:\.(\d+))?([f%])?$/)
-            if (!p.spec || !m || !isNumber(v))
-              return p.spec ? text(v).padStart(Number(p.spec) || 0) : text(v)
+            if (!p.spec || !m || !isNumber(v)) {
+              const [, side, size] = p.spec.match(/^([<>])?(\d*)$/) ?? [],
+                said = text(v, p.quote)
+              return (side ?? (isNumber(v) ? '>' : '<')) === '>'
+                ? said.padStart(+size)
+                : said.padEnd(+size)
+            }
             const n = plain(v) * (m[3] === '%' ? 100 : 1),
               s = m[2] ? n.toFixed(+m[2]) : text(v)
             return (m[1] ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s) + (m[3] === '%' ? '%' : '')

@@ -2,7 +2,7 @@
 export type Expr =
   | { e: 'num'; v: number; float: boolean }
   | { e: 'str'; v: string }
-  | { e: 'fstr'; parts: (string | { x: Expr; spec: string })[] }
+  | { e: 'fstr'; parts: (string | { x: Expr; spec: string; quote: boolean })[] }
   | { e: 'const'; v: boolean | null }
   | { e: 'name'; id: string }
   | { e: 'list' | 'tuple' | 'set'; items: Expr[] }
@@ -332,13 +332,13 @@ export function parse(code: string): Stmt[] {
     return { e: 'name', id: word() }
   }
   function pieces(v: string, line: number): Expr {
-    const parts: (string | { x: Expr; spec: string })[] = []
+    const parts: (string | { x: Expr; spec: string; quote: boolean })[] = []
     v.split(/(\{[^{}]*\})/).forEach((p) => {
       if (p[0] !== '{') return p && parts.push(p)
-      const m = p.slice(1, -1).match(/^(.*?)(?::([^:\]]*))?$/)!
+      const m = p.slice(1, -1).match(/^(.*?)(?:!([rs]))?(?::([^:\]]*))?$/)!
       const s = parse(m[1].trim())[0]
       if (s?.s !== 'expr') throw new Fault('SyntaxError', 'can’t read ' + p, line)
-      parts.push({ x: s.x, spec: m[2] ?? '' })
+      parts.push({ x: s.x, spec: m[3] ?? '', quote: m[2] === 'r' })
     })
     return { e: 'fstr', parts }
   }

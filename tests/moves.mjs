@@ -64,6 +64,74 @@ export const moves = {
   '171 Near the limit, it gets ugly': 'Requests per second=9',
   '173 Spread by chance or by plan': 'A random time up to that',
   '174 The curve that falls off': 'Room in the line=3',
+  '185 Watch it find a pair':
+    'Edit the code > Python code~[3, 8, 3]~[3, 8] > Python code~if target~seen.add(n)\n    if target > Run this version > Step=999',
+  '186 Three ways to begin':
+    'Edit the code > Python code~best = 0~best = temps[0] > Run this version > Step=999',
+  '188 From steps to seconds': 'Bars=48',
+  '190 What the memory costs': 'Buckets=15',
+  '191 Read the evidence':
+    'Edit the code > Python code~[2, -1, 3]~[-3, -5] > Run this version > Step=999',
+  '193 One vote at a time':
+    'Edit the code > Python code~"olives"]~"olives", "cheese", "cheese"] > Run this version > Step=999',
+  '197 Ask, then write it down':
+    'Edit the code > Python code~    seen[total] = seen.get(total, 0) + 1\n    count += seen.get(total - target, 0)~    count += seen.get(total - target, 0)\n    seen[total] = seen.get(total, 0) + 1 > Run this version > Step=999',
+  '200 A loop inside a loop':
+    'Edit the code > Python code~    if x - 1 in ids:\n        continue\n~ > Run this version > Step=999',
+  '201 Watch the fingers':
+    'Edit the code > Python code~target = 16~target = 22 > Run this version > Step=999',
+  '203 Two of each, please':
+    'Edit the code > Python code~keep = 1~keep = 2 > Run this version > Step=999',
+  '206 With and without':
+    'Edit the code > Python code~left = last[c] + 1~left = max(left, last[c] + 1) > Run this version > Step=999',
+  '209 Follow the range':
+    'Edit the code > Python code~target = 42~target = 99 > Run this version > Step=999',
+  '215 Find it in ten seconds':
+    'Edit the code > Python code~(left + right)~(left + right + 1) > Run this version > Step=999',
+  '217 Three ways to be wrong':
+    'Edit the code > Python code~text = "{[]}"~text = "{[]" > Run this version > Step=999',
+  '219 A very hot day':
+    'Edit the code > Python code~[6, 4, 3, 5, 7]~[7, 6, 5, 4, 3, 2, 1, 9] > Run this version > Step=999',
+  '222 Two lists at any time':
+    'Edit the code > Python code~    rest = head.next\n    head.next = done~    head.next = done\n    rest = head.next > Run this version > Step=999',
+  '225 Low and wide':
+    'Number=30 > Insert > Number=70 > Insert > Number=20 > Insert > Number=40 > Insert > Number=60 > Insert > Number=80 > Insert',
+  '227 Looking something up': 'Number=65 > Find',
+  '227 When the tree tips over': 'Number=40 > Insert > Number=50 > Insert > Number=60 > Insert',
+  '233 A newcomer climbs up': 'Number=1 > Insert',
+  '236 Zip them together':
+    'Edit the code > Python code~a = [2, 7]~a = [1, 2] > Run this version > Step=999',
+  '237 Which end wins?':
+    'Edit the code > Python code~last[1] = end~last[1] = max(last[1], end) > Run this version > Step=999',
+  '238 If you get it wrong':
+    'Edit the code > Python code~key=lambda m: (m[0], -m[1])~ > Run this version > Step=999',
+  '239 Three rules that sound good':
+    'Edit the code > Python code~lambda s: s[0]~lambda s: s[1] > Run this version > Step=999',
+  '240 A strong stone too far away':
+    'Edit the code > Python code~[2, 1, 0~[3, 1, 0 > Run this version > Step=999',
+  '241 Like a ripple':
+    'Row 4, column 8 > Row 5, column 8 > Row 6, column 8 > Row 7, column 8 > Row 8, column 8 > Row 3, column 8 > Row 9, column 8 > Search',
+  '242 Same map, different order': 'Breadth first > Search',
+  '244 Corners count, or do they?':
+    'Edit the code > Python code~(-1, 0)]~(-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)] > Run this version > Step=999',
+  '247 The assumption underneath': 'Dijkstra > Search',
+  '249 One item at a time':
+    'Edit the code > Python code~"boots"]~"boots", "hat", "book", "torch"] > Run this version > Step=999',
+  '251 With and without the copy':
+    'Edit the code > Python code~found.append(path)~found.append(path[:]) > Run this version > Step=999',
+  '256 Row by row':
+    'Row 1, column 1 > Row 2, column 3 > Row 3, column 5 > Row 4, column 2 > Row 5, column 4',
+  '257 Write it down': 'Remember answers',
+  '258 Every other day?':
+    'Edit the code > Python code~[3, 7, 4, 6]~[9, 1, 1, 9] > Run this version > Step=999',
+  '259 Coins of 1, 5 and 6':
+    'Edit the code > Python code~[1, 5, 6]~[1, 6] > Run this version > Step=999',
+  '260 One row is enough': 'Edit the code > Python code~3, 4~5, 5 > Run this version > Step=999',
+  '263 From which end?':
+    'Edit the code > Python code~range(weight, 5)~range(4, weight - 1, -1) > Run this version > Step=999',
+  '269 No way through':
+    'Row 1, column 9 > Row 2, column 9 > Row 10, column 9 > Row 11, column 9 > Search',
+  '271 The trouble with zero': 'Edit the code > Python code~"121"~"100" > Run this version > Step=999',
   '275 Where counting breaks': 'Words it looks back=4 > Keep writing',
   '278 An early slip travels': 'Next word*12',
   '279 A quick way to tell them apart': 'Detective > Keep writing',
