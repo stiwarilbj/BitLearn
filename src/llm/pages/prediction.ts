@@ -65,10 +65,7 @@ Always taking the top token gives you the same answer every time. Rolling a weig
         `A language model maps text to a [[distribution]]: one chance for every token it could write next. Change the text and the distribution changes, even though the model itself has not moved at all.
 
 It also tells you something about trust. A high chance means "this continuation is common after text like that". It does not mean "this is true". The two often agree, and the gap between them is where confident mistakes come from.`,
-        compare(
-          'A high chance=“This continuation is **common** after text like that.”',
-          'What it doesn’t say=“This is **true**.”',
-        ),
+        machine('The sky is', 'Model', 'blue: 62%|clear: 21%|falling: 1%'),
       ),
     ],
     [

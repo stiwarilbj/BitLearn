@@ -92,7 +92,7 @@ So when it slips, it's in unfamiliar territory. Some of that heals by itself, be
         `A wrong guess in training isn't a failure. It's the whole point. If the model guessed everything right, there would be nothing to correct and nothing to learn.
 
 What's needed now is a way to say *how* wrong. *Dog* instead of *cat* is a better miss than *seventeen*. The next lesson puts a number on that.`,
-        ruler('cat:0|dog:2|seventeen:9'),
+        ruler('0:cat|2:dog|9:seventeen'),
       ),
     ],
     [
