@@ -76,6 +76,7 @@ export const printed = (list: Event[]) =>
         : e.table
           ? [
               e.table.columns.join(' | '),
+              ...(e.table.rows.length ? [] : ['no rows']),
               ...e.table.rows.map((r) => r.map((x) => x ?? 'NULL').join(' | ')),
             ]
           : e.error

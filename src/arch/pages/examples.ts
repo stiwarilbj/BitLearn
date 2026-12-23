@@ -75,11 +75,15 @@ int main() {
   }
 </style>
 
-<div class="box"></div>
-<p>red ff, green 88, blue 00</p>`,
+<div class="box" id="box"></div>
+
+<script>
+  const color = getComputedStyle(box).backgroundColor
+  console.log('red, green, blue:', color)
+</script>`,
         'Swap red and blue: `#0088ff`. Then mix a color of your own.',
         '#ff8800; /* try #0088ff */ ~> #0088ff;',
-        '#0088ff',
+        'rgb(0, 136, 255)',
       ),
     ),
   ],
