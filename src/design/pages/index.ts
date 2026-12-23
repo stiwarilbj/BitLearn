@@ -28,7 +28,7 @@ function explain([title, prompt, how, points, challenge, m, basis, trade, follow
   const effect = {
     miss: 'Subtract the share that skips this stage before sizing the remaining work.',
     times: 'Hold the cost of one unit fixed and see how the total scales.',
-    per: 'Adding one less than the divisor before integer division rounds the result up. Any remaining work still needs a slot.',
+    per: 'Whole-number division drops the remainder, so the program adds one when anything is left over. That last bit of work still needs a slot.',
     queue: 'Once the queue drains, extra workers cannot remove any more jobs.',
     plus: 'Separate the fixed part of the estimate from the cost of each additional step.',
     power:

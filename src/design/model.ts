@@ -76,7 +76,7 @@ export const experiment = (m: Model, product: string) => {
   return program(
     python(m),
     `Set \`${name}\` to \`${to}\`. How does the estimate for ${product} change?`,
-    `${name} = ${from}  ~> ${name} = ${to}  `,
+    `${name} = ${from} ~> ${name} = ${to}`,
     `/^${compute(m, other(m))} /`,
   )
 }

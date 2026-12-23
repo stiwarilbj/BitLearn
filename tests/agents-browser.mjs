@@ -51,7 +51,11 @@ try {
     )
   const run = async (expected) => {
     await loc('.run-go').click()
-    await loc('.run-screen').filter({ hasText: expected }).waitFor()
+    // Every line of the output is an element of its own.
+    await page.waitForFunction(
+      (text) => document.querySelector('.run-screen')?.innerText.replace(/\n+/g, '\n').includes(text),
+      expected,
+    )
   }
   for (const [i, l] of course.lessons.entries()) {
     try {

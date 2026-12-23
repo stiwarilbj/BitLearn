@@ -6,20 +6,20 @@ Where the project stands and what changed, updated with every change. For the de
 
 ## Courses
 
-| Course | Lessons | Explanation pages | Pages with a simulator | New opening questions |
-| --- | --- | --- | --- | --- |
-| Machine Learning | 88 | **Done**, 411 pages, 70% of screens | 37 | 56 |
-| Distributed Systems | 96 | **Done**, 438 pages, 70% of screens | 22 | 57 |
-| DSA to Pass Interviews | 88 | **Done**, 422 pages, 71% of screens | 39 | 55 |
-| Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 19 | 109 |
-| Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 25 | 86 |
-| Computer Architecture | 160 | **Done**, 673 pages, 68% of screens | 42 | 100 |
-| CS Concepts for Technical Interviews | 112 | **Done**, 463 pages, 67% of screens | 28 | 70 |
-| System Design Interviews | 64 | **Done**, 320 pages, 71% of screens | 8 | 64 |
-| AI Agents and Agentic Systems | 64 | **Done**, 320 pages, 71% of screens | 32 | 64 |
-| Databases & Management | 80 | **Done**, 400 pages, 71% of screens | 10 | 80 |
+| Course | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Machine Learning | 88 | 456 | 41% | 31% | 28% | 51 | 37 |
+| Distributed Systems | 96 | 474 | 41% | 30% | 29% | 42 | 22 |
+| DSA to Pass Interviews | 88 | 464 | 42% | 31% | 28% | 49 | 39 |
+| Large Language Models | 128 | 677 | 43% | 30% | 27% | 57 | 19 |
+| Operating Systems | 144 | 674 | 43% | 28% | 30% | 55 | 25 |
+| Computer Architecture | 160 | 734 | 41% | 28% | 30% | 69 | 42 |
+| CS Concepts for Technical Interviews | 112 | 518 | 42% | 28% | 30% | 66 | 28 |
+| System Design Interviews | 64 | 320 | 43% | 29% | 29% | 64 | 8 |
+| AI Agents and Agentic Systems | 64 | 320 | 43% | 29% | 29% | 32 | 32 |
+| Databases & Management | 80 | 400 | 43% | 29% | 29% | 80 | 10 |
 
-Ten courses now have 1,024 lessons and 4,700 explanation pages. The gallery contains 61 simulators with goals on 262 pages. Each of Parts 8 and 9 has 192 illustrated information screens, 128 mixed screens and 128 hands-on tasks. Part 10 has 240 illustrated information screens, 160 mixed screens and 160 hands-on tasks. Its 80 runnable SQL examples appear on mixed screens.
+All ten courses are complete: 1,024 lessons, 5,037 explanation pages, 565 programs you can change and run, and 61 simulators on 262 pages. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -32,6 +32,7 @@ Newest first.
 
 ### 2026-12-23
 
+- **Code you can run, and a new mix of pages.** Built an editor that really runs Python, JavaScript, SQL, HTML, C and shell, and put 485 short programs into nine courses. Each has a small task and shows the real output or error. Added 750 illustrations, mostly in place of quiz-like cards and switches, so every course now has 40–50% text with graphics, about 30% mixed and 20–30% hands-on pages. [Details](changes/2026-12-23-runnable-code.md)
 - **Databases & Management.** Added 80 lessons, 80 editable SQL examples, ten visual models, ten optional experiments and ten interview cases. [Details](changes/2026-12-23-databases.md)
 - **AI Agents and Agentic Systems and the Part 8 update.** Added 64 lessons, 32 editable Python examples, 32 optional simulator experiments and eight interview cases. Integrated the eight System Design incidents with the shared gallery, kept keyboard controls and tested recovery of an agent challenge on another device. [Details](changes/2026-12-23-agentic-systems.md)
 
