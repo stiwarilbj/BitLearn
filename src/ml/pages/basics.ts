@@ -170,10 +170,11 @@ With a single example, almost any rule fits. The second example is where most of
         `A good way to find a pattern is to try to break it. Think of a rule, then check it against every example you have. One miss, and the rule needs another look.
 
 What’s left after that isn’t *proven*. It has simply survived so far, and that is as much as examples can ever give you.`,
-        guess(
-          'The second ride is 7 km and costs $13. Which rule is still standing?',
-          '$3 per km=That would be $21. It’s out.|A flat $9=The second ride cost more, so no.|*$6 plus $1 per km=Yes. It gives $9 and $13, and it’s the only one of the three that fits both.',
-        ),
+        choose('$3 per km|a flat $9|$6 plus $1 per km', [
+          'Ride one was 3 km for $9, and ride two 7 km for $13. With {}, ride two would cost $21, so this rule is out.',
+          'Ride one was 3 km for $9, and ride two 7 km for $13. With {}, both rides would cost the same. They don’t, so this rule is out.',
+          'Ride one was 3 km for $9, and ride two 7 km for $13. With {}, you get $9 and then $13. Both fit, and this rule stays.',
+        ]),
       ),
     ],
     [
@@ -249,9 +250,10 @@ That’s why your phone can recognize your face in an instant, although training
         `Follow the plant’s rule for a year and you get eleven meters. For ten years, taller than a skyscraper. The arithmetic is fine. The assumption behind it, that things go on as before, is what breaks.
 
 Going beyond the range you’ve seen is called [[extrapolation]]. Going between two points you’ve seen is much safer.`,
-        guess(
-          'You measured the plant on days 1, 2, 3, 5 and 6. Which guess would you trust most?',
-          'Day 60=Ten times further than anything you’ve seen. Plants slow down.|*Day 4=Yes. You have measurements on both sides of it.|Day 0=Close to the data, but still outside of it. Was it a seed then?',
+        dial('Day', '*4|8|30|60', (n) =>
+          n === 4
+            ? 'You measured days 1, 2, 3, 5 and 6. Day {} has a measurement on both sides, so there isn’t much room for surprises.'
+            : `You measured days 1, 2, 3, 5 and 6. Day {} is ${n - 6} days past the last one. ${n > 20 ? 'Plants slow down long before that.' : 'It’s close, but nobody has seen it yet.'}`,
         ),
       ),
       page(
@@ -430,10 +432,11 @@ The groups are a starting point for a conversation. Someone still has to look at
         `Here’s the uncomfortable part. With labels, you can say that a model is right 92% of the time. Without labels, there’s nothing to be right about.
 
 You can check whether the groups are tight, and whether you get the same ones tomorrow. You can’t check whether they’re *true*. Be suspicious of anyone who says they are.`,
-        guess(
-          'Two programs split the same customers into different groups. Which one is correct?',
-          'The one with more groups=More groups isn’t more truth.|The one that ran longer=Time doesn’t settle it either.|*Neither, until you say what the groups are for=Right. A split is useful for something, or it isn’t.',
-        ),
+        choose('sending offers|planning staff|saving postage', [
+          'Two programs split the same customers in different ways. For {}, the split by taste is the useful one.',
+          'Two programs split the same customers in different ways. For {}, the split by shopping hours is the useful one.',
+          'Two programs split the same customers in different ways. For {}, the split by neighborhood is the useful one.',
+        ]),
       ),
     ],
     [

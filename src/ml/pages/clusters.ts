@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   balance,
@@ -242,9 +243,21 @@ A better start helps as well. Pick the first center at random, and then prefer p
         `The cost says how tightly the points sit around their centers. It says nothing about whether the groups *mean* anything. Sprinkle dots at random, ask for four clusters, and you’ll get four neat ones.
 
 The program always finds what you asked for. Whether there was anything to find is your question to answer.`,
-        guess(
-          'You run k-means with k = 4 on completely random dots. What comes out?',
-          'An error message=It has no way of knowing that the dots mean nothing.|One big cluster=You asked for four, so you’ll get four.|*Four tidy clusters=Yes. They look fine on a slide, and they’re meaningless.',
+        python(
+          `import random
+# Sixty dots, placed by pure chance
+dots = sorted(random.random() * 100 for _ in range(60))
+groups_wanted = 3  # try 6
+
+# Cut the random dots into equal pieces.
+size = len(dots) // groups_wanted
+groups = [dots[i:i + size] for i in range(0, 60, size)]
+for group in groups:
+    print("from", round(group[0]), "to", round(group[-1]))
+print("found", len(groups), "tidy groups in random dots")`,
+          'Ask for more: set `groups_wanted` to `6`.',
+          'groups_wanted = 3 ~> groups_wanted = 6',
+          '6 tidy groups',
         ),
       ),
       page(
@@ -306,9 +319,18 @@ The bend between those two parts is the [[elbow]]. Often it’s clear. Sometimes
         `In the end, usefulness decides. If a marketing team can write four different letters, four groups is a good number. Eleven groups, however well they fit, will end up in a drawer.
 
 Smaller numbers also give each group more members, so the averages are steadier and the groups are easier to describe.`,
-        guess(
-          'The elbow is at 5, but nobody can explain the difference between groups 4 and 5. What do you do?',
-          'Keep 5, the plot says so=The plot gives a hint, not an order.|*Use 4=Good choice. If you can’t tell two groups apart, nobody will treat them differently.|Try 12=Then you’ll have more groups that nobody can explain.',
+        python(
+          `groups_found = 11
+letters = 4  # how many different letters you can write, try 11
+hours_per_letter = 6
+
+used = min(groups_found, letters)
+print("work:", letters * hours_per_letter, "hours")
+print("groups that get their own letter:", used)
+print("groups nobody treats differently:", groups_found - used)`,
+          'Write more letters: set `letters` to `11`.',
+          'letters = 4 ~> letters = 11',
+          'differently: 0',
         ),
       ),
     ],

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, curve, fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -8,7 +9,6 @@ import {
   dial,
   fit,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -237,9 +237,22 @@ We say that the training [[diverges|diverge]]. If your loss turns into a huge nu
         `Start with a common value such as 0.01 and look at the loss for a few hundred steps. If it falls smoothly, try one three times larger. When it starts to jump or explode, go back a notch.
 
 That takes ten minutes, and it often helps more than a week of trying out new model designs.`,
-        guess(
-          'Your loss goes 5.0, 4.99, 4.98, 4.97. What would you try?',
-          'More patience=You’d get there next month, perhaps.|*A larger learning rate=Yes. It’s falling smoothly and far too slowly.|A smaller learning rate=Then it would go even more slowly.',
+        python(
+          `rate = 0.001  # try 0.1
+
+weight = 10.0
+losses = []
+for step in range(30):
+    losses.append(weight ** 2)
+    weight -= rate * 2 * weight
+
+print("loss after 30 steps:", round(losses[-1], 2))
+fell = 1 - losses[-1] / losses[0]
+print("too slow" if fell < 0.5 else "good pace")
+chart(losses, "Loss")`,
+          'The loss barely moves. Set `rate` to `0.1`.',
+          'rate = 0.001 ~> rate = 0.1',
+          'good pace',
         ),
       ),
     ],

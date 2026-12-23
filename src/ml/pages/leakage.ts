@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   chips,
@@ -108,9 +109,22 @@ That’s what the validation set is for. Try a few values, and keep the one that
 
 From then on it asks about accidents. *Is the customer number 4,117?* That helps with the training row it came from, and with nothing else.`,
         fit('capacity:6'),
-        guess(
-          'A tree has one leaf for every training row. How will it do on those rows?',
-          '*Perfectly=Yes, 100%. Every row has its own private rule, and that tells you nothing.|About as well as on new rows=New rows never matched a private rule. They’ll do worse.|Badly=It can’t be wrong about rows that it has copied.',
+        python(
+          `rows = [(1, "stay"), (2, "stay"), (3, "leave"), (4, "stay"),
+        (5, "leave"), (6, "leave")]  # customer, what they did
+questions = 0  # try 6
+
+def guess(customer):
+    if customer <= questions:  # a private rule for this one
+        return dict(rows)[customer]
+    return "stay" if customer < 3.5 else "leave"
+
+known = sum(guess(c) == real for c, real in rows)
+print("right on training rows:", known, "of", len(rows))
+print("what it says about customer 7:", guess(7))`,
+          'Give it `6` questions. Which of the two numbers improves?',
+          'questions = 0 ~> questions = 6',
+          '6 of 6',
         ),
       ),
       page(
@@ -336,10 +350,11 @@ The usual cure is to [[standardize]]: subtract the average, then divide by the s
         `It seems like an innocent detail. You compute the average of the whole column and subtract it. But the whole column includes the test rows, so a little bit of the test has now seeped into every training row.
 
 The effect is usually small. In some cases, with few rows or many columns, it’s enough to make nonsense look like a discovery.`,
-        guess(
-          'In real use, one new customer walks in. What average do you subtract from their age?',
-          'Their own=Age minus age is zero, for everybody.|The average including them=Then their value changes your ruler while you measure.|*The one from training=Yes. It’s the only one you have, so practice with that one.',
-        ),
+        choose('their own age|everyone, them included|the training rows', [
+          'One new customer walks in, and you need an average to subtract. Taken from {}, age minus average is zero for everybody.',
+          'One new customer walks in, and you need an average to subtract. Taken from {}, the ruler changes while you measure.',
+          'One new customer walks in, and you need an average to subtract. Taken from {}, it’s the same ruler for every customer, today and tomorrow.',
+        ]),
       ),
     ],
     [

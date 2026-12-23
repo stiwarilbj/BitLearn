@@ -3,14 +3,19 @@ import assert from 'node:assert/strict'
 import { launch } from './solve.mjs'
 import { taught } from './lessons.mjs'
 import { exerciseSim } from './sim-play.mjs'
-import { screens } from '../src/read/screens.ts'
+import { pagesOf, screens } from '../src/read/screens.ts'
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173/'
 const [from = 1, to = 9999] = process.argv.slice(2).map(Number)
 const list = Object.entries(taught)
   .filter(([id]) => +id >= from && +id <= to)
   .flatMap(([id, t]) =>
-    screens(t).map((s, page) => ({ id, page, a: s.page?.act, title: s.page?.title })),
+    (t.tries ? pagesOf(t).map((page) => ({ page })) : screens(t)).map((s, page) => ({
+      id,
+      page,
+      a: s.page?.act,
+      title: s.page?.title,
+    })),
   )
   .filter((s) => s.a?.touch === 'sim')
 const browser = await launch()
@@ -30,7 +35,7 @@ async function one({ id, page, a, title }) {
   )
   await p.goto(base + '#lesson/' + id)
   await p.getByRole('heading', { name: title, exact: true }).waitFor()
-  await exerciseSim(p,id,title,a)
+  await exerciseSim(p, id, title, a)
   assert.equal(errors.length, 0, errors[0])
   await context.close()
 }

@@ -56,6 +56,8 @@ export type Touch =
   | { touch: 'cards'; cards: string[][] }
   | { touch: 'race'; lanes: string[][]; unit: string; say: string }
   | Sim
+  // The model that belongs to the lesson itself, with something to aim for
+  | { touch: 'lab'; goal: string; done: string }
   // A program to run and change
   | Run
 // Illustrations between two paragraphs. Everything is visible at once, so there's nothing to tap.
@@ -98,8 +100,12 @@ export type Page = {
   still?: Still
   // How many paragraphs come before the interactive part or the second picture
   at?: number
+  // A page where the reader does most of the work
+  hands?: boolean
 }
 export type Taught = {
+  // The two hands-on pages: one after `before`, one after `between`
+  tries?: [Page, Page]
   before: Page[]
   between: Page[]
   after: Page[]
@@ -339,6 +345,20 @@ export const board = (b: Board, lit: number[] = [], order = false): Show => ({ b
 export const own: Show = { own: true }
 export const table = (s: string): Show => ({ table: s })
 export const fit = (s: string): Show => ({ fit: s })
+
+// A page where the reader does the work: a sentence or two, and then something to run or operate.
+export const hands = (...args: Parameters<typeof page>): Page => ({ ...page(...args), hands: true })
+// The lesson's own model with something to aim for. `done` says what the reader sees at that point.
+export const lab = (goal: string, done = ''): Touch => ({
+  touch: 'lab',
+  goal: curly(goal),
+  done: curly(done),
+})
+export function withHands(taught: Record<number, Taught>, ...sets: Record<number, [Page, Page]>[]) {
+  const out = { ...taught }
+  for (const [id, tries] of sets.flatMap((s) => Object.entries(s))) out[+id] = { ...out[+id], tries }
+  return out
+}
 
 // "Label=text|Label=text"
 const facts = (s: string) =>

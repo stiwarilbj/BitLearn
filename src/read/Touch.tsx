@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, Check, Flag, Minus, Plus, RotateCcw, RotateCw } from 'lucide-react'
 import type { Setting, Touch } from './model'
+import { LabPart } from './Lab'
 import { Runner } from '../run/Runner'
 import { SimView } from '../sims/Sim'
 import { Picture } from './Picture'
@@ -248,6 +249,7 @@ export function TouchPart({ a }: { a: Touch }) {
       {a.touch === 'cards' && <Cards a={a} />}
       {a.touch === 'race' && <Race a={a} />}
       {a.touch === 'sim' && <SimView a={a} />}
+      {a.touch === 'lab' && <LabPart a={a} />}
       {a.touch === 'run' && <Runner r={a} />}
     </section>
   )

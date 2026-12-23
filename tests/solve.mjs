@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { exerciseSim } from './sim-play.mjs'
 import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import { digits, solution, startRank } from '../src/play/model.ts'
 import { openers } from '../src/play/openers.ts'
 
@@ -90,6 +91,15 @@ const touch = async (page) => {
       () => true,
       () => false,
     )
+  const show = page.locator('.rd-touch .lab').getByRole('button', { name: 'Show me' })
+  if (await show.count()) {
+    await show.evaluate((e) => e.click())
+    return page
+      .locator('.lab .sim-goal.done')
+      .waitFor()
+      .then(() => page.locator('.rd-touch').textContent())
+      .then((text) => !/undefined|NaN/.test(text))
+  }
   return page.locator('.rd-touch').evaluate(async (box) => {
     const all = [...box.querySelectorAll('button:enabled')]
     const last = all.at(-1)
@@ -124,6 +134,10 @@ export async function read(page, list) {
     else if (p.act) assert(await touch(page), p.title + ' does not react')
     await page.locator('.checkbar .pill:enabled').evaluate((e) => e.click())
   }
+}
+// Go through a whole lesson, using everything there is to use.
+export async function walk(page, l, from = 0) {
+  await read(page, pagesOf(taught[l.id]).slice(from))
 }
 // Read up to the first question of a lesson and answer it, leaving "Check answer" to the caller.
 export async function answerFirst(page, l) {

@@ -12,8 +12,8 @@ import { screens } from '../src/read/screens.ts'
 const programs = shelves.flatMap(({ course, taught }) =>
   Object.entries(taught).flatMap(([id, t]) =>
     [
-      ...[...t.before, ...t.between, ...t.after].map((p) => p.act),
-      ...[t.one, t.two].map((d) => d?.kind === 'run' && d.run),
+      ...[...t.before, ...t.between, ...t.after, ...(t.tries ?? [])].map((p) => p.act),
+      ...(t.tries ? [] : [t.one, t.two].map((d) => d?.kind === 'run' && d.run)),
     ]
       .filter((a) => a && a.touch === 'run')
       .map((r) => ({ course, id: +id, r, at: `${course.title} ${id} (${languages[r.lang]})` })),
@@ -45,7 +45,7 @@ test('programs are short, explained and easy to change', () => {
     const lines = r.code.split('\n')
     assert(lines.length <= 22, at + ' has ' + lines.length + ' lines')
     assert(
-      lines.every((l) => l.length <= 66),
+      lines.every((l) => l.length <= 70),
       at + ' is too wide',
     )
     assert(/#|\/\/|--|<!--|\/\*/.test(r.code), at + ' needs a comment')

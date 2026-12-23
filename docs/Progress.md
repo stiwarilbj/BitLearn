@@ -8,7 +8,7 @@ Where the project stands and what changed, updated with every change. For the de
 
 | Course | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Machine Learning | 88 | 456 | 41% | 31% | 28% | 51 | 37 |
+| Machine Learning | 88 | 632 | 41% | 31% | 28% | 209 | 75 |
 | Distributed Systems | 96 | 474 | 41% | 30% | 29% | 42 | 22 |
 | DSA to Pass Interviews | 88 | 464 | 42% | 31% | 28% | 49 | 39 |
 | Large Language Models | 128 | 677 | 43% | 30% | 27% | 57 | 19 |
@@ -19,7 +19,7 @@ Where the project stands and what changed, updated with every change. For the de
 | AI Agents and Agentic Systems | 64 | 320 | 43% | 29% | 29% | 32 | 32 |
 | Databases & Management | 80 | 400 | 43% | 29% | 29% | 80 | 10 |
 
-All ten courses are complete: 1,024 lessons, 5,037 explanation pages, 565 programs you can change and run, and 61 simulators on 262 pages. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All ten courses are complete: 1,024 lessons, 5,213 pages, 723 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -32,6 +32,7 @@ Newest first.
 
 ### 2026-12-23
 
+- **No more quizzes.** Every question, answer check and guess gives way to a program you can change and run, or to a model you can use. This goes live course by course. [Details](changes/2026-12-23-no-quizzes.md)
 - **Code you can run, and a new mix of pages.** Built an editor that really runs Python, JavaScript, SQL, HTML, C and shell, and put 485 short programs into nine courses. Each has a small task and shows the real output or error. Added 750 illustrations, mostly in place of quiz-like cards and switches, so every course now has 40–50% text with graphics, about 30% mixed and 20–30% hands-on pages. [Details](changes/2026-12-23-runnable-code.md)
 - **Databases & Management.** Added 80 lessons, 80 editable SQL examples, ten visual models, ten optional experiments and ten interview cases. [Details](changes/2026-12-23-databases.md)
 - **AI Agents and Agentic Systems and the Part 8 update.** Added 64 lessons, 32 editable Python examples, 32 optional simulator experiments and eight interview cases. Integrated the eight System Design incidents with the shared gallery, kept keyboard controls and tested recovery of an agent challenge on another device. [Details](changes/2026-12-23-agentic-systems.md)

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt, probs } from '../../llm/model.ts'
 import {
   balance,
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   lengths,
   lesson,
   lines,
@@ -69,9 +69,18 @@ It’s cheap, and you can do it every hour. It’s an early warning, though, and
         `Collect examples from the new situation, label them, and train again with those included. That’s the straightforward answer, and usually the right one.
 
 Until then, be honest about where the model works. *Not tested in snow* is a perfectly good sentence, and it’s better than finding out at an intersection.`,
-        guess(
-          'In November your model gets worse. Which step comes first?',
-          'Train a bigger model=On the same sunny photos? It’ll be just as lost.|*Split the errors by weather=Yes. Now you know whether snow is the problem or whether something else broke.|Turn it off=Maybe, if it’s dangerous. First find out what’s wrong.',
+        python(
+          `snow_photos = 0  # labeled and added to training, try 400
+
+# A simple stand-in: the more examples, the smaller the error.
+error = 40 / (1 + snow_photos / 60)
+
+print("error in snow:", round(error), "%")
+curve = [40 / (1 + n / 60) for n in range(0, 401, 20)]
+chart(curve, "Error in snow, from 0 to 400 new photos")`,
+          'Label a few snow photos: set `snow_photos` to `400`.',
+          'snow_photos = 0 ~> snow_photos = 400',
+          'error in snow: 5',
         ),
       ),
     ],
@@ -319,9 +328,20 @@ Read it from the side of the people. If your team can look at 200 cases a day, t
         `All of this rests on the model being unsure when it’s wrong. If it’s *confidently* wrong, those cases go straight through.
 
 That happens most with things it has never seen. A model trained on cats and dogs can be 98% sure that a toaster is a dog. So also check whether a case looks like anything from training.`,
-        guess(
-          'Your model passes on 10% of the cases, but the mistakes hardly drop. What does that tell you?',
-          'Pass on more=Maybe. But you’d be passing on random ones.|*Its confidence doesn’t match its mistakes=Yes. It’s sure where it shouldn’t be. Fix the calibration first.|People make mistakes too=They do. But the mistakes you count here are the model’s own.',
+        python(
+          `import math
+# points for cat and dog
+points = {"clear dog": (1, 6), "blurry dog": (2, 2.5),
+          "toaster": (0.5, 4.5)}
+photo = "blurry dog"  # try "toaster"
+
+cat, dog = points[photo]
+sure = math.exp(dog) / (math.exp(cat) + math.exp(dog))
+print(photo, "-> dog,", round(100 * sure), "% sure")
+print("answered" if sure > 0.9 else "passed on to a person")`,
+          'Show it something odd: set `photo` to `"toaster"`.',
+          'photo = "blurry dog" ~> photo = "toaster"',
+          'answered',
         ),
       ),
     ],
@@ -378,9 +398,18 @@ If you count open cases as successes, the newest model always looks best. It has
 
 It means that your freshest honest score is always a bit old. That’s uncomfortable, and there’s no way around it.`,
         strip('Jan|Feb|Mar|Apr|May|Jun', [4, 5], 'done|done|done|done|open|open'),
-        guess(
-          'It’s June, and labels take 60 days. You want to compare the new model from May with the old one. What do you do?',
-          'Compare what’s there=Then the new model gets credit for cases that haven’t been decided.|*Wait until its first weeks are complete=Yes. Meanwhile, watch the signals that don’t need labels.|Trust the test score=It’s a good start, but the live system may be different.',
+        python(
+          `# loans that failed: known so far, and in the end (percent)
+old_model = {"so far": 14, "in the end": 14}
+new_model = {"so far": 3, "in the end": 12}  # started last week
+wait_for_all = False  # try True
+
+when = "in the end" if wait_for_all else "so far"
+print("old model:", old_model[when], "% failed")
+print("new model:", new_model[when], "% failed")`,
+          'Wait for all answers: set `wait_for_all` to `True`.',
+          'wait_for_all = False ~> wait_for_all = True',
+          'new model: 12',
         ),
       ),
       page(
@@ -511,9 +540,21 @@ Look first. Are the inputs different? Did the meaning change? Is the pipeline br
 
 Those questions belong to people. Your part is to lay out the trade so clearly that they can decide it with open eyes.`,
         balance('More cases found', 'More false alarms', 0),
-        guess(
-          'Someone asks, “Is the model fair?” What’s the most useful first reply?',
-          '“Yes, the accuracy is 94%.”=That’s an average. It can hide exactly what they’re asking about.|*“Here’s how it does for each group.”=Yes. Now there’s something to talk about.|“It’s only math.”=The math was fed with choices that people made.',
+        python(
+          `results = {"group A": (940, 1000), "group B": (186, 200),
+           "group C": (71, 100)}  # right, people
+show = "average"  # try "each group"
+
+if show == "average":
+    right = sum(r for r, people in results.values())
+    everyone = sum(people for r, people in results.values())
+    print("accuracy:", round(100 * right / everyone), "%")
+else:
+    for name, (right, people) in results.items():
+        print(name, round(100 * right / people), "%")`,
+          'Answer honestly: set `show` to `"each group"`.',
+          'show = "average" ~> show = "each group"',
+          'group C 71',
         ),
       ),
     ],

@@ -13,6 +13,7 @@ import {
   type Lang,
   type Run,
   type Table,
+  type Cells,
 } from './model'
 import { start, webpage } from './engine'
 import { pieces } from './highlight'
@@ -230,6 +231,68 @@ function Plot({ c, old }: { c: Chart; old?: Chart }) {
   )
 }
 
+// A picture made of cells. Numbers are shaded from low to high. Each word has its own color, a "#"
+// is a wall, and a dot or a space stays empty.
+function Board({ g }: { g: Cells }) {
+  const all = g.rows.flat(),
+    numbers = all.filter((v) => typeof v === 'number'),
+    names = [...new Set(all.map(String))].filter((s) => !/^[.# ]?$/.test(s) && !/^\d+$/.test(s))
+  const low = Math.min(0, ...numbers),
+    high = Math.max(...numbers, low + 1e-9),
+    wide = Math.max(...g.rows.map((r) => r.length)),
+    long = Math.max(...all.map((v) => tidyCell(v).length))
+  return (
+    <figure className="run-chart">
+      {g.title && <figcaption>{g.title}</figcaption>}
+      <div
+        className="run-cells"
+        role="img"
+        aria-label={(g.title || 'Grid') + ', ' + g.rows.length + ' rows of ' + wide}
+        style={
+          { '--wide': wide, '--cell': (long > 4 ? 4.6 : long > 2 ? 3 : 2.1) + 'em' } as CSSProperties
+        }
+      >
+        {g.rows.map((r, y) =>
+          Array.from({ length: wide }, (_, x) => {
+            const v = r[x] ?? ''
+            const number = typeof v === 'number'
+            const share = number ? (v - low) / (high - low) : 0
+            const kind = v === '#' ? 'wall' : /^[. ]?$/.test(String(v)) ? 'none' : ''
+            return (
+              <span
+                key={y + '.' + x}
+                className={kind || (number ? (share > 0.55 ? 'deep' : 'shade') : 'word')}
+                style={
+                  number
+                    ? {
+                        background: `color-mix(in srgb, ${colors[0]} ${Math.round(share * 100)}%, var(--bg))`,
+                      }
+                    : kind
+                      ? undefined
+                      : {
+                          background: `color-mix(in srgb, ${named[v] ?? colors[names.indexOf(String(v)) % colors.length] ?? colors[3]} ${named[v] ? 75 : 38}%, var(--bg))`,
+                        }
+                }
+                children={kind || wide > 16 || named[v] ? '' : tidyCell(v)}
+              />
+            )
+          }),
+        )}
+      </div>
+    </figure>
+  )
+}
+// Words that are colors look like that color and need no text.
+const named: Record<string, string> = {
+  red: '#e5484d',
+  blue: '#3e7bfa',
+  green: '#2f9e5b',
+  yellow: '#f2c230',
+  orange: '#f08c3a',
+  gray: '#8b8f98',
+}
+const tidyCell = (v: string | number) => (typeof v === 'number' ? tidy(v) : v)
+
 // What runs before the visible code: more code, tables or files.
 function Ahead({ r }: { r: Run }) {
   if (!r.before || r.lang === 'html') return null
@@ -363,6 +426,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <Grid key={i} t={e.table} />
     ) : e.chart ? (
       <Plot key={i} c={e.chart} old={old[charts++]?.chart} />
+    ) : e.grid ? (
+      <Board key={i} g={e.grid} />
     ) : e.out !== undefined ? (
       <span
         key={i}

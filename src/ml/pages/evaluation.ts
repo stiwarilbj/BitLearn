@@ -1,8 +1,8 @@
+import { python } from '../../run/model.ts'
 import { bars, heat } from '../../llm/model.ts'
 import {
   dial,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -61,9 +61,19 @@ Swap it, and all the names change places. So always say it out loud: *positive m
         `*Our model makes 41 mistakes per 1,000 bags.* Is that good? You can’t tell. Forty belts and one knife is a different airport from one belt and forty knives.
 
 When someone gives you a single number, ask for the four behind it. If they don’t have them, they haven’t looked.`,
-        guess(
-          'Two detectors make 41 mistakes each. A: 40 belts, 1 knife. B: 1 belt, 40 knives. Which one do you want?',
-          '*A=Yes. It’s annoying forty times and dangerous once.|B=It’s wonderfully quiet, and it lets forty knives through.|Same thing, 41 each=Only if a belt is as bad as a knife.',
+        python(
+          `# belts stopped by mistake, knives missed
+detectors = {"A": (40, 1), "B": (1, 40)}
+belt_costs = 1
+knife_costs = 1000  # try 1
+
+for name, (belts, knives) in detectors.items():
+    print(name, "makes", belts + knives, "mistakes")
+    bill = belts * belt_costs + knives * knife_costs
+    print(name, "costs", bill)`,
+          'Make a missed knife cost `1`, like a belt. Which one wins?',
+          'knife_costs = 1000 ~> knife_costs = 1',
+          'A costs 41',
         ),
       ),
     ],
@@ -456,9 +466,19 @@ There’s a simple repair. On held-out data, learn one number to divide all the 
         `A model that says *30% rain* every single day, in a place where it rains 30% of the time, is perfectly calibrated. And it’s useless, because it never tells you anything about *today*.
 
 You want both. Forecasts that differ from day to day, and percentages that hold up.`,
-        guess(
-          'Model A always says 30% and it rains 30% of the time. Model B says 5% or 90% and is right about both. Which is calibrated?',
-          'Only A=B is as well. When it says 90%, it rains 90% of the time.|Only B=A’s number is honest too. It just never changes.|*Both, and B is far more useful=Right. Honest percentages are a start. They should also say something.',
+        python(
+          `rain = [0, 0, 1, 0, 0, 0, 1, 0, 1, 0]
+forecasts = {"A": [30] * 10,
+             "B": [5, 5, 90, 5, 90, 5, 90, 5, 90, 5]}
+model = "A"  # try "B"
+
+# Take an umbrella from 30% up.
+taken = [chance >= 30 for chance in forecasts[model]]
+wasted = sum(t and not r for t, r in zip(taken, rain))
+print("umbrellas carried for nothing:", wasted)`,
+          'Use the other forecast: set `model` to `"B"`.',
+          'model = "A" ~> model = "B"',
+          'umbrellas carried for nothing: 1',
         ),
       ),
     ],
@@ -523,9 +543,20 @@ If two models are three points apart and the wobble is eight, you don’t know w
         `Once people are rewarded for a number, they get very good at the number. A support team measured by *tickets closed* will close tickets. Whether the problems are solved is another matter.
 
 Models are even more literal. They’ll find any shortcut that raises the score. So look at real examples from time to time, with your own eyes.`,
-        guess(
-          'Your model’s recall went from 80% to 95% overnight. What’s your first thought?',
-          'Celebrate=Maybe later.|*Check whether something else changed=Yes. A new threshold, a leak, or an easier test set are all more likely than a miracle.|Raise the goal to 99%=First find out what happened.',
+        python(
+          `closed = {"May": 60, "June": 95}  # a bonus was added in June
+reopened = {"May": 8, "June": 61}
+count_reopened = False  # try True
+
+for month in closed:
+    print(month, "tickets closed:", closed[month])
+    if count_reopened:
+        # A ticket that comes back wasn't solved.
+        print("really solved:", closed[month] - reopened[month])
+chart(closed, "Tickets closed")`,
+          'Look closer: set `count_reopened` to `True`.',
+          'count_reopened = False ~> count_reopened = True',
+          'really solved: 34',
         ),
       ),
     ],

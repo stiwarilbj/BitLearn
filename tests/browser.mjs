@@ -1,4 +1,6 @@
-import { answerFirst, launch, pages, reach, read } from './solve.mjs'
+import { launch, reach, read, walk } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import { samples } from '../src/run/samples.ts'
 import { lessons } from '../src/course.ts'
 import assert from 'node:assert/strict'
@@ -23,12 +25,6 @@ try {
     if (process.env.BITLEARN_SCREENSHOTS)
       await page.screenshot({ path: process.env.BITLEARN_SCREENSHOTS + '/' + name + '.png' })
   }
-  const tap = async (loc) => loc.evaluate((e) => e.click())
-  const submit = () => tap(find('.checkbar .pill:enabled'))
-  const check = async () => {
-    await submit()
-    await find('.feedback.good').waitFor()
-  }
   await page.goto(url)
   await button('Start course').waitFor()
   assert.equal(await page.title(), 'Machine Learning · BitLearn')
@@ -36,73 +32,46 @@ try {
   await page.waitForFunction(() => !!navigator.serviceWorker?.controller, null, { timeout: 25000 })
   await button('Start course').click()
   await button('Bookmark lesson').click()
-  await read(page, pages(lessons[0], 'before'))
-  await button('Height').click()
-  await button('Check answer').click()
-  await page.getByText('Try again').waitFor()
-  await button('Show why').click()
-  await page.getByText('How it works').waitFor()
-  await button('Width').click()
-  await check()
-  await page.waitForFunction(
-    () =>
-      document.querySelector('.feedback').getBoundingClientRect().bottom <=
-      document.querySelector('.checkbar').getBoundingClientRect().top,
-  )
-  await shot('feedback')
+  const first = pagesOf(taught[1])
+  const hands = first.findIndex((p) => p.hands)
+  await read(page, first.slice(0, hands))
+  // Edit the program by hand and run it.
+  const code = page.locator('.run textarea')
+  await code.fill((await code.inputValue()).replace('new_leaf = 2.5', 'new_leaf = 9'))
+  await button('Run').click()
+  await page.locator('.run-out').filter({ hasText: 'this leaf is an oak' }).waitFor()
+  await page.locator('.run[data-won]').waitFor()
+  await shot('program')
   await button('Continue').click()
-  await read(page, pages(lessons[0], 'between'))
+  const lab = first.findLastIndex((p) => p.hands)
+  await read(page, first.slice(hands + 1, lab))
   const plot = await find('.draggable').boundingBox()
   await page.mouse.move(plot.x + plot.width * 0.24, plot.y + plot.height / 2)
   await page.mouse.down()
   await page.mouse.move(plot.x + plot.width * 0.355, plot.y + plot.height / 2, { steps: 6 })
   await page.mouse.up()
   assert.equal(await page.getByRole('slider').inputValue(), '3')
-  await button('Hint').click()
-  await page.getByText(/dashed rings/).waitFor()
+  assert.equal(await find('.sim-goal.done').count(), 0)
   await button('Exit lesson').click()
   await page.reload()
   await button('Continue course').click()
-  assert.equal(await page.getByRole('slider').inputValue(), '3')
+  await page.getByRole('heading', { name: first[lab].title, exact: true }).waitFor()
   await context.setOffline(true)
   await page.reload()
   await page.getByRole('slider').fill('5')
-  await check()
-  await submit()
-  await read(page, pages(lessons[0], 'after'))
-  console.log('PASS navigation, retry, explanation, bookmark, partial resume, offline reload')
-  let charts = 0
+  await find('.sim-goal.done').waitFor()
+  await button('Previous page').click()
+  await button('Continue').click()
+  await button('Show me').click()
+  await find('.sim-goal.done').waitFor()
+  await shot('lab')
+  await button('Continue').click()
+  await read(page, first.slice(lab + 1))
+  console.log('PASS navigation, editing a program, a lab, bookmark, partial resume, offline reload')
   for (const l of lessons.slice(1)) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await answerFirst(page, l)
-      if ([2, 4, 7, 10, 31, 50, 70, 88].includes(l.id)) await shot('example' + l.id)
-      if (await find('.swap').count()) {
-        if (!charts) {
-          await button('Show table').click()
-          await find('table').waitFor()
-          await button('Show chart').click()
-        }
-        charts++
-      }
-      await check()
-      await submit()
-      await read(page, pages(l, 'between'))
-      await page.getByText(l.task[0], { exact: true }).waitFor()
-      if (l.task[1].includes('|')) {
-        if (l.id === 2) {
-          await page.getByText('Review the example').click()
-          await find('details table').waitFor()
-          await page.getByText('Review the example').click()
-        }
-        for (const i of l.task[2]) await tap(find('.multi button').nth(Number(i)))
-      } else {
-        await page.getByRole('slider').fill(l.task[2])
-        if (l.id === 31 || l.id === 43) await shot('slider' + l.id)
-      }
-      await check()
-      await submit()
-      await read(page, pages(l, 'after'))
+      await walk(page, l)
       if (l.id % 8 === 0) console.log('PASS unit', l.id / 8)
     } catch (e) {
       console.log('failed lesson', l.id, page.url(), (await find('body').innerText()).slice(-450))
@@ -110,9 +79,12 @@ try {
     }
   }
   await button('Review course').waitFor()
-  console.log('charts:', charts)
   await go('practice')
   await page.getByText(/88 of 88/).waitFor()
+  // Practice opens only the pages where the reader does the work.
+  await page.goto(url + '#lesson/5/practice')
+  for (const p of taught[5].tries) await read(page, [p])
+  await page.waitForURL(url + '#practice')
   await button('Bookmarks').click()
   assert.equal(await find('.row').count(), 1)
   await button('Completed').click()

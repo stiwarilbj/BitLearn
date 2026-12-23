@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   branch,
@@ -68,9 +69,18 @@ After a few cuts, the map is a patchwork of boxes, and each box has one answer. 
         `You can print a tree and hang it on a wall. When someone asks why their loan was turned down, there’s a real answer: *your income is below 30,000, and you moved twice this year.*
 
 That only works while the tree is small. One with four hundred leaves is technically readable, in the way a phone book is.`,
-        guess(
-          'Does a tree need the columns to be on the same scale?',
-          'Yes, like distance methods=A tree never compares two columns with each other.|*No=Right. “Is income below 30,000?” works just as well in dollars as in cents.|Only for deep trees=Depth doesn’t change it. Each question looks at one column.',
+        python(
+          `unit = 1  # 1 for dollars, try 100 for cents
+incomes = {"Ann": 25000, "Bo": 41000, "Cy": 29500}
+
+limit = 30000 * unit
+print("the question: below", limit, "?")
+for name, income in incomes.items():
+    answer = "declined" if income * unit < limit else "approved"
+    print(name, answer)`,
+          'Use cents for everything: set `unit` to `100`. Does any decision change?',
+          'unit = 1 ~> unit = 100',
+          'below 3000000',
         ),
       ),
     ],
@@ -272,9 +282,21 @@ It's hard to beat the program at this, isn't it? That sounds slow, but the count
         `Sometimes the best split on offer barely changes anything. Then it’s better to stop. A tiny gain on the training rows is most likely an accident.
 
 There’s a catch, though. Some questions only become useful *together*. Taken one at a time, both look worthless.`,
-        guess(
-          'A light is on if exactly one of two switches is on. What does a tree see when it checks the first switch alone?',
-          'A perfect question=Knowing one switch tells you nothing about the light.|*No gain at all=Right. Half the time it’s on, half the time it’s off. You need both switches, so the tree has to dare a useless first step.|A small gain=It’s exactly zero if all positions are equally common.',
+        python(
+          `# first switch, second switch, is the light on?
+rows = [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]
+look_at = "first"  # try "both"
+
+right = 0
+for first, second, light in rows:
+    guess = first if look_at == "first" else int(first != second)
+    right += guess == light
+
+print(right, "of 4 right")
+print("always right" if right == 4 else "no better than a coin")`,
+          'Ask about both switches: set `look_at` to `"both"`.',
+          'look_at = "first" ~> look_at = "both"',
+          'always right',
         ),
       ),
     ],
@@ -523,9 +545,23 @@ In practice boosting is still quick, since its trees are tiny and the work *insi
         `A single tree can explain itself. Five hundred can’t. You can still find out which columns they rely on, by shuffling one column and watching how much worse the predictions get.
 
 It’s a useful trick for any model. If scrambling a column changes nothing, the model wasn’t using it.`,
-        guess(
-          'You shuffle the column “age” and the error jumps from 9% to 21%. What have you learned?',
-          'Age causes the outcome=Only that the model leans on it. The cause may be something else.|*The model relies on age=Yes. Without it, the predictions fall apart.|The model is bad=It’s doing fine. You took away something it needs.',
+        python(
+          `# Rows: age, shoe size, did they buy?
+rows = [(20, 38, 0), (25, 44, 0), (31, 40, 0), (48, 41, 1),
+        (55, 39, 1), (63, 45, 1)]
+scramble = "age"  # try "shoe size"
+
+ages = [row[0] for row in rows]
+if scramble == "age":
+    ages = ages[::-1]  # now every age is in the wrong row
+
+right = sum((age > 40) == bool(buys)
+            for age, (_, _, buys) in zip(ages, rows))
+print(right, "of 6 right with a scrambled", scramble)
+print("the model", "needs it" if right < 6 else "doesn't use it")`,
+          'Shuffle another column: set `scramble` to `"shoe size"`.',
+          'scramble = "age" ~> scramble = "shoe size"',
+          "doesn't use",
         ),
       ),
     ],

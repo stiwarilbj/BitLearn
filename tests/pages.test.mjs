@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { touches, words } from '../src/read/model.ts'
-import { position, screens } from '../src/read/screens.ts'
+import { leave, pagesOf, place, position, screens } from '../src/read/screens.ts'
 import { icons } from '../src/read/icons.ts'
 import { follow } from '../src/read/tally.ts'
 import {
@@ -19,7 +19,7 @@ import { openers } from '../src/play/openers.ts'
 import { allLessons, courses, shelves, taught } from './lessons.mjs'
 
 const entries = Object.entries(taught)
-const pages = (t) => [...t.before, ...t.between, ...t.after]
+const pages = (t) => (t.tries ? pagesOf(t) : [...t.before, ...t.between, ...t.after])
 const open = shelves.filter((s) => Object.keys(s.taught).length)
 // What the diagram of a lesson lets the reader do when a page shows it.
 const own = (l) => (l.drill ? 'trace' : l.demo?.max ? l.demo.mode : '')
@@ -103,8 +103,8 @@ test('every course mixes reading, trying and doing', () => {
         at = course.title + ' ' + l.id
       assert(t, at + ' has no pages')
       assert(t.before.length, at + ' must explain before it asks')
-      for (const s of screens(t))
-        count[!s.page ? 'doing' : kinds(l.id, s.page).length ? 'mixed' : 'text']++
+      for (const s of t.tries ? pages(t).map((page) => ({ page })) : screens(t))
+        count[!s.page || s.page.hands ? 'doing' : kinds(l.id, s.page).length ? 'mixed' : 'text']++
     }
     const all = count.text + count.mixed + count.doing
     const share = (k, from, to) => {
@@ -125,8 +125,10 @@ test('no page is without a graphic, and no format comes twice in a row', () => {
         for (const p of pages(taught[l.id])) {
           const now = [...kinds(l.id, p), ...(p.still ? [p.still.still] : [])]
           assert(p.show || p.act || p.still, l.id + ' has only text on ' + p.title)
-          assert(!now.some((k) => last.includes(k)), l.id + ' repeats a part on ' + p.title)
-          last = now
+          // Programs may follow each other. They're the way most ideas get tried out.
+          const same = now.filter((k) => k !== 'run' && last.includes(k))
+          assert(p.hands || !same.length, l.id + ' repeats a part on ' + p.title)
+          last = p.hands ? [] : now
           for (const k of [...now, p.show?.art, p.show?.agent, p.show?.database]) if (k) seen.add(k)
         }
       }
@@ -219,7 +221,8 @@ test('pages are short, titled and use defined terms', () => {
       for (const p of pages(t)) {
         const n = words(p.text),
           at = id + ' ' + p.title
-        assert(n >= 20 && n <= 130, at + ' has ' + n + ' words')
+        // A hands-on page says what to do and what it shows, and leaves the rest to the reader.
+        assert(p.hands ? n >= 12 && n <= 75 : n >= 20 && n <= 130, at + ' has ' + n + ' words')
         assert(p.title.length <= 52, at)
         assert(!titles.has(p.title), 'repeated title ' + p.title)
         titles.add(p.title)
@@ -231,7 +234,7 @@ test('pages are short, titled and use defined terms', () => {
   }
 })
 test('every question explains itself and names the claim it supports', () => {
-  for (const [id, t] of entries) {
+  for (const [id, t] of entries.filter(([, t]) => !t.tries)) {
     assert.equal(t.claims.length, 2)
     for (const c of t.claims) assert(words(c) >= 6 && c.endsWith('.'), id + ' ' + c)
     for (const d of [t.one, t.two]) if (d) assert(d.ask && d.hint && d.why, id + ' question text')
@@ -288,6 +291,25 @@ test('wrong answers get specific help', () => {
     else wrong = [...solution(d)].reverse().join('')
     if (!correct(d, wrong)) assert(nudge(d, wrong).length > 10 && !nudge(d, wrong).includes('undefined'))
   }
+})
+test('lessons without questions keep the place of the reader', () => {
+  const { taught: ml } = shelves.find((s) => s.course.lessons[0].id === 1)
+  const list = pagesOf(ml[1])
+  const [first, second] = [list.findIndex((p) => p.hands), list.findLastIndex((p) => p.hands)]
+  assert.equal(list.filter((p) => p.hands).length, 2)
+  let w = { step: 0, at: 1 }
+  for (let at = 0; at < list.length; at++) {
+    assert.equal(place(list, w), at)
+    assert.equal(!!w.finished, at > second, 'finished on page ' + at)
+    w = { ...w, ...leave(list, at, w) }
+  }
+  assert.equal(place(list, w), 0, 'a finished lesson starts again')
+  assert.equal(w.interval, 3)
+  // Work from before lessons were rows of pages
+  assert.equal(place(list, { step: 0, at: 1, answer: '1' }), 0)
+  assert.equal(place(list, { step: 1, at: 1 }), second)
+  assert.equal(place(list, { step: 1, at: 1, page: 40 }), list.length - 1)
+  assert(first > 0)
 })
 test('a saved place is restored safely', () => {
   const list = screens(taught[273])

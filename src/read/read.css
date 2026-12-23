@@ -691,6 +691,10 @@
   grid-template-columns: 5em repeat(var(--n), minmax(0, 1fr)) 0;
 }
 /* Interactive parts between paragraphs */
+/* Room for code and models on a large screen */
+.question.hands {
+  width: min(90%, 780px);
+}
 .rd-touch {
   margin: 1em 0;
   padding: 1em 1.1em;

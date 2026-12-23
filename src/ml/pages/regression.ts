@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, curve } from '../../llm/model.ts'
 import {
   balance,
@@ -51,9 +52,19 @@ It’s a choice and not a law of nature. Other prices lead to other best guesses
         `Think of the values as weights on a plank. The average is the point where the plank balances. Move your guess to the right, and the misses on the left grow faster than those on the right shrink.
 
 That’s all there is to it. The next time somebody reports an average, you’ll know what it is: the best single guess, if you care about squared misses.`,
-        guess(
-          'Three values: 1, 1 and 10. Where is the balance point?',
-          '1=Two of them agree, but the 10 pulls very hard.|*4=Yes. 12 divided by 3. Nobody is at 4, and that’s fine.|5.5=That is halfway between the extremes. It ignores that there are two 1s.',
+        python(
+          `values = [1, 1, 10]  # try 28 at the end
+
+balance = sum(values) / len(values)
+left = sum(balance - v for v in values if v < balance)
+right = sum(v - balance for v in values if v > balance)
+
+print("balance point:", balance)
+print("pull to the left: ", left)
+print("pull to the right:", right)`,
+          'Pull harder: turn the 10 into `28`.',
+          'values = [1, 1, 10] ~> values = [1, 1, 28]',
+          'balance point: 10',
         ),
       ),
       page(
@@ -376,9 +387,21 @@ Change the unit and the coefficient changes with it, while the model stays the s
         `Suppose a model of ice cream sales has a large coefficient for *people wearing sunglasses*. Handing out sunglasses won’t sell a single cone. Both follow the sun.
 
 A coefficient describes how things move together in your data. Whether pushing one would move the other is a separate question, and you usually need an experiment to answer it.`,
-        guess(
-          'In a hospital’s data, patients who got more visits from doctors died more often. What should you do?',
-          'Send fewer doctors=Please don’t.|*Ask who gets more visits=Right. The sickest patients do. The visits are a sign of the danger, not its cause.|Drop the column=It may be a useful clue. It just isn’t a cause.',
+        python(
+          `# doctor's visits, deaths in %
+groups = {"mild": (5, 1), "serious": (40, 30)}
+look_at = "everyone"  # try "mild"
+
+for name, (visits, deaths) in groups.items():
+    if look_at in ("everyone", name):
+        print(name, "cases:", visits, "visits,", deaths, "% died")
+if look_at == "everyone":
+    print("More visits, more deaths. Who gets the visits?")
+else:
+    print("Inside one group, the visits explain nothing.")`,
+          'Compare like with like: set `look_at` to `"mild"`.',
+          'look_at = "everyone" ~> look_at = "mild"',
+          'Inside one group',
         ),
       ),
     ],

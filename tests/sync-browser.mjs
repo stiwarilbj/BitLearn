@@ -1,4 +1,6 @@
 import { answerFirst, launch, pages, read } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import { allLessons } from '../src/courses.ts'
 import assert from 'node:assert/strict'
 const files = new Map(),
@@ -60,15 +62,10 @@ try {
   // Read up to a question of a lesson, wherever its pages are.
   const reach = (device, id, part) => read(device, pages(allLessons[id - 1], part))
   await click(a, 'Start course')
-  await reach(a, 1, 'before')
-  await click(a, 'Width')
   await click(a, 'Bookmark lesson')
-  await click(a, 'Check answer')
-  await click(a, 'Continue')
-  await reach(a, 1, 'between')
-  await a.getByRole('slider').fill('5')
-  await click(a, 'Check answer')
-  await click(a, 'Back to course')
+  await read(a, pagesOf(taught[1]))
+  await a.waitForURL(url + '#lesson/2')
+  await click(a, 'Exit lesson')
   await sign(a)
   const b = await openDevice()
   await sign(b)
@@ -329,7 +326,10 @@ try {
   await b.goto(url + '#ai-agents-and-agentic-systems')
   await click(b, 'Continue course')
   await b.waitForURL(url + '#lesson/944')
-  assert.equal(await b.locator('.ai-control').nth(1).locator('button[aria-pressed=true]').innerText(),'On')
+  assert.equal(
+    await b.locator('.ai-control').nth(1).locator('button[aria-pressed=true]').innerText(),
+    'On',
+  )
   await b.locator('.ai-control').nth(0).locator('button').nth(6).click()
   await click(b, 'Check answer')
   await click(b, 'Back to course')
@@ -354,7 +354,10 @@ try {
   await b.goto(url + '#databases-and-management')
   await click(b, 'Continue course')
   await b.waitForURL(url + '#lesson/1024')
-  assert.equal(await b.locator('.db-control').nth(0).locator('button[aria-pressed=true]').innerText(), 'East')
+  assert.equal(
+    await b.locator('.db-control').nth(0).locator('button[aria-pressed=true]').innerText(),
+    'East',
+  )
   for (const [j, option] of [...'0351'].entries()) {
     await b.locator('.db-control').nth(j).locator('button').nth(+option).click()
   }

@@ -23,12 +23,12 @@ import {
   use,
   walks,
 } from '../src/sims/machine.ts'
-import { screens } from '../src/read/screens.ts'
+import { pagesOf, screens } from '../src/read/screens.ts'
 import { taught } from './lessons.mjs'
 import { moves } from './moves.mjs'
 
 const placed = Object.entries(taught).flatMap(([id, t]) =>
-  screens(t)
+  (t.tries ? pagesOf(t).map((page) => ({ page })) : screens(t))
     .filter((s) => s.page?.act?.touch === 'sim')
     .map((s) => ({ at: id + ' ' + s.page.title, ...s.page.act })),
 )

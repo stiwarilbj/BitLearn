@@ -152,6 +152,15 @@
 .sim-goal svg {
   margin-top: 0.1em;
 }
+.sim-goal > div {
+  flex: 1;
+}
+.sim-goal > button {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+}
 .sim-goal.done {
   background: var(--good);
 }

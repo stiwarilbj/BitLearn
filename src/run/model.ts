@@ -15,12 +15,14 @@ export type Run = {
 }
 export type Table = { columns: string[]; rows: (string | number | null)[][]; more?: number }
 export type Chart = { kind: 'line' | 'bars'; title: string; rows: [string, number | number[]][] }
+export type Cells = { title: string; rows: (string | number)[][] }
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
   tone?: 'note' | 'bad'
   table?: Table
   chart?: Chart
+  grid?: Cells
   error?: Fault
   started?: boolean
   done?: boolean
@@ -79,9 +81,11 @@ export const printed = (list: Event[]) =>
               ...(e.table.rows.length ? [] : ['no rows']),
               ...e.table.rows.map((r) => r.map((x) => x ?? 'NULL').join(' | ')),
             ]
-          : e.error
-            ? ['Error: ' + e.error.text]
-            : [],
+          : e.grid
+            ? e.grid.rows.map((r) => r.join(' '))
+            : e.error
+              ? ['Error: ' + e.error.text]
+              : [],
     )
     .join('\n')
 export function reached(want: string, list: Event[]) {

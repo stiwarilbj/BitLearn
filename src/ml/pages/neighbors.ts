@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   balance,
@@ -8,7 +9,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -248,9 +248,22 @@ You learn the average and the spread from the training rows only, as before.`,
         `Standardizing says that every column matters the same. Does it? If shoe size and blood pressure go into a heart model with equal weight, you may regret it.
 
 You can stretch the important columns on purpose. Now you’re using the effect, and it’s no longer using you.`,
-        guess(
-          'A column measures nothing but noise. What does standardizing do with it?',
-          'Removes it=It has no idea that it’s noise.|Shrinks it=It gets the same spread as all the others.|*Gives it as much say as the useful ones=Exactly. So drop the columns that don’t belong there.',
+        python(
+          `# pulse, a random number (both on the same scale)
+patients = {"Bo": (0.1, 2.0), "Cy": (1.5, 0.2)}
+you = (0.0, 0.0)
+trust_noise = 1  # how much the random column counts, try 0
+
+def distance(name):
+    pulse, noise = patients[name]
+    return (pulse ** 2 + trust_noise * noise ** 2) ** 0.5
+
+for name in patients:
+    print(name, round(distance(name), 1))
+print("most similar:", min(patients, key=distance))`,
+          'Turn the noise down: set `trust_noise` to `0`.',
+          'trust_noise = 1 ~> trust_noise = 0',
+          'most similar: Bo',
         ),
       ),
     ],
@@ -319,9 +332,20 @@ So you allow a few points inside the margin, or even on the wrong side, and char
         `There’s another way to look at it. A narrow street can be squeezed between points at many different angles. A wide one can’t. It has far less freedom.
 
 So asking for a wide margin is a kind of regularization. You’re picking the *simplest* of all the lines that work.`,
-        guess(
-          'Two lines both separate the training data perfectly. One has a margin of 1, the other of 4. Which would you ship?',
-          'Either one, they score the same=On the training rows they do. New points will be a little different.|*The one with 4=Yes. A new point can be off by more before it lands on the wrong side.|The one with 1=It’s closer to the data, and that’s exactly the problem.',
+        python(
+          `import random
+margin = 1  # try 4
+
+# New points land up to 3 away from where you expect them.
+crossed = 0
+for point in range(100):
+    surprise = random.uniform(0, 3)
+    crossed += surprise > margin
+
+print(f"margin {margin}: {crossed} of 100 on the wrong side")`,
+          'Take the wide street: set `margin` to `4`.',
+          'margin = 1 ~> margin = 4',
+          '/^margin 4: [0-9] of/',
         ),
       ),
     ],
@@ -375,9 +399,19 @@ It’s a pretty idea: most of your data was never needed to draw the line. You j
         `There’s a dark side. If the line depends on a few points at the border, a wrong label right there does real damage. A wrong label deep inside its own group does none.
 
 So look at your support vectors. There aren’t many, and mistakes in them are the ones that cost you. A softer margin helps too, since no single point gets to insist.`,
-        guess(
-          'Which wrong label hurts this model most?',
-          'One in the middle of its own group=That point has no influence on the line.|*One right next to the border=Yes. It becomes a pole of the tent, and it stands in the wrong place.|They all hurt equally=Only a few points hold the line. The rest could vanish.',
+        python(
+          `blue, red = [1, 2, 3], [9, 11, 14]
+wrong = 1  # a blue point that was labeled red, try 3
+
+# The border sits between the last blue and the first red point.
+blue_side = [p for p in blue if p != wrong]
+nearest_red = min(p for p in red + [wrong] if p > max(blue_side))
+print("border between", max(blue_side), "and", nearest_red)
+gap = nearest_red - max(blue_side)
+print("no gap left" if gap < 2 else "still a wide gap")`,
+          'Mislabel the point at the border: set `wrong` to `3`.',
+          'wrong = 1 ~> wrong = 3',
+          'no gap left',
         ),
       ),
     ],

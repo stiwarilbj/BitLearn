@@ -21,6 +21,16 @@ function draw(data, title) {
   else if (rows.length && rows.every((r) => row(r[1]))) post({ chart: { kind: 'line', title, rows } })
   else say('chart() needs a list of numbers, or a name for each number.', 'note')
 }
+// grid([[0, 1], [2, 3]]) draws a cell for each value. Numbers are shaded, and text keeps one color
+// per word. Rows can also be strings, with one cell per letter.
+function cells(data, title) {
+  const rows = (Array.isArray(data) ? data : []).slice(0, 40)
+  const list = rows.map((r) => (Array.isArray(r) || typeof r === 'string' ? [...r].slice(0, 40) : []))
+  const fine = (v) => typeof v === 'string' || typeof v === 'boolean' || Number.isFinite(v)
+  if (list.length && list.every((r) => r.length && r.every(fine)))
+    post({ grid: { title, rows: list.map((r) => r.map((v) => (typeof v === 'boolean' ? +v : v))) } })
+  else say('grid() needs a list of rows, and each row is a list of numbers or words.', 'note')
+}
 // Writes values the way Node does.
 function show(v, deep = 0, seen = []) {
   if (typeof v === 'string')
@@ -104,6 +114,7 @@ function runJs(main, skip) {
     table,
   }
   world.chart = draw
+  world.grid = cells
   const finish = () => {
     if (ended) return
     ended = true
@@ -206,6 +217,8 @@ def sorted(items, key=None, reverse=False):
     return [items[n * i] for _, i in order]
 def chart(data, title=""):
     print("\\x01" + _json.dumps([data, title]))
+def grid(rows, title=""):
+    print("\\x02" + _json.dumps([[r if isinstance(r, str) else list(r) for r in rows], title]))
 `
 // MicroPython prints 0.6899999999999999 for 0.69. Both are the same number, so take the short one.
 const short = (line) =>
@@ -218,9 +231,9 @@ const short = (line) =>
   })
 async function runPython(load, { before, code, seed }) {
   const write = (line) => {
-    if (line[0] !== '\x01') return say(short(line))
+    if (line[0] !== '\x01' && line[0] !== '\x02') return say(short(line))
     const [data, title] = JSON.parse(line.slice(1))
-    draw(data, title)
+    ;(line[0] === '\x01' ? draw : cells)(data, title)
   }
   const mp = await load({ stdout: write, stderr: write, heapsize: 16 * 1024 * 1024 })
   mp.runPython(helpers.replace('SEED', seed))

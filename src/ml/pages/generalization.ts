@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -264,9 +265,21 @@ The total error is made of both. It’s lowest somewhere in the middle, which is
         `More data calms a model down. With ten rows, one odd row can throw it off completely. With ten thousand, no single row has much of a say.
 
 So more data cuts variance. Against bias it does nothing. If your archer always hits a hand’s width to the left, a thousand more arrows just make a larger hole.`,
-        guess(
-          'Five training runs give five very different models. What’s most likely to help?',
-          '*More data, or averaging the five=Yes. Both calm things down, and averaging is the idea behind forests.|A more flexible model=That would make it even jumpier.|Training for longer=It would follow each sample even more closely.',
+        python(
+          `import random
+rows = 9  # try 900
+crooked = 3  # this scale always shows 3 too much
+
+def study():
+    data = [random.gauss(50, 10) + crooked for _ in range(rows)]
+    return sum(data) / rows
+
+studies = [study() for _ in range(6)]
+print("with", rows, "rows:", [round(s, 1) for s in studies])
+print("the truth is 50")`,
+          'Collect more: set `rows` to `900`.',
+          'rows = 9 ~> rows = 900',
+          'with 900 rows',
         ),
       ),
     ],
@@ -343,9 +356,19 @@ You can’t find the right setting on the training data, because there the answe
         `Squaring has a side effect. One weight of 4 costs 16. Four weights of 1 cost only 4 together, and they can do much the same job if their inputs agree.
 
 So L2 likes to *spread* the work. If two columns say nearly the same thing, both get a share. It’s a bit like not trusting everything to a single witness.`,
-        guess(
-          'Two columns carry the same information. What does the L2 penalty push the model to do?',
-          'Give one of them all the weight=One weight of 4 costs 16.|*Share the weight equally=Right. Two weights of 2 cost only 8 and predict the same.|Ignore both=Then the loss goes up, and nothing is gained.',
+        python(
+          `weights = [4, 0]  # try 2, 2
+# Two columns that say exactly the same thing
+columns = [5, 5]
+
+prediction = sum(w * c for w, c in zip(weights, columns))
+fine = sum(w ** 2 for w in weights)
+
+print("prediction:", prediction)
+print("fine:", fine)`,
+          'Share the work: change `[4, 0]` to `[2, 2]`.',
+          '[4, 0] ~> [2, 2]',
+          'fine: 8',
         ),
       ),
     ],
@@ -418,9 +441,20 @@ That’s handy when measuring things costs money. If a blood test isn’t used b
         `Suppose two columns say almost the same thing. L1 keeps one and drops the other, and which one survives can be pure chance. Train on slightly different data, and it may pick the twin.
 
 So *the model dropped it* doesn’t mean *it doesn’t matter*. It may only mean that something else was already saying it.`,
-        guess(
-          'L1 kept “years in school” and dropped “highest degree”. What can you conclude?',
-          'Degrees don’t matter=They may matter a lot. Their twin got the job.|*The two carry similar information=Yes. One of them was enough for the model.|The model is broken=It’s doing what it was asked to: use as few columns as it can.',
+        python(
+          `# How well each column explains the data in two samples
+fit = {
+    "Monday": {"years in school": 0.71, "highest degree": 0.70},
+    "Tuesday": {"years in school": 0.69, "highest degree": 0.70},
+}
+sample = "Monday"  # try "Tuesday"
+
+# With twins, L1 keeps the one that's a hair better.
+scores = fit[sample]
+print("keeps:", max(scores, key=scores.get))`,
+          'Train on other rows: set `sample` to `"Tuesday"`.',
+          'sample = "Monday" ~> sample = "Tuesday"',
+          'keeps: highest degree',
         ),
       ),
     ],
@@ -550,9 +584,20 @@ It also helps to try fewer things with a reason behind them, rather than hundred
         `Model A scores 87.2% and model B scores 87.0%. Is A better? On 1,000 rows, that’s a difference of two rows. Shuffle again, and B may be ahead.
 
 In a tie, take the simpler one. It’s easier to explain, cheaper to run and less likely to surprise you later.`,
-        guess(
-          'A huge model is 0.2 points better than a small one, on 1,000 rows. Which do you take?',
-          'The huge one, better is better=Two rows of difference is mostly noise.|*The small one=Yes. The gap is within the noise, and it’s cheaper to run and explain.|Neither=You’ll have to pick one, and a tie is a good reason to pick the easy one.',
+        python(
+          `rows = 1000  # try 100000
+score_a, score_b = 0.872, 0.870
+
+# How much a score wobbles just by luck
+wobble = (0.87 * 0.13 / rows) ** 0.5
+gap = score_a - score_b
+
+print("gap:", round(100 * gap, 2), "points")
+print("luck:", round(100 * wobble, 2), "points")
+print("a real difference" if gap > 1.5 * wobble else "a tie")`,
+          'Test on more rows: set `rows` to `100000`.',
+          'rows = 1000 ~> rows = 100000',
+          'a real difference',
         ),
       ),
     ],

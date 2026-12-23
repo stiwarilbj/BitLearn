@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt, probs, sigmoid, softmax } from '../../llm/model.ts'
 import {
   balance,
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -130,9 +130,18 @@ Changing a weight *tilts* the stripe. Turn one down to zero, and the line stands
         `The score does more than pick a side. A point far from the line has a large score, positive or negative. A point near it has a score close to zero.
 
 So the size tells you how strong the evidence is. In the next lesson, we’ll turn it into a proper probability.`,
-        guess(
-          'Two loan applications score +0.1 and +7. Both are approved. Which one deserves a second look?',
-          '*The one at +0.1=Yes. A tiny change in any input would have flipped it.|The one at +7=It’s far inside. Almost nothing would change the answer.|Neither, both are positive=The sign is the same, and the evidence is very different.',
+        python(
+          `applications = {"Ada": 0.1, "Bo": 7.0, "Cem": -3.0}
+nudge = 0.2  # a tiny change in the inputs
+
+for name, points in applications.items():
+    before = points >= 0
+    after = points - nudge >= 0
+    note = "flips!" if before != after else "stays"
+    print(name, points, "->", note)`,
+          'Nudge harder: set `nudge` to `8`. Who flips now?',
+          'nudge = 0.2 ~> nudge = 8',
+          'Bo 7.0 -> flips!',
         ),
       ),
     ],
@@ -249,9 +258,22 @@ You’ll want to keep the runner-up in many cases. *Probably a cat, maybe a fox*
         `Show this app a picture of a toaster. It has to share 100% among cat, dog and fox, because that’s all it knows. So it’ll tell you, perhaps quite firmly, that the toaster is a fox.
 
 The probabilities only compare the options *on the list*. They never say whether the right answer is on the list at all.`,
-        guess(
-          'You want the app to handle toasters. What helps most?',
-          'Pick the winner more carefully=Every option is wrong here.|*Add “something else” and train on such photos=Yes. Then it has a place to put them.|Ask for a higher probability=It helps a bit. But a model can be very sure that a toaster is a fox.',
+        python(
+          `import math
+# Points for a photo of a toaster
+points = {"cat": 0.2, "dog": 0.1, "fox": 1.5}
+other = 0  # try 9: trained on toasters and other things
+if other:
+    points["something else"] = other
+
+power = {name: math.exp(p) for name, p in points.items()}
+total = sum(power.values())
+shares = {n: round(100 * p / total) for n, p in power.items()}
+print("it says:", max(shares, key=shares.get))
+chart(shares, "Shares in %")`,
+          'Add a fourth option: set `other` to `9`.',
+          'other = 0 ~> other = 9',
+          'something else',
         ),
       ),
     ],
@@ -386,9 +408,19 @@ What you can't know in advance is *how much*. Around the middle, a small move ch
         `Here’s a practical way to choose. Don’t look for the best threshold. Look for the one thing you can’t live with, and fix that first.
 
 *We must catch 95% of the fraud.* Good. Now push the line as high as that allows, and take whatever false alarms remain.`,
-        guess(
-          'Your team can check 40 alerts a day. What fixes the threshold?',
-          '0.5, as always=Then you might get 4,000 alerts, or two.|*The 40 alerts=Yes. Set the line so that about 40 come through. Then every check goes to the most suspicious cases.|Zero misses=Good goal. But you can’t check everything.',
+        python(
+          `scores = [0.91, 0.12, 0.67, 0.44, 0.83, 0.3, 0.58, 0.05]
+checks_per_day = 3  # what your team can do, try 5
+
+# Take the most suspicious ones first.
+worst_first = sorted(scores, reverse=True)
+to_check = worst_first[:checks_per_day]
+
+print("check:", to_check)
+print("cutoff:", to_check[-1])`,
+          'Hire someone: raise `checks_per_day` to `5`. Where does the cutoff land?',
+          'checks_per_day = 3 ~> checks_per_day = 5',
+          'cutoff: 0.44',
         ),
       ),
     ],

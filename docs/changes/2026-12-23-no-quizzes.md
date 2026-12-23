@@ -1,0 +1,32 @@
+# No more quizzes
+
+**Date:** 2026-12-23 · **Try it:** [Learn a line from six leaves](https://stiwarilbj.github.io/BitLearn/#lesson/1)
+
+## In short
+
+- **Questions, answer checks and guesses are gone.** Each one is replaced by something you use: a short program to change and run, or the lesson’s own model without the grading.
+- **Nothing is locked.** You can move on from any page. **Show me** and **Change it for me** set things up if you only want to look.
+- **The page mix stays:** 40–50% text with a graphic, about 30% text with something to try, and 20–30% pages that are mostly hands-on.
+
+## Where it stands
+
+| Course                               | Programs | Models and simulators | Text | Mixed | Hands-on | Quizzes |
+| ------------------------------------ | -------- | --------------------- | ---- | ----- | -------- | ------- |
+| Machine Learning                     | 209      | 75                    | 41%  | 31%   | 28%      | gone    |
+| Distributed Systems                  | 42       | 22                    | 41%  | 30%   | 29%      | next    |
+| DSA to Pass Interviews               | 49       | 39                    | 42%  | 31%   | 28%      | next    |
+| Large Language Models                | 57       | 19                    | 43%  | 30%   | 27%      | next    |
+| Operating Systems                    | 55       | 25                    | 43%  | 28%   | 30%      | next    |
+| Computer Architecture                | 69       | 42                    | 41%  | 28%   | 30%      | next    |
+| CS Concepts for Technical Interviews | 66       | 28                    | 42%  | 28%   | 30%      | next    |
+| System Design Interviews             | 64       | 8                     | 43%  | 29%   | 29%      | next    |
+| AI Agents and Agentic Systems        | 32       | 32                    | 43%  | 29%   | 29%      | next    |
+| Databases & Management               | 80       | 10                    | 43%  | 29%   | 29%      | next    |
+
+## How it works
+
+- `src/Player.tsx` shows a lesson as a row of pages. Two of them are hands-on pages, marked with `hands` in the data.
+- The hands-on pages of a course are in `src/<course>/hands/`, one file per unit. They have a sentence or two above the program and one below it.
+- `src/read/Lab.tsx` shows the lesson’s own model with something to aim for. Nothing is graded.
+- Programs can draw a grid of colored cells with `grid(rows, title)`, next to `chart(data, title)`.
+- Lesson IDs, the storage key and saved progress are the same. A lesson counts as finished after its second hands-on page.

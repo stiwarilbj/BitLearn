@@ -320,6 +320,32 @@
   fill: var(--soft);
   font-size: 14px;
 }
+/* As many cells as fit, and smaller ones when there are many */
+.run-cells {
+  display: grid;
+  grid-template-columns: repeat(var(--wide), minmax(0, var(--cell)));
+  gap: 2px;
+}
+.run-cells span {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  max-height: 2.4em;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.run-cells .none {
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+}
+.run-cells .wall {
+  background: var(--ink);
+}
+.run-cells .deep {
+  color: #fff;
+}
 .run-legend {
   display: flex;
   flex-wrap: wrap;
