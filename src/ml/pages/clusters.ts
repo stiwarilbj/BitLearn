@@ -15,6 +15,7 @@ import {
   page,
   race,
   ruler,
+  sim,
   steps,
   walk,
 } from '../../read/model.ts'
@@ -116,12 +117,14 @@ So don’t take the border too seriously. A point deep inside its cluster is a c
       ),
       page(
         'Territories on a map',
-        `With more centers, every one of them gets its own territory. All borders are straight lines, each halfway between two centers. It looks a bit like cracked mud.
+        `With more centers, every one of them gets its own territory. All borders are straight lines, each halfway between two centers. It looks a bit like cracked mud. Press the button once, and every point joins the star next to it.
 
-That also shows what k-means can’t do. A group shaped like a ring or a banana will be cut into pieces, because no territory has that shape.`,
-        guess(
-          'Your data forms two long parallel stripes. What will k-means with two centers often do?',
-          'Find the two stripes=Only if they’re far enough apart. Its territories don’t follow stripes.|*Cut both stripes in half=Yes, quite often. The left halves form one group and the right halves the other.|Refuse to answer=It never refuses. It always gives you k groups, sensible or not.',
+Tap the map to add points where no star is near, and see who gets them. A group shaped like a ring or a banana will always be cut into pieces, because no territory has that shape.`,
+        sim(
+          'groups',
+          { mode: 'means', k: 4 },
+          'Try it with five or more centers and let everybody join one.',
+          'k>=5 moves>=1',
         ),
       ),
     ],
@@ -152,11 +155,14 @@ That’s the second half of [[k-means]]. Each center moves to the average of its
       ),
       page(
         'Then everybody chooses again',
-        `The trucks have moved, so some people are now closer to the other one. They switch. That changes the middle, so the trucks move again, and so on.
+        `The centers have moved, so some points are now closer to another one. They switch. That changes the middle, so the centers move again, and so on.
 
-After a few rounds nobody switches anymore. The program is finished. It usually takes ten or twenty rounds, even with a lot of data.`,
-        walk(
-          'Place=Centers at 2 and 4. The points are 1, 2, 3, 10, 11 and 12.|Join=1, 2 and 3 go to the first center, the rest to the second.|Move=The centers go to 2 and 11.|Join again=Nobody switches. Done after one round.',
+After a few rounds nobody switches anymore, and the program is finished. The total distance never went up along the way. It usually takes ten or twenty rounds, even with a lot of data.`,
+        sim(
+          'groups',
+          { mode: 'means', k: 3 },
+          'Step through it, half a round at a time, until nobody switches.',
+          'settled=1',
         ),
       ),
     ],
@@ -207,24 +213,14 @@ So it’s fair to say that it stores a big dataset as a few averages. People rea
     [
       page(
         'It depends on where you start',
-        `You drop two trucks on the beach at random. If both land at the left end, they’ll share the people on the left between them, and it takes long until one of them wanders off to the right. If at all.
+        `Two of these three stars start in the same group. They'll share its points between them, while the third has to cover two groups alone. Let it run, and it settles there.
 
-K-means only ever makes small improvements. From an unlucky start, it can settle on something that’s clearly not the best.`,
-        flip(
-          'Lucky start=Centers land in different groups. Each one gets its own.',
-          'Unlucky start=Two centers share one group, and a third center has to cover two.',
-          cloud(
-            '1.6 2 a|2.4 2.6 a|2 1.4 a|5 8 b|5.6 7.4 b|4.6 7.4 b|8.4 2.4 c|7.8 1.6 c|8.8 1.4 c',
-            [],
-            '',
-            '',
-          ),
-          cloud(
-            '1.6 2 a|2.4 2.6 b|2 1.4 a|5 8 c|5.6 7.4 c|4.6 7.4 c|8.4 2.4 c|7.8 1.6 c|8.8 1.4 c',
-            [],
-            '',
-            '',
-          ),
+K-means only ever makes small improvements. From an unlucky start, it can end up with something that's clearly not the best, and it won't notice. The only sign is the total distance, which stays larger than it has to be.`,
+        sim(
+          'groups',
+          { mode: 'means', k: 3, bad: true },
+          'Let it finish, then try other starting places until the total distance is below 110.',
+          'settled=1 spread<=110',
         ),
       ),
       page(
@@ -281,15 +277,16 @@ K-means can’t tell you how many groups there are. You have to say so before it
         balance('One drawer', 'Fifty drawers', 0),
       ),
       page(
-        'Why the cost can’t decide',
-        `More centers always mean shorter walks. Put a truck in front of every single person, and the total distance is zero. Perfect, and completely pointless.
+        "Why the cost can't decide",
+        `More centers always mean shorter walks. Give every single point its own center, and the total distance is zero. Perfect, and completely pointless.
 
-So the lowest cost always belongs to the largest k. If you let the cost choose, you’d end up with one group per point.`,
-        choose('1 truck|3 trucks|60 trucks', [
-          'With {} for 60 people, the average walk is 25 meters.',
-          'With {}, the average walk is 8 meters. A big step forward.',
-          'With {}, nobody walks at all, and you own 60 trucks.',
-        ]),
+So the lowest cost always belongs to the largest k. If you let the cost choose, you'd end up with one group per point. Notice how the first few centers save a lot, and the later ones hardly anything.`,
+        sim(
+          'groups',
+          { mode: 'means', k: 1 },
+          'Get the total distance below 60 with more and more centers. Would you call those groups?',
+          'spread<=60 settled=1',
+        ),
       ),
     ],
     [
@@ -366,12 +363,14 @@ It helps programs as well. Fewer columns mean less to store and less noise to me
     [
       page(
         'What gets lost',
-        `Points that are close in the shadow may be far apart in reality. The reverse can’t happen with this kind of shadow. If two points are far apart on the wall, they really are.
+        `Here's a cloud of points and its shadow on a line. In this direction, points that are far apart land on nearly the same spot. The reverse can't happen. If two shadows are far apart, their points really are.
 
-So trust the gaps and be careful with the crowds. Two groups on top of each other in a plot may be perfectly separate in a direction you can’t see.`,
-        guess(
-          'In a two-dimensional plot of your data, two groups overlap completely. What do you know?',
-          'They can’t be told apart=Only in these two directions. There may be thirty others.|*They overlap in this view=That’s all. Another angle may show them clearly separated.|The data is bad=The data is fine. You’re looking at its shadow.',
+So trust the gaps in a projection and be careful with the crowds. Two groups on top of each other in a plot may be perfectly separate in a direction you can't see.`,
+        sim(
+          'shadow',
+          { angle: 100 },
+          'Turn the line until the shadows are as crowded as possible, at 11% or less.',
+          'kept<=11',
         ),
       ),
       page(
@@ -412,15 +411,15 @@ You need two numbers for each person. But nearly everything interesting happens 
         ),
       ),
       page(
-        'Turn until it’s widest',
-        `That direction has a name, the first [[principal component]]. You can find it by turning a ruler and looking at how far the shadows of the points spread along it. Stop where the spread is widest.
+        "Turn until it's widest",
+        `That direction has a name, the first [[principal component]]. You can find it by turning a line and looking at how far the shadows spread along it. Stop where the spread is widest.
 
-In practice, [[PCA]] gets there with a formula. But the picture of turning a ruler is exactly right.`,
-        dial(
-          'Angle of the ruler, in degrees',
-          [0, 90, 0, 15],
-          (n) =>
-            `At {} degrees, the ruler captures **${Math.round(50 + 49 * Math.sin((2 * n * Math.PI) / 180))}%** of the spread. ${n === 45 ? 'That’s the best angle.' : ''}`,
+One number per point now says nearly as much as two did before. In practice, [[PCA]] gets there with a formula. But the picture of turning a line is exactly right.`,
+        sim(
+          'shadow',
+          { angle: 80 },
+          'Find the angle that keeps at least 90% of the spread.',
+          'kept>=90',
         ),
       ),
     ],

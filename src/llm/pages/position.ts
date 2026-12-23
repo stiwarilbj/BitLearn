@@ -14,6 +14,7 @@ import {
   page,
   parts,
   ruler,
+  sim,
   steps,
   talk,
   teach,
@@ -340,10 +341,12 @@ People stretch models to longer texts by slowing the rotation down, so that new 
         'Test it on your own text',
         `Copy a paragraph, put ten blank lines in front of it, and ask a model the same question about it. With relative positions, very little should change. Every word moved by the same amount, so every gap is what it was.
 
-Now move the *question* a hundred pages away from the paragraph. The gap has grown, and that's a real change. This kind of quick test tells you more about a model than its list of features.`,
-        guess(
-          'You add a title above an essay. What happens to the gaps between words inside the essay?',
-          'They all grow=Each word moved, but by the same amount as its neighbors.|*They stay the same=Yes. Both ends of every gap moved together.|The first ones shrink=Nothing moved closer to anything.',
+Now move only one of the two words. The gap grows, and that's a real change. This kind of quick test tells you more about a model than its list of features.`,
+        sim(
+          'vectors',
+          { mode: 'turn' },
+          'The words stand at 2 and 5, which is 60 degrees apart. Move the blue one to 9 and get the same angle back.',
+          'angle=60 place=9',
         ),
       ),
     ],
@@ -398,16 +401,27 @@ Look at the diagonal. A position may see itself, because its own word is part of
     [
       page(
         'What a leak looks like',
-        `Suppose a bug lets one future word through. Training looks wonderful. The loss drops faster than anyone expected, because the model has learned to copy the answer.
+        `Here, *sat* asks its question, and one of the words after it gets a share as well. That's a leak. Training looks wonderful with one of these. The loss drops faster than anyone expected, because the model has learned to copy the answer.
 
 Then you ask it to write, there is no future to copy from, and it produces nonsense. Results that seem too good are the classic sign of a leak, and the mask is the first place to check.`,
-        versus(
-          'Leaky mask, training: Loss near zero; Looks brilliant',
-          'Leaky mask, writing: Nothing to copy; Falls apart',
-        ),
-        guess(
-          'Your new model reaches near-perfect training scores in an hour, then writes gibberish. What do you check first?',
-          "Whether it needs more data=More data won't help a model that has the answers in front of it.|*Whether it can see the future=Yes. A leak explains both the great score and the useless writing.|Whether the text is too easy=Possible, but gibberish points to something worse.",
+        sim(
+          'attend',
+          {
+            words: 'the cat sat on the mat',
+            keys: [
+              [0.4, -0.6],
+              [2.4, 1.6],
+              [-1.6, 1.8],
+              [-1.4, -1.2],
+              [0.8, -1.4],
+              [2.8, 0.4],
+            ],
+            at: 2,
+            query: [2, 0.6],
+            mask: false,
+          },
+          'Stop the leak, so that *mat* gets nothing at all.',
+          'last=0',
         ),
       ),
       page(

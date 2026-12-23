@@ -5,6 +5,7 @@ import {
   Do,
   Goal,
   Hit,
+  Options,
   Pick,
   Reset,
   Row,
@@ -70,7 +71,7 @@ export function Attend({ set }: { set: Sims['attend'] }) {
         >
           <rect x={4.7} y={-0.3} width={210.6} height={210.6} className="sim-box" rx={8} />
         </g>
-        <path d={`M110 4V206M9 105H211`} className="sim-axis thin" />
+        <path d={`M110 4V206M9 105H211`} className="sim-axis thin" pointerEvents="none" />
         {set.keys.map((k, i) => (
           <g key={i} opacity={mask && i > at ? 0.2 : 1} pointerEvents="none">
             <path d={`M110 105L${X(k[0])} ${Y(k[1])}`} stroke={paint(i)} strokeWidth={5} />
@@ -97,7 +98,7 @@ export function Attend({ set }: { set: Sims['attend'] }) {
                 fill={paint(i)}
                 className={i === at ? 'sim-dot attend-here' : 'sim-dot'}
               />
-              <text x={29} y={16.5} textAnchor="middle" className="on">
+              <text x={29} y={16.5} textAnchor="middle" className={w.length > 6 ? 'on small' : 'on'}>
                 {w}
               </text>
             </Hit>
@@ -129,20 +130,31 @@ export function Attend({ set }: { set: Sims['attend'] }) {
           aim([+(r * Math.cos(t)).toFixed(2), +(r * Math.sin(t)).toFixed(2)])
         }}
       />
-      <Slide
-        label="Multiply all scores by"
-        min={0.1}
-        max={2}
-        step={0.1}
-        value={sharp}
-        set={press}
-        show={'× ' + sharp}
+      <Options
+        set={set}
+        items={[
+          [
+            'sharp',
+            <Slide
+              label="Multiply all scores by"
+              min={0.1}
+              max={4}
+              step={0.1}
+              value={sharp}
+              set={press}
+              show={'× ' + sharp}
+            />,
+          ],
+          [
+            'mask',
+            <Row>
+              <Toggle on={mask} set={hide}>
+                Hide the words after it
+              </Toggle>
+            </Row>,
+          ],
+        ]}
       />
-      <Row>
-        <Toggle on={mask} set={hide}>
-          Hide the words after it
-        </Toggle>
-      </Row>
     </>
   )
 }
@@ -180,7 +192,7 @@ export function Babble({ set }: { set: Sims['babble'] }) {
   const run = copied(said, writer.words)
   return (
     <>
-      <Goal now={{ words: said.length, order, copied: run }} />
+      <Goal now={{ words: said.length, order, copied: run, heat }} />
       <Row>
         {texts.map(([name, text]) => (
           <button
@@ -251,14 +263,23 @@ export function Babble({ set }: { set: Sims['babble'] }) {
           : 'It has never seen this ending, so it takes any word.'}
       </Say>
       <Slide label="Words it looks back" min={1} max={4} value={order} set={remember} />
-      <Slide label="Temperature" min={0.2} max={3} step={0.1} value={heat} set={warm} />
-      <Slide
-        label="Only the best"
-        max={5}
-        value={top}
-        set={limit}
-        show={top ? plural(top, 'word') : 'all'}
+      <Options
+        set={set}
+        items={[
+          ['heat', <Slide label="Temperature" min={0.2} max={3} step={0.1} value={heat} set={warm} />],
+          [
+            'top',
+            <Slide
+              label="Only the best"
+              max={5}
+              value={top}
+              set={limit}
+              show={top ? plural(top, 'word') : 'all'}
+            />,
+          ],
+        ]}
       />
+
       {said.length > 5 && (
         <p className="sim-note">Longest piece copied word for word: {plural(run, 'word')}.</p>
       )}
@@ -302,6 +323,9 @@ export function Build({ set }: { set: Sims['build'] }) {
           weights: weights / 2 ** 30,
           cache: cache / 2 ** 30,
           total: total / 2 ** 30,
+          heads,
+          bits,
+          users,
         }}
       />
       <Stage h={236} label={`A model with ${layers} layers, ${heads} heads and a width of ${width}`}>
@@ -364,55 +388,76 @@ export function Build({ set }: { set: Sims['build'] }) {
           ['Together', bytes(total)],
         ]}
       />
-      <Slide label="Layers" min={1} max={80} value={layers} set={l} />
-      <Slide
-        label="Width"
-        min={8}
-        max={13}
-        value={Math.log2(width)}
-        show={width.toLocaleString('en-US')}
-        set={(v) => {
-          w(2 ** v)
-          if (heads > 2 ** v / 32) h(2 ** v / 32)
-        }}
-      />
-      <Slide
-        label="Attention heads"
-        max={Math.log2(width / 32)}
-        value={Math.log2(heads)}
-        show={String(heads)}
-        set={(v) => {
-          h(2 ** v)
-          if (share > 2 ** v) g(2 ** v)
-        }}
-      />
-      <Slide
-        label="Heads that share one memory"
-        max={Math.log2(heads)}
-        value={Math.log2(share)}
-        show={String(share)}
-        set={(v) => g(2 ** v)}
-      />
-      <Slide
-        label="Longest conversation, in tokens"
-        min={10}
-        max={17}
-        value={Math.log2(context)}
-        show={context.toLocaleString('en-US')}
-        set={(v) => c(2 ** v)}
-      />
-      <Slide label="Chats at the same time" min={1} max={64} value={users} set={u} />
-      <Pick
-        label="Bits per weight"
-        options={[
-          [32, '32'],
-          [16, '16'],
-          [8, '8'],
-          [4, '4'],
+      <Options
+        set={set}
+        items={[
+          ['layers', <Slide label="Layers" min={1} max={80} value={layers} set={l} />],
+          [
+            'width',
+            <Slide
+              label="Width"
+              min={8}
+              max={13}
+              value={Math.log2(width)}
+              show={width.toLocaleString('en-US')}
+              set={(v) => {
+                w(2 ** v)
+                if (heads > 2 ** v / 32) h(2 ** v / 32)
+              }}
+            />,
+          ],
+          [
+            'heads',
+            <Slide
+              label="Attention heads"
+              max={Math.log2(width / 32)}
+              value={Math.log2(heads)}
+              show={String(heads)}
+              set={(v) => {
+                h(2 ** v)
+                if (share > 2 ** v) g(2 ** v)
+              }}
+            />,
+          ],
+          [
+            'share',
+            <Slide
+              label="Heads that share one memory"
+              max={Math.log2(heads)}
+              value={Math.log2(share)}
+              show={String(share)}
+              set={(v) => g(2 ** v)}
+            />,
+          ],
+          [
+            'context',
+            <Slide
+              label="Longest conversation, in tokens"
+              min={10}
+              max={17}
+              value={Math.log2(context)}
+              show={context.toLocaleString('en-US')}
+              set={(v) => c(2 ** v)}
+            />,
+          ],
+          ['users', <Slide label="Chats at the same time" min={1} max={64} value={users} set={u} />],
+          [
+            'bits',
+            <Pick
+              label="Bits per weight"
+              options={[
+                [32, '32'],
+                [16, '16'],
+                [8, '8'],
+                [4, '4'],
+              ]}
+              value={bits}
+              set={b}
+            />,
+          ],
         ]}
-        value={bits}
-        set={b}
       />
+
       <p className="sim-note">
         A simplified model with {vocab.toLocaleString('en-US')} tokens. Each head is {width / heads}{' '}
         numbers wide, and the chats are kept at 16 bits.
@@ -422,7 +467,13 @@ export function Build({ set }: { set: Sims['build'] }) {
 }
 
 export function Vectors({ set }: { set: Sims['vectors'] }) {
-  return set.mode === 'words' ? <Words /> : set.mode === 'turn' ? <Turning /> : <Pair set={set} />
+  return set.mode === 'words' ? (
+    <Words want={set.want} />
+  ) : set.mode === 'turn' ? (
+    <Turning />
+  ) : (
+    <Pair set={set} />
+  )
 }
 const VX = (v: number) => 200 + v * 30,
   VY = (v: number) => 130 - v * 30
@@ -539,7 +590,7 @@ function Pair({ set }: { set: Sims['vectors'] }) {
     </>
   )
 }
-function Words() {
+function Words({ want }: { want?: string }) {
   const [picked, pick] = useState(['king', 'man', 'woman']),
     [slot, next] = useState(0)
   const at = (w: string) => map.find((m) => m[0] === w)!.slice(1) as number[]
@@ -550,7 +601,7 @@ function Words() {
     Y = (v: number) => 262 - v * 26
   return (
     <>
-      <Goal now={{ angle: 0 }} />
+      <Goal now={{ found: +(answer === want) }} />
       <Stage h={270} live label="Words on a map. Tap three of them.">
         <path d={`M${X(b[0])} ${Y(b[1])}L${X(a[0])} ${Y(a[1])}`} className="sim-line" />
         <path
@@ -629,7 +680,7 @@ function Turning() {
     cosine = Math.cos((gap * Math.PI) / 180)
   return (
     <>
-      <Goal now={{ angle: gap, cosine: +cosine.toFixed(2), dot: j - i }} />
+      <Goal now={{ angle: gap, cosine: +cosine.toFixed(2), place: i }} />
       <Stage h={260} label={`Two arrows, ${gap} degrees apart`}>
         <circle cx={200} cy={130} r={108} className="sim-axis" />
         {range(Math.min(18, Math.floor(360 / speed))).map((n) => {

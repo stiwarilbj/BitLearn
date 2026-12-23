@@ -13,6 +13,7 @@ import {
   page,
   parts,
   race,
+  sim,
   talk,
   teach,
   versus,
@@ -224,14 +225,14 @@ There is also a pleasant option. If a thousand chats begin with the same long in
       ),
       page(
         'Work it out for a real model',
-        `Take a model with 32 layers and a width of 4,096, storing 2 bytes per number. One token needs 2 × 32 × 4,096 × 2 bytes. That's half a megabyte. For *one* token.
+        `Take a model with 32 layers and a width of 4,096, storing 2 bytes per number. One token needs 2 × 32 × 4,096 × 2 bytes. That's half a megabyte. For *one* token. So a single chat of 8,192 tokens fills 4 GB.
 
-A chat of 8,000 tokens then takes 4 GB, which is as much as all the weights of a small model rounded to 4 bits. Now imagine a hundred people chatting at once.`,
-        dial(
-          'People chatting',
-          '1|10|*100',
-          (n) =>
-            `With {} ${n === 1 ? 'chat' : 'chats'} of 8,000 tokens each, the caches take **${4 * n} GB**.`,
+That is more than all the weights of this model, once they're rounded to 4 bits. Every further person who chats at the same time brings the same bill again. Now you know why long conversations and many users are hard to have together.`,
+        sim(
+          'build',
+          { width: 4096, layers: 32, heads: 64, bits: 4, context: 8192, users: 1 },
+          "A chip has 40 GB left for chats. Add people until it's full.",
+          'users>=10 users<=10',
         ),
       ),
     ],
@@ -320,14 +321,15 @@ Think of eight people taking notes in the same meeting. Two good notebooks betwe
     [
       page(
         'What the savings buy',
-        `A cache that is four times smaller can be spent in several ways. You could serve four times as many people, or let each chat be four times longer. Or the chip spends less time fetching notes, and everyone's words come faster.
+        `Ten people are chatting with this model, and their notes take up 40 GB. Let two heads share one set of notes, then four, and see what happens to that number. The weights shrink a little as well.
 
-Which one you pick is a business decision. The trick itself doesn't care.`,
-        choose('More people|Longer chats|Faster words', [
-          '{}: 40 chats at once in place of 10, each as long as before.',
-          '{}: the same 10 chats, now with 32,000 tokens in place of 8,000.',
-          '{}: the same 10 chats, and a quarter of the notes to fetch for every token.',
-        ]),
+You can spend the savings in several ways. You could serve four times as many people, or let each chat be four times longer. Or the chip spends less time fetching notes, and everyone's words come faster. Which one you pick is a business decision.`,
+        sim(
+          'build',
+          { width: 4096, layers: 32, heads: 64, bits: 4, context: 8192, users: 10, share: 1 },
+          'Keep all ten chats at full length and bring the memory of the chats down to 10 GB.',
+          'cache<=10 users>=10',
+        ),
       ),
     ],
     [
@@ -536,12 +538,12 @@ Here 3 GB is set aside out of 8. Try each precision and see which one fits. A mo
         `To write one token, the chip must read *all* of the weights from memory. With 4 GB of weights and a memory that delivers 40 GB per second, that is ten tokens per second at best, no matter how clever the chip is.
 
 So halving the bits can almost double the speed, as well as halving the space. For running a model at home, memory speed is usually the number to look at.`,
-        formula('40 GB/s:memory speed|÷|4 GB:weights|=|10:tokens per second, at most'),
-        choose('16 bits|8 bits|4 bits', [
-          'At {}, 8 billion weights take 16 GB. A memory of 40 GB per second allows **2.5** tokens per second.',
-          'At {}, they take 8 GB, and the limit is **5** tokens per second.',
-          'At {}, they take 4 GB, and the limit is **10** tokens per second.',
-        ]),
+        sim(
+          'build',
+          { width: 4096, layers: 32, heads: 64, bits: 16, context: 8192 },
+          'Get the weights of this model below 4 GB without making the model any smaller.',
+          'weights<=4 params>=6',
+        ),
       ),
       page(
         'Read the name on the label',

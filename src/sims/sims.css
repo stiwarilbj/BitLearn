@@ -6,7 +6,8 @@
   font-weight: 620;
   line-height: 1.35;
 }
-.sim > * {
+.sim > *,
+.page .sim p {
   margin: 0;
 }
 .sim-wait {
@@ -195,8 +196,6 @@
 .sim-stage {
   display: block;
   width: 100%;
-  max-width: 560px;
-  max-height: 72vh;
   margin: 0 auto;
   overflow: visible;
 }
@@ -217,6 +216,9 @@
   font:
     680 13px 'Figtree Variable',
     sans-serif;
+}
+.sim-stage.small text {
+  font-size: 8px;
 }
 .sim-stage text.halo {
   paint-order: stroke;
@@ -264,7 +266,7 @@
   stroke-width: 2;
   transition: fill 0.2s;
 }
-[data-theme='dark'] .sim-dot[fill='var(--bg)'] {
+.dark .sim-dot[fill='var(--bg)'] {
   stroke: var(--ink);
 }
 .sim-dot.still {
@@ -322,7 +324,7 @@
   stroke: #15171b;
   stroke-width: 1.8;
 }
-[data-theme='dark'] .net-frame {
+.dark .net-frame {
   stroke: #c9ccd3;
 }
 .sim-stage .net-name {
@@ -780,7 +782,7 @@
   color: #c2321a;
   font-weight: 780;
 }
-[data-theme='dark'] .sim-bad {
+.dark .sim-bad {
   color: #ff9d8a;
 }
 .threads {
@@ -882,7 +884,7 @@
   border-bottom: 1px solid var(--line);
 }
 .gates-table th {
-  color: var(--soft);
+  color: #15171b;
   font-size: 0.9em;
 }
 .gates-table tr.here td {
@@ -894,7 +896,7 @@
 .gates-table .miss {
   color: #c2321a;
 }
-[data-theme='dark'] .gates-table .miss {
+.dark .gates-table .miss {
   color: #ff9d8a;
 }
 .cpu-side {
@@ -1172,4 +1174,27 @@
   background: #ffcf4a;
   color: #15171b;
   font-weight: 800;
+}
+.sim-more {
+  border: 2px solid var(--line);
+  border-radius: 0.8em;
+}
+.sim-more summary {
+  padding: 0.55em 1em;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.sim-more > div {
+  display: grid;
+  gap: 0.75em;
+  padding: 0.3em 0.9em 0.9em;
+}
+@media (max-width: 520px) {
+  .sim-stage:not(.small) text {
+    font-size: 15px;
+  }
+  .sim-stage:not(.small) text.small {
+    font-size: 13px;
+  }
 }

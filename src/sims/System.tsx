@@ -6,6 +6,7 @@ import {
   Do,
   Goal,
   Hit,
+  Options,
   Pick,
   Reset,
   Row,
@@ -15,7 +16,6 @@ import {
   Stats,
   Toggle,
   paint,
-  plural,
   range,
   useClock,
 } from './kit'
@@ -165,15 +165,32 @@ export function Sched({ set }: { set: Sims['sched'] }) {
       {(policy === 'turns' || policy === 'levels') && (
         <Slide label="Time slice" min={1} max={12} value={slice} set={(v) => (cut(v), move(0))} />
       )}
-      <Slide label="Ticks lost per switch" max={3} value={cost} set={(v) => (pay(v), move(0))} />
-      <div className="sim-tray">
-        <b>
-          Job {'ABCDEF'[h]}, {jobs[h][2] ? 'which keeps pausing' : 'which only computes'}
-        </b>
-        <Slide label="Arrives at" max={20} value={jobs[h][0]} set={(v) => change(h, 0, v)} />
-        <Slide label="Work" min={1} max={20} value={jobs[h][1]} set={(v) => change(h, 1, v)} />
-        <Slide label="Pause after every tick" max={4} value={jobs[h][2]} set={(v) => change(h, 2, v)} />
-      </div>
+      <Options
+        set={set}
+        items={[
+          [
+            'cost',
+            <Slide label="Ticks lost per switch" max={3} value={cost} set={(v) => (pay(v), move(0))} />,
+          ],
+          [
+            ' jobs',
+            <div className="sim-tray">
+              <b>
+                Job {'ABCDEF'[h]}, {jobs[h][2] ? 'which keeps pausing' : 'which only computes'}
+              </b>
+              <Slide label="Arrives at" max={20} value={jobs[h][0]} set={(v) => change(h, 0, v)} />
+              <Slide label="Work" min={1} max={20} value={jobs[h][1]} set={(v) => change(h, 1, v)} />
+              <Slide
+                label="Pause after every tick"
+                max={4}
+                value={jobs[h][2]}
+                set={(v) => change(h, 2, v)}
+              />
+            </div>,
+          ],
+        ]}
+      />
+
       <Row>
         <Do
           main
@@ -456,11 +473,19 @@ export function ThreadsSim({ set }: { set: Sims['threads'] }) {
           ['Went wrong', bad],
         ]}
       />
-      <Pick
-        label="Program"
-        options={(Object.keys(programs) as Program[]).map((k) => [k, programs[k].name] as const)}
-        value={program}
-        set={open}
+      <Options
+        set={set}
+        items={[
+          [
+            ' program',
+            <Pick
+              label="Program"
+              options={(Object.keys(programs) as Program[]).map((k) => [k, programs[k].name] as const)}
+              value={program}
+              set={open}
+            />,
+          ],
+        ]}
       />
     </>
   )

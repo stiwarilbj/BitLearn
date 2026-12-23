@@ -2,7 +2,6 @@ import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
 import { fill, match, place, sort, spot } from '../../play/model.ts'
 import {
   arcs,
-  cards,
   code,
   dial,
   flip,
@@ -13,6 +12,7 @@ import {
   machine,
   page,
   parts,
+  sim,
   stack,
   steps,
   teach,
@@ -120,11 +120,12 @@ It also sets the width, so the result fits back into the main stream of the mode
         'Many heads, same bill',
         `You might expect eight heads to cost eight times as much as one. Usually they don't, because the width is divided among them. A model of width 512 with 8 heads gives each head 64 numbers.
 
-It is a bit like splitting a team into small groups. The number of people is unchanged, and you get several conversations in place of one.`,
-        versus('1 head: One view; 512 numbers wide', '8 heads: Eight views; 64 numbers each'),
-        flip(
-          'One wide head=512 numbers, one set of shares. A single conversation with everybody in it.',
-          'Eight narrow heads=8 × 64 numbers, eight sets of shares. The bill is the same, and there are eight conversations.',
+Slide the heads up and down, and the number of weights doesn't move. It is a bit like splitting a team into small groups. The number of people is unchanged, and you get several conversations in place of one.`,
+        sim(
+          'build',
+          { width: 512, layers: 6, heads: 1 },
+          'Go from 1 head to 16 and keep an eye on *Numbers to learn*.',
+          'heads>=16',
         ),
       ),
       page(
@@ -334,11 +335,14 @@ A rough way to remember the split is that attention moves information around, an
       ),
       page(
         'A unit that wakes up',
-        `Think of each of those extra numbers as a tiny detector. Most stay at zero for most words. One might wake up for prices, another for the end of a list, another for words about the sea.
+        `Think of each neuron as a tiny detector. The small square on it shows where on the map it wakes up. One reacts to the left side, another to the bottom, and the last neuron puts their opinions together.
 
-When a detector fires, it adds its own bit to the vector. A few thousand of them per layer, over dozens of layers, make up a large part of what the model seems to know.`,
-        cards(
-          'Sees "Eiffel"=Adds something about Paris.|Sees "$"=Adds something about numbers to come.|Sees "Once upon"=Adds something about stories.',
+A few thousand detectors per layer, over dozens of layers, make up a large part of what a language model seems to know. And as you've just seen, some of them do hardly anything. People really do cut those out to make models smaller.`,
+        sim(
+          'net',
+          { data: 'circle', layers: [4], act: 'tanh', trained: 200 },
+          'One of these four is nearly useless. Cut its line to the output and stay at 98% or better.',
+          'cuts>=1 accuracy>=98',
         ),
       ),
     ],

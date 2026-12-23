@@ -2,7 +2,6 @@ import { curve, fmt, heat, nums, pct, probs, ribbon, swap, tune } from '../model
 import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   arcs,
-  box,
   cards,
   chips,
   choose,
@@ -14,6 +13,7 @@ import {
   machine,
   note,
   page,
+  sim,
   stack,
   steps,
   talk,
@@ -180,18 +180,14 @@ Start with *the*, then try *rain*. After that, ask about *umbrella*. The model h
     [
       page(
         'Where counting breaks',
-        `A tally has two problems. First, a pair it never saw gets a chance of exactly zero, even if the pair is perfectly sensible. Second, what it learns about *rain* tells it nothing about *drizzle*, although you would treat them alike.
+        `A tally runs into trouble when you ask for a longer memory. Let this little writer look back at four words, and see how it does. Most four-word phrases turn up only once in its text, so there's just one way to go on. It ends up reciting.
 
-Longer memories make this worse. Count what follows every five-word phrase and most phrases will turn up only once. A [[neural network]] gets around it by sharing: similar words lead to similar predictions, so evidence about one helps the other.`,
-        versus(
-          'Counting: Exact pairs only; Unseen means zero; Simple to check',
-          'Neural network: Shares across similar words; Unseen gets a guess; Harder to inspect',
-        ),
-        dial(
-          'Words in the phrase',
-          [1, 4, 2],
-          (n) =>
-            `With 10,000 words to choose from, there are **${['10,000', '100 million', '1 trillion', '10 quadrillion'][n - 1]}** possible phrases of {} ${n === 1 ? 'word' : 'words'}. No library covers them all.`,
+A pair it never saw gets a chance of exactly zero, even if the pair is perfectly sensible. And what it learns about *rain* tells it nothing about *drizzle*. A [[neural network]] gets around that by sharing. Similar words lead to similar predictions, so evidence about one helps the other.`,
+        sim(
+          'babble',
+          { text: 0, order: 1 },
+          'Give it a memory of four words and let it write until it has copied 12 words in a row.',
+          'order>=4 copied>=12',
         ),
       ),
     ],
@@ -395,14 +391,14 @@ The model has no separate plan stored away. Whatever it "decided" earlier exists
     [
       page(
         'An early slip travels',
-        `Because the text is all it has, a model builds on its own words. If it writes *The capital of Australia is Sydney*, the next sentence will probably be about Sydney, told with a straight face.
+        `Because the text is all it has, a model builds on its own words. This tiny one looks only at the last two of them. Watch the bars: as soon as it has written a word, that word helps to decide what may come next.
 
-It can sometimes notice and correct itself, since the mistake is there to be read. Still, nothing goes back to erase it. That is one reason a second attempt from the same prompt may turn out better than a long argument with the first one.`,
-        box(
-          '> What is the capital of Australia?|Sydney. It is known for its harbor and …|# Each new word now has to follow “Sydney”.',
-        ),
-        walk(
-          'First token=The model writes *Sydney*. It was the second most likely word, and the dice landed on it.|Next sentence=The text now says Sydney is the capital, so the model writes about its *parliament*.|A question=You ask about the famous harbor. Everything on the page agrees that Sydney is the topic.|A correction=You write "Isn\'t it Canberra?" Now there is evidence against the slip, and the model can use it.',
+If a real model writes *The capital of Australia is Sydney*, the next sentence will probably be about Sydney, told with a straight face. Nothing goes back to erase the mistake. That's one reason a fresh attempt may turn out better than a long argument with the first one.`,
+        sim(
+          'babble',
+          { text: 2, order: 2 },
+          'Write at least 12 words, one at a time, and watch how each choice changes the next one.',
+          'words>=12',
         ),
       ),
     ],
@@ -463,12 +459,14 @@ From the model's side the note is just more text to read. Changing the weights i
       ),
       page(
         'A quick way to tell them apart',
-        `Here's a test you can run yourself. Tell a model a made-up fact, then open a fresh chat and ask about it.
+        `This small writer has both kinds of memory, and you can reach into each of them. The upper box is its training text. The lower one is what it has written so far, which is its context.
 
-If the fact is gone, it lived in the context. If some app feature brings it back, a note was saved and pasted in for you. Only facts from training survive with no help at all.`,
-        guess(
-          "You taught a chatbot a card game yesterday. Today, in a new chat with no memory feature, it doesn't know the rules. Why?",
-          'It forgot overnight=Nothing faded. The rules were never stored in the model.|*The rules were only in that chat=Right. They were text in the context, and this chat starts empty.|The weights were reset=They never changed in the first place.',
+Press *New page*, and the context is gone, while everything it picked up from the text remains. A chatbot works the same way. Tell it a made-up fact, open a fresh chat, and ask about it. If the fact is gone, it lived in the context.`,
+        sim(
+          'babble',
+          { text: 0, order: 2 },
+          'Train it on *Detective* and have it write 10 words. Which box did its new habits come from?',
+          'words>=10',
         ),
       ),
     ],

@@ -1,15 +1,14 @@
 import { bars, heat } from '../../llm/model.ts'
 import {
   cards,
-  choose,
   dial,
-  flip,
   formula,
   guess,
   lesson,
   lines,
   page,
   race,
+  sim,
   steps,
   table,
   versus,
@@ -36,15 +35,15 @@ Counting how often each one happens gives you a small table with a grim name, th
       ),
       page(
         'How to read the names',
-        `The names sound harder than they are. The *second* word is what the model said: positive for yes, negative for no. The *first* word says whether it was right about that.
+        `The names sound harder than they are. The *second* word is what the model said: positive for yes, negative for no. The *first* word says whether it was right about that. So a [[false negative]] is a no that was wrong. Something was there, and the model missed it.
 
-So a [[false negative]] is a no that was wrong. Something was there, and the model missed it.`,
-        choose('true positive|false positive|false negative|true negative', [
-          'A {}: it beeps, and there’s a knife.',
-          'A {}: it beeps, and it was only a belt.',
-          'A {}: no beep, and there is a knife. The worst of the four.',
-          'A {}: no beep, and there’s nothing. Nearly everyone.',
-        ]),
+Watch cases walk from one box to the next as you slide. A missed case turns into a caught one, and at some point harmless ones start to ring the alarm, too. The four boxes always add up to 100.`,
+        sim(
+          'piles',
+          { cut: 70 },
+          'Move the cutoff until there are fewer than five false negatives.',
+          'misses<=4',
+        ),
       ),
     ],
     [
@@ -184,11 +183,14 @@ Notice what you didn’t need to know: how much spam is in the inbox that the fi
     [
       page(
         'How to cheat at precision',
-        `If precision is all you care about, there’s an easy way to get 100%. Raise one single alarm, for the case you’re most sure about. It’s right. Done.
+        `If precision is all you care about, there's an easy way to get 100%. Raise the alarm only for the cases you're most sure about. They're right. Done.
 
-You’ve missed everything else, of course. So a precision without a recall next to it should make you suspicious.`,
-        walk(
-          'Flag 100 cases=70 are real. Precision 70%.|Flag the top 20=19 are real. Precision 95%.|Flag only the top one=It’s real. Precision 100%, and 69 of the real ones you’d found before are gone.',
+Now look at what you've missed. Most of the real cases stay quiet on the left, and precision doesn't say a word about them. So when someone shows you a precision without a recall next to it, you should get suspicious.`,
+        sim(
+          'piles',
+          { cut: 40 },
+          'Reach a precision of 100%, and then look at the recall.',
+          'precision>=100',
         ),
       ),
       page(
@@ -246,14 +248,15 @@ So you often have to go looking. Take a random sample of the cases your model wa
     [
       page(
         'How to cheat at recall',
-        `This one is even easier to cheat. Say yes to *everything*. You’ll find all the eggs if you carry the entire garden into the house.
+        `This one is even easier to cheat. Say yes to *everything*. You'll find all the eggs if you carry the entire garden into the house.
 
-Recall 100%, and precision close to zero. The two keep each other honest, so always look at both.`,
-        choose('nothing|the sensible ones|everything', [
-          'Flag {}: recall 0%, and precision isn’t even defined, because there are no alarms.',
-          'Flag {}: recall 80%, precision 70%. Now we’re talking.',
-          'Flag {}: recall 100%, precision 1%. Congratulations on your garden.',
-        ]),
+Recall is at 100%, and the alarm rings for nearly everybody. The two numbers keep each other honest, so always look at both.`,
+        sim(
+          'piles',
+          { cut: 60 },
+          'Catch every single case. What does it do to precision?',
+          'recall>=100',
+        ),
       ),
       page(
         'When finding everything comes first',
@@ -319,13 +322,10 @@ It also says nothing about the cases that were correctly left alone. That’s fi
       ),
       page(
         'Is equal weight what you want?',
-        `F1 treats precision and recall as equally important. That’s a decision, and somebody made it for you. If a miss is much worse than a false alarm, there are versions that weigh recall more.
+        `F1 treats precision and recall as equally important. So its best cutoff sits where neither of the two is weak. Look for it with the slider, and watch the smaller number hold it back each time.
 
-Better still, use the actual costs if you know them. *This rule costs us $6,000 a month and that one $24,000* needs no formula with a letter in it.`,
-        guess(
-          'When is F1 a sensible choice?',
-          'Always, it’s the standard=It’s a default. Defaults are for when you don’t know better.|*Yes is rare and both mistakes hurt equally=Right. And when you don’t have real costs to work with.|The classes are balanced=Then plain accuracy may already do.',
-        ),
+That balance is a decision, and somebody made it for you. If a miss is much worse than a false alarm, there are versions that weigh recall more. Better still, use the actual costs if you know them.`,
+        sim('piles', { cut: 75 }, 'Find a cutoff with an F1 of at least 83%.', 'f1>=83'),
       ),
     ],
     [],
@@ -342,14 +342,14 @@ Better still, use the actual costs if you know them. *This rule costs us $6,000 
     [
       page(
         'One curve for every threshold',
-        `Each threshold gives you one pair of numbers. Slide it from strict to generous, note down every pair, and connect the dots. Now you can see everything the model can do in a single picture.
+        `Each threshold gives you one pair of numbers. Slide it from strict to generous, and the dot walks along a curve. Now you can see everything the model can do in a single picture. This one is the [[ROC curve]]: how many real cases you catch, against how many harmless ones you disturb.
 
-The [[ROC curve]] shows how many real cases you catch, against how many harmless ones you disturb. The [[PR curve]] shows precision against recall.`,
-        flip(
-          'ROC curve=Up is better, and left is better. The best corner is top left.',
-          'PR curve=Up is better, and right is better. The best corner is top right.',
-          lines('Model:0 55 74 84 90 94 97 99 100', 'Harmless cases disturbed', 'Caught %'),
-          lines('Model:100 99 97 94 89 80 64 40 5', 'Caught', 'Precision %'),
+Pull the piles further apart, and the whole curve moves into the corner. That's a better model. Moving the cutoff only picks another spot on the same curve. The [[PR curve]] does the same with precision and recall.`,
+        sim(
+          'piles',
+          { cut: 50, gap: 10, curve: true },
+          'No cutoff is good here. Improve the model until you reach an F1 of 95%.',
+          'f1>=95',
         ),
       ),
       page(

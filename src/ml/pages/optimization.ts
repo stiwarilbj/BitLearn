@@ -16,6 +16,7 @@ import {
   page,
   race,
   ruler,
+  sim,
   strip,
   versus,
   walk,
@@ -113,12 +114,15 @@ Calculus gives you the same number from a formula, for every weight at once. Tha
         ),
       ),
       page(
-        'Level ground isn’t always the bottom',
-        `A slope of zero means that nothing changes if you take a tiny step. The bottom of a valley is like that. So is the top of a hill, and so is a flat plain.
+        "Level ground isn't always the bottom",
+        `A slope of zero means that nothing changes if you take a tiny step. The bottom of a valley is like that. So is the top of a hill, and so is a pass between two valleys, where this ball has been dropped.
 
-In practice you’re rarely stuck on a hilltop, because the slightest nudge makes you roll off. Plains are more of a nuisance. The slope is close to nothing, and progress slows to a crawl.`,
-        cards(
-          'The bottom of a valley=Slope zero, and up on both sides. This is what you want.|The top of a hill=Slope zero, and down on both sides. One nudge and you’re off.|A flat plain=Slope almost zero for a long way. Be patient, or take bigger steps.',
+It barely moves at first, because the ground is nearly level. Then it finds a way down and picks up speed. Where it ends up depends on the side it leaves on, so try dropping it somewhere else on the map, too.`,
+        sim(
+          'hill',
+          { land: 'two', at: [-0.2, 0], rate: 0.2 },
+          'This ball ends in the shallow valley on the left. Drop one that ends in the deep valley.',
+          'height<=0.45',
         ),
       ),
     ],
@@ -152,14 +156,14 @@ So the steps shrink by themselves as you get close to the bottom. Nobody has to 
     [
       page(
         'Why multiply by the slope?',
-        `You could take steps of the same size every time. But far from the bottom you’d be too slow, and near it you’d keep stepping over.
+        `You could take steps of the same size every time. But far from the bottom you'd be too slow, and near it you'd keep stepping over.
 
-Using the slope solves both. Steep ground means you’re probably far away, so take a long step. Nearly level ground means you’re close, so tread softly.`,
-        flip(
-          'Steps of one size=5, 4, 3, 2, 1, 0, −1, 0, −1 … It never settles.',
-          'Steps that follow the slope=5, 2.5, 1.25, 0.6, 0.3 … It glides in.',
-          lines('Distance:5 4 3 2 1 0 -1 0 -1', 'Step', 'Distance'),
-          lines('Distance:5 2.5 1.25 0.6 0.3 0.15 0.08 0.04 0.02', 'Step', 'Distance'),
+Watch the marks get closer together. Nobody told the program to slow down. Steep ground means you're probably far away, so the step is long. Nearly level ground means you're close, so it treads softly. Multiplying by the slope does both.`,
+        sim(
+          'hill',
+          { land: 'bowl', rate: 0.3 },
+          'Take single steps until the height is below 0.1, and compare the first step with the last.',
+          'height<=0.1',
         ),
       ),
       page(
@@ -211,11 +215,14 @@ Too small a rate barely moves you. The perfect one lands at 2. Go beyond it and 
     [
       page(
         'Going up instead of down',
-        `The strangest thing about a rate that’s too large is that each step makes things *worse*. You overshoot. On the other side it’s even steeper, so the next step is longer still.
+        `The strangest thing about a rate that's too large is that each step makes things *worse*. The ball jumps across the bowl and lands higher than it started. On that side it's even steeper, so the next jump is longer still.
 
-We say that the training [[diverges|diverge]]. If your loss turns into a huge number or into NaN within the first minutes, this is the first thing to suspect.`,
-        walk(
-          'Start=2 away from the bottom.|Step 1=You jump across and land 3 away on the other side.|Step 2=It’s steeper here, so now you’re 4.5 away.|Step 10=115 away, and speeding up.',
+We say that the training [[diverges|diverge]]. If your loss turns into a huge number or into NaN within the first minutes, this is the first thing to suspect. Halve the rate and try again.`,
+        sim(
+          'hill',
+          { land: 'valley', rate: 1 },
+          'This one flies off the map. Find a learning rate that reaches a height below 0.05.',
+          'height<=0.05',
         ),
       ),
       page(
@@ -263,14 +270,14 @@ By the time the first method has its answer, the second has improved the recipe 
       ),
       page(
         'A rough slope is good enough',
-        `Computing the exact slope means running *every* example for a single step. With a million examples that’s painfully slow.
+        `Computing the exact slope means running *every* example for a single step. With a million examples that's painfully slow. So we take a handful at random and use their slope. It's a bit off each time, and it points roughly downhill. This is [[stochastic gradient descent]], and the handful is a [[mini-batch]].
 
-So we take a handful at random and use their slope. It points roughly downhill, not exactly. This is [[stochastic gradient descent]], and the handful is a [[mini-batch]].`,
-        flip(
-          'All the examples=A straight path to the bottom. Every step takes an hour.',
-          'A small batch=A wobbly path to the same place. Every step takes a second.',
-          lines('Loss:9 7 5.2 3.8 2.8 2 1.5 1.1', 'Steps', 'Loss'),
-          lines('Loss:9 7.6 5 5.4 3.2 3.6 2 2.3 1.4 1.7 1.1', 'Steps', 'Loss'),
+The path wobbles like someone walking home from a party, and still it ends up near the bottom. Each of these steps costs a tiny fraction of a careful one.`,
+        sim(
+          'hill',
+          { land: 'bowl', rate: 0.2, noise: 1 },
+          'Make the slope twice as rough and still get below a height of 0.2.',
+          'height<=0.2 steps>=3',
         ),
       ),
     ],
@@ -323,11 +330,14 @@ Wide valleys are good news. They mean that the model still works if things are s
       ),
       page(
         'Why the zigzag disappears',
-        `Many loss landscapes look like a long gutter: steep sides, and a floor that tilts only slightly. Plain gradient descent bounces from wall to wall.
+        `Many loss landscapes look like a long gutter: steep sides, and a floor that tilts only slightly. Plain gradient descent bounces from wall to wall and hardly moves along.
 
-With momentum, the bounces cancel each other out, because they keep changing sign. The gentle tilt always points the same way, so it adds up.`,
-        walk(
-          'Step 1=Push left, and a bit forward.|Step 2=Push right, and a bit forward. Left and right nearly cancel.|Step 3=Push left again, and a bit forward. Forward is building up.|Step 10=You’re rolling straight along the gutter, and fast.',
+With momentum, the bounces cancel each other out, because they keep changing sign. The gentle tilt always points the same way, so it adds up. That's how the ball gets to the end of the gutter in half the steps.`,
+        sim(
+          'hill',
+          { land: 'valley', rate: 0.4, push: 0, at: [-2.7, 1.3] },
+          'Plain steps need 25 to get below 0.05. Do it in 10 or fewer.',
+          'height<=0.05 steps<=10',
         ),
       ),
     ],
@@ -346,12 +356,14 @@ So the share you keep matters a great deal. It decides how long the past stays w
       ),
       page(
         'It can roll too far',
-        `A heavy cart is hard to stop. When it reaches the bottom it still has speed, so it rolls up the other side, comes back, and swings a few times before it rests.
+        `A heavy cart is hard to stop. When it reaches the bottom it still has speed, so it rolls up the other side, comes back, and swings around before it rests. Here it keeps 95% of its speed in every step.
 
-A bit of this is harmless. If your loss rises and falls in slow waves, you’re keeping too much.`,
-        guess(
-          'The loss swings up and down in slow, wide waves. What would you change?',
-          'Keep more of the old speed=Then it swings even more.|*Keep less of the old speed=Yes. Or take smaller steps. Both calm it down.|Nothing, waves are normal=Small ones are. Wide ones waste time.',
+In a training run, this shows up as a loss that rises and falls in slow, wide waves. Now you know which knob to turn: keep a little less of the old speed.`,
+        sim(
+          'hill',
+          { land: 'bowl', rate: 0.2, push: 0.95 },
+          'This cart is still swinging after 40 steps. Find a momentum that rests below 0.05 within 25.',
+          'height<=0.05 steps<=25 steps>=20',
         ),
       ),
     ],

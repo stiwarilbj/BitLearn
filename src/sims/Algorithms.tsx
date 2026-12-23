@@ -6,6 +6,7 @@ import {
   Do,
   Goal,
   Hit,
+  Options,
   Pick,
   Reset,
   Row,
@@ -248,7 +249,7 @@ export function Maze({ set }: { set: Sims['maze'] }) {
                 rx={4}
                 fill={
                   c === '#'
-                    ? '#3a3f4b'
+                    ? 'var(--soft)'
                     : first
                       ? '#ffcf4a'
                       : seen.includes(i)
@@ -324,21 +325,29 @@ export function Maze({ set }: { set: Sims['maze'] }) {
         value={tool}
         set={hold}
       />
-      <Pick
-        label="Map"
-        options={[
-          [0, 'One wall'],
-          [1, 'Mud'],
-          [2, 'Maze'],
-          [3, 'Empty'],
+      <Options
+        set={set}
+        items={[
+          [
+            ' map',
+            <Pick
+              label="Map"
+              options={[
+                [0, 'One wall'],
+                [1, 'Mud'],
+                [2, 'Maze'],
+                [3, 'Empty'],
+              ]}
+              value={map}
+              set={(m) => {
+                open(m)
+                put(load(m))
+                move(0)
+                turn(false)
+              }}
+            />,
+          ],
         ]}
-        value={map}
-        set={(m) => {
-          open(m)
-          put(load(m))
-          move(0)
-          turn(false)
-        }}
       />
     </>
   )
@@ -853,11 +862,19 @@ export function Calls({ set }: { set: Sims['calls'] }) {
           ['Without a memory', plain],
         ]}
       />
-      <Pick
-        label="Problem"
-        options={Object.entries(jobs).map(([k, v]) => [k as keyof typeof jobs, v[0]] as const)}
-        value={kind}
-        set={(k) => (choose(k), move(0))}
+      <Options
+        set={set}
+        items={[
+          [
+            ' kind',
+            <Pick
+              label="Problem"
+              options={Object.entries(jobs).map(([k, v]) => [k as keyof typeof jobs, v[0]] as const)}
+              value={kind}
+              set={(k) => (choose(k), move(0))}
+            />,
+          ],
+        ]}
       />
       <p className="sim-note">{jobs[kind][1]}</p>
     </>

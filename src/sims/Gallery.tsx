@@ -44,7 +44,7 @@ export function Gallery({ slug }: { slug?: string }) {
       <h1>{sims[name].name}</h1>
       <p>{sims[name].about}</p>
       <div className="rd-touch sim-alone">
-        <SimView key={name} a={{ touch: 'sim', sim: name, set: starts[name] } as Sim} />
+        <SimView open key={name} a={{ touch: 'sim', sim: name, set: starts[name] } as Sim} />
       </div>
     </section>
   )

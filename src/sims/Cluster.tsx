@@ -17,6 +17,7 @@ import {
   Do,
   Goal,
   Hit,
+  Options,
   Pick,
   Reset,
   Row,
@@ -580,7 +581,7 @@ export function Clocks({ set }: { set: Sims['clocks'] }) {
             <text y={4.5} textAnchor="middle" className="on">
               {names(i)}
             </text>
-            <text y={27} textAnchor="middle" className="small">
+            <text y={27} textAnchor="middle" className="small halo">
               {kind === 'lamport' ? seen[i].lamport : seen[i].vector.join(' ')}
             </text>
           </Hit>
@@ -782,12 +783,20 @@ export function Queue({ set }: { set: Sims['queue'] }) {
         show={time + ' ms'}
       />
       <Slide label="Workers" min={1} max={6} value={servers} set={c} />
-      <Slide label="Room in the line" max={60} value={room} set={d} />
-      <Row>
-        <Toggle on={vary} set={e}>
-          Arrivals and work vary
-        </Toggle>
-      </Row>
+      <Options
+        set={set}
+        items={[
+          ['room', <Slide label="Room in the line" max={60} value={room} set={d} />],
+          [
+            'vary',
+            <Row>
+              <Toggle on={vary} set={e}>
+                Arrivals and work vary
+              </Toggle>
+            </Row>,
+          ],
+        ]}
+      />
     </>
   )
 }

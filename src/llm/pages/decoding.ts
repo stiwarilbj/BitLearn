@@ -27,11 +27,11 @@ import {
   map,
   page,
   race,
+  sim,
   steps,
   talk,
   teach,
   versus,
-  waffle,
   walk,
 } from '../../read/model.ts'
 
@@ -226,14 +226,14 @@ A sensible way to choose is to run the same prompt twenty times at two or three 
     [
       page(
         "It doesn't make a model smarter",
-        `People sometimes lower the temperature to stop a model from making things up. It rarely helps the way they hope.
+        `People sometimes lower the temperature to stop a model from making things up. It rarely helps the way they hope. At the lowest setting, this writer always takes its favorite word, and soon it walks in circles.
 
-If the model gives the wrong date a 60% chance, a low temperature picks the wrong date *every* time. You've removed the variety and kept the mistake. Temperature decides how boldly the model picks from its list. It can't fix the list.`,
-        flip(
-          'Temperature 1=The wrong year comes up 6 times out of 10.',
-          'Temperature 0=The wrong year comes up every time, very consistently.',
-          waffle('1912, wrong:60|1914, right:40'),
-          waffle('1912, wrong:100'),
+Turn it up, and you get more variety out of the same few facts. If a model gives the wrong date a 60% chance, a low temperature picks the wrong date *every* time. Temperature decides how boldly the model picks from its list. It can't fix the list.`,
+        sim(
+          'babble',
+          { text: 0, order: 1, heat: 1 },
+          'Set the temperature to 0.2 and let it write 25 words. Does it know more now?',
+          'heat<=0.2 words>=25',
         ),
       ),
     ],

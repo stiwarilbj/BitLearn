@@ -81,11 +81,11 @@ export const map: [string, number, number][] = [
   ['woman', 4.1, 5.6],
   ['boy', 2.3, 8.6],
   ['girl', 2.3, 5.9],
-  ['apple', 7.9, 1.4],
-  ['pear', 8.9, 1.9],
-  ['bread', 6.6, 1.1],
-  ['car', 1.2, 1.6],
-  ['truck', 2.2, 1.1],
+  ['apple', 7.4, 2.5],
+  ['pear', 9, 2],
+  ['bread', 6.4, 0.9],
+  ['car', 1.2, 2.2],
+  ['truck', 2.6, 1],
 ]
 export const closest = (x: number, y: number, skip: string[] = []) =>
   map

@@ -43,7 +43,8 @@ export type Sims = {
     context?: number
     users?: number
   }
-  vectors: { arrows?: string; mode?: 'pair' | 'words' | 'turn' }
+  // `want` is the word that a task on the word map asks for.
+  vectors: { arrows?: string; mode?: 'pair' | 'words' | 'turn'; want?: string }
   raft: { nodes?: number; ready?: boolean }
   ring: { servers?: number; copies?: number; plain?: boolean }
   quorum: { n?: number; w?: number; r?: number }
@@ -140,19 +141,19 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'Train a tiny writer',
     about: 'Give it a text of your own and let it write. Change its memory and its temperature.',
     course: 'Large Language Models',
-    numbers: 'words order copied',
+    numbers: 'words order copied heat',
   },
   build: {
     name: 'Build a language model',
     about: 'Choose layers, width and heads, and see what they cost in memory.',
     course: 'Large Language Models',
-    numbers: 'params weights cache total',
+    numbers: 'params weights cache total heads bits users',
   },
   vectors: {
     name: 'Arrow lab',
     about: 'Move arrows and see their dot product, their angle and their nearest words.',
     course: 'Large Language Models',
-    numbers: 'dot cosine angle',
+    numbers: 'dot cosine angle found place',
   },
   raft: {
     name: 'Elect a leader',

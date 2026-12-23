@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, Undo2 } from 'lucide-react'
 import type { Sims, Story } from './model'
-import { Do, Goal, Hit, Pick, Reset, Row, Say, Slide, Stage, Stats, Toggle, paint } from './kit'
+import { Do, Goal, Hit, Options, Pick, Reset, Row, Say, Slide, Stage, Stats, Toggle, paint } from './kit'
 import { query, tables, type Cell } from './sql'
 import {
   begin,
@@ -195,7 +195,7 @@ export function Tcp({ set }: { set: Sims['tcp'] }) {
         })}
         <g transform="translate(296 0)">
           <text x={48} y={13} textAnchor="middle">
-            Window
+            Window to {Math.floor(top)}
           </text>
           <path d={`M4 20V${h - 8}`} className="sim-axis" />
           {run.windows.map((w, t) => (
@@ -208,9 +208,6 @@ export function Tcp({ set }: { set: Sims['tcp'] }) {
               fill="#ffcf4a"
             />
           ))}
-          <text x={94} y={h - 10} textAnchor="end" className="small">
-            up to {Math.floor(top)}
-          </text>
         </g>
       </Stage>
       <Say>
@@ -374,14 +371,22 @@ export function Tx({ set }: { set: Sims['tx'] }) {
           ['Need a second try', every.failed],
         ]}
       />
-      <Pick
-        label="Story"
-        options={(Object.keys(tales) as Story[]).map((k) => [k, tales[k].name] as const)}
-        value={story}
-        set={(s) => {
-          open(s)
-          wipe()
-        }}
+      <Options
+        set={set}
+        items={[
+          [
+            ' story',
+            <Pick
+              label="Story"
+              options={(Object.keys(tales) as Story[]).map((k) => [k, tales[k].name] as const)}
+              value={story}
+              set={(s) => {
+                open(s)
+                wipe()
+              }}
+            />,
+          ],
+        ]}
       />
       <p className="sim-note">
         You’re the scheduler. Yellow values are changes that aren’t committed yet.

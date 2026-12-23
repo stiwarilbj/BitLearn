@@ -62,12 +62,12 @@ class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
     )
   }
 }
-export function SimView({ a }: { a: Sim }) {
+export function SimView({ a, open }: { a: Sim; open?: boolean }) {
   const View = views[a.sim] as ComponentType<{ set: Sims[SimName] }>
   return (
     <Guard>
       <Suspense fallback={<p className="sim-wait">Setting up…</p>}>
-        <Task value={{ text: a.task, reach: a.reach }}>
+        <Task value={{ text: a.task, reach: a.reach, open }}>
           <div className="sim" data-sim={a.sim}>
             <View set={a.set} />
           </div>

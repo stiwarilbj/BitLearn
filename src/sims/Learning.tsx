@@ -6,6 +6,7 @@ import {
   Do,
   Goal,
   Hit,
+  Options,
   Pick,
   Reset,
   Row,
@@ -142,20 +143,28 @@ export function Hill({ set }: { set: Sims['hill'] }) {
         reset={() => drop(path[0].x, path[0].y)}
       />
       <Slide label="Learning rate" min={0.02} max={2.4} step={0.02} value={rate} set={pace} />
-      <Slide label="Momentum" max={0.95} step={0.05} value={push} set={momentum} />
-      <Slide label="Noise in each step" max={3} step={0.25} value={noise} set={shake} />
-      <Pick
-        label="Landscape"
-        options={[
-          ['bowl', 'Bowl'],
-          ['valley', 'Narrow valley'],
-          ['two', 'Two valleys'],
+      <Options
+        set={set}
+        items={[
+          ['push', <Slide label="Momentum" max={0.95} step={0.05} value={push} set={momentum} />],
+          ['noise', <Slide label="Noise in each step" max={3} step={0.25} value={noise} set={shake} />],
+          [
+            ' land',
+            <Pick
+              label="Landscape"
+              options={[
+                ['bowl', 'Bowl'],
+                ['valley', 'Narrow valley'],
+                ['two', 'Two valleys'],
+              ]}
+              value={land}
+              set={(l) => {
+                choose(l)
+                drop(start[0], start[1])
+              }}
+            />,
+          ],
         ]}
-        value={land}
-        set={(l) => {
-          choose(l)
-          drop(start[0], start[1])
-        }}
       />
     </>
   )
@@ -345,9 +354,11 @@ export function Groups({ set }: { set: Sims['groups'] }) {
   return set.mode === 'near' ? <Near set={set} /> : <Means set={set} />
 }
 function Near({ set }: { set: Sims['groups'] }) {
-  const dots = useMemo(
-    () =>
-      blobs(
+  // For the lesson on scaling, only up and down tells the groups apart. Left and right is noise.
+  const wide = set.stretch !== undefined
+  const dots = useMemo(() => {
+    if (!wide)
+      return blobs(
         21,
         [
           [3.4, 6.2],
@@ -355,10 +366,14 @@ function Near({ set }: { set: Sims['groups'] }) {
         ],
         14,
         1.5,
-      ),
-    [],
-  )
-  const [p, move] = useState<Dot>({ x: 4.9, y: 5.3 }),
+      )
+    const two = [
+      [5, 6.7],
+      [5, 3.3],
+    ]
+    return blobs(5, two, 14, 1).map((d) => ({ ...d, x: Math.max(0.4, Math.min(9.6, d.x * 2.3 - 6.5)) }))
+  }, [wide])
+  const [p, move] = useState<Dot>(wide ? { x: 2.5, y: 6.1 } : { x: 4.9, y: 5.3 }),
     [k, count] = useState(set.k ?? 1),
     [stretch, pull] = useState(set.stretch ?? 1)
   const mine = neighbors(p, dots, k, stretch)
@@ -378,7 +393,11 @@ function Near({ set }: { set: Sims['groups'] }) {
           rx={(reach / stretch) * 40}
           ry={reach * 30}
           className="sim-reach"
+          clipPath="url(#near-box)"
         />
+        <clipPath id="near-box">
+          <rect width={400} height={300} rx={8} />
+        </clipPath>
         {mine.map((i) => (
           <path
             key={i}
@@ -602,7 +621,7 @@ export function Cuts({ set }: { set: Sims['cuts'] }) {
     if (!all) return
     return boxes.flatMap((b, i) => (i === all.i ? split(b, all.cut!.axis, all.cut!.at) : [b]))
   }
-  const [past, push] = useState<Box[][]>(() => [grow(set.start ?? 0)]),
+  const [past, push] = useState<Box[][]>(() => range((set.start ?? 0) + 1).map(grow)),
     [at, pick] = useState(0),
     [axis, turn] = useState<'x' | 'y'>('x'),
     [cut, move] = useState(5)
@@ -804,8 +823,17 @@ export function Piles({ set }: { set: Sims['piles'] }) {
           ...(set.miss ? [['Cost', '$' + cost] as const] : []),
         ]}
       />
-      <Slide label="Distance between the piles" max={70} value={gap} set={part} />
-      <Slide label="Cases to find, out of 100" min={2} max={60} value={rare} set={share} />
+      <Options
+        set={set}
+        items={[
+          ['gap', <Slide label="Distance between the piles" max={70} value={gap} set={part} />],
+          [
+            'rare',
+            <Slide label="Cases to find, out of 100" min={2} max={60} value={rare} set={share} />,
+          ],
+        ]}
+      />
+
       {!!set.miss && (
         <Slide
           label="Price of a miss, if a false alarm costs $1"

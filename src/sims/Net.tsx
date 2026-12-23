@@ -1,7 +1,21 @@
 import { useMemo, useState } from 'react'
 import { Pause, Play, Scissors, Shuffle, StepForward } from 'lucide-react'
 import type { Sims } from './model'
-import { Count, Do, Goal, Hit, Pick, Row, Slide, Stage, Stats, Toggle, range, useClock } from './kit'
+import {
+  Count,
+  Do,
+  Goal,
+  Hit,
+  Options,
+  Pick,
+  Row,
+  Slide,
+  Stage,
+  Stats,
+  Toggle,
+  range,
+  useClock,
+} from './kit'
 import {
   cloud,
   feed,
@@ -248,54 +262,71 @@ export function NetSim({ set }: { set: Sims['net'] }) {
           />
         ))}
       </Row>
-      <Pick
-        label="Data"
-        options={[
-          ['halves', 'Two halves'],
-          ['xor', 'Four corners'],
-          ['circle', 'Circle'],
-          ['moons', 'Two moons'],
-          ['noisy', 'Noisy circle'],
-        ]}
-        value={data}
-        set={(d) => {
-          choose(d)
-          tally(0)
-        }}
-      />
-      <div className="sim-pick" role="group" aria-label="Inputs">
-        <span>Inputs</span>
-        <div>
-          {inputs.map((name, i) => (
-            <Toggle
-              key={name}
-              on={on.includes(i)}
-              set={(yes) => {
-                const next = yes ? [...on, i].sort((a, b) => a - b) : on.filter((k) => k !== i)
-                if (!next.length) return
-                use(next)
-                change(make([next.length, ...hidden, 1], net.act, seed))
-                pick(null)
+      <Options
+        set={set}
+        items={[
+          [
+            ' data',
+            <Pick
+              label="Data"
+              options={[
+                ['halves', 'Two halves'],
+                ['xor', 'Four corners'],
+                ['circle', 'Circle'],
+                ['moons', 'Two moons'],
+                ['noisy', 'Noisy circle'],
+              ]}
+              value={data}
+              set={(d) => {
+                choose(d)
                 tally(0)
               }}
-            >
-              {name}
-            </Toggle>
-          ))}
-        </div>
-      </div>
-      <Pick
-        label="Bend"
-        options={[
-          ['tanh', 'tanh'],
-          ['relu', 'ReLU'],
-          ['sigmoid', 'Sigmoid'],
-          ['none', 'None'],
+            />,
+          ],
+          [
+            'inputs',
+            <div className="sim-pick" role="group" aria-label="Inputs">
+              <span>Inputs</span>
+              <div>
+                {inputs.map((name, i) => (
+                  <Toggle
+                    key={name}
+                    on={on.includes(i)}
+                    set={(yes) => {
+                      const next = yes ? [...on, i].sort((a, b) => a - b) : on.filter((k) => k !== i)
+                      if (!next.length) return
+                      use(next)
+                      change(make([next.length, ...hidden, 1], net.act, seed))
+                      pick(null)
+                      tally(0)
+                    }}
+                  >
+                    {name}
+                  </Toggle>
+                ))}
+              </div>
+            </div>,
+          ],
+          [
+            'act',
+            <Pick
+              label="Bend"
+              options={[
+                ['tanh', 'tanh'],
+                ['relu', 'ReLU'],
+                ['sigmoid', 'Sigmoid'],
+                ['none', 'None'],
+              ]}
+              value={net.act}
+              set={(a: Act) => shape(hidden, on, a)}
+            />,
+          ],
+          [
+            'rate',
+            <Slide label="Learning rate" min={0.01} max={3} step={0.01} value={rate} set={pace} />,
+          ],
         ]}
-        value={net.act}
-        set={(a: Act) => shape(hidden, on, a)}
       />
-      <Slide label="Learning rate" min={0.01} max={3} step={0.01} value={rate} set={pace} />
     </>
   )
 }

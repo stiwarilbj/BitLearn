@@ -5,6 +5,7 @@ import {
   Do,
   Goal,
   Hit,
+  Options,
   Pick,
   Reset,
   Row,
@@ -259,18 +260,26 @@ export function Gates({ set }: { set: Sims['gates'] }) {
           </table>
         </div>
       )}
-      <Pick
-        label="Circuit"
-        options={(Object.keys(circuits) as Circuit[]).map((k) => [k, circuits[k].name] as const)}
-        value={name}
-        set={(c) => {
-          open(c)
-          hold('')
-          flip({})
-          const next = load(c)
-          build(next)
-          keep(settle(next, {}))
-        }}
+      <Options
+        set={set}
+        items={[
+          [
+            ' circuit',
+            <Pick
+              label="Circuit"
+              options={(Object.keys(circuits) as Circuit[]).map((k) => [k, circuits[k].name] as const)}
+              value={name}
+              set={(c) => {
+                open(c)
+                hold('')
+                flip({})
+                const next = load(c)
+                build(next)
+                keep(settle(next, {}))
+              }}
+            />,
+          ],
+        ]}
       />
       <Row>
         <Do
@@ -760,27 +769,41 @@ export function Cache({ set }: { set: Sims['cache'] }) {
         </Do>
         <Reset off={!shown} run={rest} />
       </Row>
-      <Slide
-        label="Room for"
-        min={3}
-        max={5}
-        value={Math.log2(size)}
-        set={(v) => (a(2 ** v), rest())}
-        show={size + ' numbers'}
-      />
-      <Slide
-        label="Numbers per line"
-        max={3}
-        value={Math.log2(block)}
-        set={(v) => (c(2 ** v), rest())}
-        show={String(block)}
-      />
-      <Slide
-        label="Places per set"
-        max={Math.log2(lines)}
-        value={Math.log2(w)}
-        set={(v) => (b(2 ** v), rest())}
-        show={w === lines ? w + ' (all)' : String(w)}
+      <Options
+        set={set}
+        items={[
+          [
+            'size',
+            <Slide
+              label="Room for"
+              min={3}
+              max={5}
+              value={Math.log2(size)}
+              set={(v) => (a(2 ** v), rest())}
+              show={size + ' numbers'}
+            />,
+          ],
+          [
+            'block',
+            <Slide
+              label="Numbers per line"
+              max={3}
+              value={Math.log2(block)}
+              set={(v) => (c(2 ** v), rest())}
+              show={String(block)}
+            />,
+          ],
+          [
+            'ways',
+            <Slide
+              label="Places per set"
+              max={Math.log2(lines)}
+              value={Math.log2(w)}
+              set={(v) => (b(2 ** v), rest())}
+              show={w === lines ? w + ' (all)' : String(w)}
+            />,
+          ],
+        ]}
       />
     </>
   )

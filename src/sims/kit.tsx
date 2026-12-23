@@ -1,4 +1,4 @@
-import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, Fragment, use, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Minus, Pause, Play, Plus, RotateCcw, StepForward, Target } from 'lucide-react'
 import { meets } from './goal'
 
@@ -207,6 +207,9 @@ export function Stage(p: {
   return (
     <svg
       className={'sim-stage' + (p.tap ? ' tap' : '') + (p.small ? ' small' : '')}
+      style={{
+        maxWidth: `min(${Math.round(Math.min(560, (440 * w) / p.h))}px, ${Math.round((64 * w) / p.h)}vh)`,
+      }}
       viewBox={`0 0 ${w} ${p.h}`}
       role={p.live ? 'group' : 'img'}
       aria-label={p.label}
@@ -255,7 +258,30 @@ export function Hit(p: {
   )
 }
 
-export const Task = createContext<{ text?: string; reach?: string }>({})
+export const Task = createContext<{ text?: string; reach?: string; open?: boolean }>({})
+// Controls that a page asks for are in plain view. The rest waits behind a button, so that a lesson
+// isn’t buried under switches. In the gallery, everything is open.
+export function Options({ set, items }: { set: object; items: (readonly [string, ReactNode])[] }) {
+  const { open } = use(Task)
+  const [out, inside] = [true, false].map((want) => items.filter(([key]) => key in set === want))
+  return (
+    <>
+      {out.map(([key, node]) => (
+        <Fragment key={key}>{node}</Fragment>
+      ))}
+      {!!inside.length && (
+        <details className="sim-more" open={open}>
+          <summary>More to try</summary>
+          <div>
+            {inside.map(([key, node]) => (
+              <Fragment key={key}>{node}</Fragment>
+            ))}
+          </div>
+        </details>
+      )}
+    </>
+  )
+}
 // The task of this page. It is ticked off once the numbers meet it, and stays that way.
 export function Goal({ now }: { now: Record<string, number> }) {
   const { text, reach } = use(Task)
@@ -268,7 +294,7 @@ export function Goal({ now }: { now: Record<string, number> }) {
       {won ? <Check /> : <Target />}
       <span>
         <b>{won ? 'You did it. ' : 'Try this: '}</b>
-        {text}
+        {text.split('*').map((s, i) => (i % 2 ? <em key={i}>{s}</em> : s))}
       </span>
     </p>
   )

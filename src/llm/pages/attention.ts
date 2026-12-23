@@ -12,8 +12,8 @@ import {
   lines,
   live,
   page,
-  parts,
   race,
+  sim,
   stack,
   steps,
   strip,
@@ -51,13 +51,28 @@ Attention gives these parts names. Your question is the [[query]], the title is 
       ),
       page(
         'Listening by degrees',
-        `Attention is rarely all or nothing. A word doesn't pick a single neighbor and ignore the rest. It spreads 100% over everyone, giving most to a few and crumbs to many.
+        `Attention is rarely all or nothing. The word *it* doesn't pick a single neighbor and ignore the rest. It spreads 100% over everyone, giving most to a few and crumbs to many. If you multiply all the scores, the shares get harder, until one word takes everything.
 
-That softness is what makes it trainable. If the model picked exactly one word, a tiny change in the numbers would do nothing until the choice suddenly flipped. With shares, every tiny change has a tiny effect, and training can follow it.`,
-        choose('Hard choice|Soft shares', [
-          '{}: *it* reads *ball* and nothing else. Nudge the scores and nothing happens, until it all happens at once.',
-          '{}: *it* takes 52% from *ball* and 18% from *dog*. Nudge the scores and the shares move a little.',
-        ]),
+The softness is what makes it trainable. With a hard choice, a tiny change in the numbers does nothing until the choice suddenly flips. With shares, every tiny change has a tiny effect, and training can follow it.`,
+        sim(
+          'attend',
+          {
+            words: 'the cat sat because it slept',
+            keys: [
+              [0.4, -0.6],
+              [2.6, 1.4],
+              [-1.8, 1.6],
+              [-1.2, -1.4],
+              [1.6, 2.4],
+              [-2.6, 0.6],
+            ],
+            at: 4,
+            query: [1.6, -0.2],
+            sharp: 0.5,
+          },
+          'Turn this soft mix into a hard choice, with at least 98% for one word.',
+          'top>=98',
+        ),
       ),
     ],
     [
@@ -463,12 +478,25 @@ Say one word contributes in the first fifty coordinates and another in the next 
     [
       page(
         'The step in one sentence',
-        `Compare, share out, collect. Those three words describe attention from start to finish, and every line of the formula belongs to one of them.
+        `Compare, share out, collect. Those three words describe attention from start to finish, and you can watch all of them here. The dashed arrow is compared with every word, the bars share out the whole, and the colors are collected into one mix.
 
 What the word walks away with is new. It isn't its old vector and it isn't any neighbor's either. It is a summary of what this word needed from the text so far.`,
-        parts(
-          'row',
-          'Compare=The query meets every key and gives a score for each.|Share out=Softmax turns the scores into shares that add up to 1.|Collect=Each value is scaled by its share, and the results are added.',
+        sim(
+          'attend',
+          {
+            words: 'the old bridge was closed',
+            keys: [
+              [0.3, -0.5],
+              [-2, 1.6],
+              [2.4, 1.2],
+              [-0.8, -1.8],
+              [1.4, -2.2],
+            ],
+            at: 4,
+            query: [2, 0.8],
+          },
+          'Aim the arrow so that the mix comes from several words and nobody gets more than 45%.',
+          'top<=45',
         ),
       ),
     ],
