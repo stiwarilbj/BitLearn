@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-23 | [Databases & Management](2026-12-23-databases.md) | Part 10, in-browser SQLite, ten simulator models and ten interview cases |
 | 2026-12-23 | [Agentic systems and Part 8 integration](2026-12-23-agentic-systems.md) | Course 9, eight interview cases and simulator support across every course |
 | 2026-12-23 | [Oversized icons on the first visit](2026-12-23-first-visit-styles.md) | Labs and four course pages now look right before any lesson has been opened |
 | 2026-12-23 | [Simulators in seven courses](2026-12-23-simulators.md) | 42 simulators on 212 pages: build a neural network, step through code, crash servers, wire up gates. Plus a gallery under Labs |

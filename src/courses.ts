@@ -106,6 +106,20 @@ export const agents = {
 export function isAgent(l: Lesson): l is AgentLesson {
   return 'agent' in l
 }
+import { databaseLessons, databaseUnits, type DatabaseLesson } from './db/course.ts'
+export const databases = {
+  path: 'databases-and-management',
+  title: 'Databases & Management',
+  lessons: databaseLessons,
+  units: databaseUnits,
+  art: './database.webp',
+  alt: 'Three blue and mint database pages with a golden key and a violet table',
+  intro:
+    'Query a real shop database. Follow a lookup through an index, race two buyers and restore a ledger after a crash.',
+}
+export function isDatabase(l: Lesson): l is DatabaseLesson {
+  return 'database' in l
+}
 export const courses = [
   machine,
   systems,
@@ -116,6 +130,7 @@ export const courses = [
   concepts,
   design,
   agents,
+  databases,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -128,6 +143,7 @@ export const allLessons = [
   ...conceptLessons,
   ...designLessons,
   ...agentLessons,
+  ...databaseLessons,
 ]
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
@@ -150,6 +166,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isDatabase(lesson)) return databases
   if (isAgent(lesson)) return agents
   return isDesign(lesson)
     ? design

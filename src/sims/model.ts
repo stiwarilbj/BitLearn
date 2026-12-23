@@ -10,6 +10,16 @@ export type Sims = {
   retry: { index: number }
   council: { index: number }
   evaluator: { index: number }
+  enroll: { index: number }
+  pipelineRows: { index: number }
+  pairing: { index: number }
+  report: { index: number }
+  pool: { index: number }
+  leaves: { index: number }
+  costs: { index: number }
+  checkout: { index: number }
+  restore: { index: number }
+  routing: { index: number }
   incident: { unit: number }
   net: {
     data?: Cloud
@@ -144,6 +154,66 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'Release evaluator',
     about: 'Compare automation policies on shifting tickets.',
     course: 'AI Agents and Agentic Systems',
+    numbers: 'resolved',
+  },
+  enroll: {
+    name: 'Enrollment desk',
+    about: 'Design a key and test a candidate row.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  pipelineRows: {
+    name: 'Query pipeline',
+    about: 'Filter and sort receipts one stage at a time.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  pairing: {
+    name: 'Join workshop',
+    about: 'Watch outer joins preserve unmatched buyers.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  report: {
+    name: 'Report builder',
+    about: 'Compare grouped and running totals.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  pool: {
+    name: 'Buffer pool',
+    about: 'Play a page trace through LRU and FIFO.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  leaves: {
+    name: 'B+ tree explorer',
+    about: 'Trace leaf scans and covering indexes.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  costs: {
+    name: 'Plan cost lab',
+    about: 'Test plan estimates against observed costs.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  checkout: {
+    name: 'Checkout race',
+    about: 'Interleave writes from two clients.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  restore: {
+    name: 'Recovery log',
+    about: 'Restore stock to a chosen commit boundary.',
+    course: 'Databases & Management',
+    numbers: 'resolved',
+  },
+  routing: {
+    name: 'Replica router',
+    about: 'Find a fast copy after a regional outage.',
+    course: 'Databases & Management',
     numbers: 'resolved',
   },
   incident: {

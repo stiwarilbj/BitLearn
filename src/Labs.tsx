@@ -20,6 +20,7 @@ import {
   concepts,
   design,
   agents,
+  databases,
   type Course,
 } from './courses'
 import { SystemIcon } from './Systems'
@@ -31,6 +32,9 @@ import { Gallery, isSim } from './sims/Gallery'
 import './read/read.css'
 import { agentLinks } from './agents/course'
 import { AgentIcon } from './agents/Art'
+import { databaseLinks } from './db/course'
+import { DbIcon } from './db/Art'
+const DatabaseStudio = lazy(() => import('./db/Studio'))
 const AgentStudio = lazy(() => import('./agents/Studio'))
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
@@ -94,6 +98,12 @@ export function Labs({ slug }: { slug?: string }) {
   const sim = systemLabs.find((s) => s.slug === slug)
   const [exercise, pickExercise] = useState(0)
   const unit = labIndex(slug)
+  if (slug && /^db-[0-9]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening database…</p>}>
+        <DatabaseStudio key={slug} unit={Number(slug.slice(-1))} />
+      </Suspense>
+    )
   if (slug && /^agent-[0-7]$/.test(slug))
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
@@ -213,6 +223,13 @@ export function Labs({ slug }: { slug?: string }) {
         <SystemIcon index={2} icon={SlidersHorizontal} />
         Explore all {Object.keys(sims).length} simulators
         <ChevronRight />
+      </button>
+      <h2>{databases.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/db-0')}>
+        <DbIcon unit={0} /> Database interviews and SQL <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
+        <Network /> Database concept map <ArrowRight />
       </button>
       <h2>{agents.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/agent-0')}>
@@ -373,23 +390,25 @@ const systemsLinks = [
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
   const { units, lessons } = course
   const links =
-    course === agents
-      ? agentLinks
-      : course === design
-        ? designLinks
-        : course === concepts
-          ? conceptLinks
-          : course === architecture
-            ? archLinks
-            : course === operating
-              ? osLinks
-              : course === language
-                ? languageLinks
-                : course === dsa
-                  ? interviewLinks
-                  : course === systems
-                    ? systemsLinks
-                    : machineLinks
+    course === databases
+      ? databaseLinks
+      : course === agents
+        ? agentLinks
+        : course === design
+          ? designLinks
+          : course === concepts
+            ? conceptLinks
+            : course === architecture
+              ? archLinks
+              : course === operating
+                ? osLinks
+                : course === language
+                  ? languageLinks
+                  : course === dsa
+                    ? interviewLinks
+                    : course === systems
+                      ? systemsLinks
+                      : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

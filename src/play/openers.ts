@@ -1,3 +1,4 @@
+import {databaseQuestions} from '../db/questions.ts'
 import {agentQuestions} from '../agents/questions.ts'
 import {designQuestions} from '../design/questions.ts'
 import { architecture } from './architecture.ts'
@@ -16,5 +17,5 @@ export const openers: Record<number, Play> = {
   ...operating,
   ...architecture,
   ...concepts,
-  ...designQuestions, ...agentQuestions,
+  ...designQuestions, ...agentQuestions, ...databaseQuestions,
 }

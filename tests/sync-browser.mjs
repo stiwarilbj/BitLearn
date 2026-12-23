@@ -285,7 +285,7 @@ try {
   await click(b, 'Sync')
   await click(b, 'Sync now')
   await b.getByText(/Synced with Google Drive/).waitFor()
-  // Carry a saved capacity setting across devices before exporting all nine courses.
+  // Carry a saved capacity setting across devices before exporting all ten courses.
   await click(a, 'Close')
   await a.goto(url + '#lesson/880')
   await answerFirst(a, allLessons[879])
@@ -331,6 +331,33 @@ try {
   await b.waitForURL(url + '#lesson/944')
   assert.equal(await b.locator('.ai-control').nth(1).locator('button[aria-pressed=true]').innerText(),'On')
   await b.locator('.ai-control').nth(0).locator('button').nth(6).click()
+  await click(b, 'Check answer')
+  await click(b, 'Back to course')
+  await click(b, 'Sync')
+  await click(b, 'Sync now')
+  await b.getByText(/Synced with Google Drive/).waitFor()
+  await click(a, 'Close')
+  await a.goto(url + '#lesson/1024')
+  await answerFirst(a, allLessons[1023])
+  await click(a, 'Check answer')
+  await click(a, 'Continue')
+  await reach(a, 1024, 'between')
+  await a.locator('.db-control').nth(0).locator('button').nth(1).click()
+  await click(a, 'Bookmark lesson')
+  await click(a, 'Exit lesson')
+  await click(a, 'Sync')
+  await click(a, 'Sync now')
+  await a.getByText(/Synced with Google Drive/).waitFor()
+  await click(b, 'Sync now')
+  await b.getByText(/Synced with Google Drive/).waitFor()
+  await click(b, 'Close')
+  await b.goto(url + '#databases-and-management')
+  await click(b, 'Continue course')
+  await b.waitForURL(url + '#lesson/1024')
+  assert.equal(await b.locator('.db-control').nth(0).locator('button[aria-pressed=true]').innerText(), 'East')
+  for (const [j, option] of [...'0351'].entries()) {
+    await b.locator('.db-control').nth(j).locator('button').nth(+option).click()
+  }
   await click(b, 'Check answer')
   await click(b, 'Back to course')
   await click(b, 'Sync')
@@ -387,10 +414,13 @@ try {
   await click(third, 'AI Agents and Agentic Systems')
   await third.getByText(/1 of 64/).waitFor()
   await third.locator('.row').getByText('Challenge · Release review').waitFor()
+  await click(third, 'Databases & Management')
+  await third.getByText(/1 of 80/).waitFor()
+  await third.locator('.row').getByText('Challenge · Regional outage').waitFor()
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all nine courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all ten courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

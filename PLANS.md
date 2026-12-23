@@ -2,6 +2,43 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 10 · Databases & Management
+
+[Start the course](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [Unit links and SQL instructions](README.md#databases--management) · [Rehearse an interview](https://stiwarilbj.github.io/BitLearn/#labs/db-0)
+
+Allow about an hour for each unit. The first seven lessons take about seven minutes each, followed by a ten-minute challenge. A learner who already uses SQL can start with the [plan regression](https://stiwarilbj.github.io/BitLearn/#labs/db-6) or [flash sale](https://stiwarilbj.github.io/BitLearn/#labs/db-7) and revisit the concepts that explain a surprising result.
+
+### What to practice
+
+| Sequence | Main question | What a strong answer shows |
+| --- | --- | --- |
+| 1. Relational design | Can a retry create a second registration? | Define the meaning of one row. Separate uniqueness, references, domain checks and the transaction that protects capacity. |
+| 2. Query semantics | Which receipt wins if two totals tie? | Separate unknown amounts from zero. Explain the ordering, tie breaker and empty result. |
+| 3. Joins | Why did a customer disappear? | Trace the unmatched row. Move the filter between ON and WHERE. Explain why joining before counting can inflate totals. |
+| 4. Reports | Which buyers return more than once? | Filter receipts, qualify groups and choose a window frame to preserve transaction detail. |
+| 5. Storage | Why did a larger cache halve reads? | Trace reuse distance, eviction order and the extra cost of writing a modified page. |
+| 6. Access paths | Can two reads cover six keys? | Account for the root, each leaf and any fetches from the table. Consider how adding columns changes capacity. |
+| 7. Planning | What if an estimate misses by ten rows? | Compare estimated and observed work under a spill. Explain which observation would change the plan choice. |
+| 8. Concurrency | Could two sales leave stock at zero when only one item existed? | Check sales plus stock. Find the stale read, choose a guard and explain how a retry acquires a fresh view. |
+| 9. Recovery | When is a backup usable? | Check archive coverage, locate a safe target and replay only committed effects in this model. Verify the restored balance. |
+| 10. Operations | Can a fast replica show a fresh receipt? | Set a version floor and separate catch-up time from read latency. Explain the fallback if the archive is unavailable. |
+
+### A 35-minute mock interview
+
+Use [Reconcile both sides](https://stiwarilbj.github.io/BitLearn/#labs/db-2). Keep the worked answer collapsed. Write your design in the scratchpad and talk through it aloud.
+
+1. **Five minutes** to define the output. Does a customer without any receipts need a row? Is the guest purchase a valid sale? Name the keys you will preserve before choosing a join.
+2. **Ten minutes** to estimate the row count and test the idea. Pin an inner join and switch to a full join. Trace the extra rows. Inspect both source tables, select **Show matching SQL** and run the generated query.
+3. **Ten minutes** to change one requirement. Include only paid matches while preserving customers. Move the condition between ON and WHERE. Explain which rows no longer qualify and how you would test that invariant.
+4. **Five minutes** for the follow-up. Outline a reconciliation check for duplicated IDs before totaling money. Describe which mismatch would block the report.
+5. **Five minutes** to read the worked answer and score the three self-review items. Re-run the experiment with a single buyer. Explain any change in the number of unmatched orders.
+
+### Course and lab boundaries
+
+The original course proposal below remains in the archive. Part 10 expands it to 80 lessons and uses SQLite through sql.js for local execution. The editor can run multiple statements, show result grids and report SQLite errors. A new worker and seeded database isolate every run. Interview notes and SQL changes are temporary. Use the graded lesson when you want to save progress.
+
+The storage and operations labs use deliberately small traces. The plan lab uses illustrative work units. The checkout lab schedules two shoppers deterministically. The recovery lab accounts for committed effects only. Replica catch-up advances one version per tick without fixing the tick duration. State those assumptions when using a result in an interview.
+
 ## Part 9 · AI Agents and Agentic Systems
 
 [Start the course](README.md#ai-agents-and-agentic-systems) or go directly to the [interview room](https://stiwarilbj.github.io/BitLearn/#labs/agent-0). Each unit takes about 52 minutes at the suggested pace. The final challenge uses the same controls as the interview room, so you can rehearse before completing the lesson.
@@ -70,7 +107,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-19) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -215,7 +252,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-19) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -437,7 +474,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-19) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -615,7 +652,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-19) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

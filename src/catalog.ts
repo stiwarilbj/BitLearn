@@ -40,7 +40,7 @@ export const catalog = {
   'Networks and infrastructure': [
     'Internet Fundamentals',
     'Networking',
-    'Databases and Management',
+    'Databases & Management',
     'Distributed Systems',
     'Scalability, Security and Reliability',
     'Web Applications',
