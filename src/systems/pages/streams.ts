@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -69,9 +69,18 @@ Ask what a missing message would cost, and what a doubled one would cost.`,
         `The confirmation is called an [[acknowledgment]]. It’s a handover: before it, the broker is responsible for the message. After it, the worker is.
 
 So confirm only when you could answer for it. That’s a good rule for people, too.`,
-        guess(
-          'A worker takes 100 messages at once, confirms all of them and then starts. It crashes at number 30. What’s lost?',
-          'Nothing, the broker has them=It deleted them when they were confirmed.|The one it was working on=The others were confirmed as well, and nobody will send them again.|*About 70 messages=Right. Everything that was confirmed and not done yet is gone.',
+        python(
+          `taken = 100
+confirmed = 100  # try 30
+crashes_during = 30
+
+# The broker sends unconfirmed jobs again. Confirmed ones are yours.
+gone = confirmed - crashes_during + 1
+print("gone for good:", gone)
+print("sent again:", taken - confirmed)`,
+          'Confirm one by one: set `confirmed` to `30`.',
+          'confirmed = 100 ~> confirmed = 30',
+          'gone for good: 1',
         ),
       ),
     ],
@@ -182,9 +191,22 @@ What you *can* have is a result that looks as if it had been delivered once. An 
         `The trick needs one store that holds both the list and the result. What if the effect is an email, or a payment at another company? Then you can’t put both into one transaction.
 
 In that case, hand the ID to the other side and let *them* tick it off. Many payment services accept such a key for exactly this reason.`,
-        guess(
-          'You print shipping labels from a queue. The printer can’t remember IDs. What’s the best you can do?',
-          'Exactly one label, guaranteed=The printer can’t help you, so there’s always a small gap.|*Print, save the ID, expect a rare double=Right. A second label is easier to deal with than a missing one.|Never confirm any message=Then you’ll print labels until the paper runs out.',
+        python(
+          `printer_knows_ids = False  # try True
+labels = []
+
+def print_label(order):
+    if printer_knows_ids and order in labels:
+        return
+    labels.append(order)
+
+print_label("order 5")
+# Crash right here, before "order 5 is done" was saved.
+print_label("order 5")
+print("labels:", len(labels))`,
+          'Let the other side check: set `printer_knows_ids` to `True`.',
+          'printer_knows_ids = False ~> printer_knows_ids = True',
+          'labels: 1',
         ),
       ),
     ],
@@ -257,9 +279,16 @@ Choose it generously at the start. Adding partitions later changes which key goe
         `People often ask for *everything in order*. It means one partition, one worker, and one slow message that stops the world.
 
 Almost always, you need less. Ask *which two events must never be swapped?*, and give those the same key.`,
-        guess(
-          'A game sends every player’s moves through a stream. What’s a good key?',
-          'One key for everything=Then a single worker handles all the moves in the world.|*The match ID=Yes. Moves within a match stay in order, and matches run side by side.|The time of the move=Each move would land in a different place.',
+        python(
+          `matches, moves_per_second = 50, 1000
+lanes = 1  # try 50
+
+# Order holds within a lane, and each lane has one worker.
+print(moves_per_second // lanes, "moves per second in each lane")
+print("moves of one match stay in order:", lanes <= matches)`,
+          'One lane per match: set `lanes` to `50`.',
+          'lanes = 1 ~> lanes = 50',
+          '20 moves per second in each',
         ),
       ),
     ],

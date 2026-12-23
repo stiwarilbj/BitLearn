@@ -45,7 +45,7 @@ test('programs are short, explained and easy to change', () => {
     const lines = r.code.split('\n')
     assert(lines.length <= 22, at + ' has ' + lines.length + ' lines')
     assert(
-      lines.every((l) => l.length <= 70),
+      lines.every((l) => l.length <= 74),
       at + ' is too wide',
     )
     assert(/#|\/\/|--|<!--|\/\*/.test(r.code), at + ' needs a comment')

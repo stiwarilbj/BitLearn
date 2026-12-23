@@ -1,9 +1,9 @@
+import { python } from '../../run/model.ts'
 import {
   branch,
   choose,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lengths,
@@ -104,9 +104,17 @@ It’s the promise you’d expect naively. That’s why programs are so easy to 
         `Here’s a good way to check. Ana saves a file, sees *saved*, and calls Ben. Ben opens the file. Does he see her change?
 
 The phone call is invisible to the storage. No message inside the system tells it that Ben’s read comes later. A linearizable system gets it right anyway, since it respects real time.`,
-        guess(
-          'Ana’s save was confirmed at 3:00. Ben opens the file at 3:01 and sees the old text. Is the storage linearizable?',
-          'Yes, copies need a minute=A linearizable system may not show the delay.|*No=The save was over before the read began. The read has to return it.|It depends on the distance=The contract doesn’t mention distance.',
+        python(
+          `save = (55, 60)  # started and confirmed, in seconds
+ben_opens = 61  # try 58
+
+if ben_opens > save[1]:
+    print("The save was over. Ben must see the new text.")
+else:
+    print("Both at the same time. Old or new, either is fine.")`,
+          'Read during the save: set `ben_opens` to `58`.',
+          'ben_opens = 61 ~> ben_opens = 58',
+          'either is fine',
         ),
       ),
       page(
@@ -231,9 +239,18 @@ Then check the reads. If some way of shuffling makes all of them right, the hist
         `The missing rule matters as soon as people talk outside the system. Ann finishes her write and calls Bob. Bob looks and sees the old value. In a sequential system, that’s allowed.
 
 So the phone call test fails here. If your users have phones, that’s worth thinking about.`,
-        guess(
-          'Ann’s write is finished at noon. At 12:05, Bob reads the old value. Is this sequentially consistent?',
-          'Never=The rule about real time is exactly what’s missing here.|*It can be=The shared order may put Bob’s read before Ann’s write, whatever the clock says.|Only if Ann wrote twice=The number of writes doesn’t matter.',
+        python(
+          `respects_clock = False  # try True
+ann_done, bob_reads = 12.00, 12.05
+
+if respects_clock and bob_reads > ann_done:
+    print("Bob must see: new")
+else:
+    # Only the order inside each person's own steps counts.
+    print("Bob may see: old or new")`,
+          'Demand real time: set `respects_clock` to `True`.',
+          'respects_clock = False ~> respects_clock = True',
+          'Bob must see: new',
         ),
       ),
     ],
@@ -459,9 +476,22 @@ So if you’re unsure, the stricter one is the safe choice. You’ll pay for it 
         `Hardly any product uses a single contract for everything. A shop reads its catalog from a copy nearby and checks the stock strictly at the moment of purchase.
 
 Many databases let you choose for each request. The hard part is deciding on purpose and not by accident.`,
-        guess(
-          'A page shows “3 left in stock”, read from a copy that may be old. Is that okay?',
-          'No, stock must always be exact=On a page that you’re only looking at, a small error does no harm.|*Yes, if the purchase itself checks again=Right. The strict check belongs at the moment that counts.|Yes, always=If the purchase trusted this number too, you’d sell things you don’t have.',
+        python(
+          `check_again = True  # try False
+page_shows, really_left = 3, 1  # the page reads an old copy
+
+sold = 0
+for customer in range(page_shows):
+    # The strict check happens only at the checkout.
+    if check_again and sold >= really_left:
+        print("customer", customer + 1, "is told: sold out")
+        continue
+    sold += 1
+print("sold", sold, end=", ")
+print("had", really_left)`,
+          'Sell without a second look: set `check_again` to `False`.',
+          'check_again = True ~> check_again = False',
+          'sold 3, had 1',
         ),
       ),
     ],

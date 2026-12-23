@@ -10,18 +10,18 @@
 
 ## Where it stands
 
-| Course                               | Programs | Models and simulators | Text | Mixed | Hands-on | Quizzes |
-| ------------------------------------ | -------- | --------------------- | ---- | ----- | -------- | ------- |
-| Machine Learning                     | 209      | 75                    | 41%  | 31%   | 28%      | gone    |
-| Distributed Systems                  | 42       | 22                    | 41%  | 30%   | 29%      | next    |
-| DSA to Pass Interviews               | 49       | 39                    | 42%  | 31%   | 28%      | next    |
-| Large Language Models                | 57       | 19                    | 43%  | 30%   | 27%      | next    |
-| Operating Systems                    | 55       | 25                    | 43%  | 28%   | 30%      | next    |
-| Computer Architecture                | 69       | 42                    | 41%  | 28%   | 30%      | next    |
-| CS Concepts for Technical Interviews | 66       | 28                    | 42%  | 28%   | 30%      | next    |
-| System Design Interviews             | 64       | 8                     | 43%  | 29%   | 29%      | next    |
-| AI Agents and Agentic Systems        | 32       | 32                    | 43%  | 29%   | 29%      | next    |
-| Databases & Management               | 80       | 10                    | 43%  | 29%   | 29%      | next    |
+| Course | Programs | Models and simulators | Text | Mixed | Hands-on | Quizzes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Machine Learning | 209 | 75 | 41% | 31% | 28% | gone |
+| Distributed Systems | 232 | 57 | 41% | 30% | 29% | gone |
+| DSA to Pass Interviews | 49 | 39 | 42% | 31% | 28% | next |
+| Large Language Models | 57 | 19 | 43% | 30% | 27% | next |
+| Operating Systems | 55 | 25 | 43% | 28% | 30% | next |
+| Computer Architecture | 69 | 42 | 41% | 28% | 30% | next |
+| CS Concepts for Technical Interviews | 66 | 28 | 42% | 28% | 30% | next |
+| System Design Interviews | 64 | 8 | 43% | 29% | 29% | next |
+| AI Agents and Agentic Systems | 32 | 32 | 43% | 29% | 29% | next |
+| Databases & Management | 80 | 10 | 43% | 29% | 29% | next |
 
 ## How it works
 

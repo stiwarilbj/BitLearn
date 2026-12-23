@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
@@ -6,7 +7,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   lanes,
   lesson,
   note,
@@ -84,9 +84,19 @@ That’s why computers have a second clock. It says nothing about the time of da
         `Some databases settle conflicts by keeping the change with the later time. It sounds fair until one clock runs fast.
 
 From then on, that server wins every argument, including the ones it should have lost. No error is ever reported.`,
-        guess(
-          'Server A’s clock is 5 seconds ahead. Ben saves on A. Two seconds later, Cleo saves the same field on B. Which one is kept?',
-          'Cleo’s, it’s newer=It is newer, but A’s stamp is 3 seconds later than B’s.|*Ben’s=Right. His stamp is higher, so Cleo’s newer change quietly disappears.|Both=With this rule, only one can stay.',
+        python(
+          `a_ahead = 5  # seconds that A's clock is fast, try -5
+
+saves = [("Ben", 100 + a_ahead),  # saved first, on A
+         ("Cleo", 102)]  # saved two seconds later, on B
+for name, stamp in saves:
+    print(name, "has stamp", stamp)
+
+# "The latest stamp wins" sounds fair.
+print("kept:", max(saves, key=lambda s: s[1])[0])`,
+          'Reverse it: let B run fast instead. Set `a_ahead` to `-5`.',
+          'a_ahead = 5 ~> a_ahead = -5',
+          'kept: Cleo',
         ),
       ),
     ],
@@ -328,9 +338,18 @@ So the numbers are good at saying *no* and bad at saying *yes*.`,
         `A single number has to describe the whole past. When a machine jumps from 3 to 91, it forgets *who* pulled it there and what it already knew itself.
 
 If you need to tell real conflicts from harmless sequences, one number isn’t enough. You need one per machine, and that’s what comes next.`,
-        guess(
-          'Two people changed the same document. The stamps are 14 and 20. Was there a conflict?',
-          'Yes, clearly=The second person may have seen the first change and built on it.|No, 20 is simply newer=It could also be an edit made without knowing about 14.|*You can’t tell=Right. The numbers would look the same in both cases.',
+        python(
+          `had_read_it = False  # did the second person see edit 14? try True
+
+first = 14
+second = max(first, 19) + 1 if had_read_it else 20
+print("stamps:", first, "and", second)
+
+# Both stories lead to the same two numbers.
+print("the truth:", "no conflict" if had_read_it else "a conflict")`,
+          'Let the second person see the first edit: set `had_read_it` to `True`.',
+          'had_read_it = False ~> had_read_it = True',
+          'the truth: no conflict',
         ),
       ),
     ],
@@ -511,9 +530,16 @@ So it waits. As soon as the post is there, both are shown.`,
         `Two comments that don’t know each other can be shown in any order. So your phone and mine may show them differently, and neither is wrong.
 
 It’s a good deal. You get order where it matters, and speed everywhere else.`,
-        guess(
-          'Two friends compare phones. One shows the hearts first, the other shows a comment first. Both show the post on top. Is that a bug?',
-          'Yes, the phones must match=They would have to coordinate every heart, and it would gain nothing.|*No=The heart and the comment are independent. Only the post has to come first.|Only if the clocks are wrong=Clocks aren’t even used here.',
+        python(
+          `phones = {"A": ["post", "heart", "comment"],
+          "B": ["post", "comment", "heart"]}
+
+for name, feed in phones.items():
+    # Hearts and comments are free. The post has to come first.
+    print(name + ":", "fine" if feed[0] == "post" else "wrong", feed)`,
+          'Break the one rule: put `"post"` last on phone B.',
+          '"B": ["post", "comment", "heart"] ~> "B": ["comment", "heart", "post"]',
+          'B: wrong',
         ),
       ),
     ],

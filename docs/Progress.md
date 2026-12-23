@@ -9,7 +9,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Course | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Machine Learning | 88 | 632 | 41% | 31% | 28% | 209 | 75 |
-| Distributed Systems | 96 | 474 | 41% | 30% | 29% | 42 | 22 |
+| Distributed Systems | 96 | 666 | 41% | 30% | 29% | 232 | 57 |
 | DSA to Pass Interviews | 88 | 464 | 42% | 31% | 28% | 49 | 39 |
 | Large Language Models | 128 | 677 | 43% | 30% | 27% | 57 | 19 |
 | Operating Systems | 144 | 674 | 43% | 28% | 30% | 55 | 25 |
@@ -19,7 +19,7 @@ Where the project stands and what changed, updated with every change. For the de
 | AI Agents and Agentic Systems | 64 | 320 | 43% | 29% | 29% | 32 | 32 |
 | Databases & Management | 80 | 400 | 43% | 29% | 29% | 80 | 10 |
 
-All ten courses are complete: 1,024 lessons, 5,213 pages, 723 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All ten courses are complete: 1,024 lessons, 5,405 pages, 913 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -6,7 +7,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -71,9 +71,18 @@ That’s [[partial failure]], and it’s the reason this course exists. The hard
         `A crashed server sends no reply. A busy server sends no reply *yet*. Until the answer arrives, the two are impossible to tell apart, no matter how clever your program is.
 
 So the caller has to make a decision without knowing. It can keep waiting, or it can give up and say *I don’t know*.`,
-        guess(
-          'You waited 10 seconds for a reply. What have you learned?',
-          'The server is down=It might be healthy and buried in work.|The request was lost=It could just as well be the reply.|*There was no reply within 10 seconds=That’s all of it. Every other conclusion needs more evidence.',
+        python(
+          `waited = 10  # seconds, try 15
+busy_server_replies_after = 12
+
+if waited >= busy_server_replies_after:
+    print("A reply! It was only busy.")
+else:
+    print("No reply within", waited, "seconds.")
+    print("Crashed? Busy? Nobody can tell yet.")`,
+          'Wait `15` seconds. What can you say now?',
+          'waited = 10 ~> waited = 15',
+          'only busy',
         ),
       ),
     ],
@@ -349,9 +358,20 @@ The caller should be prepared, though. After a retry, *not found* can be very go
         `*Set status to shipped* is harmless to repeat. But what if the server also sends an email each time? The data is fine, and the customer has three messages.
 
 Idempotence is a promise about *all* the effects you care about. Emails, invoices and log entries count too.`,
-        guess(
-          '“Set address to 5 Main St” arrives twice. In between, the user changed it to 9 Oak Ave. What now?',
-          'No problem, it’s idempotent=It’s idempotent only if nothing happens in between.|*The old address is back=Right. A late repeat can overwrite something newer. That’s where version numbers help.|The server rejects it=Not unless you give it a way to notice.',
+        python(
+          `minutes_late = 30  # when the repeated request arrives, try 0
+
+requests = [(0, "5 Main St"), (10, "9 Oak Ave"),
+            (minutes_late, "5 Main St")]
+address = None
+# The server handles them in the order in which they arrive.
+for minute, new in sorted(requests, key=lambda r: r[0]):
+    address = new
+    print("minute", minute, "->", address)
+print("final address:", address)`,
+          'Send the repeat right away: set `minutes_late` to `0`.',
+          'minutes_late = 30 ~> minutes_late = 0',
+          'final address: 9 Oak Ave',
         ),
       ),
     ],
@@ -520,9 +540,23 @@ So it belongs in the database, and the database itself should refuse a second ro
         `The request ID protects you from *yourself*, from your own repeats. It does nothing against someone else who wants the same thing at the same moment. They have a different ID, and both are perfectly new.
 
 For that, you need a second rule about the thing itself: *one room, one night, one guest*.`,
-        guess(
-          'Two people book the last room at the same second, with different request IDs. What stops them both from getting it?',
-          'The request IDs=They’re different, so both look like new requests.|*A unique rule on room and night=Yes. The database accepts one row and refuses the other.|A shorter timeout=That only changes how long they wait.',
+        python(
+          `one_guest_per_seat = True  # try False
+
+seen_ids, guests = set(), []
+for request_id, guest in [("id-1", "Mia"), ("id-1", "Mia"),
+                          ("id-2", "Tom")]:
+    if request_id in seen_ids:
+        continue  # Mia's own repeat
+    seen_ids.add(request_id)
+    if one_guest_per_seat and guests:
+        print(guest, "is told: already taken")
+    else:
+        guests.append(guest)
+print(len(guests), "guests in H4:", guests)`,
+          'Drop the seat rule: set `one_guest_per_seat` to `False`.',
+          'one_guest_per_seat = True ~> one_guest_per_seat = False',
+          '2 guests in H4',
         ),
       ),
       page(

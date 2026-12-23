@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   chips,
   choose,
   compare,
   dial,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -254,9 +254,21 @@ If they’re spread out, even a small change needs several machines to agree. Th
         `Sooner or later somebody asks a question that doesn’t fit your key. *Which customers bought this book?* The data is sorted by customer, not by book.
 
 You could ask all the shards. Or you could keep a [[secondary index]], a second list sorted by book. It makes this question fast and every write slower, since two places have to be updated.`,
-        guess(
-          'You have 50 shards, and an unusual report runs once a night. What’s the simplest solution?',
-          'A second index=It would slow down every write all day for one report at night.|*Ask all 50 shards=Fine. Once a night, a slow query is no problem.|Change the shard key=Then the common queries would become slow.',
+        python(
+          `shards = 50
+writes_per_day = 200000
+reports_per_day = 1  # try 50000
+
+# Without an index, every report visits every shard.
+without_index = reports_per_day * shards
+# With one, every write has to update a second place.
+with_index = writes_per_day + reports_per_day
+
+print("extra work without:", without_index, " with:", with_index)
+print("ask all" if without_index < with_index else "build the index")`,
+          'Ask it all day: set `reports_per_day` to `50000`.',
+          'reports_per_day = 1 ~> reports_per_day = 50000',
+          'build the index',
         ),
       ),
     ],
@@ -473,9 +485,18 @@ So the copy is old from the first second. The trick is to make it *less* old unt
         `A move combines two things you know. A [[snapshot]] is the data as it was at one moment. The [[log]] is everything that changed since then. Together, they give you the present.
 
 You only have to be careful about the seam. The log must start exactly where the snapshot ends.`,
-        guess(
-          'The snapshot contains changes up to number 500, and the log you copied starts at 510. What happens?',
-          'Nothing, it’s close enough=Nine changes are missing, and nobody will tell you.|*Changes 501 to 509 are lost=Right. That’s the kind of mistake you find out about weeks later.|They’re copied twice=That would be the case if the log started earlier, and it would be harmless.',
+        python(
+          `snapshot_ends_at = 500
+log_starts_at = 510  # try 501
+
+# The first change in the log has to follow the snapshot directly.
+gap = log_starts_at - snapshot_ends_at - 1
+print("changes lost:", max(gap, 0))
+if gap > 0:
+    print("numbers", snapshot_ends_at + 1, "to", log_starts_at - 1)`,
+          'Start the log in time: set `log_starts_at` to `501`.',
+          'log_starts_at = 510 ~> log_starts_at = 501',
+          'changes lost: 0',
         ),
       ),
     ],

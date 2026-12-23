@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   choose,
   code,
   compare,
   dial,
-  guess,
   labels,
   lanes,
   lesson,
@@ -183,9 +183,17 @@ It’s the safe direction. Calling something off that hasn’t happened does no 
         `Before voting, a participant is free. It can refuse for any reason. After a yes, it’s bound, and only the coordinator’s decision can free it.
 
 Keep that asymmetry in mind. It’s the root of the problem we’ll meet in the lesson after next.`,
-        guess(
-          'A participant has voted yes and now notices that its disk is getting full. Can it still back out?',
-          'Yes, it’s an emergency=The others may already have committed because of its yes.|*No=Right. It should have reserved the space before voting.|Yes, if it tells the coordinator quickly=The decision may already be on its way.',
+        python(
+          `voted = True  # already said yes? try False
+disk_is_full = True
+
+if disk_is_full and not voted:
+    print("free to say no, nobody relies on it yet")
+elif disk_is_full:
+    print("bound by the yes: the others may have finished already")`,
+          'Look before the vote: set `voted` to `False`.',
+          'voted = True ~> voted = False',
+          'free to say no',
         ),
       ),
     ],
@@ -299,9 +307,20 @@ That’s how many modern databases do it: two-phase commit between the shards, a
         `Many databases let an administrator decide by hand: *commit this one*, *abort that one*. It frees the locks, and if the guess was wrong, the data no longer adds up.
 
 It’s an emergency exit. You can use it, and an alarm should go off when you do.`,
-        guess(
-          'At night, a prepared transaction has blocked an important table for an hour. What’s the best first step?',
-          'Abort it=The other side may have committed. Check first.|Restart the database=A prepared transaction survives restarts. That’s its whole purpose.|*Look for the decision at the coordinator=Yes. If you find the record, you don’t have to guess.',
+        python(
+          `looked_it_up = False  # try True
+coordinator_wrote = "commit"
+other_side = "commit"  # it already finished
+
+decision = coordinator_wrote if looked_it_up else "abort"
+print("you press:", decision)
+if decision == other_side:
+    print("the accounts still add up")
+else:
+    print("money is missing, nobody knows why")`,
+          'Look it up first: set `looked_it_up` to `True`.',
+          'looked_it_up = False ~> looked_it_up = True',
+          'the accounts still add up',
         ),
       ),
     ],
@@ -403,9 +422,17 @@ Nobody holds locks for minutes while a slow partner thinks about it. That’s th
         `A canceled booking leaves traces. For a while, the hotel really was full, and somebody else was turned away. The refund appears on your statement as a second line.
 
 So a saga isn’t [[atomic]] in the strict sense. Others can see the middle of it, and you have to be okay with that.`,
-        guess(
-          'During a saga, another customer sees “hotel full”. Ten seconds later, the booking is canceled. What went wrong?',
-          'The saga has a bug=It did exactly what it’s designed to do.|*Nothing, that’s the price=Right. Intermediate states are visible. For a hotel room, that’s usually fine.|The hotel’s clock=No clock is involved.',
+        python(
+          `look_at = 2  # minute at which another guest checks, try 1
+free = {1: 1, 2: 0, 3: 1}  # booked at 2, canceled at 3
+
+print("minute", look_at, "-> rooms free:", free[look_at])
+if free[look_at] == 0:
+    # The saga did everything right, and this guest is still gone.
+    print("the other guest leaves")`,
+          'Look before the booking: set `look_at` to `1`.',
+          'look_at = 2 ~> look_at = 1',
+          'rooms free: 1',
         ),
       ),
       page(

@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
@@ -6,7 +7,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lanes,
   lesson,
   note,
@@ -62,9 +62,16 @@ Often there's an easy fix. Don't send *the total is now 6*. Send *I added one*. 
         `When the change is more complicated, there are two schools. The [[pessimistic]] one locks the value first, so that nobody else can touch it. The [[optimistic]] one doesn’t lock, but checks at the end whether anybody was there.
 
 Locks are good when conflicts are common. Checking is better when they’re rare, since nobody ever has to wait.`,
-        guess(
-          'A wiki page is edited by one person at a time, almost always. What fits better?',
-          'Lock it while someone is editing=Then a person who goes to lunch blocks the page.|*Check for conflicts when saving=Right. Usually there’s no conflict, and nobody had to wait.|Nothing at all=Once a month, somebody’s work disappears without a trace.',
+        python(
+          `others = 30  # people editing the same page, try 1
+
+lock_cost = 10  # everyone waits a little, every time
+retry_cost = 8 * others  # more people, more repeated work
+print("locking:", lock_cost, " checking:", retry_cost)
+print("cheaper:", "locking" if lock_cost < retry_cost else "checking")`,
+          'Make conflicts rare: set `others` to `1`.',
+          'others = 30 ~> others = 1',
+          'cheaper: checking',
         ),
       ),
     ],
@@ -181,9 +188,18 @@ So merging is part of *your* program. It’s worth writing it before the first c
         `If nobody ever merges, the siblings pile up. Every reader gets all of them, and the record grows and grows.
 
 That usually means that the program writes without having read first. It never says *I’ve seen these*, so the store has to keep everything.`,
-        guess(
-          'A program writes to a record without reading it first. What will the store do with each write?',
-          'Replace the old value=It can’t know whether the program has seen the old value.|*Keep it as another sibling=Right. Without any history, every write looks independent.|Refuse it=Most stores of this kind accept everything.',
+        python(
+          `read_first = False  # try True
+siblings = []
+
+for write in range(1, 6):
+    if read_first:
+        siblings = []  # I've seen these, my text replaces them
+    siblings.append("text " + str(write))
+print("siblings:", len(siblings), siblings)`,
+          'Read before you write: set `read_first` to `True`.',
+          'read_first = False ~> read_first = True',
+          'siblings: 1',
         ),
       ),
     ],
@@ -293,9 +309,19 @@ There’s no question about who’s right. Everything both of you did is in ther
         `There’s one thing this simple set can’t do: remove something. If you delete *milk* on your phone, the next merge brings it back from the other one. *It’s in one of the lists, so it belongs in the result.*
 
 There are ways around it, and each costs some extra bookkeeping. That’s the subject of the lesson after next.`,
-        guess(
-          'Which list can live with a set that only grows?',
-          'Items in a shopping cart=People take things out again.|*IDs of handled messages=Yes. Once handled, always handled.|People who are online=They leave, and the set can’t show it.',
+        python(
+          `can_be_removed = False  # try True (people who go offline)
+here, there = {"Ann", "Bo"}, {"Ann", "Bo"}
+
+if can_be_removed:
+    here.discard("Ann")
+merged = here | there
+print(sorted(merged))
+if can_be_removed:
+    print("Ann is still listed, that's wrong")`,
+          'Track who’s online instead: set `can_be_removed` to `True`.',
+          'can_be_removed = False ~> can_be_removed = True',
+          'Ann is still listed',
         ),
       ),
     ],
@@ -358,9 +384,18 @@ It’s a common pattern. If something can’t be merged, split it into parts tha
         `The fire department says that at most 100 people may be inside. Can the guards make sure of that without talking? No. Each sees only their own door plus some old news from the other.
 
 A counter like this always adds up *in the end*. It can’t stop the hundred-and-first visitor.`,
-        guess(
-          'How can both doors respect a limit of 100 without calling each other all the time?',
-          'Close one door=It works, and it isn’t very friendly.|*Give each door 50 places in advance=Right. Each guard only watches their own share.|Merge more often=There will always be a moment in which both let someone in.',
+        python(
+          `own_limit = 100  # what each door allows, try 50
+arriving = {"A": 70, "B": 60}
+
+inside = 0
+for door, people in arriving.items():
+    # A guard sees only their own door.
+    inside += min(people, own_limit)
+print("inside:", inside, "of 100 allowed")`,
+          'Hand out places in advance: set `own_limit` to `50`.',
+          'own_limit = 100 ~> own_limit = 50',
+          'inside: 100',
         ),
       ),
     ],
@@ -468,9 +503,18 @@ The downside is that one shop may be sold out while the other still has some.`,
         `There’s a third way, and airlines have used it for decades. Sell without checking, and make it up to people if it goes wrong. An apology and a voucher can be cheaper than coordinating every sale.
 
 It’s not a technical decision. It depends on what being wrong costs, and who pays for it.`,
-        guess(
-          'For which of these would you accept selling one too many now and then?',
-          'Operating rooms in a hospital=An apology won’t do.|*T-shirts in an online shop=Right. Send a voucher, and print another one.|The last seat in a rescue helicopter=Some rules have to hold every time.',
+        python(
+          `apology = 10  # cost of telling someone "sorry", try 5000
+mistakes_per_year = 20
+asking_costs = 3000  # slower sales, per year
+
+risk = apology * mistakes_per_year
+print("apologies:", risk, " asking:", asking_costs)
+print("ask before every sale" if risk > asking_costs
+      else "sell now, say sorry sometimes")`,
+          'Sell something you can’t replace: set `apology` to `5000`.',
+          'apology = 10 ~> apology = 5000',
+          'ask before every sale',
         ),
       ),
     ],

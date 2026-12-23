@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   labels,
   lanes,
   lengths,
@@ -74,9 +74,17 @@ You ask all five, take the first three answers and move on. The other two get th
         `A machine can say *got it* when the data is in memory or when it’s on disk. The first is faster. The second survives a power cut.
 
 If three machines have it only in memory and the whole building loses power, three witnesses are worth nothing.`,
-        guess(
-          'Three copies in one room confirm a write from memory. What’s the weak spot?',
-          'Three is too few=Three is fine if they fail independently.|*They can all fail together=Yes. One power cut hits all three. Use different rooms, or write to disk first.|Memory is slower than disk=It’s the other way around.',
+        python(
+          `stored_in = "memory"  # try "disk"
+servers = ["A", "B", "C"]
+print(len(servers), "servers say: got it")
+
+# The lights go out in the whole building.
+copies = servers if stored_in == "disk" else []
+print("copies left:", len(copies))`,
+          'Write to disk first: set `stored_in` to `"disk"`.',
+          'stored_in = "memory" ~> stored_in = "disk"',
+          'copies left: 3',
         ),
       ),
     ],
@@ -187,9 +195,22 @@ It’s almost free, and it works best for data that’s read often. Popular reco
         `A record that’s never read is never repaired this way. If the machines with the new version fail one after another, only the old one is left.
 
 So there’s a second process in the background. It compares copies in pairs, finds the differences and fixes them, slowly and all the time.`,
-        guess(
-          'Comparing two copies with a billion records each sounds expensive. How do you make it cheap?',
-          'Compare only the newest ones=An old record may be the one that’s wrong.|*Compare checksums of large blocks first=Right. If the checksums match, the whole block is equal, and you can skip it.|Copy everything again=That’s the expensive version.',
+        python(
+          `copies = {"A": [10, 20, 30, 40], "B": [10, 20, 30, 40]}
+
+def checksum(block):
+    return sum((i + 1) * value for i, value in enumerate(block)) % 97
+
+for number, start in enumerate((0, 2), start=1):
+    a = checksum(copies["A"][start:start + 2])
+    b = checksum(copies["B"][start:start + 2])
+    # Equal checksums: skip the whole block.
+    print("block", number, "is equal" if a == b else "differs")
+    if a != b:
+        print("look inside block", number)`,
+          'Damage one record on B: change its `40` to `41`.',
+          '"B": [10, 20, 30, 40] ~> "B": [10, 20, 30, 41]',
+          'look inside block 2',
         ),
       ),
     ],
@@ -249,9 +270,20 @@ That’s why you nearly always see groups of 3, 5 or 7.`,
         `An even split is the worst case. With four machines and two on each side, *nobody* has a majority. Both sides are healthy, and the whole system stands still.
 
 It gets interesting with two data centers. Whichever way you divide your five machines, one building has the majority. If that one burns down, the other can’t go on alone.`,
-        guess(
-          'You have five machines and want to survive the loss of any one building. What do you need?',
-          'Two buildings, 3 and 2=If you lose the one with three, you’re stuck.|*Three buildings, 2, 2 and 1=Yes. Whichever one you lose, at least three machines are left.|One very solid building=Until the power goes out.',
+        python(
+          `buildings = [3, 2]  # servers in each, try 2, 2, 1
+total = sum(buildings)
+
+weak = 0
+for lost in buildings:
+    left = total - lost
+    works = left > total / 2
+    print("lose", lost, "-> keep", left, "works" if works else "STUCK")
+    weak += not works
+print("any building may burn down" if weak == 0 else "one is critical")`,
+          'Use three buildings: set the list to `[2, 2, 1]`.',
+          'buildings = [3, 2] ~> buildings = [2, 2, 1]',
+          'any building may burn down',
         ),
       ),
     ],
@@ -369,9 +401,16 @@ It keeps the shop open during a failure. For a shopping cart, that’s exactly r
         `Two groups of chairs in the same room have to overlap. But now some people are sitting in another room. W + R may be larger than N, and the reader still finds only old copies.
 
 So with a sloppy quorum, the famous rule is a hope and not a guarantee, until everything is back in its place.`,
-        guess(
-          'N is 3, W is 2, R is 2. A write went to stand-ins D and E. You read from A and B. What do you get?',
-          'The new value, 2 + 2 is more than 3=That argument needs the same three machines.|*Possibly the old value=Right. The writers and the readers were in different rooms.|An error=A and B are healthy and answer happily. They just don’t know.',
+        python(
+          `wrote_to = {"D", "E"}  # stand-ins, try "A", "C"
+read_from = {"A", "B"}
+
+print("W + R =", len(wrote_to) + len(read_from), "and N = 3")
+# The sum only helps if both use the same three machines.
+print("they meet at:", sorted(wrote_to & read_from) or "nobody")`,
+          'Write to the usual machines: set `wrote_to` to `{"A", "C"}`.',
+          'wrote_to = {"D", "E"} ~> wrote_to = {"A", "C"}',
+          "they meet at: ['A']",
         ),
       ),
       page(
@@ -489,9 +528,17 @@ With three, a crash during maintenance means that you’re down.`,
         `All this arithmetic assumes that machines fail *independently*. In real life, they share things: a power supply, a switch, a building, a bad software update.
 
 Five machines in one rack are one machine with five screens.`,
-        guess(
-          'You run five copies on five machines, and all of them get the same software update at midnight. How many failures can you survive?',
-          'Two, as calculated=Only if they fail for different reasons.|*Perhaps none=Right. A bug in the update takes down all five. That’s why updates go to one machine at a time.|Four, one is enough=With one left there’s no majority.',
+        python(
+          `servers = 5
+at_once = 5  # servers that get the update together, try 1
+
+# The update has a bug, and every server that gets it crashes.
+running = servers - at_once
+print("still running:", running)
+print("fine" if running > servers / 2 else "everything is down")`,
+          'Update one at a time: set `at_once` to `1`.',
+          'at_once = 5 ~> at_once = 1',
+          'still running: 4',
         ),
       ),
       page(

@@ -61,6 +61,29 @@ try {
   const a = await openDevice()
   // Read up to a question of a lesson, wherever its pages are.
   const reach = (device, id, part) => read(device, pages(allLessons[id - 1], part))
+  // The last page of a lesson where the reader does the work.
+  const half = (id) => pagesOf(taught[id]).findLastIndex((p) => p.hands)
+  // Read a lesson up to that page, bookmark it and leave.
+  async function start(device, id) {
+    await device.goto(url + '#lesson/' + id)
+    await read(device, pagesOf(taught[id]).slice(0, half(id)))
+    await click(device, 'Bookmark lesson')
+    await click(device, 'Exit lesson')
+  }
+  async function save(device) {
+    await click(device, 'Sync')
+    await click(device, 'Sync now')
+    await device.getByText(/Synced with Google Drive/).waitFor()
+  }
+  // Carry on from the course page and finish the lesson.
+  async function finish(device, id, course) {
+    await device.goto(url + '#' + course)
+    await click(device, 'Continue course')
+    await device.waitForURL(url + '#lesson/' + id)
+    const rest = pagesOf(taught[id]).slice(half(id))
+    await device.getByRole('heading', { name: rest[0].title, exact: true }).waitFor()
+    await read(device, rest)
+  }
   await click(a, 'Start course')
   await click(a, 'Bookmark lesson')
   await read(a, pagesOf(taught[1]))
@@ -83,30 +106,15 @@ try {
   await a.getByRole('link', { name: 'Practice' }).click()
   await click(a, 'Bookmarks')
   assert.equal(await a.locator('.row').count(), 2)
-  // Resume a partially solved Systems lesson on the other device, then merge it back.
+  // Read half of a lesson on one device and the rest on the other, then merge it back.
   await click(b, 'Close')
-  await b.goto(url + '#lesson/108')
-  await reach(b, 108, 'before')
-  await click(b, 'Read your writes')
-  await click(b, 'Check answer')
-  await click(b, 'Continue')
-  await reach(b, 108, 'between')
-  await b.locator('.machines button').nth(2).click()
-  await click(b, 'Bookmark lesson')
-  await click(b, 'Exit lesson')
-  await click(b, 'Sync')
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
+  await start(b, 108)
+  await save(b)
   await click(a, 'Sync')
   await click(a, 'Sync now')
   await a.getByText(/Synced with Google Drive/).waitFor()
   await click(a, 'Close')
-  await a.goto(url + '#distributed-systems')
-  await click(a, 'Continue course')
-  await a.waitForURL(url + '#lesson/108')
-  assert.equal(await a.locator('.machines button').nth(2).getAttribute('aria-pressed'), 'true')
-  await click(a, 'Check answer')
-  await click(a, 'Back to course')
+  await finish(a, 108, 'distributed-systems')
   // The automatic save follows the last edit after the debounce.
   await new Promise((resolve, reject) => {
     const timer = setInterval(() => {

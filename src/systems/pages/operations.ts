@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lanes,
   lesson,
@@ -61,9 +61,18 @@ And someone who makes a hundred requests a day meets the slowest percent about o
         `Two servers report a p99 of 100 ms and 300 ms. Is it 200 ms together? No. You can’t average percentiles. The slow server may handle nearly all of the requests.
 
 To combine them, you need the actual times, or at least a count of how many fell into each range.`,
-        guess(
-          'Every minute, a chart stores the p99. You want the p99 of the whole day. What do you need?',
-          'The average of all the minutes=A quiet minute at night would count as much as the rush at noon.|The highest of the minutes=That’s one bad minute, not the day.|*The counts per time range for each minute=Yes. You can add up counts, and then find the place in the line.',
+        python(
+          `slow_calls = 900  # try 5
+fast = [100] * 1000
+slow = [300] * slow_calls
+
+both = sorted(fast + slow)
+print("average of the two p99:", (100 + 300) // 2)
+# Put everyone in one line, then look.
+print("p99 of all calls:", both[int(len(both) * 0.99) - 1])`,
+          'Give the slow server less work: set `slow_calls` to `5`.',
+          'slow_calls = 900 ~> slow_calls = 5',
+          'p99 of all calls: 100',
         ),
       ),
     ],
@@ -352,9 +361,24 @@ A [[rate limit]] gives everyone their share. Whoever uses it up has to wait, and
         `Between *everything* and *an error message*, there’s a lot of room. Show yesterday’s recommendations. Show ten results instead of fifty. Leave out the exact number and say *many*.
 
 Users forgive a simpler page much more easily than a broken one.`,
-        guess(
-          'The review service is down. What should the product page do?',
-          'Show an error page=Then nobody can buy anything because the stars are missing.|*Show the product without reviews=Right. People can still buy, and most won’t notice.|Wait until the reviews are back=That could be an hour.',
+        python(
+          `reviews_up = True  # try False
+
+def reviews():
+    if not reviews_up:
+        raise OSError("no answer")
+    return "4.6 stars"
+
+page = "Lamp $40"
+try:
+    page += " | " + reviews()
+except OSError:
+    # The lamp can still be sold.
+    page += " | reviews are back soon"
+print(page)`,
+          'Take the reviews offline: set `reviews_up` to `False`.',
+          'reviews_up = True ~> reviews_up = False',
+          'Lamp $40 | reviews are back soon',
         ),
       ),
     ],
@@ -414,9 +438,17 @@ But the interesting ones are the slow and the broken ones. Good systems wait unt
         `The database span is the longest. Is the database to blame? Maybe. Or maybe the shop asked it 200 tiny questions when one would have done.
 
 A trace shows you *where* the time went. The *why* is still detective work.`,
-        guess(
-          'A page makes 200 database calls of 2 ms, one after another. What’s the best fix?',
-          'A faster database=At 1 ms each, it’s still 200 ms.|*Ask for all of it in one query=Yes. The calls aren’t slow. There are simply too many of them.|Raise the timeout=Then people wait longer, politely.',
+        python(
+          `queries = 200  # try 1
+items = 200
+
+per_trip = 2  # ms on the way, for every query
+per_item = 0.05  # ms to look up one item
+wait = queries * per_trip + items * per_item
+print("page waits", round(wait), "ms")`,
+          'Ask for everything at once: set `queries` to `1`.',
+          'queries = 200 ~> queries = 1',
+          'page waits 12 ms',
         ),
       ),
     ],
@@ -466,9 +498,16 @@ Notice that *find the root cause* isn’t the first item. First you stop the ble
         `You don’t want to try this out for the first time in a real emergency. Many teams break something on purpose once a month, in daylight, with coffee.
 
 They usually learn that something is missing: a password, a chart, or the person who knows how it works.`,
-        guess(
-          'What’s the most common finding of such an exercise?',
-          'The servers are too small=That happens, but it isn’t the usual surprise.|*The instructions are out of date=Right. They describe a system from two years ago.|Everything works perfectly=Then the exercise was probably too easy.',
+        python(
+          `last_practice = 24  # months ago, try 1
+steps = 10
+
+# Systems change, and the instructions don't notice.
+outdated = min(steps, last_practice // 4)
+print("steps that still work:", steps - outdated, "of", steps)`,
+          'Practice more often: set `last_practice` to `1`.',
+          'last_practice = 24 ~> last_practice = 1',
+          'steps that still work: 10 of 10',
         ),
       ),
     ],

@@ -16,11 +16,12 @@ const init = need('sql.js')
 // The interpreter with ordered dictionaries, as in the browser
 const file = join(mkdtempSync(join(tmpdir(), 'bitlearn-')), 'python.wasm')
 const plain = readFileSync(
-  new URL('../node_modules/@micropython/micropython-webassembly-pyscript/micropython.wasm', import.meta.url),
+  new URL(
+    '../node_modules/@micropython/micropython-webassembly-pyscript/micropython.wasm',
+    import.meta.url,
+  ),
 )
-export const wasm = ordered(
-  plain.buffer.slice(plain.byteOffset, plain.byteOffset + plain.byteLength),
-)
+export const wasm = ordered(plain.buffer.slice(plain.byteOffset, plain.byteOffset + plain.byteLength))
 writeFileSync(file, new Uint8Array(wasm))
 // One copy of the shared code for each program, with its own list of events.
 const kit = () => {
@@ -57,7 +58,11 @@ runJs(__main, ${glue.split('\n').length + 4 + ahead.split('\n').length - 1})`
 export async function run({ lang, code, before = '' }) {
   if (lang === 'python') {
     const { list, runPython } = kit()
-    await runPython((o) => loadMicroPython({ ...o, url: file }), { before, code, seed: 1 + Math.floor(Math.random() * 1e6) })
+    await runPython((o) => loadMicroPython({ ...o, url: file }), {
+      before,
+      code,
+      seed: 1 + Math.floor(Math.random() * 1e6),
+    })
     return list
   }
   if (lang === 'sql') {

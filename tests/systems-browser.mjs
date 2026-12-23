@@ -1,4 +1,6 @@
-import { answerFirst, launch, missFirst, pages, pictured, read } from './solve.mjs'
+import { launch, read, walk } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import { systems } from '../src/courses.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
@@ -19,11 +21,6 @@ try {
     await page.waitForURL(url + '#' + hash)
   }
   const tap = (item) => item.evaluate((e) => e.click())
-  const submit = () => tap(loc('.checkbar .pill:enabled'))
-  const check = async () => {
-    await submit()
-    await loc('.feedback.good').waitFor()
-  }
   await go('courses')
   await loc('.ready').getByText(systems.title).click()
   await page.waitForURL(url + '#distributed-systems')
@@ -31,77 +28,27 @@ try {
   assert.equal(await loc('.unit').count(), 12)
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 })
   await click('Start course')
-  await read(page, pages(systems.lessons[0], 'before'))
-  await click('Lose request')
-  await page.getByText('Request lost', { exact: true }).click()
-  await click('Next step')
-  await page.getByText(/timeout · Bank added \$0/).waitFor()
-  await click('Lose reply')
-  await page.getByText('Reply lost', { exact: true }).click()
-  await page.getByText(/timeout · Bank added \$5/).waitFor()
   await click('Bookmark lesson')
-  for (const _ of pages(systems.lessons[0], 'before')) await click('Previous page')
-  await missFirst(page, systems.lessons[0])
   await context.setOffline(true)
-  const counts = {}
+  // One lesson by hand: miss the goal of a model, leave in the middle, and come back to the same page.
+  const route = systems.lessons.find((l) => l.id === 108)
+  const routed = pagesOf(taught[108])
+  const lab = routed.findLastIndex((p) => p.hands)
+  await go('lesson/108')
+  await read(page, routed.slice(0, lab))
+  await loc('.machines button').nth(1).click()
+  assert.equal(await loc('.sim-goal.done').count(), 0)
+  await click('Exit lesson')
+  await page.reload()
+  await go('lesson/108')
+  await page.getByRole('heading', { name: routed[lab].title, exact: true }).waitFor()
+  await tap(loc('.machines button').nth(+route.drill.answer))
+  await loc('.sim-goal.done').waitFor()
+  await go('lesson/89')
   for (const l of systems.lessons) {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
-      await answerFirst(page, l)
-      assert.equal(await loc('.hops button').count(), pictured(l) ? 3 : 0)
-      await check()
-      await submit()
-      await read(page, pages(l, 'between'))
-      const d = l.drill
-      counts[d.type] = (counts[d.type] || 0) + 1
-      await page.getByText(d.goal, { exact: true }).waitFor()
-      if (d.type === 'dial') {
-        assert.equal((await loc('.diagram').locator(':scope > *').count()) > 0, true)
-        await page.getByRole('slider').fill(d.answer)
-        assert.equal(await loc('output').innerText(), d.preview(+d.answer))
-      } else {
-        const nodes = loc(['route', 'cluster'].includes(d.type) ? '.machines button' : '.multi button')
-        if (l.id === 89) {
-          await tap(nodes.nth(1))
-          await submit()
-          await page.getByText('Try again').waitFor()
-          await click('Show why')
-          await page.getByText('How it works').waitFor()
-          await tap(nodes.nth(1))
-        }
-        if (l.id === 94) {
-          await tap(nodes.first())
-          await click('Undo')
-          assert.equal(await loc('.ordering .filled').count(), 0)
-        }
-        if (l.id === 108) {
-          await nodes.nth(1).click()
-          await submit()
-          await page.getByText('Try again').waitFor()
-          await click('Reset')
-        }
-        for (const [index, i] of [...d.answer].entries()) {
-          await tap(d.type === 'route' && i === '3' ? loc('button.wait') : nodes.nth(+i))
-          if (l.id === 112 && index === 1) {
-            await click('Exit lesson')
-            await page.reload()
-            await click('Continue course')
-            await page.getByText('C → B', { exact: true }).waitFor()
-          }
-        }
-      }
-      await check()
-      await page.getByText('Lesson complete').waitFor()
-      if (l.id === 89) {
-        await page.getByText('Experiment · Retry a deposit').click()
-        await click('Lose reply')
-        await click('Deliver both')
-        await page.getByText('Replayed receipt').waitFor()
-        await page.getByText('Experiment · Retry a deposit').click()
-      }
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
-      await submit()
-      await read(page, pages(l, 'after'))
+      await walk(page, l, l.id === 108 ? lab : 0)
       if (l.id % 8 === 0) console.log('PASS', systems.units[l.unit])
     } catch (e) {
       console.log('FAIL', l.id, l.title, page.url(), (await loc('body').innerText()).slice(-450))
@@ -110,7 +57,7 @@ try {
   }
   await page.waitForURL(url + '#distributed-systems')
   await page.getByText('Review course').waitFor()
-  console.log('PASS all 96 lessons offline, retry, undo, reset, partial resume', counts)
+  console.log('PASS all 96 lessons offline, every program and model used, partial resume')
   await page.getByRole('link', { name: 'Practice' }).click()
   await page.getByText(/96 of 96/).waitFor()
   await click('Bookmarks')

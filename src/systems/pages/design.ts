@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars } from '../../llm/model.ts'
 import {
   branch,
@@ -5,7 +6,6 @@ import {
   code,
   compare,
   dial,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -147,9 +147,17 @@ The buyer hears *yes* only after that. It takes a few milliseconds longer, and i
         `A family wants K9 to K12. If the seats are on four different shards, you need a transaction over four shards. If your key is *show and row*, they’re all in one place.
 
 A small change in the key can save you a whole protocol.`,
-        guess(
-          'What speaks against using only the show as the key? Then all seats would be together.',
-          'Two buyers could get the same seat=No, one shard would decide everything correctly.|*A big concert would overload one shard=Right. It’s correct, and it’s too slow for opening night.|Nothing=Try it with 200,000 visitors.',
+        python(
+          `key = "show + row"  # try "show"
+clicks, rows = 9000, 30
+
+shards = rows if key == "show + row" else 1
+# In both cases, K9 to K12 are on one shard. But how busy is it?
+print("busiest shard:", clicks // shards, "clicks per second")
+print("too much" if clicks // shards > 1000 else "fine")`,
+          'Use the whole show as the key: set `key` to `"show"`.',
+          'key = "show + row" ~> key = "show"',
+          '9000 clicks per second',
         ),
       ),
     ],
@@ -199,9 +207,18 @@ That’s a classic bug: a retry that gets the answer *sorry, taken*, taken by yo
         `What if Q81 comes again, but this time for seat M3? Then something is wrong: a bug, or somebody playing tricks. The server should store what the ID was *for* and refuse if it doesn’t match.
 
 Returning the ticket for K9 would only confuse everyone.`,
-        guess(
-          'Q81 was for K9. Now Q81 arrives with M3. What’s the right answer?',
-          'Sell M3 as well=The ID stands for one purchase, not two.|Send the ticket for K9=The buyer asked for M3 and would be confused.|*Refuse, and say why=Right. One ID, one wish. A different wish needs a new ID.',
+        python(
+          `saved = {"Q81": "K9"}  # what this ID was used for
+now = "M3"  # the seat in the new request, try "K9"
+
+if saved["Q81"] == now:
+    print("here is your ticket for", now)
+else:
+    # One ID, one wish. Don't guess what they meant.
+    print("refused: Q81 was for", saved["Q81"])`,
+          'Ask for the same seat again: set `now` to `"K9"`.',
+          'now = "M3" ~> now = "K9"',
+          'here is your ticket for K9',
         ),
       ),
     ],
@@ -380,9 +397,16 @@ You know the answer to that by now. Every message has an ID, and the receiver sk
         `There’s a delay between the sale and the email, usually well below a second. Nobody minds.
 
 But don’t build something on it that has to be right *immediately*. Whether K9 is free is decided by the shard, never by the statistics.`,
-        guess(
-          'The statistics say 11,998 of 12,000 seats are sold. A buyer wants K9. Whom do you ask?',
-          'The statistics, there are two left=They’re a bit behind, and they don’t know which seats are free.|*The shard that owns K9=Yes. It’s the only one that really knows.|The email service=It knows even less.',
+        python(
+          `sold = 11998  # what the shards know
+events_waiting = 3  # not counted yet, try 0
+
+print("statistics:", sold - events_waiting)
+print("the shards:", sold)
+# Good enough for a chart, but not for selling K9.`,
+          'Wait for the statistics: set `events_waiting` to `0`.',
+          'events_waiting = 3 ~> events_waiting = 0',
+          'statistics: 11998',
         ),
       ),
     ],

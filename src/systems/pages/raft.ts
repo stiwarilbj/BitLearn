@@ -1,10 +1,10 @@
+import { python } from '../../run/model.ts'
 import { fmt } from '../../llm/model.ts'
 import {
   branch,
   choose,
   compare,
   dial,
-  guess,
   lanes,
   lengths,
   lesson,
@@ -188,9 +188,15 @@ So at least one voter *has* the entry, and that voter will refuse anybody who do
         `In Raft, entries only travel from the leader to the followers. A new leader never has to collect missing pieces from others, because the election has already made sure that nothing is missing.
 
 Other protocols choose a leader first and let it catch up afterward. Raft’s way is easier to understand, and that was the goal of its authors.`,
-        guess(
-          'A candidate has the longest log in the cluster, but its last entry is from an old term. Should it win?',
-          'Yes, more data is better=The extra entries may never have been accepted by anyone.|*No=Right. Being recent beats being long.|Only if nobody else is running=If a voter with a later term says no, it stays no.',
+        python(
+          `voter = (5, 40)  # (last term, length)
+candidates = {"short log": (5, 41), "long log": (4, 90)}
+
+for name, log in candidates.items():
+    print(name, "wins the vote" if log >= voter else "gets a no")`,
+          'Give the second candidate the newer entry: change its `4` to `6`.',
+          '"long log": (4, 90) ~> "long log": (6, 90)',
+          'long log wins the vote',
         ),
       ),
     ],
@@ -308,9 +314,20 @@ Then the follower deletes everything after it and takes the leader’s version.`
         `It looks alarming: a server throws away stored entries. But think about which entries those are. If they had been final, a majority would have them, and then *this leader* would have them too. It wouldn’t have been elected otherwise.
 
 So whatever is deleted was never promised to anyone.`,
-        guess(
-          'A client was waiting for one of the deleted entries. What did the system tell them?',
-          '“Saved”=That would only be sent after a majority had it, and then it couldn’t be deleted.|*Nothing yet=Right. They got no confirmation, so they’ll retry with the same ID.|“Deleted”=The follower doesn’t even know the client.',
+        python(
+          `servers = 5
+stored_on = 2  # try 3
+
+final = stored_on > servers / 2
+print("the client heard:", "saved" if final else "nothing yet")
+# The next leader is always elected by a majority.
+if final:
+    print("one of its voters has the entry, so it can't be lost")
+else:
+    print("it may be deleted, and nobody was promised anything")`,
+          'Store it on more servers first: set `stored_on` to `3`.',
+          'stored_on = 2 ~> stored_on = 3',
+          'the client heard: saved',
         ),
       ),
     ],
@@ -434,9 +451,16 @@ The old letter becomes valid because you put your signature on the page after it
         `What if no client sends anything? Then the leader has nothing of its own to commit, and the old entries stay in limbo. So a new leader starts by writing a [[no-op]], an entry that changes nothing.
 
 It costs one round of messages and brings certainty.`,
-        guess(
-          'A leader has just been elected, and its log contains old entries. What should it do first?',
-          'Delete the old entries=Some of them may be final. The previous leader may have confirmed them.|*Write an empty entry of its own=Yes. When that’s final, so is everything before it.|Wait for a client=It may take minutes, and until then nobody knows what counts.',
+        python(
+          `next_client_in = 180  # seconds until someone writes, try 1
+empty_entry_takes = 1
+
+# Without an empty entry, the leader has to wait for a client.
+print("without it: known after", next_client_in, "s")
+print("with it:    known after", empty_entry_takes, "s")`,
+          'Let a client write quickly: set `next_client_in` to `1`.',
+          'next_client_in = 180 ~> next_client_in = 1',
+          'without it: known after 1 s',
         ),
       ),
     ],

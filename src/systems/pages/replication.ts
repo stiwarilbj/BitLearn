@@ -1,3 +1,4 @@
+import { python } from '../../run/model.ts'
 import { bars, fmt } from '../../llm/model.ts'
 import {
   balance,
@@ -7,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lanes,
   lengths,
@@ -259,9 +259,20 @@ The third is the most precise. It sends you to any copy that’s new enough.`,
         `You save on your laptop and pick up your phone. Does the phone know that you just changed something? Only if that information travels with your *account* and not with the browser.
 
 A [[session]] can be one tab or one person. It’s worth deciding which one you mean before you promise anything.`,
-        guess(
-          'You save on the laptop. The phone shows the old name. The version was stored in a browser cookie. Why didn’t it help?',
-          'Cookies are too slow=Speed isn’t the problem.|*The phone doesn’t have that cookie=Right. The promise was tied to one browser, not to you.|The phone has a wrong clock=No clock is involved here.',
+        python(
+          `stored_in = "laptop cookie"  # try "account"
+bookmark = {stored_in: 12}  # "I have already seen version 12"
+
+def open_on(device):
+    needed = bookmark.get(device + " cookie", bookmark.get("account", 0))
+    # A copy at version 11 may answer if you don't ask for more.
+    return "new name" if needed > 11 else "old name"
+
+print("laptop shows:", open_on("laptop"))
+print("phone shows:", open_on("phone"))`,
+          'Keep it with the account: set `stored_in` to `"account"`.',
+          'stored_in = "laptop cookie" ~> stored_in = "account"',
+          'phone shows: new name',
         ),
       ),
     ],
@@ -327,9 +338,17 @@ Most systems wait for a moment first. The missing version is usually only millis
         `A single number only makes sense if all changes run through a single log. If your data is spread over several leaders, version 12 in one of them has nothing to do with version 12 in another.
 
 Then you carry a floor for each. It’s the same trick as with the vector clocks: *one number per source*.`,
-        guess(
-          'Your profile is at version 12 in log A, and your photos are at version 90 in log B. Which floor do you send for a photo?',
-          '102, to be safe=Versions from different logs can’t be added.|12, your last save=That number belongs to log A.|*90, from log B=Yes. A floor counts only for the log it came from.',
+        python(
+          `floors = {"log A": 12, "log B": 90}
+home = {"profile": "log A", "photo": "log B"}
+wanted = "photo"  # try "profile"
+
+log = home[wanted]
+print(wanted, "lives in", log)
+print("ask for version", "at least", floors[log])`,
+          'Ask for the profile: set `wanted` to `"profile"`.',
+          'wanted = "photo" ~> wanted = "profile"',
+          'at least 12',
         ),
       ),
     ],
