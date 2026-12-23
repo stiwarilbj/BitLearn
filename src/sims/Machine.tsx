@@ -671,7 +671,7 @@ export function Cache({ set }: { set: Sims['cache'] }) {
         }}
       />
       <div className="sim-split">
-        <Stage w={280} h={280} live label="64 numbers in 8 rows. Choose one to read it.">
+        <Stage w={280} h={280} columns={8} live label="64 numbers in 8 rows. Choose one to read it.">
           {range(64).map((i) => {
             const mine = now?.cell === i,
               tag = Math.floor(i / block),
@@ -679,6 +679,7 @@ export function Cache({ set }: { set: Sims['cache'] }) {
             return (
               <Hit
                 key={i}
+                cell={i}
                 at={`translate(${(i % 8) * 35} ${Math.floor(i / 8) * 35})`}
                 label={`Read row ${Math.floor(i / 8)}, column ${i % 8}`}
                 run={() => {

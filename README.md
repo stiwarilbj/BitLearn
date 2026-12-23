@@ -10,6 +10,8 @@ A desktop learning website for computer science. Study **Machine Learning** in 8
 
 Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
 
+Many pages hold a simulator: add layers to a neural network, step through Python in both directions, crash a server, decide which thread runs next, wire up logic gates or run a SQL query one stage at a time. [Open all 42 simulators](https://stiwarilbj.github.io/BitLearn/#labs/simulators) to try them without a lesson.
+
 The [lesson guide](docs/lesson-guide.md) explains how lessons are written, and the [change log](docs/changes/README.md) records every change. [Project documentation](#bitlearn-project-documentation) includes the roadmap, design specifications, and planning drafts.
 
 ## CS Concepts for Technical Interviews
@@ -280,6 +282,7 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 * `npm run test:os` reads every explanation page and walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
 * `npm run test:arch` reads every explanation page and completes all 160 Computer Architecture lessons offline, checks the pixel preview, resumes a partial eight-step challenge, then exercises all eleven labs and the course map.
 * `npm run test:concepts` reads every explanation page, completes 112 lessons and checks every follow-up offline, all six labs, the sketchpad, mock interview retries, practice, bookmarks, concept links and a partial final answer after reload.
+* `npm run test:sims` opens all 212 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
 * `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all seven courses, an explanation continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.

@@ -1,4 +1,13 @@
-import { createContext, Fragment, use, useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  Fragment,
+  use,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
 import { Check, Minus, Pause, Play, Plus, RotateCcw, StepForward, Target } from 'lucide-react'
 import { meets } from './goal'
 
@@ -194,8 +203,11 @@ export const Say = ({ children }: { children: ReactNode }) => (
   </p>
 )
 // A drawing that scales with the page. Its text stays readable at 390 pixels.
+// A board of squares is one stop for the Tab key. Inside, the arrow keys move from square to square.
+const Board = createContext<{ spot: number; go: (i: number) => void }>({ spot: 0, go: () => {} })
 export function Stage(p: {
   w?: number
+  columns?: number
   h: number
   label: string
   children: ReactNode
@@ -204,15 +216,28 @@ export function Stage(p: {
   tap?: (x: number, y: number) => void
 }) {
   const w = p.w ?? 400
+  const [spot, go] = useState(0)
+  const steer = (e: KeyboardEvent<SVGSVGElement>) => {
+    const wide = p.columns!,
+      step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -wide, ArrowDown: wide }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const next = spot + step
+    if (Math.abs(step) === 1 && Math.floor(next / wide) !== Math.floor(spot / wide)) return
+    e.currentTarget.querySelector<SVGGElement>(`[data-cell="${next}"]`)?.focus()
+  }
   return (
     <svg
+      onKeyDown={p.columns ? steer : undefined}
       className={'sim-stage' + (p.tap ? ' tap' : '') + (p.small ? ' small' : '')}
       style={{
-        maxWidth: `min(${Math.round(Math.min(560, (440 * w) / p.h))}px, ${Math.round((64 * w) / p.h)}vh)`,
+        maxWidth: `min(${p.small ? 230 : Math.round(Math.min(560, (440 * w) / p.h))}px, ${Math.round((64 * w) / p.h)}vh)`,
       }}
       viewBox={`0 0 ${w} ${p.h}`}
       role={p.live ? 'group' : 'img'}
-      aria-label={p.label}
+      aria-label={
+        p.columns ? p.label.replace(/\.$/, '') + '. The arrow keys move from square to square.' : p.label
+      }
       onClick={
         p.tap &&
         ((e) => {
@@ -221,7 +246,7 @@ export function Stage(p: {
         })
       }
     >
-      {p.children}
+      {p.columns ? <Board value={{ spot, go }}>{p.children}</Board> : p.children}
     </svg>
   )
 }
@@ -233,13 +258,17 @@ export function Hit(p: {
   off?: boolean
   children: ReactNode
   at?: string
+  cell?: number
 }) {
+  const board = use(Board)
   if (p.off) return <g transform={p.at}>{p.children}</g>
   return (
     <g
       className="sim-hit"
       role="button"
-      tabIndex={0}
+      tabIndex={p.cell === undefined || p.cell === board.spot ? 0 : -1}
+      data-cell={p.cell}
+      onFocus={() => p.cell !== undefined && board.go(p.cell)}
       transform={p.at}
       aria-label={p.label}
       aria-pressed={p.on}

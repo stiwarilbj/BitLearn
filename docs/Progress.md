@@ -2,19 +2,19 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 
 ## Courses
 
-| Course | Lessons | Explanation pages | New opening questions |
-| --- | --- | --- | --- |
-| Machine Learning | 88 | **Done**, 411 pages, 70% of screens | 56 |
-| Distributed Systems | 96 | **Done**, 438 pages, 70% of screens | 57 |
-| DSA to Pass Interviews | 88 | **Done**, 422 pages, 71% of screens | 55 |
-| Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 109 |
-| Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 86 |
-| Computer Architecture | 160 | **Done**, 673 pages, 68% of screens | 100 |
-| CS Concepts for Technical Interviews | 112 | **Done**, 463 pages, 67% of screens | 70 |
+| Course | Lessons | Explanation pages | Pages with a simulator | New opening questions |
+| --- | --- | --- | --- | --- |
+| Machine Learning | 88 | **Done**, 411 pages, 70% of screens | 37 | 56 |
+| Distributed Systems | 96 | **Done**, 438 pages, 70% of screens | 22 | 57 |
+| DSA to Pass Interviews | 88 | **Done**, 422 pages, 71% of screens | 39 | 55 |
+| Large Language Models | 128 | **Done**, 628 pages, 71% of screens | 19 | 109 |
+| Operating Systems | 144 | **Done**, 625 pages, 68% of screens | 25 | 86 |
+| Computer Architecture | 160 | **Done**, 673 pages, 68% of screens | 42 | 100 |
+| CS Concepts for Technical Interviews | 112 | **Done**, 463 pages, 67% of screens | 28 | 70 |
 
 ## Still to do
 
@@ -24,6 +24,10 @@ Where the project stands and what changed, updated with every change. For the de
 ## Log
 
 Newest first.
+
+### 2026-12-23
+
+- **Simulators in every course.** Built 42 of them and put them on 212 pages, in place of quiz-like parts. You can add layers to a neural network, step through Python, crash servers, schedule threads, wire up gates or run a query in slow motion. Each page sets a task that a browser test proves can be done. All of them are also in a gallery under Labs. [Details](changes/2026-12-23-simulators.md)
 
 ### 2026-12-22
 
