@@ -179,6 +179,7 @@ try {
     [816, 'cs-concepts-for-technical-interviews'],
     [880, 'system-design-interviews'],
     [944, 'ai-agents-and-agentic-systems'],
+    [1024, 'databases-and-management'],
   ]) {
     await start(a, id)
     await save(a)
@@ -190,36 +191,6 @@ try {
     await save(b)
     await click(a, 'Close')
   }
-  // Carry a saved setting across devices before exporting all ten courses.
-  await a.goto(url + '#lesson/1024')
-  await answerFirst(a, allLessons[1023])
-  await click(a, 'Check answer')
-  await click(a, 'Continue')
-  await reach(a, 1024, 'between')
-  await a.locator('.db-control').nth(0).locator('button').nth(1).click()
-  await click(a, 'Bookmark lesson')
-  await click(a, 'Exit lesson')
-  await click(a, 'Sync')
-  await click(a, 'Sync now')
-  await a.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Close')
-  await b.goto(url + '#databases-and-management')
-  await click(b, 'Continue course')
-  await b.waitForURL(url + '#lesson/1024')
-  assert.equal(
-    await b.locator('.db-control').nth(0).locator('button[aria-pressed=true]').innerText(),
-    'East',
-  )
-  for (const [j, option] of [...'0351'].entries()) {
-    await b.locator('.db-control').nth(j).locator('button').nth(+option).click()
-  }
-  await click(b, 'Check answer')
-  await click(b, 'Back to course')
-  await click(b, 'Sync')
-  await click(b, 'Sync now')
-  await b.getByText(/Synced with Google Drive/).waitFor()
   const download = b.waitForEvent('download')
   await click(b, 'Export')
   const path = await (await download).path()

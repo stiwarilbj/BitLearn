@@ -121,7 +121,7 @@ print("different sources:", best)`,
     ),
     hands(
       'One credit well spent',
-      'Ben gets a file of his own. That costs one credit more, and only then are there really two opinions.',
+      'Ben gets a different file. That costs one credit more, and only then are there really two opinions.',
       lab('Publish with two different sources for three credits at most.'),
     ),
   ],

@@ -21,7 +21,7 @@
 | CS Concepts for Technical Interviews | 273      | 99                    | 42%  | 28%   | 30%      | gone    |
 | System Design Interviews             | 128      | 72                    | 43%  | 29%   | 29%      | gone    |
 | AI Agents and Agentic Systems        | 96       | 96                    | 43%  | 29%   | 29%      | gone    |
-| Databases & Management               | 80       | 10                    | 43%  | 29%   | 29%      | next    |
+| Databases & Management               | 160      | 90                    | 43%  | 29%   | 29%      | gone    |
 
 ## How it works
 

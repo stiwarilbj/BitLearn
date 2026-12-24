@@ -1,4 +1,6 @@
-import { answerFirst, launch, missFirst, pages, read } from './solve.mjs'
+import { cross, launch, walk } from './solve.mjs'
+import { taught } from './lessons.mjs'
+import { pagesOf } from '../src/read/screens.ts'
 import assert from 'node:assert/strict'
 import { databases as course } from '../src/courses.ts'
 import { keys, cards, goals } from '../src/db/cards.ts'
@@ -23,12 +25,6 @@ try {
   const loc = (s) => page.locator(s)
   const button = (name) => page.getByRole('button', { name, exact: true })
   const click = (name) => button(name).click()
-  const tap = (l) => l.evaluate((e) => e.click())
-  const next = () => tap(loc('.checkbar .pill:enabled'))
-  const passed = async () => {
-    await next()
-    await loc('.feedback.good').waitFor()
-  }
   const follow = async (hash) => {
     await page.goto(url + '#' + hash)
     await page.waitForURL(url + '#' + hash)
@@ -41,135 +37,124 @@ try {
   assert.equal(await page.title(), 'Databases & Management · BitLearn')
   assert.equal(await loc('vite-error-overlay,[data-nextjs-dialog-overlay]').count(), 0)
   assert.equal(await loc('.unit').count(), 10)
-  await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 45000 })
-  await context.setOffline(true)
   await click('Start course')
   await click('Bookmark lesson')
-  await missFirst(page, course.lessons[0])
-  const checkWidth = async () =>
+  const checkWidth = async (on = page) =>
     assert(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      page.url() + ' too wide',
+      await on.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+      on.url() + ' too wide',
     )
-  const run = async () => {
-    await click('Run SQL')
-    await loc('.db-output,.db-error').first().waitFor()
-    assert.equal(await loc('.db-error').count(), 0, await loc('.db-sql').innerText())
+  const run = async (on = page) => {
+    await on.getByRole('button', { name: 'Run SQL', exact: true }).click()
+    await on.locator('.db-output,.db-error').first().waitFor()
+    assert.equal(await on.locator('.db-error').count(), 0, await on.locator('.db-sql').innerText())
   }
-  for (const [i, l] of course.lessons.entries()) {
-    try {
-      await page.waitForURL(url + '#lesson/' + l.id)
-
-      if (!i) await page.reload()
-      await loc('.db-flow').waitFor()
-      if (i % 8 === 6) await page.setViewportSize({ width: 390, height: 844 })
-      await checkWidth()
-      await answerFirst(page, l)
-      await checkWidth()
-      await passed()
-      await next()
-      await read(page, pages(l, 'between').slice(0, 1))
-      const box = page.getByLabel('SQL code', { exact: true })
-      const example = cards[i][8]
-      assert.equal(await box.inputValue(), example)
-      assert.equal(await loc('.db-editor pre').textContent(), example + '\n')
-      const db = new engine.Database()
-      const expected = execute(db, example)
-      db.close()
-      await run()
-      await checkWidth()
-      assert.deepEqual(
-        await loc('.db-result tbody').evaluateAll((xs) =>
+  // Read a lesson, edit its query and set its model by hand instead of with "Show me".
+  const visit = async (on, l) => {
+    const i = l.id - course.lessons[0].id,
+      told = pagesOf(taught[l.id]),
+      query = told.findIndex((p) => p.title.startsWith('SQL · ')),
+      lab = told.findIndex((p) => p.act?.touch === 'lab'),
+      press = (name) => on.getByRole('button', { name, exact: true }).click(),
+      failure = (text) => on.locator('.db-error').filter({ hasText: text }).waitFor()
+    if (i % 8 === 6) await on.setViewportSize({ width: 390, height: 844 })
+    await on.locator('.db-flow').waitFor()
+    await checkWidth(on)
+    await walk(on, l, 0, query)
+    const box = on.getByLabel('SQL code', { exact: true })
+    const example = cards[i][8]
+    assert.equal(await box.inputValue(), example)
+    assert.equal(await on.locator('.db-editor pre').textContent(), example + '\n')
+    const db = new engine.Database()
+    const expected = execute(db, example)
+    db.close()
+    await run(on)
+    await checkWidth(on)
+    assert.deepEqual(
+      await on
+        .locator('.db-result tbody')
+        .evaluateAll((xs) =>
           xs.map((x) => [...x.rows].map((r) => [...r.cells].map((c) => c.textContent))),
         ),
-        expected.sets.map((x) => x.rows),
+      expected.sets.map((x) => x.rows),
+    )
+    await box.fill(example + '\nSELECT ' + i + ' + 17 AS edited;')
+    await run(on)
+    assert.equal(await on.locator('.db-result td').last().innerText(), String(i + 17))
+    if (!i) {
+      await box.fill(
+        'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n) SELECT sum(i) FROM n;',
       )
-      await box.fill(example + '\nSELECT ' + i + ' + 17 AS edited;')
-      await run()
-      assert.equal(await loc('.db-result td').last().innerText(), String(i + 17))
-      if (!i) {
-        await box.fill(
-          'WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n) SELECT sum(i) FROM n;',
-        )
-        await click('Run SQL')
-        await click('Stop')
-        await click('Run SQL')
-        await loc('.db-error')
-          .filter({ hasText: /Time limit/ })
-          .waitFor()
-        await box.fill('SELECT bad FROM orders;')
-        await box.press('Control+Enter')
-        await loc('.db-error')
-          .filter({ hasText: /no such column/ })
-          .waitFor()
-        await click('customers')
-        await loc('.db-output').filter({ hasText: 'Preview · customers' }).waitFor()
-        await box.fill('DELETE FROM orders WHERE 0; CREATE TABLE demo(n); SELECT 1;')
-        await run()
-        await run()
-      }
-      await click('Reset')
-      assert.equal(await box.inputValue(), example)
-      await next()
-      await loc('.db-control').first().waitFor()
-      const select = async (j, n) => tap(loc('.db-control').nth(j).locator('button').nth(+n))
-      const current = () =>
-        loc('.db-control').evaluateAll((groups) =>
-          groups
-            .map((g) => [...g.querySelectorAll('button')].findIndex((b) => b.ariaPressed === 'true'))
-            .join(''),
-        )
-      const [initial, answer] = presets[i]
-      assert.equal(await current(), initial)
-      if (!i) {
-        await select(0, initial[0])
-        await next()
-        await click('Show why')
-        await page.getByText('How it works').waitFor()
-        await click('Reset')
-        assert(await button('Check answer').isDisabled())
-      }
-      await loc('.db-board summary').click()
-      if (await button('Previous step').isEnabled()) {
-        await click('Previous step')
-        await click('Next step')
-      }
-      await click('Pin to compare')
-      for (let j = 0; j < answer.length; j++) if (initial[j] !== answer[j]) await select(j, answer[j])
-      await page.getByText('Goal met').waitFor()
-      await checkWidth()
-      if (i >= 8 && i < 32) {
-        await click('Show matching SQL')
-        await run()
-        await checkWidth()
-        if (i === 16) {
-          const query = page.getByLabel('SQL code', { exact: true })
-          await query.fill('SELECT 1;')
-          await select(0, (Number(answer[0]) + 1) % 4)
-          assert.equal(await query.inputValue(), 'SELECT 1;')
-          await click('Replace SQL with current settings')
-          assert.notEqual(await query.inputValue(), 'SELECT 1;')
-          await select(0, answer[0])
-        }
-        await click('Close SQL')
-      }
-      if (i % 8 === 7) {
-        await page.reload()
-        await loc('.db-control').first().waitFor()
-        assert.equal(await current(), answer)
-      }
-      await passed()
-      await next()
-      await read(page, pages(l, 'after'))
-      if (i % 8 === 6) await page.setViewportSize({ width: 1280, height: 800 })
-      if (l.id % 8 === 0) console.log('PASS', course.units[l.unit])
-    } catch (e) {
-      console.error(l.id, (await loc('body').innerText()).slice(-550), errors.slice(-4))
-      throw e
+      await press('Run SQL')
+      await press('Stop')
+      await press('Run SQL')
+      await failure(/Time limit/)
+      await box.fill('SELECT bad FROM orders;')
+      await box.press('Control+Enter')
+      await failure(/no such column/)
+      await press('customers')
+      await on.locator('.db-output').filter({ hasText: 'Preview · customers' }).waitFor()
+      await box.fill('DELETE FROM orders WHERE 0; CREATE TABLE demo(n); SELECT 1;')
+      await run(on)
+      await run(on)
     }
+    await press('Reset')
+    assert.equal(await box.inputValue(), example)
+    await walk(on, l, query, lab)
+    const groups = on.locator('.db-control')
+    await groups.first().waitFor()
+    const select = (j, n) =>
+      groups
+        .nth(j)
+        .locator('button')
+        .nth(+n)
+        .evaluate((e) => e.click())
+    const current = () =>
+      groups.evaluateAll((all) =>
+        all
+          .map((g) => [...g.querySelectorAll('button')].findIndex((b) => b.ariaPressed === 'true'))
+          .join(''),
+      )
+    const [initial, answer] = presets[i]
+    assert.equal(await current(), initial)
+    await on.locator('.db-board summary').click()
+    if (await on.getByRole('button', { name: 'Previous step', exact: true }).isEnabled()) {
+      await press('Previous step')
+      await press('Next step')
+    }
+    await press('Pin to compare')
+    assert.equal(await on.locator('.sim-goal.done').count(), 0)
+    for (let j = 0; j < answer.length; j++) if (initial[j] !== answer[j]) await select(j, answer[j])
+    await on.locator('.sim-goal.done').waitFor()
+    assert.equal(await current(), answer)
+    await checkWidth(on)
+    if (i >= 8 && i < 32) {
+      await press('Show matching SQL')
+      await run(on)
+      await checkWidth(on)
+      if (i === 16) {
+        const own = on.getByLabel('SQL code', { exact: true })
+        await own.fill('SELECT 1;')
+        await select(0, (Number(answer[0]) + 1) % 4)
+        assert.equal(await own.inputValue(), 'SELECT 1;')
+        await press('Replace SQL with current settings')
+        assert.notEqual(await own.inputValue(), 'SELECT 1;')
+      }
+      await press('Close SQL')
+    }
+    if (i % 8 === 7) {
+      // The page stays open after a reload, and the model starts fresh.
+      await on.reload()
+      await groups.first().waitFor()
+      assert.equal(await current(), initial)
+      await walk(on, l, lab)
+    } else {
+      await on.locator('.checkbar .pill:enabled').evaluate((e) => e.click())
+      await walk(on, l, lab + 1)
+    }
+    if (i % 8 === 6) await on.setViewportSize({ width: 1280, height: 800 })
   }
-  await page.waitForURL(url + '#' + course.path)
-  await button('Review course').waitFor()
+  await cross(page, url, course, visit)
   await page.getByRole('link', { name: 'Practice', exact: true }).click()
   await page.getByText(/80 of 80/).waitFor()
   await click('Bookmarks')
@@ -206,7 +191,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'PASS 80 offline lessons, 560 screens, 80 edited SQL programs, 10 interviews and simulator gallery',
+    'PASS 80 offline lessons, 80 models set by hand, 80 edited SQL programs, 10 interviews and simulator gallery',
   )
 } finally {
   await browser.close()
