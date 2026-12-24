@@ -39,9 +39,9 @@ export default {
 
 What we need is one number for the device, whatever the targets were. In 1954, Paul Fitts had the idea to borrow it from telephone engineers. Seen this way, pointing is like sending a message, and each movement carries a certain amount of information, measured in bits.`,
         lengths(
-          'Mouse:4.9|Trackball:3|Touchpad:2.9|Joystick:1.8',
+          'Mouse:4.5|Trackball:3|Touchpad:3|Joystick:2',
           'bits per second',
-          'From a study by MacKenzie and colleagues in 2001.',
+          'Typical values, rounded. Studies differ, though the order stays the same.',
         ),
       ),
       page(

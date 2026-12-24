@@ -188,6 +188,14 @@ const views: { [K in SimName]: View<K> } = {
   typist: lazy(() => import('./Move.tsx').then((m) => ({ default: m.TypistSim }))),
   scanner: lazy(() => import('./Move.tsx').then((m) => ({ default: m.ScannerSim }))),
   jitter: lazy(() => import('./Move.tsx').then((m) => ({ default: m.JitterSim }))),
+  mishaps: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.MishapsSim }))),
+  modes: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.ModesSim }))),
+  layers: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.LayersSim }))),
+  dose: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.DoseSim }))),
+  takeover: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.TakeoverSim }))),
+  cashpoint: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.CashpointSim }))),
+  habit: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.HabitSim }))),
+  pump: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.PumpSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

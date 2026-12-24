@@ -11,6 +11,7 @@ import type { Loud, Odd, Repair, Rest } from './senses.ts'
 import type { Job, Rule, Sender } from './mind.ts'
 import type { Filter, Letters, Tunnel } from './move.ts'
 import type { Reminder, Secrets } from './recall.ts'
+import type { Bank, Driver, Night, Pump } from './safety.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -287,6 +288,14 @@ export type Sims = {
   typist: object
   scanner: { letters?: Letters; auto?: boolean; words?: boolean }
   jitter: { filter?: Partial<Filter> }
+  mishaps: { on?: number[] }
+  modes: { wires?: number[][]; named?: boolean }
+  layers: { night?: Partial<Night>; bad?: boolean }
+  dose: { pump?: Partial<Pump> }
+  takeover: { driver?: Partial<Driver>; warn?: number }
+  cashpoint: { order?: Bank[] }
+  habit: { calm?: boolean }
+  pump: { on?: number[] }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1393,6 +1402,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Smooth a shaky pointer without making it slow.',
     course: 'Human–Computer Interaction',
     numbers: 'shake lag',
+  },
+  mishaps: {
+    name: 'What happens to a thousand mails',
+    about: 'Slips, lapses and mistakes happen while mailing. Find the changes that catch them.',
+    course: 'Human–Computer Interaction',
+    numbers: 'total cures',
+  },
+  modes: {
+    name: 'Rewire a watch',
+    about: 'Two buttons, four modes and one dead end. Change where each button leads.',
+    course: 'Human–Computer Interaction',
+    numbers: 'dead reach exit presses',
+  },
+  layers: {
+    name: 'Holes that line up',
+    about: 'Sixty dangers run into four layers of protection. Spend your points well.',
+    course: 'Human–Computer Interaction',
+    numbers: 'all cost',
+  },
+  dose: {
+    name: 'Enter a dose',
+    about: 'Type a dose into a pump, and add the checks that catch a missing point.',
+    course: 'Human–Computer Interaction',
+    numbers: 'tens secs given',
+  },
+  takeover: {
+    name: 'Your turn to drive',
+    about: 'A car hands the wheel back to a hundred drivers. See who makes it in time.',
+    course: 'Human–Computer Interaction',
+    numbers: 'ready warn rare game',
+  },
+  cashpoint: {
+    name: 'The forgotten card',
+    about: 'Change the order of six steps, and count the cards that stay behind.',
+    course: 'Human–Computer Interaction',
+    numbers: 'left paper works',
+  },
+  habit: {
+    name: 'Eight photos, eight questions',
+    about: 'Open eight photos and see how long you look at each question.',
+    course: 'Human–Computer Interaction',
+    numbers: 'old calm',
+  },
+  pump: {
+    name: 'Six dangers, three changes',
+    about: 'Rate what can go wrong with a pump, and choose the changes that help the most.',
+    course: 'Human–Computer Interaction',
+    numbers: 'worst controls',
   },
 }
 export type Sim<K extends SimName = SimName> = {

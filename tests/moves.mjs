@@ -598,6 +598,19 @@ export const moves = {
   '1239 Calm and quick at once': 'The 1€ filter > Agile when fast=0.01',
   '1240 Shorten the line at the till':
     'Take the card while the items are scanned > Two hands more for bagging',
+  '1241 Fix a mail program': 'Hold each mail > Look for > Say “This',
+  '1242 Rewire the watch':
+    'Change Set hour > In “Set hour”, B leads to/Time > Change Alarm > In “Alarm”, B leads to/Time > Change Stopwatch > In “Stopwatch”, A leads to/Set hour > In “Stopwatch”, B leads to/Time',
+  '1243 Six points for safety':
+    'No double shifts > Better training > Better checklist > Better second person > Better alarm',
+  '1244 Set the pump yourself':
+    'Refuse broken > Stop above > Show the usual > 2 > Point > 5 > Start the pump',
+  '1245 A hundred drivers wake up':
+    'Plays a game > Once a year > Drive yourself > “Truck ahead > Warning before the truck=8',
+  '1246 Rearrange the machine': 'Card back earlier',
+  '1247 Eight photos, eight questions':
+    'Photo 1 > Open > Photo 2 > Open > Photo 3 > Open > Photo 4 > Open > Photo 5 > Open > Photo 6 > Open > Photo 7 > Open > Photo 8 > Open > Only when > Photo 1 > Photo 2 > Photo 3 > Photo 4 > Photo 5 > Photo 6 > Photo 7 > Delete it > Photo 8',
+  '1248 Three changes for the next model': '“That’s four days > Scan the bag > A silenced alarm',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

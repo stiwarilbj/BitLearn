@@ -50,4 +50,16 @@ export const terms: Record<string, string> = {
   'edit distance': 'The fewest letters to put in, take out or swap to turn one text into another.',
   'switch scanning':
     'Writing with one button: a light moves over the choices, and a press picks the one it’s on.',
+  slip: 'An error of the hand: the plan was right, and the action went wrong, like pressing the key next to it.',
+  lapse: 'An error of memory: a step gets lost on the way, like a forgotten attachment.',
+  mistake:
+    'An error in the plan itself: people do exactly what they meant to, and it was the wrong thing.',
+  'state diagram':
+    'A drawing of a machine: one circle for each mode, and arrows for what leads from one to another.',
+  'common cause':
+    'One reason that weakens several protections at once, such as a power cut or a tired team.',
+  'post-completion error':
+    'Forgetting a last small step because the goal has already been reached, like leaving the card in the machine.',
+  'forcing function':
+    'A design that makes the wrong order impossible, such as a microwave that stops when its door opens.',
 }
