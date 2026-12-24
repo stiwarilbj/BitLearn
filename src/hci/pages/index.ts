@@ -3,6 +3,7 @@ import { tries } from '../hands/index.ts'
 import seeing from './seeing.ts'
 import attention from './attention.ts'
 import memory from './memory.ts'
+import models from './models.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...seeing, ...attention, ...memory }, tries)
+export const taught = withHands({ ...seeing, ...attention, ...memory, ...models }, tries)

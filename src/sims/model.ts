@@ -9,6 +9,7 @@ import type { Machine } from './machines.ts'
 import type { Join, Look, Mishap } from './shells.ts'
 import type { Loud, Odd, Repair, Rest } from './senses.ts'
 import type { Job, Rule, Sender } from './mind.ts'
+import type { Filter, Letters, Tunnel } from './move.ts'
 import type { Reminder, Secrets } from './recall.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
@@ -279,6 +280,13 @@ export type Sims = {
   moments: { visit?: number[] }
   fifteen: { board?: boolean }
   reminder: { rules?: Partial<Reminder>; late?: boolean }
+  across: { far?: number; wide?: number }
+  tunnel: { shape?: Tunnel; wide?: number }
+  coffee: { line?: boolean }
+  overlap: { scene?: 'call' | 'till'; on?: number[] }
+  typist: object
+  scanner: { letters?: Letters; auto?: boolean; words?: boolean }
+  jitter: { filter?: Partial<Filter> }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1343,6 +1351,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Set up a reminder, and look at it again in month ten.',
     course: 'Human–Computer Interaction',
     numbers: 'missed doubled buzzes late',
+  },
+  across: {
+    name: 'Around the ring',
+    about: 'Tap nine circles, and find out how many bits per second your hand gets through.',
+    course: 'Human–Computer Interaction',
+    numbers: 'mine others bits',
+  },
+  tunnel: {
+    name: 'Through the tunnel',
+    about: 'Steer through a wide and a narrow path without touching the wall.',
+    course: 'Human–Computer Interaction',
+    numbers: 'wide narrow runs',
+  },
+  coffee: {
+    name: 'Order a coffee',
+    about: 'Every click and key is written down as an operator, and the model predicts your time.',
+    course: 'Human–Computer Interaction',
+    numbers: 'buttons line best',
+  },
+  overlap: {
+    name: 'The longest chain',
+    about: 'Steps in several lanes overlap. Change some of them, and see which ones matter.',
+    course: 'Human–Computer Interaction',
+    numbers: 'total changes saved',
+  },
+  typist: {
+    name: 'A typing test that counts fairly',
+    about: 'Type a sentence, and see your speed and every wrong letter.',
+    course: 'Human–Computer Interaction',
+    numbers: 'typed clean',
+  },
+  scanner: {
+    name: 'Writing with one switch',
+    about: 'A light walks over the letters, and you press when it’s right.',
+    course: 'Human–Computer Interaction',
+    numbers: 'tea steps letters water',
+  },
+  jitter: {
+    name: 'Calm the trembling',
+    about: 'Smooth a shaky pointer without making it slow.',
+    course: 'Human–Computer Interaction',
+    numbers: 'shake lag',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -15,6 +15,15 @@ export async function exerciseSim(p, id, title, a) {
       continue
     }
     const missing = await p.locator('.sim').evaluate((box, step) => {
+      // The pointer passes over a place, without a click.
+      if (step.startsWith('glide ')) {
+        const stage = box.querySelector('.hc-drag svg'),
+          [x, y] = step.slice(6).split(',').map(Number),
+          r = stage.getBoundingClientRect()
+        const at = { clientX: r.left + r.width * x, clientY: r.top + r.height * y }
+        stage.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, ...at }))
+        return ''
+      }
       const plain = (s) => (s ?? '').replace(/\s+/g, ' ').trim()
       const names = (e) => [e.getAttribute('aria-label'), e.textContent].map(plain)
       const pick = (all, name) =>

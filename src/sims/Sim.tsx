@@ -181,6 +181,13 @@ const views: { [K in SimName]: View<K> } = {
   moments: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.MomentsSim }))),
   fifteen: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.FifteenSim }))),
   reminder: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.ReminderSim }))),
+  across: lazy(() => import('./Move.tsx').then((m) => ({ default: m.AcrossSim }))),
+  tunnel: lazy(() => import('./Move.tsx').then((m) => ({ default: m.TunnelSim }))),
+  coffee: lazy(() => import('./Move.tsx').then((m) => ({ default: m.CoffeeSim }))),
+  overlap: lazy(() => import('./Move.tsx').then((m) => ({ default: m.OverlapSim }))),
+  typist: lazy(() => import('./Move.tsx').then((m) => ({ default: m.TypistSim }))),
+  scanner: lazy(() => import('./Move.tsx').then((m) => ({ default: m.ScannerSim }))),
+  jitter: lazy(() => import('./Move.tsx').then((m) => ({ default: m.JitterSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -584,6 +584,20 @@ export const moves = {
     'Take 5 > Take 8 > Take 6 > Take 4 > On a board > Take 5 > Take 8 > Take 6 > Take 4',
   '1232 Still working in month ten':
     'Month ten > After brushing the teeth > Ask again/More > Show whether today’s is taken > The box counts, not a tap on “Done”',
+  '1233 How many bits does your hand do?':
+    '@0.500,0.115 > @0.414,0.855 > @0.661,0.204 > @0.283,0.687 > @0.746,0.430 > @0.254,0.430 > @0.717,0.687 > @0.339,0.204 > @0.586,0.855 > @0.500,0.115 > A mouse > A joystick',
+  '1234 Steer without touching the wall':
+    'glide 0.1,0.5 > glide 0.4,0.52 > glide 0.7,0.48 > glide 0.9,0.5 > Medium > glide 0.1,0.5 > glide 0.5,0.52 > glide 0.9,0.5',
+  '1235 Every action gets a letter':
+    'Large > One cup more > Name=Kim > Order > One line to type > Your order=2 L Kim > Order',
+  '1236 Predict the operator’s call':
+    'New desk: two keys fewer at the start, one more at the end > New desk: two keys fewer at the start, one more at the end > A faster card check > Say “Thank you” during the check',
+  '1237 A typing test for you': 'Type the sentence=the train leves in ten minutes > Done',
+  '1238 Write with a light and a button':
+    'Frequent ones first > Next*3 > Pick > Next > Pick > Pick > Next*2 > Pick > Next > Pick*2 > Pick > Next > Pick > Pick > Next*4 > Pick',
+  '1239 Calm and quick at once': 'The 1€ filter > Agile when fast=0.01',
+  '1240 Shorten the line at the till':
+    'Take the card while the items are scanned > Two hands more for bagging',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

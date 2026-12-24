@@ -38,4 +38,16 @@ export const terms: Record<string, string> = {
     'The idea that thinking happens in people together with their tools, notes and colleagues, not only in heads.',
   'prospective memory':
     'Remembering to do something later, at a certain time or when something happens.',
+  throughput:
+    'How many bits per second a hand and a device get through when pointing, with speed and precision in one number.',
+  'steering law':
+    'The time to move along a path without leaving it grows with its length divided by its width.',
+  'keystroke-level model':
+    'A way to predict the time for a routine task: write it as a chain of small actions and add up their times.',
+  'critical path':
+    'The longest chain of steps that wait for each other. It decides how long the whole thing takes.',
+  'words per minute': 'Typing speed, where five characters count as one word, with spaces.',
+  'edit distance': 'The fewest letters to put in, take out or swap to turn one text into another.',
+  'switch scanning':
+    'Writing with one button: a light moves over the choices, and a press picks the one it’s on.',
 }
