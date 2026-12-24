@@ -132,3 +132,78 @@
     transition: none;
   }
 }
+.hc-floor {
+  fill: #e9dcc6;
+}
+.hc-person {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.hc-found {
+  fill: none;
+  stroke: #ffcf4a;
+  stroke-width: 6;
+}
+.hc-road {
+  fill: #59606d;
+}
+.hc-way {
+  fill: none;
+  stroke: #ffcf4a;
+  stroke-width: 3;
+  opacity: 0.75;
+}
+.hc-cup {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.hc-trail {
+  fill: none;
+  stroke: #23a56f;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.hc-lamp {
+  fill: #59606d;
+  stroke: #15171b;
+  stroke-width: 3;
+}
+.hc-lamp.on {
+  fill: #ffcf4a;
+}
+.hc-tick {
+  stroke: #9aa4b2;
+  stroke-width: 2;
+}
+.hc-tick.hot {
+  stroke: #d2452e;
+  stroke-width: 3;
+}
+.hc-rules {
+  display: grid;
+  gap: 0.5em;
+}
+.hc-rules > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em 1em;
+}
+.hc-rules span {
+  color: var(--soft);
+}
+.hc-rules b {
+  color: var(--ink);
+}
+.hc-rules > div > div {
+  display: flex;
+  gap: 0.35em;
+}
+.hc-rules .sim-key {
+  border-color: var(--line);
+  min-height: 2.1em;
+  padding: 0.2em 0.65em;
+  font-size: 0.92em;
+}

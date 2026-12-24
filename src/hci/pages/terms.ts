@@ -14,4 +14,14 @@ export const terms: Record<string, string> = {
     'The smallest change that people can tell. It’s a fixed share of the starting value.',
   'auditory icon': 'A sound taken from everyday life, such as crumpling paper for deleting a file.',
   earcon: 'A short, made-up melody that stands for a message. The name is a play on “icon”.',
+  attention: 'The part of the mind that picks a little of what the senses deliver and lets it through.',
+  'inattentional blindness':
+    'Missing something that’s in plain view, because attention is busy with something else.',
+  'change blindness':
+    'Missing a change because the moment of the change was covered by a blink, a jump of the eye or a reload.',
+  automaticity:
+    'What practice leads to: an action runs fast, without effort, and sometimes without being asked.',
+  'alarm fatigue': 'People stop reacting to alarms after too many of them have been false.',
+  'signal detection theory':
+    'A way to describe decisions about uncertain signals: hits, misses, false alarms, and where the line is drawn.',
 }

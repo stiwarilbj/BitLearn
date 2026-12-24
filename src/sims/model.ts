@@ -8,6 +8,7 @@ import type { Method, Trick } from './study.ts'
 import type { Machine } from './machines.ts'
 import type { Join, Look, Mishap } from './shells.ts'
 import type { Loud, Odd, Repair, Rest } from './senses.ts'
+import type { Job, Rule, Sender } from './mind.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -261,6 +262,14 @@ export type Sims = {
   launch: { delay?: number; gap?: number }
   tones: { tunes?: number[][] }
   wall: { urgent?: Loud; rest?: Rest; sign?: boolean }
+  passes: object
+  flicker: { blank?: boolean }
+  channels: { job?: Job; traffic?: number }
+  trails: object
+  react: { lamps?: number }
+  stroop: { clash?: boolean }
+  ward: { limit?: number; delay?: number }
+  notify: { rules?: Record<Sender, Rule> }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1229,6 +1238,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Make the one that needs help stand out, without a screen that screams.',
     course: 'Human–Computer Interaction',
     numbers: 'secs worst restless',
+  },
+  passes: {
+    name: 'Count the passes',
+    about: 'Follow the light team through a nine-second film, and then watch it again.',
+    course: 'Human–Computer Interaction',
+    numbers: 'runs',
+  },
+  flicker: {
+    name: 'What’s changing?',
+    about: 'Two pictures take turns. One thing is different, and it’s bigger than you think.',
+    course: 'Human–Computer Interaction',
+    numbers: 'hard found',
+  },
+  channels: {
+    name: 'Driving and something else',
+    about: 'Give a driver a second task and see which sense runs out.',
+    course: 'Human–Computer Interaction',
+    numbers: 'missed traffic message',
+  },
+  trails: {
+    name: 'Taking turns',
+    about: 'Tap numbers and letters, first one after the other and then in turns.',
+    course: 'Human–Computer Interaction',
+    numbers: 'apart mixed',
+  },
+  react: {
+    name: 'Press when it lights up',
+    about: 'Measure your own reaction with one, two and four lamps.',
+    course: 'Human–Computer Interaction',
+    numbers: 'one two four',
+  },
+  stroop: {
+    name: 'Ink and word',
+    about: 'Name the color of the ink while the word says something else.',
+    course: 'Human–Computer Interaction',
+    numbers: 'match clash',
+  },
+  ward: {
+    name: 'A night on the ward',
+    about: 'Set the alarms for eight patients so that people still believe them.',
+    course: 'Human–Computer Interaction',
+    numbers: 'alarms missed help wrong',
+  },
+  notify: {
+    name: 'A day with a phone',
+    about: 'Decide who may interrupt, and count the hours that are left.',
+    course: 'Human–Computer Interaction',
+    numbers: 'focus late rings',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -557,6 +557,18 @@ export const moves = {
   '1215 Three sounds nobody mixes up':
     'Play > Saved > Note 1, height 5 > Note 2, height 3 > Note 3, height 1 > Alarm > Note 1, height 6 > Note 2, height 6 > Note 3, height 5 > Note 4, height 6 > Play',
   '1216 Build the wall': 'Red > Gray > A symbol for each state',
+  '1217 Count the light team’s passes': 'Start the film > Pass! > wait 9900 > Point out the cat',
+  '1218 Find what changes': 'Start > House > Roof > Another change > Tree',
+  '1219 What else can a driver do?':
+    'Read a text message > Busy city > Have the message read aloud > Normal traffic',
+  '1220 What a switch costs you':
+    'Circle 1 > Circle 2 > Circle 3 > Circle 4 > Circle 5 > Circle 6 > Circle A > Circle B > Circle C > Circle D > Circle E > Circle F > Now taking turns > Circle 1 > Circle A > Circle 2 > Circle B > Circle 3 > Circle C > Circle 4 > Circle D > Circle 5 > Circle E > Circle 6 > Circle F',
+  '1221 Your own reaction time':
+    'Start three tries > wait 1400 > Lamp 1 > wait 1000 > Lamp 1 > wait 1700 > Lamp 1 > 4 lamps > Start three tries > wait 1800 > Lamp 4 > wait 1300 > Lamp 1 > wait 1700 > Lamp 2',
+  '1222 The ink and the word':
+    'Start eight words > Green > Red > Blue > Red > Blue > Yellow > Red > Blue > Say another color > Start eight words > Red > Blue > Green > Blue > Yellow > Blue > Green > Red',
+  '1223 One night, eight patients': 'Ring below=88 > And only if it lasts=15',
+  '1224 Give back the day': 'Boss/At a break > Team chat/At a break > Offers/Evening',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

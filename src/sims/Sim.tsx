@@ -165,6 +165,14 @@ const views: { [K in SimName]: View<K> } = {
   launch: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.LaunchSim }))),
   tones: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.TonesSim }))),
   wall: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.WallSim }))),
+  passes: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.PassesSim }))),
+  flicker: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.FlickerSim }))),
+  channels: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.ChannelsSim }))),
+  trails: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.TrailsSim }))),
+  react: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.ReactSim }))),
+  stroop: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.StroopSim }))),
+  ward: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.WardSim }))),
+  notify: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.NotifySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
