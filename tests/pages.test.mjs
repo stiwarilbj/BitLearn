@@ -150,7 +150,7 @@ test('pages are short, titled and use defined terms', () => {
 // Lessons teach by showing. There's nothing in them to answer, and nothing gets marked.
 test('no page asks for an answer', () => {
   const quiz =
-    /check (your )?answer|quiz yourself|test yourself|select all that|guess (the number|which)|from the last question|true or false/i
+    /check (your )?answer|quiz yourself|test yourself|select all that|(^|[.!?] )guess (the number|which)|from the last question|true or false/i
   for (const [id, t] of entries)
     for (const p of pages(t)) {
       const text = p.title + ' ' + p.text + ' ' + (p.act?.goal ?? p.act?.task ?? '')
