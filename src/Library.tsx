@@ -2,6 +2,7 @@ import { DbIcon } from './db/Art'
 import { AgentIcon } from './agents/Art'
 import { AiIcon } from './ai/Art'
 import { UxIcon } from './ux/Art'
+import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
 import { ArchArt } from './arch/Art'
@@ -36,8 +37,10 @@ import {
   agents,
   intelligence,
   interfaces,
+  commands,
   isAi,
   isUx,
+  isTerminal,
   databases,
   isDatabase,
   isAgent,
@@ -77,7 +80,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isUx(l) && l.id % 8 !== 0 ? (
+      {isTerminal(l) && l.id % 8 !== 0 ? (
+        <TerminalIcon unit={l.unit} step={(l.id - 1) % 8} />
+      ) : isUx(l) && l.id % 8 !== 0 ? (
         <UxIcon unit={l.unit} step={(l.id - 1) % 8} />
       ) : isAi(l) && l.id % 8 !== 0 ? (
         <AiIcon unit={l.unit} step={(l.id - 1) % 8} />
@@ -134,7 +139,9 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
     <div className="overview">
       <section
         className={
-          [concepts, databases, agents, design, intelligence, interfaces].some((c) => c === course)
+          [concepts, databases, agents, design, intelligence, interfaces, commands].some(
+            (c) => c === course,
+          )
             ? 'summary concepts'
             : course === systems
               ? 'summary systems'
@@ -177,6 +184,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === interfaces && (
           <a className="mock-start" href="#labs/ux-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === commands && (
+          <a className="mock-start" href="#labs/terminal-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -392,6 +404,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === interfaces && (
         <a className="mock-start" href="#labs/ux-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === commands && (
+        <a className="mock-start" href="#labs/terminal-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}

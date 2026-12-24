@@ -18,6 +18,7 @@ import {
   Waves,
 } from './Draw'
 import { Screen } from './Screen'
+import { Anatomy, Belt, Folders, Keys, Term } from './Term'
 import { Wire } from './Wire'
 import type { Art } from './model'
 
@@ -584,6 +585,16 @@ export function Illustration({ a }: { a: Art }) {
       )
     case 'wire':
       return <Wire {...a} />
+    case 'term':
+      return <Term a={a} />
+    case 'folders':
+      return <Folders a={a} />
+    case 'belt':
+      return <Belt a={a} />
+    case 'anatomy':
+      return <Anatomy a={a} />
+    case 'keys':
+      return <Keys a={a} />
     case 'mock':
       return <Screen a={a} />
   }

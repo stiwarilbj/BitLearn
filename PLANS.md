@@ -2,6 +2,44 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 13 · Terminal Commands
+
+[Start the course](README.md#terminal-commands) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/terminal-0). A unit takes about 70 minutes. Its last lesson is a small emergency, which is good practice before the two interview cases that belong to it.
+
+### Which command answers which question
+
+In this kind of interview, you get a server that misbehaves and somebody who watches you type. Say the question out loud before you type the command. It shows that you’re looking for something, and not just trying things.
+
+| What you want to know | Look here first | What it tells you |
+| --- | --- | --- |
+| Is the disk full? | `df -h`, then `df -i` | Space, and then room for more files |
+| What takes the space? | `du -ah /var \| sort -rh \| head` | The largest folders and files, on top |
+| Why does nothing get smaller? | `lsof +L1` | Deleted files that a program still has open |
+| Who may open this? | `ls -l`, and `ls -ld` for the folder | Owner, group and nine switches |
+| What keeps the machine busy? | `ps aux --sort=-%cpu \| head` | The hungriest programs and their numbers |
+| Who has the port? | `ss -ltnp` | The program that listens there |
+| What happens most often? | `cut … \| sort \| uniq -c \| sort -rn` | A ranking of addresses, pages or errors |
+| When did it begin? | `grep`, then count by minute | The moment to compare with the list of releases |
+| Did it work? | `echo $?` | 0 for yes, anything else for no |
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the answers, and try the commands in the [live terminal](https://stiwarilbj.github.io/BitLearn/#labs/sim-terminal).
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what fails, since when, and what must never be touched. | One thing you won’t delete or restart. |
+| 5–10 | Calculate how long you have, or how many people it affects. | A number, and which part of it you’re unsure about. |
+| 10–25 | Look first, and change something only when you know why. | The question before each command, and what the answer rules out. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | How you’d notice it, before how you’d fix it. |
+| 35–45 | Last questions. Explain it to somebody who wasn’t there. | What happened, and what stops it from happening again. |
+
+### Page balance and scope
+
+The 16 lessons have **112 pages**: 48 with text and a graphic (42.9%), 32 that mix text with something to try (28.6%) and 32 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal below was called Terminal Use, had 10 lessons and ended with this challenge: assemble a pipeline and predict its output in a disposable virtual file system. The file system is there, and it’s disposable. Instead of predicting, you see the text between all the commands. Permissions, running programs, scripts and schedules are new. Editors, SSH and package managers need a real machine and aren’t part of the course.
+
 ## Part 12 · UI/UX Principles
 
 [Start the course](README.md#uiux-principles) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/ux-0). A unit takes about 70 minutes. Its last lesson repairs a whole screen, which is good practice before the interview case with the same number.
@@ -184,7 +222,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -329,7 +367,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -551,7 +589,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -729,7 +767,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

@@ -1,4 +1,5 @@
-import { curly, type Art, type cheat, type Touch, type wire } from '../read/model.ts'
+import type { Art, cheat, Touch, wire } from '../read/model.ts'
+import { curly } from '../read/quotes.ts'
 
 // An interview of 45 minutes: ask, calculate, draw, deal with trouble, answer the last questions.
 // Nothing in here is marked.
@@ -36,12 +37,14 @@ export const n0 = (n: number) => Math.round(n).toLocaleString('en-US')
 export const money = (n: number) => '$' + (n < 10 ? n.toFixed(2) : n0(n))
 export const per = (n: number) =>
   (n > 0 && n < 1 ? n.toFixed(1) : n > 99 && n < 100 ? n.toFixed(1) : n0(n)) + '%'
-// Straight quotes become curly ones, as on the pages of the lessons.
+// Straight quotes become curly ones, as on the pages of the lessons. Commands stay as they are.
 export const nice = <T>(x: T): T =>
   (typeof x === 'string'
     ? curly(x)
     : Array.isArray(x)
       ? x.map(nice)
       : x && typeof x === 'object'
-        ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, nice(v)]))
+        ? 'art' in x && ['term', 'code', 'belt', 'folders'].includes(x.art as string)
+          ? x
+          : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'set' ? v : nice(v)]))
         : x) as T

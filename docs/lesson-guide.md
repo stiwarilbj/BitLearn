@@ -88,6 +88,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **The task is a small change with a visible result.** The goal can’t be met by the unchanged program, and the output has to differ.
 - Pick the language people use for the topic: SQL for joins, C for pointers, shell for processes, JavaScript for the event loop. Otherwise use Python.
 - Random programs need a goal that holds for every seed.
+- The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
 ### Illustrations
@@ -105,14 +106,21 @@ Use a picture where an interactive part would only hide text.
 | `wire` | A whole system: boxes in a grid and numbered arrows with a list below | `wire('User:0:0\|Agent:1:0', '0>1 Asks', [1])` |
 | `thread` | A conversation between a person, a model and its tools | `thread('user: …\|call: scan(42)\|result: …')` |
 | `mock` | A drawn screen: headings, buttons, fields, pictures and colors, one row per line. Interview steps use it for sketches | `mock('A ticket machine', 'big Where to?\nbutton.main Airport')` |
+| `term` | A drawn terminal. Lines with `$` are typed, `!` is an error, `#` a remark | `term('~', '$ cat notes.tx\n! cat: notes.tx: No such file or directory', [1])` |
+| `folders` | A tree of files, one per line and indented by two spaces. Behind a name, `*` marks it, `-` crosses it out and `#` only adds a remark | `folders('trip/\n  cat.jpg * new\n  sea.jpg -')` |
+| `belt` | A pipe: every command with the text it hands on | `belt('ls photos\n  cat.jpg\n  sea.jpg\nwc -l\n  2')` |
+| `anatomy` | One command, taken apart | `anatomy('ls:the program\|-l:how\|photos:to what')` |
+| `keys` | The nine permissions of a file or folder | `keys('rwxr-x---')` |
 | `trio` | Three things that only matter together | `trio('Private data\|Strangers\|A way out', 'Danger')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
+
+Commands go into backticks, in the text and in labels. Whatever stands between backticks keeps its straight quotes and stars, so `rm "my notes.txt"` can be copied as it is.
 
 Icons come from the words in the title. If one doesn’t fit, change the title or add a rule in `src/read/icons.ts`.
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 133 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 151 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -120,6 +128,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 - The task shouldn’t be done when the page opens, and the text around it has to stay true if the reader skips it.
 - Show only the controls the task needs. The others wait under “More to try”.
 - Record a solution in `tests/moves.mjs` under `'<lesson> <page title>'`. The steps are the labels a reader would press, for example `'More: Neurons*2 > Train'`.
+- **`terminal` is a whole machine.** Pick one from `src/sims/machines.ts` or write a new one, and let `check` be a line of shell that succeeds when the task is done, such as `test -d trip`.
 - If no simulator fits, build one from the parts in `src/sims/kit.tsx`. The model goes into a `.ts` file without any drawing, so that Node can test it.
 
 ## Hands-on pages
@@ -156,13 +165,13 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI and UI/UX have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX and the terminal have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.
 - **The math has sliders.** The numbers on the card come from a small function, so they’re right at every setting.
 - **The design grows in three to five steps.** Each step adds the parts for one reason, and the reason stands next to the drawing.
-- **Show the screen if there is one.** `looks` holds a sketch for each step, and a change can bring its own `look`.
+- **Show the screen or the commands if there are any.** `looks` holds a sketch for each step, and a change can bring its own `look`.
 - **Trouble hits parts you can see.** For each change, show an answer that sounds easy and one that holds up, and mark the boxes it’s about.
 - **End with a sheet and a simulator** about the idea the case depends on. Its solution goes into `interviews` in `tests/moves.mjs`.
 

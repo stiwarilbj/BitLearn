@@ -1,5 +1,14 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { Check, ChevronRight, FileText, Play, RotateCcw, Square, WandSparkles } from 'lucide-react'
+import {
+  Check,
+  ChevronRight,
+  FileText,
+  Folder,
+  Play,
+  RotateCcw,
+  Square,
+  WandSparkles,
+} from 'lucide-react'
 import { Inline } from '../read/Text'
 import {
   inviting,
@@ -316,15 +325,20 @@ function Ahead({ r }: { r: Run }) {
     )
   }
   if (r.lang === 'shell') {
-    const files = r.before.split('\n').filter((l) => l && !l.startsWith('$ '))
+    // "@file path size days" is a file with a size, and "path=text" one with contents.
+    const files = r.before
+      .split('\n')
+      .filter((l) => l && !/^(\$|@(?!file)\w+) /.test(l))
+      .map((l) => (l[0] === '@' ? l.split(' ').slice(1, 3) : [l.split('=')[0]]))
     if (!files.length) return null
     return (
       <p className="run-files">
         <span>In this folder:</span>
-        {files.map((l) => (
-          <span key={l}>
-            <FileText />
-            {l.split('=')[0]}
+        {files.map(([name, size]) => (
+          <span key={name}>
+            {name.endsWith('/') ? <Folder /> : <FileText />}
+            {name}
+            {size && <small>{size}</small>}
           </span>
         ))}
       </p>

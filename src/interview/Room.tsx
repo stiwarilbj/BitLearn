@@ -213,8 +213,8 @@ export function Room(p: {
       </a>
       <h1>{p.title}</h1>
       <p>
-        {cases.length === 12 ? 'Twelve' : 'Five'} cases as they come up in real interviews. Nothing is
-        marked here: look around, turn things and use what helps you.
+        {{ 4: 'Four', 5: 'Five', 12: 'Twelve' }[cases.length]} cases as they come up in real interviews.
+        Nothing is marked here: look around, turn things and use what helps you.
       </p>
       <select
         aria-label="Interview scenario"

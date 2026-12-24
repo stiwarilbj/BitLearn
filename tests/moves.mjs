@@ -509,6 +509,41 @@ export const moves = {
   '1191 Take the tricks out':
     'Hide the link > Two offers > “No, I like paying more” > Make “Stay” > Only by phone',
   '1192 Nine hours for the parking app': 'Say “Paid” > Switch the button off > Refuse the same payment',
+  // Terminal Commands
+  '1193 Look around, and leave something behind':
+    'Command=ls -a > Run > Command=cat notes.txt > Run > Command=mkdir trip > Run',
+  '1193 Turn the switches': '-a > -h > -S',
+  '1194 Walk to the flag': 'Path=../../../ben/shared',
+  '1194 Two places in one command': 'Command=cp /var/log/system.log photos > Run',
+  '1195 A downloads folder after a busy month':
+    'Command=cd downloads > Run > Command=mkdir photos bills > Run > Command=mv *.jpg photos > Run > Command=mv *.pdf bills > Run > Command=rm *.tmp > Run',
+  '1195 What a name is worth': 'ln*2',
+  '1196 Watch a log while it grows': 'tail -f > Step*20',
+  '1197 Three errors and a false friend': 'Look for=ERROR',
+  '1197 The tax is going to change': 'Command=grep -rl 0.19 shop >list.txt > Run',
+  '1198 Catch the three reports': 'Pattern=report-[0-9].pdf',
+  '1198 What rm gets to see': 'Command line=rm "my notes.txt"',
+  '1199 Set nine switches':
+    'Ann, the owner may run it > Ben, from the team may run it > A visitor may read it',
+  '1199 The logo is missing, and a password isn’t':
+    'Command=cd /var/www/shop > Run > Command=chmod 755 images > Run > Command=chmod 640 config/secret.env > Run',
+  '1200 Make room without breaking the shop':
+    'Empty it > Take app.log.1 > Pack it > Take export.csv > Delete export.csv > Take photos.tar > Pack it',
+  '1200 The same job, in a real terminal':
+    'Command=truncate -s 0 /var/log/shop/app.log > Run > Command=rm /var/log/shop/app.log.? > Run',
+  '1201 Connect the two doors': 'Door 1, the results, leads to/the end of a file > Times it runs/More',
+  '1202 Who won the vote?': 'sort > Move command 3 up > sort -rn',
+  '1203 Build a question from parts': 'Only paid ones > Add up the prices',
+  '1204 Three pythons, one name': 'Move',
+  '1204 Give your own tools a home': `Command=PATH="$PATH:$HOME/bin" > Run > Command=echo 'PATH="$PATH:$HOME/bin"' >>.bashrc > Run`,
+  '1205 Four programs and a tired machine': 'kill -9 733 > backup photos > kill 840',
+  '1205 The port is taken': 'Command=ss -ltnp > Run > Command=kill 812 > Run',
+  '1206 Never deploy when a test fails': 'Between test and deploy/&&',
+  '1207 Make it safe before it meets a bad day': 'Quotes around $FOLDER > set -eu',
+  '1207 When should it run?': 'Schedule=30 18 * * 1-5',
+  '1208 The pages that nobody finds': "grep ' 404 ' > cut -d' ' -f3 > sort > uniq -c",
+  '1208 Find the cause, and repair it':
+    'Command=cp backup/shop.conf shop.conf > Run > Command=sudo systemctl restart shop > Run > Command=curl localhost:8080/checkout > Run',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
@@ -544,4 +579,9 @@ export const interviews = {
   'Your flight is canceled': 'Draw: No signal > Draw: Loading > Draw: First day',
   'Pills at eight': 'Lightness=30',
   'Clicks are up, readers are leaving': 'Visitors a day, each=2500 > Run it 100 times',
+  'No space left on device': 'Empty it > Take app.log.1 > Pack it > Take export.csv > Delete export.csv',
+  'A file for three, open to forty':
+    'Ben, from the team may change it > A visitor may read it > A visitor may change it',
+  'Many visitors, no customers': "cut -d' ' -f2 > sort > uniq -c > sort -rn > head -1",
+  'A backup that nobody watches': 'Schedule=17 3 * * *',
 }

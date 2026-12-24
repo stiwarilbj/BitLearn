@@ -5,6 +5,8 @@ import type { Extra, When } from './flows.ts'
 import type { Color, Eyes, Palette } from './looks.ts'
 import type { SceneName } from './repairs.ts'
 import type { Method, Trick } from './study.ts'
+import type { Machine } from './machines.ts'
+import type { Join, Look, Mishap } from './shells.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -219,6 +221,37 @@ export type Sims = {
   versions: { lift?: number; visitors?: number; peek?: boolean }
   tokens: { linked?: number[]; hue?: number; corner?: number; light?: number }
   tricks: { on?: Trick[] }
+  // A live shell. `check` is a shell test that says when the task is done.
+  terminal: {
+    world: Machine
+    side?: 'tree' | 'tasks' | 'disk'
+    root?: string
+    lines?: string[]
+    first?: string
+    check?: string
+  }
+  options: { command: 'ls' | 'sort'; on?: string[] }
+  walker: { from: string; to: string; path?: string }
+  names: { hint?: string }
+  globs: { files: 'photos' | 'logs' | 'mixed'; pattern: string; lines?: string[] }
+  splitter: { line: string; lines: string[] }
+  lens: { text: 'log' | 'code'; pattern: string; on?: string[]; want?: string }
+  switches: { scene: 'script' | 'letter' | 'folder'; mode: string }
+  growing: { how?: Look; lines?: number }
+  space: { hint?: string }
+  plumbing: { one?: string; two?: string }
+  stations: {
+    file: 'votes.txt' | 'access.log' | 'night.log' | 'guests.csv'
+    start: string[]
+    pool: string[]
+    want?: string
+  }
+  columns: { cols?: number[]; least?: number }
+  chain: { steps: string[]; joins: Join[]; ok: boolean[] }
+  lookup: { path: string[]; name: string; names: string[] }
+  tasks: { on?: number }
+  schedule: { line: string; lines: string[] }
+  dry: { how?: Mishap }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1031,6 +1064,114 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Take the tricks out of a cancellation, one at a time.',
     course: 'UI/UX Principles',
     numbers: 'steps gone held year tricks',
+  },
+  terminal: {
+    name: 'Live terminal',
+    about: 'A Linux shell with files, programs and a disk of its own. Type whatever you like.',
+    course: 'Terminal Commands',
+    numbers: 'commands errors files folders used running done',
+  },
+  options: {
+    name: 'Same command, other switches',
+    about: 'Turn switches on and off and watch the output change.',
+    course: 'Terminal Commands',
+    numbers: 'on lines l a h t S r k n u',
+  },
+  walker: {
+    name: 'Walk a path',
+    about: 'Build a path piece by piece and see where every piece leads.',
+    course: 'Terminal Commands',
+    numbers: 'there pieces absolute letters up',
+  },
+  names: {
+    name: 'Names and contents',
+    about: 'Copy, rename, link and delete, and see what really happens on the disk.',
+    course: 'Terminal Commands',
+    numbers: 'names contents broken copied moves lost',
+  },
+  globs: {
+    name: 'Catch files with a pattern',
+    about: 'Write one pattern that catches the files with a star, and no others.',
+    course: 'Terminal Commands',
+    numbers: 'right wrong missing caught letters',
+  },
+  splitter: {
+    name: 'What the program gets to see',
+    about: 'Watch the shell cut a line into pieces, with and without quotes.',
+    course: 'Terminal Commands',
+    numbers: 'args errors files changed',
+  },
+  lens: {
+    name: 'A search lens',
+    about: 'Search a text with grep and see every line that it would print.',
+    course: 'Terminal Commands',
+    numbers: 'hits right wrong missing',
+  },
+  switches: {
+    name: 'Nine permission switches',
+    about: 'Decide what the owner, the team and strangers may do.',
+    course: 'Terminal Commands',
+    numbers: 'mode met wrong open',
+  },
+  growing: {
+    name: 'A log that keeps growing',
+    about: 'Compare four ways to look at a file that changes while you watch.',
+    course: 'Terminal Commands',
+    numbers: 'live missed printed fresh follow',
+  },
+  space: {
+    name: 'What fills the disk?',
+    about: 'Free some space without touching what the shop needs.',
+    course: 'Terminal Commands',
+    numbers: 'used free held lost steps',
+  },
+  plumbing: {
+    name: 'Two doors',
+    about: 'Send the results and the errors of a program to different places.',
+    course: 'Terminal Commands',
+    numbers: 'screen screenErrors file fileErrors errfile piped lost runs',
+  },
+  stations: {
+    name: 'Pipeline workbench',
+    about: 'Line up small commands and read the text between them.',
+    course: 'Terminal Commands',
+    numbers: 'stages rows errors right',
+  },
+  columns: {
+    name: 'Columns and sums',
+    about: 'Click an awk program together and see which cells it reads.',
+    course: 'Terminal Commands',
+    numbers: 'rows cols lines sum by least paid',
+  },
+  chain: {
+    name: 'And if it fails?',
+    about: 'Join commands with ; && and ||, then let one of them fail.',
+    course: 'Terminal Commands',
+    numbers: 'ran code strict semis r1 r2 r3 r4 ok1 ok2 ok3 ok4',
+  },
+  lookup: {
+    name: 'Where does it come from?',
+    about: 'Change the order of PATH and see which program starts.',
+    course: 'Terminal Commands',
+    numbers: 'found tries version folders',
+  },
+  tasks: {
+    name: 'Ask it to stop',
+    about: 'Send signals to four programs. One of them won’t listen.',
+    course: 'Terminal Commands',
+    numbers: 'load lost forced running port paused',
+  },
+  schedule: {
+    name: 'Five fields and a week',
+    about: 'Write a schedule and see when it would run.',
+    course: 'Terminal Commands',
+    numbers: 'runs night work weekend days valid',
+  },
+  dry: {
+    name: 'A script that deletes',
+    about: 'Make a cleaning script safe before it meets a bad day.',
+    course: 'Terminal Commands',
+    numbers: 'harm works space lost echo',
   },
 }
 export type Sim<K extends SimName = SimName> = {

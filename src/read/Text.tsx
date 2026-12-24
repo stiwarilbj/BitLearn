@@ -8,6 +8,14 @@ export const Terms = createContext<Record<string, string>>({})
 const marks = /(\bA\*|\[\[.+?\]\]|\*\*.+?\*\*|`.+?`|\*.+?\*)/
 // Punctuation right after a button stays on the same line as the button.
 export const stop = (s: string) => s.match(/^[.,:;?!’”)]+/)?.[0] ?? ''
+// A long command breaks at its spaces, and never behind the dash of an option. The pieces are <bdi>,
+// since many drawings have rules of their own for a <span>.
+export const words = (s: string) =>
+  s.split(/( )/).map((w, i) => (
+    <bdi key={i} className={w.length < 23 && w !== ' ' ? 'rd-word' : undefined}>
+      {w}
+    </bdi>
+  ))
 function render(text: string, term: (shown: string, key: string, i: number) => ReactNode) {
   const parts = text.split(marks)
   return parts.map((s, i) => {
@@ -15,7 +23,12 @@ function render(text: string, term: (shown: string, key: string, i: number) => R
     if (s === 'A*') return s
     if (s.startsWith('**')) return <strong key={i}>{s.slice(2, -2)}</strong>
     if (s.startsWith('*')) return <em key={i}>{s.slice(1, -1)}</em>
-    if (s.startsWith('`')) return <code key={i}>{s.slice(1, -1)}</code>
+    if (s.startsWith('`'))
+      return (
+        <code key={i} className={s.length < 23 ? 'rd-whole' : undefined}>
+          {words(s.slice(1, -1))}
+        </code>
+      )
     const [shown, name = shown] = s.slice(2, -2).split('|')
     return (
       <span key={i} className="rd-glue">

@@ -1,3 +1,4 @@
+import { curly } from './quotes.ts'
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
 import type { Run } from '../run/model.ts'
@@ -37,7 +38,21 @@ export type Art =
   | { art: 'thread'; lines: string[][] }
   | { art: 'cheat'; head: string; rows: string[][] }
   | { art: 'wire'; nodes: Node[]; arrows: Arrow[]; hot: number[]; zones: Zone[] }
+  | { art: 'term'; name: string; lines: string[][]; hot: number[] }
+  | { art: 'folders'; rows: Leaf[] }
+  | { art: 'belt'; stops: { command: string; rows: string[] }[]; hot: number[] }
+  | { art: 'anatomy'; parts: string[][] }
+  | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
   | { art: 'mock'; frame: 'phone' | 'page' | 'card'; name: string; rows: string[][]; blur: boolean }
+// One line of a folder tree. `last` holds, for each level, whether nothing follows there.
+export type Leaf = {
+  name: string
+  kind: 'dir' | 'file' | 'link'
+  last: boolean[]
+  hot: boolean
+  gone: boolean
+  note: string
+}
 // A message between two lanes. Without a destination it is work done in place.
 export type Send = { from: number; to?: number; lost: boolean; text: string }
 // Parts of a system on a grid. Arrows are numbered, and the list below says what each one carries.
@@ -70,7 +85,7 @@ export type Touch =
 // Illustrations between two paragraphs. Everything is visible at once, so there's nothing to tap.
 export type Still =
   | { still: 'tiles'; items: string[][] }
-  | { still: 'compare'; sides: { name: string; say: string; show?: Show }[] }
+  | { still: 'compare'; sides: { name: string; say: string; sign?: string; show?: Show }[] }
   | { still: 'story'; stops: string[][]; view?: (i: number) => Show }
   | { still: 'bars'; bars: string[][]; unit: string; say: string }
   | { still: 'labels'; shape: 'row' | 'stack' | 'grid' | 'nest'; items: string[][] }
@@ -114,11 +129,6 @@ export type Taught = { tries: [Page, Page]; before: Page[]; between: Page[]; aft
 // What a course writes down. The hands-on pages come from a file of their own.
 export type Told = Omit<Taught, 'tries'>
 const list = (s: string) => curly(s).split('|')
-export const curly = (s: string) =>
-  s
-    .replace(/((?:^|[\s([|=])\*{0,2})"/g, '$1“')
-    .replace(/"/g, '”')
-    .replace(/'/g, '’')
 // Takes a picture, an interactive part or a second picture, and the number of paragraphs before it.
 export function page(
   title: string,
@@ -375,6 +385,67 @@ export function mock(frame: string, rows: string): Art {
       }),
   }
 }
+// A terminal window: term('~/photos', '$ ls\ncat.jpg\n! an error\n# a remark', [1]). Lines keep
+// their straight quotes, and the numbers mark lines to point out.
+export const term = (name: string, s: string, hot: number[] = []): Art => ({
+  art: 'term',
+  name,
+  hot,
+  lines: s
+    .replace(/^\n+|\s+$/g, '')
+    .split('\n')
+    .map((l) => {
+      const kind = { '$ ': 'ask', '! ': 'bad', '# ': 'note' }[l.slice(0, 2)]
+      return kind ? [kind, kind === 'note' ? curly(l.slice(2)) : l.slice(2)] : ['out', l]
+    }),
+})
+// A folder tree, with two spaces for each level: "photos/\n  cat.jpg * the new one". A star marks
+// a line, a minus in front of the remark crosses it out, and "->" draws a signpost.
+export function folders(s: string): Art {
+  const raw = s
+    .replace(/^\n+|\s+$/g, '')
+    .split('\n')
+    .map((l) => {
+      const [, pad, name, mark = '', note = ''] = l.match(/^( *)(.+?)(?: ([*#-])(?: (.*))?)?$/)!
+      return { depth: pad.length / 2, name, mark, note: curly(note) }
+    })
+  return {
+    art: 'folders',
+    rows: raw.map((r, i) => ({
+      name: r.name,
+      kind: r.name.includes(' -> ') ? 'link' : /(\/|^~)$/.test(r.name) ? 'dir' : 'file',
+      note: r.note,
+      hot: r.mark === '*',
+      gone: r.mark === '-',
+      last: Array.from({ length: r.depth }, (_, d) => {
+        const next = raw.slice(i + 1).find((x) => x.depth <= d + 1)
+        return !next || next.depth < d + 1
+      }),
+    })),
+  }
+}
+// Commands joined by pipes, with what each one prints below it, indented by two spaces
+export function belt(s: string, hot: number[] = []): Art {
+  const stops: { command: string; rows: string[] }[] = []
+  for (const l of s.replace(/^\n+|\s+$/g, '').split('\n'))
+    if (l.startsWith('  ')) stops.at(-1)!.rows.push(l.slice(2))
+    else stops.push({ command: l, rows: [] })
+  return { art: 'belt', stops, hot }
+}
+// One command with a label under each piece: anatomy('ls:program|-l:option|~/photos:folder').
+export const anatomy = (s: string): Art => ({
+  art: 'anatomy',
+  parts: s.split('|').map((p) => {
+    const i = p.lastIndexOf(':')
+    return [p.slice(0, i), curly(p.slice(i + 1))]
+  }),
+})
+// Who may read, write and run something: keys('rwxr-x---', 'Ann|The team|Everyone else').
+export const keys = (s: string, who = 'Owner|Group|Everyone else', folder = false): Art => ({
+  art: 'keys',
+  folder,
+  groups: list(who).map((w, i) => ({ who: w, on: s.slice(i * 3, i * 3 + 3) })),
+})
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }
 export const table = (s: string): Show => ({ table: s })
@@ -394,11 +465,12 @@ export const withHands = (told: Record<number, Told>, tries: Record<number, [Pag
     Taught
   >
 
-// "Label=text|Label=text"
+// "Label=text|Label=text". A label in `code` may contain an equals sign. ":folder: Label" picks a
+// picture from `signs` in icons.ts, or shows a short text such as ":1: Label" in its place.
 const facts = (s: string) =>
   list(curly(s)).map((x) => {
-    const i = x.indexOf('=')
-    return [x.slice(0, i).trim(), x.slice(i + 1).trim()]
+    const [, sign, name, text] = x.match(/^\s*(?::(\w+): )?((?:`[^`]*`|[^`=])*)=([^]*)$/)!
+    return [name.trim(), text.trim(), ...(sign ? [sign] : [])]
   })
 // The sentence holds the control where it says {}. Values are a range or a list like "1|*4|16",
 // where the star marks the one to start from.
@@ -468,8 +540,8 @@ export const tiles = (s: string): Still => ({ still: 'tiles', items: facts(s) })
 export const compare = (one: string, two: string, first?: Show, second?: Show): Still => ({
   still: 'compare',
   sides: [one, two].map((s, i) => {
-    const [[name, say]] = facts(s)
-    return { name, say, show: i ? second : first }
+    const [[name, say, sign]] = facts(s)
+    return { name, say, sign, show: i ? second : first }
   }),
 })
 // Stations along a line. With a view, each one has a picture, like in a comic.

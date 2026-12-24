@@ -36,7 +36,7 @@ function Tiles({ a }: { a: Of<'tiles'> }) {
 }
 
 function Compare({ a }: { a: Of<'compare'> }) {
-  const art = icons(a.sides.map((s) => [s.name, s.say]))
+  const art = icons(a.sides.map((s) => [s.name, s.say, s.sign ?? '']))
   return (
     <div className="st-compare">
       {a.sides.map((s, i) => {
@@ -141,7 +141,8 @@ function Labels({ a }: { a: Of<'labels'> }) {
     return (
       <>
         <b>
-          <Mark is={art[i]} />
+          {/* A label like “:443” needs no number in front of it. */}
+          {art[i] !== a.items[i][0].replace(/^\W+|\W+$/g, '') && <Mark is={art[i]} />}
           <Inline text={a.items[i][0]} />
         </b>
         <span>

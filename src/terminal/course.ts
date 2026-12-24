@@ -1,0 +1,58 @@
+import type { Lesson } from '../course.ts'
+
+type Unit = {
+  name: string
+  // Units that build on this one, for the concept map
+  next: number[]
+  lessons: [title: string, brief: string][]
+}
+const first = 1193
+const outline: Unit[] = [
+  {
+    name: 'Files and Folders',
+    next: [1],
+    lessons: [
+      ['Talk to your computer', 'A terminal takes one line, does it, and waits for the next.'],
+      ['Every folder has a path', 'Folders form a tree. A path says how to walk through it.'],
+      ['Make, copy, move, delete', 'Four commands do most of the work. One of them has no way back.'],
+      ['Look inside a file', 'From a three-line note to a log with two million lines.'],
+      ['Find anything', 'Search by name, by size, by age, or by a word inside.'],
+      ['One pattern, many files', 'The shell rewrites your line before any program gets to see it.'],
+      ['Who may do what', 'Nine small switches decide who can read, change and run a file.'],
+      [
+        'Put it together · The disk is full',
+        'A website can’t save anything. Find out what took the space.',
+      ],
+    ],
+  },
+  {
+    name: 'Pipes, Programs and Scripts',
+    next: [],
+    lessons: [
+      ['Send output somewhere', 'Results and errors leave a program through two different doors.'],
+      ['Small tools in a row', 'What one program prints is what the next one reads.'],
+      ['Reshape text', 'Swap words, cut out columns and add them up, line by line.'],
+      ['What the shell remembers', 'Variables, shortcuts, and the places where programs live.'],
+      ['Programs that keep running', 'See what’s running, stop it politely, and know when to insist.'],
+      ['Zero means success', 'Every command leaves a number behind, and the next one can use it.'],
+      ['Write a script', 'Put your commands in a file, and tomorrow’s work does itself.'],
+      ['Put it together · Errors at 8:54', 'A shop starts failing. Read the log and find out why.'],
+    ],
+  },
+]
+export const terminalUnits = outline.map((u) => u.name)
+export const terminalLinks = outline.map((u) => u.next)
+export type TerminalLesson = Lesson & { terminal: true }
+export const terminalLessons: TerminalLesson[] = outline.flatMap((u, unit) =>
+  u.lessons.map(([title, brief], i) => ({
+    id: first + unit * 8 + i,
+    unit,
+    terminal: true as const,
+    title,
+    prompt: brief,
+    why: brief,
+    display: '',
+    minutes: i === 7 ? 12 : 8,
+    task: undefined,
+  })),
+)

@@ -20,8 +20,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Databases & Management               | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
 | Artificial Intelligence              | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
 | UI/UX Principles                     | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
+| Terminal Commands                    | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
 
-All twelve courses are complete: 1,192 lessons, 8,262 pages, 2,495 programs you can change and run, and 133 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirteen courses are complete: 1,208 lessons, 8,374 pages, 2,516 programs you can change and run, and 151 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -34,6 +35,7 @@ Newest first.
 
 ### 2026-12-24
 
+- **Terminal Commands, a new course.** Part 13 has 16 lessons on files, permissions, pipes, programs and scripts. You type into a live Linux terminal that can’t break anything, on a machine with its own folders, programs and disk. It comes with 18 new simulators, 21 programs to change and run, and four interview cases that show the commands at every step. In all courses, the shell now behaves like bash in many more situations, and commands in a sentence keep their straight quotes. [Details](changes/2026-12-24-terminal-course.md)
 - **UI/UX Principles, a new course.** Part 12 has 40 lessons on what the eye sees first, buttons and mistakes, forms and navigation, accessibility, and testing. It comes with 30 new simulators, 30 web pages that change while you type, 14 other programs, and five interview cases in which the sketch grows step by step. Web pages in the code editor now redraw as you type, in all courses. [Details](changes/2026-12-24-ui-ux-course.md)
 - **Artificial Intelligence, a new course.** Part 11 has 96 lessons on searching, games, timetables, logic, planning, doubt, rewards and learning. It comes with 26 new simulators, 121 programs to change and run, and an interview guide with twelve cases that follow 45 minutes from the first question to the last. Names on small maps no longer sit on top of arrows, in all courses. [Details](changes/2026-12-24-artificial-intelligence-course.md)
 - **AI Agents and Agentic Systems, rebuilt.** The course grew from 64 to 96 lessons. All of its pages are new, with everyday examples, 174 programs to change and run, 16 new simulators and pictures of whole systems. Four units came in: reasoning patterns, prompt injection and sandboxes, agents that code and browse, and cost, speed and tracing. The interview guide now has twelve cases that follow 45 minutes from the first question to the last. [Details](changes/2026-12-24-agents-course.md)

@@ -148,6 +148,20 @@ export const interfaces = {
 export function isUx(l: Lesson): l is UxLesson {
   return 'ux' in l
 }
+import { terminalLessons, terminalUnits, type TerminalLesson } from './terminal/course.ts'
+export const commands = {
+  path: 'terminal-commands',
+  title: 'Terminal Commands',
+  lessons: terminalLessons,
+  units: terminalUnits,
+  art: './terminal.webp',
+  alt: 'A dark terminal window with a glowing prompt, next to a yellow folder and a green pipe',
+  intro:
+    'Type real commands into a Linux shell that can’t break anything. Walk through folders, join small tools with pipes, and write scripts that work for you.',
+}
+export function isTerminal(l: Lesson): l is TerminalLesson {
+  return 'terminal' in l
+}
 export const courses = [
   machine,
   systems,
@@ -161,6 +175,7 @@ export const courses = [
   databases,
   intelligence,
   interfaces,
+  commands,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -176,6 +191,7 @@ export const allLessons = [
   ...databaseLessons,
   ...aiLessons,
   ...uxLessons,
+  ...terminalLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -199,6 +215,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isTerminal(lesson)) return commands
   if (isUx(lesson)) return interfaces
   if (isAi(lesson)) return intelligence
   if (isDatabase(lesson)) return databases

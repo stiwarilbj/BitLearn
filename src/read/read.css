@@ -25,6 +25,12 @@
   font: inherit;
   font-weight: 640;
   overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.rd-word,
+.rd-prose .rd-whole {
+  white-space: nowrap;
 }
 .rd-term {
   display: inline;

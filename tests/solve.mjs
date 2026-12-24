@@ -75,9 +75,11 @@ export async function walk(page, l, from = 0, to = undefined) {
 export async function cross(page, url, course, extra = async (page, l) => walk(page, l)) {
   const { lessons, units, path } = course
   const size = Math.ceil(lessons.length / 24) * 8
+  // A short course has lessons for two of the three readers.
+  const readers = [0, 1, 2].filter((n) => n * size < lessons.length)
   const store = 'bitlearn.ml.1'
   const work = await Promise.all(
-    [0, 1, 2].map(async (n) => {
+    readers.map(async (n) => {
       const list = lessons.slice(n * size, (n + 1) * size)
       const own = n ? await (await page.context().browser().newContext()).newPage() : page
       const wrong = []

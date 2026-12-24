@@ -1,0 +1,339 @@
+.rd-shell,
+.rd-folders,
+.rd-belt,
+.rd-anatomy,
+.rd-keys {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  letter-spacing: normal;
+}
+.rd-shell {
+  width: min(100%, 620px);
+  margin: 0.3em auto;
+  overflow: hidden;
+  container-type: inline-size;
+  border: 3px solid #15171b;
+  border-radius: 14px;
+  background: #1c212d;
+  color: #eef1f6;
+  text-align: left;
+}
+.dark .rd-shell {
+  border-color: #4c5262;
+}
+.rd-shell figcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  background: #343b4d;
+  font: 600 14px/1.3 var(--mono);
+}
+.rd-shell figcaption i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff7a66;
+}
+.rd-shell figcaption i:nth-child(2) {
+  background: #ffcf4a;
+}
+.rd-shell figcaption i:nth-child(3) {
+  background: #7fe5b4;
+}
+.rd-shell figcaption span {
+  margin-left: 6px;
+  color: #dfe4ee;
+}
+.rd-shell pre {
+  margin: 0;
+  padding: 11px 0 13px;
+  font: 15.5px/1.5 var(--mono);
+  font-size: clamp(10.5px, (100cqw - 31px) / var(--cols, 10) / 0.605, 15.5px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rd-shell pre > span {
+  display: block;
+  padding: 0 14px 0 11px;
+  border-left: 4px solid transparent;
+}
+.rd-shell .ask {
+  color: #fff;
+  font-weight: 650;
+}
+.rd-shell .ask b {
+  color: #5fe3a4;
+}
+.rd-shell .bad {
+  color: #ffab9b;
+}
+.rd-shell .note {
+  color: #a9b2c4;
+  font-family: 'Figtree Variable', sans-serif;
+}
+.rd-shell .hot {
+  border-left-color: #ffcf4a;
+  background: rgb(255 207 74 / 17%);
+}
+.st .rd-folders,
+.rd-folders {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.3em auto;
+  padding: 12px 20px 12px 15px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  list-style: none;
+  font-size: 16px;
+  text-align: left;
+}
+.rd-folders li {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+}
+.rd-folders i {
+  align-self: stretch;
+  flex: 0 0 25px;
+  background-position: 10px 0;
+  background-repeat: no-repeat;
+}
+.rd-folders .line,
+.rd-folders .fork,
+.rd-folders .turn {
+  position: relative;
+}
+.rd-folders .line::before,
+.rd-folders .fork::before,
+.rd-folders .turn::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  border-left: 2px solid var(--dim);
+  content: '';
+}
+.rd-folders .turn::before {
+  bottom: 50%;
+}
+.rd-folders .fork::after,
+.rd-folders .turn::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 10px;
+  width: 11px;
+  border-top: 2px solid var(--dim);
+  content: '';
+}
+.rd-folders svg {
+  flex-shrink: 0;
+  width: 21px;
+  height: 21px;
+  margin-right: 7px;
+  color: var(--ink);
+}
+.rd-folders svg.dir {
+  fill: #ffcf4a;
+  color: #15171b;
+}
+.dark .rd-folders svg.dir {
+  color: #8a6400;
+}
+.rd-folders svg.file {
+  fill: color-mix(in srgb, #9fc3ff 45%, var(--bg));
+}
+.rd-prose .rd-folders code,
+.rd-folders code {
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: 600 16px/1.35 var(--mono);
+  overflow-wrap: break-word;
+}
+.rd-folders .hot code {
+  background: #ffcf4a;
+  color: #15171b;
+}
+.rd-folders .gone code {
+  color: var(--soft);
+  text-decoration: line-through 2px #d2452e;
+}
+.rd-folders small {
+  margin-left: 6px;
+  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.2;
+}
+.rd-belt {
+  display: grid;
+  grid-auto-columns: minmax(0, auto);
+  grid-auto-flow: column;
+  gap: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.3em auto;
+  padding: 0;
+  list-style: none;
+}
+.rd-belt li {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  margin: 0;
+  min-width: 0;
+}
+.rd-belt li + li {
+  margin-left: 12px;
+}
+.rd-belt li > code {
+  width: 100%;
+  padding: 7px 12px;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  color: #15171b;
+  font: 700 15px/1.35 var(--mono);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.rd-belt svg {
+  width: 20px;
+  height: 20px;
+  margin: 3px 0;
+  color: var(--soft);
+}
+.rd-belt pre {
+  width: 100%;
+  margin: 0;
+  padding: 9px 12px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--shade);
+  font: 14.5px/1.45 var(--mono);
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rd-belt .hot pre {
+  border-color: #e9ad00;
+  background: color-mix(in srgb, #ffcf4a 22%, var(--bg));
+}
+.rd-anatomy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 9px;
+  margin: 0.3em auto;
+}
+.rd-anatomy span {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+}
+.rd-anatomy code {
+  width: 100%;
+  padding: 6px 13px;
+  border: 2.5px solid #15171b;
+  border-radius: 9px;
+  color: #15171b;
+  font: 700 clamp(17px, 4.6vw, 22px)/1.35 var(--mono);
+  text-align: center;
+  white-space: pre;
+}
+.rd-anatomy small {
+  position: relative;
+  max-width: 10em;
+  padding-top: 10px;
+  color: var(--soft);
+  font-size: 15.5px;
+  font-weight: 620;
+  line-height: 1.2;
+  text-align: center;
+}
+.rd-anatomy small::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 8px;
+  border-left: 2px solid var(--dim);
+  content: '';
+}
+.rd-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0.3em auto;
+}
+.rd-keys > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 168px;
+  padding: 10px 12px 8px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.rd-keys > div > svg {
+  width: 26px;
+  height: 26px;
+}
+.rd-keys strong {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.rd-keys p {
+  display: flex;
+  gap: 5px;
+  margin: 2px 0 0;
+}
+.rd-keys p span {
+  display: grid;
+  justify-items: center;
+  width: 52px;
+  padding: 3px 0 4px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  color: var(--soft);
+}
+.rd-keys p span.on {
+  border: 2px solid #15171b;
+  background: #7fe5b4;
+  color: #15171b;
+}
+.rd-keys p b {
+  font: 700 18px/1.2 var(--mono);
+}
+.rd-keys p small {
+  color: inherit;
+  font-size: 12.5px;
+  line-height: 1.1;
+  text-align: center;
+}
+.rd-keys em {
+  font: 700 19px/1.2 var(--mono);
+}
+/* Beside the drawing of an interview there is little room. */
+.iv-board .rd-belt {
+  grid-auto-flow: row;
+  width: 100%;
+}
+.iv-board .rd-belt li + li {
+  margin: 8px 0 0;
+}
+@media (max-width: 640px) {
+  .rd-shell pre {
+    font-size: clamp(10.5px, (100cqw - 31px) / var(--cols, 10) / 0.605, 14px);
+  }
+  .rd-belt {
+    grid-auto-flow: row;
+    width: min(100%, 340px);
+  }
+  .rd-belt li + li {
+    margin: 8px 0 0;
+  }
+}

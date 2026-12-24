@@ -32,7 +32,8 @@ test('every course has programs to change, in several languages', () => {
   for (const { course } of shelves) {
     // Databases has an editor of its own. db.test.mjs checks its queries.
     const own = programs.filter((p) => p.course === course).length || queries(course)
-    assert(own >= 32, course.title + ' has ' + own)
+    // At least 32, or one per lesson in a short course.
+    assert(own >= Math.min(32, course.lessons.length), course.title + ' has ' + own)
   }
   assert.deepEqual([...new Set(programs.map((p) => p.r.lang))].sort(), Object.keys(languages).sort())
 })
@@ -47,7 +48,7 @@ test('programs are short, explained and easy to change', () => {
     assert(/#|\/\/|--|<!--|\/\*/.test(r.code), at + ' needs a comment')
     assert(r.task.length > 10 && r.task.length <= 130, at + ' task: ' + r.task)
     assert(r.fix.length && r.want, at + ' needs a change and a goal')
-    assert(!/[—"]|undefined/.test(r.task), at + ' punctuation: ' + r.task)
+    assert(!/[—"]|undefined/.test(r.task.replace(/`[^`]*`/g, '')), at + ' punctuation: ' + r.task)
     let code = r.code
     for (const [from, to] of r.fix) {
       assert(code.includes(from), at + ' has no ' + from)

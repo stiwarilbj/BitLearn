@@ -188,12 +188,12 @@
   position: relative;
 }
 .st-story li > div,
-.st-comic li > div:last-child {
+.st-comic > li > div:last-child {
   display: grid;
   gap: 0.15em;
 }
 .st-story b > small,
-.st-comic li > div:last-child small {
+.st-comic > li > div:last-child small {
   display: inline-grid;
   place-content: center;
   min-width: 1.6em;
@@ -243,7 +243,7 @@
   display: grid;
   gap: 0.9em;
 }
-.st-comic li {
+.st-comic > li {
   display: flex;
   flex-direction: column;
   gap: 0.7em;
@@ -253,7 +253,7 @@
   border-radius: 0.9em;
   background: color-mix(in srgb, var(--paint) 14%, var(--bg));
 }
-.st-comic li > :first-child {
+.st-comic > li > :first-child {
   flex: 1;
   display: grid;
   align-content: center;
@@ -263,7 +263,7 @@
   font-size: 0.82em;
 }
 .st-compare .rd-board,
-.st-comic li > .rd-board {
+.st-comic > li > .rd-board {
   display: block;
   width: 100%;
   margin: auto;
@@ -272,8 +272,8 @@
   .st-comic {
     grid-template-columns: 1fr 1fr;
   }
-  .st-comic[data-count='3'] li:last-child,
-  .st-comic[data-count='5'] li:last-child {
+  .st-comic[data-count='3'] > li:last-child,
+  .st-comic[data-count='5'] > li:last-child {
     grid-column: span 2;
   }
 }
@@ -351,17 +351,29 @@
   width: 1.3em;
   height: 1.3em;
 }
+.st-row,
+.st-stack {
+  grid-template-columns: minmax(min-content, 0.58fr) 1fr;
+}
 .st-row > div,
 .st-stack > div {
   display: grid;
-  grid-template-columns: minmax(7em, 0.42fr) 1fr;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
 }
 .st-row b,
 .st-stack b {
+  min-width: 7em;
   padding: 0.7em 0.9em;
   border: 2.5px solid #15171b;
   color: #15171b;
   background: var(--paint);
+}
+.st-row b code,
+.st-stack b code {
+  padding: 0;
+  border: 0;
+  background: none;
 }
 .st-row span,
 .st-stack span {
@@ -381,11 +393,16 @@
   border-radius: 0 0 0.8em 0.8em;
 }
 @container (min-width: 600px) {
+  .st-stack {
+    grid-template-columns: minmax(min-content, 0.42fr) 1fr;
+  }
   .st-row {
+    grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
   }
   .st-row > div {
+    grid-column: auto;
     grid-template-columns: 1fr;
     grid-template-rows: subgrid;
     grid-row: span 2;

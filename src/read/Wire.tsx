@@ -1,6 +1,13 @@
 import { useId } from 'react'
 import {
+  Archive,
   ArrowUpDown,
+  Clock,
+  Folder,
+  HardDrive,
+  Ruler,
+  Server,
+  Sheet,
   Bot,
   CalendarClock,
   CircleDot,
@@ -51,6 +58,15 @@ import type { Arrow, Node, Zone } from './model'
 const [w, h, stepX, stepY, pad] = [142, 64, 206, 118, 14]
 // Names that say nothing to the list of words in icons.ts
 const own: Record<string, LucideIcon> = {
+  '/srv/hr': Folder,
+  'app.log': FileText,
+  'Another server': Server,
+  cron: Clock,
+  df: HardDrive,
+  du: Ruler,
+  'Group hr': Users,
+  logrotate: Archive,
+  'salaries.csv': Sheet,
   Application: FileText,
   Board: Grid3x3,
   Buttons: CircleDot,

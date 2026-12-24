@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Terminal Commands review](#terminal-commands-review)
 - [UI/UX Principles review](#uiux-principles-review)
 - [Artificial Intelligence review](#artificial-intelligence-review)
 - [Databases & Management review](#databases--management-review)
@@ -38,6 +39,31 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Terminal Commands review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-course.png) shows a terminal, a folder that hands over its papers, and a green pipe with a drop at the end. Those are the two units: files, and what flows between programs.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A live terminal](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-terminal.png) | Your commands are on the left. The tree on the right follows along, with new things marked and deleted ones crossed out. |
+| [A pipeline in slow motion](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-pipe.png) | Each command has its own color, and the text it hands on is right below it. Move `sort` and the ranking falls apart. |
+| [A deleted file that’s still there](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-disk.png) | The dashed block has no name anymore, and it still takes 11 GB. That’s why `df` and `du` disagree. |
+| [What the program gets to see](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-split.png) | One line and the pieces the shell makes of it. A name with a space turns into two. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-interview.png) | The plan on the left, and the commands that carry it out on the right. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-dark.png) | The terminal stays dark in both themes. In the dark one, a lighter frame sets it apart. |
+
+### How real is the shell?
+
+`tests/bash.json` holds 140 short scripts with the output and status that **bash 5.2** gave for them. `tests/shell.test.mjs` runs the same scripts in the lesson shell, and the results have to match. They cover quotes, patterns, pipes, redirects, `sort`, `sed`, `awk`, permissions, loops and `set -euo pipefail`. Programs that need a whole machine, such as `ps`, `kill`, `df` and `systemctl`, work on a small model of one, and their output copies the usual columns.
+
+### Sources for numbers and cases
+
+- **The garden hose:** [Doug McIlroy’s note from October 1964](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/mdmpipe.html), kept by Dennis Ritchie. Ken Thompson built pipes into Unix [in 1973](https://thenewstack.io/pipe-how-the-system-call-that-ties-unix-together-came-about/).
+- **The script that deleted everything:** reports from January 2015 on [Steam for Linux](https://www.theregister.com/2015/01/17/scary_code_of_the_week_steam_cleans_linux_pcs) and [what it erased](https://www.pcworld.com/article/2871653/scary-steam-for-linux-bug-erases-all-the-personal-files-on-your-pc.html)
+- **Exit status 126, 127, 130 and 137:** the [bash manual](https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html). A program that’s ended by a signal reports 128 plus its number.
+
+Disk sizes, log lines and visitor numbers are made up. The interview math comes from the functions in `src/terminal/cases.ts`.
 
 ## UI/UX Principles review
 

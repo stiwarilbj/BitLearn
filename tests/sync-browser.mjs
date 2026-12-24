@@ -179,6 +179,7 @@ try {
     [1056, 'ai-agents-and-agentic-systems'],
     [1152, 'artificial-intelligence'],
     [1192, 'ui-ux-principles'],
+    [1208, 'terminal-commands'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)
@@ -254,7 +255,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all twelve courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all thirteen courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

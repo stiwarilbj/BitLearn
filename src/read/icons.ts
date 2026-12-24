@@ -1,4 +1,9 @@
 import {
+  ChevronRight,
+  KeyRound,
+  CaseSensitive,
+  Replace,
+  CornerLeftUp,
   Workflow,
   UserCheck,
   ScanLine,
@@ -583,6 +588,36 @@ const known = new RegExp(`(?<![\\w-])(?:${plain})s?(?![\\w-])`, 'gi')
 const ready = rules.map(
   ([words, icon]) => [new RegExp(`(?<![\\w-])(?:${words})(?![\\w-])`, 'i'), icon] as const,
 )
+// Pictures that a page asks for by name, for labels that no rule can know, such as "rm -r"
+export const signs: Record<string, LucideIcon> = {
+  ask: CircleQuestionMark,
+  bolt: Zap,
+  calendar: Calendar,
+  copy: Copy,
+  equal: Equal,
+  file: FileText,
+  filter: Filter,
+  flame: Flame,
+  folder: Folder,
+  greater: ChevronRight,
+  hash: Hash,
+  home: House,
+  key: KeyRound,
+  letters: CaseSensitive,
+  list: List,
+  lock: Lock,
+  memory: MemoryStick,
+  play: Play,
+  plus: Plus,
+  quote: Quote,
+  ruler: Ruler,
+  shield: Shield,
+  swap: Replace,
+  target: Target,
+  undo: Undo2,
+  up: CornerLeftUp,
+  wipe: Eraser,
+}
 const shapes = [Circle, Square, Triangle, Diamond, Hexagon, Star]
 const bare = (s: string) => s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1').replace(/[*`]/g, '')
 
@@ -607,7 +642,8 @@ export function fitting(title: string, text = ''): LucideIcon[] {
 export function icons(items: string[][]): (LucideIcon | string)[] {
   const used = new Set<LucideIcon>()
   const order = ['first', 'second', 'third', 'fourth', 'fifth']
-  return items.map(([title, text], i) => {
+  return items.map(([title, text, sign], i) => {
+    if (sign) return signs[sign] ?? sign
     const name = bare(title)
     const number = name.match(/(?<![\w./])\d[\d.,:]*%?(?![\w/])/)?.[0].replace(/[.,:]$/, '') ?? ''
     const free = fitting(title, text).find((x) => !used.has(x))

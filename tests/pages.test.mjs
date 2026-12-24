@@ -14,6 +14,8 @@ const own = (l) => (l.drill ? 'trace' : l.demo?.max ? l.demo.mode : '')
 const kinds = (id, p) => touches(p, own(allLessons[id - 1]))
 // Every page is one of three kinds: text with a graphic, text around something to use, or a
 // program or model with a few words above it.
+// Code in a sentence keeps its straight quotes and its stars.
+const prose = (s) => s.replace(/`[^`]*`/g, '')
 test('every course mixes reading, trying and doing', () => {
   for (const { course, taught } of open) {
     const count = { text: 0, mixed: 0, doing: 0 }
@@ -65,7 +67,7 @@ test('illustrations have short texts and enough parts', () => {
       for (const [name, text] of rows) {
         assert(name && name.length <= 60, at + ' name: ' + name)
         assert(text && text.length < 125, at + ' text: ' + text)
-        assert(!/undefined|NaN|[—"]/.test(name + text), at + ' text: ' + text)
+        assert(!/undefined|NaN|[—"]/.test(prose(name + text)), at + ' text: ' + text)
       }
       if (a.still === 'bars')
         assert(
@@ -87,7 +89,7 @@ test('every interactive part works at every setting', () => {
         a = p.act
       const fine = (s) => {
         assert(s && s.length > 3 && s.length < 330, at + ' text: ' + s)
-        assert(!/undefined|NaN|Infinity|[—"]/.test(s), at + ' text: ' + s)
+        assert(!/undefined|NaN|Infinity|[—"]/.test(prose(s)), at + ' text: ' + s)
       }
       if (p.show?.art === 'waffle')
         assert(
@@ -142,9 +144,11 @@ test('pages are short, titled and use defined terms', () => {
         titles.add(p.title)
         for (const [, shown, term = shown] of p.text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g))
           assert(terms[term.toLowerCase()], at + ' has no definition for ' + term)
-        assert(!/[—"]/.test(p.text + p.title), at + ' punctuation')
+        assert(!/[—"]/.test(prose(p.text + p.title)), at + ' punctuation')
         // The star in "A*" is part of a name. All others come in pairs.
-        const rest = p.text.replaceAll('**', '').replace(/\bA\*|\*[^*]+\*/g, '')
+        const rest = prose(p.text)
+          .replaceAll('**', '')
+          .replace(/\bA\*|\*[^*]+\*/g, '')
         assert(!rest.includes('*'), at + ' emphasis')
       }
   }

@@ -1,3 +1,5 @@
+import { curly } from '../read/quotes.ts'
+
 // Programs that run inside a lesson. Python is MicroPython, SQL is SQLite, JavaScript and web pages
 // use the browser's own engine, and C and the shell are small versions from this folder.
 export type Lang = 'python' | 'js' | 'sql' | 'html' | 'c' | 'shell'
@@ -36,11 +38,6 @@ export const languages: Record<Lang, string> = {
   shell: 'Shell',
 }
 
-const curly = (s: string) =>
-  s
-    .replace(/(^|[\s(])"/g, '$1“')
-    .replace(/"/g, '”')
-    .replace(/'/g, '’')
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
 const make =
   (lang: Lang) =>
