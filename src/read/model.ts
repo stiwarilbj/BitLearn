@@ -27,13 +27,22 @@ export type Art =
   | { art: 'ruler'; marks: string[][]; unit: string; log: boolean }
   | { art: 'strip'; cells: string[]; hot: number[]; under: string[] }
   | { art: 'venn'; left: string; both: string; right: string; lit: string }
+  | { art: 'trio'; names: string[]; both: string }
+  | { art: 'columns'; bars: string[][]; unit: string; say: string }
   | { art: 'cloud'; dots: string[][]; lines: number[][]; x: string; y: string }
   | { art: 'runs'; rows: { name: string; cells: string[] }[]; hot: number[]; steps: boolean }
   | { art: 'links'; sides: string[][]; joins: number[][]; heads: string[]; hot: number[] }
   | { art: 'gate'; kinds: string[]; bits: number[]; names: string[]; outs: string[] }
   | { art: 'waves'; rows: string[][]; hot: number[] }
+  | { art: 'thread'; lines: string[][] }
+  | { art: 'cheat'; head: string; rows: string[][] }
+  | { art: 'wire'; nodes: Node[]; arrows: Arrow[]; hot: number[]; zones: Zone[] }
 // A message between two lanes. Without a destination it is work done in place.
 export type Send = { from: number; to?: number; lost: boolean; text: string }
+// Parts of a system on a grid. Arrows are numbered, and the list below says what each one carries.
+export type Node = { name: string; x: number; y: number }
+export type Arrow = { from: number; to: number; both: boolean; shut: boolean; text: string }
+export type Zone = { x: number; y: number; x2: number; y2: number; name: string }
 export type Twig = { name: string; edge: string; kids: Twig[] }
 // One value inside a sentence. The sentence is written out for every setting.
 export type Setting = {
@@ -70,7 +79,6 @@ export type Widget = {
 }
 export type Show =
   | { database: 'flow' | 'trace' | 'sql'; index: number }
-  | { agent: 'flow' | 'snapshot'; index: number }
   | {
       design: 'path'
       unit: number
@@ -297,6 +305,19 @@ export const venn = (left: string, both: string, right: string, lit = 'lbr'): Ar
   right,
   lit,
 })
+// Three circles, with the part in the middle in color: trio('Fuel|Air|Heat', 'Fire').
+export const trio = (names: string, both: string): Art => ({
+  art: 'trio',
+  names: list(names),
+  both: curly(both),
+})
+// Upright bars, for a few amounts or for something that changes over time: columns('Week 1:10|Week 2:25', '%').
+export const columns = (s: string, unit = '', say = ''): Art => ({
+  art: 'columns',
+  bars: pairs(s),
+  unit,
+  say: curly(say),
+})
 // Points as "x y group", from 0 to 10, and lines as [x1, y1, x2, y2].
 export const cloud = (s: string, lines: number[][] = [], x = '', y = ''): Art => ({
   art: 'cloud',
@@ -304,6 +325,35 @@ export const cloud = (s: string, lines: number[][] = [], x = '', y = ''): Art =>
   lines,
   x,
   y,
+})
+// What an agent has in front of it: thread('user: Where is it?|call: scan(42)|result: {"state": 1}').
+// The kinds are user, model, other (a second model), call, result and app. Calls and results keep their straight quotes.
+export const thread = (s: string): Art => ({
+  art: 'thread',
+  lines: s.split('|').map((l) => {
+    const [who, text] = head(l)
+    return [who, /call|result/.test(who) ? text : curly(text)]
+  }),
+})
+// A card to come back to: cheat('Before you ship', 'Scope: Only what it needs|Who pays? The one who asked').
+export const cheat = (title: string, s: string): Art => ({
+  art: 'cheat',
+  head: curly(title),
+  rows: list(s).map((x) => x.match(/^([^:?]+\??):? (.+)$/)!.slice(1)),
+})
+// A system seen from above: wire('User:0:0|Agent:1:0', '0>1 Asks|1<>2 Reads|1>3x Blocked', [1],
+// '1:0:2:1:Your server'). Nodes have a column and a row, and an x marks a way that is closed.
+export const wire = (s: string, arrows: string, hot: number[] = [], zones = ''): Art => ({
+  art: 'wire',
+  nodes: pairs(s).map(([name, x, y]) => ({ name, x: +x, y: +y })),
+  arrows: list(arrows).map((a) => {
+    const [, from, both, to, shut, text] = a.match(/^(\d+)(<?)>(\d+)(x?) (.+)$/)!
+    return { from: +from, to: +to, both: !!both, shut: !!shut, text }
+  }),
+  hot,
+  zones: zones
+    ? pairs(zones).map(([x, y, x2, y2, name]) => ({ x: +x, y: +y, x2: +x2, y2: +y2, name }))
+    : [],
 })
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }

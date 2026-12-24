@@ -19,7 +19,7 @@ const programs = shelves.flatMap(({ course, taught }) =>
 const queries = (course) =>
   course.lessons.flatMap((l) => pagesOf(taught[l.id])).filter((p) => p.show?.database === 'sql').length
 // These start with an error on purpose. Fixing it is the task.
-const broken = [403, 434, 815]
+const broken = [403, 434, 815, 1041]
 const text = (lang, code, before) => run({ lang, code, before }).then(printed)
 const c = (body, top = '') =>
   text(

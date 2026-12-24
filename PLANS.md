@@ -41,24 +41,27 @@ The storage and operations labs use deliberately small traces. The plan lab uses
 
 ## Part 9 · AI Agents and Agentic Systems
 
-[Start the course](README.md#ai-agents-and-agentic-systems) or go directly to the [interview room](https://stiwarilbj.github.io/BitLearn/#labs/agent-0). Each unit takes about 52 minutes at the suggested pace. The final challenge uses the same controls as the interview room, so you can rehearse before completing the lesson.
+[Start the course](README.md#ai-agents-and-agentic-systems) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/agent-0). A unit takes about 70 minutes. Its last lesson takes a brief like the ones in the guide apart, so you can read that first and rehearse the case afterward.
 
-### A 30-minute design rehearsal
+### A 45-minute rehearsal
 
-| Minutes | What to do | Evidence to show |
+Do it with a partner who has the guide open, or alone and out loud. The parts below match the timeline at the top of each case.
+
+| Minutes | What to do | What should be on the board |
 | --- | --- | --- |
-| 0–4 | Clarify the outcome and who can authorize it. | Define a verifiable success and an unacceptable effect. |
-| 4–10 | Sketch state, observations, tool calls and a stop condition. | Explain which choices belong to the model and which belong to the service. |
-| 10–16 | Run a baseline in the simulator and pin it. | Identify the largest source of delay, cost or risk. |
-| 16–21 | Change one control and compare the outcome with the baseline. | Use a concrete counterexample to explain a tradeoff. |
-| 21–26 | Reveal the follow-up in the interview room. | Adapt the plan and state the limit of the guarantee. |
-| 26–30 | Compare with the worked answer and check the three review items. | Repeat any missed reasoning aloud without the notes. |
+| 0–5 | Ask. Only a few questions change the design, so look for those. | Who uses it, what it may do by itself, and what must never happen. |
+| 5–10 | Calculate. Move the sliders in the guide and say the numbers out loud. | Cases per day, cost per case, and the one number that decides. |
+| 10–25 | Draw. Start with three boxes and add one part at a time. | Which part decides, which one acts, and where ordinary code checks. |
+| 25–35 | Trouble. Let your partner pick one of the three changes. | The part that breaks, and what the customer sees when it does. |
+| 35–45 | Last questions. Sum up in a minute, then answer the rest. | What you’d build first, and what you’ve left out on purpose. |
 
-### Screen balance and scope
+Compare your drawing with the finished one, then open the simulator at the end of the case. If you can explain why its first setting fails, you’ve understood the idea.
 
-Each lesson contains three information screens, two mixed screens and two hands-on problems. Across **448 screens**, this yields 192 information screens (42.9%), 128 mixed screens (28.6%) and 128 hands-on screens (28.6%). Rounding accounts for the extra tenth of a point. The 320 explanatory pages include the mixed screens. The opener uses ordering, matching, spotting or completing a calculation. The second problem checks the environment’s computed state. Optional activities include 32 separate simulator experiments and 32 editable programs.
+### Page balance and scope
 
-The final evaluation uses ten labeled tickets to make errors easy to inspect. Its rates illustrate a decision rule on a tiny sample. Operational readiness requires broader evaluation and monitoring. All external effects in the exercises are fictional.
+The 96 lessons have **673 pages**: 289 with text and a graphic (42.9%), 192 that mix text with something to try (28.5%) and 192 mostly hands-on (28.5%). There are no questions to answer.
+
+Prices, customers and success rates in the examples are made up and rounded so that you can check them in your head. Real systems need tests with their own cases. The course explains how to set those up in the unit on evaluation.
 
 ## Part 8 · System Design Interviews
 

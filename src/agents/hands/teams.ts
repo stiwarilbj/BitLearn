@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js, sql } from '../../run/model.ts'
 
 export default {
@@ -88,9 +88,14 @@ if (missing.length) {
       ),
     ),
     hands(
-      'The rule holds',
-      'Two say yes, but they have read the same file. This time, the rule asks for two different sources.',
-      lab('Ask for two sources, and don’t publish in spite of two votes.'),
+      'A chat with everyone in it',
+      'Five agents, and everybody writes to everybody. That makes ten connections and twenty messages. Find a shape that’s faster and needs fewer words.',
+      sim(
+        'team',
+        { size: 5, shape: 'all' },
+        'Finish in 22 minutes with at most eight messages.',
+        'minutes<=22 messages<=8',
+      ),
     ),
   ],
   932: [
@@ -120,9 +125,14 @@ print("different sources:", best)`,
       ),
     ),
     hands(
-      'One credit well spent',
-      'Ben gets a different file. That costs one credit more, and only then are there really two opinions.',
-      lab('Publish with two different sources for three credits at most.'),
+      'One helper too many',
+      'Six agents take longer than five. The leader can only read one report at a time, and each new helper brings one more. Look for the point where it tips.',
+      sim(
+        'team',
+        { size: 6, shape: 'lead' },
+        'Finish in 22 minutes, and without losing anything.',
+        'minutes<=22 lost=0',
+      ),
     ),
   ],
   933: [
@@ -207,9 +217,14 @@ print("cost:", cost)`,
       ),
     ),
     hands(
-      'One to one',
-      'One says yes, one says no. With a majority, there’s no decision, and asking again doesn’t help.',
-      lab('Cause a tie between two reviewers for two credits.'),
+      'Pass it on',
+      'In a chain, each agent only knows its neighbor. What the last one finds has to travel all the way back. With the same number of messages, there’s a faster shape.',
+      sim(
+        'team',
+        { size: 4, shape: 'chain' },
+        'Finish in under 25 minutes with at most six messages.',
+        'minutes<25 messages<=6',
+      ),
     ),
   ],
   936: [

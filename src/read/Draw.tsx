@@ -705,6 +705,105 @@ export function Venn({
   )
 }
 
+export function Columns({ bars, unit, say }: { bars: string[][]; unit: string; say: string }) {
+  const top = Math.max(...bars.map((b) => +b[1])),
+    gap = 500 / bars.length,
+    wide = Math.min(92, gap * 0.62)
+  const amount = (v: number) => {
+    const n = v.toLocaleString('en-US')
+    return unit === '$' ? '$' + n : /^[%¢k]$/.test(unit) ? n + unit : unit ? `${n} ${unit}` : n
+  }
+  return (
+    <>
+      <Drawing box="0 0 560 216" label={bars.map(([n, v]) => `${n}: ${amount(+v)}`).join(', ')}>
+        <path d="M22 168h516" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" />
+        {bars.map(([name, value], i) => {
+          const h = Math.max(5, (+value / top) * 126),
+            x = 30 + gap * (i + 0.5)
+          const rows = wrap(name, Math.max(7, Math.round(gap / 11)))
+          return (
+            <g key={i}>
+              <rect
+                className="rd-column"
+                x={x - wide / 2}
+                y={168 - h}
+                width={wide}
+                height={h}
+                rx={Math.min(8, h / 2)}
+                fill={paint(bars.length > 4 ? 0 : i)}
+                stroke="var(--ink)"
+                strokeWidth="3"
+              />
+              <text x={x} y={158 - h} textAnchor="middle" className="plain">
+                {amount(+value)}
+              </text>
+              <text x={x} y="192" textAnchor="middle" className="plain">
+                {rows.map((r, k) => (
+                  <tspan key={k} x={x} dy={k ? 20 : 0}>
+                    {r}
+                  </tspan>
+                ))}
+              </text>
+            </g>
+          )
+        })}
+      </Drawing>
+      {say && <small className="rd-say">{say}</small>}
+    </>
+  )
+}
+
+// Three circles on the corners of a triangle. The curved triangle in the middle belongs to all of them.
+export function Trio({ names, both }: { names: string[]; both: string }) {
+  const r = 104,
+    d = 118,
+    mid = [280, 178]
+  const spots = [-150, -30, 90].map((deg) => {
+    const t = (deg * Math.PI) / 180
+    return [mid[0] + (d / Math.sqrt(3)) * Math.cos(t), mid[1] + (d / Math.sqrt(3)) * Math.sin(t)]
+  })
+  // Where two circles meet inside the third one
+  const deep = Math.sqrt(r * r - (d * d) / 4) - (d * Math.sqrt(3)) / 6
+  const corners = [90, 210, 330].map((deg) => {
+    const t = (deg * Math.PI) / 180
+    return `${mid[0] + deep * Math.cos(t)} ${mid[1] + deep * Math.sin(t)}`
+  })
+  const arc = `A${r} ${r} 0 0 1 `
+  const text = (x: number, y: number, s: string, limit: number, look = 'plain') => {
+    const rows = wrap(s, limit)
+    return (
+      <text key={s} x={x} y={y - (rows.length - 1) * 11} textAnchor="middle" className={look}>
+        {rows.map((row, i) => (
+          <tspan key={i} x={x} dy={i ? 22 : 0}>
+            {row}
+          </tspan>
+        ))}
+      </text>
+    )
+  }
+  return (
+    <Drawing box="40 34 480 326" label={`Three overlapping circles: ${names.join(', ')}. All: ${both}`}>
+      {spots.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill={paint(i + 1)} opacity="0.35" />
+      ))}
+      {spots.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill="none" stroke="var(--ink)" strokeWidth="3.5" />
+      ))}
+      <path
+        d={`M${corners[0]}${arc}${corners[1]}${arc}${corners[2]}${arc}${corners[0]}Z`}
+        fill={paint(0)}
+        stroke="var(--ink)"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      {text(178, 122, names[0], 9)}
+      {text(382, 122, names[1], 9)}
+      {text(280, 304, names[2], 12)}
+      {text(mid[0], mid[1] + 6, both, 8, '')}
+    </Drawing>
+  )
+}
+
 // Circles, triangles, squares and an outlined question mark for a new point.
 export function Cloud({
   dots,

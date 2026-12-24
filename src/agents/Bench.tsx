@@ -1,19 +1,10 @@
 import { use, useState } from 'react'
 import { Pin, RotateCcw, CheckCircle2, Target } from 'lucide-react'
-import { Task, Goal } from '../sims/kit'
+import { Task, Goal, range } from '../sims/kit'
 import { engines } from './engines'
 import { unitOf, missions, passes, run, recipe, valid } from './missions'
-import { cards } from './course'
-import { Visual, Flow } from './Art'
-export function AgentPicture({ agent, index }: { agent: string; index: number }) {
-  if (agent === 'flow') return <Flow index={index} />
-  return (
-    <div className="ai-board">
-      <small>{recipe(index, missions[index][0])}</small>
-      <Visual unit={Math.floor(index / 8)} result={run(index, '')} />
-    </div>
-  )
-}
+import { titleOf } from './course'
+import { Visual } from './Art'
 export function Bench({
   index,
   answer,
@@ -91,9 +82,9 @@ export function AgentSim({ set }: { set: { index: number } }) {
               change('')
             }}
           >
-            {cards.slice(u * 8, u * 8 + 8).map(([title], j) => (
-              <option key={title} value={u * 8 + j}>
-                {title}
+            {range(8).map((j) => (
+              <option key={j} value={u * 8 + j}>
+                {titleOf(881 + u * 8 + j)}
               </option>
             ))}
           </select>

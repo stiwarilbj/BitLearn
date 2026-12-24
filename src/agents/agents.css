@@ -26,7 +26,6 @@
 .ai-head,
 .ai-tools,
 .ai-stats,
-.ai-flow,
 .ai-vote,
 .ai-strip,
 .ai-hours,
@@ -60,25 +59,17 @@
   font-weight: 500;
   line-height: 1.45;
 }
-.ai-node,
 .ai-vote > div {
   position: relative;
   text-align: center;
   flex: 1;
   min-width: 0;
 }
-.ai-node {
-  align-self: stretch;
-  padding: 4px 7px 10px;
-  font-size: 15px;
-}
-.ai-node b,
 .ai-vote b {
   display: block;
   font-size: 16px;
   margin: 6px 0 3px;
 }
-.ai-node span,
 .ai-vote span {
   display: grid;
   place-items: center;
@@ -91,11 +82,6 @@
   color: #161620;
   font-weight: 800;
   font-size: 20px;
-}
-.ai-arrow {
-  position: absolute;
-  right: -15px;
-  top: 18px;
 }
 .ai-strip {
   align-items: stretch;
@@ -326,32 +312,6 @@
   .ai-scene {
     padding: 12px 10px;
   }
-  .ai-flow {
-    display: grid;
-    gap: 16px;
-  }
-  .ai-node {
-    display: grid;
-    grid-template-columns: 60px 1fr;
-    gap: 3px;
-    text-align: left;
-    padding: 0;
-    font-size: 14px;
-  }
-  .ai-node b {
-    margin: 0;
-  }
-  .ai-node span {
-    grid-row: span 2;
-    width: 40px;
-    height: 38px;
-  }
-  .ai-arrow {
-    top: auto;
-    bottom: -19px;
-    left: 21px;
-    transform: rotate(90deg);
-  }
   .ai-matrix {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -390,5 +350,289 @@
   .ai-matrix > div,
   .ai-vote span {
     transition: background 0.2s ease;
+  }
+}
+/* The interview guide: a talk of 45 minutes, a design that grows and a card to take along */
+.ai-room > h2 > span small {
+  display: block;
+}
+.iv-time {
+  display: flex;
+  height: auto;
+  gap: 4px;
+  margin: 20px 0 0;
+}
+.iv-time button {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px 6px;
+  border-radius: 10px;
+  background: var(--shade);
+  color: var(--ink);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.iv-time b,
+.iv-time small {
+  display: block;
+}
+.iv-time b {
+  font-size: 15px;
+}
+.iv-time button[aria-current] {
+  background: #ffcf4a;
+  color: #15171b;
+}
+.iv-time button[aria-current] small {
+  color: #15171b;
+}
+.iv-phase {
+  display: grid;
+  gap: 16px;
+  padding: 6px 0 22px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.iv-phase > * {
+  margin: 0;
+  min-width: 0;
+}
+.iv-phase h2 {
+  margin-top: 16px;
+}
+.iv-phase h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.iv-phase p {
+  margin: 0;
+  color: inherit;
+}
+.iv-phase > .pill {
+  justify-self: start;
+}
+.iv-said {
+  max-width: min(88%, 560px);
+  padding: 10px 16px 12px;
+  border-radius: 18px 18px 18px 4px;
+  background: #dbe9ff;
+  color: #15171b;
+}
+.iv-said.me {
+  margin-left: auto;
+  border-radius: 18px 18px 4px;
+  background: #ffe9a8;
+}
+.ai-room .iv-said small {
+  color: #3d4149;
+  font-weight: 700;
+}
+.iv-talk {
+  display: grid;
+  gap: 10px;
+}
+.iv-aim {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.iv-aim svg {
+  flex: none;
+  margin-top: 4px;
+}
+.iv-note {
+  padding: 10px 16px;
+  border-left: 5px solid var(--accent);
+  background: var(--good);
+  border-radius: 0 12px 12px 0;
+}
+.iv-asks {
+  display: grid;
+  gap: 8px;
+}
+.iv-asks button {
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  text-align: left;
+}
+.iv-asks button:hover {
+  border-color: var(--ink);
+}
+.iv-asks svg {
+  flex: none;
+}
+.iv-count {
+  color: var(--soft);
+  font-size: 15px;
+}
+.iv-dials {
+  display: grid;
+  gap: 12px;
+}
+.iv-dials label {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 5.2em;
+  align-items: center;
+  gap: 4px 14px;
+}
+.iv-dials input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.iv-dials b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.iv-sums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.iv-sums > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+}
+.iv-sums dt {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.iv-sums dd {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.iv-step {
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  align-items: center;
+  gap: 14px;
+}
+.iv-step > div {
+  min-height: 7.6em;
+}
+.iv-step button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+.iv-step button:disabled {
+  opacity: 0.25;
+}
+.iv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.iv-tabs button {
+  padding: 8px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+.iv-tabs button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.iv-pair {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 12px;
+}
+.iv-pair > div {
+  padding: 12px 16px 14px;
+  border-radius: 14px;
+  background: var(--shade);
+}
+.iv-pair > .good {
+  background: var(--good);
+}
+.iv-pair h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+.iv-phase details {
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 16px;
+}
+.iv-phase summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.iv-phase details p {
+  padding-top: 6px;
+}
+.ai-room .iv-try {
+  padding-top: 20px;
+  border-top: 1.5px solid var(--line);
+}
+@media (max-width: 620px) {
+  .iv-time {
+    flex-wrap: wrap;
+  }
+  .iv-time button {
+    flex: 1 1 30%;
+  }
+  .iv-dials label {
+    grid-template-columns: 1fr auto;
+  }
+  .iv-dials input {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .iv-sums,
+  .iv-pair {
+    grid-template-columns: 1fr;
+  }
+  .iv-sums > div {
+    flex-direction: row;
+    align-items: center;
+  }
+  .iv-sums dd {
+    text-align: right;
+    font-size: 21px;
+  }
+  .iv-step {
+    grid-template-columns: 46px 1fr;
+  }
+  .iv-step > div {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .iv-step button:last-child {
+    justify-self: end;
+  }
+  .iv-said {
+    max-width: 95%;
   }
 }

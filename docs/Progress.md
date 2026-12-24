@@ -16,10 +16,10 @@ Where the project stands and what changed, updated with every change. For the de
 | Computer Architecture                | 160     | 1054  | 41%                 | 28%   | 30%      | 330             | 180                    |
 | CS Concepts for Technical Interviews | 112     | 742   | 42%                 | 28%   | 30%      | 273             | 99                     |
 | System Design Interviews             | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
-| AI Agents and Agentic Systems        | 64      | 448   | 43%                 | 29%   | 29%      | 96              | 96                     |
+| AI Agents and Agentic Systems        | 96      | 673   | 43%                 | 29%   | 29%      | 174             | 107                    |
 | Databases & Management               | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
 
-All ten courses are complete: 1,024 lessons, 7,085 pages, 2,252 programs you can change and run, and 61 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All ten courses are complete: 1,056 lessons, 7,310 pages, 2,330 programs you can change and run, and 77 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -32,6 +32,7 @@ Newest first.
 
 ### 2026-12-24
 
+- **AI Agents and Agentic Systems, rebuilt.** The course grew from 64 to 96 lessons. All of its pages are new, with everyday examples, 174 programs to change and run, 16 new simulators and pictures of whole systems. Four units came in: reasoning patterns, prompt injection and sandboxes, agents that code and browse, and cost, speed and tracing. The interview guide now has twelve cases that follow 45 minutes from the first question to the last. [Details](changes/2026-12-24-agents-course.md)
 - **No more quizzes.** Every question, answer check and guess in all ten courses gives way to a program you can change and run, or to a model you can use. The mock interview became a guide you can read, the interview rooms show their answers openly, and Lesson Studio now makes pages with your own programs. The old quiz code is deleted. [Details](changes/2026-12-23-no-quizzes.md)
 
 ### 2026-12-23

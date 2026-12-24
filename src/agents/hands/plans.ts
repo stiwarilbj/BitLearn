@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js } from '../../run/model.ts'
 
 export default {
@@ -30,9 +30,9 @@ print("rounds:", rounds)`,
       ),
     ),
     hands(
-      'One after the other',
-      'Start with the slowest way. Then you’ll know what you gain by doing things at the same time.',
-      lab('Do everything with one worker, live and without a delay.'),
+      'A plan that never starts',
+      'Tap two jobs, and you connect them. Tap them again, and the arrow is gone. Now do something silly on purpose: let the first job wait for the last one.',
+      sim('plan', { plan: 'trip', workers: 2 }, 'Build a circle in which nobody can start.', 'stuck=1'),
     ),
   ],
   898: [
@@ -64,9 +64,14 @@ console.log(now(), 'now compare them')`,
       ),
     ),
     hands(
-      'Two workers',
-      'A second worker helps, but it doesn’t cut the time in half. There’s always something left that has to wait.',
-      lab('Finish in six minutes with two workers and live data.'),
+      'One more pair of hands',
+      'A release with five jobs. One worker needs 19 minutes for it. Add workers and see when it stops getting faster.',
+      sim(
+        'plan',
+        { plan: 'release', workers: 1 },
+        'Reach 15 minutes with as few workers as possible.',
+        'minutes<=15 workers<=2',
+      ),
     ),
   ],
   899: [
@@ -93,9 +98,14 @@ for name in minutes:
       ),
     ),
     hands(
-      'As fast as it gets',
-      'With enough workers, only the longest task decides. It can’t get any faster than that.',
-      lab('Finish within five minutes, with three workers and live data.'),
+      'Shorten the right job',
+      'Dinner takes 19 minutes. You may change how long the jobs take, but only the ones on the red chain make a difference. The oven isn’t one of them.',
+      sim(
+        'plan',
+        { plan: 'dinner', workers: 2, edit: true },
+        'Serve dinner after 15 minutes at the latest.',
+        'minutes<=15',
+      ),
     ),
   ],
   900: [

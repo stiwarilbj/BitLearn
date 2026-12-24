@@ -61,7 +61,7 @@ function App() {
         ? (courses.find((c) => c.path === slug) ?? machine)
         : page === 'labs' && /^db-[0-9]$/.test(slug)
           ? databases
-          : page === 'labs' && /^agent-[0-7]$/.test(slug)
+          : page === 'labs' && /^agent-(\d|1[01])$/.test(slug)
             ? agents
             : page === 'labs' && labIndex(slug) >= 0
               ? design
@@ -199,7 +199,10 @@ function App() {
               if (mode === 'practice') {
                 location.hash = practicePath
               } else if (isLast(lesson.id)) exit()
-              else begin(lesson.id + 1)
+              else {
+                const list = course.lessons
+                begin(list[list.findIndex((l) => l.id === lesson.id) + 1].id)
+              }
             }}
             practice={mode === 'practice'}
             starred={p.stars[lesson.id] > 0}

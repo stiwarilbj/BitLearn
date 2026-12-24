@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowDown, ArrowRight, Bot, Search, UserRound } from 'lucide-react'
+import { ArrowDown, ArrowRight, Bot, Box, Cog, Search, UserRound, Wrench } from 'lucide-react'
 import {
   Branch,
   Chart,
@@ -11,10 +11,13 @@ import {
   Ruler,
   Runs,
   Strip,
+  Columns,
+  Trio,
   Venn,
   Waffle,
   Waves,
 } from './Draw'
+import { Wire } from './Wire'
 import type { Art } from './model'
 
 export const palette = ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#8fe3ee']
@@ -333,6 +336,14 @@ function Marks({ n }: { n: number }) {
   )
 }
 
+const faces = {
+  user: [UserRound, 'User'],
+  model: [Bot, 'Model'],
+  other: [Bot, 'Another model'],
+  call: [Wrench, 'The model asks for'],
+  result: [Box, 'The tool returns'],
+  app: [Cog, 'Your program'],
+} as const
 export function Illustration({ a }: { a: Art }) {
   switch (a.art) {
     case 'talk':
@@ -509,6 +520,10 @@ export function Illustration({ a }: { a: Art }) {
       return <Strip {...a} />
     case 'venn':
       return <Venn {...a} />
+    case 'columns':
+      return <Columns {...a} />
+    case 'trio':
+      return <Trio {...a} />
     case 'cloud':
       return <Cloud {...a} />
     case 'runs':
@@ -519,5 +534,39 @@ export function Illustration({ a }: { a: Art }) {
       return <Gates {...a} />
     case 'waves':
       return <Waves {...a} />
+    case 'thread':
+      return (
+        <div className="rd-thread">
+          {a.lines.map(([who, text], i) => {
+            const [Face, name] = faces[who as keyof typeof faces]
+            const raw = who === 'call' || who === 'result'
+            return (
+              <div key={i} className={who}>
+                <Face />
+                <p>
+                  <small>{name}</small>
+                  {raw ? <code>{text}</code> : text}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+      )
+    case 'cheat':
+      return (
+        <div className="rd-cheat">
+          <strong>{a.head}</strong>
+          <dl>
+            {a.rows.map(([name, text]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )
+    case 'wire':
+      return <Wire {...a} />
   }
 }

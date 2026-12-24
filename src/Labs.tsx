@@ -105,10 +105,10 @@ export function Labs({ slug }: { slug?: string }) {
         <DatabaseStudio key={slug} unit={Number(slug.slice(-1))} />
       </Suspense>
     )
-  if (slug && /^agent-[0-7]$/.test(slug))
+  if (slug && /^agent-(\d|1[01])$/.test(slug))
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
-        <AgentStudio key={slug} unit={Number(slug.slice(-1))} />
+        <AgentStudio key={slug} unit={Number(slug.slice(6))} />
       </Suspense>
     )
   if (unit >= 0)

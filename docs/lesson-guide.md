@@ -101,12 +101,17 @@ Use a picture where an interactive part would only hide text.
 | `story` | Steps in order. With a picture per step it becomes a comic | `story('Ask=…\|Wait=…', (i) => show)` |
 | `lengths` | Numbers in their true proportion | `lengths('Memory:100\|Disk:9000', 'ns', '…')` |
 | `labels` | The parts of a row, stack, grid or nest | `labels('stack', 'Cache=…\|Memory=…')` |
+| `columns` | A few numbers over time or side by side | `columns('Week 1:10\|Week 4:25', '%', '…')` |
+| `wire` | A whole system: boxes in a grid and numbered arrows with a list below | `wire('User:0:0\|Agent:1:0', '0>1 Asks', [1])` |
+| `thread` | A conversation between a person, a model and its tools | `thread('user: …\|call: scan(42)\|result: …')` |
+| `trio` | Three things that only matter together | `trio('Private data\|Strangers\|A way out', 'Danger')` |
+| `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 Icons come from the words in the title. If one doesn’t fit, change the title or add a rule in `src/read/icons.ts`.
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 61 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 77 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -145,6 +150,17 @@ Before you keep one, ask:
 **Change it for me** and **Show me** do the task for readers who would rather watch. Nobody has to finish a task to move on.
 
 Calculate every number that appears in the text. If a figure shows it, take it from the function that draws the figure.
+
+## Interview cases
+
+The agent course has twelve, in `src/agents/cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+
+- **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
+- **Questions change the design.** Leave out any whose answer wouldn’t move a box.
+- **The math has sliders.** The numbers on the card come from a small function, so they’re right at every setting.
+- **The design grows in three to five steps.** Each step adds the parts for one reason, and the reason stands next to the drawing.
+- **Trouble hits parts you can see.** For each change, show an answer that sounds easy and one that holds up, and mark the boxes it’s about.
+- **End with a sheet and a simulator** about the idea the case depends on. Its solution goes into `interviews` in `tests/moves.mjs`.
 
 ## Where things go
 

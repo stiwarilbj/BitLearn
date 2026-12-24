@@ -1,17 +1,14 @@
-import { cross, launch, reach, walk } from './solve.mjs'
-import { taught } from './lessons.mjs'
-import { pagesOf } from '../src/read/screens.ts'
+import { cross, launch, walk } from './solve.mjs'
+import { exerciseSim } from './sim-play.mjs'
 import assert from 'node:assert/strict'
 import { agents as course } from '../src/courses.ts'
-import { keys } from '../src/agents/course.ts'
-import { snippets } from '../src/agents/pages/code.ts'
+import { agentUnits, keys } from '../src/agents/course.ts'
+import { cases, phases } from '../src/agents/cases.ts'
 import { missions } from '../src/agents/missions.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await launch()
-try {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } })
-  const page = await context.newPage(),
-    errors = []
+const errors = []
+const watch = (page) => {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (e) => {
     if (['warning', 'error'].includes(e.type())) errors.push(e.text().slice(0, 150))
@@ -20,139 +17,123 @@ try {
     if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())
   })
   page.setDefaultTimeout(12000)
+  return page
+}
+const checkWidth = async (on) =>
+  assert(
+    await on.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    on.url() + ' too wide',
+  )
+const wide = { width: 1280, height: 800 },
+  phone = { width: 390, height: 844 }
+
+// All lessons without a network, from the course page to the review list
+async function reading() {
+  const page = watch(await (await browser.newContext({ viewport: wide })).newPage())
   const loc = (s) => page.locator(s)
-  const button = (name) => page.getByRole('button', { name, exact: true })
-  const click = (name) => button(name).click()
-  const follow = async (hash) => {
-    await page.goto(url + '#' + hash)
-    await page.waitForURL(url + '#' + hash)
-  }
-  await follow('courses')
+  const click = (name) => page.getByRole('button', { name, exact: true }).click()
+  await page.goto(url + '#courses')
   await page.getByRole('searchbox').fill('AI Agents')
   await loc('.ready').getByText(course.title).click()
   await page.waitForURL(url + '#' + course.path)
   await loc('.machine').evaluate((img) => img.decode())
   assert.equal(await page.title(), 'AI Agents and Agentic Systems · BitLearn')
   assert.equal(await loc('vite-error-overlay,[data-nextjs-dialog-overlay]').count(), 0)
-  assert.equal(await loc('.unit').count(), 8)
+  assert.equal(await loc('.unit').count(), 12)
   await click('Start course')
   await click('Bookmark lesson')
-  const checkWidth = async (on = page) =>
-    assert(
-      await on.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      on.url() + ' too wide',
-    )
-  const run = async (expected, on) => {
-    await on.locator('.run-go').click()
-    // Every line of the output is an element of its own.
-    await on.waitForFunction(
-      (text) => document.querySelector('.run-screen')?.innerText.replace(/\n+/g, '\n').includes(text),
-      expected,
-    )
-  }
-  // Read a lesson, edit its short program and set its model by hand instead of with "Show me".
-  const visit = async (on, l) => {
-    const i = l.id - course.lessons[0].id,
-      told = pagesOf(taught[l.id]),
-      lab = told.findIndex((p) => p.act?.touch === 'lab')
-    if (i % 8 === 6) await on.setViewportSize({ width: 390, height: 844 })
-    await on.locator('.ai-flow').waitFor()
+  // One lesson of each unit is read on a small screen.
+  await cross(page, url, course, async (on, l) => {
+    const small = course.lessons.indexOf(l) % 8 === 6
+    if (small) await on.setViewportSize(phone)
+    await walk(on, l)
     await checkWidth(on)
-    let from = 0
-    if (i % 2 === 0) {
-      from = told.findIndex((p) => p.title.startsWith('Python'))
-      await walk(on, l, 0, from)
-      const box = on.getByLabel('Python code', { exact: true })
-      const [, example, expected] = snippets[i / 2]
-      assert.equal(await box.inputValue(), example)
-      await checkWidth(on)
-      await run(expected, on)
-      assert.equal(await on.locator('.run[data-won]').count(), 0)
-      await reach(on.locator('.rd-page'))
-      await box.fill(example + '\nprint("edited", ' + i + ' + 17)')
-      await run('edited ' + (i + 17), on)
-      if (!i) {
-        await box.fill('print(1/0)')
-        await run('ZeroDivisionError', on)
-      }
-      await on.getByRole('button', { name: 'Reset', exact: true }).click()
-      assert.equal(await box.inputValue(), example)
-    }
-    await walk(on, l, from, lab)
-    const groups = on.locator('.ai-control')
-    await groups.first().waitFor()
-    const current = () =>
-      groups.evaluateAll((all) =>
-        all
-          .map((g) => [...g.querySelectorAll('button')].findIndex((b) => b.ariaPressed === 'true'))
-          .join(''),
-      )
-    const [initial, , , answer] = missions[i]
-    assert.equal(await current(), initial)
-    await on.getByRole('button', { name: 'Pin to compare', exact: true }).click()
-    assert.equal(await on.locator('.sim-goal.done').count(), 0)
-    for (let j = 0; j < answer.length; j++)
-      if (initial[j] !== answer[j])
-        await groups
-          .nth(j)
-          .locator('button')
-          .nth(+answer[j])
-          .evaluate((e) => e.click())
-    await on.locator('.sim-goal.done').waitFor()
-    assert.equal(await current(), answer)
-    await checkWidth(on)
-    if (i % 8 === 7) {
-      // The page stays open after a reload, and the model starts fresh.
-      await on.reload()
-      await groups.first().waitFor()
-      assert.equal(await current(), initial)
-      await walk(on, l, lab)
-    } else {
-      await on.locator('.checkbar .pill:enabled').evaluate((e) => e.click())
-      await walk(on, l, lab + 1)
-    }
-    if (i % 8 === 6) await on.setViewportSize({ width: 1280, height: 800 })
-  }
-  await cross(page, url, course, visit)
+    if (small) await on.setViewportSize(wide)
+  })
   await page.getByRole('link', { name: 'Practice', exact: true }).click()
-  await page.getByText(/64 of 64/).waitFor()
+  await page.getByText(/96 of 96/).waitFor()
   await click('Bookmarks')
   assert.equal(await loc('.row').count(), 1)
   await click('Completed')
-  assert.equal(await loc('.row').count(), 64)
+  assert.equal(await loc('.row').count(), 96)
   await loc('.row').last().click()
-  await page.waitForURL(url + '#lesson/944/practice')
+  await page.waitForURL(/#lesson\/\d+\/practice$/)
   await click('Exit lesson')
   await page.getByText('Explore the concept map').click()
-  await page.getByLabel('Choose a concept').selectOption('6')
+  await page.getByLabel('Choose a concept').selectOption({ label: agentUnits[8] })
   await loc('.tree .pill').click()
   await page.waitForURL(url + '#lesson/929')
-  await follow('labs')
-
-  await loc('.listitem').getByText('Agent interview guide', { exact: true }).click()
-  for (const [u, key] of keys.entries()) {
-    await follow('labs/agent-' + u)
-    await page.setViewportSize(u % 2 ? { width: 390, height: 844 } : { width: 1280, height: 800 })
-    await loc('.ai-room').waitFor()
-    if (u === 1) await click('Use dark mode')
-    await page.getByText('How you could explain it', { exact: true }).waitFor()
-    assert.equal(await loc('.ai-room ul li').count(), 3)
-    assert.equal(await loc('.ai-room textarea').count(), 0)
-    // The example settings below the model reach its goal.
-    const groups = loc('.ai-control'),
-      setup = missions[u * 8 + 7][3]
-    for (const [j, n] of [...setup].entries()) await groups.nth(j).locator('button').nth(+n).click()
-    await page.getByText('Goal met', { exact: true }).waitFor()
-    await checkWidth()
-    await follow('labs/sim-' + key)
-    await page.getByLabel('Mission', { exact: true }).selectOption(String(u * 8 + 7))
-    await page.getByText(missions[u * 8 + 7][1], { exact: true }).waitFor()
-    await checkWidth()
+}
+// Every interview from the first question to the simulator at the end
+async function interviews(part) {
+  const small = part % 2 === 1
+  const page = watch(await (await browser.newContext({ viewport: small ? phone : wide })).newPage())
+  const click = (name) => page.getByRole('button', { name, exact: true }).click()
+  const see = (text) => page.getByText(text, { exact: true }).first().waitFor()
+  await page.goto(url + '#labs')
+  await page.locator('.listitem').getByText('Agent interview guide', { exact: true }).click()
+  await page.waitForURL(url + '#labs/agent-0')
+  if (small) await click('Use dark mode')
+  for (const [n, c] of cases.entries()) {
+    if (n % 3 !== part) continue
+    await page.goto(url + '#labs/agent-' + n)
+    await page.getByRole('heading', { name: c.title }).waitFor()
+    await see(c.brief)
+    for (const [ask, reply] of c.asks) {
+      await click(ask)
+      await see(reply)
+    }
+    await see('Now you know enough to calculate.')
+    await checkWidth(page)
+    await click('Next: Calculate')
+    for (const [i, d] of c.dials.entries()) {
+      await page.getByLabel(d.name, { exact: true }).fill(String(d.max))
+      const now = c.dials.map((x, k) => (k <= i ? x.max : x.start))
+      for (const [, value] of c.math(now))
+        await page.locator('.iv-sums dd').getByText(value).first().waitFor()
+    }
+    await checkWidth(page)
+    await click('Next: Draw')
+    for (const [i, [name, text, parts, arrows]] of c.steps.entries()) {
+      if (i) await click('Add the next part')
+      await see(name)
+      await see(text)
+      assert.equal(await page.locator('.rd-wire .later').count(), c.plan.nodes.length - parts)
+      assert.equal(await page.locator('.rd-wire li').count(), arrows)
+    }
+    await checkWidth(page)
+    await click('Next: Trouble')
+    for (const t of c.twists) {
+      await click(t.name)
+      await see(t.ask)
+      await see(t.strong)
+    }
+    await click('Next: Last questions')
+    for (const [ask] of c.more) await page.locator('summary').getByText(ask, { exact: true }).click()
+    assert.equal(await page.locator('.iv-phase details[open]').count(), c.more.length)
+    assert.equal(await page.locator('.rd-cheat dl > div').count(), c.sheet.rows.length)
+    await checkWidth(page)
+    await exerciseSim(page, 'interview', c.title, c.model).catch((e) => {
+      throw Error(c.title + ' ' + e.message)
+    })
+    await checkWidth(page)
+    // The timeline leads back to every part of the talk.
+    for (const [label] of phases)
+      await page.locator('.iv-time button').getByText(label, { exact: true }).click()
+    // The large models of the first units, on their own page
+    const key = keys[n]
+    if (key) {
+      await page.goto(url + '#labs/sim-' + key)
+      await page.getByLabel('Mission', { exact: true }).selectOption(String(n * 8 + 7))
+      await see(missions[n * 8 + 7][1])
+      await checkWidth(page)
+    }
   }
+}
+try {
+  await Promise.all([reading(), ...[0, 1, 2].map(interviews)])
   assert.deepEqual(errors, [])
-  console.log(
-    'PASS 64 offline lessons, 64 models set by hand, 32 edited Python programs, 8 interviews and simulator gallery',
-  )
+  console.log('PASS 96 offline lessons, 12 interviews with their simulators, 8 large models')
 } finally {
   await browser.close()
 }

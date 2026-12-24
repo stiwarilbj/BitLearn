@@ -176,7 +176,7 @@ try {
     [704, 'computer-architecture'],
     [816, 'cs-concepts-for-technical-interviews'],
     [880, 'system-design-interviews'],
-    [944, 'ai-agents-and-agentic-systems'],
+    [1056, 'ai-agents-and-agentic-systems'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)
@@ -238,8 +238,8 @@ try {
   await third.getByText(/1 of 64/).waitFor()
   await third.locator('.row').getByText('Put it together · A noisy tenant').waitFor()
   await click(third, 'AI Agents and Agentic Systems')
-  await third.getByText(/1 of 64/).waitFor()
-  await third.locator('.row').getByText('Put it together · Release review').waitFor()
+  await third.getByText(/1 of 96/).waitFor()
+  await third.locator('.row').getByText('Put it together · Support at scale').waitFor()
   await click(third, 'Databases & Management')
   await third.getByText(/1 of 80/).waitFor()
   await third.locator('.row').getByText('Put it together · Regional outage').waitFor()

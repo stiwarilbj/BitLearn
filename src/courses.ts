@@ -100,7 +100,8 @@ export const agents = {
   units: agentUnits,
   art: './agents.webp',
   alt: 'A mint robot with a gold wrench and a purple checklist',
-  intro: 'Build an agent loop, choose tools and trace every decision through eight real cases.',
+  intro:
+    'Run an agent loop, give it tools and memory, break it on purpose and design twelve real systems like in an interview.',
 }
 export function isAgent(l: Lesson): l is AgentLesson {
   return 'agent' in l
@@ -143,7 +144,8 @@ export const allLessons = [
   ...designLessons,
   ...agentLessons,
   ...databaseLessons,
-]
+  // Courses can grow, so new lessons may have higher numbers than the next course.
+].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
   return 'drill' in l
 }

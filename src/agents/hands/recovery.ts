@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js, sql } from '../../run/model.ts'
 
 export default {
@@ -92,9 +92,9 @@ else:
       ),
     ),
     hands(
-      'Still not sure',
-      'Two tries, two lost answers. The customer has only paid once, but you haven’t heard about it yet.',
-      lab('Lose two answers in two tries with a key, and stay unsure.'),
+      'Start over, pay twice',
+      'This workflow remembers nothing. If you pull the plug after the charge, it starts from the beginning after the restart. See what the customer finds on their statement.',
+      sim('durable', {}, 'Cause a second charge with a single power cut.', 'charges=2'),
     ),
   ],
   924: [
@@ -125,81 +125,6 @@ print("busiest second after that:", max(load[1:]))`,
       ),
     ),
     hands(
-      'One second in between',
-      'Two requests never arrive. The third one works. The pauses in between give the service some air.',
-      lab('Lose two requests before the payment, and be done in five seconds.'),
-    ),
-  ],
-  925: [
-    hands(
-      'Give it more and more time',
-      'This program really tries three times in vain. With a factor of 2, every pause is twice as long as the one before.',
-      js(
-        `const factor = 1 // try 2
-let failures = 3 // the service is down three times
-const wait = (ms) => new Promise((done) => setTimeout(done, ms))
-
-async function call() {
-  if (failures-- > 0) throw new Error('no answer')
-  return 'receipt'
-}
-
-let pause = 50, total = 0
-for (let n = 1; n <= 5; n++) {
-  try {
-    console.log('try', n, '->', await call())
-    break // done, so no more tries
-  } catch (error) {
-    console.log('try', n, '->', error.message + ', wait', pause)
-    await wait(pause)
-    total += pause
-    pause *= factor
-  }
-}
-console.log('waited', total, 'ms')`,
-        'Double the pauses: `factor = 2`.',
-        'factor = 1 ~> factor = 2',
-        'waited 350 ms',
-      ),
-    ),
-    hands(
-      'Longer pauses, one payment',
-      'The pauses protect the service. The key protects the customer. You need both of them.',
-      lab('Lose two answers, double the pauses, and still charge only once.'),
-    ),
-  ],
-  926: [
-    hands(
-      'Four tries doesn’t mean four times',
-      'Four tries were planned in advance. The first one works. Now somebody has to tell the other three that they aren’t needed.',
-      python(
-        `look_first = False  # try True
-planned = ["try 1", "try 2", "try 3", "try 4"]
-state, sent = "open", 0
-
-for attempt in planned:
-    # Has it been finished in the meantime?
-    if look_first and state == "done":
-        print(attempt, "- not needed anymore")
-        continue
-    sent += 1
-    state = "done"  # the service answers right away
-    print(attempt, "- sent, and it worked")
-
-print("sent:", sent, "of", len(planned), "allowed")`,
-        'Look before every try: set `look_first` to `True`.',
-        'look_first = False ~> look_first = True',
-        'sent: 1',
-      ),
-    ),
-    hands(
-      'The first one works',
-      'You have four tries, but you don’t have to use them. A clear answer ends it.',
-      lab('Allow four tries and stop after the first clean answer.'),
-    ),
-  ],
-  927: [
-    hands(
       'Seven seconds, then they’re gone',
       'Three answers get lost, and the fourth one arrives. Whether that’s still in time depends on the pauses.',
       python(
@@ -223,10 +148,112 @@ print("in time" if len(row) <= patience else "the customer is gone")`,
         'in time',
       ),
     ),
+  ],
+  925: [
     hands(
-      'Just in time',
-      'Three answers get lost after the payment. The customer waits for seven seconds and not a second longer.',
-      lab('Get the receipt at the fourth try, within seven seconds.'),
+      'The list of ways back',
+      'After every step that worked, the program notes how to take it back. If something fails, it walks through this list from the end.',
+      python(
+        `steps = [("hold seat", "give seat back"),
+         ("charge card", "refund card"),
+         ("print ticket", "void ticket")]
+fails_at = "print ticket"  # try "charge card"
+
+way_back = []
+for do, undo in steps:
+    if do == fails_at:
+        print(do, "FAILED, going back:")
+        # The last step is the first one to be taken back.
+        for u in reversed(way_back):
+            print("  ", u)
+        break
+    print(do, "ok")
+    way_back.append(undo)`,
+        'Let the charge fail. How much is there to take back now?',
+        'fails_at = "print ticket"  # try "charge card" ~> fails_at = "charge card"',
+        'charge card FAILED, going back:\n   give seat back',
+      ),
+    ),
+    hands(
+      'Everything in reverse',
+      'The card is declined for good, and a seat is already on hold. Somebody has to give it back. Switch on what’s missing and let it run.',
+      sim(
+        'durable',
+        { journal: true, keys: true, fails: 'card' },
+        'Let the job end cleanly, without a blocked seat.',
+        'undone=1 seats=0',
+      ),
+    ),
+  ],
+  926: [
+    hands(
+      'A budget for the whole run',
+      'Each tool may be tried three times. That sounds strict, but with four tools it adds up to twelve calls. One budget for the entire run keeps a lid on it.',
+      js(
+        `// All four tools are down.
+const tools = ['search', 'scan', 'policy', 'refund']
+const triesPerTool = 3
+const budget = 100 // try 5
+
+let calls = 0
+for (const tool of tools) {
+  for (let n = 1; n <= triesPerTool; n++) {
+    if (calls >= budget) break // the whole run has had enough
+    calls++
+  }
+}
+console.log('calls:', calls)
+console.log(calls >= budget ? 'stopped by the budget' : 'all tries used')`,
+        'Give the whole run a budget of `5`.',
+        'budget = 100 // try 5 ~> budget = 5',
+        'stopped by the budget',
+      ),
+    ),
+    hands(
+      'Shorter, longer, shorter',
+      'One agent wants the text shorter, and the other one wants it longer. Neither of them notices the circle. The program around them counts the rounds.',
+      python(
+        `words = 100
+max_rounds = 50  # try 3
+
+for round_number in range(1, max_rounds + 1):
+    # Each critic is right, from its own point of view.
+    if words >= 100:
+        words -= 40
+    else:
+        words += 40
+print("rounds:", round_number)
+print("words:", words)
+print("a person decides" if max_rounds < 10 else "that was expensive")`,
+        'Stop after three rounds: `max_rounds = 3`.',
+        'max_rounds = 50  # try 3 ~> max_rounds = 3',
+        'a person decides',
+      ),
+    ),
+  ],
+  927: [
+    hands(
+      'Who waits the longest?',
+      'Four cases have been handed over to people. In the order in which they came in, the most urgent one is at the bottom. Sort them so that nobody has to search.',
+      sql(
+        `SELECT customer, unknown, minutes
+FROM handovers
+ORDER BY customer; -- try minutes DESC`,
+        'Put the one who has waited longest at the top: `ORDER BY minutes DESC`.',
+        'ORDER BY customer; -- try minutes DESC ~> ORDER BY minutes DESC;',
+        '/^customer \\| unknown \\| minutes\\nMina \\| did the refund go through \\| 45/',
+        'handovers(customer, unknown, minutes): Ada, nothing, 3; Lee, which address, 12; Lind, nothing, 8; Mina, did the refund go through, 45',
+      ),
+    ),
+    hands(
+      'The scanner is down',
+      'Usually, the agent finds the parcel by itself. Switch off the scanner, and watch what it does. It should try again, but not forever.',
+      sim(
+        'loop',
+        { tools: 'find_order live_scan', limit: 8 },
+        'Let the run end with a person taking over.',
+        'person=1',
+      ),
     ),
   ],
   928: [
@@ -261,9 +288,14 @@ print("charged:", sum(bank.values()), "dollars")`,
       ),
     ),
     hands(
-      'Everything together',
-      'Tries, key and longer pauses. With all three, even a bad connection does no harm.',
-      lab('Lose three answers, double the pauses, and get one receipt for one payment.'),
+      'Two power cuts, one trip',
+      'Now for the big test. The power goes out at least twice, wherever you like. In the end, there should be one seat, one charge and one email. You decide what the workflow needs for that.',
+      sim(
+        'durable',
+        {},
+        'Survive two power cuts with exactly one charge and one email.',
+        'done=1 charges=1 mails=1 crashes>=2',
+      ),
     ),
   ],
 } as Record<number, [Page, Page]>

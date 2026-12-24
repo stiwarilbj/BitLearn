@@ -1,4 +1,7 @@
 import {
+  Workflow,
+  UserCheck,
+  ScanLine,
   Shapes,
   Atom,
   RotateCcw,
@@ -543,6 +546,32 @@ const rules: [words: string, icon: LucideIcon][] = [
   ['two|both|pairs?|in pairs|double', Copy],
   ['you|your|me|mine|ben|ana|ann|cleo|kim', UserRound],
   ['first|begin|beginning', Flag],
+
+  // Parts of a system that would only get a shape otherwise
+  ['scanner|scans?', ScanLine],
+  ['employee|traveler|developer|researcher|editor|manager', UserRound],
+  ['manager|editor|developer', UserCheck],
+  ['planner|form|fields', ClipboardList],
+  ['checkers?|critic|reviewers?', SearchCheck],
+  ['flights', Plane],
+  ['hotels', Hotel],
+  ['weather', CloudRain],
+  ['updater', RefreshCw],
+  ['rules?|policy', Scale],
+  ['gates', Shield],
+  ['ledger|terms|passages?', BookOpen],
+  ['drafts?|writer', Pencil],
+  ['doer|helpers?', Bot],
+  ['workflow', Workflow],
+  ['sorter', ArrowDownUp],
+  ['workspace|sandbox', Box],
+  ['suggestions?', Lightbulb],
+  ['new version', Sparkles],
+  ['traces?', Activity],
+  ['mailbox', Mail],
+  ['scout', Telescope],
+  ['project', Folder],
+  ['kept', Archive],
 ]
 // Inside a sentence, only things that can hardly mean anything else count.
 const plain =

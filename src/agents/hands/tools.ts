@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js, sql } from '../../run/model.ts'
 
 export default {
@@ -30,9 +30,14 @@ console.log('answer:', use(call))`,
       ),
     ),
     hands(
-      'Just have a look',
-      'Finding a room changes nothing for the others. That’s the best way to start.',
-      lab('Find half an hour at 11, only by reading.'),
+      'Write the rule yourself',
+      'The model can send whatever it likes. What counts is the definition of the tool. At the moment, any text is fine as a room. Change that, and the first bad call bounces off.',
+      sim(
+        'form',
+        { tool: 'room' },
+        'Send back at least two of the bad calls, and keep both good ones.',
+        'blocked>=2 kept=2',
+      ),
     ),
   ],
   890: [
@@ -97,9 +102,14 @@ for (const name of ['find', 'book']) {
       ),
     ),
     hands(
-      'Hold it for me',
-      'A hold keeps the room for a moment. For that, you need to have looked just now.',
-      lab('Hold half an hour at 9, without a final yes.'),
+      'The list has changed',
+      'Your app has read the list of tools and keeps it for a while. In the meantime, the server gets a new tool. Make the list go stale, and then bring it up to date again.',
+      sim(
+        'mcp',
+        { listed: true },
+        'Let the server add a tool, and get your app to know all three.',
+        'known=3 fresh=1',
+      ),
     ),
   ],
   892: [

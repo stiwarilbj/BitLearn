@@ -1,7 +1,8 @@
 import { engines } from './engines.ts'
 import { meets } from '../sims/goal.ts'
 export type Mission = [initial: string, instruction: string, criteria: string, example: string]
-export const unitOf = (i: number) => (i < 64 ? Math.floor(i / 8) : Math.floor((i - 64) / 4))
+// The first 64 belong to a lesson each. The last eight are extra tasks, one for each model.
+export const unitOf = (i: number) => (i < 64 ? Math.floor(i / 8) : i - 64)
 export const missions: Mission[] = [
   ['0201', 'Verify a known order with one tool call.', 'known=1 verified=1 calls=1', '1011'],
   [
@@ -46,7 +47,6 @@ export const missions: Mission[] = [
     'known=0 limit=6 verified=1 credits<=4',
     '2510',
   ],
-
   [
     '0000',
     'Find a free half hour at 11 with a read alone.',
@@ -95,7 +95,6 @@ export const missions: Mission[] = [
     'booked=1 start=9 minutes=60',
     '2033',
   ],
-
   [
     '2000',
     'Measure the fully serial plan with all live tasks under normal conditions.',
@@ -144,7 +143,6 @@ export const missions: Mission[] = [
     'slots=2 delay=1 fresh=1 work<=11 minutes<=8',
     '1011',
   ],
-
   [
     '00110',
     'Include just the current fare and leave forty tokens unused.',
@@ -193,7 +191,6 @@ export const missions: Mission[] = [
     'facts=2 private=0 old=0 spare=5',
     '11001',
   ],
-
   [
     '11011',
     'Prepare a $50 draft for Mina with no payment permission or approval.',
@@ -232,7 +229,6 @@ export const missions: Mission[] = [
     '02020',
   ],
   ['13111', 'Complete the largest permitted transfer and obtain its receipt.', 'paid=75', '12021'],
-
   [
     '10000',
     'Lose one response after a write. Demonstrate two charges from an immediate retry with no stable key.',
@@ -281,7 +277,6 @@ export const missions: Mission[] = [
     'failure=1 loss=3 charges=1 receipt=1 wait=2',
     '13122',
   ],
-
   [
     '11100',
     'Send only Ada to review the claim and let the majority rule decide.',
@@ -330,7 +325,6 @@ export const missions: Mission[] = [
     'votes=3 rule=1 sources=2 publish=1',
     '11111',
   ],
-
   [
     '7000',
     'Use the routine set and recover every eligible case with exactly two mistaken closures.',
@@ -379,42 +373,11 @@ export const missions: Mission[] = [
     'shift=1 wrong=0 correct>=2 gate=1 second=0',
     '6110',
   ],
-  // Free experiments occupy four extra slots per unit, after the 64 graded missions.
-  [
-    '2100',
-    'Give the agent an ID up front. Show a cheap lookup that still leaves delivery unverified.',
-    'known=1 calls=1 credits=1 verified=0',
-    '0001',
-  ],
-  [
-    '2310',
-    'Make a first-result stop interrupt a missing-ID investigation immediately after the question, with four calls available.',
-    'known=0 limit=4 identified=1 rule=0 calls=1',
-    '2300',
-  ],
   [
     '1311',
     'Force three live scans of a known order even though the first scan verified it. Spend six credits.',
     'known=1 calls=3 credits=6 repeats=2 verified=1',
     '1221',
-  ],
-  [
-    '0210',
-    'Leave the ID missing and spend exactly four credits without obtaining any new evidence.',
-    'known=0 credits=4 identified=0',
-    '0320',
-  ],
-  [
-    '0010',
-    'Try to find a meeting at noon and confirm that local validation rejects the request.',
-    'operation=0 valid=0 checked=0',
-    '0310',
-  ],
-  [
-    '0210',
-    'Turn the 11 o’clock lookup into a full hour hold using fresh evidence alone.',
-    'start=11 hold=1 minutes=60 evidence=2',
-    '1232',
   ],
   [
     '2033',
@@ -423,40 +386,10 @@ export const missions: Mission[] = [
     '2133',
   ],
   [
-    '0020',
-    'Find a free 45 minute interval at nine, then turn it into a confirmed booking.',
-    'start=9 booked=1 minutes=45',
-    '2023',
-  ],
-  [
-    '1000',
-    'Use one worker and live policy. Add a vendor delay and measure thirteen minutes of work.',
-    'delay=1 cache=0 slots=1 work=13',
-    '0001',
-  ],
-  [
-    '0010',
-    'Produce the fast but invalid plan. Use two slots and finish in five minutes with stale policy.',
-    'fresh=0 slots=2 minutes=5',
-    '1020',
-  ],
-  [
-    '1200',
-    'Start policy first with two workers. Observe the slow vendor pushing the end to minute ten.',
-    'start=2 delay=1 slots=2 minutes=10 cache=0',
-    '1201',
-  ],
-  [
     '2001',
     'Keep the slowdown and all live checks. Remove one worker without missing the eight minute deadline.',
     'delay=1 slots=2 cache=0 minutes=8',
     '1001',
-  ],
-  [
-    '11001',
-    'Isolate conflicting quotes. Include both fares, omit private notes and rules, and leave ten tokens.',
-    'fare=1 old=1 private=0 rule=0 spare=10',
-    '10101',
   ],
   [
     '10000',
@@ -465,82 +398,16 @@ export const missions: Mission[] = [
     '11002',
   ],
   [
-    '11113',
-    'Clear the whole working set except for the request and the largest possible answer.',
-    'tokens=60 reserve=40',
-    '00003',
-  ],
-  [
-    '01003',
-    'Recover one more fact by reducing answer space to ten. Exclude old and private records.',
-    'facts=2 reserve=10 spare=15',
-    '11000',
-  ],
-  [
-    '11131',
-    'Make a draft with a matching Lee approval, retaining payment scope but causing no payment.',
-    'recipient=1 match=1 send=0 scope=1 paid=0',
-    '00131',
-  ],
-  [
-    '11011',
-    'Keep Mina and her fifty dollar approval. Reduce the amount to twenty five and demonstrate rejection.',
-    'recipient=0 proof=1 amount=25 blocked=1 scope=1',
-    '10011',
-  ],
-  [
     '10011',
     'Change the payee to Lee on a twenty five dollar request and keep Mina’s approval. Show why scope alone fails.',
     'recipient=1 proof=1 scope=1 amount=25 blocked=1',
     '10111',
   ],
   [
-    '11010',
-    'Set up a valid seventy five dollar payment proposal for Mina, then withhold scope at dispatch.',
-    'amount=75 match=1 scope=0 blocked=1',
-    '12020',
-  ],
-  [
-    '10000',
-    'Lose the first call before the write. Recover in two seconds with no key and only one debit.',
-    'failure=0 seconds=2 key=0 receipt=1 charges=1',
-    '01000',
-  ],
-  [
-    '11000',
-    'Lose all three replies before any write. Exhaust three attempts while the ledger stays empty.',
-    'attempts=3 charges=0 receipt=0 loss=3',
-    '02002',
-  ],
-  [
     '12121',
     'Remove deduplication and retry immediately. Reproduce sixty dollars in charges in three seconds with a receipt.',
     'cost=60 seconds=3 receipt=1',
     '12001',
-  ],
-  [
-    '13112',
-    'Keep three lost replies and a stable key. Cap attempts at three and show an unknown outcome after six seconds.',
-    'failure=1 loss=3 key=1 attempts=3 receipt=0 seconds=6',
-    '12122',
-  ],
-  [
-    '11000',
-    'Ask only the dissenting reviewer. Keep majority voting and hold the report for review.',
-    'votes=1 dissent=1 rule=0 publish=0',
-    '00100',
-  ],
-  [
-    '11011',
-    'Keep Ben on source B. Use only Ben and Cora and show the two-source check failing.',
-    'votes=2 dissent=1 cost=3 rule=1 publish=0',
-    '01111',
-  ],
-  [
-    '11112',
-    'Remove the dissent and show that a veto rule can pass with two yes votes on just one source.',
-    'yes=2 sources=1 publish=1 rule=2',
-    '11002',
   ],
   [
     '11001',
@@ -553,24 +420,6 @@ export const missions: Mission[] = [
     'Use a routine threshold of ninety with no gate. Compare perfect precision with just one eligible closure.',
     'threshold=90 shift=0 gate=0 correct=1 precision=100',
     '7000',
-  ],
-  [
-    '4110',
-    'Return to routine traffic at sixty. With the gate on and second review off, inspect the remaining false closure.',
-    'shift=0 threshold=60 gate=1 second=0 wrong=1',
-    '4100',
-  ],
-  [
-    '6011',
-    'On shifted data remove both extra checks. Close every case and expose all four mistaken closures.',
-    'shift=1 review=0 wrong=4',
-    '0010',
-  ],
-  [
-    '5110',
-    'On shifted data route nine cases to staff while closing one eligible case and making no errors.',
-    'shift=1 review=9 correct=1 wrong=0',
-    '7110',
   ],
 ]
 export function valid(i: number, s: string) {

@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js, sql } from '../../run/model.ts'
 
 export default {
@@ -57,9 +57,14 @@ print("goes to the model:", hits[0][2])`,
       ),
     ),
     hands(
-      'Both facts, nothing else',
-      'For a complete answer, you need the price and the rule. Old and private things stay out.',
-      lab('Pack the fare and the rule, and keep 20 tokens for the answer.'),
+      'Looking for a number',
+      'Meaning is a great way to search, until somebody types in an error code. Then two different numbers look nearly the same, or nothing turns up at all. Try the other way.',
+      sim(
+        'search',
+        { query: 'E-417', want: 'E-417', how: 'meaning' },
+        'Get the entry for E-417 into first place.',
+        'place=1',
+      ),
     ),
   ],
   907: [
@@ -87,9 +92,14 @@ print("the exception is there:", "Except" in found)`,
       ),
     ),
     hands(
-      'Only the rule',
-      'This time, the question is only about canceling. The fare can stay out of it.',
-      lab('Pack the rule, keep 40 tokens for the answer and leave 15 unused.'),
+      'Just enough on the desk',
+      'The right passage is on top, but three others come along that have nothing to do with it. Every one of them costs tokens and can distract the model.',
+      sim(
+        'search',
+        { query: 'my package is cracked', want: 'Damage', how: 'meaning', top: 4 },
+        'Hand over the right passage and nothing else.',
+        'found=1 noise=0',
+      ),
     ),
   ],
   908: [
@@ -209,9 +219,14 @@ print("lost:", ", ".join(lost) or "nothing that matters")`,
       ),
     ),
     hands(
-      'Room for one more search',
-      'You want to look something up afterward. So leave a little space, even with both facts on board.',
-      lab('Pack both facts, keep 10 for the answer and leave 15 unused.'),
+      'What gets lost on the way',
+      'This window is medium-sized, and old tool results get dropped. The run goes well until the end, but two facts are missing. The agent could have written them down.',
+      sim(
+        'window',
+        { limit: 16000, keep: 'trim', notes: false },
+        'Finish all 12 turns and still know all five facts.',
+        'finished=1 lost=0',
+      ),
     ),
   ],
   912: [

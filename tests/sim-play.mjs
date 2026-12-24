@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
-import { moves } from './moves.mjs'
+import { moves, interviews } from './moves.mjs'
 export async function exerciseSim(p, id, title, a) {
   await p.locator('.sim .sim-wait').waitFor({ state: 'detached' })
   await p.locator('.sim button, .sim input').first().waitFor()
   const done = p.locator('.sim-goal.done')
   if (a.reach) assert.equal(await done.count(), 0, 'is solved before the reader starts')
-  const steps = moves[id + ' ' + title]
+  const steps = moves[id + ' ' + title] ?? interviews[title]
   assert(steps || !a.reach, 'has no recorded solution')
   for (const step of (steps ?? '').split(' > ').filter(Boolean)) {
     const missing = await p.locator('.sim').evaluate((box, step) => {

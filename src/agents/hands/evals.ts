@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python } from '../../run/model.ts'
 
 export default {
@@ -183,9 +183,14 @@ print("every time:", round(always), "%")`,
       ),
     ),
     hands(
-      'Catch all six',
-      'Even with the shifted cases, you want to find all six that can be closed. A few mistakes are allowed.',
-      lab('With the shifted cases, close all six and make at most two mistakes.'),
+      'Eight times in a row',
+      'Each group of dots is one task, tried eight times. At a success rate of 70%, hardly any of them are green all the way. How good does a single try have to be?',
+      sim(
+        'trials',
+        { k: 8, rate: 70 },
+        'Bring at least 60% of the tasks through all eight tries.',
+        'k=8 all>=60',
+      ),
     ),
   ],
   943: [
@@ -216,9 +221,14 @@ print("result:", replay("refund for case 7"))`,
       ),
     ),
     hands(
-      'Work for the team',
-      'Four cases go to a person, and that’s fine. Five of the others are closed correctly.',
-      lab('Send exactly four routine cases to people and close five correctly.'),
+      'Fooled by chance',
+      'Before you look for a culprit, make sure that there is one. Here, the new version really is better: 76% against 70%. With only twenty tasks per test, the old one still wins now and then.',
+      sim(
+        'trials',
+        { rates: [70, 76], n: 20 },
+        'Run the test until the worse version looks at least as good.',
+        'wrong>=1',
+      ),
     ),
   ],
   944: [
@@ -245,10 +255,13 @@ else:
       ),
     ),
     hands(
-      'Ready to go?',
-      'The shifted cases are the hard ones. There mustn’t be a single mistake, and it still has to be worth it.',
-      lab(
-        'With the shifted cases and the rule, make no mistakes and close at least two, without extra checks.',
+      'Better, or just lucky?',
+      '71% against 76%, measured with twenty cases. You’d like to say in the meeting that the new version is better. How many cases do you need before you can?',
+      sim(
+        'trials',
+        { rates: [71, 76], n: 20 },
+        'Get a result in which the new version is clearly better.',
+        'sure=1',
       ),
     ),
   ],

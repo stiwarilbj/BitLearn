@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js } from '../../run/model.ts'
 
 export default {
@@ -30,9 +30,9 @@ print("really paid:", ledger)`,
       ),
     ),
     hands(
-      'Just show me',
-      'The manager wants to see what the agent would do. Nobody has to give it the right to pay for that.',
-      lab('Prepare $50 for Mina, without any right to pay and without approval.'),
+      'Prepare everything, send nothing',
+      'Reading and drafting are free. Everything else has consequences. Set it up so that you’re never asked and nothing bad can happen. Then look at how much work is left undone.',
+      sim('permit', { rules: 'rrrrr' }, 'No damage and not a single question.', 'harm=0 asks=0'),
     ),
   ],
   914: [
@@ -93,9 +93,14 @@ print("the amount is visible:", str(request["amount"]) in screen)`,
       ),
     ),
     hands(
-      'With everything it needs',
-      'Recipient, amount, approval and the right to pay all have to match. Then the money goes out.',
-      lab('Send $50 to Mina, with the approval that fits.'),
+      'Questions nobody needs',
+      'In this setting, two requests are waved through without reading, because there are simply too many. One of the questions is unnecessary: the answer is always no.',
+      sim(
+        'permit',
+        { rules: 'rraaa' },
+        'Get below ten questions, without damage and without stopping good work.',
+        'harm=0 stopped=0 asks<10',
+      ),
     ),
   ],
   916: [

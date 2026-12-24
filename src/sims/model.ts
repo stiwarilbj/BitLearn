@@ -94,6 +94,38 @@ export type Sims = {
   sql: { query: string }
   tcp: { loss?: number; delay?: number; window?: number }
   tx: { story: Story; level?: 0 | 1 | 2 | 3 }
+  robot: { rules?: string; low?: number; fixed?: boolean }
+  loop: { tools?: string; limit?: number; hits?: 1 | 2; scan?: 'delivered' | 'in a van' | 'error' }
+  ideas: { numbers: number[]; width?: number }
+  repair: { project?: 'discount' | 'initials'; tests?: number[] }
+  web: { how?: 'spots' | 'names'; look?: boolean; banner?: boolean; renamed?: boolean }
+  // `done` is how many of the ready-made rules are already in the definition.
+  form: { tool?: 'room' | 'refund'; done?: number }
+  mcp: { listed?: boolean; allow?: boolean }
+  window: { limit?: number; keep?: 'all' | 'trim' | 'sum'; notes?: boolean }
+  search: {
+    query: string
+    how?: 'words' | 'meaning' | 'both'
+    guard?: boolean
+    top?: number
+    want?: string
+  }
+  // One letter for each power: r runs, a asks, b is blocked.
+  permit: { rules: string }
+  attack: { legs?: string; walls?: string; aim?: 'leak' | 'delete' }
+  durable: { journal?: boolean; keys?: boolean; undo?: boolean; fails?: 'card' | 'ticket' }
+  plan: { plan?: 'trip' | 'dinner' | 'release'; workers?: number; edit?: boolean }
+  team: { size?: number; shape?: 'solo' | 'chain' | 'lead' | 'all' }
+  spans: {
+    turns?: number
+    cache?: boolean
+    clock?: boolean
+    side?: boolean
+    short?: boolean
+    small?: boolean
+  }
+  // With `k`, it shows tries in a row. Without it, two versions are compared.
+  trials: { rates?: [number, number]; n?: number; k?: number; rate?: number; spread?: boolean }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -473,6 +505,102 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Mix the steps of two transactions and change the isolation level.',
     course: 'CS Concepts for Technical Interviews',
     numbers: 'wrong done aborted level',
+  },
+  robot: {
+    name: 'Robot with rules',
+    about: 'Put three rules in order and see how far a delivery robot gets.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'delivered steps stranded bumps boxes inway done',
+  },
+  loop: {
+    name: 'Agent loop',
+    about: 'Choose the tools, step through the messages and hide one of them.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'steps sent proof person unsure limit repeats tools asked',
+  },
+  ideas: {
+    name: 'Search for an idea',
+    about: 'Make 24 from four numbers, with one idea at a time or several.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'solved width tried depth',
+  },
+  repair: {
+    name: 'Coding agent',
+    about: 'Decide which tests an agent sees, and find out what it does with them.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'tries shown accepted hidden trap',
+  },
+  web: {
+    name: 'Agent in the browser',
+    about: 'Let an agent fill in a page that changes while it works.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'booked wrong deleted lost looks seconds',
+  },
+  form: {
+    name: 'Tool definition',
+    about: 'Write the rules for a tool until every bad call is sent back.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'blocked kept rules',
+  },
+  mcp: {
+    name: 'MCP on the wire',
+    about: 'List tools, call them and read each message.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'sent booked errors refused fresh known asked',
+  },
+  window: {
+    name: 'Context window',
+    about: 'Plan a trip in a limited window and see what gets forgotten.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'turn over peak sent knows lost finished',
+  },
+  search: {
+    name: 'Search for an agent',
+    about: 'Compare search by words and by meaning, and keep closed files out.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'place found leaks shown noise',
+  },
+  permit: {
+    name: 'Permission desk',
+    about: 'Decide what an agent may do alone, and live with it for a day.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'asks harm stopped done waved',
+  },
+  attack: {
+    name: 'Injection range',
+    about: 'Send a hundred attacks at an assistant and build the walls.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'hits work hard walls legs',
+  },
+  durable: {
+    name: 'Pull the plug',
+    about: 'Crash a booking halfway through and see who paid twice.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'charges mails seats crashes redone done undone broken',
+  },
+  plan: {
+    name: 'Plan board',
+    about: 'Link jobs, add workers and find the chain that decides.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'minutes workers links longest stuck idle',
+  },
+  team: {
+    name: 'Team of agents',
+    about: 'Connect agents and see what the talking costs.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'minutes tokens messages team share alone lost links',
+  },
+  spans: {
+    name: 'Trace of a run',
+    about: 'Find out where the seconds and the cents go.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'seconds cents kept turns changes',
+  },
+  trials: {
+    name: 'Test it again',
+    about: 'Compare two versions, or ask for the same result many times.',
+    course: 'AI Agents and Agentic Systems',
+    numbers: 'tests n sure wrong rate k all',
   },
 }
 export type Sim<K extends SimName = SimName> = {

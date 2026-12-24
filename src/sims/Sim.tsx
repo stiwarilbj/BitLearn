@@ -67,6 +67,22 @@ const views: { [K in SimName]: View<K> } = {
   sql: lazy(() => import('./Concepts.tsx').then((m) => ({ default: m.Sql }))),
   tcp: lazy(() => import('./Concepts.tsx').then((m) => ({ default: m.Tcp }))),
   tx: lazy(() => import('./Concepts.tsx').then((m) => ({ default: m.Tx }))),
+  robot: lazy(() => import('./Agent.tsx').then((m) => ({ default: m.RobotSim }))),
+  loop: lazy(() => import('./Agent.tsx').then((m) => ({ default: m.LoopSim }))),
+  ideas: lazy(() => import('./Agent.tsx').then((m) => ({ default: m.IdeasSim }))),
+  repair: lazy(() => import('./Agent.tsx').then((m) => ({ default: m.RepairSim }))),
+  web: lazy(() => import('./Agent.tsx').then((m) => ({ default: m.WebSim }))),
+  form: lazy(() => import('./Tools.tsx').then((m) => ({ default: m.FormSim }))),
+  mcp: lazy(() => import('./Tools.tsx').then((m) => ({ default: m.McpSim }))),
+  window: lazy(() => import('./Tools.tsx').then((m) => ({ default: m.WindowSim }))),
+  search: lazy(() => import('./Tools.tsx').then((m) => ({ default: m.SearchSim }))),
+  permit: lazy(() => import('./Guard.tsx').then((m) => ({ default: m.PermitSim }))),
+  attack: lazy(() => import('./Guard.tsx').then((m) => ({ default: m.AttackSim }))),
+  durable: lazy(() => import('./Guard.tsx').then((m) => ({ default: m.DurableSim }))),
+  plan: lazy(() => import('./Team.tsx').then((m) => ({ default: m.PlanSim }))),
+  team: lazy(() => import('./Team.tsx').then((m) => ({ default: m.TeamSim }))),
+  spans: lazy(() => import('./Team.tsx').then((m) => ({ default: m.SpansSim }))),
+  trials: lazy(() => import('./Team.tsx').then((m) => ({ default: m.TrialsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

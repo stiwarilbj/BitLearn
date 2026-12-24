@@ -58,19 +58,20 @@ For a production-engine comparison, PostgreSQL documents [plan interpretation](h
 
 ## AI Agents and Agentic Systems review
 
-The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-course.png) uses a mint robot, a tool and a checklist to introduce the model, its actions and the verification step. Unit badges follow the same motif. The question pages retain the shared lesson navigation, hints, bookmarks, review and retries.
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-course.png) uses a mint robot, a tool and a checklist to introduce the model, its actions and the verification step. Each of the twelve units has a badge with the same robot.
 
 | Visual | What to inspect |
 | --- | --- |
-| [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-python.png) | The prompt explains which line to change. Output comes from running the edited snippet in a sandboxed worker. |
-| [Interview room](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-interview.png) | Worker lanes distinguish wall time from total work. An optional follow-up and self-review turn the schedule into a design discussion. |
-| [Context budget](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-context.png) | The dashed line marks capacity. Text labels identify current evidence, private content, superseded information and response space. |
-| [Payment timeline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-retry.png) | One cell per second distinguishes waits from writes and receipt replays. Pinning preserves a baseline for comparison. |
-| [Evaluation](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-release.png) and [dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-dark.png) | Each ticket shows its score and disposition. Compare precision, recall, mistakes and the human queue. |
+| [A program to run](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-python.png) | The text says what the program shows. The line to change is highlighted, and the output comes from running your own edit. |
+| [A design that grows](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-interview.png) | An interview case in the drawing phase. Parts that come later are faint, and each numbered arrow is explained below the picture. |
+| [What fits on the desk](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-context.png) | The context window as a bar that fills up. Its colors are named, and the smaller bars show what each message takes. |
+| [After a power cut](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-retry.png) | Four steps of a booking, the journal, and what has really happened out in the world. The two boxes disagree when a safeguard is missing. |
+| [Two versions, one test](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-release.png) | The bars show how far luck alone can move each result. More tasks make them shorter. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/AI-dark.png) | The same interview case when something goes wrong. Yellow parts are the ones that the change hits. |
 
 ### Technical reading
 
-The course draws on [Anthropic’s agent patterns](https://www.anthropic.com/engineering/building-effective-agents) for workflows and routing and the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) for hosts, clients and servers. The [AWS Builders’ Library on retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) explains backoff and jitter. For evaluation, see [Anthropic’s agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [OpenAI’s agent evaluations](https://platform.openai.com/docs/guides/agent-evals). BitLearn supplies its own scenarios, synthetic records and calculations.
+The course draws on [Anthropic’s agent patterns](https://www.anthropic.com/engineering/building-effective-agents) for workflows and routing, on its report about a [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) for what teams cost, and on the [Model Context Protocol, version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/changelog), for how apps and tool servers talk. The unit on security follows [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837). Repeated trials come from [τ-bench](https://arxiv.org/abs/2406.12045), and the number game comes from [Tree of Thoughts](https://arxiv.org/abs/2305.10601). The [AWS Builders’ Library on retries](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) explains backoff and jitter. For evaluation, see [Anthropic’s agent evaluation guide](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) and [OpenAI’s agent evaluations](https://platform.openai.com/docs/guides/agent-evals). BitLearn supplies its own scenarios, records and calculations.
 
 ## System Design Interviews review
 

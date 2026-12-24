@@ -1,4 +1,4 @@
-import { hands, lab, type Page } from '../../read/model.ts'
+import { hands, lab, sim, type Page } from '../../read/model.ts'
 import { python, js } from '../../run/model.ts'
 
 export default {
@@ -28,9 +28,14 @@ print(answer())`,
       ),
     ),
     hands(
-      'One call is enough',
-      'The customer has given you the order number. You don’t need anything else to look it up properly.',
-      lab('Prove the delivery with a single call.'),
+      'A robot that lives by rules',
+      'This robot has three rules and checks them from the top at every step. It has no plan. Still, it copes when you put boxes in its way. Only one number is wrong: it notices its empty battery too late.',
+      sim(
+        'robot',
+        { low: 4 },
+        'Get all four parcels to the door without running out of power.',
+        'done=1',
+      ),
     ),
   ],
   882: [
@@ -62,9 +67,14 @@ print(next_step("Lind", number))`,
       ),
     ),
     hands(
-      'Ask, then stop',
-      'The number is missing. This time, you only want to find it out, and not look anything up yet.',
-      lab('Get the missing number with one call, without a scan.'),
+      'Two orders, one name',
+      'The customer only gave a name, and there are two orders for it. The agent can look and scan, but there’s one thing it can’t do yet. Find out what it’s missing.',
+      sim(
+        'loop',
+        { tools: 'find_order live_scan', limit: 6, hits: 2 },
+        'Let the run end with proof of the right order.',
+        'proof=1',
+      ),
     ),
   ],
   883: [
@@ -95,9 +105,14 @@ print("steps:", step)`,
       ),
     ),
     hands(
-      'Watch it go around in circles',
-      'You learn a lot about a loop by causing one on purpose. Without a number, every lookup brings the same thing.',
-      lab('Spend exactly three credits on three useless lookups.'),
+      'Take away its memory',
+      'The agent only knows what’s written in its messages. Let it run, then hide a result and let it take another step. It’ll do the same thing again, because to it, that never happened.',
+      sim(
+        'loop',
+        { tools: 'find_order live_scan', limit: 8 },
+        'Hide a result and watch the agent repeat a step.',
+        'repeats>=1',
+      ),
     ),
   ],
   884: [

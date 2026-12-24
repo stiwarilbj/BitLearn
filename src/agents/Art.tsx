@@ -7,6 +7,10 @@ import {
   Receipt,
   Users,
   ChartNoAxesCombined,
+  Lightbulb,
+  ShieldAlert,
+  CodeXml,
+  Gauge,
   ArrowRight,
   Bot,
   CircleCheck,
@@ -19,7 +23,6 @@ import {
   Ban,
   BadgeCheck,
 } from 'lucide-react'
-import { cards } from './course'
 import { engines, type Result, type Tile } from './engines'
 import './agents.css'
 export const icons = [
@@ -31,10 +34,16 @@ export const icons = [
   Receipt,
   Users,
   ChartNoAxesCombined,
+  Lightbulb,
+  ShieldAlert,
+  CodeXml,
+  Gauge,
 ]
+// Which icon a unit has, in the order of the course
+const order = [0, 1, 8, 2, 3, 4, 9, 5, 6, 10, 7, 11]
 export const tones = ['#ffdc77', '#99ceff', '#89e7bc', '#ffa999', '#cdb5ff', '#e0e3e9']
 export function AgentIcon({ unit, step = 0 }: { unit: number; step?: number }) {
-  const Icon = icons[unit]
+  const Icon = icons[order[unit]]
   return (
     <svg
       className="art lm-art"
@@ -55,36 +64,6 @@ export function AgentIcon({ unit, step = 0 }: { unit: number; step?: number }) {
       <rect x="56" y="34" width="43" height="42" rx="11" fill={tones[(unit + step) % 5]} />
       <Icon x={64} y={41} width={27} height={27} color="#151520" strokeWidth={2.5} />
     </svg>
-  )
-}
-export function Flow({ index }: { index: number }) {
-  const unit = Math.floor(index / 8),
-    [, , , points, exercise] = cards[index]
-  const sequence = exercise === 'r',
-    Icon = icons[unit]
-  return (
-    <div className="ai-scene">
-      <div className="ai-head">
-        <AgentIcon unit={unit} step={index % 8} />
-        {engines[unit].name} <small>{sequence ? 'Sequence' : 'Quick reference'}</small>
-      </div>
-      <div className="ai-flow">
-        {points.split('|').map((p, i) => {
-          const [key, value] = p.split('='),
-            Glyph = [Bot, Icon, BadgeCheck][i]
-          return (
-            <div className="ai-node" key={p}>
-              <span style={{ background: tones[[1, 0, 2][i]] }}>
-                <Glyph size={26} />
-              </span>
-              <b>{key}</b>
-              {value}
-              {sequence && i < 2 && <ArrowRight className="ai-arrow" size={19} />}
-            </div>
-          )
-        })}
-      </div>
-    </div>
   )
 }
 export function metrics({ values: v }: Result, unit: number) {

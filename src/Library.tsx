@@ -74,7 +74,7 @@ export function Row({
       {isDatabase(l) && l.id % 8 !== 0 ? (
         <DbIcon unit={l.unit} step={(l.id - 945) % 8} />
       ) : isAgent(l) && l.id % 8 !== 0 ? (
-        <AgentIcon unit={l.unit} step={(l.id - 881) % 8} />
+        <AgentIcon unit={l.unit} step={(l.id - 1) % 8} />
       ) : isDesign(l) && l.id % 8 !== 0 ? (
         <DesignArt unit={l.unit} step={(l.id - 817) % 8} />
       ) : isConcept(l) && l.id % 8 !== 0 ? (
