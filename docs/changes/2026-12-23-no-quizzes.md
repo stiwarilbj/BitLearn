@@ -49,5 +49,5 @@ The code behind it is gone too: the quiz player, eight question formats, every q
 - **Change it for me** comes back after you press **Reset**. It used to disappear for good once the change had worked.
 - An empty field in a table can be written as `null` or `NULL`. Lowercase `null` used to be stored as a word, so the query in lesson 150 found nothing. Empty tables are shown with their columns.
 - On a large screen, the code editor is wider than the text around it, so lines don’t wrap.
-- `npm test` checks that every lesson has two hands-on pages and that no page asks for an answer.
+- `npm test` checks that every lesson has two hands-on pages and that no page asks for an answer. A last look at all 7,085 pages found five sentences that still asked for a guess or mentioned a removed question. They’re reworded.
 - Lesson IDs, the storage key and saved progress are the same. Answers saved by an older version are kept in backups but no longer shown. A lesson counts as finished after its second hands-on page.

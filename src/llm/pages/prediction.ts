@@ -175,7 +175,7 @@ A pair it never saw gets a chance of exactly zero, even if the pair is perfectly
         'Counts still matter',
         `Modern models do not keep a tally sheet, yet they are trained to match the same thing: how often each word really follows a piece of text. Counting gives you the plainest picture of what "learning from data" means.
 
-Hold on to one detail from the last question. Each new example changes the total as well as the count, so the share climbs more slowly the more you already have. Later evidence nudges. It rarely leaps.`,
+Hold on to one detail from the model you just used. Each new example changes the total as well as the count, so the share climbs more slowly the more you already have. Later evidence nudges. It rarely leaps.`,
         tune('Extra examples of “falls”', 12, 0, (x) =>
           curve(
             nums(13).map((i) => (100 * (4 + i)) / (6 + i)),

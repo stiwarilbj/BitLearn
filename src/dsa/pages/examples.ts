@@ -46,7 +46,7 @@ print("the formula says", guests * (guests - 1) // 2)
 
 chart([n * (n - 1) // 2 for n in range(guests + 1)],
       "Handshakes for 0 guests and up")`,
-        'Invite `100` guests. Guess the number before you press Run.',
+        'Invite `100` guests. That’s ten times as many people, and about a hundred times as many handshakes.',
         'guests = 10  ~> guests = 100  ',
         '100 guests → 4950 handshakes',
       ),

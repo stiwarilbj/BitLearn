@@ -417,7 +417,7 @@ The right choice depends on what your programs ask for: many small things or a f
       ),
       page(
         'Who gets what?',
-        `Match the ideas with some real requests.
+        `Which idea fits depends on the size of the request, and on how often it comes.
 
 Real allocators combine them. Small things go to slabs, medium ones to a list, and large ones directly to the kernel.`,
         tiles(

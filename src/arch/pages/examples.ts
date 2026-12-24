@@ -54,7 +54,7 @@ int main() {
   printf("unused: %ld\\n", patterns - people);
   return 0;
 }`,
-        'Give every human a number: `8000000000`. Guess the number of bits first.',
+        'Give every human a number: `8000000000`. There are millions of times more people, but only a few more bits.',
         'people = 300; // try 8000000000 ~> people = 8000000000;',
         'need 33 bits',
       ),

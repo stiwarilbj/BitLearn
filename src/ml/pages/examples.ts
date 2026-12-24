@@ -126,7 +126,7 @@ if train.count("spam"):
   11: [
     between(
       'A perfect score that means nothing',
-      `One column in this table was filled in after the patient got the diagnosis. The simple model below just picks the column that agrees with the label most often. Guess which one it picks.`,
+      `One column in this table was filled in after the patient got the diagnosis. The simple model below just picks the column that agrees with the label most often. That’s exactly the column it falls for.`,
       python(
         `
 # fever, cough, takes_medicine → is_sick
