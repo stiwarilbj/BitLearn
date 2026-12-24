@@ -519,6 +519,19 @@
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
+.iv-board {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+}
+.iv-board > * {
+  min-width: 0;
+}
+@media (min-width: 860px) {
+  .iv-board {
+    grid-template-columns: 1fr 292px;
+  }
+}
 .iv-step {
   display: grid;
   grid-template-columns: 46px 1fr 46px;

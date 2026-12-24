@@ -17,6 +17,7 @@ import {
   Waffle,
   Waves,
 } from './Draw'
+import { Screen } from './Screen'
 import { Wire } from './Wire'
 import type { Art } from './model'
 
@@ -363,10 +364,12 @@ export function Illustration({ a }: { a: Art }) {
       return (
         <div className="rd-talk">
           {a.lines.map(([who, text], i) => {
-            const bot = machines.test(who)
+            const bot = machines.test(who),
+              // Everybody keeps one color for the whole conversation.
+              seat = [...new Set(a.lines.map((l) => l[0]))].indexOf(who)
             return (
               <div key={i} className={bot ? 'bot' : ''}>
-                <span style={{ background: bot ? '#7fe5b4' : paint(i) }}>
+                <span style={{ background: bot ? '#7fe5b4' : paint(seat) }}>
                   {bot ? <Bot /> : <UserRound />}
                 </span>
                 <p>
@@ -581,5 +584,7 @@ export function Illustration({ a }: { a: Art }) {
       )
     case 'wire':
       return <Wire {...a} />
+    case 'mock':
+      return <Screen a={a} />
   }
 }

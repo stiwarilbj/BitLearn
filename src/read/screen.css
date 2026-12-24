@@ -1,0 +1,562 @@
+/* Drawn screens. They keep their own light colors, like a photo of a phone. */
+.sc {
+  --sc-line: #cfd5df;
+  --sc-soft: #5d6675;
+  --sc-main: #2457d6;
+  width: min(100%, 460px);
+  margin: 0.8em auto;
+  overflow: hidden;
+  border: 2.5px solid #15171b;
+  border-radius: 0.8em;
+  background: #fff;
+  color: #15171b;
+  font-size: 0.84em;
+  line-height: 1.32;
+  text-align: left;
+  box-shadow: 5px 5px 0 color-mix(in srgb, #9fc3ff 80%, transparent);
+}
+.sc-on-phone {
+  width: min(100%, 262px);
+  border-width: 5px;
+  border-radius: 1.6em;
+  box-shadow: none;
+}
+.dark .sc {
+  border-color: #5d6370;
+}
+.sc-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 0.9em;
+  border-bottom: 1.5px solid var(--sc-line);
+  background: #f3f5f9;
+  font-weight: 700;
+}
+.sc-top > i,
+.sc-top > i::before,
+.sc-top > i::after {
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #ffa593;
+}
+.sc-top > i {
+  position: relative;
+  margin-right: 1.7em;
+}
+.sc-top > i::before,
+.sc-top > i::after {
+  content: '';
+  position: absolute;
+  left: 0.85em;
+  background: #ffcf4a;
+}
+.sc-top > i::after {
+  left: 1.7em;
+  background: #7fe5b4;
+}
+.sc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 0.9em;
+}
+.sc svg {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  vertical-align: -0.22em;
+  stroke-width: 2.3;
+}
+.sc-body > *,
+.sc-box > * {
+  position: relative;
+  min-width: 0;
+}
+.sc-big {
+  font-size: 1.85em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sc-h {
+  font-size: 1.2em;
+  font-weight: 780;
+  line-height: 1.2;
+}
+.sc-quiet {
+  color: var(--sc-soft);
+  font-size: 0.86em;
+}
+.sc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+  padding: 0.7em;
+  border: 1.5px solid var(--sc-line);
+  border-radius: 0.6em;
+}
+.sc-gap {
+  height: 0.7em;
+}
+.sc-gap.sc-is-big {
+  height: 1.9em;
+}
+.sc-rule {
+  border-top: 1.5px solid var(--sc-line);
+}
+.sc-lines,
+.sc-bone {
+  display: grid;
+  gap: 0.42em;
+}
+.sc-lines i,
+.sc-bone i {
+  height: 0.55em;
+  border-radius: 1em;
+  background: #dfe4ec;
+}
+.sc-lines i:last-child:not(:first-child),
+.sc-bone i:nth-child(even) {
+  width: 62%;
+}
+.sc-bone i {
+  height: 1.1em;
+  background: linear-gradient(100deg, #e6eaf1 35%, #f6f8fb 50%, #e6eaf1 65%);
+}
+.sc-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 4.6em;
+  border-radius: 0.6em;
+  background: #cfe0ff;
+  color: #27406f;
+  font-size: 0.92em;
+}
+.sc-pic.sc-is-tall {
+  min-height: 8em;
+}
+.sc-pic.sc-is-low {
+  min-height: 2.6em;
+}
+.sc-field {
+  display: grid;
+  gap: 0.22em;
+}
+.sc-field b {
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.sc-field > span,
+.sc-ghost {
+  padding: 0.42em 0.6em;
+  overflow: hidden;
+  border: 1.5px solid #858e9d;
+  border-radius: 0.42em;
+}
+.sc-field > span,
+.sc-ghost {
+  min-height: 2.35em;
+}
+.sc-ghost {
+  color: #a4abb8;
+}
+.sc-field em {
+  color: #b3261e;
+  font-size: 0.88em;
+  font-style: normal;
+  font-weight: 600;
+}
+.sc-field:has(em) > span,
+.sc-field.sc-is-bad > span {
+  border: 2px solid #b3261e;
+}
+.sc-field.sc-is-side {
+  grid-template-columns: 6.5em 1fr;
+  align-items: center;
+}
+.sc-main,
+.sc-button,
+.sc-danger,
+.sc-pair > span {
+  padding: 0.5em 0.9em;
+  border: 2px solid #15171b;
+  border-radius: 0.5em;
+  font-weight: 700;
+  text-align: center;
+}
+.sc-main,
+.sc-pair > .on {
+  border-color: var(--sc-main);
+  background: var(--sc-main);
+  color: #fff;
+}
+.sc-danger,
+.sc-pair > .bad {
+  border-color: #b3261e;
+  background: #b3261e;
+  color: #fff;
+}
+.sc-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.sc-pair > span {
+  flex: 1;
+}
+.sc-link {
+  color: var(--sc-main);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.sc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+}
+.sc-row > :last-child:not(:first-child) {
+  flex-shrink: 0;
+  text-align: right;
+}
+.sc-row > .on {
+  font-weight: 760;
+}
+.sc-row > .bad {
+  color: #b3261e;
+  font-weight: 700;
+}
+.sc-tabs {
+  display: flex;
+  border-bottom: 1.5px solid var(--sc-line);
+}
+.sc-tabs span {
+  flex: 1;
+  padding: 0.35em 0.2em;
+  color: var(--sc-soft);
+  text-align: center;
+}
+.sc-tabs .on {
+  border-bottom: 3px solid var(--sc-main);
+  color: #15171b;
+  font-weight: 760;
+}
+.sc-tabs.sc-is-low {
+  margin: 0.3em -0.9em -0.9em;
+  border-top: 1.5px solid var(--sc-line);
+  border-bottom: 0;
+}
+.sc-tabs.sc-is-low span {
+  display: grid;
+  gap: 0.15em;
+  place-items: center;
+}
+.sc-tabs.sc-is-low .on {
+  border: 0;
+  color: var(--sc-main);
+}
+.sc-trail span:not(:last-child)::after {
+  content: '›';
+  margin: 0 0.45em;
+  color: var(--sc-soft);
+}
+.sc-trail span:not(:last-child) {
+  color: var(--sc-main);
+}
+.sc-chips,
+.sc-signs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+}
+.sc-chips span {
+  white-space: nowrap;
+  padding: 0.22em 0.75em;
+  border: 1.5px solid #858e9d;
+  border-radius: 2em;
+}
+.sc-chips .on {
+  border-color: #15171b;
+  background: #15171b;
+  color: #fff;
+}
+.sc-signs {
+  justify-content: space-around;
+}
+.sc-signs span {
+  display: grid;
+  justify-items: center;
+  gap: 0.15em;
+  font-size: 0.86em;
+}
+.sc-signs svg {
+  width: 1.8em;
+  height: 1.8em;
+}
+.sc-check,
+.sc-switch,
+.sc-radio,
+.sc-radio span {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.sc-radio {
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+}
+.sc-check i,
+.sc-radio i {
+  display: grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  border: 2px solid #15171b;
+  border-radius: 0.28em;
+}
+.sc-check i:has(svg) {
+  border-color: var(--sc-main);
+  background: var(--sc-main);
+  color: #fff;
+}
+.sc-check svg {
+  width: 0.95em;
+  height: 0.95em;
+  stroke-width: 3.4;
+}
+.sc-radio i {
+  border-radius: 50%;
+}
+.sc-radio i.on {
+  border: 0.38em solid var(--sc-main);
+}
+.sc-switch {
+  justify-content: space-between;
+}
+.sc-switch i {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.5em;
+  height: 1.4em;
+  border-radius: 1em;
+  background: #9aa2b0;
+}
+.sc-switch i::after {
+  content: '';
+  position: absolute;
+  top: 0.18em;
+  left: 0.2em;
+  width: 1.04em;
+  height: 1.04em;
+  border-radius: 50%;
+  background: #fff;
+}
+.sc-switch i.on {
+  background: var(--sc-main);
+}
+.sc-switch i.on::after {
+  left: 1.26em;
+}
+.sc-alert,
+.sc-ok,
+.sc-tip {
+  display: flex;
+  gap: 0.55em;
+  padding: 0.55em 0.7em;
+  border-left: 4px solid #b3261e;
+  background: #fdecea;
+}
+.sc-ok {
+  border-color: #1b7f4d;
+  background: #e5f6ec;
+}
+.sc-tip {
+  border-color: var(--sc-main);
+  background: #eaf0fe;
+}
+.sc-alert svg,
+.sc-ok svg,
+.sc-tip svg {
+  margin-top: 0.08em;
+}
+.sc-toast {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.55em 0.8em;
+  border-radius: 0.5em;
+  background: #23272f;
+  color: #fff;
+}
+.sc-toast .on {
+  color: #ffcf4a;
+  font-weight: 760;
+}
+.sc-spin {
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  padding: 1.3em 0;
+  color: var(--sc-soft);
+}
+.sc-spin svg {
+  width: 2.2em;
+  height: 2.2em;
+}
+.sc-bar {
+  display: grid;
+  gap: 0.3em;
+  color: var(--sc-soft);
+  font-size: 0.92em;
+}
+.sc-bar > i {
+  height: 0.6em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: #dfe4ec;
+}
+.sc-bar i i {
+  display: block;
+  height: 100%;
+  background: var(--sc-main);
+}
+.sc-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.4em, 1fr));
+  gap: 0.6em;
+}
+.sc-tiles span {
+  overflow: hidden;
+  font-size: 0.92em;
+}
+.sc-tiles i {
+  display: grid;
+  place-content: center;
+  height: 3.4em;
+  margin-bottom: 0.3em;
+  border-radius: 0.5em;
+  background: #cfe0ff;
+  color: #27406f;
+}
+.sc-cells {
+  display: flex;
+  gap: 0.5em;
+  margin-bottom: -0.3em;
+  padding: 0.15em 0;
+  border-bottom: 1.5px solid #e6eaf1;
+}
+.sc-cells span {
+  flex: 1;
+  min-width: 0;
+}
+.sc-cells .on {
+  font-weight: 760;
+}
+/* What went wrong, or what was done about it */
+.sc-is-faint {
+  color: #b9c0cb !important;
+}
+.sc-is-faint > span {
+  border-color: #e3e7ee;
+  color: #b9c0cb;
+}
+.sc-is-center {
+  justify-content: center;
+  text-align: center;
+}
+.sc-is-right {
+  text-align: right;
+}
+.sc-is-in {
+  margin-left: 1.5em;
+}
+.sc-is-off {
+  margin-left: 0.7em;
+}
+.sc-is-small {
+  align-self: flex-start;
+  padding: 0.05em 0.4em !important;
+  font-size: 0.8em;
+}
+.sc-is-short {
+  align-self: flex-start;
+}
+.sc-is-tight {
+  margin-top: -0.42em;
+}
+.sc-is-bold {
+  font-weight: 780;
+}
+.sc-is-red {
+  color: #b3261e;
+}
+.sc-is-green {
+  color: #1b7f4d;
+}
+.sc-is-dim {
+  opacity: 0.38;
+}
+.sc-is-focus {
+  outline: 3px solid #f08c00;
+  outline-offset: 2px;
+}
+.sc-is-cut {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.sc-is-long {
+  white-space: nowrap;
+}
+/* What is left when you squint */
+.sc-blur > * {
+  filter: blur(4px);
+}
+/* Numbers that the text next to the picture refers to */
+.sc-n {
+  position: absolute;
+  top: -0.5em;
+  right: -0.35em;
+  display: grid;
+  place-content: center;
+  width: 1.65em;
+  height: 1.65em;
+  border: 2px solid #15171b;
+  border-radius: 50%;
+  background: #ffcf4a;
+  color: #15171b;
+  font-size: 0.8em;
+  font-weight: 800;
+}
+.st-compare .sc {
+  width: 100%;
+  margin: 0.2em 0 0;
+  box-shadow: none;
+}
+.st-compare .sc-on-phone {
+  width: min(100%, 250px);
+  margin-inline: auto;
+}
+.sc-main.sc-is-big,
+.sc-button.sc-is-big {
+  padding-block: 1em;
+  font-size: 1.2em;
+}
+.sc-is-small .sc-n {
+  right: -1.3em;
+}
+.sc-row:has(.sc-n) {
+  padding-right: 2.3em;
+}
+.sc-row .sc-n {
+  top: calc(50% - 0.95em);
+  right: 0;
+}
+.rd-mock-wrap {
+  overflow: visible;
+}

@@ -134,6 +134,20 @@ export const intelligence = {
 export function isAi(l: Lesson): l is AiLesson {
   return 'ai' in l
 }
+import { uxLessons, uxUnits, type UxLesson } from './ux/course.ts'
+export const interfaces = {
+  path: 'ui-ux-principles',
+  title: 'UI/UX Principles',
+  lessons: uxLessons,
+  units: uxUnits,
+  art: './ux.webp',
+  alt: 'A tilted orange phone with floating buttons, a slider and a large blue cursor',
+  intro:
+    'See where the eye lands, watch buyers give up on a form, listen to a page, and repair screens until they work for everyone.',
+}
+export function isUx(l: Lesson): l is UxLesson {
+  return 'ux' in l
+}
 export const courses = [
   machine,
   systems,
@@ -146,6 +160,7 @@ export const courses = [
   agents,
   databases,
   intelligence,
+  interfaces,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -160,6 +175,7 @@ export const allLessons = [
   ...agentLessons,
   ...databaseLessons,
   ...aiLessons,
+  ...uxLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -183,6 +199,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isUx(lesson)) return interfaces
   if (isAi(lesson)) return intelligence
   if (isDatabase(lesson)) return databases
   if (isAgent(lesson)) return agents

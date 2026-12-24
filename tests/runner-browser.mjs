@@ -110,7 +110,15 @@ const jobs = {
     await page.locator('.run-go').click()
     await page.locator('.run-out').nth(1).waitFor()
     assert.deepEqual(await page.locator('.run-out').allInnerTexts(), ['closed', 'closed'])
-    await page.frameLocator('.run iframe').locator('#a').filter({ hasText: 'hi' }).waitFor()
+    await page.frameLocator('.run iframe:not(.before)').locator('#a').filter({ hasText: 'hi' }).waitFor()
+    // A page that is still loading must give way to a newer one.
+    for (const word of ['one', 'two', 'six']) {
+      await page.locator('.run-editor textarea').fill(`<script>console.log("${word}")</script>`)
+      await page.locator('.run-go').evaluate((e) => e.click())
+    }
+    await page.locator('.run-out').getByText('six').waitFor()
+    await page.waitForFunction(() => document.querySelectorAll('.run iframe').length === 1)
+    assert.deepEqual(await page.locator('.run-out').allInnerTexts(), ['six'])
     await end()
   },
   async 'all samples on a phone in the dark, without sideways scrolling'() {
@@ -124,7 +132,7 @@ const jobs = {
       else {
         // This page has a button of its own. The change makes every press count five times.
         await page.getByRole('button', { name: 'Change it for me' }).click()
-        const inner = page.frameLocator('.run iframe')
+        const inner = page.frameLocator('.run iframe:not(.before)')
         await inner.getByRole('button').tap()
         await inner.locator('#count').filter({ hasText: /^5$/ }).waitFor()
       }

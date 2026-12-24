@@ -361,7 +361,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     main = useRef<HTMLButtonElement>(null),
     list = useRef<Event[]>([]),
     view = useRef<HTMLIFrameElement>(null)
-  const [page, open] = useState('')
+  const [pages, open] = useState<string[]>([])
   const [won, win] = useState(false)
   useEffect(() => () => stop.current?.(), [])
   const web = r.lang === 'html'
@@ -391,10 +391,10 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     mark(what)
     if (web) {
       // A comment makes every run a new document, even for the same code.
-      open(
+      const page =
         webpage(what, r.before, document.documentElement.classList.contains('dark')) +
-          `<!-- ${Date.now()} -->`,
-      )
+        `<!-- ${performance.now()} -->`
+      open((all) => [...all.slice(-1), page])
       return go('done')
     }
     go('busy')
@@ -415,6 +415,16 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     }
     if (over) stop.current = null
   }
+  // A page is drawn right away, and again whenever the reader stops typing for a moment.
+  const latest = useRef(run)
+  useEffect(() => {
+    latest.current = run
+  })
+  useEffect(() => {
+    if (!web || ran === code) return
+    const id = setTimeout(() => latest.current(), ran === null ? 0 : 450)
+    return () => clearTimeout(id)
+  }, [web, code, ran])
   const fault: Fault | undefined = events.find((e) => e.error)?.error,
     stale = ran !== null && ran !== code,
     repeat = ran === code && state !== 'idle'
@@ -480,17 +490,26 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
               </button>
             )}
           </div>
-          <div className={'run-screen' + (stale ? ' stale' : '')} role="log" aria-live="polite">
-            {web && page && (
-              <iframe
-                ref={view}
-                title="The page"
-                sandbox="allow-scripts"
-                srcDoc={page}
-                style={{ height }}
-              />
-            )}
-            {ran === null && <p className="run-hint">Press Run to see what it does.</p>}
+          <div className={'run-screen' + (stale && !web ? ' stale' : '')} role="log" aria-live="polite">
+            {/* Each run gets a frame of its own, because a frame that is still loading ignores a new
+                page. The old one stays in sight until the new one is ready. */}
+            {pages.map((page, i) => {
+              const last = i === pages.length - 1
+              return (
+                <iframe
+                  key={page}
+                  ref={last ? view : undefined}
+                  className={last ? undefined : 'before'}
+                  title="The page"
+                  aria-hidden={!last || undefined}
+                  sandbox="allow-scripts"
+                  srcDoc={page}
+                  style={{ height }}
+                  onLoad={() => open((all) => (all.length > 1 && all.at(-1) === page ? [page] : all))}
+                />
+              )
+            })}
+            {ran === null && !web && <p className="run-hint">Press Run to see what it does.</p>}
             {body}
             {fault && (
               <p className="run-fault">
@@ -504,7 +523,9 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
               <p className="run-hint">It ran, but it didn’t print anything.</p>
             )}
           </div>
-          {stale && <p className="run-stale">You changed the code. Run it again to see what happens.</p>}
+          {stale && !web && (
+            <p className="run-stale">You changed the code. Run it again to see what happens.</p>
+          )}
         </div>
       </div>
       {r.task && (

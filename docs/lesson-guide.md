@@ -104,6 +104,7 @@ Use a picture where an interactive part would only hide text.
 | `columns` | A few numbers over time or side by side | `columns('Week 1:10\|Week 4:25', '%', '…')` |
 | `wire` | A whole system: boxes in a grid and numbered arrows with a list below | `wire('User:0:0\|Agent:1:0', '0>1 Asks', [1])` |
 | `thread` | A conversation between a person, a model and its tools | `thread('user: …\|call: scan(42)\|result: …')` |
+| `mock` | A drawn screen: headings, buttons, fields, pictures and colors, one row per line. Interview steps use it for sketches | `mock('A ticket machine', 'big Where to?\nbutton.main Airport')` |
 | `trio` | Three things that only matter together | `trio('Private data\|Strangers\|A way out', 'Danger')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
@@ -111,7 +112,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 103 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 133 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -140,6 +141,8 @@ hands(
 | `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
 | `sim(…)` | One of the simulators shows it better than either |
 
+**Web pages are live.** `web(…)` in `src/ux/measure.ts` shows an HTML page that redraws while the reader types. Give it a short script that measures something, such as `contrastOf('.price')`, and let the task ask for that number.
+
 Before you keep one, ask:
 
 1. **Does it prove something the text says?** If the reader changes it and sees no difference that matters, it’s decoration.
@@ -153,12 +156,13 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI and UI/UX have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.
 - **The math has sliders.** The numbers on the card come from a small function, so they’re right at every setting.
 - **The design grows in three to five steps.** Each step adds the parts for one reason, and the reason stands next to the drawing.
+- **Show the screen if there is one.** `looks` holds a sketch for each step, and a change can bring its own `look`.
 - **Trouble hits parts you can see.** For each change, show an answer that sounds easy and one that holds up, and mark the boxes it’s about.
 - **End with a sheet and a simulator** about the idea the case depends on. Its solution goes into `interviews` in `tests/moves.mjs`.
 

@@ -2,6 +2,42 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 12 · UI/UX Principles
+
+[Start the course](README.md#uiux-principles) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/ux-0). A unit takes about 70 minutes. Its last lesson repairs a whole screen, which is good practice before the interview case with the same number.
+
+### What to look for on a bad screen
+
+In a design interview, you’re often shown a screen and asked what you’d change. Go from the person to the pixels, and name the reason before the repair.
+
+| What you notice | What to ask | Where to start |
+| --- | --- | --- |
+| Everything is equally loud | What does somebody need within the first second? | Make that one thing big, and quiet the rest |
+| People press the wrong thing | Does it look like what it does? Is it large and close enough? | Shape, size and a way to undo |
+| People stop halfway | Which step asks for something they didn’t expect? | Fewer fields, and all costs early |
+| The good case looks fine | What’s on the screen when it’s empty, slow or broken? | Draw those states too |
+| It works for you | Does it work with keys only, in the sun, at 400%, in Arabic? | Contrast, labels and a layout that can grow |
+| Everybody has an opinion | What would we see if you were right? | Five people and a task, or two versions |
+| The numbers look great | What else changed? Would you be proud to explain it? | A second number that would drop if it’s a trick |
+
+### A 45-minute rehearsal
+
+Do it with a partner who has the guide open, or alone with a sheet of paper. The parts match the timeline at the top of each case.
+
+| Minutes | What to do | What should be on the paper |
+| --- | --- | --- |
+| 0–5 | Ask who uses it, where they are, and what goes wrong for them today. | One person, one place, one task. |
+| 5–10 | Calculate what the problem costs: seconds, people or money. | One number that says why this matters. |
+| 10–25 | Sketch. Start with the one thing people came for, then add a part at a time. | A screen that answers the first question at a glance. |
+| 25–35 | Trouble. Let your partner pick one of the three changes. | The same screen on its worst day. |
+| 35–45 | Last questions. Say how you’d find out whether you were right. | What you’d test first, with whom, and what would change your mind. |
+
+### Page balance and scope
+
+The 40 lessons have **280 pages**: 120 with text and a graphic (42.9%), 80 that mix text with something to try (28.6%) and 80 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal below listed UI/UX Principles as number 30 with 24 lessons and ended with this challenge: repair a confusing interface and test it using a keyboard, a narrow screen and enlarged text. Each unit ends with a whole screen to repair, and unit four does all three tests. The fifth unit on research and testing is new. Theory about memory and attention stays with the proposed course on human-computer interaction.
+
 ## Part 11 · Artificial Intelligence
 
 [Start the course](README.md#artificial-intelligence) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/ai-0). A unit takes about 70 minutes. Its last lesson takes a brief like the ones in the guide apart, so you can read that first and rehearse the case afterward.
@@ -148,7 +184,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -293,7 +329,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -515,7 +551,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -693,7 +729,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-112) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

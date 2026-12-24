@@ -1,4 +1,10 @@
 import type { Act, Cloud } from './net.ts'
+import type { Fix, Grip, Tongue, Way as Layout } from './access.ts'
+import type { Answer, Guard, Hold, Knobs, Order, Push } from './acts.ts'
+import type { Extra, When } from './flows.ts'
+import type { Color, Eyes, Palette } from './looks.ts'
+import type { SceneName } from './repairs.ts'
+import type { Method, Trick } from './study.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -176,6 +182,43 @@ export type Sims = {
   }
   fool: { digit?: string; aim?: string; by?: number; kind?: 'random' | 'aimed' }
   fair: { bars?: number[] }
+  glance: { scene?: 'concert' | 'alarm'; sizes?: number[]; loud?: string; at?: number; blur?: boolean }
+  gather: { inside?: number; between?: number; frame?: boolean }
+  align: { at?: number[]; snap?: boolean; guides?: boolean }
+  legible: { size?: number; letters?: number; height?: number; gray?: number }
+  tint: {
+    text?: Color
+    back?: Color
+    edit?: 'text' | 'back'
+    eyes?: Eyes
+    sun?: number
+    strength?: boolean
+  }
+  palette: { colors?: Palette; eyes?: Eyes; signs?: boolean; words?: boolean }
+  aim: { size?: number; far?: number; gap?: number; hold?: Hold }
+  stove: { layout?: Knobs; wires?: number[]; labels?: boolean }
+  menu: { n?: number; order?: Order }
+  wait: { seconds?: number; answer?: Answer }
+  ease: { push?: Push; ms?: number; calm?: boolean }
+  oops: { guard?: Guard; each?: number }
+  sitemap: { home?: number[]; words?: boolean; on?: number }
+  cards: { people?: number; cut?: number }
+  seek: { query?: string; typos?: boolean; words?: boolean; parts?: boolean }
+  funnel: { asks?: Extra[]; surprise?: boolean; stages?: number }
+  nag: { when?: When }
+  moods: { done?: number[] }
+  focus: { skip?: boolean; ring?: boolean; real?: boolean; order?: boolean; path?: boolean }
+  hear: { fixed?: Fix[]; jump?: boolean }
+  widths: { width?: number; way?: Layout; zoom?: number; menu?: boolean }
+  thumb: { grip?: Grip; large?: boolean; spots?: number[] }
+  locale: { tongue?: Tongue; grow?: boolean; turn?: boolean; own?: boolean }
+  repairs: { scene?: SceneName; budget?: number }
+  said: { used?: Method[]; hours?: number }
+  paper: { ways?: number[] }
+  testers: { n?: number; rate?: number }
+  versions: { lift?: number; visitors?: number; peek?: boolean }
+  tokens: { linked?: number[]; hue?: number; corner?: number; light?: number }
+  tricks: { on?: Trick[] }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -808,6 +851,186 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Set the bar for loans in two groups and compare what fair could mean.',
     course: 'Artificial Intelligence',
     numbers: 'gap miss profit same a b',
+  },
+  glance: {
+    name: 'Where the eye goes',
+    about: 'Make parts of a screen bigger or louder and watch what people see first.',
+    course: 'UI/UX Principles',
+    numbers: 'first second third share loud button total',
+  },
+  gather: {
+    name: 'What belongs together',
+    about: 'Move labels closer to their fields, or draw a frame around them.',
+    course: 'UI/UX Principles',
+    numbers: 'inside between right tall frame',
+  },
+  align: {
+    name: 'Line them up',
+    about: 'Push six parts of a page until their edges agree.',
+    course: 'UI/UX Principles',
+    numbers: 'edges way snap',
+  },
+  legible: {
+    name: 'A page to read',
+    about: 'Set the size, the line length and the line height of a short story.',
+    course: 'UI/UX Principles',
+    numbers: 'size letters height contrast trouble',
+  },
+  tint: {
+    name: 'Contrast on a sign',
+    about: 'Mix two colors, measure their contrast, and take the sign out into the sun.',
+    course: 'UI/UX Principles',
+    numbers: 'ratio hue light strength sun text',
+  },
+  palette: {
+    name: 'Colors through other eyes',
+    about: 'See a status board the way a color-blind person does.',
+    course: 'UI/UX Principles',
+    numbers: 'alike worst most signs words',
+  },
+  aim: {
+    name: 'Hit the target',
+    about: 'How size and distance decide how fast and how surely people press.',
+    course: 'UI/UX Principles',
+    numbers: 'ms missed wrong size far gap',
+  },
+  stove: {
+    name: 'Which knob?',
+    about: 'Turn a knob, see which burner gets hot, and rebuild the stove.',
+    course: 'UI/UX Principles',
+    numbers: 'wrong labels hot',
+  },
+  menu: {
+    name: 'Find it on the menu',
+    about: 'Follow the eye through 40 entries, in four kinds of order.',
+    course: 'UI/UX Principles',
+    numbers: 'n tenths looks groups',
+  },
+  wait: {
+    name: 'Waiting for an answer',
+    about: 'Choose what a slow screen shows, and see who gives up.',
+    course: 'UI/UX Principles',
+    numbers: 'left again seconds answer stay',
+  },
+  ease: {
+    name: 'Bring it to a stop',
+    about: 'Shape a movement with its duration and its curve.',
+    course: 'UI/UX Principles',
+    numbers: 'ms starts lands over calm',
+  },
+  oops: {
+    name: 'A hundred days of slips',
+    about: 'Compare a question, an undo button and a trash can.',
+    course: 'UI/UX Principles',
+    numbers: 'day lost clicks each',
+  },
+  sitemap: {
+    name: 'Build the menu',
+    about: 'Sort the pages of a city website and see who finds them.',
+    course: 'UI/UX Principles',
+    numbers: 'found words least moved',
+  },
+  cards: {
+    name: 'Sort the cards',
+    about: 'Let up to 30 people sort nine cards and look for groups.',
+    course: 'UI/UX Principles',
+    numbers: 'people groups cut sure',
+  },
+  seek: {
+    name: 'A shop’s search box',
+    about: 'Type like real people do, with typos and other words.',
+    course: 'UI/UX Principles',
+    numbers: 'found here typos words parts',
+  },
+  funnel: {
+    name: 'A thousand buyers',
+    about: 'Take fields out of a checkout and watch who makes it to the end.',
+    course: 'UI/UX Principles',
+    numbers: 'paid asks account surprise stages',
+  },
+  nag: {
+    name: 'When to speak up',
+    about: 'See letter by letter when a form complains.',
+    course: 'UI/UX Principles',
+    numbers: 'early late stale sum',
+  },
+  moods: {
+    name: 'The forgotten screens',
+    about: 'Empty, loading, no signal: draw the states nobody thought of.',
+    course: 'UI/UX Principles',
+    numbers: 'done stuck',
+  },
+  focus: {
+    name: 'Shopping without a mouse',
+    about: 'Buy a shoe with Tab and Enter, then clear the way.',
+    course: 'UI/UX Principles',
+    numbers: 'presses bought skip ring reach',
+  },
+  hear: {
+    name: 'Listen to the page',
+    about: 'Hear a recipe the way a screen reader reads it.',
+    course: 'UI/UX Principles',
+    numbers: 'unclear heads seconds fixed',
+  },
+  widths: {
+    name: 'Pull the edge',
+    about: 'Make the window narrower and find the point where the page breaks.',
+    course: 'UI/UX Principles',
+    numbers: 'width columns spill zoom folded',
+  },
+  thumb: {
+    name: 'Within thumb’s reach',
+    about: 'Place three buttons on a phone that’s held in one hand.',
+    course: 'UI/UX Principles',
+    numbers: 'buy search remove left apart',
+  },
+  locale: {
+    name: 'One screen, six languages',
+    about: 'German is long, Arabic runs the other way, and dates get mixed up.',
+    course: 'UI/UX Principles',
+    numbers: 'cut all trouble turn own',
+  },
+  repairs: {
+    name: 'Repair the screen',
+    about: 'Five screens with real trouble, and not enough hours for everything.',
+    course: 'UI/UX Principles',
+    numbers: 'secs wrong hours fixed',
+  },
+  said: {
+    name: 'What people say',
+    about: 'Spend eight hours on research and sort words from deeds.',
+    course: 'UI/UX Principles',
+    numbers: 'hours real wrong methods',
+  },
+  paper: {
+    name: 'A paper prototype',
+    about: 'Connect four sketches and let somebody buy a ticket.',
+    course: 'UI/UX Principles',
+    numbers: 'dead done steps links',
+  },
+  testers: {
+    name: 'Five people and a task',
+    about: 'Watch people run into problems, repair them, and test again.',
+    course: 'UI/UX Principles',
+    numbers: 'people found rounds left n',
+  },
+  versions: {
+    name: 'Two versions',
+    about: 'Run an A/B test, then run it a hundred times.',
+    course: 'UI/UX Principles',
+    numbers: 'day sure wins fooled lift visitors peek',
+  },
+  tokens: {
+    name: 'One button for all',
+    about: 'Link six screens to one shared button and change it once.',
+    course: 'UI/UX Principles',
+    numbers: 'linked kinds ratio hue corner work',
+  },
+  tricks: {
+    name: 'The way out',
+    about: 'Take the tricks out of a cancellation, one at a time.',
+    course: 'UI/UX Principles',
+    numbers: 'steps gone held year tricks',
   },
 }
 export type Sim<K extends SimName = SimName> = {

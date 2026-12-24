@@ -1,4 +1,4 @@
-import { curly, type cheat, type Touch, type wire } from '../read/model.ts'
+import { curly, type Art, type cheat, type Touch, type wire } from '../read/model.ts'
 
 // An interview of 45 minutes: ask, calculate, draw, deal with trouble, answer the last questions.
 // Nothing in here is marked.
@@ -15,8 +15,10 @@ export type Case = {
   // The finished design. Each step shows a few more of its parts and arrows.
   plan: ReturnType<typeof wire>
   steps: [name: string, text: string, parts: number, arrows: number][]
+  // A sketch of a screen for each step, if there's something to see
+  looks?: Art[]
   // Something changes halfway through. `at` are the parts of the design that it hits.
-  twists: { name: string; ask: string; weak: string; strong: string; at: number[] }[]
+  twists: { name: string; ask: string; weak: string; strong: string; at: number[]; look?: Art }[]
   more: [question: string, reply: string][]
   sheet: ReturnType<typeof cheat>
   model: Touch

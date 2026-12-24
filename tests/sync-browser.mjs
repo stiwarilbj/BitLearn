@@ -178,6 +178,7 @@ try {
     [880, 'system-design-interviews'],
     [1056, 'ai-agents-and-agentic-systems'],
     [1152, 'artificial-intelligence'],
+    [1192, 'ui-ux-principles'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)
@@ -244,13 +245,16 @@ try {
   await click(third, 'Artificial Intelligence')
   await third.getByText(/1 of 96/).waitFor()
   await third.locator('.row').getByText('Put it together · A tool for a changing world').waitFor()
+  await click(third, 'UI/UX Principles')
+  await third.getByText(/1 of 40/).waitFor()
+  await third.locator('.row').getByText('Put it together · From complaint to release').waitFor()
   await click(third, 'Databases & Management')
   await third.getByText(/1 of 80/).waitFor()
   await third.locator('.row').getByText('Put it together · Regional outage').waitFor()
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all eleven courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all twelve courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

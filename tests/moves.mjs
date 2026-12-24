@@ -456,6 +456,59 @@ export const moves = {
   '1150 Turn a 7 into something else': 'Aimed > Change per pixel=12',
   '1151 Move the bar': 'Same chance if you’d pay',
   '1152 The plan was perfect yesterday': 'Row 3, column 3 > Until it settles',
+  '1153 Turn the button up, or the rest down':
+    'The name > More: Size*2 > The photo > Fewer: Size > The date > Fewer: Size > The button > Loud color > The small print > Fewer: Size',
+  '1154 Give every label a home': 'Label to its field=5 > To the next label=30',
+  '1155 Six parts, one edge':
+    'Pick Trip > Line up with > Pick A photo > Line up with > Pick Three days > Line up with > Pick $240 > Line up with',
+  '1156 Take the boxes away': 'A frame around each pair > To the next label=32',
+  '1157 Make the story readable':
+    'Letter size=17 > Letters per line=65 > Line height=150 > How light the gray is=20',
+  '1158 Read the bus board with other eyes': 'Add symbols',
+  '1160 Eight hours for the front desk':
+    'Make the next patient big > Put the others in columns > Drop the file numbers > Red only for real trouble',
+  '1161 Rebuild the stove': 'On a curve',
+  '1163 Forty presses in the bus': 'Target size=58',
+  '1164 Where is “Billing”?': 'In groups',
+  '1165 Five seconds of nothing': 'Bar with steps',
+  '1166 Let the card land softly': 'Slow end > Duration=300',
+  '1167 Three slips in a hundred': 'Undo for 10 seconds > Let 100 days pass',
+  '1168 Repair the ticket machine': 'Show the five usual places > Say places instead of zones',
+  '1170 Let people sort the cards': 'People who sorted=20',
+  '1170 A menu for the city': 'Menus in everyday words > Take Parking permit > Home and street',
+  '1171 Ten people at the search box': 'Forgive typos > Know other words > Search while typing',
+  '1172 A thousand full carts':
+    'Create an account first > Shipping cost only at the end > Company > How did you hear > Type your email twice > Phone number > Date of birth > Fewer: Pages*2',
+  '1173 When does the form speak up?': 'When leaving, gone when fixed',
+  '1175 Draw the forgotten six':
+    'Draw: No signal > Draw: Loading > Draw: First day > Draw: Way too many',
+  '1176 Nine hours for the mug shop':
+    'Buy without an account > Show shipping in the cart > Drop four fields',
+  '1177 The sign on platform 4': 'Text > Lightness=0',
+  '1178 Buy a shoe with two keys':
+    'A link that skips the menu > Code in reading order > Tab > Enter > Tab*3 > Enter',
+  '1179 Close your eyes and listen':
+    'Describe the photo > Name the heart button > Make bold lines real headings > Say where the link goes > Label the field',
+  '1180 Four times as large': 'As many as fit > Fold the menu > Text size=400',
+  '1181 Pull the corner of the window': 'As many as fit > Fold the menu > Window=320',
+  '1182 Put three buttons within reach':
+    'Row 5, column 3 > Search > Row 3, column 3 > Delete all > Row 1, column 1',
+  '1183 Settings in six languages':
+    'Buttons grow with the word > Mirror for Arabic > Local dates and numbers',
+  '1184 Ten hours for the bus stop':
+    'Dark text on white > Large buttons at the bottom > Keep the last known times',
+  '1185 Eight hours to find the truth':
+    'Read the usage data > Interview five riders > Stand at the stop and watch',
+  '1186 Four sheets of paper':
+    'Help on Start > Done > Airport on Choose > Pay > Pay now > Done > Change it > Choose > New ticket > Start > Let somebody buy',
+  '1187 Watch five people, repair, repeat':
+    'Watch 5 people > Repair what they found > Watch 5 people > Repair what they found',
+  '1189 Get fooled a hundred times': 'Stop as soon as it looks good > Run it 100 times',
+  '1190 Six screens, one button':
+    'Link Search > Link Pay > Link Settings > Link Help > Shared hue=140 > Shared lightness=28',
+  '1191 Take the tricks out':
+    'Hide the link > Two offers > “No, I like paying more” > Make “Stay” > Only by phone',
+  '1192 Nine hours for the parking app': 'Say “Paid” > Switch the button off > Refuse the same payment',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
@@ -486,4 +539,9 @@ export const interviews = {
   'A dot in the tunnel': 'Trust in the sensor=40',
   'Elevators at nine': 'Tries something random=20 > 100 rounds*2',
   'When everything changes': 'Row 4, column 2 > Until it settles',
+  'One red number among eighty': 'Add symbols',
+  '64 drinks and a line': 'Most used first',
+  'Your flight is canceled': 'Draw: No signal > Draw: Loading > Draw: First day',
+  'Pills at eight': 'Lightness=30',
+  'Clicks are up, readers are leaving': 'Visitors a day, each=2500 > Run it 100 times',
 }

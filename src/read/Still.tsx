@@ -94,7 +94,9 @@ function Bars({ a }: { a: Of<'bars'> }) {
   const all = a.bars.map((b) => +b[1]),
     top = Math.max(...all),
     low = Math.min(...all.filter((n) => n > 0))
-  const long = /^(?!.* per ).*second|minute|hour|day|week|month|year|^ms$|^ns$|µs|cycle/.test(a.unit)
+  const long = /^(?!.* per ).*second|minute|hour|day|week|month|year|^ms$|^ns$|µs|cycle|the time/.test(
+    a.unit,
+  )
     ? 'long'
     : 'much'
   const art = icons(a.bars.map((b) => [b[0], '']))
@@ -112,7 +114,9 @@ function Bars({ a }: { a: Of<'bars'> }) {
               <i />
             </i>
             <b>
-              {(+value).toLocaleString('en-US')} {+value === 1 ? a.unit.replace(/s$/, '') : a.unit}
+              {(+value).toLocaleString('en-US')}
+              {a.unit[0] === '%' ? '' : ' '}
+              {+value === 1 ? a.unit.replace(/s$/, '') : a.unit}
               {times >= 1.5 && (
                 <small>
                   {(times < 10 ? times : Math.round(times)).toLocaleString('en-US')} times as {long}

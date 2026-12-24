@@ -190,6 +190,7 @@
   color: #ffb27d;
 }
 .run-screen {
+  position: relative;
   flex: 1;
   min-height: 92px;
   max-height: 430px;
@@ -255,6 +256,13 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
+}
+.run-screen iframe.before {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 14px;
+  width: calc(100% - 28px);
 }
 .run-table {
   overflow-x: auto;

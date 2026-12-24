@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [UI/UX Principles review](#uiux-principles-review)
 - [Artificial Intelligence review](#artificial-intelligence-review)
 - [Databases & Management review](#databases--management-review)
 - [AI Agents and Agentic Systems review](#ai-agents-and-agentic-systems-review)
@@ -37,6 +38,29 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## UI/UX Principles review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-course.png) shows a phone whose parts float in front of the screen: a picture, a slider, a heart, a check mark and a blue button with a cursor on it. It looks as if somebody were still arranging them.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A page that changes while you type](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-live.png) | The code is on the left, the real page on the right, and the line below it measures what you did. |
+| [A clinic screen under repair](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-repair.png) | Each repair costs hours. The screen changes at once, and so does the number of wrong calls. |
+| [Colors through other eyes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-eyes.png) | A bus board the way somebody without green cones sees it. On time, late and canceled look nearly the same. |
+| [Two equal versions](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-versions.png) | Every dot is a test of two buttons that are exactly the same. The colored ones found a “winner”. |
+| [An interview with a sketch](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-interview.png) | The parts of the solution are on the left, and the screen they lead to is next to them. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/UX-dark.png) | Drawn screens keep their own light colors, so contrast and color stay what the text says they are. |
+
+### Sources for numbers and cases
+
+- **Seeing:** the [WCAG limits for contrast](https://www.w3.org/WAI/WCAG21/Quickref/), how common [color blindness](https://medlineplus.gov/genetics/condition/color-vision-deficiency) is, [line length](https://en.wikipedia.org/wiki/Line_length), and the [butterfly ballot](https://gsb.stanford.edu/faculty-research/publications/butterfly-did-it-aberrant-vote-buchanan-palm-beach-county-florida) of 2000
+- **Acting:** [three limits for waiting](https://www.nngroup.com/articles/website-response-times/), [how long an animation should take](https://www.nngroup.com/articles/animation-duration/), and the FCC on the [false missile alert in Hawaii](https://docs.fcc.gov/public/attachments/DOC-348923A2.pdf)
+- **Finishing:** [abandoned carts](https://baymard.com/lists/cart-abandonment-rate), the [$300 million button](https://articles.centercentre.com/three_hund_million_button/), the [one field that cost Expedia $12 million](https://www.zdnet.com/article/expedia-on-how-one-extra-data-field-can-cost-12m/), and a test of [messages next to the field](https://alistapart.com/article/inline-validation-in-web-forms/)
+- **Everyone:** [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) and [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow), a yearly [check of a million home pages](https://webaim.org/projects/million/), [how people hold a phone](https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php), and [how much longer text gets in translation](https://www.w3.org/International/articles/article-text-size/)
+- **Testing:** [why five people are enough](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) and a [study that disagrees](https://core.ac.uk/works/16907959), the [average usability score](https://measuringu.com/sus/), and the [settlement over canceling Amazon Prime](https://www.jurist.org/news/2025/09/ftc-settles-amazon-prime-deceptive-practices-suit-for-2-5b/)
+
+The course says so when a number is disputed or when the company behind a story isn’t known. The simulators don’t copy these numbers. They come from the small models in `src/sims/`, which `tests/ux-models.test.mjs` compares with the published formulas, such as the one for contrast. The people in them are simple rules plus chance.
 
 ## Artificial Intelligence review
 

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Lightbulb, MessageCircleQuestion, Minus }
 import { Illustration } from '../read/Art'
 import { Inline } from '../read/Text'
 import { Wire } from '../read/Wire'
+import type { Art } from '../read/model'
 import { SimView } from '../sims/Sim'
 import type { Sim } from '../sims/model'
 import type { Lesson } from '../course'
@@ -98,16 +99,20 @@ function Numbers({ c }: { c: Case }) {
     </>
   )
 }
-function Design({ c, at }: { c: Case; at?: number[] }) {
+function Design({ c, at, look }: { c: Case; at?: number[]; look?: Art }) {
   const last = c.steps.length - 1
   const [i, go] = useState(0)
   const [name, text, parts, arrows] = c.steps[at ? last : i]
   const { nodes, arrows: ways, zones } = c.plan as Extract<Case['plan'], { art: 'wire' }>
   const fresh = i ? c.steps[i - 1][2] : 0
+  const sketch = look ?? (at ? undefined : c.looks?.[i])
   const hot = at ?? nodes.map((_, k) => k).filter((k) => k >= fresh && k < parts)
   return (
     <>
-      <Wire nodes={nodes} arrows={ways} zones={zones} hot={hot} upTo={[parts, arrows]} />
+      <div className={sketch && 'iv-board'}>
+        <Wire nodes={nodes} arrows={ways} zones={zones} hot={hot} upTo={[parts, arrows]} />
+        {sketch && <Illustration a={sketch} />}
+      </div>
       {!at && (
         <div className="iv-step">
           <button aria-label="One step back" disabled={!i} onClick={() => go(i - 1)}>
@@ -144,7 +149,7 @@ function Trouble({ c }: { c: Case }) {
         ))}
       </div>
       <Said who="Interviewer">{t.ask}</Said>
-      <Design c={c} at={t.at} />
+      <Design c={c} at={t.at} look={t.look} />
       <div className="iv-pair">
         <div>
           <h3>
@@ -208,8 +213,8 @@ export function Room(p: {
       </a>
       <h1>{p.title}</h1>
       <p>
-        Twelve cases as they come up in real interviews. Nothing is marked here: look around, turn things
-        and use what helps you.
+        {cases.length === 12 ? 'Twelve' : 'Five'} cases as they come up in real interviews. Nothing is
+        marked here: look around, turn things and use what helps you.
       </p>
       <select
         aria-label="Interview scenario"

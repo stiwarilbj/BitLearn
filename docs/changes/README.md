@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-24 | [UI/UX Principles, a new course](2026-12-24-ui-ux-course.md) | Part 12 with 40 lessons on 280 pages, 30 new simulators, web pages that change while you type, and five interview cases with sketches |
 | 2026-12-24 | [Artificial Intelligence, a new course](2026-12-24-artificial-intelligence-course.md) | Part 11 with 96 lessons on 672 pages, 26 new simulators, 121 programs and twelve interview cases |
 | 2026-12-24 | [AI Agents and Agentic Systems, rebuilt](2026-12-24-agents-course.md) | 96 lessons on 673 new pages, 16 new simulators, 174 programs, and twelve interview cases that run from the first question to the last |
 | 2026-12-24 | [No more quizzes](2026-12-23-no-quizzes.md) | Every question in all ten courses gives way to a program you can change and run, or to a model you can use. The interview rooms and the page maker have no questions either |

@@ -1,6 +1,7 @@
 import { DbIcon } from './db/Art'
 import { AgentIcon } from './agents/Art'
 import { AiIcon } from './ai/Art'
+import { UxIcon } from './ux/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
 import { ArchArt } from './arch/Art'
@@ -34,7 +35,9 @@ import {
   design,
   agents,
   intelligence,
+  interfaces,
   isAi,
+  isUx,
   databases,
   isDatabase,
   isAgent,
@@ -74,7 +77,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isAi(l) && l.id % 8 !== 0 ? (
+      {isUx(l) && l.id % 8 !== 0 ? (
+        <UxIcon unit={l.unit} step={(l.id - 1) % 8} />
+      ) : isAi(l) && l.id % 8 !== 0 ? (
         <AiIcon unit={l.unit} step={(l.id - 1) % 8} />
       ) : isDatabase(l) && l.id % 8 !== 0 ? (
         <DbIcon unit={l.unit} step={(l.id - 945) % 8} />
@@ -129,7 +134,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
     <div className="overview">
       <section
         className={
-          [concepts, databases, agents, design, intelligence].some((c) => c === course)
+          [concepts, databases, agents, design, intelligence, interfaces].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
               ? 'summary systems'
@@ -167,6 +172,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === agents && (
           <a className="mock-start" href="#labs/agent-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === interfaces && (
+          <a className="mock-start" href="#labs/ux-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -377,6 +387,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === agents && (
         <a className="mock-start" href="#labs/agent-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === interfaces && (
+        <a className="mock-start" href="#labs/ux-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}

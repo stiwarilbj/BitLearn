@@ -10,6 +10,7 @@ import {
   courseOf,
   isAgent,
   isAi,
+  isUx,
   isArchitecture,
   isConcept,
   isDatabase,
@@ -156,6 +157,7 @@ function Links({ lesson }: { lesson: Lesson }) {
     <>
       {isDatabase(lesson) && to('db-' + unit, 'Open the database room')}
       {isAgent(lesson) && to('agent-' + unit, 'Open the agent room')}
+      {isUx(lesson) && to('ux-' + unit, 'Open the interview for this unit')}
       {isAi(lesson) && to('ai-' + unit, 'Open the interview for this unit')}
       {isDesign(lesson) && to(rounds[unit].slug, `Open the ${rounds[unit].name} design studio`)}
       {isConcept(lesson) && <ConceptLink unit={unit} />}

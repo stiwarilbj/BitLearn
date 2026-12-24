@@ -37,6 +37,7 @@ export type Art =
   | { art: 'thread'; lines: string[][] }
   | { art: 'cheat'; head: string; rows: string[][] }
   | { art: 'wire'; nodes: Node[]; arrows: Arrow[]; hot: number[]; zones: Zone[] }
+  | { art: 'mock'; frame: 'phone' | 'page' | 'card'; name: string; rows: string[][]; blur: boolean }
 // A message between two lanes. Without a destination it is work done in place.
 export type Send = { from: number; to?: number; lost: boolean; text: string }
 // Parts of a system on a grid. Arrows are numbered, and the list below says what each one carries.
@@ -355,6 +356,25 @@ export const wire = (s: string, arrows: string, hot: number[] = [], zones = ''):
     ? pairs(zones).map(([x, y, x2, y2, name]) => ({ x: +x, y: +y, x2: +x2, y2: +y2, name }))
     : [],
 })
+// A drawn screen, with one part on each line: mock('phone Tickets', 'h Where to?\nfield From | Home\nmain Buy').
+// The kinds are in Screen.tsx. "main.small Buy" adds a look to a part, "*" marks the chosen one of several,
+// ":trash:" is a symbol, "phone.blur" shows what's left when you squint, and "#1" at the end puts a number on it. "box" and "end" draw a frame around parts.
+export function mock(frame: string, rows: string): Art {
+  const [, kind, blur, name] = frame.match(/^(phone|page|card)(\.blur)? ?(.*)$/)!
+  return {
+    art: 'mock',
+    frame: kind as 'phone' | 'page' | 'card',
+    name: curly(name),
+    blur: !!blur,
+    rows: rows
+      .trim()
+      .split('\n')
+      .map((r) => {
+        const [, part, text] = r.trim().match(/^(\S+) ?(.*)$/)!
+        return [part, ...(text ? list(text).map((x) => x.trim()) : [])]
+      }),
+  }
+}
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }
 export const table = (s: string): Show => ({ table: s })

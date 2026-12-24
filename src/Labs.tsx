@@ -21,6 +21,7 @@ import {
   design,
   agents,
   intelligence,
+  interfaces,
   databases,
   type Course,
 } from './courses'
@@ -34,12 +35,15 @@ import './read/read.css'
 import { agentLinks } from './agents/course'
 import { aiLinks } from './ai/course'
 import { AiIcon } from './ai/Art'
+import { uxLinks } from './ux/course'
+import { UxIcon } from './ux/Art'
 import { AgentIcon } from './agents/Art'
 import { databaseLinks } from './db/course'
 import { DbIcon } from './db/Art'
 const DatabaseStudio = lazy(() => import('./db/Studio'))
 const AgentStudio = lazy(() => import('./agents/Studio'))
 const AiStudio = lazy(() => import('./ai/Studio'))
+const UxStudio = lazy(() => import('./ux/Studio'))
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
@@ -113,6 +117,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^ux-[0-4]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <UxStudio key={slug} unit={Number(slug.slice(3))} />
       </Suspense>
     )
   if (slug && /^ai-(\d|1[01])$/.test(slug))
@@ -241,6 +251,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{interfaces.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/ux-0')}>
+        <UxIcon unit={0} /> Design interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + interfaces.path)}>
+        <Network /> UI/UX concept map <ArrowRight />
       </button>
       <h2>{intelligence.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/ai-0')}>
@@ -410,25 +427,27 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
-      : course === intelligence
-        ? aiLinks
-      : course === agents
-        ? agentLinks
-        : course === design
-          ? designLinks
-          : course === concepts
-            ? conceptLinks
-            : course === architecture
-              ? archLinks
-              : course === operating
-                ? osLinks
-                : course === language
-                  ? languageLinks
-                  : course === dsa
-                    ? interviewLinks
-                    : course === systems
-                      ? systemsLinks
-                      : machineLinks
+      : course === interfaces
+        ? uxLinks
+        : course === intelligence
+          ? aiLinks
+          : course === agents
+            ? agentLinks
+            : course === design
+              ? designLinks
+              : course === concepts
+                ? conceptLinks
+                : course === architecture
+                  ? archLinks
+                  : course === operating
+                    ? osLinks
+                    : course === language
+                      ? languageLinks
+                      : course === dsa
+                        ? interviewLinks
+                        : course === systems
+                          ? systemsLinks
+                          : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>
