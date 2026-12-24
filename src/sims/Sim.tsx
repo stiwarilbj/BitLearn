@@ -157,6 +157,14 @@ const views: { [K in SimName]: View<K> } = {
   tasks: lazy(() => import('./Streams.tsx').then((m) => ({ default: m.TasksSim }))),
   schedule: lazy(() => import('./Streams.tsx').then((m) => ({ default: m.ScheduleSim }))),
   dry: lazy(() => import('./Streams.tsx').then((m) => ({ default: m.DrySim }))),
+  gulfs: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.GulfsSim }))),
+  fovea: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.FoveaSim }))),
+  popout: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.PopoutSim }))),
+  illusion: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.IllusionSim }))),
+  weber: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.WeberSim }))),
+  launch: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.LaunchSim }))),
+  tones: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.TonesSim }))),
+  wall: lazy(() => import('./Senses.tsx').then((m) => ({ default: m.WallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -162,6 +162,20 @@ export const commands = {
 export function isTerminal(l: Lesson): l is TerminalLesson {
   return 'terminal' in l
 }
+import { hciLessons, hciUnits, type HciLesson } from './hci/course.ts'
+export const people = {
+  path: 'human-computer-interaction',
+  title: 'Human–Computer Interaction',
+  lessons: hciLessons,
+  units: hciUnits,
+  art: './hci.webp',
+  alt: 'A head in profile with a glowing brain, an eye that looks at a button, and a hand that presses it',
+  intro:
+    'Test your own eyes, attention and memory, predict how long a task takes, make a drug pump safe, and run studies you can trust.',
+}
+export function isHci(l: Lesson): l is HciLesson {
+  return 'hci' in l
+}
 export const courses = [
   machine,
   systems,
@@ -176,6 +190,7 @@ export const courses = [
   intelligence,
   interfaces,
   commands,
+  people,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -192,6 +207,7 @@ export const allLessons = [
   ...aiLessons,
   ...uxLessons,
   ...terminalLessons,
+  ...hciLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -215,6 +231,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isHci(lesson)) return people
   if (isTerminal(lesson)) return commands
   if (isUx(lesson)) return interfaces
   if (isAi(lesson)) return intelligence

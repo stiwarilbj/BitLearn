@@ -19,6 +19,7 @@ import {
 } from './Draw'
 import { Screen } from './Screen'
 import { Anatomy, Belt, Folders, Keys, Term } from './Term'
+import { Beats, Glimpse, Hills, React, Slices, Strokes } from './People'
 import { Wire } from './Wire'
 import type { Art } from './model'
 
@@ -591,6 +592,18 @@ export function Illustration({ a }: { a: Art }) {
       return <Folders a={a} />
     case 'belt':
       return <Belt a={a} />
+    case 'glimpse':
+      return <Glimpse a={a} />
+    case 'react':
+      return <React a={a} />
+    case 'slices':
+      return <Slices a={a} />
+    case 'hills':
+      return <Hills a={a} />
+    case 'beats':
+      return <Beats a={a} />
+    case 'strokes':
+      return <Strokes a={a} />
     case 'anatomy':
       return <Anatomy a={a} />
     case 'keys':

@@ -501,6 +501,15 @@
 .sc-is-dim {
   opacity: 0.38;
 }
+.sc-dark {
+  --sc-line: #4a5266;
+  --sc-soft: #aab3c5;
+  background: #14181f;
+  color: #fff;
+}
+.sc .sc-is-gray {
+  color: #9aa0a8;
+}
 .sc-is-focus {
   outline: 3px solid #f08c00;
   outline-offset: 2px;

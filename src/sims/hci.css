@@ -1,0 +1,134 @@
+/* Parts of the simulators for Human–Computer Interaction */
+.sim-stage text.hc-soft {
+  fill: var(--soft);
+}
+.sim-stage text.hc-white {
+  fill: #fff;
+}
+.hc-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.hc-line {
+  fill: none;
+  stroke: #e4572e;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.hc-line.dash {
+  stroke-dasharray: 6 5;
+  stroke-width: 2.4;
+}
+.hc-line.thin {
+  stroke-width: 1.6;
+}
+.hc-dot {
+  stroke: #15171b;
+  stroke-width: 1.6;
+}
+.dark .hc-dot {
+  stroke: var(--ink);
+}
+.hc-mark {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.hc-arc {
+  fill: none;
+  stroke-width: 26;
+  stroke-linecap: round;
+  opacity: 0.22;
+}
+.hc-arc.do {
+  stroke: #3f7de8;
+}
+.hc-arc.see {
+  stroke: #23a56f;
+}
+.hc-body {
+  fill: #2a3040;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.dark .hc-body {
+  stroke: #6a7180;
+}
+.hc-lost {
+  fill: #c0392b;
+}
+.hc-glide {
+  transition: transform 0.36s ease;
+}
+.hc-panel {
+  fill: #1b2030;
+}
+.sim-stage text.hc-board {
+  fill: #ffe9a8;
+  font-size: 15px;
+}
+.sim-stage text.hc-board.head {
+  fill: #9aa4b8;
+}
+.hc-saccade {
+  fill: none;
+  stroke: #ffa593;
+  stroke-width: 1.6;
+}
+.hc-ring {
+  fill: none;
+  stroke: #9fc3ff;
+  stroke-width: 2.5;
+}
+.hc-field {
+  fill: #f3f1ea;
+}
+.sim-stage rect.hc-field ~ text {
+  fill: #15171b;
+}
+.hc-lines path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hc-lines path.faint {
+  opacity: 0.15;
+}
+.hc-plate {
+  fill: #fff6df;
+  stroke: var(--soft);
+  stroke-width: 1.5;
+}
+.hc-note {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.hc-note.on {
+  stroke: #15171b;
+}
+.hc-note.beat {
+  stroke: #e4572e;
+  stroke-width: 3;
+}
+.hc-tile {
+  stroke: #15171b;
+  stroke-width: 1;
+}
+.hc-tile.blink {
+  animation: hc-blink 0.7s steps(2, jump-none) infinite;
+}
+@keyframes hc-blink {
+  to {
+    fill: #fff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-tile.blink,
+  .hc-glide {
+    animation: none;
+    transition: none;
+  }
+}

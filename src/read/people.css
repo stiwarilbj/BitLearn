@@ -1,0 +1,174 @@
+.rd-glimpse ellipse {
+  fill: #9fc3ff;
+  fill-opacity: 0.16;
+}
+.rd-glimpse text {
+  fill: var(--ink);
+}
+.rd-glimpse path {
+  stroke: #e4572e;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rd-react circle {
+  stroke: #15171b;
+  stroke-width: 3;
+}
+.rd-react .way {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-svg.rd-react .tiny {
+  font-size: 14px;
+}
+.rd-slices .slice {
+  stroke: #15171b;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.rd-slices .hole {
+  fill: #a86f00;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.rd-slices .arrow {
+  fill: none;
+  stroke: #2f80ed;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-slices .arrow.bad {
+  stroke: #d2452e;
+}
+.rd-hills .one,
+.rd-hills .two {
+  fill: none;
+  stroke-width: 4;
+}
+.rd-hills .one {
+  stroke: #3f7de8;
+}
+.rd-hills .two {
+  stroke: #d2452e;
+}
+.rd-hills .wrong {
+  stroke: none;
+  fill: #3f7de8;
+  fill-opacity: 0.38;
+}
+.rd-hills .two.wrong {
+  fill: #d2452e;
+}
+.rd-hills .base,
+.rd-hills .cut {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.rd-hills .cut {
+  stroke-dasharray: 7 6;
+}
+.rd-beats {
+  display: grid;
+  gap: 0.75em;
+  width: min(100%, 680px);
+  margin: auto;
+}
+.rd-beats > div {
+  display: grid;
+  gap: 0.2em;
+}
+.rd-beats p {
+  grid-row: 2;
+  display: flex;
+  gap: 2px;
+  margin: 0;
+}
+.rd-beats p span {
+  display: grid;
+  place-content: center;
+  height: 2.1em;
+  overflow: hidden;
+  border: 2px solid #15171b;
+  border-radius: 0.35em;
+  color: #15171b;
+  font-weight: 780;
+  font-size: 0.9em;
+}
+.rd-beats em {
+  grid-row: 1;
+  grid-column: 2;
+  font-style: normal;
+  font-weight: 780;
+}
+.rd-beats p {
+  grid-column: 1 / 3;
+}
+.rd-beats strong {
+  grid-row: 1;
+}
+.rd-beats ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+  margin: 0.2em 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--soft);
+  font-size: 0.86em;
+}
+.rd-beats i {
+  display: inline-grid;
+  place-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.15em;
+  border: 2px solid #15171b;
+  border-radius: 0.35em;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 780;
+}
+.rd-strokes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8em;
+}
+.rd-strokes figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+  width: 7.2em;
+  margin: 0;
+  text-align: center;
+}
+.rd-strokes svg {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 0.8em;
+  background: #fffdf6;
+}
+.rd-strokes polyline {
+  fill: none;
+  stroke: #3f7de8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rd-strokes .dot {
+  fill: #15171b;
+}
+.rd-strokes .start {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.rd-strokes figcaption {
+  font-size: 0.86em;
+  line-height: 1.2;
+}

@@ -7,6 +7,7 @@ import type { SceneName } from './repairs.ts'
 import type { Method, Trick } from './study.ts'
 import type { Machine } from './machines.ts'
 import type { Join, Look, Mishap } from './shells.ts'
+import type { Loud, Odd, Repair, Rest } from './senses.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -252,6 +253,14 @@ export type Sims = {
   tasks: { on?: number }
   schedule: { line: string; lines: string[] }
   dry: { how?: Mishap }
+  gulfs: { fixed?: Repair[] }
+  fovea: { town?: string; size?: number }
+  popout: { kind?: Odd }
+  illusion: { kind?: 'lines' | 'grays' | 'dots' }
+  weber: { base?: number }
+  launch: { delay?: number; gap?: number }
+  tones: { tunes?: number[][] }
+  wall: { urgent?: Loud; rest?: Rest; sign?: boolean }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1172,6 +1181,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Make a cleaning script safe before it meets a bad day.',
     course: 'Terminal Commands',
     numbers: 'harm works space lost echo',
+  },
+  gulfs: {
+    name: 'Two gaps',
+    about: 'Find out where people get stuck between a wish and a result.',
+    course: 'Human–Computer Interaction',
+    numbers: 'made fixes',
+  },
+  fovea: {
+    name: 'A small sharp spot',
+    about: 'Read a departure board the way an eye does, one jump at a time.',
+    course: 'Human–Computer Interaction',
+    numbers: 'found looks size',
+  },
+  popout: {
+    name: 'Find the odd one',
+    about: 'Time your own eyes while they look for one shape among many.',
+    course: 'Human–Computer Interaction',
+    numbers: 'one two',
+  },
+  illusion: {
+    name: 'Fool your own eye',
+    about: 'Make two things look the same, and then measure them.',
+    course: 'Human–Computer Interaction',
+    numbers: 'measured off',
+  },
+  weber: {
+    name: 'Now I see it',
+    about: 'Find out how many extra dots it takes before you notice.',
+    course: 'Human–Computer Interaction',
+    numbers: 'marks base more',
+  },
+  launch: {
+    name: 'Did one ball push the other?',
+    about: 'Put a tiny pause between two movements and watch cause turn into coincidence.',
+    course: 'Human–Computer Interaction',
+    numbers: 'delays delay',
+  },
+  tones: {
+    name: 'Three little signals',
+    about: 'Compose three sounds that nobody mixes up.',
+    course: 'Human–Computer Interaction',
+    numbers: 'alike played',
+  },
+  wall: {
+    name: 'A wall of ambulances',
+    about: 'Make the one that needs help stand out, without a screen that screams.',
+    course: 'Human–Computer Interaction',
+    numbers: 'secs worst restless',
   },
 }
 export type Sim<K extends SimName = SimName> = {

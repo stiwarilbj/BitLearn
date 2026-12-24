@@ -544,6 +544,19 @@ export const moves = {
   '1208 The pages that nobody finds': "grep ' 404 ' > cut -d' ' -f3 > sort > uniq -c",
   '1208 Find the cause, and repair it':
     'Command=cp backup/shop.conf shop.conf > Run > Command=sudo systemctl restart shop > Run > Command=curl localhost:8080/checkout > Run',
+  '1209 A hundred people and one projector':
+    'The word “Start” > A light that goes on > “Warming up, 20 seconds”',
+  '1210 Read a board through a keyhole': '@0.46,0.61',
+  '1211 Time your own eyes':
+    'Show > The odd one > Show > The odd one > Show > The odd one > The only red square > Show > The odd one > Show > The odd one > Show > The odd one',
+  '1212 Three traps for your eye': 'Measure > Two grays > Measure > Two dots > Measure',
+  '1213 How many more until you see it?':
+    'Extra dots on the right=4 > Now I can see it > 40 dots > Extra dots on the right=12 > Now I can see it > 160 dots > Extra dots on the right=44 > Now I can see it',
+  '1214 Push, or coincidence?':
+    'Play > wait 1400 > Looks like a push > Pause between them=100 > Play > wait 1500 > Looks like a push > Pause between them=300 > Play > wait 1700 > Looks like two events',
+  '1215 Three sounds nobody mixes up':
+    'Play > Saved > Note 1, height 5 > Note 2, height 3 > Note 3, height 1 > Alarm > Note 1, height 6 > Note 2, height 6 > Note 3, height 5 > Note 4, height 6 > Play',
+  '1216 Build the wall': 'Red > Gray > A symbol for each state',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

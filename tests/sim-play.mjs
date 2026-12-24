@@ -8,6 +8,12 @@ export async function exerciseSim(p, id, title, a) {
   const steps = moves[id + ' ' + title] ?? interviews[title]
   assert(steps || !a.reach, 'has no recorded solution')
   for (const step of (steps ?? '').split(' > ').filter(Boolean)) {
+    // Some models measure the reader or play a short film, and need a moment.
+    const pause = step.match(/^wait (\d+)$/)
+    if (pause) {
+      await p.waitForTimeout(+pause[1])
+      continue
+    }
     const missing = await p.locator('.sim').evaluate((box, step) => {
       const plain = (s) => (s ?? '').replace(/\s+/g, ' ').trim()
       const names = (e) => [e.getAttribute('aria-label'), e.textContent].map(plain)

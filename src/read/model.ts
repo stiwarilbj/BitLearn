@@ -42,8 +42,27 @@ export type Art =
   | { art: 'folders'; rows: Leaf[] }
   | { art: 'belt'; stops: { command: string; rows: string[] }[]; hot: number[] }
   | { art: 'anatomy'; parts: string[][] }
+  | { art: 'glimpse'; letters: string }
+  | { art: 'react'; parts: string[][] }
+  | { art: 'slices'; names: string[]; stop: number }
+  | {
+      art: 'hills'
+      hills: { name: string; at: number; wide: number }[]
+      cut?: number
+      low: string
+      high: string
+    }
+  | { art: 'beats'; rows: string[][] }
+  | { art: 'strokes'; items: string[][]; dots: number }
   | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
-  | { art: 'mock'; frame: 'phone' | 'page' | 'card'; name: string; rows: string[][]; blur: boolean }
+  | {
+      art: 'mock'
+      frame: 'phone' | 'page' | 'card'
+      name: string
+      rows: string[][]
+      blur: boolean
+      dark?: boolean
+    }
 // One line of a folder tree. `last` holds, for each level, whether nothing follows there.
 export type Leaf = {
   name: string
@@ -368,14 +387,15 @@ export const wire = (s: string, arrows: string, hot: number[] = [], zones = ''):
 })
 // A drawn screen, with one part on each line: mock('phone Tickets', 'h Where to?\nfield From | Home\nmain Buy').
 // The kinds are in Screen.tsx. "main.small Buy" adds a look to a part, "*" marks the chosen one of several,
-// ":trash:" is a symbol, "phone.blur" shows what's left when you squint, and "#1" at the end puts a number on it. "box" and "end" draw a frame around parts.
+// ":trash:" is a symbol, "card.dark" is a dark screen, "phone.blur" shows what's left when you squint, and "#1" at the end puts a number on it. "box" and "end" draw a frame around parts.
 export function mock(frame: string, rows: string): Art {
-  const [, kind, blur, name] = frame.match(/^(phone|page|card)(\.blur)? ?(.*)$/)!
+  const [, kind, way, name] = frame.match(/^(phone|page|card)(\.blur|\.dark)? ?(.*)$/)!
   return {
     art: 'mock',
     frame: kind as 'phone' | 'page' | 'card',
     name: curly(name),
-    blur: !!blur,
+    blur: way === '.blur',
+    ...(way === '.dark' && { dark: true }),
     rows: rows
       .trim()
       .split('\n')
@@ -439,6 +459,38 @@ export const anatomy = (s: string): Art => ({
     const i = p.lastIndexOf(':')
     return [p.slice(0, i), curly(p.slice(i + 1))]
   }),
+})
+// Letters that grow with their distance from the center, so that all of them can be read at once
+export const glimpse = (letters: string): Art => ({ art: 'glimpse', letters })
+// The parts of a reaction: react('See:100:the eye|Decide:70:the mind'). Times are in milliseconds.
+export const react = (s: string): Art => ({
+  art: 'react',
+  parts: list(curly(s)).map((p) => p.split(':')),
+})
+// Layers of defense with holes. An arrow goes through all of them, or ends at the layer `stop`.
+export const slices = (s: string, stop = -1): Art => ({ art: 'slices', names: list(s), stop })
+// Two bell curves on a scale from 0 to 10: hills('Noise:4:1|Signal:7:1', 'quiet|loud', 5.5).
+export const hills = (s: string, ends: string, cut?: number): Art => ({
+  art: 'hills',
+  hills: list(s).map((h) => {
+    const [name, at, wide] = h.split(':')
+    return { name, at: +at, wide: +wide }
+  }),
+  cut,
+  low: list(ends)[0],
+  high: list(ends)[1],
+})
+// Tasks as keystrokes: beats('With the mouse:H P B|With a shortcut:M K K'). The letters are K for a key,
+// B for a click, P for pointing, H for changing hands and M for thinking.
+export const beats = (s: string): Art => ({
+  art: 'beats',
+  rows: list(curly(s)).map((r) => r.split(':')),
+})
+// Gestures: strokes('circle:A circle|check:A check, turned:20', 16) with 16 points along each line
+export const strokes = (s: string, dots = 0): Art => ({
+  art: 'strokes',
+  items: list(s).map((r) => r.split(':')),
+  dots,
 })
 // Who may read, write and run something: keys('rwxr-x---', 'Ann|The team|Everyone else').
 export const keys = (s: string, who = 'Owner|Group|Everyone else', folder = false): Art => ({

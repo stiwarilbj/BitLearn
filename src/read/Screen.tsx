@@ -228,7 +228,7 @@ export function Screen({ a }: { a: Extract<Art, { art: 'mock' }> }) {
     .map(([, ...cells]) => cells.join(', ').replace(/[*!]|:([a-z]+):| ?#\d/g, '$1'))
   return (
     <div
-      className={'sc sc-on-' + a.frame + (a.blur ? ' sc-blur' : '')}
+      className={'sc sc-on-' + a.frame + (a.blur ? ' sc-blur' : '') + (a.dark ? ' sc-dark' : '')}
       role="img"
       aria-label={[a.name, ...said].join('. ')}
     >
