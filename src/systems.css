@@ -34,22 +34,7 @@
 .row:nth-child(even) .sys-art .sys-icon {
   transform: rotate(6deg);
 }
-.dsquestion > p {
-  text-align: center;
-  max-width: 34em;
-  margin-inline: auto;
-}
-.dsquestion > .choices {
-  width: 100%;
-  font-size: 0.84em;
-}
-.dsquestion > .choices button {
-  min-height: 3.7em;
-  padding: 0.58em 0.7em;
-}
-.dsquestion h1 {
-  font-size: 1.68em;
-}
+
 .trace,
 .systemwork {
   margin: 1.2em auto 0.9em;
@@ -227,49 +212,7 @@
   border-color: var(--accent);
   color: var(--accent);
 }
-.systemwork .choices.multi {
-  width: 100%;
-  margin: 1.2em auto;
-  font-size: 1.2em;
-}
-.ordering {
-  display: flex;
-  gap: 0.5em;
-  align-items: stretch;
-  font-size: 0.91em;
-  margin: 1em 0;
-}
-.ordering div {
-  flex: 1;
-  display: flex;
-  justify-content: flex-start;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.36em;
-  font-weight: 620;
-  line-height: 1.17;
-  padding: 0.6em 0.32em;
-  border: 2px dashed var(--line);
-  border-radius: 1em;
-  min-height: 5.35em;
-}
-.ordering b {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  height: 1.5em;
-  width: 1.5em;
-  background: var(--shade);
-  font-size: 0.88em;
-}
-.ordering .filled {
-  background: var(--good);
-  border: 2px solid var(--green);
-}
-.filled b {
-  color: white;
-  background: #08784c;
-}
+
 .systemwork .slider input {
   min-height: 30px;
 }
@@ -311,20 +254,7 @@
   .hops .sys-icon {
     width: 2.4em;
   }
-  .dsquestion > .choices {
-    flex-direction: column;
-    gap: 0.55em;
-  }
-  .dsquestion > .choices button {
-    min-height: 2.9em;
-  }
-  .dsquestion {
-    padding-bottom: 125px;
-  }
-  .ordering {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
+
   .ready button {
     gap: 0.7em;
     font-size: 0.8em;

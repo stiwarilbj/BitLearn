@@ -30,7 +30,7 @@ export const taught = withHands(
   Object.fromEntries(
     cards.map(([title, brief, how, points, , trade, defense, intro], i) => {
       const unit = unitOf(i),
-        stem = title.replace('Challenge · ', '')
+        stem = title.replace('Put it together · ', '')
       const pairs = points.split('|').map((v) => v.split('='))
       const [gain, cost] = trade.split('|'),
         [question, ...answer] = defense.split('? ')
@@ -49,7 +49,7 @@ export const taught = withHands(
                 : walk(points)
       const engine = engines[unit],
         trace = run(i, '')
-      const [first, ...rest] = how.split(/(?<=\.) /)
+      const [first] = how.split(/(?<=\.) /)
       return [
         i + 945,
         lesson(
@@ -78,8 +78,6 @@ export const taught = withHands(
               versus('Benefit:' + gain, 'Tradeoff:' + cost),
             ),
           ],
-          [brief, engine.about],
-          [rest.join(' '), answer.join('? ')],
         ),
       ]
     }),

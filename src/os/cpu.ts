@@ -17,8 +17,6 @@ export const cpu = [
   p(
     'Three Clocks for One Job',
     'A job arrives at time 2, first runs at 5 and finishes at 10. What is its response time?',
-    '3|5|8',
-    'Subtract arrival from first dispatch.',
     'Response measures the initial delay. Turnaround runs until completion. Waiting time adds up all ready intervals, excluding execution and blocking.',
     gauges(
       'First dispatch',
@@ -34,8 +32,6 @@ export const cpu = [
   p(
     'The Convoy Effect',
     'Jobs of length 6, 1 and 1 queue together in that order. Under FIFO, how long does the last job wait?',
-    '7 ticks|6 ticks|8 ticks',
-    'Only earlier jobs contribute.',
     'First come, first served is simple. A long job at the front can delay many short jobs, creating a convoy.',
     swap('ABC|BCA|BAC', 1, (x) =>
       dispatch(
@@ -50,8 +46,6 @@ export const cpu = [
   p(
     'Shortest Job First',
     'With known bursts and simultaneous arrivals, which nonpreemptive order minimizes mean waiting?',
-    'Shortest first|Longest first|Newest PID first',
-    'Imagine exchanging two neighboring jobs.',
     'Putting the shorter burst first reduces the next job’s wait and leaves all later start times unchanged. Real systems usually estimate future bursts.',
     order('A · 5|B · 2|C · 7|D · 3', '1302', bars('A|B|C|D', [5, 2, 7, 3], 'All arrive at time 0')),
     'Arrange these four jobs for minimum average turnaround.',
@@ -60,8 +54,6 @@ export const cpu = [
   p(
     'Preempt on Arrival',
     'A has three ticks left when B arrives needing two. Which runs under shortest remaining time?',
-    'B|A|Neither',
-    'Compare remaining service, ignoring switching cost.',
     'Preemption lets the scheduler react to new short jobs. Repeated arrivals can make a long job wait indefinitely.',
     tune('Arrival of B', 6, 3, (x) =>
       dispatch(
@@ -78,8 +70,6 @@ export const cpu = [
   p(
     'Take Turns with Round Robin',
     'Three CPU-bound tasks rotate with a two-tick quantum. When does C first run if A goes first, then B?',
-    'Time 4|Time 2|Time 6',
-    'Each earlier task uses its entire turn.',
     'Round robin moves an unfinished task to the back after its quantum. Smaller quanta improve the first response at the expense of more frequent switches.',
     tune(
       'Quantum',
@@ -103,8 +93,6 @@ export const cpu = [
   p(
     'Feedback Queues',
     'A new job repeatedly uses its whole CPU allowance. How can a feedback scheduler protect short interactive work?',
-    'Move it to a lower queue|Give it all future turns|Assume it finished',
-    'Use observed behavior to infer burst length.',
     'A multilevel feedback queue can start new work high, demote tasks that exhaust their allotment and boost waiting jobs periodically.',
     tune('CPU ticks used', 8, 4, (x) =>
       ribbon('Priority', 'High|Middle|Low', 'Two ticks per level · cumulative use', [
@@ -117,8 +105,6 @@ export const cpu = [
   p(
     'Weighted Shares',
     'Two always-ready jobs have weights 1 and 3. What is B’s ideal long-run CPU share?',
-    '75%|33%|100%',
-    'Divide B’s weight by the sum.',
     'Proportional scheduling aims to share processor time according to weights. A randomized lottery can vary over short intervals.',
     tune('B tickets', 10, 6, (x) =>
       budget('A|B', [2, x], 2 + x, 'B share · ' + fmt((x * 100) / (2 + x)) + '%'),
@@ -127,10 +113,8 @@ export const cpu = [
     'Six of eight tickets go to B. This predicts an average over many draws, without guaranteeing a particular deadline.',
   ),
   p(
-    'Challenge · Pick a Schedule',
+    'Put it together · Pick a Schedule',
     'An editor cares about its first response, while a nightly batch cares about completion. Which metric captures the editor’s delay?',
-    'Arrival to first run|CPU utilization|Last finish time',
-    'Focus on the first dispatch.',
     'A scheduling policy must match a workload goal. A good average can hide unacceptable individual latencies.',
     swap('FIFO|One-tick turns|Two-tick turns', 2, (x) =>
       dispatch(
@@ -145,8 +129,6 @@ export const cpu = [
   p(
     'Parallel or Interleaved?',
     'Two tasks each need four CPU ticks. What is the best possible elapsed time on two independent cores?',
-    '4 ticks|2 ticks|8 ticks',
-    'Neither task can use two cores at once.',
     'Concurrency allows overlapping lifetimes. Parallel execution makes simultaneous progress using separate execution resources.',
     swap('One core|Two cores|Delayed start', 1, (x) =>
       tracks(
@@ -165,8 +147,6 @@ export const cpu = [
   p(
     'The Serial Fraction',
     'One quarter of a program is serial. What speedup limit remains even with unlimited cores?',
-    '4×|8×|Unlimited',
-    'Let the parallel part shrink to zero.',
     'Amdahl’s law keeps the serial fraction fixed for a given workload. Synchronization and data movement can reduce the achievable speedup further.',
     tune('Extra cores', 7, 3, (x) =>
       budget('Serial|Parallel', [4, 12 / (1 + x)], 16, 'Elapsed · ' + fmt(4 + 12 / (x + 1)) + ' ticks'),
@@ -177,8 +157,6 @@ export const cpu = [
   p(
     'Affinity and Warm Caches',
     'Why might the scheduler prefer a thread’s previous core?',
-    'Cached data may still be nearby|Its PID requires it|Migration erases memory',
-    'Consider what remains after descheduling.',
     'Affinity can reduce cache refills. Pinning every thread to one core can also strand runnable work while other cores sit idle.',
     compare(
       'Stay|Move nearby|Move far',
@@ -197,8 +175,6 @@ export const cpu = [
   p(
     'Balancing Queues',
     'Core 0 has eight equal jobs while core 1 has none. What can an idle worker do under work stealing?',
-    'Pull tasks from another queue|Double its clock rate|Copy running tasks',
-    'Look for queued work.',
     'Per-core queues reduce contention on a shared queue. Stealing redistributes waiting tasks but can cost communication and locality.',
     gauges(
       'Jobs moved',
@@ -214,8 +190,6 @@ export const cpu = [
   p(
     'Memory Is Not Equidistant',
     'On a NUMA system, what makes remote memory potentially slower?',
-    'An interconnect crossing|A different byte size|A second file lookup',
-    'Trace the path to the memory controller.',
     'Nonuniform memory access gives different latency depending on placement. First-touch allocation may put pages near the thread that initializes them.',
     gauges(
       'Remote reads',
@@ -231,8 +205,6 @@ export const cpu = [
   p(
     'Earliest Deadline First',
     'Ready jobs have absolute deadlines at 9, 4 and 6. Which runs next under EDF?',
-    'Deadline 4|Deadline 9|Deadline 6',
-    'Compare absolute deadlines.',
     'EDF prioritizes the most imminent deadline. Feasibility still depends on execution demand, release times and interference.',
     order(
       'A · due 9|B · due 6|C · due 4',
@@ -245,8 +217,6 @@ export const cpu = [
   p(
     'Admission Control',
     'A periodic job uses two ticks every five ticks. What fraction of one core does it demand?',
-    '40%|25%|250%',
-    'Compare runtime to period.',
     'For independent preemptible periodic tasks with deadlines equal to periods on one ideal core, EDF can meet all deadlines up to total utilization one.',
     tune('New runtime per 10', 8, 4, (x) =>
       budget('Existing|New', [6, x], 10, 'Demand · ' + (6 + x) * 10 + '%'),
@@ -255,10 +225,8 @@ export const cpu = [
     'The four remaining ticks per ten fit exactly in the ideal bound. Real deployments need margin for overhead.',
   ),
   p(
-    'Challenge · Meet Two Deadlines',
+    'Put it together · Meet Two Deadlines',
     'Two jobs each need three ticks and are due by time four. Can one core run both on time?',
-    'No, demand exceeds capacity|Yes, with a shorter quantum|Yes, with identical priority',
-    'Count available core-ticks.',
     'An ordering policy cannot create capacity. Even perfect preemption leaves six ticks of demand in a four-tick interval.',
     swap('Serialize|Migrate late|Split now', 2, (x) =>
       tracks(

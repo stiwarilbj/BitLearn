@@ -18,8 +18,6 @@ export const kernel = [
   p(
     'Who Runs the Machine?',
     'Music keeps playing while a browser redraws a page on one CPU. How can both make progress?',
-    'The kernel alternates their turns|Each gets a whole physical CPU|The browser controls the speaker clock',
-    'Look at successive time slots.',
     'The OS kernel manages shared hardware. On one core it can suspend one task and resume another so quickly that they appear to run together.',
     swap('Browser only|Take turns|Audio first', 1, (x) =>
       dispatch(
@@ -34,8 +32,6 @@ export const kernel = [
   p(
     'Crossing the Boundary',
     'A text editor needs bytes from a file. What gives it controlled access to the filesystem?',
-    'A system call|A private variable|A longer time slice',
-    'Look for an entry point into the kernel.',
     'User mode restricts privileged instructions. A system call transfers control to a designated kernel entry point while the kernel checks the request.',
     path(
       'Step',
@@ -49,8 +45,6 @@ export const kernel = [
   p(
     'A Trap or an Interrupt?',
     'A timer fires while a program is multiplying. Which kind of event is it?',
-    'Asynchronous interrupt|Explicit system call|Synchronous divide fault',
-    'Would repeating the instruction guarantee this event?',
     'A device interrupt arrives independently of the instruction stream. A synchronous exception is tied to the current instruction.',
     pick(
       'Timer fires|Invalid instruction|Network arrival|System call',
@@ -63,8 +57,6 @@ export const kernel = [
   p(
     'Saving the Next Instruction',
     'After an interrupt, which saved value tells the CPU where execution should resume?',
-    'Program counter|File length|Queue depth',
-    'Think of a bookmark in machine code.',
     'Hardware and kernel entry code preserve enough execution state for a later return. Exact saved addresses depend on the architecture and exception type.',
     tune('Return address', 8, 5, (x) =>
       line('Code', '0 1 2 3 4 5 6 7 8', 'Resume at instruction ' + x, x),
@@ -75,8 +67,6 @@ export const kernel = [
   p(
     'Mechanism and Policy',
     'A timer can interrupt after a fixed interval. Who decides which ready process goes next?',
-    'The scheduling policy|The timer oscillator|The page size',
-    'Separate the available operation from the decision.',
     'The timer provides a mechanism to regain control. The scheduler can use that opportunity to implement different priorities or shares.',
     swap('FIFO|Shortest first|Priority', 2, (x) =>
       line('Next', ['A B C', 'B C A', 'C A B'][x], 'A arrived first · B shortest · C most urgent'),
@@ -87,8 +77,6 @@ export const kernel = [
   p(
     'From Power to a Shell',
     'What component typically prepares hardware and starts the boot path before the OS kernel runs?',
-    'Firmware|A user shell|A window manager',
-    'Start before ordinary processes exist.',
     'Firmware selects a boot target. A loader can place the kernel in memory and supply boot parameters. The kernel then establishes its core services.',
     order(
       'Start init|Load kernel|Launch login service|Select boot device|Initialize kernel',
@@ -105,8 +93,6 @@ export const kernel = [
   p(
     'Batch the Boundary Crossings',
     'Sending eight bytes with eight one-byte calls has what extra cost compared with a single successful write?',
-    'Seven more entries|Seven more files|Eight more processes',
-    'Count requests, not bytes.',
     'Each entry and return has a fixed cost. Combining small requests amortizes it, although waiting to fill a buffer can delay the first byte.',
     gauges(
       'Bytes per call',
@@ -121,10 +107,8 @@ export const kernel = [
     'Four bytes per call gives three entries costing six units. A final partial batch also needs a call.',
   ),
   p(
-    'Challenge · Trace a Read',
+    'Put it together · Trace a Read',
     'An app requests a file block that is absent from memory. Can another program use the core during the disk wait?',
-    'Yes, if it is runnable|Only after the read returns|Only by sharing that file',
-    'The device can work independently.',
     'A blocking read can put the calling thread to sleep while another uses the CPU. Completion eventually makes the reader eligible to run.',
     order(
       'Wake reader|Run another task|Return bytes|Enter kernel|Submit disk read',
@@ -141,8 +125,6 @@ export const kernel = [
   p(
     'A Program Comes Alive',
     'Two users open the same executable. What typically identifies each running instance?',
-    'A process ID|A different executable file|A separate operating system',
-    'Distinguish stored code from active state.',
     'A process combines an address space with execution and resource state. Many processes can map the same read-only code while keeping private data.',
     pick(
       'Private heap|Read-only code page|Saved registers|Shared library text',
@@ -159,8 +141,6 @@ export const kernel = [
   p(
     'Ready, Running, Blocked',
     'A task waits for a keypress. Why should a scheduler skip it?',
-    'It cannot progress yet|It has terminated|It already owns another core',
-    'Check whether the awaited event happened.',
     'Ready tasks could run if given the CPU. Blocked tasks first need a condition to change. Dispatch moves one ready task to running.',
     path(
       'Event',
@@ -174,8 +154,6 @@ export const kernel = [
   p(
     'The Process Record',
     'When a task leaves the CPU, where can the OS retain its scheduling state?',
-    'Kernel task record|Its output file|The timer frequency',
-    'The scheduler needs a persistent reference.',
     'A process control block or related thread record stores identifiers, state and references to resources. Register snapshots can live on a kernel stack.',
     pick(
       'Runnable state|CPU temperature|Saved stack pointer|Scheduling priority',
@@ -188,8 +166,6 @@ export const kernel = [
   p(
     'Clone with Fork',
     'After one successful Unix fork, how many processes continue from the call?',
-    'Two|One|Three',
-    'Count both return paths.',
     'The child receives zero as the return value. The parent receives the child PID. Both initially see equivalent private contents, often through copy-on-write mappings.',
     gauges(
       'Fork rounds',
@@ -205,8 +181,6 @@ export const kernel = [
   p(
     'Replace with Exec',
     'What happens to the calling process ID after a successful exec on Unix?',
-    'It stays the same|It doubles|It becomes the parent ID',
-    'What does exec replace?',
     'Exec loads a new program image into the current process. The old instructions no longer resume after a successful call.',
     swap('Fork|Exec|Exit', 1, (x) =>
       ribbon(
@@ -221,8 +195,6 @@ export const kernel = [
   p(
     'Reap a Child',
     'A Unix child has exited but its parent has yet to collect status. What is this state called under ordinary wait semantics?',
-    'Zombie|Ready|Spinning',
-    'Only a small record remains.',
     'A zombie consumes a process-table entry without executing. Keeping termination information lets a parent retrieve status through wait.',
     tune('Children reaped', 6, 4, (x) =>
       line(
@@ -239,8 +211,6 @@ export const kernel = [
   p(
     'Switching Has a Cost',
     'A system spends one millisecond switching after four milliseconds of useful work. What fraction is overhead?',
-    '20%|25%|4%',
-    'Include both parts in elapsed time.',
     'A switch saves and restores state. Cache disruption can add indirect costs even after the next task starts.',
     tune(
       'Useful milliseconds',
@@ -253,10 +223,8 @@ export const kernel = [
     'Nine useful milliseconds plus one switching millisecond gives one tenth overhead. Longer slices can hurt responsiveness.',
   ),
   p(
-    'Challenge · Launch a Command',
+    'Put it together · Launch a Command',
     'A shell wants to run a command and then accept more input. Why create a child before exec?',
-    'Preserve the shell’s program image|Give the command every privilege|Disable waiting',
-    'Consider which program a successful exec replaces.',
     'The shell can fork, let the child exec and wait for its foreground command. The parent and child can run in either order after fork.',
     order(
       'Child exits|Parent reaps|Child execs|Shell forks|Child runs command',

@@ -6,7 +6,6 @@ import {
   compare,
   dial,
   flip,
-  guess,
   labels,
   lesson,
   lines,
@@ -86,14 +85,6 @@ Which one is right? The examples can’t say. More examples in that gap would he
         ruler('2:Oaks|4.2:Last oak|7:First willow|8.6:Willows', 'cm'),
       ),
     ],
-    [
-      'Every point is one example with two measurements, a width and a height. Look for the measurement that lets you tell the shapes apart without ever being wrong.',
-      'The model now needs a number, a place to draw its line. Slide it until nothing sits on the wrong side.',
-    ],
-    [
-      'A useful feature is one whose values differ between the groups you want to tell apart.',
-      'Learning from examples means adjusting a rule until it agrees with them.',
-    ],
   ),
   lesson(
     [
@@ -146,15 +137,6 @@ So don’t look for the label in the data. Look for it in the question.`,
         ),
       ),
     ],
-    [
-      '',
-      'The job has changed, so the roles change with it. Ask what you’d know before you make the guess, and what you’re trying to find out.',
-    ],
-    [
-      'Features are what you know beforehand, and the label is what you want to predict.',
-      'A column is not a label by nature. It becomes one because of the question you ask.',
-    ],
-    'Known before the sale, and larger homes cost more.|Also known, and also useful.|This is the answer you’re after.|It’s in the data, and it has nothing to do with the home.',
   ),
   lesson(
     [
@@ -217,14 +199,6 @@ Then you’ve learned something the rule didn’t know. The odd cases are often 
         branch('Does the row fit?{yes~Keep the rule;no~Typo?{yes~Fix the row;no~Learn from it}}'),
       ),
     ],
-    [
-      '',
-      'One rule, three measurements. Work out what the rule says for each distance and see which measurements disagree with it.',
-    ],
-    [
-      'A pattern has to explain every example, not only the first one you check.',
-      'A single observation that disagrees is enough to show that an exact rule is wrong.',
-    ],
   ),
   lesson(
     [
@@ -278,14 +252,6 @@ The model can’t know. It has never seen such a thing, so it goes on drawing it
         ),
       ),
     ],
-    [
-      '',
-      'Adjust the slope until the line passes through what was measured. Then read off what it says about the point that hasn’t happened yet.',
-    ],
-    [
-      'To predict, a model takes the relationship it learned and applies it to a new input.',
-      'Once the slope is learned, the same line gives an answer for any input you like.',
-    ],
   ),
   lesson(
     [
@@ -331,15 +297,6 @@ The second one is easier to learn and often all you need. If the only decision i
       ),
     ],
     [],
-    [
-      '',
-      'Ask of each target whether halfway between two answers would mean anything. If it wouldn’t, you’re looking at a category.',
-    ],
-    [
-      'The kind of answer decides: an amount means regression, a name from a list means classification.',
-      'A target with a fixed set of possible values is a class, even if there are only two of them.',
-    ],
-    'Halfway between 10 and 20 minutes makes sense.|Temperatures lie on a scale.|Two names, yes or no.|One name from a list of birds.|Halfway between a 3 and an 8 isn’t a digit.',
   ),
   lesson(
     [
@@ -386,14 +343,6 @@ It can get worse. If the people who made the labels had a habit, such as marking
 You can do the same with pictures by hiding a patch, or with sound by hiding a second. This is how today’s large language models get trillions of practice cards that nobody ever had to write.`,
         chips('The|cat|sat|on|the|?'),
       ),
-    ],
-    [
-      'To learn, a program has to be able to check its guesses. See which collection contains something to check against.',
-      'A target can be a word, a number or a whole text. The only thing that matters is whether it’s there.',
-    ],
-    [
-      'A model can only be corrected if each example comes with the answer.',
-      'Any known outcome can supervise a model, whether it is a name, a number or a sentence.',
     ],
   ),
   lesson(
@@ -448,15 +397,6 @@ It beats labeling the first thousand photos in the folder, which all turn out to
         stack('Group everything|Label a few of each|Train on those', 1),
       ),
     ],
-    [
-      '',
-      'Compare what each customer buys most. Two of them clearly belong together, although no column says so.',
-    ],
-    [
-      'Without labels you can find who resembles whom, but not facts that nobody recorded.',
-      'The data suggests the group. Naming it, and deciding whether it matters, is up to you.',
-    ],
-    'The purchases themselves show it.|It takes nothing but the baskets.|Nobody wrote down who is a student.|That hasn’t happened yet, and no example shows it.',
   ),
   lesson(
     [
@@ -500,14 +440,6 @@ If a project fails, it’s rarely because someone chose the wrong method. Usuall
           'Ask a clear question|Gather and split the data|Fit a model|Check it honestly|Use it and keep watching',
         ),
       ),
-    ],
-    [
-      'Go through the questions of this unit. Are the answers known for past trips? And is the thing you want an amount, or a name?',
-      'Put yourself at the front door with your keys in your hand. Which of these could you write down right now?',
-    ],
-    [
-      'Known answers make it supervised, and an amount as the answer makes it regression.',
-      'A feature is only usable if you have it at the moment you need the prediction.',
     ],
   ),
 ]

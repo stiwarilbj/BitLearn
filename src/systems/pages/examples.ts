@@ -1,5 +1,5 @@
 import { js, python, sql } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { after, between, type Examples } from '../../run/lessons.ts'
 
 export const examples: Examples = {
   90: [
@@ -80,36 +80,7 @@ print("attempts:", attempts, "| pizzas baked:", len(kitchen))`,
       ),
     ),
   ],
-  93: [
-    first(
-      'Change the command so that sending it three times has the same effect as sending it once.',
-      'The network delivered the same command three times. Raising the volume by 10 adds up, but setting it to a fixed value can’t. Run the program and look at where the volume ends.',
-      python(
-        `
-volume = 20
 
-def handle(command, amount):
-    global volume
-    if command == "raise by":
-        volume = volume + amount
-    if command == "set to":
-        volume = amount
-
-command = ("raise by", 10)  # try ("set to", 30)
-
-for copy in range(3):       # it arrives three times
-    handle(command[0], command[1])
-    print("volume is now", volume)
-
-print("Safe to repeat!" if volume == 30 else "Too loud!")`,
-        'Say where the volume should end up: `set to` 30.',
-        '("raise by", 10) ~> ("set to", 30)',
-        'Safe to repeat!',
-      ),
-      'Setting the volume to 30 twice changes nothing the second time. Raising it depends on what was there before.',
-      'An operation is idempotent if repeating it changes nothing. Naming the result instead of the change often gets you there.',
-    ),
-  ],
   94: [
     between(
       'Let the database recognize the ticket',
@@ -240,34 +211,7 @@ print("After syncing:", has_seen_all(bo, ann))`,
       ),
     ),
   ],
-  103: [
-    first(
-      'Edit Bo’s clock so that the two versions really conflict.',
-      'One version came first if all of its counters are smaller or equal. If each side is ahead somewhere, nobody came first, and the two people wrote without knowing about each other.',
-      python(
-        `
-ann = {"Ann": 2, "Bo": 1}
-bo  = {"Ann": 1, "Bo": 1}  # change me
 
-def includes(a, b):
-    return all(a[name] >= b[name] for name in a)
-
-if includes(ann, bo) and includes(bo, ann):
-    print("the same version")
-elif includes(ann, bo):
-    print("Ann is newer, she knew Bo's version")
-elif includes(bo, ann):
-    print("Bo is newer")
-else:
-    print("Conflict! Neither knew about the other")`,
-        'Bo needs to be ahead of Ann in one place, for example with `Bo: 2`.',
-        'bo  = {"Ann": 1, "Bo": 1} ~> bo  = {"Ann": 1, "Bo": 2}',
-        'Conflict!',
-      ),
-      'Ann has seen more of her own work, and Bo has seen more of his own. Neither clock includes the other one.',
-      'Vector clocks can tell “later” apart from “at the same time, without knowing”. A single number can’t.',
-    ),
-  ],
   105: [
     after(
       'Wait for the copies, or don’t?',
@@ -488,39 +432,7 @@ print(spots_each, "per server:", result)`,
       ),
     ),
   ],
-  130: [
-    first(
-      'Find a read size R that always meets the last write.',
-      'Five copies exist. A write reaches W of them, and a read asks R of them. The program checks every possible pair of groups and looks for one where the reader sees only old copies.',
-      python(
-        `
-N = 5  # copies
-W = 3  # a write waits for this many
-R = 2  # a read asks this many, change me
 
-def groups(size, start=0):
-    if size == 0:
-        return [[]]
-    return [[i] + rest for i in range(start, N)
-            for rest in groups(size - 1, i + 1)]
-
-misses = 0
-for written in groups(W):
-    for asked in groups(R):
-        if not any(copy in written for copy in asked):
-            misses += 1
-
-print("unlucky pairs:", misses)
-if misses == 0:
-    print("They always meet")`,
-        'The two groups must be larger than N together, so R has to be at least 3.',
-        'R = 2  ~> R = 3  ',
-        'They always meet',
-      ),
-      'W is 3 and R is 3, which makes 6 seats for only 5 copies. At least one copy has to sit in both groups.',
-      'If R + W is larger than N, every read meets the newest write in at least one copy.',
-    ),
-  ],
   131: [
     between(
       'Pick the newest, then repair the rest',
@@ -675,28 +587,7 @@ print("on", majority, "servers, so final up to entry", committed)`,
       ),
     ),
   ],
-  145: [
-    first(
-      'Stop the money from disappearing. The transfer fails halfway, so take it all back.',
-      'Ann sends 50 to Bo, but the power goes out after the first of two steps. A transaction ties both steps together. `COMMIT` keeps what has happened so far, and `ROLLBACK` undoes it.',
-      sql(
-        `
-BEGIN;
-UPDATE accounts SET money = money - 50 WHERE name = 'Ann';
--- the power goes out before Bo gets anything
-COMMIT;  -- try ROLLBACK
 
-SELECT name, money FROM accounts;
-SELECT SUM(money) AS total FROM accounts;`,
-        'Replace `COMMIT` with `ROLLBACK`.',
-        'COMMIT;  -- try ROLLBACK ~> ROLLBACK;',
-        '/total\n200/',
-        'accounts(name, money): Ann, 100; Bo, 100',
-      ),
-      'After the rollback, Ann has her 100 back and the total is 200 again. Half a transfer never happened.',
-      'A transaction makes several steps count as one. Either all of them happen, or none does.',
-    ),
-  ],
   147: [
     between(
       'Everyone says yes, or nothing happens',
@@ -855,32 +746,7 @@ print("delay:", round(delay, 1), "seconds")`,
       ),
     ),
   ],
-  161: [
-    first(
-      'Both people add 1 to the counter, but it ends at 1. Fix it so that it ends at 2.',
-      'Reading, changing and writing are three separate moments. Both functions read a 0 before either of them writes. The code runs for real, and the pause stands for a slow network.',
-      js(
-        `
-const wait = (ms) => new Promise((r) => setTimeout(r, ms))
-let likes = 0
 
-async function addLike(name) {
-  const seen = likes // read
-  await wait(50) // somebody else can get in here
-  likes = seen + 1 // write, try likes = likes + 1
-  console.log(name, 'saw', seen, 'and wrote', likes)
-}
-
-await Promise.all([addLike('Ann'), addLike('Bo')])
-console.log('likes:', likes)`,
-        'Don’t write back what you saw earlier. Add to the value that’s there now: `likes = likes + 1`.',
-        'likes = seen + 1 // write, try likes = likes + 1 ~> likes = likes + 1',
-        'likes: 2',
-      ),
-      'Now each write starts from the current value, with no gap between looking and changing.',
-      'A lost update needs a gap between reading and writing. Close the gap, or check that nothing changed in it.',
-    ),
-  ],
   162: [
     between(
       'Only save if nobody was faster',
@@ -947,32 +813,7 @@ if percentile(ask) > 1000:
       ),
     ),
   ],
-  170: [
-    first(
-      'Raise the number of servers until most pages are slow.',
-      'Each server is fast 99% of the time. But a page is only done when its slowest server has answered, so the chance to get lucky everywhere shrinks with every server you add.',
-      python(
-        `
-fast = 0.99        # chance that one server is fast
-servers = 10       # change me
 
-all_fast = fast ** servers
-slow_pages = 100 * (1 - all_fast)
-
-chart([100 * (1 - fast ** n) for n in range(0, 201, 10)],
-      "Slow pages in %, for 0 to 200 servers")
-print("servers per page:", servers)
-print("slow pages:", round(slow_pages), "%")
-if slow_pages > 50:
-    print("Most pages are slow now.")`,
-        'Between 60 and 80 servers, it tips over. Try `100`.',
-        'servers = 10  ~> servers = 100  ',
-        'Most pages are slow now.',
-      ),
-      'With 100 servers, the chance that all of them are fast is only about 37%. The rare case became the normal one.',
-      'Asking many servers at once makes rare delays common. The page is as slow as its slowest part.',
-    ),
-  ],
   171: [
     between(
       'Simulate a checkout line',

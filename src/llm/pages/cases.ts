@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, budget, curve, fan, probs, ribbon, softmax, swap, tune } from '../model.ts'
-import { fill, match, place, sort, spot } from '../../play/model.ts'
 import {
   arcs,
   choose,
@@ -8,6 +7,7 @@ import {
   dial,
   labels,
   lengths,
+  lesson,
   lines,
   loop,
   machine,
@@ -17,13 +17,12 @@ import {
   story,
   strip,
   talk,
-  teach,
   tiles,
   versus,
 } from '../../read/model.ts'
 
 export const cases = [
-  teach(
+  lesson(
     [
       page(
         'Start at the front door',
@@ -87,20 +86,8 @@ In nine cases out of ten, one look is enough. The surprise usually sits right at
         ),
       ),
     ],
-    [
-      'A template mistake shows up in the exact text sent, long before the model does any work.',
-      'The number of tokens and the repeated markers point to different faults, so read both.',
-    ],
-    spot(
-      'This is the raw text that reached the model. Tap the line that a bug has added.',
-      'BEGIN|USER|BEGIN|When is sunrise?|END|ASSISTANT',
-      '2',
-      1,
-      'How many times should a conversation begin?',
-      'The template was applied twice, and a second BEGIN landed in the middle of the user’s turn. In the chat window, everything would look normal.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The past can’t depend on the future',
@@ -163,19 +150,8 @@ Shares add up to 1. A softmax ignores a constant shift. Running texts together i
         ),
       ),
     ],
-    [
-      'Editing the future must leave the past unchanged. If it doesn’t, information is leaking backward.',
-      'The first layer that differs is the suspect, even when later layers differ more.',
-    ],
-    fill(
-      'State the rule that a left-to-right model must obey.',
-      'If you change only a [later] word, the results for all [earlier] words must stay the [same].',
-      'first|random',
-      'Which words are allowed to know about which?',
-      'It is a test you can run on any model without labels or right answers. If it fails, check the mask first.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'I’ve seen this before',
@@ -250,20 +226,8 @@ That's how small models end up saying the same line forever. The penalties for r
         loop('Say a line|Find the same line above|Suggest it again'),
       ),
     ],
-    [
-      'An induction head finds an earlier copy of the current word and copies what came after it.',
-      'Finding the match isn’t enough. The useful information is one place further on.',
-    ],
-    spot(
-      'The model has just read the last word and must predict the next one. Tap the earlier word that an induction head would copy.',
-      'Mrs.|Potter|smiled|and|then|Mrs.',
-      '1',
-      3,
-      'Find the earlier copy of the last word, then look one place to its right.',
-      'The head matches the earlier “Mrs.” and copies the word after it. It would do the same with a made-up name it has never seen before.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A guess about a part',
@@ -329,19 +293,8 @@ A real finding is specific. It breaks what you predicted and leaves the rest alo
         ),
       ),
     ],
-    [
-      'You learn that a part matters by changing it and watching the result, not by looking at it.',
-      'A big drop after a removal points to the part that the answer depends on.',
-    ],
-    sort(
-      'You suspect that one head supplies the country’s name. How strong is each piece of evidence?',
-      'Shows that it matters|Only a hint',
-      'Removing the head ruins the answer>0|Swapping in its output from another prompt changes the country>0|It pays 90% attention to the city>1|Its heat map looks convincing>1',
-      'Did somebody change something, or did they only look?',
-      'The first two changed the head and saw the answer change. The other two describe what the head does, which may or may not affect the answer.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Yesterday’s notes, today’s question',
@@ -408,20 +361,8 @@ If they differ, turn the cache off first and investigate second. A slow assistan
         ),
       ),
     ],
-    [
-      'Cached notes are valid only up to the first difference. Everything after it depends on what changed.',
-      'Matching words after an edit can’t be reused, because their notes were made in a different context.',
-    ],
-    place(
-      'A 1,000-token prompt is in the cache. The new prompt is identical for the first 600 tokens, differs in one, and then matches again. How many tokens’ notes can be reused?',
-      [0, 1000, 600],
-      ' tokens',
-      'What does each token’s note depend on?',
-      'Only the first 600. The 399 tokens after the change look the same, but their notes were made with the old word in view.',
-      50,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The evidence that vanished',
@@ -495,12 +436,8 @@ Then fix the earliest broken stage. Here, that means reserving room for the top 
         ),
       ),
     ],
-    [
-      'Finding a passage and showing it to the model are different steps. Only the final prompt tells you what it saw.',
-      'The first stage where the evidence is missing is the one to repair.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Surer, not righter',
@@ -567,18 +504,8 @@ The first calls for evidence. The second calls for a look at the prompt, and the
         ),
       ),
     ],
-    [
-      'Each fix acts at a different point, and only one that changes the scores can change which word leads.',
-      'Sharpening or flattening keeps the order. Evidence can reverse it.',
-    ],
-    match(
-      'A model prefers a wrong answer. Match each change with what it does.',
-      'Lower the temperature=The same mistake, more often|Raise the temperature=The right answer now and then, by luck|Add the missing source=A real reason to prefer the right answer|Tell it to sound confident=A new tone and nothing else',
-      'Does the change give the model any new information?',
-      'Only the source tells the model something it didn’t have. The others change how it picks or how it sounds.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One wrong answer, many suspects',
@@ -633,16 +560,5 @@ There is no magic left in it, and it's no less remarkable for that. Next time a 
         ),
       ),
     ],
-    [
-      'Each kind of failure belongs to a stage, and the symptoms tell you where to look first.',
-      'The answer is the end of a chain, from finding evidence to checking it, and any link can fail.',
-    ],
-    sort(
-      'Four systems gave bad results. Where did each one go wrong?',
-      'Search|Packing|Model|Checking',
-      'The right page was never found>0|The page was found, then cut to save space>1|The page was in the prompt, and the answer ignores it>2|“NYC” was marked wrong for “New York City”>3',
-      'Follow the page from the library to the final score.',
-      'Four failures that all look like “a wrong answer” from the outside. Each needs a different repair, so finding the stage comes first.',
-    ),
   ),
 ]

@@ -3,19 +3,19 @@ import { Evidence } from '../concepts/Art'
 import { Diagram } from '../arch/Diagrams'
 import { Timeline } from '../os/Timeline'
 import { useEffect, useState } from 'react'
-import { ArrowRight, FlaskConical, Pause, Play, RotateCcw, Undo2 } from 'lucide-react'
+import { ArrowRight, FlaskConical, Pause, Play, RotateCcw } from 'lucide-react'
 import { labByUnit, labMenu, labPath } from './course'
 import { fmt, pct, sum, type Frame, type Demo } from './model'
 import './language.css'
 
 const colors = ['#97baff', '#ffc955', '#65dda9', '#fc9787', '#c4abff', '#87e2ee']
 const color = (i: number) => colors[i % colors.length]
-function Graphic({ f, locked, change }: { f: Frame; locked: boolean; change?: (x: number) => void }) {
-  if (f.kind === 'meter') return <Capacity f={f} change={locked ? undefined : change} />
+function Graphic({ f, change }: { f: Frame; change?: (x: number) => void }) {
+  if (f.kind === 'meter') return <Capacity f={f} change={change} />
   if (f.kind === 'scene' || f.kind === 'grid') return <Evidence f={f} />
   if (f.kind === 'word' || f.kind === 'signal' || f.kind === 'scope' || f.kind === 'gate')
-    return <Diagram f={f} change={locked ? undefined : change} />
-  if (f.kind === 'tracks') return <Timeline f={f} locked={locked} />
+    return <Diagram f={f} change={change} />
+  if (f.kind === 'tracks') return <Timeline f={f} />
   if (f.kind === 'ribbon')
     return (
       <>
@@ -64,7 +64,10 @@ function Graphic({ f, locked, change }: { f: Frame; locked: boolean; change?: (x
       <div className="lm-budget">
         <div className="lm-meter">
           {f.v.map((n, i) => (
-            <i key={i} style={{ background: color(i), width: (n / Math.max(used, f.cap)) * 100 + '%' }} />
+            <i
+              key={i}
+              style={{ background: color(i), width: (n / Math.max(used, f.cap)) * 100 + '%' }}
+            />
           ))}
           {used > f.cap + 1e-8 && <span style={{ left: (f.cap / used) * 100 + '%' }} />}
         </div>
@@ -295,18 +298,10 @@ function Graphic({ f, locked, change }: { f: Frame; locked: boolean; change?: (x
   )
 }
 
-export function Figure({
-  frame,
-  locked = false,
-  change,
-}: {
-  frame: Frame
-  locked?: boolean
-  change?: (x: number) => void
-}) {
+export function Figure({ frame, change }: { frame: Frame; change?: (x: number) => void }) {
   return (
     <figure className={'lm-figure lm-frame-' + frame.kind}>
-      <Graphic change={change} f={frame} locked={locked} />
+      <Graphic change={change} f={frame} />
       <figcaption aria-live="polite">{frame.note}</figcaption>
     </figure>
   )
@@ -315,17 +310,15 @@ export function Switches({
   items,
   index,
   change,
-  locked = false,
 }: {
   items: readonly string[]
   index: number
   change: (i: number) => void
-  locked?: boolean
 }) {
   return (
     <div className="lm-switches">
       {items.map((s, i) => (
-        <button key={i} disabled={locked} aria-pressed={index === i} onClick={() => change(i)}>
+        <button key={i} aria-pressed={index === i} onClick={() => change(i)}>
           {s}
         </button>
       ))}
@@ -370,12 +363,10 @@ export function VisualDemo({
   d,
   answer = '',
   choose,
-  locked = false,
 }: {
   d: Demo
   answer?: string
   choose?: (s: string) => void
-  locked?: boolean
 }) {
   const [preview, setPreview] = useState(d.start)
   const [resetKey, resetFigure] = useState(0)
@@ -395,22 +386,15 @@ export function VisualDemo({
     if (choose) choose(String(x))
     else setPreview(x)
   }
-  const ids = Array.from(answer, Number)
-  const ordered = d.mode === 'order'
-  function toggle(i: number) {
-    const k = String(i)
-    if (ordered) choose?.(answer.includes(k) ? answer.slice(0, answer.indexOf(k)) : answer + k)
-    else choose?.(answer.includes(k) ? answer.replace(k, '') : [...answer, k].sort().join(''))
-  }
   return (
     <section className={'lm-demo ' + (choose ? 'lm-work' : 'lm-preview')}>
-      <Figure change={move} key={resetKey} locked={locked} frame={d.view(d.max ? x : 0)} />
+      <Figure change={move} key={resetKey} frame={d.view(d.max ? x : 0)} />
       {!!d.max && (
         <div className="lm-controls">
           {d.mode === 'tune' ? (
-            <Slider min={d.min} label={d.label} value={x} max={d.max} change={move} locked={locked} />
+            <Slider min={d.min} label={d.label} value={x} max={d.max} change={move} />
           ) : (
-            <Switches items={d.items} index={x} change={move} locked={locked} />
+            <Switches items={d.items} index={x} change={move} />
           )}
           {!choose && (
             <button
@@ -427,7 +411,6 @@ export function VisualDemo({
           <button
             className="lm-icon"
             aria-label="Reset visualization"
-            disabled={locked}
             onClick={() => {
               run(false)
               setPreview(d.start)
@@ -438,38 +421,6 @@ export function VisualDemo({
             <RotateCcw />
           </button>
         </div>
-      )}
-      {choose && !d.max && (
-        <>
-          <div className="lm-caption">{d.label}</div>
-          <div className="lm-picks">
-            {d.items.map((s, i) => (
-              <button
-                className="lm-piece"
-                key={i}
-                disabled={locked}
-                aria-pressed={ids.includes(i)}
-                onClick={() => toggle(i)}
-              >
-                {ids.includes(i) && <b>{ordered ? ids.indexOf(i) + 1 : '✓'}</b>}
-                {s}
-              </button>
-            ))}
-          </div>
-          <div className="lm-selection">
-            <output>{ordered ? ids.map((i) => d.items[i]).join(' → ') : ids.length + ' selected'}</output>
-            {ordered && (
-              <button disabled={locked || !answer} onClick={() => choose(answer.slice(0, -1))}>
-                <Undo2 />
-                Undo
-              </button>
-            )}
-            <button disabled={locked || !answer} onClick={() => choose('')}>
-              <RotateCcw />
-              Clear
-            </button>
-          </div>
-        </>
       )}
     </section>
   )

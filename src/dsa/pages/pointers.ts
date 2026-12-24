@@ -105,15 +105,6 @@ print("pair:", row[left], "and", row[right] if left < right else "nobody")`,
         ),
       ),
     ],
-    [
-      'In a sorted list, one comparison can rule out a number for good. Which one of the two has already been given its best chance?',
-      'Begin at both ends. If the sum is too small, the small one has no chance left, and if it’s too large, the large one hasn’t.',
-    ],
-    [
-      'If a number is too small even with the largest partner, no other partner can save it.',
-      'Every comparison removes one number for good, so the two ends meet after a single pass.',
-    ],
-    'Even the largest partner wasn’t enough.|It hasn’t been tested yet.|It still has partners to try.|Nothing has ruled it out so far.|Only its smallest partner has failed.',
   ),
   lesson(
     [
@@ -188,15 +179,6 @@ else:
         ),
       ),
     ],
-    [
-      '',
-      'Compare the outermost letters, then move both fingers one step inward. Stop at the first pair that doesn’t match.',
-    ],
-    [
-      'A palindrome needs every mirrored pair to match, not only the outer one.',
-      'The first mismatch settles it, and nothing further inside can repair it.',
-    ],
-    'e and e, l and l, and v in the middle.|Both pairs match: n and n, o and o.|One letter mirrors itself.|h and o don’t match.|a and a match, but b and c don’t.',
   ),
   lesson(
     [
@@ -274,14 +256,6 @@ print("kept:", write)`,
         ),
       ),
     ],
-    [
-      'One finger reads every value, and another one marks the next free slot. Slots before that second finger are finished. Count how many are filled.',
-      'A run is a group of equal neighbors. You keep one of each, so look for the places where a new value begins.',
-    ],
-    [
-      'The writing finger stands right behind the values you’ve kept, so it always knows where the next one goes.',
-      'In a sorted list, a value is new exactly when it differs from the one before it.',
-    ],
   ),
   lesson(
     [
@@ -325,14 +299,6 @@ That’s the [[invariant]]. It explains why the swap is harmless: the seat you�
       ),
     ],
     [],
-    [
-      'The zeros should end up at the back, and the other numbers must keep their order. Check what a swap with the far end does to that order.',
-      'The numbers keep the order in which they already stand. Read from left to right and ignore every zero.',
-    ],
-    [
-      'A swap over a long distance moves a number past its neighbors, and the order is lost.',
-      'Moving zeros to the back is a matter of skipping, and nothing gets sorted.',
-    ],
   ),
   lesson(
     [
@@ -398,14 +364,6 @@ print("best:", best)`,
           'best: -4',
         ),
       ),
-    ],
-    [
-      '',
-      'Work out the first sum of three. For every step after that, add the number that comes in and subtract the one that leaves.',
-    ],
-    [
-      'When a window moves by one, only its two edges change, so you never have to add the middle again.',
-      'You find the best window by comparing sums that differ in just two numbers.',
     ],
   ),
   lesson(
@@ -481,14 +439,6 @@ Remember this picture. Whenever two pointers only move forward, the whole thing 
         lines('Right edge:0 1 2 3 4 5 6|Left edge:0 0 0 2 2 4 4', 'Time', 'Position'),
       ),
     ],
-    [
-      'The left edge has already moved past an old problem. Ask whether going back would let that problem in again.',
-      'Let the right edge move forward. When a letter comes up again, the left edge jumps to just after its previous place.',
-    ],
-    [
-      'The left edge only moves forward, because everything behind it has already been ruled out.',
-      'The longest block ends just before a repeat, or at the end of the list.',
-    ],
   ),
   lesson(
     [
@@ -544,14 +494,6 @@ print("steps:", steps, "- never more than", 2 * size)`,
       ),
     ],
     [],
-    [
-      '',
-      'A window that starts with a negative number would get *better* without it. Look for lists where a single item is already enough.',
-    ],
-    [
-      'The first window that’s good enough isn’t the shortest, so keep shrinking until it fails.',
-      'Shrinking works only if removing an item always lowers the sum, and a negative number breaks that.',
-    ],
   ),
   lesson(
     [
@@ -615,14 +557,5 @@ When you read a new task, ask which of these movements would let you *never look
         ),
       ),
     ],
-    [
-      '',
-      'Work inward from both ends, and always give up the lower wall. Keep the best area you’ve seen on the way.',
-    ],
-    [
-      'The lower wall has already had its widest partner, so it can’t do any better.',
-      'Height matters only up to the lower wall, so two high walls can beat a wide gap.',
-    ],
-    'Its area is limited by itself, so a higher wall may help.|The gap shrinks, and the 2 still decides the height.',
   ),
 ]

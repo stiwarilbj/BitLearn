@@ -3,8 +3,6 @@ export const parallel = [
   p(
     'One Instruction, Many Lanes',
     'A 128-bit vector contains 32-bit integers. How many additions can one full vector add express?',
-    '4|32|128',
-    'Divide vector width by element width.',
     'SIMD applies one operation to several lanes. Actual execution throughput depends on the hardware behind that architectural vector.',
     positive('Lanes', 8, 6, (x) => budget('Elements', [32 * x], 192, 'Each lane uses 32 bits.')),
     'Fill exactly 192 bits with equal-width 32-bit lanes.',
@@ -13,8 +11,6 @@ export const parallel = [
   p(
     'The Tail of a Vector',
     'Ten elements are processed four at a time. How many lanes are useful in the last group?',
-    '2|4|3',
-    'Remove the complete groups first.',
     'A mask can disable lanes beyond the valid range. Correct masked memory operations must avoid unwanted accesses in disabled lanes.',
     tune('Elements', 8, 5, (x) =>
       tracks(
@@ -34,8 +30,6 @@ export const parallel = [
   p(
     'A Horizontal Reduction',
     'Eight independent numbers must become one sum. With enough parallel adders, how many pairwise levels suffice?',
-    '3|7|8',
-    'Halve the outstanding values every level.',
     'A balanced tree performs seven additions but only three dependent stages. Floating-point reassociation can change rounding.',
     tune('Level', 5, 4, (x) =>
       bars(
@@ -50,8 +44,6 @@ export const parallel = [
   p(
     'A Group of GPU Threads',
     'A group issues one instruction for all currently active threads. What happens when threads take different paths?',
-    'Some lanes may sit idle|All branches are free|Each lane turns into a new CPU',
-    'Look for inactive mask entries.',
     'In a simple SIMT execution model, divergent paths run under different masks. Reconvergence lets lanes execute a shared path together again.',
     tune('Threads taking A', 8, 4, (x) =>
       tracks(
@@ -73,8 +65,6 @@ export const parallel = [
   p(
     'Coalescing Requests',
     'Four GPU lanes read consecutive four-byte words starting at an aligned 16-byte boundary. How many 16-byte segments do they touch?',
-    '1|4|16',
-    'Map byte addresses to segments.',
     'A coalescer combines lane requests touching the same segment. Stride or misalignment can increase the number of transactions.',
     swap('Stride 4 words|Stride 2 words|Stride 1 word', 2, (x) => {
       const a = nums(4).map((i) => i * [16, 8, 4][x])
@@ -90,8 +80,6 @@ export const parallel = [
   p(
     'Hide a Memory Wait',
     'A GPU group waits on a long load. What lets the scheduler keep issuing useful work?',
-    'Another ready group|More waiting instructions in that group|A wider address alone',
-    'Issue work without that dependency.',
     'Resident groups can take turns while others wait. Keeping many groups resident requires enough registers and local storage, and readiness still matters.',
     tune('Resident groups', 8, 4, (x) =>
       budget('Registers', [x * 32], 128, 'Each group reserves 32 registers in this small model.'),
@@ -102,8 +90,6 @@ export const parallel = [
   p(
     'Multiply and Accumulate',
     'A dot product multiplies four pairs and adds them into an initial accumulator. Counting a multiply and an add separately, how many operations do four multiply-accumulates represent?',
-    '8|4|16',
-    'One multiply and one addition per pair.',
     'A fused multiply-add performs both operations with one final rounding for floating point. An accelerator can arrange many such units to reuse operands.',
     tune('Pairs', 4, 3, (x) =>
       signal(
@@ -117,10 +103,8 @@ export const parallel = [
     'The products 2, 6 and 4 sum to 12. The fourth pair would raise the sum to 20.',
   ),
   p(
-    'Challenge · Feed the Accelerator',
+    'Put it together · Feed the Accelerator',
     'A compute unit can execute 100 operations per second. Its link supplies ten bytes per second with two operations per byte. Which limit binds?',
-    'Memory bandwidth|Arithmetic throughput|Neither',
-    'Multiply the byte rate by useful work per byte.',
     'The roofline model bounds throughput by the smaller of peak compute and bandwidth times arithmetic intensity. Reusing data raises that intensity.',
     tune('Operations per byte', 15, 10, (x) =>
       bars(
@@ -135,8 +119,6 @@ export const parallel = [
   p(
     'Decode the Workload',
     'A filter reads four bytes and writes four bytes for every sixteen operations. What is its arithmetic intensity at this memory interface?',
-    '2 operations per byte|4 operations per byte|8 operations per byte',
-    'Count both directions of traffic.',
     'Arithmetic intensity depends on where traffic is measured. Cache reuse may change the bytes transferred at a deeper level.',
     tune('Operations', 24, 20, (x) =>
       bars('Work|Bytes', [x, 8], 'Intensity ' + fmt(x / 8) + ' operations per byte.'),
@@ -147,8 +129,6 @@ export const parallel = [
   p(
     'Choose the Upgrade',
     'A kernel needs two operations per byte on a core with peak 80 GOP/s and 20 GB/s. What is the ideal throughput bound?',
-    '40 GOP/s|80 GOP/s|160 GOP/s',
-    'Compare compute peak and the memory ceiling.',
     'Even perfect arithmetic utilization cannot outrun input delivery. An increase in compute peak alone cannot improve this bound.',
     swap('Double compute|Double bandwidth|Add 25% compute', 1, (x) =>
       bars(
@@ -167,8 +147,6 @@ export const parallel = [
   p(
     'Inspect a Slow Loop',
     'A loop takes 100 cycles. Sixty are exposed cache stalls. If those stalls are halved and nothing overlaps, what time remains?',
-    '70 cycles|50 cycles|40 cycles',
-    'Only the waiting part changes.',
     'Separating useful computation from exposed stalls prevents crediting a speedup to work it cannot affect. Overlapping delays require more careful accounting.',
     tune('Stalls removed', 60, 35, (x) =>
       budget('Compute|Remaining stalls', [40, 60 - x], 65, 'Target 65 cycles per iteration.'),
@@ -179,8 +157,6 @@ export const parallel = [
   p(
     'Unroll Without Spilling',
     'Unrolling a loop creates independent work but each copy needs three extra live registers. Five are already occupied. How many copies fit in 16 registers?',
-    '3|4|5',
-    'Use the available eleven registers.',
     'Unrolling may expose instruction-level parallelism and reduce branch overhead. Too much increases register pressure and can introduce spills to memory.',
     positive('Copies', 8, 5, (x) =>
       budget('Fixed|Per copy', [5, 3 * x], 20, 'A second design has twenty registers available.'),
@@ -191,8 +167,6 @@ export const parallel = [
   p(
     'Cache or Clock?',
     'A cache upgrade lowers CPI from 2 to 1.5 but reduces clock rate from 2 to 1.5 GHz. How does time change at fixed instruction count?',
-    'It stays equal|It halves|It doubles',
-    'Compare CPI divided by clock rate.',
     'Both designs take one ns per instruction. A lower miss rate can be offset by a longer hit path that slows the entire clock.',
     swap('Original|Larger cache|Split lookup', 2, (x) =>
       signal(
@@ -208,8 +182,6 @@ export const parallel = [
   p(
     'How Many Cores Help?',
     'A 100 ms task has 20 ms of serial preparation. Four cores divide the other 80 ms evenly. How long does the run take without overhead?',
-    '40 ms|25 ms|20 ms',
-    'Only the second portion scales.',
     'Additional cores reduce parallel time but can increase synchronization and communication costs. More cores can even extend runtime.',
     tune('Extra cores', 7, 3, (x) =>
       bars(
@@ -224,8 +196,6 @@ export const parallel = [
   p(
     'Trace the Sum',
     'Our tiny CPU runs LOAD 8, ADD 9, STORE 10, HALT. Bytes 8 and 9 are 200 and 100. Which architectural value proves the program stored its result?',
-    'Byte 10 equals 44|PC equals 44|Byte 8 equals 300',
-    'Watch the destination after an eight-bit wrap.',
     'The adder produces 300. An eight-bit latch keeps 44, and the store must place that byte at the destination before halt.',
     tune('Instructions retired', 4, 3, (x) =>
       tracks(
@@ -239,10 +209,8 @@ export const parallel = [
     'The second instruction updates the accumulator alone. The third retires the store into memory.',
   ),
   p(
-    'Challenge · From Bits to a Result',
+    'Put it together · From Bits to a Result',
     'The tiny CPU has finished LOAD 8. Its next instruction byte is 01001001. Which operation must happen before the accumulator can hold the sum?',
-    'Read the operand at address 9|Write address 10|Halt the processor',
-    'Decode 01 followed by 001001.',
     'The high two bits select ADD and the low six name the data byte. Keep instruction fetch separate from operand access on this single-port CPU.',
     order(
       'Store ACC at 10|Read byte 9|Fetch HALT|Decode ADD|Latch low sum|Fetch ADD|Fetch and decode STORE|Add to ACC',

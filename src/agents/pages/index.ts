@@ -29,14 +29,14 @@ const mark = (s: string) =>
   s.replace(new RegExp('\\b(' + Object.keys(terms).join('|') + ')\\b', 'i'), '[[$&]]')
 export const taught = withHands(
   Object.fromEntries(
-    cards.map(([title, brief, how, points, exercise, comparison, defense], i) => {
+    cards.map(([title, brief, how, points, order, comparison, defense], i) => {
       const unit = Math.floor(i / 8),
         engine = engines[unit],
-        stem = title.replace('Challenge · ', '')
+        stem = title.replace('Put it together · ', '')
       const pairs = points.split('|').map((x) => x.split('='))
       const [gain, risk] = comparison.split('|')
       const detail =
-        exercise === 'r'
+        order === 'r'
           ? walk(points)
           : i % 3 === 0
             ? parts('row', points)
@@ -58,7 +58,7 @@ export const taught = withHands(
             )
           : page('Python · ' + stem, intro, python(code, ...task))
       const [question, answer] = defense.split('? ')
-      const [first, ...extra] = how.split(/(?<=\.) /)
+      const [first] = how.split(/(?<=\.) /)
       return [
         881 + i,
         lesson(
@@ -80,8 +80,6 @@ export const taught = withHands(
               versus('Benefit:' + gain, 'Tradeoff:' + risk),
             ),
           ],
-          [brief, engine.about],
-          [extra.join(' '), answer],
         ),
       ]
     }),

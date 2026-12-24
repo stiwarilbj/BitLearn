@@ -75,15 +75,6 @@ print("the pointer", "works" if ok else "leads B to nowhere")`,
       ),
     ],
     [],
-    [
-      '',
-      'Two processes don’t share memory by accident. But they can agree on it. What has to be the same for both, the address or the place it leads to?',
-    ],
-    [
-      'An address means nothing without the process it belongs to.',
-      'Two maps can lead to the same place, if both sides agree on it.',
-    ],
-    'That’s where A’s map leads.|B has a map of its own.|Two maps, one place.',
   ),
   lesson(
     [
@@ -139,15 +130,6 @@ That’s why it’s good to know what ends up where. But don’t overdo it. Good
       ),
     ],
     [],
-    [
-      'Local variables disappear when a function returns. The objects they pointed to live on for as long as someone still refers to them.',
-      'Go through the steps and always ask: is there still any way to get to the list? When’s the last one gone?',
-    ],
-    [
-      'The name goes, and the object stays, as long as anyone still knows it.',
-      'As soon as nobody can reach it, it can be cleaned up.',
-    ],
-    'Someone’s still holding on to it.|It was only valid in there.|This one, too.|It’s cleared when the function returns.',
   ),
   lesson(
     [
@@ -205,14 +187,6 @@ That’s the follow-up question you should expect: *and when is it a bad idea?* 
       ),
     ],
     [],
-    [
-      'Copying a big process is quick, because nothing is really copied until someone writes to it. What about the pages that nobody touches?',
-      'Each page has 4 KiB. How many *different* pages do you have to write to for 12 KiB?',
-    ],
-    [
-      'You pay for what you change, and not for what you have.',
-      'It’s the first write to each page that counts. After that, it’s your own.',
-    ],
   ),
   lesson(
     [
@@ -265,14 +239,6 @@ You can look it up. The command *time* on Linux shows *minor* and *major* faults
       ),
     ],
     [],
-    [
-      'The address is valid, but nothing’s there yet. The program did nothing wrong. So what’s the friendly thing to do?',
-      'The hardware notices first. Then someone has to check, prepare and try again. What comes before what?',
-    ],
-    [
-      'A page fault is a question, not an accusation.',
-      'Trap, check, map, retry: afterward, nobody can tell that anything happened.',
-    ],
   ),
   lesson(
     [
@@ -312,15 +278,6 @@ If nobody else needs it, the collector can take it away. The entry disappears fr
       ),
     ],
     [],
-    [
-      'A garbage collector frees whatever can’t be reached any more. It can’t tell what you no longer care about. So ask for each one: is there still a way to get to it?',
-      'Which of these would make the map stop growing on its own, even if nobody pays attention?',
-    ],
-    [
-      '“Reachable” isn’t the same as “needed”. The collector knows only the first.',
-      'A map that only ever grows needs an expiry date or an upper limit.',
-    ],
-    'Nobody knows it any more.|They only know each other.|The map still knows it.|It’s being used right now.',
   ),
   lesson(
     [
@@ -373,14 +330,6 @@ The arrow that’s missing is the interesting one: nobody goes directly from *wa
       ),
     ],
     [],
-    [
-      'A thread that waits for the disk doesn’t need the processor. Someone else can have it in the meantime. What share of the 100 ms is really computing?',
-      'The disk is done, but someone else is on the core. When’s the first moment that A *could* go on, but can’t?',
-    ],
-    [
-      'Whoever’s waiting for the disk doesn’t use the processor. That’s room for others.',
-      '“Could run” and “is running” are two different states.',
-    ],
   ),
   lesson(
     [
@@ -430,14 +379,6 @@ With a system call, the *same* thread goes on working, only with more rights. Wi
       ),
     ],
     [],
-    [
-      'A program can do sums by itself. What can it only do by asking someone who’s allowed to touch the hardware?',
-      'Each trip to the kernel costs the same, whether you bring a lot or a little. How do you get by with two?',
-    ],
-    [
-      'As soon as something outside your own memory is involved, you have to ask.',
-      'If each trip has a fixed price, take more with you.',
-    ],
   ),
   lesson(
     [
@@ -492,14 +433,6 @@ Up next: what happens when several of them work at the same time? That’s where
           'Process or thread?=**Own memory** or shared memory.|Stack or heap?=Gone **with the call**, or as long as someone knows it.|What’s a page fault?=A page that has to be **prepared** first.|Is there a leak in Python?=Yes, if something’s **still reachable**.',
         ),
       ),
-    ],
-    [
-      'The plugin may crash, and the text must survive. So how far apart do the two have to be?',
-      'The editor starts it, waits for a suggestion, and checks it. What does it check before it changes the document?',
-    ],
-    [
-      'If something is allowed to crash, don’t let it live in your own house.',
-      'A suggestion counts only if the document is still the one it was made for.',
     ],
   ),
 ]

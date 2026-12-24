@@ -100,15 +100,6 @@ Large systems don’t try to prevent every failure. They’re built so that a fa
         ),
       ),
     ],
-    [
-      '',
-      'Go through each story and ask one thing: would the caller hear anything in time? If not, the story fits the silence.',
-    ],
-    [
-      'A missing reply is compatible with several histories, so silence proves nothing about what happened.',
-      'Work that never started, work that finished and work still in line can all look the same from outside.',
-    ],
-    'The request itself was lost.|The work was done, only the answer is missing.|A slow server is silent too.|Then there would have been a reply.',
   ),
   lesson(
     [
@@ -165,14 +156,6 @@ You can move between the two, but you can’t have both. It’s the same trade a
         ),
       ),
     ],
-    [
-      'You have two reports from two places. Look for a story in which both are true at the same moment, and don’t assume more than you need.',
-      'A machine counts as alive if its reply arrived in time. A late reply doesn’t count, and neither does a missing one.',
-    ],
-    [
-      'A failed connection tells you about one path at one moment, not about the health of a machine.',
-      'A monitor can confirm who answered in time, and everyone else is only suspected.',
-    ],
   ),
   lesson(
     [
@@ -225,14 +208,6 @@ So pass on the time that’s *left*. Each service gets a smaller budget than the
       ),
     ],
     [],
-    [
-      '',
-      'The timer should be just long enough for the replies you want and too short for the one you don’t.',
-    ],
-    [
-      'A timeout has to cover both trips over the network and the work in between.',
-      'The best timeout sits just above the normal replies and well below the hopeless ones.',
-    ],
   ),
   lesson(
     [
@@ -294,15 +269,6 @@ So the first question after a failure is whether time could fix it.`,
         ),
       ),
     ],
-    [
-      '',
-      'Count every arrival, the first one included. Each of them does the full amount of work again.',
-    ],
-    [
-      'Repeating a request repeats its effect unless the server can tell that it’s a repeat.',
-      'One original and its retries all count, so three deliveries mean three times the effect.',
-    ],
-    'This one did exactly what was asked.|Losing a reply changes no data.|Giving up changes nothing on the server.|The same wish, carried out again.|The number was already wrong.',
   ),
   lesson(
     [
@@ -375,15 +341,6 @@ print("final address:", address)`,
         ),
       ),
     ],
-    [
-      '',
-      'Do each of them twice in your head and compare the data afterward. If nothing changed the second time, it’s safe.',
-    ],
-    [
-      'Operations that describe an end state can be repeated, and operations that describe a change can’t.',
-      'Adding to a set or removing something twice leaves the same data as doing it once.',
-    ],
-    'The second press says the same thing.|It’s gone, and it stays gone.|The button is already lit.|Two times one degree is two degrees.|The second flip undoes the first.',
   ),
   lesson(
     [
@@ -444,14 +401,6 @@ After that, the same ID counts as a new request. That’s worth knowing if your 
         ),
       ),
     ],
-    [
-      'The store can only recognize a repeat if something about it stays the same. Which ID belongs to this one purchase, and to no other?',
-      'Something has to exist before the first attempt, and one step protects you from a crash halfway through.',
-    ],
-    [
-      'Reusing one ID for all attempts lets the server recognize them as the same purchase.',
-      'Saving the ID and the order together means a retry finds either both or neither.',
-    ],
   ),
   lesson(
     [
@@ -500,15 +449,6 @@ So put a cap on the number of tries and on the waiting time. Some clients also c
       ),
     ],
     [],
-    [
-      '',
-      'The wait doubles each time: 50, 100, and so on. Keep doubling until it reaches 350 or more, and count which retry you’re at.',
-    ],
-    [
-      'The server treats equal IDs as one request and different IDs as different requests.',
-      'Doubling gets you from very short waits to long ones in only a few steps.',
-    ],
-    'No entry yet, so do the work.|There’s an entry, so send it back.|A new ID is a new purchase.',
   ),
   lesson(
     [
@@ -568,13 +508,5 @@ Good teams stop servers on purpose, drop replies and send every request twice. I
       ),
     ],
     [],
-    [
-      'The server might restart between the two requests, and everything in its memory would be gone. Which of these ideas still works after that?',
-      'There are three different problems here: the same buyer twice, two different buyers, and too many tries at once. Each needs its own answer.',
-    ],
-    [
-      'A record that survives a restart is what makes a retry safe, not patience or memory.',
-      'Repeats, rival customers and overload are separate problems and need separate protection.',
-    ],
   ),
 ]

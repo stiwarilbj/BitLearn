@@ -16,7 +16,7 @@ export const databaseUnits = [
 export const databaseLinks = [[1, 2, 4], [2, 3], [3, 6], [6], [5, 8], [6], [7, 9], [8, 9], [9], []]
 export type DatabaseLesson = Lesson & { database: true }
 export const databaseLessons: DatabaseLesson[] = cards.map(
-  ([title, prompt, why, display, , comparison, , , , goal], i) => ({
+  ([title, prompt, why, display, , , , , , goal], i) => ({
     id: 945 + i,
     unit: Math.floor(i / 8),
     database: true,
@@ -24,8 +24,6 @@ export const databaseLessons: DatabaseLesson[] = cards.map(
     prompt,
     why,
     display,
-    choices: comparison.split('|'),
-    hint: display.split('|')[0].replace('=', ' → '),
     minutes: i % 8 === 7 ? 10 : 7,
     task: [goal, 'database', presets[i][1], why],
   }),

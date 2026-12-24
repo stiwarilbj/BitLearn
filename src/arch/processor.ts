@@ -18,8 +18,6 @@ export const processor = [
   p(
     'Follow the Fetch',
     'In our stored-program computer, both instructions and data live in memory. What selects the byte to fetch as an instruction?',
-    'The program counter|The accumulator|The arithmetic carry',
-    'Fetch begins before the opcode is known.',
     'The PC drives the address input. The memory returns a byte to the instruction register, which holds it steady during decode.',
     tune('PC', 3, 2, (x) =>
       signal(
@@ -35,8 +33,6 @@ export const processor = [
   p(
     'Control Signals',
     'The datapath can update memory or the accumulator. Which destination should a LOAD enable?',
-    'Accumulator only|Memory only|Both destinations',
-    'A load copies from memory into the CPU.',
     'Decode turns opcode bits into control lines. Preventing unintended writes matters even when an unused adder happens to produce a value.',
     swap('LOAD|ADD|STORE|HALT', 2, (x) =>
       tracks(
@@ -55,8 +51,6 @@ export const processor = [
   p(
     'Choose the Address Source',
     'One memory port serves both instruction fetch and data access. What selects which address reaches it?',
-    'A multiplexer|An extra carry bit|The clock frequency',
-    'Choose between two bundles of address wires.',
     'A selector routes either the PC or the decoded operand. Sharing a port saves hardware but serializes competing requests.',
     swap('PC|Operand', 1, (x) =>
       signal(
@@ -72,8 +66,6 @@ export const processor = [
   p(
     'An Accumulator',
     'Our single-accumulator CPU executes ADD 9 with ACC = 12 and memory[9] = 7. Where does 19 go?',
-    'Into ACC|Back to address 9|Into the program counter',
-    'Only one operand doubles as the destination.',
     'The ALU combines the stored ACC and the memory operand. A clocked write replaces ACC and leaves the source byte intact.',
     tune('Memory at 9', 20, 14, (x) =>
       signal(
@@ -89,8 +81,6 @@ export const processor = [
   p(
     'Writeback Selection',
     'A LOAD must preserve the input byte even when ACC holds 5. Which source should feed writeback?',
-    'The memory output|The adder result|The next PC',
-    'Trace where the unchanged byte appears.',
     'A selector before the accumulator lets several operations share one destination. Its control comes from the decoded opcode.',
     swap('Memory|ALU|PC', 1, (x) =>
       signal(
@@ -106,8 +96,6 @@ export const processor = [
   p(
     'The Store Edge',
     'A store has a valid address and data, but its write enable remains low through the active edge. What changes in RAM?',
-    'Nothing|Only the address|The destination becomes zero',
-    'Data on wires is only a candidate value.',
     'In this synchronous memory model the write takes effect at an enabled rising edge. A control signal distinguishes observation from mutation.',
     tune('Slot', 7, 5, (x) =>
       scope(
@@ -123,8 +111,6 @@ export const processor = [
   p(
     'One Cycle or Several?',
     'Fetch, decode and execution need 4, 2 and 4 ns. Ignoring overhead, how long is a single-cycle clock period at minimum?',
-    '10 ns|4 ns|6 ns',
-    'All three operations must fit before one edge.',
     'A multi-cycle design places state between phases. Its shorter clock can still mean longer latency if phases leave unused time.',
     positive('Phase period', 7, 4, (x) =>
       bars(
@@ -138,10 +124,8 @@ export const processor = [
     'The slowest phase needs 4 ns. The full instruction takes 12 ns, including two unused nanoseconds in decode.',
   ),
   p(
-    'Challenge · Run Four Bytes',
+    'Put it together · Run Four Bytes',
     'The program loads 250, adds 9, stores one byte, then halts. What byte ends up in memory?',
-    '3|259|255',
-    'Keep only the low eight bits.',
     'An eight-bit accumulator drops the carry at 256. A different ISA could report that carry in a flag.',
     order(
       'Store 3 at 10|Read 9 at address 9|Halt|Load 250 at address 8|Latch low sum',
@@ -154,8 +138,6 @@ export const processor = [
   p(
     'The Return Address',
     'A four-byte call at address 80 jumps to a function at 200. Where should a normal return continue?',
-    '84|80|204',
-    'Save the address after the call.',
     'A call changes control flow and records a continuation. A return loads that continuation into the PC.',
     tune('Call site index', 6, 3, (x) =>
       signal(
@@ -171,8 +153,6 @@ export const processor = [
   p(
     'A Growing Stack',
     'A downward-growing stack starts at 128. A push subtracts eight before writing. Where is the second pushed word?',
-    '112|120|144',
-    'Apply the decrement twice.',
     'The stack pointer names the newest entry here. Popping restores an older pointer, making space reusable without clearing the bytes.',
     tune('Pushes', 5, 4, (x) =>
       line('Address', '88 96 104 112 120 128', 'Stack pointer = ' + (128 - 8 * x), 5 - x),
@@ -183,8 +163,6 @@ export const processor = [
   p(
     'A Stack Frame',
     'Two recursive calls have separate local variables with the same name. Why can their values differ?',
-    'Each invocation has its own storage|Names turn into one shared byte|Calls erase the earlier frame',
-    'Distinguish a function from one execution of it.',
     'A frame groups one invocation’s saved state and stack-resident locals. An offset can be reused relative to different frame bases.',
     tune('Depth', 5, 3, (x) =>
       signal(
@@ -200,8 +178,6 @@ export const processor = [
   p(
     'Who Saves a Register?',
     'A caller needs a value in a caller-saved register after a call. What should it assume?',
-    'The function may overwrite it|The hardware always restores it|Calls cannot change registers',
-    'The name assigns responsibility to the caller.',
     'A calling convention is an agreement between pieces of software. A callee that modifies a callee-saved register must restore its incoming value before returning.',
     pick(
       'Live caller-saved A|Dead temporary|Live caller-saved B|Preserved register',
@@ -220,8 +196,6 @@ export const processor = [
   p(
     'Alignment Boundaries',
     'A four-byte read starts at byte 3. How many aligned four-byte blocks contain its bytes?',
-    'Two|One|Four',
-    'Identify blocks 0–3 and 4–7.',
     'A misaligned access can span two transfers. Some ISAs also restrict which unaligned operations are allowed.',
     tune('Start byte', 4, 1, (x) =>
       ribbon(
@@ -237,8 +211,6 @@ export const processor = [
   p(
     'From User to Supervisor',
     'A program requests an operating system service with a trap instruction. Who chooses the privileged entry address?',
-    'Protected trap configuration|Any user-supplied pointer|The last arithmetic result',
-    'The destination has to be trusted by the machine.',
     'The CPU saves return information and redirects execution to a configured handler. A controlled return later restores the permitted execution mode.',
     path(
       'Phase',
@@ -252,8 +224,6 @@ export const processor = [
   p(
     'Restarting an Instruction',
     'A load faults before producing a result. Which PC is needed to retry it after the missing page arrives?',
-    'The faulting load’s PC|The next instruction’s PC|The handler’s PC',
-    'Retry means executing the same load again.',
     'A restartable fault preserves enough state to resume the interrupted instruction. A completed service request may instead resume after its trap.',
     swap('96|100|104', 1, (x) =>
       line('PC', '96 100 104', 'Compute at 96 · faulting load at 100 · use result at 104', x),
@@ -262,10 +232,8 @@ export const processor = [
     'PC 100 retries just the incomplete instruction. PC 104 would consume a missing result.',
   ),
   p(
-    'Challenge · Return Through Two Calls',
+    'Put it together · Return Through Two Calls',
     'Main calls A, then A calls B. A single link register is overwritten by each call. What must A preserve before calling B?',
-    'Its return address to Main|B’s final output|The first instruction of Main',
-    'The second call replaces the link.',
     'A non-leaf function typically saves its incoming link in a frame. The nested call can then use the same architectural register.',
     order(
       'Return to Main|Save outer link|Return to A|Restore outer link|Call B',

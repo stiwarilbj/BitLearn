@@ -80,15 +80,6 @@ print("left over:", len(pile) if fits else -1)`,
       ),
     ],
     [],
-    [
-      '',
-      'Which bracket gets closed first? It’s always the one that was opened last and is still waiting.',
-    ],
-    [
-      'Brackets need the right partner in the right order, and counting them checks neither.',
-      'They’re popped in reverse order of opening, so the innermost ones go first.',
-    ],
-    'The square pair closes inside the round one.|Two complete pairs, one after the other.|The round one closes while the square one is open.|One of them never closes.|It closes before anything was opened.',
   ),
   lesson(
     [
@@ -142,14 +133,6 @@ for press in range(2):
           'nothing to undo',
         ),
       ),
-    ],
-    [
-      '',
-      'Go through it key by key and keep only what’s on the screen. A backspace on an empty screen does nothing.',
-    ],
-    [
-      'The last letter you typed is the first one to disappear, and that’s how a stack behaves.',
-      'A letter survives if no backspace reaches it, and an early backspace may find nothing to delete.',
     ],
   ),
   lesson(
@@ -219,15 +202,6 @@ The question is always: *who’s the first one to the left or right that beats m
         ),
       ),
     ],
-    [
-      '',
-      'The newest one waiting is on top. How far down can the 8 go before it meets somebody it can’t beat?',
-    ],
-    [
-      'A warm day answers every colder day that’s still waiting, starting with the most recent one.',
-      'The pile is sorted, so you can stop at the first item that isn’t smaller.',
-    ],
-    'It has to wait for Saturday.|Thursday was colder, so Friday is the first warmer day.|Thursday already answered it.|The very next day is warmer.|It answers others and waits itself.|It arrives after Friday.',
   ),
   lesson(
     [
@@ -304,14 +278,6 @@ print("moves for each person:", moves // people)`,
       ),
     ],
     [],
-    [
-      'You have two piles and want the behavior of a line. Picture turning a whole pile upside down onto the other one. What’s on top now?',
-      'B is still waiting on the output pile. The two newcomers are on the input pile and have to wait until the other one is empty.',
-    ],
-    [
-      'Turning a pile over reverses it, so the oldest item ends up on top.',
-      'Whoever is already on the output pile arrived earlier and goes first.',
-    ],
   ),
   lesson(
     [
@@ -357,14 +323,6 @@ It’s the bookkeeping from the last lessons again. Everyone comes in once and l
       ),
     ],
     [],
-    [
-      'The camera sees only the last few numbers, and you want the largest one. Could the 3 ever be the largest again, now that a 4 has arrived after it?',
-      'For each window of three, find where its largest value stands. An old champion stays until it leaves the window.',
-    ],
-    [
-      'A newcomer that’s larger outlives the older ones, so they’ll never be the maximum again.',
-      'The maximum changes only when a larger value arrives or the old one leaves the window.',
-    ],
   ),
   lesson(
     [
@@ -453,15 +411,6 @@ print(len(chain), "nodes, extra places:", extra)`,
         ),
       ),
     ],
-    [
-      '',
-      'Follow the arrows as they are now. The last one you reach becomes the first one of the new chain.',
-    ],
-    [
-      'Save the way forward before you change the only arrow that leads there.',
-      'After the reversal, you walk the same nodes from the old end to the old beginning.',
-    ],
-    'After the next step, nothing else leads there.|Now the arrow may be turned.|This part is finished, so the first finger moves up.|The saved node is next.',
   ),
   lesson(
     [
@@ -520,14 +469,6 @@ else:
 Let one walker go three nodes ahead. Then both walk at the same speed. When the first one falls off the end, the second one is exactly three nodes behind.`,
         chain('A B C D E F', [3, 4, 5]),
       ),
-    ],
-    [
-      '',
-      'Send out two walkers, one twice as fast. When the fast one can’t take two more steps, look where the slow one is.',
-    ],
-    [
-      'When the fast walker has gone the whole way, the slow one has gone half of it.',
-      'With an even number of nodes there are two middles, and the stopping rule decides which one you get.',
     ],
   ),
   lesson(
@@ -597,14 +538,6 @@ print("nodes remembered:", len(seen))`,
           'entrance: B',
         ),
       ),
-    ],
-    [
-      'Two walkers meet somewhere inside a loop. Ask what the meeting really proves: that there *is* a loop, or that this is where it begins?',
-      'Take single steps from A along the arrows. The entrance is the first node that also has an arrow coming back from inside the loop.',
-    ],
-    [
-      'A meeting proves that there’s a loop, but it can happen anywhere on it.',
-      'From the start and from the meeting point, it’s equally far to the entrance, up to whole laps.',
     ],
   ),
 ]

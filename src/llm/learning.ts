@@ -25,8 +25,6 @@ export const decoding = [
   p(
     'Turn States into Logits',
     'How many output scores does a decoder with a vocabulary of 8,000 produce for one next position?',
-    '8,000|One|The hidden width',
-    'Each token is a candidate.',
     'A language modeling head projects the final hidden state to one real-valued score per vocabulary item. A score may be negative. Weight tying reuses the input embedding rows as output directions.',
     tune('Second hidden coordinate', 5, 3, (x) =>
       bars('tea|juice|water', [2, x, 2 - x], 'State [2, ' + x + '] · rows [1,0], [0,1], [1,−1]', '', 5),
@@ -37,18 +35,16 @@ export const decoding = [
   p(
     'Odds from Logit Gaps',
     'Two logits are equal. What odds do their tokens have against each other under softmax?',
-    '1 to 1|2 to 1|It depends on the other logits',
-    'Shared denominators cancel.',
     'The probability ratio is exp(logit A − logit B). Changing an unrelated candidate changes both probabilities but preserves their ratio. We use natural logarithms for this identity.',
-    tune('Logit gap', 5, 2, (x) => probs('A|B', softmax([x, 0]), 'Odds · ' + fmt(Math.exp(x)) + ' to 1')),
+    tune('Logit gap', 5, 2, (x) =>
+      probs('A|B', softmax([x, 0]), 'Odds · ' + fmt(Math.exp(x)) + ' to 1'),
+    ),
     'Choose the gap that produces odds closest to 7.4 to 1.',
     'The gap of two yields e² ≈ 7.39. Doubling a logit gap squares the odds rather than doubling the probability.',
   ),
   p(
     'Turn Up the Temperature',
     'At a positive temperature, what happens to the ordering of fixed logits?',
-    'It stays the same|It reverses|The last token always wins',
-    'Division by a positive number preserves order.',
     'Sampling uses softmax(logits / T). Low temperatures concentrate probability on high logits. High temperatures flatten the distribution. Greedy decoding is often used separately at zero.',
     swap('T = 0.5|T = 1|T = 2', 2, (x) =>
       probs(drinks, softmax([3, 2, 1, 0], [0.5, 1, 2][x]), 'Same logits · 3, 2, 1, 0'),
@@ -59,8 +55,6 @@ export const decoding = [
   p(
     'A Fixed Random Draw',
     'Probabilities in order are 50%, 30%, 15% and 5%. Which token contains the draw 0.63?',
-    'juice|tea|water',
-    'Lay the probability intervals end to end.',
     'Inverse transform sampling uses a uniform draw and selects the first cumulative probability above it. With a fixed ordering, each token gets an interval equal to its probability.',
     tune(
       'Draw in hundredths',
@@ -81,8 +75,6 @@ export const decoding = [
   p(
     'Top-k Filtering',
     'What happens to a candidate ranked fourth under top-k with k = 3?',
-    'It receives zero probability|Its probability doubles|It becomes the fallback token',
-    'Only the k strongest candidates remain.',
     'Sort by score, retain k candidates and renormalize their mass. Fixed k controls the count regardless of whether the distribution is sharp or flat.',
     tune(
       'Extra choices after the leader',
@@ -100,8 +92,6 @@ export const decoding = [
   p(
     'Nucleus Sampling',
     'For sorted probabilities [0.50,0.30,0.15,0.05], how many tokens are needed to reach 90%?',
-    '3|2|4',
-    'Stop at the smallest prefix at or above the threshold.',
     'Top-p chooses a variable-size nucleus by cumulative probability. The final included token can push retained mass above p. Probabilities are normalized within the nucleus.',
     tune(
       'Top-p percent',
@@ -119,8 +109,6 @@ export const decoding = [
   p(
     'Local Winners Can Lose',
     'Path A starts at 0.6 and then takes a 0.4 completion. Path B starts at 0.4 and then takes a 0.9 completion. Which complete path is likelier?',
-    'B|A|They tie',
-    'Compare products, not first steps.',
     'Greedy search commits to A, losing the opportunity to choose B. A beam keeps several partial sequences, but pruning still cannot guarantee a global optimum in general.',
     swap('First token|Complete paths', 1, (x) =>
       probs(
@@ -133,10 +121,8 @@ export const decoding = [
     'The named completions have probabilities 0.24 and 0.36. Other endings carry the remaining mass. More likely strings need not be more useful answers.',
   ),
   p(
-    'Challenge · Where to Stop',
+    'Put it together · Where to Stop',
     'A model emits END before reaching its token budget. What does a generator configured to honor END do?',
-    'Stops that sequence|Always fills the remaining slots|Restarts training',
-    'The budget is a maximum.',
     'A generator can stop on an end ID, a length cap or application-specific criteria. Finishing at a length cap may leave a partial word or incomplete structured output.',
     tune(
       'Maximum new tokens',
@@ -167,8 +153,6 @@ export const training = [
   p(
     'Teacher Forcing',
     'During ordinary next-token pretraining, which prefix does the model see after an incorrect prediction?',
-    'The original training prefix|Only its own error|The next document',
-    'Targets already exist in the dataset.',
     'Teacher forcing feeds true preceding tokens at each position. With causal masking, all positions can be processed together. During generation a sampled error can become part of the next input.',
     swap('Training|Generation', 1, (x) =>
       ribbon(
@@ -184,8 +168,6 @@ export const training = [
   p(
     'Surprise Has a Price',
     'Which prediction receives the larger cross-entropy loss for the observed token?',
-    'Probability 0.01|Probability 0.8|Both incur the same loss',
-    'Evaluate −log p.',
     'For a one-hot target the loss is the negative log probability of the observed token. A confidently wrong prediction has a large penalty. Log base two measures bits and natural logs measure nats.',
     tune('Halvings of target probability', 8, 3, (x) =>
       curve(nums(9), x, 'p = ' + pct(2 ** -x) + ' · ' + x + ' bits of loss', 'Halvings'),
@@ -196,8 +178,6 @@ export const training = [
   p(
     'Mean Loss and Perplexity',
     'A model averages two bits of loss per token. What is its perplexity?',
-    '4|2|8',
-    'Invert the base-two logarithm.',
     'Perplexity is two raised to mean loss in bits, or e raised to mean loss in nats. It behaves like an effective number of equally likely choices. Comparisons depend on the tokenizer and dataset.',
     tune('Last token loss · bits', 7, 5, (x) =>
       bars(
@@ -214,8 +194,6 @@ export const training = [
   p(
     'Which Way Should a Logit Move?',
     'For softmax cross-entropy in nats the logit gradient is p − y. What is it for a correct class assigned 0.2?',
-    '−0.8|0.2|0.8',
-    'The target entry is one.',
     'Subtract the one-hot label from the predicted distribution. A negative gradient means a small descent step raises that logit. The gradient entries sum to zero because probabilities and labels both sum to one.',
     swap('Target A|Target B|Target C', 2, (x) =>
       bars(
@@ -232,8 +210,6 @@ export const training = [
   p(
     'Backpropagate a Signal',
     'A weight changes a hidden feature at rate 3. Loss changes with that feature at rate −2. What is the gradient through this path?',
-    '−6|1|6',
-    'Apply the chain rule.',
     'Multiply local derivatives along a path. When a parameter influences the loss by several routes, sum their contributions. Backpropagation reuses intermediate derivatives to do this efficiently.',
     tune('Second path contribution', 9, 6, (x) =>
       bars('First path|Second path|Total', [-6, x, x - 6], 'Combined gradient · ' + (x - 6), '', 9),
@@ -244,8 +220,6 @@ export const training = [
   p(
     'Take an Optimizer Step',
     'A scalar weight is 2 with gradient 4 and learning rate 0.1. What is its new value after plain gradient descent?',
-    '1.6|2.4|0.4',
-    'Subtract learning rate times gradient.',
     'A small update goes opposite the gradient. In the simulator, one positive binary example has loss log(1 + exp(−w)). Its gradient is sigmoid(w) − 1. Repeating it raises w.',
     tune('Updates', 8, 3, (x) => {
       const w = trajectory(1)
@@ -257,8 +231,6 @@ export const training = [
   p(
     'Learning Rate and Overshoot',
     'On loss L = w²/2, what happens at a learning rate of 2?',
-    'The sign flips with unchanged loss|It reaches zero in one step|It always shrinks slowly',
-    'The update is w ← (1 − rate)w.',
     'The local curvature limits the safe step size. A rate above two diverges on this quadratic. A model with many parameters has directions of different curvature, so a single rate is a compromise.',
     swap('0.5|1|2|2.2', 1, (x) => {
       const a = [0.5, 1, 2, 2.2][x]
@@ -272,10 +244,8 @@ export const training = [
     'Rate one sends w directly to zero. This perfect step is specific to the curvature of this example.',
   ),
   p(
-    'Challenge · One Training Step',
+    'Put it together · One Training Step',
     'When should gradients be applied if four microbatches are meant to simulate one large batch?',
-    'After all four contributions|After each token|Before computing loss',
-    'Keep the weights fixed during accumulation.',
     'Compute losses and gradients on successive microbatches, scale them to represent a mean over all valid targets, then perform one optimizer step. Taking a step between microbatches changes the gradient evaluation point.',
     order(
       'Update weights|Compute loss|Forward pass|Backpropagate|Clear old gradients',

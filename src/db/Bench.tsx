@@ -57,12 +57,10 @@ export function DatabaseBench({
   index,
   answer,
   change,
-  locked = false,
 }: {
   index: number
   answer: string
   change: (s: string) => void
-  locked?: boolean
 }) {
   const [snapshot, setSnapshot] = useState('')
   const [pinned, pin] = useState('')
@@ -83,7 +81,6 @@ export function DatabaseBench({
               <button
                 key={option}
                 aria-pressed={+current[j] === k}
-                disabled={locked}
                 onClick={() => change(current.slice(0, j) + k + current.slice(j + 1))}
               >
                 {option}
@@ -98,7 +95,6 @@ export function DatabaseBench({
           {pinned ? 'Unpin' : 'Pin to compare'}
         </button>
         <button
-          disabled={locked}
           onClick={() => {
             pin('')
             change('')

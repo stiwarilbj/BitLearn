@@ -71,14 +71,6 @@ So it’s absurd to describe the gap line by line. *From here to there: nothing.
       ),
     ],
     [],
-    [
-      '',
-      'Each additional bit doubles the number of entries. Four bytes per entry, 4,096 bytes in total: how many entries fit?',
-    ],
-    [
-      'One more bit in the address means twice as many lines in the table.',
-      'The table doesn’t grow with what you use, but with what you *could* use.',
-    ],
   ),
   lesson(
     [
@@ -142,15 +134,6 @@ We’ve saved space and paid with time. Next, we’ll try to get the time back.`
         balance('Less memory', 'More steps', 0),
       ),
     ],
-    [
-      '',
-      'One page is needed for the directory itself. What’s left can go to tables for the used areas.',
-    ],
-    [
-      'A table is only built where there’s something to describe.',
-      'The directory costs one page, and each used region costs one more.',
-    ],
-    'The program lives here.|Nobody uses it.|New objects live here.|Nothing to describe.|Nothing here, either.|Still nothing here.|The gap goes on.|The function calls live here.',
   ),
   lesson(
     [
@@ -202,14 +185,6 @@ Since programs often use neighboring pages, most of the walk is repeated again a
       ),
     ],
     [],
-    [
-      'Write 11 as a binary number with four digits. The first two digits belong to the directory.',
-      'Two digits for the directory, two for the entry. Put them one behind the other and read the number.',
-    ],
-    [
-      'The front digits choose the table, and the back digits choose the line in it.',
-      'A page number is an address in two parts, written without a comma.',
-    ],
   ),
   lesson(
     [
@@ -284,15 +259,6 @@ Think of it like this: with a miss, you have to look it up. With a fault, the bo
         ),
       ),
     ],
-    [
-      '',
-      'In one case the notebook knows nothing, but the big table still does. No kernel is needed for that.',
-    ],
-    [
-      'A miss in the notebook costs a few memory accesses. A missing page costs a trip to the disk.',
-      'TLB miss and page fault are two different things. The first is everyday life.',
-    ],
-    'The answer is in the notebook.|The hardware has to look it up in the big table.|The kernel and the disk have to help.',
   ),
   lesson(
     [
@@ -351,15 +317,6 @@ print(pages, "pages,", pages * page_kb - needs_kb, "KB wasted")`,
       ),
     ],
     [],
-    [
-      '',
-      'Sixteen entries should cover 256 KiB. How large does each page have to be? Then write that as a power of two.',
-    ],
-    [
-      'The same number of entries covers more if every page is larger.',
-      'Reach is entries times page size, so you can choose the size you need.',
-    ],
-    '32 × 4 KiB.|32 × 2 MiB.|32 × 1 GiB.',
   ),
   lesson(
     [
@@ -402,14 +359,6 @@ First find out where the time is spent. Here, almost all of it is spent on the f
       ),
     ],
     [],
-    [
-      '',
-      'Ten accesses at 18 ns on average make 180 ns in total. How many misses at 50 ns can you afford?',
-    ],
-    [
-      'Weigh each case by how often it occurs. Rare but expensive cases count more than you’d think.',
-      'A single additional miss per ten accesses moves the average by several nanoseconds.',
-    ],
   ),
   lesson(
     [
@@ -463,14 +412,6 @@ For programmers, there’s a lesson in it: don’t constantly return memory just
       ),
     ],
     [],
-    [
-      'Each core has its own notebook. If you change the big table, who tells the notebooks?',
-      'First, nobody may find the old entry anymore. Then the others are told, and you wait for their answers before the frame gets a new owner.',
-    ],
-    [
-      'A change in the table doesn’t reach the copies in the other cores by itself.',
-      'A frame may be reused only when nobody can still have the old way to it.',
-    ],
   ),
   lesson(
     [
@@ -527,14 +468,6 @@ Now comes the question of what happens when the memory is full.`,
           'Page table=Says **where** each page is, and what’s allowed.|TLB=Remembers the latest answers, so it’s **fast**.|Page fault=The moment when the **kernel** can step in.|Copy-on-write=Uses that moment to **put off work** that may never be needed.',
         ),
       ),
-    ],
-    [
-      'As long as nobody changes anything, one copy is enough for both. So what’s the moment when that’s over?',
-      'The six shared frames stay. Each page that the child writes to for the first time adds one more.',
-    ],
-    [
-      'Reading can be shared forever. It’s the first write that makes a copy necessary.',
-      'You pay for the pages that were changed, not for those that you have.',
     ],
   ),
 ]

@@ -12,31 +12,23 @@ test('the catalog has fifty distinct courses and marks the requested short cours
   for (const name of ['Docker and Kubernetes', 'Terminal Commands', 'Cloud-Native Architecture'])
     assert.ok(short.has(name))
 })
-test('eleven full units, with a distinct question and follow-up per lesson', () => {
+test('eleven full units, with a topic of its own for every lesson', () => {
   assert.equal(units.length, 11)
   assert.equal(lessons.length, 88)
   assert.equal(new Set(lessons.map((l) => l.prompt)).size, 88)
-  assert.equal(new Set(lessons.map((l) => l.task[0])).size, 88)
   units.forEach((_, i) => {
     const group = lessons.filter((l) => l.unit === i)
     assert.equal(group.length, 8)
-    assert.match(group.at(-1).title, /Challenge/)
+    assert.match(group.at(-1).title, /^Put it together/)
   })
   for (const lesson of lessons) {
-    const { display, choices, task, why, hint } = lesson
-    assert.ok(hint && why && task[3])
+    const { display, task, why } = lesson
+    assert.ok(why && (!task || task[3]))
     assert.equal(new Set(display.split('/').map((row) => row.split(',').length)).size, 1)
-    assert.equal(new Set(choices).size, choices.length)
-    if (task[1].includes('|')) {
-      const options = task[1].split('|')
-      assert.equal(new Set(options).size, options.length)
-      assert.equal([...new Set(task[2])].sort().join(''), task[2])
-      for (const index of task[2]) assert.ok(options[Number(index)])
-    }
   }
 })
 test('each interactive lesson has a reachable, mathematically valid solution', () => {
-  const labs = lessons.filter((l) => !l.task[1].includes('|'))
+  const labs = lessons.filter((l) => l.task)
   assert.equal(labs.length, 33)
   for (const {
     task: [, code, correct],

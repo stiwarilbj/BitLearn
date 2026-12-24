@@ -19,8 +19,6 @@ export const storage = [
   p(
     'Why Memory Has Layers',
     'Why put a small SRAM cache beside a large DRAM memory?',
-    'Balance low latency and high density|Make all memory equally fast|Eliminate every miss',
-    'Compare cost per bit with access time.',
     'An SRAM cell uses a feedback circuit to retain state under power. A DRAM cell stores charge more densely but requires sensing and refresh.',
     swap('SRAM only|DRAM only|Both', 2, (x) =>
       bars(
@@ -39,8 +37,6 @@ export const storage = [
   p(
     'Charge Leaks Away',
     'A DRAM cell holds a bit as charge on a tiny capacitor. Why refresh it even while power stays on?',
-    'Charge leaks over time|The address changes every cycle|SRAM writes erase it',
-    'A capacitor cannot preserve its state indefinitely.',
     'Refresh periodically senses and restores rows. It takes time and energy and can briefly prevent ordinary accesses.',
     tune('Ticks', 10, 6, (x) =>
       curve(
@@ -56,8 +52,6 @@ export const storage = [
   p(
     'Open a Row',
     'A DRAM bank is precharged. What does an ACTIVATE command select?',
-    'A row for sensing|One CPU register|A branch target',
-    'The column is selected later.',
     'The wordline connects a row of cells to bitlines. Sense amplifiers detect small voltage differences and restore the cell charges while holding the row open.',
     tune('Row', 3, 2, (x) =>
       heat(
@@ -73,8 +67,6 @@ export const storage = [
   p(
     'A Row Buffer Hit',
     'A bank already holds row 5 open. Which request avoids another activation?',
-    'A different column in row 5|The same column in row 6|Any row in that bank',
-    'Check the row before the column.',
     'A row hit can read the sense amplifiers directly. A different row in the same bank normally requires closing the old row first.',
     swap('Row 6|Row 5|Row 2', 1, (x) =>
       bars(
@@ -89,13 +81,13 @@ export const storage = [
   p(
     'Banks in Parallel',
     'Two requests need different rows. Which placement lets their activations overlap most easily?',
-    'Different banks|One shared row buffer|The same bank and different columns',
-    'Each bank has its own row state.',
     'Independent banks can overlap internal work. A shared channel still serializes data bursts and imposes command timing constraints.',
     swap('Same bank|Split banks', 1, (x) =>
       tracks(
         'Bank A|Bank B|Bus',
-        x ? ['A A R · ·', '· A A R ·', '· · A B ·'] : ['A A R P A A R', '· · · · · · ·', '· · A · · · A'],
+        x
+          ? ['A A R · ·', '· A A R ·', '· · A B ·']
+          : ['A A R P A A R', '· · · · · · ·', '· · A · · · A'],
         'A activate · R read · P precharge. Last row names the bus owner.',
       ),
     ),
@@ -105,8 +97,6 @@ export const storage = [
   p(
     'Bandwidth from Bursts',
     'A channel transfers eight bytes per beat and issues two beats per clock. How many bytes move in four clocks?',
-    '64|32|16',
-    'Multiply width by transfers per cycle and cycles.',
     'Burst transfers pay setup once and use consecutive data beats. Advertised transfer rate already counts the beats per second.',
     tune('Beats', 12, 8, (x) => bars('Transferred|Line', [8 * x, 64], 'Eight data bytes per beat.')),
     'Transfer one 64-byte cache line with no excess beats.',
@@ -115,8 +105,6 @@ export const storage = [
   p(
     'Keep Requests in Flight',
     'A link delivers one byte per ns after a latency of 64 ns. How many bytes must be outstanding to cover that latency?',
-    '64|1|4096',
-    'Multiply bandwidth by time in transit.',
     'The bandwidth-delay product estimates concurrency needed to keep the path busy. Independent misses can overlap when enough tracking entries exist.',
     tune('Outstanding lines', 10, 4, (x) =>
       bars('In flight|Needed', [x * 64, 256], '64 ns latency · 4 bytes per ns · 64 bytes per line.'),
@@ -125,10 +113,8 @@ export const storage = [
     'The path needs 256 bytes outstanding. Four independent cache lines supply that much.',
   ),
   p(
-    'Challenge · Change the Open Row',
+    'Put it together · Change the Open Row',
     'A bank has row A open but needs row B. Which command closes the old row?',
-    'PRECHARGE|READ|ACTIVATE B',
-    'The bank must return to a ready state before activating B.',
     'Precharge equalizes bitlines after the previous row has been restored. The next activation can then sense another row safely.',
     order(
       'Read column|Precharge A|Transfer data|Activate B',
@@ -147,8 +133,6 @@ export const storage = [
   p(
     'Split a Virtual Address',
     'With 4096-byte pages, how many bits form the byte offset?',
-    '12|4|16',
-    '4096 is two raised to what power?',
     'Translation replaces the virtual page number while preserving the offset. Page size determines where to split the address.',
     tune('Virtual byte', 63, 37, (x) =>
       word(
@@ -163,8 +147,6 @@ export const storage = [
   p(
     'Cache a Translation',
     'A TLB contains a valid translation granting read access. What work can the CPU usually skip on a matching read?',
-    'Walking the page table|Reading the requested data|Decoding the load',
-    'The translation cache holds mappings.',
     'A translation lookaside buffer maps a virtual page to a physical frame and permissions. A hit still needs the actual data access.',
     swap('Page 0|Page 1|Page 2', 2, (x) =>
       signal(
@@ -180,8 +162,6 @@ export const storage = [
   p(
     'Walking Tables',
     'A three-level page table needs one memory lookup per level. With no TLB hit or caching, how many total reads including the final data read?',
-    '4|3|1',
-    'The walk finds an address, then the load uses it.',
     'Each entry points to the next table until a leaf supplies the frame. A TLB miss can be resolved without a page fault when the mapping exists.',
     tune('Levels', 5, 4, (x) =>
       bars(
@@ -196,8 +176,6 @@ export const storage = [
   p(
     'Overlap Translation and Lookup',
     'A virtually indexed, physically tagged cache can start selecting a set early. Where should its set bits lie for a simple alias-free design?',
-    'Within the page offset|Only in the virtual page number|Inside a data byte',
-    'Which bits survive translation unchanged?',
     'Offset-based indexing starts array access alongside TLB lookup. The physical tag then validates the candidate line, so aliases reach the same set.',
     tune('Index bits', 9, 6, (x) =>
       budget('Byte offset|Set index', [6, x], 12, '4 KiB pages · 64-byte lines.'),
@@ -208,8 +186,6 @@ export const storage = [
   p(
     'An Address for a Device',
     'A store to one special address starts a device transfer. What makes this possible?',
-    'Memory-mapped I/O|A floating-point conversion|A larger stack',
-    'Address decoding can select a peripheral.',
     'A mapped device register responds to loads or stores with device-specific behavior. Access widths, ordering and caching rules can differ from ordinary RAM.',
     tune('Address', 7, 6, (x) =>
       line('Target', 'RAM RAM RAM RAM RAM RAM Go Ack', 'The last two addresses control a device.', x),
@@ -220,8 +196,6 @@ export const storage = [
   p(
     'Direct Memory Access',
     'A device must place a block in RAM. With DMA, who issues the bulk data transfers after setup?',
-    'A device or DMA engine|A CPU loop copying every byte|The branch predictor',
-    'Separate transfer setup from payload movement.',
     'The CPU prepares descriptors. A device can issue memory transactions within its allowed address space, and the CPU later checks completion and data visibility.',
     tune('Blocks', 8, 4, (x) =>
       bars(
@@ -236,8 +210,6 @@ export const storage = [
   p(
     'Polling or Interrupts?',
     'A sensor rarely produces data. What allows the core to do unrelated work without repeatedly reading status?',
-    'A completion interrupt|A tight polling loop|A longer instruction word',
-    'The device can signal an event.',
     'Interrupts trade continuous polling for event handling overhead. Very frequent events may benefit from batching or polling instead.',
     tune('Events', 10, 5, (x) =>
       bars('Polling|Interrupts', [30, 6 * x], 'CPU cycles in one interval · six per handler.'),
@@ -246,10 +218,8 @@ export const storage = [
     'Five events cost thirty handler cycles. Above this point fixed polling costs less in this simplified interval.',
   ),
   p(
-    'Challenge · Receive a Packet',
+    'Put it together · Receive a Packet',
     'A device signals a completed DMA receive. Why must software follow the platform’s synchronization rules before reading the payload?',
-    'To ensure the new bytes are visible|To change the packet length|To select a predictor',
-    'Completion and CPU visibility depend on the interface contract.',
     'Device ownership, memory ordering and cache maintenance belong to the DMA contract. Here the driver synchronizes after observing completion and before reading data.',
     order(
       'Handle completion|Publish buffer|Read payload|Synchronize for CPU|Device writes bytes',

@@ -72,14 +72,6 @@ No program can read another one’s memory, since it doesn’t even have an addr
       ),
     ],
     [],
-    [
-      'A virtual address is split in two. The page part gets translated, and the offset is left alone. Which digits belong to which part here?',
-      'A page has 16 bytes. Where does page 2 start, if you count from 0? Then go five further.',
-    ],
-    [
-      'Only the front part is swapped. The rest stays as it is.',
-      'A page number and a position are enough for an address.',
-    ],
   ),
   lesson(
     [
@@ -125,15 +117,6 @@ You could throw them all away. That’s how it used to be, and afterward everyth
       ),
     ],
     [],
-    [
-      'Translating an address takes several steps. The TLB remembers recent answers so that they can be skipped. For each read, ask: how often does it have to go to memory?',
-      'Which page is already in the table, and which frame does it lead to? Any address on that page will do.',
-    ],
-    [
-      'Two caches, two chances. You need luck with both of them.',
-      'If the translation is known, no table has to be read.',
-    ],
-    'Both answers are close by.|One trip, for the data.|Several trips, for the table and the data.|Nothing’s slower than that.',
   ),
   lesson(
     [
@@ -180,14 +163,6 @@ The upper levels are nearly always the same, since a program uses pages that are
       ),
     ],
     [],
-    [
-      'A page table with several levels saves space. The price is one trip to memory for each level, and one more for the data itself.',
-      'Five reads in all, and the last one is for the data. What’s left for the table?',
-    ],
-    [
-      'Each level is one more trip, before you’ve seen even a single byte.',
-      'The data comes last. Everything before it is just looking up.',
-    ],
   ),
   lesson(
     [
@@ -233,14 +208,6 @@ If the set comes only from the offset, that can’t happen. Both names lead to t
       ),
     ],
     [],
-    [
-      'Which bits of the address are the same before and after the translation? Those are the ones you can use before you know the answer.',
-      'A page has 12 offset bits, and 6 of them are used for the byte in the line. How many are left?',
-    ],
-    [
-      'What isn’t translated is known right away.',
-      'The page size limits how large such a cache can be, unless you add ways.',
-    ],
   ),
   lesson(
     [
@@ -293,15 +260,6 @@ If *start* arrived before *address*, it’d write to the wrong place. If the sta
       ),
     ],
     [],
-    [
-      'Some addresses don’t lead to memory. They lead to a device, and writing to them makes something happen. Would it matter if you read twice?',
-      'The table says what each address does. Which one starts something, and which one only confirms?',
-    ],
-    [
-      'Memory is patient. With a device, each access can change something.',
-      'A single address is a button. Which one you press makes the difference.',
-    ],
-    'That’s what memory is for.|Reading changes nothing.|Writing makes something happen.|Reading uses it up.',
   ),
   lesson(
     [
@@ -359,14 +317,6 @@ That’s why devices get a translation of their own, just like programs. It’s 
       ),
     ],
     [],
-    [
-      'With DMA, the processor only says what should be done. Who does the carrying afterward?',
-      'Setting it up always costs the same. Copying costs more with each block. When are they four to one?',
-    ],
-    [
-      'The processor gives the order and then has time for other things.',
-      'The more there is to carry, the more it pays to let someone else do it.',
-    ],
   ),
   lesson(
     [
@@ -419,15 +369,6 @@ Then it turns the bell back on. So you get the best of both: silence when nothin
       ),
     ],
     [],
-    [
-      'Should the processor keep asking a device, or wait to be told? It depends on how often something happens. How often would you ask for nothing?',
-      'Asking has a fixed price of thirty. Each message costs six. When are they equal?',
-    ],
-    [
-      'The rarer it is, the more it’s worth waiting to be told.',
-      'At some point, being interrupted costs more than constantly checking.',
-    ],
-    'Asking would almost always be for nothing.|There’s always something new.|One message for many things.',
   ),
   lesson(
     [
@@ -484,14 +425,6 @@ So far, though, there’s been only one core. What if there are eight, and all o
           'TLB=Translations it knows **by heart**.|Page table=A **tree** with the real places.|Memory-mapped=An address that’s really a **button**.|DMA=The device does the **carrying** itself.',
         ),
       ),
-    ],
-    [
-      'The card says it’s done. But is what it wrote already where the processor will look for it?',
-      'Hand it over, let it be filled, hear about it, make sure, and only then read. What has to come before what?',
-    ],
-    [
-      '“Done” means that the data is on its way. Whether you can see it is a second question.',
-      'It’s always clear who owns the buffer at the moment. That’s what makes it safe.',
     ],
   ),
 ]

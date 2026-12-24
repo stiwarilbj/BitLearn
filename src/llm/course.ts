@@ -62,14 +62,12 @@ export const languageLessons: LanguageLesson[] = [
   cases,
 ]
   .flat()
-  .map(({ title, prompt, choices, hint, why, demo, goal, reason }, i) => ({
+  .map(({ title, prompt, why, demo, goal, reason }, i) => ({
     id: i + 273,
     title,
     unit: Math.floor(i / 8),
     minutes: [7, 8, 8, 9, 9, 10, 10, 12][i % 8],
     prompt,
-    choices,
-    hint,
     why,
     demo,
     display: demo.label,

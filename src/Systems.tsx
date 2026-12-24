@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
@@ -189,7 +188,7 @@ export function Trace({ lesson: l }: { lesson: SystemsLesson }) {
     </div>
   )
 }
-type Props = { id: number; d: Drill; value: string; locked: boolean; choose: (v: string) => void }
+type Props = { id: number; d: Drill; value: string; choose: (v: string) => void }
 function Tools({ undo, reset }: { undo?: () => void; reset?: () => void }) {
   return (
     <div className="transport">
@@ -207,18 +206,16 @@ function Tools({ undo, reset }: { undo?: () => void; reset?: () => void }) {
 function Servers({
   run,
   select,
-  disabled,
   chosen,
 }: {
   run: Snapshot
   select: (n: number) => void
-  disabled: boolean
   chosen?: number
 }) {
   return (
     <div className="machines">
       {run.versions.map((v, i) => (
-        <button key={i} disabled={disabled} aria-pressed={chosen === i} onClick={() => select(i)}>
+        <button key={i} aria-pressed={chosen === i} onClick={() => select(i)}>
           <SystemIcon icon={run.delays[i] ? Server : CloudOff} index={run.delays[i] ? i : 3} />
           <b>
             {destinations[i]} · v{v}
@@ -229,13 +226,11 @@ function Servers({
     </div>
   )
 }
-export function SystemExperiment({ id, d, value, locked, choose }: Props) {
-  const change = (i: number) =>
-    choose(value.includes('' + i) ? value.replace('' + i, '') : [...value, '' + i].sort().join(''))
+export function SystemExperiment({ id, d, value, choose }: Props) {
   const tools = (
     <Tools
-      undo={!locked && value ? () => choose(value.slice(0, -1)) : undefined}
-      reset={!locked && value ? () => choose('') : undefined}
+      undo={value ? () => choose(value.slice(0, -1)) : undefined}
+      reset={value ? () => choose('') : undefined}
     />
   )
   if (d.type === 'route') {
@@ -249,8 +244,8 @@ export function SystemExperiment({ id, d, value, locked, choose }: Props) {
         <strong>
           Read {turn + 1} of {d.runs.length} · {run.floor ? 'Minimum v' + run.floor : 'Any version'}
         </strong>
-        <Servers run={run} select={select} chosen={last} disabled={locked} />
-        <button className="wait" disabled={locked} aria-pressed={last === 3} onClick={() => select(3)}>
+        <Servers run={run} select={select} chosen={last} />
+        <button className="wait" aria-pressed={last === 3} onClick={() => select(3)}>
           <Hourglass />
           Wait
         </button>
@@ -272,11 +267,7 @@ export function SystemExperiment({ id, d, value, locked, choose }: Props) {
         </strong>
         <Diagram id={id} n={n} />
         <div className="slider">
-          <button
-            disabled={locked || n === d.min}
-            aria-label="Decrease"
-            onClick={() => choose(String(n - 1))}
-          >
+          <button disabled={n === d.min} aria-label="Decrease" onClick={() => choose(String(n - 1))}>
             <ChevronLeft />
             {d.min}
           </button>
@@ -286,14 +277,9 @@ export function SystemExperiment({ id, d, value, locked, choose }: Props) {
             value={n}
             min={d.min}
             max={d.max}
-            disabled={locked}
             onChange={(e) => choose(e.target.value)}
           />
-          <button
-            disabled={locked || n === d.max}
-            aria-label="Increase"
-            onClick={() => choose(String(n + 1))}
-          >
+          <button disabled={n === d.max} aria-label="Increase" onClick={() => choose(String(n + 1))}>
             {d.max}
             <ChevronRight />
           </button>
@@ -302,63 +288,6 @@ export function SystemExperiment({ id, d, value, locked, choose }: Props) {
       </section>
     )
   }
-  const sequence = d.type === 'order'
-  return (
-    <section className="systemwork">
-      {sequence ? (
-        <>
-          <strong>Tap the events in order.</strong>
-          <div className="ordering" aria-live="polite">
-            {d.items.map((_, i) => (
-              <div key={i} className={value[i] ? 'filled' : ''}>
-                <b>{i + 1}</b>
-                {value[i] ? d.items[+value[i]] : '…'}
-              </div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <strong>Select all that apply.</strong>
-      )}
-      {d.type === 'cluster' ? (
-        <div className="machines">
-          {d.nodes.map((name, i) => (
-            <button
-              key={i}
-              disabled={locked}
-              aria-pressed={value.includes('' + i)}
-              onClick={() => change(i)}
-            >
-              <SystemIcon icon={Server} index={i} />
-              <b>{name}</b>
-              <small>{d.tags[i]}</small>
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="choices multi">
-          {d.items.map((item, i) => {
-            const selected = value.includes('' + i)
-            return (
-              <button
-                key={i}
-                disabled={locked || (sequence && selected)}
-                className={selected ? (locked ? 'picked pass' : 'picked') : ''}
-                aria-pressed={selected}
-                onClick={() => (sequence ? choose(value + i) : change(i))}
-              >
-                <span className="tick">
-                  {selected && (sequence ? value.indexOf('' + i) + 1 : <Check size={16} />)}
-                </span>
-                {item}
-              </button>
-            )
-          })}
-        </div>
-      )}
-      {sequence && tools}
-    </section>
-  )
 }
 
 // An editable, deterministic replication trace. Receipt and application are separate events.
@@ -389,7 +318,7 @@ export function ReplicaLab() {
       <strong>
         Tick {tick} · {tick ? 'Ready saved at v8' : 'All copies show Draft at v7'}
       </strong>
-      <Servers run={run} chosen={chosen} select={read} disabled={false} />
+      <Servers run={run} chosen={chosen} select={read} />
       <div className="path-read" aria-live="polite">
         {chosen === undefined
           ? 'Pick a server to inspect its response.'

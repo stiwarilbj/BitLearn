@@ -2,25 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { language, isLanguage, courseOf, isLast } from '../src/courses.ts'
 import { labMenu, languageLinks, labByUnit } from '../src/llm/course.ts'
-import {
-  nums,
-  sum,
-  dot,
-  rotate,
-  softmax,
-  merge,
-  truncate,
-  sample,
-  showKey,
-  advice,
-} from '../src/llm/model.ts'
+import { nums, sum, dot, rotate, softmax, merge, truncate, sample } from '../src/llm/model.ts'
 import { trainCopy, copyHead, copyRead, forward, bpe, fit, memory } from '../src/llm/math.ts'
 import { empty, validate } from '../src/progress.ts'
 
 const { lessons, units } = language
 const near = (actual, expected, eps = 1e-10) =>
   assert.ok(Math.abs(actual - expected) < eps, actual + ' differs from ' + expected)
-test('16 LLM units each contain seven explorations and a final challenge', () => {
+test('16 LLM units each contain seven topics and one that puts them together', () => {
   assert.equal(lessons.length, 128)
   assert.equal(units.length, 16)
   assert.equal(new Set(labMenu.map(([k]) => k)).size, 7)
@@ -34,7 +23,7 @@ test('16 LLM units each contain seven explorations and a final challenge', () =>
     const rows = lessons.filter((l) => l.unit === u)
     assert.equal(rows.length, 8)
     assert.deepEqual(
-      rows.map((l) => l.title.startsWith('Challenge ·')),
+      rows.map((l) => l.title.startsWith('Put it together · ')),
       nums(8).map((i) => i === 7),
     )
   }
@@ -44,12 +33,9 @@ test('16 LLM units each contain seven explorations and a final challenge', () =>
     assert.equal(courseOf(l.id), language)
     assert.equal(isLast(l.id), i === 127)
     assert.ok(l.minutes > 0 && l.minutes <= 15)
-    assert.equal(new Set(l.choices).size, 3, l.title)
-    assert.ok(l.hint && l.why && l.task[3])
+    assert.ok(l.why && l.task[3])
     const d = l.demo
     assert.equal(l.task[2], d.key)
-    assert.doesNotMatch(showKey(d), /undefined|NaN/)
-    assert.ok(advice(d, ''))
     if (d.max) {
       assert.notEqual(d.start, +d.key, l.title)
       for (const x of [d.start, +d.key]) assert.ok(nums(d.max + 1).includes(x), l.title)
@@ -104,21 +90,18 @@ test('Each visualization renders finite, dimensionally consistent data at every 
   }
   assert.equal(shapes.size, 7)
 })
-test('Backups preserve all language answers and reject impossible controls', () => {
+test('Answers saved by an older version survive a backup', () => {
   const progress = empty()
   for (const l of lessons) progress.work[l.id] = { at: l.id, step: 1, answer: l.demo.key }
   const copy = validate(JSON.parse(JSON.stringify(progress)))
   assert.equal(copy.work[400].answer, '245130')
   for (const l of lessons) assert.equal(copy.work[l.id].answer, l.demo.key)
   for (const [id, answer] of [
-    [273, '5'],
-    [273, '000'],
-    [400, '122'],
-    [400, '8'],
     [400, 'x'],
-  ]) {
+    [400, '12345678901'],
+    [400, 5],
+  ])
     assert.throws(() => validate({ ...progress, work: { [id]: { step: 1, at: 1, answer } } }))
-  }
 })
 test('Stable softmax, joint rotations and deterministic top-k and nucleus boundaries', () => {
   const weights = softmax([10000, 9999, -Infinity])

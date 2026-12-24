@@ -96,15 +96,6 @@ print("still open:", len(still_open), still_open)`,
         ),
       ),
     ],
-    [
-      '',
-      'Ask for each item: if one of the two changed it, would the other one be disturbed? Things that never change can be shared.',
-    ],
-    [
-      'Whatever never changes can be shared. Whatever changes needs one copy per process.',
-      'Data that’s written stays private, and so does the place in the code.',
-    ],
-    'It’s only read, so one copy is enough.|Each process has its own number.|Everybody writes a different text.|Each one is at a different place.',
   ),
   lesson(
     [
@@ -147,15 +138,6 @@ A blocked process isn’t a sign of trouble. It’s good manners.`,
       ),
     ],
     [],
-    [
-      '',
-      'A key was pressed, but another task has the core. Which state means *I could run if you let me*?',
-    ],
-    [
-      'Only one of the three states needs the processor right now. The others need permission or news.',
-      'News turns blocked into ready. Only the scheduler turns ready into running.',
-    ],
-    'It’s using the core at this moment.|It lacks nothing but the core.|Without a key, it has nothing to do.',
   ),
   lesson(
     [
@@ -213,14 +195,6 @@ print("uses the core:", "0 %" if state == "S" else "for a moment")`,
       ),
     ],
     [],
-    [
-      'The next task needs the core’s registers for itself. So where can the kernel put what belongs to the old one?',
-      'To restart P7, somebody has to choose it and then find its saved values. A property of the hardware helps with neither.',
-    ],
-    [
-      'Everything the kernel must remember about a paused task is in a record that belongs to it.',
-      'Two kinds of facts are in it: those for choosing a task, and those for continuing it.',
-    ],
   ),
   lesson(
     [
@@ -291,11 +265,6 @@ print(prints[first] + prints[second])`,
         ),
       ),
     ],
-    ['', 'Count only the *new* ones. The process you started with doesn’t count as a child.'],
-    [
-      'After a fork, both copies run the next line, so the next fork happens in each of them.',
-      'Every round doubles the crowd, and the one you started with is always part of it.',
-    ],
   ),
   lesson(
     [
@@ -355,14 +324,6 @@ Open files stay for a good reason. That’s how the shell gives a program its in
       ),
     ],
     [],
-    [
-      'A successful exec changes what a process does. Think of an actor who changes the costume but stays on stage.',
-      'One of the three actions creates somebody new, one ends somebody, and one turns somebody into something else.',
-    ],
-    [
-      'Exec changes the program inside a process. The process, with its number, stays.',
-      'A fork gives you another process, and an exec gives you another program.',
-    ],
   ),
   lesson(
     [
@@ -414,14 +375,6 @@ Imagine a server that starts a child per visitor and never waits. After a few da
       ),
     ],
     [],
-    [
-      'The child has finished its work. But it left a message behind, and nobody has read it so far.',
-      'Each wait collects one result. How many have to be collected so that two are left?',
-    ],
-    [
-      'A process isn’t completely gone until somebody has asked how it ended.',
-      'Every status that isn’t collected keeps one line in the process table.',
-    ],
   ),
   lesson(
     [
@@ -472,14 +425,6 @@ Less often: longer turns, or let programs collect their work. Cheaper: switch be
       ),
     ],
     [],
-    [
-      'Switching between programs takes time in which no real work gets done. Compare it with the whole round, not only with the useful part.',
-      'One millisecond of switching should be at most a tenth of the *whole* round, useful work included.',
-    ],
-    [
-      'The loss is measured against the whole round, not only against the useful part.',
-      'Longer turns waste less, but they make everybody wait longer.',
-    ],
   ),
   lesson(
     [
@@ -545,14 +490,5 @@ The command \`ps\` itself appears in its own list. Its parent is your shell. You
         ),
       ),
     ],
-    [
-      '',
-      'The parent can collect a result only once there is one. And the child can finish only after it has run.',
-    ],
-    [
-      'The shell stays alive because it’s the copy that turns into the command.',
-      'Fork, exec, exit, wait: every command you type goes through these four steps.',
-    ],
-    'First there has to be a copy.|The copy changes its costume.|It works and ends.|The parent wakes up and reads the result.',
   ),
 ]

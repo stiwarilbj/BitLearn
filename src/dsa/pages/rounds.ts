@@ -70,15 +70,6 @@ Then write it. It’ll be six lines, and you’ll know what each one is for.`,
         ),
       ),
     ],
-    [
-      '',
-      'For each arrival, look back three places at most. Is the same key there? A match that’s further away doesn’t count.',
-    ],
-    [
-      'The most recent time of a key is all you need, since every earlier one is even further away.',
-      'An arrival is a repeat only if the same key came up within the allowed distance.',
-    ],
-    'Nothing came before it.|4 is less than the limit of 10.|The gap to 4 is 16 seconds.|The gap to 20 is only 5 seconds.',
   ),
   lesson(
     [
@@ -173,14 +164,6 @@ The first repair joins two good stretches, so it helps the most. The next ones a
         ),
       ),
     ],
-    [
-      'Imagine a window that may contain a limited number of damaged samples. How does that number change when the window grows?',
-      'Count the zeros inside the window. You may have two. When a third one comes in, the left edge has to move past the first.',
-    ],
-    [
-      'Growing the window can only add damaged samples, so the edges never need to turn around.',
-      'The best stretch contains no more damaged samples than you can repair.',
-    ],
   ),
   lesson(
     [
@@ -242,15 +225,6 @@ In an interview, write the check first, and try it on one or two numbers. Then p
         ),
       ),
     ],
-    [
-      '',
-      'Test a capacity by filling the first trip as far as possible. If the second trip can’t hold the rest, it’s too small.',
-    ],
-    [
-      'If a capacity works, every larger one works too, so you can search for the turning point.',
-      'The answer is a capacity that works while the next smaller one fails.',
-    ],
-    'It can’t even hold the group of five.|4, then 3, then 5: that’s three trips already.|4 + 3, then 5 + 2: two trips.|7, then 7, with seats left over.',
   ),
   lesson(
     [
@@ -307,14 +281,6 @@ print("rooms:", len(free_at))`,
       ),
     ],
     [],
-    [
-      '',
-      'Look at each booking in turn. Which room is empty at that moment? Update its end time before you go on.',
-    ],
-    [
-      'The room that becomes free first decides whether a booking needs a new one.',
-      'Each assignment changes when a room is free again, so the order of the bookings matters.',
-    ],
   ),
   lesson(
     [
@@ -371,14 +337,6 @@ What should your program return then? An empty list, \`None\`, an error? Decide 
           'found=0 seen>=1',
         ),
       ),
-    ],
-    [
-      'Knowing how far away the goal is doesn’t tell you where to walk. What would you have to note at each square to find the way back?',
-      'Only move between squares that share a side, and avoid the walls. Look for the way through the middle.',
-    ],
-    [
-      'If every square remembers where it was reached from, the route can be read off backward.',
-      'The first route that reaches the goal in a layered search is a shortest one.',
     ],
   ),
   lesson(
@@ -448,14 +406,6 @@ print("finished after", first + layout + printing, "days")`,
         ),
       ),
     ],
-    [
-      'A task starts when the last thing it’s waiting for has finished. So first find out which of the two takes longer.',
-      'Add up the days along each chain of tasks. The longest chain decides when everything is finished.',
-    ],
-    [
-      'A task can’t begin before the slowest of the things it needs is done.',
-      'The longest chain of tasks sets the end date, even if everything else is faster.',
-    ],
   ),
   lesson(
     [
@@ -513,12 +463,6 @@ print("ways to read it:", ways[-1])`,
       ),
     ],
     [],
-    ['', 'Try to place the cuts. A zero never stands alone, and a pair must be 26 at most.'],
-    [
-      'Each position can end a one-digit letter or a two-digit one, if both are allowed.',
-      'A zero has to join the digit in front of it, and that removes some of the choices.',
-    ],
-    '27 is too large for a letter, so only 2, 7.|The zero needs the 2: 1, 20.|1, 2 or 12.|2, 6 or 26.|There’s no letter 30 and no letter 0.',
   ),
   lesson(
     [
@@ -570,14 +514,6 @@ New problems are rarely entirely new. They’re old pieces in a new arrangement,
 Ask before you assume. Say the simple solution first, and say what it costs. Look for the work that’s done twice. Test the odd cases yourself, before somebody else does. And if you’re stuck, say what you see. That’s what the person across the table wants to know: how you think.`,
         steps('Ask|Say the simple version|Find the wasted work|Improve it|Test the odd cases'),
       ),
-    ],
-    [
-      'The rule for *many* jobs ignores what each one pays. Look for an example in which one job is worth more than two others.',
-      'Compare a few schedules without overlaps and add up what they pay. One job may start in the moment another one ends.',
-    ],
-    [
-      'As soon as jobs pay differently, taking the most jobs is no longer the best plan.',
-      'The best schedule weighs each job against everything it would block.',
     ],
   ),
 ]

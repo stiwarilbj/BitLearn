@@ -3,8 +3,6 @@ export const threads = [
   p(
     'Threads Inside a Process',
     'Two threads in a conventional process use which common resource?',
-    'Address space|Program counter|Register snapshot',
-    'Look for process-wide resources.',
     'A thread is an execution stream. Threads in one process share mappings and can communicate through ordinary memory, so unsynchronized writes can interfere.',
     pick(
       'Heap|Instruction pointer|Open file table|Global variables|Register values',
@@ -17,8 +15,6 @@ export const threads = [
   p(
     'Separate Stacks',
     'Why do two threads need distinct active stacks?',
-    'Their call histories can differ|Only one can call functions|Every call forks a process',
-    'Follow nested calls independently.',
     'A stack holds call frames and local data. Threads normally use separate stack regions, though another thread with a valid pointer can access them.',
     tune('Thread B depth', 6, 4, (x) =>
       budget('A frames|B frames', [3, x], 7, 'One unit per frame · shared reservation of 7'),
@@ -29,8 +25,6 @@ export const threads = [
   p(
     'Interleaving Instructions',
     'Can two threads race on just one CPU?',
-    'Yes, through preemption|Only with two CPUs|Only in different processes',
-    'Pause between a read and a write.',
     'A scheduler can interrupt a multi-instruction operation between its parts. Assume individually atomic loads and stores in this simulated machine.',
     swap('A then B|Both read first|B then A', 1, (x) =>
       line(
@@ -45,8 +39,6 @@ export const threads = [
   p(
     'The Missing Increment',
     'A and B both save 4 locally, add one and store. What is the final shared value?',
-    '5|6|4',
-    'The stores use saved copies.',
     'This read-modify-write spans multiple steps. Two stores can complete even when only one increment survives.',
     tune('Executed steps', 6, 5, (x) =>
       tracks(
@@ -62,8 +54,6 @@ export const threads = [
   p(
     'Split Critical Sections',
     'A worker checks for one remaining seat and reserves it later. Where can a competitor intervene?',
-    'Between check and reservation|Only before startup|Only after both finish',
-    'An invariant spans multiple actions.',
     'Even individually protected operations can be wrong when the decision and update must be indivisible. Protect the entire check-and-act sequence.',
     swap('Check only|Reserve only|Both together', 2, (x) =>
       ribbon('Protected work', 'Parse|Check|Reserve|Notify', 'One shared seat', [[1], [2], [1, 2]][x]),
@@ -74,8 +64,6 @@ export const threads = [
   p(
     'Joining a Worker',
     'How can a parent thread wait until a worker result is ready at thread termination?',
-    'Join the worker|Sleep for a guessed delay|Raise its own priority',
-    'Wait for a specific completion.',
     'A successful join synchronizes with thread termination. A timed delay can expire before the work finishes.',
     order(
       'Consume result|Start worker|Worker exits|Worker writes|Join returns',
@@ -92,8 +80,6 @@ export const threads = [
   p(
     'Worker Pools',
     'Why limit the number of active workers?',
-    'Bound resource use|Guarantee zero wait|Prevent any parallelism',
-    'Each worker needs memory.',
     'Pools reuse workers across jobs and bound concurrency. Unbounded queues can still grow under sustained overload.',
     gauges(
       'Workers',
@@ -107,10 +93,8 @@ export const threads = [
     'Five two-MiB stacks fit. Five jobs must wait until a worker finishes, even if additional work is available.',
   ),
   p(
-    'Challenge · Parallel Counting',
+    'Put it together · Parallel Counting',
     'How can eight threads count events without touching a shared counter on every event?',
-    'Accumulate locally then reduce|Remove all writes|Reset the counter repeatedly',
-    'Separate independent work from aggregation.',
     'Private accumulation avoids contention on one shared location. A final reduction must still see every worker’s completed subtotal.',
     order(
       'Sum subtotals|Publish result|Count locally|Join all workers|Split input',
@@ -123,8 +107,6 @@ export const threads = [
   p(
     'Atomic Test and Set',
     'Two cores atomically exchange a lock bit with 1. Initially it is zero. How many can observe the old value zero before release?',
-    'One|Two|None',
-    'Atomic exchanges occur in a single order.',
     'The first exchange sets the bit and receives zero. Later attempts receive one until the owner releases. A real lock also needs suitable memory ordering.',
     swap('A wins|B wins|No release', 1, (x) =>
       line(
@@ -139,8 +121,6 @@ export const threads = [
   p(
     'Compare and Swap',
     'A compare-and-swap expects 5, proposes 8 and finds 6. What happens to memory?',
-    'It remains 6|It becomes 8|It becomes 5',
-    'Compare before replacing.',
     'An atomic conditional update succeeds only when the observed value matches the expectation. Retry loops recompute from fresh state.',
     tune('Expected value', 9, 6, (x) =>
       ribbon(
@@ -157,8 +137,6 @@ export const threads = [
   p(
     'Spin or Sleep?',
     'A lock owner will sleep for a long I/O operation. What usually saves waiting CPU time?',
-    'Block the waiter|Spin continuously|Double the spin rate',
-    'Can the lock become available soon?',
     'Spinning avoids a sleep and wakeup on short waits. Blocking frees the processor, but requires parking and waking a thread.',
     gauges(
       'Wait ticks',
@@ -174,8 +152,6 @@ export const threads = [
   p(
     'Counting Semaphores',
     'A semaphore starts with three permits. Two successful waits consume how many remaining permits?',
-    'One remains|Two remain|None remain',
-    'Each successful wait takes one.',
     'A counting semaphore limits simultaneous access to a pool. A post returns capacity and may wake a blocked waiter.',
     tune('Arrivals', 8, 6, (x) =>
       bars('Using|Waiting', [Math.min(x, 4), Math.max(0, x - 4)], 'Four permits · no departures yet'),
@@ -186,8 +162,6 @@ export const threads = [
   p(
     'Conditions and Predicates',
     'A waiter wakes up after a condition signal. Why check its predicate again?',
-    'Another waiter may have consumed the item|A signal locks the item forever|The queue must be full',
-    'A wakeup is an opportunity to check.',
     'A condition wait atomically releases its mutex and waits. On return it has reacquired the mutex. The predicate can still be false.',
     order(
       'Recheck predicate|Lock mutex|Consume if ready|Wait and release|Find queue empty',
@@ -200,8 +174,6 @@ export const threads = [
   p(
     'Bounded Buffer',
     'A queue of capacity five contains three messages. How many more can enter without a removal?',
-    '2|3|5',
-    'Subtract occupied slots.',
     'Consumers need an available item and producers need a free slot. Separate counts track these conditions while a lock protects the data structure.',
     tune(
       'Items removed',
@@ -216,8 +188,6 @@ export const threads = [
   p(
     'Readers and Writers',
     'What concurrency does a reader-writer lock permit while no writer holds it?',
-    'Several readers|Several writers|One writer plus readers',
-    'Read-only access leaves state unchanged.',
     'Shared acquisitions can overlap. Exclusive access requires all readers to leave. Admission policy determines whether waiting writers can starve.',
     pick(
       'R1 and R2|R1 and W1|W1 and W2|R1 and R2 and R3',
@@ -228,10 +198,8 @@ export const threads = [
     'Any group made solely of readers is compatible here. A writer would need exclusive ownership.',
   ),
   p(
-    'Challenge · Build a Barrier',
+    'Put it together · Build a Barrier',
     'When may a four-worker barrier release its first phase?',
-    'After all four arrive|After the first arrival|After any two arrivals',
-    'A barrier separates phases.',
     'A barrier makes every participating worker finish one phase before workers cross to the next. Reusable barriers also distinguish generations.',
     tune('Time', 9, 7, (x) =>
       tracks(

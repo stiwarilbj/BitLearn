@@ -66,15 +66,6 @@ A user’s status, a counter or a config flag is a register. If you understand t
       ),
     ],
     [],
-    [
-      '',
-      'Both intervals are given. Find where they start to share time, and take the first tick that belongs to both.',
-    ],
-    [
-      'Two operations overlap when they share some time, and only then is their order open.',
-      'The overlap begins at the later start and lasts until the earlier end.',
-    ],
-    'Shares seconds 4 to 6.|Shares seconds 2 and 3.|Lies entirely inside the write.|Starts a second after the write is done.',
   ),
   lesson(
     [
@@ -141,14 +132,6 @@ So it’s common to use a small, slow, strict storage for a handful of decisions
         ),
       ),
     ],
-    [
-      'The write is completely over when the read begins. Imagine each of them as a single instant inside its interval. Which one is first?',
-      'The operations don’t overlap, so there’s only one possible order. The read returns whatever was written last before it.',
-    ],
-    [
-      'If a write is finished before a read begins, a linearizable read must return it.',
-      'Without any overlap, the order in the register is the order in real time.',
-    ],
   ),
   lesson(
     [
@@ -194,15 +177,6 @@ They’ve found mistakes in many well-known databases. Most of those mistakes we
       ),
     ],
     [],
-    [
-      '',
-      'The read returned the old value, so the write has to come after it. The write wins a tie, so tick 5 itself doesn’t work.',
-    ],
-    [
-      'Only during an overlap may a read return either the old value or the new one.',
-      'The value a read returns limits where the write can have taken place.',
-    ],
-    'The write hasn’t begun.|Either order is possible.|The write is finished, so it counts.',
   ),
   lesson(
     [
@@ -265,15 +239,6 @@ So this isn’t only about data centers. It’s about any place with more than o
         ),
       ),
     ],
-    [
-      '',
-      'Each person’s steps have to stay in their own order. Each read must return the last value written before it in your list.',
-    ],
-    [
-      'Sequential consistency keeps each person’s order but doesn’t follow the clock on the wall.',
-      'A read has to sit between the write it returns and the next write.',
-    ],
-    'In the order Ann wrote them.|He’s late, but the order is right.|Very late, and still in order.|That turns Ann’s writes around.',
   ),
   lesson(
     [
@@ -323,14 +288,6 @@ Promise more, for example one single order for all, and that’s no longer possi
 If two people must not do the same thing, you need more than a good order. You need them to *agree*.`,
         lanes('Ana|Seat 4|Ben', '0>1 Book it|2>1 Book it|1 Two bookings'),
       ),
-    ],
-    [
-      'One of these events only makes sense because of another. That pair needs an order. The rest may be spread around however it’s convenient.',
-      'There’s just one rule: P before R. The weather post can go anywhere. Check each order for that rule alone.',
-    ],
-    [
-      'Causal consistency protects cause and effect and leaves everything unrelated alone.',
-      'Independent posts can appear in any position as long as no cause comes after its effect.',
     ],
   ),
   lesson(
@@ -387,15 +344,6 @@ The definition doesn’t answer any of these. The documentation should.`,
         steps('How long does it usually take?|Who wins a conflict?|Do I see my own changes?'),
       ),
     ],
-    [
-      '',
-      'Eventually has no deadline. Which of these stories end with all copies agreeing, and which one never does?',
-    ],
-    [
-      'Eventual consistency promises agreement in the end, but no speed and no special treatment for you.',
-      'Any delay fits eventual consistency as long as the copies agree in the end.',
-    ],
-    'This is the definition itself.|Nobody promised you the latest.|There’s no deadline.|That would be a promise of its own.',
   ),
   lesson(
     [
@@ -439,14 +387,6 @@ On a quiet night, five changes may cover six hours. During a sale, they’re gon
       ),
     ],
     [],
-    [
-      '',
-      'Eight seconds is still allowed, nine isn’t. Work out how old each snapshot is, and keep the ones within the limit.',
-    ],
-    [
-      'A limit on age tells you exactly how long a snapshot may still be used.',
-      'With an inclusive bound, a snapshot that’s exactly at the limit still counts.',
-    ],
   ),
   lesson(
     [
@@ -506,14 +446,6 @@ When somebody says *consistent*, ask them for an example of what can’t happen.
           'C in CAP: Behaves like one copy; Nobody reads old values',
         ),
       ),
-    ],
-    [
-      'Two observers disagree about the order of two unrelated posts. Which contract has nothing to say about unrelated things?',
-      'Test each statement against the contract: one instant per operation, in step with real time, and as if there were a single copy.',
-    ],
-    [
-      'Only a model without a single shared order lets two observers disagree about independent events.',
-      'Linearizability is a rule about histories, and a system may refuse to answer in order to keep it.',
     ],
   ),
 ]

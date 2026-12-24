@@ -65,15 +65,6 @@ For customer 3, the database asks: is 3 different from 1, from 2 *and* from some
       ),
     ],
     [],
-    [
-      'NULL means “unknown”. If you ask whether something unknown equals 5, the answer is unknown too. What does WHERE do with a row it isn’t sure about?',
-      'There are two ways to get into the result now. For each row, check whether at least one of them is true.',
-    ],
-    [
-      'WHERE lets in only what’s certainly true. “Unknown” isn’t enough.',
-      'If you want the missing ones, you have to ask for them by name.',
-    ],
-    'It’s certainly not 5.|It is 5, so it’s out.|Nobody knows, so it’s out.|It’s certainly not 5.',
   ),
   lesson(
     [
@@ -128,14 +119,6 @@ Why? For them, *kind* is NULL, and NULL is never certainly a cat. So the WHERE t
       ),
     ],
     [],
-    [
-      'An inner join keeps only rows with a partner. A left join keeps every row on the left, partner or not. How many rows does each customer get?',
-      'The condition can be in two places. In one of them, it decides who’s a partner, and in the other, who’s thrown out at the end.',
-    ],
-    [
-      'With a left join, nobody on the left gets lost.',
-      'Whatever’s in the ON picks partners. Whatever’s in the WHERE throws out rows.',
-    ],
   ),
   lesson(
     [
@@ -181,14 +164,6 @@ What if two payments really were $20 each? *SUM(DISTINCT amount)* counts only on
       ),
     ],
     [],
-    [
-      'Two lines and three payments have nothing to do with each other. But they’re both attached to the same order. What does the join do with them?',
-      'Every line is paired with every payment. How many payments do you need so that there are eight pairs?',
-    ],
-    [
-      'Two lists attached to the same thing get multiplied.',
-      'Every pair becomes a row, and every sum gets too large.',
-    ],
   ),
   lesson(
     [
@@ -250,15 +225,6 @@ Write it once without looking. Then change it: only customers from this year. Do
       ),
     ],
     [],
-    [
-      'A query isn’t executed in the order in which you write it. You have to have rows before you can filter them, and groups before you can add them up.',
-      'Work from the raw rows to the finished report. What has to be gone before anything’s added up?',
-    ],
-    [
-      'WHERE sees single rows, and HAVING sees finished groups.',
-      'First throw out, then group, then filter the groups, then sort.',
-    ],
-    'First, there have to be rows.|Then single rows are thrown out.|The rest is put into groups.|Now whole groups are thrown out.|At the very end, it’s sorted.',
   ),
   lesson(
     [
@@ -306,14 +272,6 @@ That’s *denormalizing*: a copy, on purpose, so that reading is faster. The pri
       ),
     ],
     [],
-    [
-      'The same email is on fifty invoices. Somebody changes it, and the program crashes halfway through. What’s in the table now?',
-      'What belongs to this one invoice, and what belongs to the customer? Of the customer, you only need to know who it is.',
-    ],
-    [
-      'If a fact is there fifty times, it can be wrong in fifty ways.',
-      'Each fact gets one home, and everyone else only refers to it.',
-    ],
   ),
   lesson(
     [
@@ -363,15 +321,6 @@ That’s called a [[covering index]]. It’s one of the most effective tricks th
       ),
     ],
     [],
-    [
-      'An index on two columns is sorted like a phone book: first by one, then by the other. For which questions does this order help?',
-      'Which order puts exactly the two you want next to each other? Write the four pairs down, sorted.',
-    ],
-    [
-      'An index helps from left to right. The first column is the key to all the others.',
-      'Whatever’s next to each other in the index can be read in one go.',
-    ],
-    'All of shop 7 is in one block.|One block, and in it, sorted by date.|March is scattered across all the shops.',
   ),
   lesson(
     [
@@ -421,14 +370,6 @@ What these have in common: the index is sorted by the *stored* value, and you’
       ),
     ],
     [],
-    [
-      'Fetching many rows one at a time means jumping back and forth. How does that compare with reading everything once, from front to back?',
-      'Set both costs equal. How many rows can the index fetch before it costs as much as a full scan?',
-    ],
-    [
-      'With an index, every row costs a jump. If there are many, reading everything is cheaper.',
-      'There’s a tipping point, and you can calculate it.',
-    ],
   ),
   lesson(
     [
@@ -491,14 +432,6 @@ So far, everybody’s only been reading. Now several people write at once. Time 
           'NULL=Unknown. Never **certainly equal**.|Left join=The condition goes in the **ON**.|Two lists on one order=They **multiply**. Add up first.|Index on (a, b)=Helps with a, and with a and b. **Not with b alone.**',
         ),
       ),
-    ],
-    [
-      'One query for a list, then one more for each item. It works fine with test data, and then the real list arrives. Don’t forget the first one.',
-      'You’ve got three trips, and the first one is for the posts. How do you spread the rest over two?',
-    ],
-    [
-      'Every query is quick. It’s the number of them that makes it slow.',
-      'Ask for many at once, and the number of trips stays small.',
     ],
   ),
 ]

@@ -66,15 +66,6 @@ But it has to be sure that nothing goes wrong. Could the two lists overlap? Does
       ),
     ],
     [],
-    [
-      'One instruction can work on several numbers at once. The width of the register is fixed, so how many fit in depends on their size.',
-      'Each lane takes up 32 bits. How many of them do you need to fill 192?',
-    ],
-    [
-      'The smaller the numbers, the more you get done in one go.',
-      'Lanes times size gives the width. That’s all there is to it.',
-    ],
-    '4 × 64 = 256.|8 × 32 = 256.|16 × 16 = 256.|32 × 8 = 256.',
   ),
   lesson(
     [
@@ -119,14 +110,6 @@ So wide registers are great for long lists and nearly useless for short ones. Th
       ),
     ],
     [],
-    [
-      'The data rarely divides evenly. The last group has a few empty seats. How many groups of eight do you need for 18?',
-      'The first five seats are taken, and the last three aren’t. How many lanes have to be switched on?',
-    ],
-    [
-      'The last group is hardly ever full, and still it takes a whole step.',
-      'With a mask, the same instruction works for a half-empty group, too.',
-    ],
   ),
   lesson(
     [
@@ -180,14 +163,6 @@ It works for anything where it doesn’t matter how you group things. That’s h
       ),
     ],
     [],
-    [
-      'To add up many numbers in parallel, pair them off, then pair off the results, and so on. How many are left after each round?',
-      'Each level cuts the number in half. At which one do you arrive at one?',
-    ],
-    [
-      'Halving gets you there surprisingly fast, even with huge numbers.',
-      'What counts isn’t how many numbers there are, but how often you can halve them.',
-    ],
   ),
   lesson(
     [
@@ -242,14 +217,6 @@ It’s a bet. *If* you have a million pixels, and the same thing happens to each
       ),
     ],
     [],
-    [
-      'GPU threads march in step. If they want to go different ways at a fork, they have to take turns. What do the others do in the meantime?',
-      'Eight threads in two equal groups, so that both sides keep the same number busy. How many go each way?',
-    ],
-    [
-      'Whoever isn’t up has to wait. In step means that everybody pays for everyone’s way.',
-      'However it’s split, both ways have to be walked, and each time some are standing around.',
-    ],
   ),
   lesson(
     [
@@ -300,15 +267,6 @@ Then the group has to wait for the *slowest* one. Such programs can easily be te
       ),
     ],
     [],
-    [
-      'When the lanes of a GPU ask for neighboring data, a single trip can serve them all. Which blocks of 16 are touched here?',
-      'Four lanes, one trip of 16 bytes. How far apart may the words be so that they’re all different and all in the block?',
-    ],
-    [
-      'It isn’t only how close together they are. It’s also whether there’s a border in between.',
-      'Words that are packed tightly make full use of each trip.',
-    ],
-    'All of it lies between 0 and 15.|All between 32 and 47.|Part of it before 16, part of it after.|Each in a different block.',
   ),
   lesson(
     [
@@ -360,14 +318,6 @@ That’s why graphics cards have gigantic register files, larger than their cach
       ),
     ],
     [],
-    [
-      'One group is waiting for memory. What does the chip need so that it still has something to do?',
-      'Each group takes up registers, whether it’s working or waiting, and there are only 128. How many groups fit?',
-    ],
-    [
-      'You don’t shorten the wait. You fill it with someone else’s work.',
-      'Whoever’s waiting still takes up space. That’s what sets the limit.',
-    ],
   ),
   lesson(
     [
@@ -415,14 +365,6 @@ So people use smaller and smaller numbers for them: 32 bits, then 16, then 8, an
       ),
     ],
     [],
-    [
-      'One such step does two things: it multiplies, and it adds. And there are four pairs.',
-      'Add up the products from left to right. After how many have you reached 12?',
-    ],
-    [
-      'Each pair makes two operations, one for multiplying and one for adding.',
-      'The sum grows with each pair. That’s why it’s called accumulating.',
-    ],
   ),
   lesson(
     [
@@ -481,14 +423,6 @@ You now know all the pieces. In the last unit, you’ll use them all at once.`,
           'SIMD=**One instruction**, many numbers.|GPU=Fills waiting time with **other groups**.|Divergence=Different ways **one after the other**.|Accelerator=Uses each byte **as often as possible**.',
         ),
       ),
-    ],
-    [
-      'There are two limits. How many operations could the chip do, and for how many does enough data arrive?',
-      'Ten bytes arrive per second. How many operations does each of them have to be good for so that the chip is fully busy?',
-    ],
-    [
-      'The smaller of the two limits decides, no matter how good the other one is.',
-      'If each byte is used more often, the same connection is enough.',
     ],
   ),
 ]

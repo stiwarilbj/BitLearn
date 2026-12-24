@@ -37,10 +37,10 @@ test('80 database lessons, 240 information, 160 mixed and 160 exploration screen
   }
   assert.deepEqual([info, mixed, active], [240, 160, 160])
   assert.deepEqual(JSON.parse(JSON.stringify(validate(p))), p)
-  p.work[1024].answer = '9999'
+  p.work[1024].answer = 'none'
   assert.throws(() => validate(p))
 })
-test('every graded and optional goal starts open, is reachable, and accepts valid settings only', () => {
+test('every goal starts open, is reachable, and accepts valid settings only', () => {
   assert.equal(goals.length, 90)
   assert.equal(new Set(goals.map((m) => m[0])).size, 90)
   const states = engines.map((e) =>

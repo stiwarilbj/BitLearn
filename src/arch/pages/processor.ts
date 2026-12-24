@@ -81,15 +81,6 @@ print("waiting:", round(100 * memory / (memory + compute)), "%")`,
         ),
       ),
     ],
-    [
-      '',
-      'Compare the first two bits of each byte. Which one writes the result to memory? The PC has to point there.',
-    ],
-    [
-      'Every instruction goes through the same steps, whatever it does.',
-      'The program counter is only a number. Whatever is at that address becomes the next instruction.',
-    ],
-    'First, you need to know where.|Now the instruction is there.|Its bits are taken apart.|Here’s where the work is done.|Only now has something changed for good.',
   ),
   lesson(
     [
@@ -147,15 +138,6 @@ This shows how important it is *not* to do something. In processors, a good part
       ),
     ],
     [],
-    [
-      '',
-      'Only the memory should change. So which command writes there, and leaves the accumulator alone?',
-    ],
-    [
-      'Each instruction may change only what it’s supposed to change.',
-      'Writing to memory and writing to the accumulator are two separate switches.',
-    ],
-    'The value from memory goes there.|The sum goes there.|It writes to the outside.|It changes nothing at all.',
   ),
   lesson(
     [
@@ -201,14 +183,6 @@ Processors have become many thousands of times faster since then. The door to th
       ),
     ],
     [],
-    [
-      'Two parts want to give the memory an address, but it has only one input for it. Which part lets exactly one of them through?',
-      'The instruction is already there. Now the number itself is needed. So whose address does the memory have to get?',
-    ],
-    [
-      'One input, two wishes: something has to choose.',
-      'First, the memory gets the address of the instruction, then the address of the data.',
-    ],
   ),
   lesson(
     [
@@ -268,14 +242,6 @@ With 32 registers, both sums stay close at hand. That’s why the single accumul
       ),
     ],
     [],
-    [
-      'The sum has to go somewhere. Our little machine has just one place where it collects results. Which one?',
-      'The accumulator holds 12, and the memory cell is added to it. What has to be in the cell to make 26?',
-    ],
-    [
-      'The old value goes in, and the new one takes its place. That’s how it accumulates.',
-      'The cell in memory is only read. It keeps its number.',
-    ],
   ),
   lesson(
     [
@@ -325,14 +291,6 @@ So ADD has the longest path here, and it sets the clock for everyone, even for H
       ),
     ],
     [],
-    [
-      'The loaded byte should end up in the accumulator. The adder also has something to offer. Which of the two may go through?',
-      'Now the sum should be kept, not the byte from memory. Which source has to be switched on?',
-    ],
-    [
-      'Several results are waiting at the door. The command decides which one gets in.',
-      'For another command, only the switch changes. The wires stay the same.',
-    ],
   ),
   lesson(
     [
@@ -383,15 +341,6 @@ Then it’s gone, both in registers and in main memory. Only what’s on a disk 
       ),
     ],
     [],
-    [
-      '',
-      'Three things have to be right at the same moment: a rising edge, permission to write, and a 1 on the data wire. Go through the slots.',
-    ],
-    [
-      'An edge alone isn’t enough, and permission alone isn’t either.',
-      'After the edge, the cell holds on to its value, even when permission is taken away.',
-    ],
-    'The edge comes, but writing isn’t allowed.|Writing is allowed, but there’s no edge.|Both come together here.|Nothing happens at all.',
   ),
   lesson(
     [
@@ -445,15 +394,6 @@ It got hot, and after a wrong guess, there were 30 half-finished instructions to
       ),
     ],
     [],
-    [
-      '',
-      'The three steps get their own ticks, and all ticks are equally long. Which of the steps needs the longest one?',
-    ],
-    [
-      'In one single cycle, everything has to fit, one after the other.',
-      'The longest step decides. The others finish early and wait.',
-    ],
-    'This has to happen in any case.|Without it, nobody knows what to do.|The actual work is part of it.|No instruction ever asked for that.',
   ),
   lesson(
     [
@@ -512,14 +452,6 @@ So far, it runs straight ahead. But real programs are made of functions that cal
           'Fetch=Get the instruction that the **PC** points to.|Decode=Turn its bits into **switches**.|Execute=Let the **ALU** calculate.|Writeback=Keep the result at the **next tick**.',
         ),
       ),
-    ],
-    [
-      'A tiny program: load a number, add another, store the result, stop. The accumulator has only 8 bits, so watch what happens to a sum above 255.',
-      'The program can add only what it has loaded before. So where does it start, and what’s the last thing it does?',
-    ],
-    [
-      'With eight bits, 255 is the end. Everything above it wraps around.',
-      'Each value has to be there before anyone can work with it. That fixes the order.',
     ],
   ),
 ]

@@ -78,15 +78,6 @@ Clients usually keep a copy. If a shard has moved in the meantime, the old owner
         lanes('Client|Old owner|New owner', '0>1 Write 55|1>0 Not mine|0>2 Write 55|2>0 Saved'),
       ),
     ],
-    [
-      '',
-      'Find the server that holds the first key and the one that holds the last. The scan needs those two and everyone between them.',
-    ],
-    [
-      'Every key belongs to exactly one range, and the borders decide which.',
-      'A range scan visits only the shards whose stretch it touches.',
-    ],
-    'It’s the last key of the first range.|It’s the first key of the second range.|It’s where the last range begins.',
   ),
   lesson(
     [
@@ -136,12 +127,6 @@ Almost all the data has to move, just because you bought one machine. While it's
       ),
     ],
     [],
-    ['', 'Divide by 5 and look only at what’s left. Start at 20 and go up one by one until 2 remains.'],
-    [
-      'A remainder spreads neighboring keys over different buckets, so ranges are scattered.',
-      'The remainder alone decides the bucket, and it repeats every five keys.',
-    ],
-    '8 leaves nothing over.|12 is three times 4.|Two fours and one left.|Three fours and one left.|Six fours and three left.|Two fours and three left.',
   ),
   lesson(
     [
@@ -204,14 +189,6 @@ Split the number instead. Keep twenty counters, let each like pick one at random
 Then the extra copies can appear by themselves and vanish again when the excitement is over.`,
         lines('Key 8812:2 2 3 60 95 90 40 5|Normal key:2 2 2 2 2 2 2 2', 'Hours', 'Reads'),
       ),
-    ],
-    [
-      'A shard decides where a key lives. Now think about a single key that everyone wants. Does cutting the data into more pieces cut that key?',
-      'With perfect balancing, the reads are divided evenly between the copies. Find the smallest number that keeps each copy at 250 or below.',
-    ],
-    [
-      'Adding shards doesn’t help when nearly all requests want the same key.',
-      'Copies of a hot key share its reads, and you need enough of them to stay below each one’s limit.',
     ],
   ),
   lesson(
@@ -281,15 +258,6 @@ So take your time with this one. Write down the ten most common questions, and c
         steps('List the common questions|Try each key on them|Check for hot values|Then decide'),
       ),
     ],
-    [
-      '',
-      'The router knows a shard only if the query contains the customer ID. Check each query for that one thing.',
-    ],
-    [
-      'A good shard key spreads the load and keeps together what is asked for together.',
-      'A query can go straight to one shard only if it contains the shard key.',
-    ],
-    'Spreads the load, and each customer stays together.|There’s only one value, so one shard.|All of today’s orders land in one place.|Even, but one customer’s orders are everywhere.',
   ),
   lesson(
     [
@@ -335,14 +303,6 @@ Many teams let the software make a proposal and let a person press the button.`,
       ),
     ],
     [],
-    [
-      '',
-      'Add both shards and halve the total to see where each should end up. The larger one gives away the difference.',
-    ],
-    [
-      'Moving a key helps twice, so the number to move is half of the gap.',
-      'The fewest moves come from sending exactly what each side needs and nothing more.',
-    ],
   ),
   lesson(
     [
@@ -398,15 +358,6 @@ Whenever servers come and go and you’d rather not move everything, look for a 
         ),
       ),
     ],
-    [
-      '',
-      'The new server at 35 takes over a stretch that ends at 35 and starts just after the previous server. Which keys lie in there?',
-    ],
-    [
-      'Each key belongs to the next server clockwise, and after the last position you start over.',
-      'A new server takes keys from a single neighbor, and everyone else keeps what they have.',
-    ],
-    'The next stop after 20 is 40.|The next stop after 60 is 75.|Past the end, so it wraps around to 10.',
   ),
   lesson(
     [
@@ -459,14 +410,6 @@ What this can’t fix is a single hot key. It sits in one piece, and that piece 
 To add a machine, you hand it some of the pieces. It’s the same idea with less magic.`,
         strip('A|A|B|B|C|C|D|D', [6, 7], '||||||new|new'),
       ),
-    ],
-    [
-      'With one position per machine, a newcomer takes everything from a single neighbor. What changes when each machine has many small pieces?',
-      'Divide the ranges by the number of machines. That’s how many C should end up with.',
-    ],
-    [
-      'Many small pieces per machine let a newcomer take a little from everyone.',
-      'An equal share is the total number of ranges divided by the number of machines.',
     ],
   ),
   lesson(
@@ -522,13 +465,5 @@ It feels wasteful for a week. Then one day it saves you.`,
       ),
     ],
     [],
-    [
-      'The copy was taken while people kept writing. What does B lack, and what could go wrong if A goes on accepting writes?',
-      'Copy first, then stop the old owner for a moment, then let the new one catch up. The switch comes last.',
-    ],
-    [
-      'A copy is ready only after it has caught up and the old owner has stopped.',
-      'Stopping writes gives the copy a fixed end to catch up to before the switch.',
-    ],
   ),
 ]

@@ -70,15 +70,6 @@ The running time never changes. Schedulers can’t make a job shorter. They only
       ),
     ],
     [],
-    [
-      '',
-      'Turnaround runs from the arrival to the end. So add the running time to the moment of the start.',
-    ],
-    [
-      'The same job can have a short response and a long turnaround, or the other way around.',
-      'Every tick a job waits before its start is added in full to its turnaround.',
-    ],
-    'From arrival to the first turn.|The time in which it really works.|From arrival to the finish.',
   ),
   lesson(
     [
@@ -132,14 +123,6 @@ Nobody can be forgotten. Whoever stands in line gets their turn at some point, g
       ),
     ],
     [],
-    [
-      '',
-      'The two short jobs need one tick each. When must the long one start so that both are done by time 2?',
-    ],
-    [
-      'One long job at the front makes everybody behind it pay.',
-      'The order changes nothing about the total work, but a lot about the waiting.',
-    ],
   ),
   lesson(
     [
@@ -192,15 +175,6 @@ The long one is always put last. It isn’t slow, it isn’t broken. It simply n
       ),
     ],
     [],
-    [
-      '',
-      'Put the shortest one at the front, then the next shortest. Check with the end times: 2, then 5, and so on.',
-    ],
-    [
-      'Whoever is first makes everybody else wait. So the first should be quick.',
-      'Sorting by length gives the smallest average, whatever numbers you start with.',
-    ],
-    'Three others wait for it, so it should be short.|Two are still waiting.|One is waiting.|Nobody waits for the last one.',
   ),
   lesson(
     [
@@ -285,14 +259,6 @@ print("the long job", "finished" if not long_left else "is still waiting")`,
         ),
       ),
     ],
-    [
-      'Compare what’s *left* of A with what B needs in total. The rule only looks at the remaining ticks.',
-      'A needs 6 ticks altogether. Try different moments for B’s arrival and compare what’s left of A each time.',
-    ],
-    [
-      'What counts is how much is left, not who came first or who’s longer in total.',
-      'The longer a job has been running, the harder it is to push aside.',
-    ],
   ),
   lesson(
     [
@@ -353,14 +319,6 @@ If they take turns tick by tick, they finish at 10, 11 and 12. The average is 11
       ),
     ],
     [],
-    [
-      'Round robin gives everyone a short turn and then starts again at the front. With three jobs, the same letter returns at a fixed rhythm.',
-      'Before C’s first turn, A and B each get one full slice. So two slices have to fit into six ticks.',
-    ],
-    [
-      'With three jobs, everyone gets every third tick. The rhythm is fixed.',
-      'The first turn comes after one slice for each of those in front, so shorter slices mean a quicker response.',
-    ],
   ),
   lesson(
     [
@@ -433,14 +391,6 @@ What’s remarkable is that this scheme guesses the length of jobs without ever 
         ),
       ),
     ],
-    [
-      'The kernel can’t see into the future, but it has seen something: this job used up its time again and again. What does that suggest?',
-      'Add up all ticks, also those before a voluntary break. High allows two ticks, and Middle allows two more.',
-    ],
-    [
-      'Behavior in the past is the best hint about what a task will do next.',
-      'Because all used time counts, a short break before the end doesn’t help anyone to cheat.',
-    ],
   ),
   lesson(
     [
@@ -488,14 +438,6 @@ And the weight? A heavy task’s clock simply runs more slowly. It looks as if i
       ),
     ],
     [],
-    [
-      'With weighted sharing, everybody gets a slice in proportion to their weight. Add up all the weights before you look at a single one.',
-      'A share is your tickets divided by *all* tickets. A keeps its two, so think about what total gives B three quarters.',
-    ],
-    [
-      'A share isn’t a fixed amount. It depends on how many others are there and how heavy they are.',
-      'To get three quarters, B needs three times as many tickets as everybody else together.',
-    ],
   ),
   lesson(
     [
@@ -558,14 +500,6 @@ Nobody waited 5 minutes, though. If you compare schedulers, look at the worst ca
 But so far we’ve had only one core. Your computer has eight or more. That makes many things faster and some things much stranger.`,
         steps('Say what matters|Choose the clock you measure|Pick a rule|Check the worst case'),
       ),
-    ],
-    [
-      'The person at the keyboard wants to see that something happens. Which clock stops at that moment?',
-      'Two limits have to hold together. Count when C starts, and count how often the core changes hands.',
-    ],
-    [
-      'For somebody at a screen, the time until the first reaction counts.',
-      'Neither the shortest nor the longest slices win. The goal decides which one fits.',
     ],
   ),
 ]

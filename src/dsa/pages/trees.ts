@@ -87,11 +87,6 @@ print("a parent with a child:", height((leaf, None)))`,
         ),
       ),
     ],
-    ['', 'A leaf has no children at all. It doesn’t matter how high up it is.'],
-    [
-      'The height of a node depends only on the heights of its two children.',
-      'Leaves can appear on different levels, and each one ends a path from the root.',
-    ],
   ),
   lesson(
     [
@@ -158,15 +153,6 @@ So write down the gaps as well. An empty box says *nobody here*. With the gaps, 
         strip('A|B|-|-|C|-|-', [2, 3, 5, 6]),
       ),
     ],
-    [
-      '',
-      'Write down a node the moment you arrive. Then finish everything on its left before you look at its right side.',
-    ],
-    [
-      'In preorder, a node is always visited before anything below it.',
-      'A whole left part is finished before the right part begins, however deep it goes.',
-    ],
-    'The root is always first.|Its left child comes next.|Still on the left side, so before C.|The left side is finished.|Below C, so after it.',
   ),
   lesson(
     [
@@ -229,14 +215,6 @@ Now press *Keep it balanced*. Real databases and libraries use trees that repair
           'keys>=6 height>=6',
         ),
       ),
-    ],
-    [
-      'In a search tree, everything smaller than 5 is on its left. When do those numbers have to come out if the result should be sorted?',
-      'For every node, do three things in order: the whole left side, the node itself, the whole right side.',
-    ],
-    [
-      'A node comes out after everything smaller and before everything larger.',
-      'Reading a search tree from left to right gives you its keys in sorted order.',
     ],
   ),
   lesson(
@@ -315,15 +293,6 @@ A depth-first walk needs memory for one path only. If a tree is very wide, that 
         ),
       ),
     ],
-    [
-      '',
-      'Work through the queue step by step. Take one node out at the front, and put its children in at the back.',
-    ],
-    [
-      'Each level is as large as the queue was at the moment that level began.',
-      'When a level is finished, the queue holds exactly the next level.',
-    ],
-    'Only the root.|The two children, 2 and 7.|1 and 3. The 7 has no children.',
   ),
   lesson(
     [
@@ -381,15 +350,6 @@ else:
       ),
     ],
     [],
-    [
-      '',
-      'Write the allowed range next to each node, starting with the root. Each step to the left lowers the upper limit, and each step to the right raises the lower one.',
-    ],
-    [
-      'Being right for the parent isn’t enough, since every ancestor sets a limit.',
-      'A key can fit its parent and still stand on the wrong side of the root.',
-    ],
-    'Nothing is above it, so anything goes.|3 is below 8. Fine.|10 is above 8. Fine.|1 is below 3 and below 8. Fine.|Above 3, but not below 8.',
   ),
   lesson(
     [
@@ -435,14 +395,6 @@ You’ll meet this kind of question again and again. Before you skip something, 
       ),
     ],
     [],
-    [
-      'The money is gone, but have you arrived? Check whether 4 is really the end of a path.',
-      'Subtract each value on the way down. A path counts only if you reach a leaf and nothing is left over.',
-    ],
-    [
-      'A path has to end at a leaf, so a budget of zero halfway down doesn’t count.',
-      'If you carry the rest of the budget down, a leaf can decide on its own whether it’s the goal.',
-    ],
   ),
   lesson(
     [
@@ -513,15 +465,6 @@ As soon as things branch, somebody wants to know where they were last the same.`
         ),
       ),
     ],
-    [
-      '',
-      'Walk up from S and from V and find the first node that both paths share. A node counts as its own ancestor.',
-    ],
-    [
-      'The lowest common ancestor is the last node the two paths from the root have in common.',
-      'If one node lies above the other, it’s the answer itself.',
-    ],
-    'Both are children of B, and B is lower than A.|They’re on different sides of the root.|E is below B, so B covers both.',
   ),
   lesson(
     [
@@ -598,14 +541,6 @@ print("longest walk:", best)`,
           'longest walk: 4',
         ),
       ),
-    ],
-    [
-      'A path may bend only once. If a parent wants to continue it upward, which part of each child’s side can still be used?',
-      'Find the longest arm on each side of the root and join them there. Count every node on the way.',
-    ],
-    [
-      'A path that continues upward can use only one arm, and one that bends here can use both.',
-      'The longest path through a node joins the deepest arm on its left with the deepest one on its right.',
     ],
   ),
 ]

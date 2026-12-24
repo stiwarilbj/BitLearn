@@ -3,18 +3,11 @@ import assert from 'node:assert/strict'
 import { concepts, isConcept, isLanguage, courseOf, isLast } from '../src/courses.ts'
 import { conceptLabs, conceptLabByUnit, conceptLinks } from '../src/concepts/course.ts'
 import { nums } from '../src/concepts/tools.ts'
-import {
-  reservations,
-  waterfall,
-  lookup,
-  prices,
-  backlog,
-  drawRound,
-} from '../src/concepts/simulation.ts'
+import { reservations, waterfall, lookup, prices, backlog } from '../src/concepts/simulation.ts'
 import { empty, validate } from '../src/progress.ts'
 
 const { lessons, units } = concepts
-test('Interview concepts curriculum, route boundaries, unique challenges and valid links', () => {
+test('Interview concepts curriculum, route boundaries, unique topics and valid links', () => {
   assert.equal(units.length, 14)
   assert.equal(lessons.length, 112)
   for (const read of [
@@ -36,10 +29,10 @@ test('Interview concepts curriculum, route boundaries, unique challenges and val
     assert.equal(l.unit, Math.floor(i / 8))
     assert.equal(l.id, 705 + i)
     assert.equal(courseOf(l.id), concepts)
-    assert.equal(l.title.startsWith('Challenge · '), i % 8 === 7)
+    assert.equal(l.title.startsWith('Put it together · '), i % 8 === 7)
     assert.equal(isLast(l.id), i === 111)
-    assert.ok(l.hint && l.why && l.task[3] && l.minutes <= 15)
-    assert.equal(new Set(l.choices).size, 3)
+    assert.ok(l.why && l.task[3] && l.minutes <= 15)
+    assert.ok(l.answer && !l.answer.includes('|'))
   }
 })
 test('All diagrams have valid dimensions and all interactive goals are reachable', () => {
@@ -94,18 +87,16 @@ test('All diagrams have valid dimensions and all interactive goals are reachable
     }
   }
 })
-test('Interview concepts attempts survive backup validation, including an eight-step final answer', () => {
+test('Answers saved by an older version survive a backup', () => {
   const p = empty()
   for (const l of lessons) p.work[l.id] = { at: l.id, step: 1, answer: l.demo.key }
   const restored = validate(JSON.parse(JSON.stringify(p)))
   for (const l of lessons) assert.equal(restored.work[l.id].answer, l.demo.key)
   assert.equal(restored.work[816].answer, '41356072')
   for (const [id, answer] of [
-    [705, '16'],
-    [721, '0'],
-    [816, '77'],
-    [816, '11'],
     [816, 'x'],
+    [816, '12345678901'],
+    [816, 5],
   ])
     assert.throws(() => validate({ ...p, work: { [id]: { step: 1, at: 1, answer } } }))
 })
@@ -149,7 +140,7 @@ test('A fixed TTL expires on its boundary and invalidation prevents stale reads 
       assert.ok(prices(ttl, update, false).every((r) => !r.stale || r.time < update + ttl))
     }
 })
-test('Every job accounted for after each tick, every practice round samples without replacement', () => {
+test('Every job is accounted for after each tick', () => {
   for (const w of [1, 3, 8])
     for (const limit of [0, 4, 12])
       for (const rate of [1, 6, 12]) {
@@ -160,6 +151,4 @@ test('Every job accounted for after each tick, every practice round samples with
           queue = r.queued
         }
       }
-  for (const n of [5, 8, 15])
-    assert.equal(new Set(drawRound(lessons.slice(0, 8), n)).size, Math.min(n, 8))
 })

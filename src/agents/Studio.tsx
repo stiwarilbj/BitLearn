@@ -5,7 +5,8 @@ import { engines } from './engines'
 import { AgentIcon } from './Art'
 import { missions, recipe } from './missions'
 import { Bench } from './Bench'
-const rubrics = [
+// What an answer should mention for each case
+const points = [
   ['Define verified delivery', 'Budget a question and a scan', 'Handle carrier delays'],
   ['Separate reads and writes', 'Recheck the slot on commit', 'Recover a lost reply'],
   [
@@ -23,15 +24,14 @@ export default function Studio({ unit }: { unit: number }) {
   const i = unit * 8 + 7,
     [title, brief, how, , , , defense] = cards[i]
   const [twist, reply] = defense.split('? ')
-  const [value, change] = useState(''),
-    [checks, mark] = useState([false, false, false])
+  const [value, change] = useState('')
   return (
     <section className="page labpage ai-room">
       <a className="maplink" href="#labs">
         <ArrowLeft />
         All labs
       </a>
-      <h1>Agent interview room</h1>
+      <h1>Agent interview guide</h1>
       <select
         aria-label="Interview scenario"
         value={unit}
@@ -45,47 +45,32 @@ export default function Studio({ unit }: { unit: number }) {
       </select>
       <h2>
         <AgentIcon unit={unit} />
-        {title.slice(12)}
+        {title.replace('Put it together · ', '')}
       </h2>
       <p>{brief}</p>
       <p>{engines[unit].about}</p>
       <strong>{missions[i][1]}</strong>
       <Bench index={i} answer={value} change={change} />
-      <label>
-        Pitch your design
-        <textarea
-          placeholder="What should the agent do, what can go wrong, and how will you measure success?"
-          rows={4}
-        />
-      </label>
-      <small>Private scratchpad · cleared when you leave this case</small>
-      <details>
-        <summary>Interviewer follow-up</summary>
-        <p>{twist}?</p>
-        <textarea rows={3} aria-label="Response to follow-up" placeholder="Adapt your proposal…" />
-      </details>
-      <details>
-        <summary>Compare with a worked answer</summary>
-        <p>{how}</p>
-        <p>{recipe(i)}</p>
-        <p>{reply}</p>
-      </details>
-      <h3>Self-review · {checks.filter(Boolean).length}/3</h3>
-      {rubrics[unit].map((r, j) => (
-        <label key={r}>
-          <input
-            type="checkbox"
-            checked={checks[j]}
-            onChange={() => mark(checks.map((v, k) => (j === k ? !v : v)))}
-          />{' '}
-          {r}
-        </label>
-      ))}
+      <h3>How you could explain it</h3>
+      <p>{how}</p>
+      <p>
+        <b>One way to set it up:</b> {recipe(i)}
+      </p>
+      <h3>If they want to know more</h3>
+      <p>
+        <b>{twist}?</b> {reply}
+      </p>
+      <h3>What to mention</h3>
+      <ul>
+        {points[unit].map((r) => (
+          <li key={r}>{r}</li>
+        ))}
+      </ul>
       <a className="maplink" href={'#lesson/' + (881 + i)}>
         Open this lesson <ArrowRight />
       </a>
       <a className="maplink" href={'#labs/agent-' + ((unit + 1) % 8)}>
-        Next interview <ArrowRight />
+        Next case <ArrowRight />
       </a>
     </section>
   )

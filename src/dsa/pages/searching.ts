@@ -113,14 +113,6 @@ else:
         ),
       ),
     ],
-    [
-      '',
-      'Take the middle of what’s left and round down. After each look, one half is gone, including the middle itself.',
-    ],
-    [
-      'Halving is so fast that even a huge list is finished after a few steps.',
-      'Every look at the middle rules out the middle and everything on one side of it.',
-    ],
   ),
   lesson(
     [
@@ -179,15 +171,6 @@ That’s not an error. It’s an honest answer: *it would go here, at the end.* 
         strip('4|9|15|60|-', [4], '0|1|2|3|here'),
       ),
     ],
-    [
-      '',
-      'You’re looking for a position, not for a value. Where would you insert the 4 so that everything stays sorted?',
-    ],
-    [
-      'If the middle fits, it might be the first one that does, so it has to stay in the range.',
-      'The first position that fits is where you’d insert the value, even if the value isn’t there.',
-    ],
-    'It fits, so nothing after it can be first.|It fits, and another 3 may stand before it.|Too small, and so is everything before it.',
   ),
   lesson(
     [
@@ -253,14 +236,6 @@ else:
       ),
     ],
     [],
-    [
-      'This time you want to get *past* all the equal values. A 4 in the middle isn’t the end yet, so which side does it belong to?',
-      'The upper bound of 6 is the first position with something larger. Everything in front of it counts, including the sixes themselves.',
-    ],
-    [
-      'Counting equal values as “too small” pushes the search to the position right after them.',
-      'Everything before the upper bound is at most as large as the value you asked for.',
-    ],
   ),
   lesson(
     [
@@ -340,14 +315,6 @@ In an interview, ask whether you may use it. Sometimes they’ll say yes, and yo
         ),
       ),
     ],
-    [
-      '',
-      'Lower points at the first 7, and upper points behind the last one. Mark everything in between.',
-    ],
-    [
-      'Two boundary searches replace a walk through the group, however large it is.',
-      'The group begins at the lower bound and ends one position before the upper one.',
-    ],
   ),
   lesson(
     [
@@ -424,15 +391,6 @@ All you can do is drop the last item and go on. In the worst case, that’s a wa
         row('3 3 3 1 3', [2, 4]),
       ),
     ],
-    [
-      '',
-      'Compare the middle with the last item of the current range. If the middle is larger, the drop lies to its right.',
-    ],
-    [
-      'The smallest value stands right after the drop, where the second sorted part begins.',
-      'One comparison with the right end tells you which half contains the drop.',
-    ],
-    'Part of the first half.|Higher than the 6, so no drop yet.|The last one before the drop.|The order breaks here, so this is the smallest.|Already going up again.|The end of the second half.',
   ),
   lesson(
     [
@@ -496,14 +454,6 @@ print("found:", max(heights) if look_at_all else heights[left])`,
           'found: 20',
         ),
       ),
-    ],
-    [
-      'You’re standing on a slope, and it goes up to the right. Either it keeps climbing until the edge, or it turns around somewhere.',
-      'Compare every item with its direct neighbors. The ones at the edges have only one neighbor to beat.',
-    ],
-    [
-      'If you walk uphill, you’re certain to reach some top, even without seeing the rest.',
-      'A list can have several peaks, and an edge can be one of them.',
     ],
   ),
   lesson(
@@ -570,14 +520,6 @@ You’ll write faster with these three than with any template you’ve learned b
           'Can the middle be the answer?=Then it has to stay in the range. If not, throw it out.|Does the range always shrink?=Check it with two items.|What if nothing fits?=Look at where left ends up, and whether you may read there.',
         ),
       ),
-    ],
-    [
-      'Write down left and right, do one round, and write them down again. If nothing has changed, the next round won’t change anything either.',
-      'A search for the first *true* needs a clean switch: only false, then only true. All false or all true is fine as well.',
-    ],
-    [
-      'A loop that doesn’t shrink its range will do the same thing forever.',
-      'The search works on any row that switches at most once, from false to true.',
     ],
   ),
   lesson(
@@ -664,14 +606,5 @@ print("one switch" if switches == 1 else "can't search this")`,
         ),
       ),
     ],
-    [
-      '',
-      'Try a capacity, and add up the hours for every pile, rounded up. If it’s fast enough, see whether one less would do as well.',
-    ],
-    [
-      'If one speed is fast enough, every higher speed is too, so there’s a single turning point.',
-      'The right answer is the one that works while the next smaller one doesn’t.',
-    ],
-    'The pile of 3 alone takes 2 hours, and it’s 9 in total.|1 + 2 + 3 = 6 hours.|1 + 2 + 2 = 5 hours.|One hour per pile, 3 in total.',
   ),
 ]

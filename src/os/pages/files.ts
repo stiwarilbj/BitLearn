@@ -71,12 +71,6 @@ Numbers of inodes are only valid on their own disk. The stick has its own phone 
       ),
     ],
     [],
-    ['', 'Count from zero and look for the line with the number 42. Which one is it?'],
-    [
-      'A name, a description and the contents are three different things, kept in three different places.',
-      'The directory only knows names and numbers. Everything else is in the inode.',
-    ],
-    'It’s only an entry in a list.|The record about the file knows it.|They’re what the record points at.',
   ),
   lesson(
     [
@@ -131,12 +125,6 @@ There are two special entries in every folder. One dot means *here*, and two dot
       ),
     ],
     [],
-    ['', 'Start at the root. Each folder can only be opened once you’ve found it in the one before.'],
-    [
-      'A path is followed from left to right, and every folder on the way has to be opened.',
-      'Nobody knows where “lee” is until “home” has been read.',
-    ],
-    'Everything starts here.|The first name after the slash.|It’s in “home”, so “home” comes first.|At the end, the file itself.',
   ),
   lesson(
     [
@@ -209,12 +197,6 @@ So you have thirty complete folders, and they take up hardly more space than one
       ),
     ],
     [],
-    ['', 'B has to lead to the same inode by itself, without asking for A’s name.'],
-    [
-      'A hard link leads to the file, and a symbolic link leads to a name.',
-      'A hard link doesn’t depend on the other name. Both are equally real.',
-    ],
-    'It leads directly to the file.|It holds the file itself, not the name.|It asks for a name that’s gone.',
   ),
   lesson(
     [
@@ -264,14 +246,6 @@ The new version is stored under a new name and then takes over the old one. Runn
       ),
     ],
     [],
-    [
-      'The name is gone. But is there still somebody holding on to the file itself?',
-      'Two things keep a file alive: names and open descriptors. When is the last of them gone?',
-    ],
-    [
-      'Deleting takes away a name. Whoever already has the file open doesn’t need one.',
-      'The space is only free when no name and no open descriptor is left.',
-    ],
   ),
   lesson(
     [
@@ -321,14 +295,6 @@ You’ve seen the same structure with the [[page table]]: small tables that poin
       ),
     ],
     [],
-    [
-      '',
-      'Four addresses fit directly into the inode. What’s the first size that doesn’t get by with four?',
-    ],
-    [
-      'One block full of addresses makes room for a thousand more blocks.',
-      'Small files get by without a detour. Only the fifth block needs the table.',
-    ],
   ),
   lesson(
     [
@@ -382,14 +348,6 @@ For an SSD, it’s pointless and even harmful, because all that moving wears it 
       ),
     ],
     [],
-    [
-      'A hundred blocks in a row. Do you have to write down a hundred numbers, or is there a shorter description?',
-      'Count the unbroken runs in each layout, and don’t skip the short ones. Which layout has exactly two?',
-    ],
-    [
-      'A run is described by two numbers, however long it is.',
-      'Every gap starts a new run, and every run needs its own entry.',
-    ],
   ),
   lesson(
     [
@@ -453,15 +411,6 @@ print("for files:", total - program, "GB")`,
         ),
       ),
     ],
-    [
-      '',
-      'Write down which blocks are already in memory. A block that comes for the second time is a hit. You need the second hit.',
-    ],
-    [
-      'After the first read, a block is in memory, and every further read is almost free.',
-      'Whether it’s a hit depends on this very block, not on how many others are already there.',
-    ],
-    'It’s new, so it comes from the disk.|This one is new, too.|It’s been here before.|Another new one.|You’ve read it earlier.|By now, it’s the third time.',
   ),
   lesson(
     [
@@ -527,14 +476,6 @@ If you’re ever asked in an interview what happens when you open a file: that�
           'Path=Leads from folder to folder to an **inode**.|Inode=Knows everything about the file, except its **name**.|Blocks=Contain the data. They’re found through **addresses or extents**.|Page cache=Makes sure that you don’t have to do it all **twice**.',
         ),
       ),
-    ],
-    [
-      'If a file grows beyond its last block, someone needs a new block. And someone has to write down that it belongs to this file.',
-      'For each part, ask whether an additional block changes it. The name was there before and stays the same.',
-    ],
-    [
-      'A longer file means more than new bytes. The bookkeeping has to follow.',
-      'Four things change, and one doesn’t. They’re in different places on the disk.',
     ],
   ),
 ]

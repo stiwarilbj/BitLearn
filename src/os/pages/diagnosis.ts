@@ -74,15 +74,6 @@ print("editor gets", round(100 * editor / (editor + backup)), "%")`,
       ),
     ],
     [],
-    [
-      '',
-      'The editor is ready at two. It may wait four more ticks. When does it have to get the core at the latest?',
-    ],
-    [
-      'One step takes up most of the time. Improving the others wouldn’t be noticeable.',
-      'The waiting starts with the wake-up, not with the key press.',
-    ],
-    'Quick, as it should be.|No delay at all.|Four fifths of the time are here.|Normal for this work.',
   ),
   lesson(
     [
@@ -136,15 +127,6 @@ print("most of the time:", name, "-", times * 10, "%")`,
       ),
     ],
     [],
-    [
-      'A processor at 100% isn’t always doing something useful. Put “how busy” and “how much finished” side by side.',
-      'Compare the finished requests, but only for the plans with fewer than ten retries. The busiest plan isn’t automatically the best.',
-    ],
-    [
-      'You need two numbers: how busy the machine is and how much it finishes.',
-      'More workers aren’t automatically better. Beyond a certain point, they only get in each other’s way.',
-    ],
-    'Lots of movement, but nothing gets done.|Nobody’s working because everyone’s waiting.|That’s what it’s supposed to look like.',
   ),
   lesson(
     [
@@ -195,14 +177,6 @@ Why? You’ll never know. And next month, when it happens again, you’re back a
       ),
     ],
     [],
-    [
-      'If the pages are constantly being moved back and forth, there’s a reason. Which two amounts would you compare?',
-      'First subtract what the kernel needs. How many complete tenants fit into the rest without going over?',
-    ],
-    [
-      'If what’s needed at the same time is larger than the memory, no faster disk will help.',
-      'One tenant too many is enough to ruin it for all of them.',
-    ],
   ),
   lesson(
     [
@@ -255,15 +229,6 @@ What’s in the second but wasn’t in the first? If there are exactly 1,000 mor
       ),
     ],
     [],
-    [
-      '',
-      'One line stays flat, one rises and stops, and one goes on rising. Which of them looks like something’s being forgotten?',
-    ],
-    [
-      'A leak shows itself in the slope, not in the height.',
-      'A growth that never stops is suspicious. A single picture is only a hint, though, and not a proof.',
-    ],
-    'It fluctuates, but it doesn’t grow.|60 more in every round, without end.|A single jump, then calm.|Large, but completely steady.',
   ),
   lesson(
     [
@@ -314,14 +279,6 @@ Then somebody changed the helper so that it keeps running. In a completely diffe
       ),
     ],
     [],
-    [
-      'Both workers are gone, and still nobody says *it’s over*. Who might be keeping the door open without knowing it?',
-      'It’s about the writing ends only. Closing the reading end would only make the consumer blind.',
-    ],
-    [
-      'The end is reached when the last writing end is closed, no matter who has it.',
-      'Two are left that could still write. As long as only one of them is open, the reader waits.',
-    ],
   ),
   lesson(
     [
@@ -383,14 +340,6 @@ Write down what you did so that somebody else can repeat it. What computer, what
         ),
       ),
     ],
-    [
-      'The clock was stopped when the program had handed over the data. Where was the data at that moment?',
-      'You want to know when the data is *safe*. Which is the first moment that can say so?',
-    ],
-    [
-      'A measurement that stops too early measures how fast memory is.',
-      'The clock has to run until the moment you care about, or you’re measuring something else.',
-    ],
   ),
   lesson(
     [
@@ -438,12 +387,6 @@ If a program asks the disk *and* calculates at the same time, you don’t wait f
       ),
     ],
     [],
-    ['', 'Work out the total for each of the three suggestions. Only one of them gets down to 15.'],
-    [
-      'Waiting is part of the response time, even if nobody’s working during it.',
-      'The same effort is worth the most where the largest share is.',
-    ],
-    'That’s work, and only a small part.|It wants to, but it isn’t allowed to.|The disk is working, and it’s waiting.',
   ),
   lesson(
     [
@@ -498,14 +441,6 @@ Every program has the computer to itself. Memory is endless. Files have names. W
           'The story|What’s behind it',
         ),
       ),
-    ],
-    [
-      'The key was pressed long ago, the letter has long been on the screen. When may the editor say *saved*, honestly?',
-      'Start with the keyboard. Then the editor has to be woken up and get a core. And only at the very end may there be a message.',
-    ],
-    [
-      '*Saved* is true once the disk has confirmed it, and not a moment sooner.',
-      'Every part of the course is in this one path: interrupts, scheduling, memory, files.',
     ],
   ),
 ]

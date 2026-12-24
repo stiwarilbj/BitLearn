@@ -8,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -75,15 +74,6 @@ Find out early what a careful person achieves, or what the simplest rule does. W
       ),
     ],
     [],
-    [
-      'The gap between training error and validation error says a lot about a model. Look at the first number, then at how far away the second one is.',
-      'Follow the validation curve and ignore the training curve. Stop where validation is at its lowest.',
-    ],
-    [
-      'The gap between training error and validation error tells you what is wrong with a model.',
-      'Training error keeps falling, so it can’t tell you when to stop adding complexity.',
-    ],
-    'Great on old rows, poor on new ones.|Poor on both.|Low, and nearly the same on both.',
   ),
   lesson(
     [
@@ -146,15 +136,6 @@ Sometimes that’s worth a lot. For ten rows of data, a constant or a line may b
         ),
       ),
     ],
-    [
-      '',
-      'Pick the changes that let a model bend more. One of the options takes away the little freedom it has.',
-    ],
-    [
-      'A model that is too stiff needs more shape, not more data or more time.',
-      'Extra features and extra splits both give a model more ways to bend.',
-    ],
-    'Now it can draw a curve.|It has room for the curve.|More points on a curve, and still only a line.|The best line is already as good as a line gets.',
   ),
   lesson(
     [
@@ -217,11 +198,6 @@ They all follow one idea: make memorizing harder than understanding.`,
 So are many confident explanations after the fact. If you find a rule in a handful of cases, treat it like a model fresh from training. It might be good. You won’t know until it meets a case it wasn’t built from.`,
         chips('Green socks|Won|Green socks|Won|Green socks|?'),
       ),
-    ],
-    ['', 'The orange curve looks better and better as you go right. Follow the other one.'],
-    [
-      'With enough freedom, training error can fall to zero without the model being any good.',
-      'The model with the lowest training error is often not the one that does best on new data.',
     ],
   ),
   lesson(
@@ -295,14 +271,6 @@ It does nothing if they’re all wrong in the same way. Ask five friends who rea
           'Distance from the true value of 300',
         ),
       ),
-    ],
-    [
-      'The target is ten for all three. Don’t ask which one is best on average. Ask which one you could rely on the least.',
-      'Take the average of each estimator’s three answers. Being right on average is only half of the story.',
-    ],
-    [
-      'Variance is how much the answers jump around when the training data changes.',
-      'Two estimators can have the same average and still differ in how much they swing.',
     ],
   ),
   lesson(
@@ -384,15 +352,6 @@ So put all the columns on the same scale before you add a penalty. Otherwise you
         ),
       ),
     ],
-    [
-      '',
-      'Square each weight, and forget about the sign. Keep the ones where the result stays below five.',
-    ],
-    [
-      'With a penalty on large weights, the model with the best fit isn’t always the best model.',
-      'The L2 penalty looks only at how large a weight is, not at its sign.',
-    ],
-    '3 + 4 = 7.|8 + 1 = 9.|1 + 16 = 17.|0 + 25 = 25.',
   ),
   lesson(
     [
@@ -459,14 +418,6 @@ print("keeps:", max(scores, key=scores.get))`,
       ),
     ],
     [],
-    [
-      'Drop the minus signs, add up the sizes, and compare. It doesn’t matter how the total is spread over the two weights.',
-      'Same rule again. Add the sizes of both numbers and look for a total of four.',
-    ],
-    [
-      'The L1 penalty adds up plain sizes, so a total can be spread in many ways at the same price.',
-      'Opposite signs don’t cancel under L1, because each weight is charged for its size.',
-    ],
   ),
   lesson(
     [
@@ -536,14 +487,6 @@ Once you like the answer, train the recipe one more time on all the data. That m
         steps('Five trial models|One honest score|Train once on everything'),
       ),
     ],
-    [
-      '',
-      'Anything that learns from data has to be learned again in every round. Look for the steps that learn something.',
-    ],
-    [
-      'Each part of the data serves as validation once, and the spread of the scores matters too.',
-      'Whatever is learned from the data has to be learned inside each training fold.',
-    ],
   ),
   lesson(
     [
@@ -609,14 +552,6 @@ print("a real difference" if gap > 1.5 * wobble else "a tie")`,
 Flexibility isn’t the enemy, and neither is simplicity. The only real mistake is judging a model by how well it does on what it has already seen.`,
         lines('Training:9 6 4 2.6 1.6 0.9 0.4|New data:9.4 6.8 5.2 4.6 5 6.2 8', 'Flexibility', 'Error'),
       ),
-    ],
-    [
-      'One of these numbers was picked because it was high. The other one was measured once. Think about which has more luck in it.',
-      'Choose with the validation curve, then stop choosing. Only after that may the test set be opened.',
-    ],
-    [
-      'The best of many scores is partly luck, so it tends to be too optimistic.',
-      'Model choices belong to the validation set, and the test set only confirms the final one.',
     ],
   ),
 ]

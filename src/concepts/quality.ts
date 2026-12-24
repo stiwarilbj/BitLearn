@@ -3,8 +3,7 @@ export const quality = [
   question(
     'How many requests are in flight?',
     'A stable service finishes 100 requests per second. Each spends 200 ms inside. What is the mean number present?',
-    '20|200|500',
-    'Convert milliseconds to seconds.',
+    '20',
     'Little’s law relates average population to throughput times average residence time for a stable system measured at consistent boundaries.',
     tune('Mean time in tenths of a second', 10, 4, (x) =>
       bars('In flight|Capacity', [12 * x, 48], '120 requests per second including time spent waiting.'),
@@ -17,8 +16,7 @@ export const quality = [
   question(
     'The slowest percentile',
     'A dashboard says p99 latency is 800 ms. What does that summarize?',
-    'The upper tail of observed response times|The average of every response|The maximum possible latency',
-    'Rank the sample.',
+    'The upper tail of observed response times',
     'A percentile is a threshold in a distribution. In the nearest-rank method it is the value at the rounded-up fractional rank among sorted samples.',
     positive(
       'Percentile',
@@ -41,8 +39,7 @@ export const quality = [
   question(
     'Fan-out latency',
     'A page waits for every one of 20 independent calls. What sets its completion time if they run in parallel?',
-    'The slowest required call|The sum of all durations|The fastest call',
-    'All dependencies must be ready.',
+    'The slowest required call',
     'Parallel fan-out exposes a request to many chances of a slow response. For independent success probability p, all n meet a deadline with probability pⁿ.',
     positive('Required calls', 10, 7, (x) =>
       bars(
@@ -61,11 +58,14 @@ export const quality = [
   question(
     'A growing queue',
     'A worker completes 40 jobs per second while 50 arrive continuously. What happens to an unbounded queue?',
-    'It grows by ten jobs per second|It empties after warm-up|Latency stays fixed',
-    'Compare rates in the same units.',
+    'It grows by ten jobs per second',
     'More buffering can absorb a brief burst. Sustained arrival above service rate creates growing wait unless demand or capacity changes.',
     tune('Elapsed seconds', 12, 7, (x) =>
-      bars('Waiting|Completed', [10 * x, 40 * x], 'Start empty. Each second 50 arrive then 40 complete.'),
+      bars(
+        'Waiting|Completed',
+        [10 * x, 40 * x],
+        'Start empty. Each second 50 arrive then 40 complete.',
+      ),
     ),
     'Stop when exactly 70 jobs are waiting.',
     'The net addition of ten per second takes seven seconds to accumulate seventy.',
@@ -75,8 +75,7 @@ export const quality = [
   question(
     'Retries multiply',
     'Three layers each make up to two attempts including the first. How many database calls can one failing top-level operation trigger?',
-    'Eight|Six|Two',
-    'Each outer attempt repeats its subtree.',
+    'Eight',
     'Independent retry loops multiply work during failures. Assign retry responsibility, cap attempts and respect the remaining deadline.',
     positive('Attempts per layer', 4, 3, (x) =>
       bars('One layer|Three layers', [x, x ** 3], 'Every attempt fails after calling the next layer.'),
@@ -89,8 +88,7 @@ export const quality = [
   question(
     'Open the circuit',
     'A dependency is failing most calls. Why open a circuit breaker?',
-    'Fail fast and reduce pressure on the dependency|Prove the dependency recovered before probing|Retry failed calls immediately in parallel',
-    'Failed calls still consume resources.',
+    'Fail fast and reduce pressure on the dependency',
     'After sufficient failure evidence a breaker can temporarily reject calls, then admit limited probes before restoring normal traffic.',
     path(
       'Breaker phase',
@@ -106,8 +104,7 @@ export const quality = [
   question(
     'An error budget',
     'A request-based objective targets 99.9% success across 20,000 requests. How many failures fit?',
-    '20|200|2',
-    'Find the allowed unsuccessful fraction.',
+    '20',
     'A service-level objective sets a target over a defined window. The remaining fraction is the error budget for eligible requests.',
     tune('New failures', 15, 8, (x) =>
       budget('Used|New', [12, x], 20, 'Fixed 20,000-request window. Twelve failures already counted.'),
@@ -118,10 +115,9 @@ export const quality = [
     'No. A minute during peak traffic carries more weight for a request-based objective than a minute with almost no requests.',
   ),
   question(
-    'Challenge · Follow the deadline',
+    'Put it together · Follow the deadline',
     'A client gives an API 300 ms. The API already spent 120 ms. Why avoid giving each remaining dependency a new 300 ms timeout?',
-    'Work can outlive the caller’s deadline|Remote work automatically ends when the client leaves|Per-hop timeouts always add up to the caller’s budget',
-    'Budget the whole chain.',
+    'Work can outlive the caller’s deadline',
     'Pass the remaining budget through the request path and reserve time for cleanup and the response. Cancellation needs cooperation downstream.',
     tune('Database budget in ms', 200, 150, (x) =>
       budget('Spent|Database|Reply', [120, x, 30], 300, 'Reserve 30 ms for the return path.'),
@@ -134,8 +130,7 @@ export const quality = [
   question(
     'Identity versus permission',
     'A signed-in customer requests a colleague’s private invoice. What still needs checking?',
-    'Whether that customer may read this invoice|Only whether the session is active|Only whether the caller belongs to the same company',
-    'Identity is only the first decision.',
+    'Whether that customer may read this invoice',
     'Authentication establishes the caller. Authorization decides whether the caller can perform this operation on this resource in the current context.',
     pick(
       'Own invoice|Another tenant’s invoice|Explicitly delegated invoice|Private admin report',
@@ -154,8 +149,7 @@ export const quality = [
   question(
     'The least privilege role',
     'A report job only needs aggregate daily sales. Which grant best limits its access?',
-    'Read the approved daily totals view|Administer all customer tables|Write to the order table',
-    'Choose the narrowest required capability.',
+    'Read the approved daily totals view',
     'Least privilege limits what a process can do even when it malfunctions. A curated view can expose only the necessary aggregates.',
     swap('Administrator|Read raw orders|Read totals view', 2, (x) =>
       grid(
@@ -176,8 +170,7 @@ export const quality = [
   question(
     'Session cookies',
     'Which cookie attribute keeps page scripts from directly reading a session cookie?',
-    'HttpOnly|Secure|SameSite',
-    'Separate script access from transport.',
+    'HttpOnly',
     'HttpOnly limits direct script access to the cookie. Secure restricts transmission to secure contexts in ordinary deployment. SameSite controls cross-site sending behavior.',
     pick(
       'Secure|Long lifetime|HttpOnly|SameSite',
@@ -196,8 +189,7 @@ export const quality = [
   question(
     'A query with user input',
     'A search box accepts arbitrary book titles. How should an application supply a title to SQL?',
-    'Use a bound value parameter|Assemble SQL text from the title|Rely only on browser validation',
-    'Keep the statement structure fixed.',
+    'Use a bound value parameter',
     'Parameterized statements let the driver handle a value as data. The server should also constrain intended operations and limit database permissions.',
     order(
       'Execute with values|Choose fixed query|Return permitted fields|Bind title',
@@ -216,8 +208,7 @@ export const quality = [
   question(
     'A cross-site action',
     'A browser automatically includes a session cookie. Why might a server need another check before changing settings?',
-    'Cookie presence alone does not establish user intent|Browsers attach cookies only after explicit confirmation|A successful login proves intent for every later action',
-    'Think about how credentials are attached.',
+    'Cookie presence alone does not establish user intent',
     'Cookie-authenticated applications need appropriate cross-site request forgery defenses. A framework’s validated token plus suitable cookie policy can protect state-changing actions.',
     pick(
       'Validate session|Trust button color|Validate CSRF token|Enforce permission',
@@ -236,8 +227,7 @@ export const quality = [
   question(
     'Ending a session',
     'A user logs out of a service with server-managed sessions. What makes that session stop working at the server?',
-    'Invalidate its server-side record|Clear only the browser’s local page state|Redirect the user to a new sign-in form',
-    'The server decides whether a session is live.',
+    'Invalidate its server-side record',
     'Handle logout by ending server-side authority and cleaning up the browser cookie. Expiration also bounds the lifetime of abandoned sessions.',
     swap('Hide menu|Delete local cookie|Invalidate and clear', 2, (x) =>
       grid(
@@ -257,8 +247,7 @@ export const quality = [
   question(
     'Useful logs, fewer secrets',
     'A team needs to correlate failures across services. Which identifier is appropriate to log?',
-    'An opaque request ID with no access rights|A session cookie|A full authorization header',
-    'Correlation should not grant access.',
+    'An opaque request ID with no access rights',
     'Logs often have broader readership and longer retention than requests. Minimize fields and keep credentials and unnecessary personal data out.',
     pick(
       'Request ID|Session value|Elapsed time|Status code|Full private message',
@@ -275,10 +264,9 @@ export const quality = [
     'Yes. If it can be linked to a person or activity I would restrict access, minimize retention and avoid unnecessary cross-system linkage.',
   ),
   question(
-    'Challenge · Permissions can change',
+    'Put it together · Permissions can change',
     'An editor loses access while a document tab is open. What should the save endpoint do?',
-    'Check current authorization before applying the edit|Trust permissions from page load forever|Rely on a disabled toolbar',
-    'The decision may have changed since rendering.',
+    'Check current authorization before applying the edit',
     'The server must enforce the current policy for the requested resource. Stale permission caches may need explicit invalidation or a fresh authoritative check.',
     order(
       'Deny write|Open editable tab|Check current access|Submit edit|Revoke access',

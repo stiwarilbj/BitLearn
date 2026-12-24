@@ -20,8 +20,6 @@ export const arithmetic = [
   p(
     'When a Wire Remembers',
     'A combinational circuit sees the same settled inputs twice. Can it distinguish the two visits?',
-    'No, it needs stored state|Yes, by adding more AND gates|Yes, by swapping the inputs',
-    'A truth table has one output per input row.',
     'A sequential circuit also uses history. Feeding a stored result into the next computation lets a counter advance even with a constant enable.',
     tune('Tick', 6, 4, (x) =>
       signal(
@@ -37,8 +35,6 @@ export const arithmetic = [
   p(
     'A Transparent Latch',
     'A high-level latch is open. Its input rises halfway through this high interval. What happens after the gate delay?',
-    'The output rises too|It waits for the next rising edge|The latch clears',
-    'Think of the enable as a window.',
     'An open latch tracks its input. Closing it captures the last stable value until the next open interval.',
     tune('Sample', 7, 4, (x) =>
       scope(
@@ -54,8 +50,6 @@ export const arithmetic = [
   p(
     'Capture on an Edge',
     'A rising-edge flip-flop sees a falling clock edge. With no asynchronous controls, what does it do?',
-    'Keeps its stored bit|Copies the input|Inverts the bit',
-    'Only low-to-high transitions sample here.',
     'The input can change many times between rising edges. The stored output waits for a sampling event.',
     tune('Sample', 7, 3, (x) =>
       reg(
@@ -71,8 +65,6 @@ export const arithmetic = [
   p(
     'A Write Enable',
     'A register receives new data at a rising edge with enable low. What is visible afterward?',
-    'Its old value|All zeros|The new data',
-    'A selector can feed the output back to the input.',
     'An enable chooses between a fresh value and the register’s previous contents. This lets many registers share one clock.',
     tune('Sample', 7, 5, (x) =>
       reg('11000011', '11001111', x, 'Enable and data are stable before each rising edge.'),
@@ -83,8 +75,6 @@ export const arithmetic = [
   p(
     'Setup and Hold',
     'A flip-flop requires data stable for 2 ns before an edge and 1 ns after. What is that total window?',
-    '3 ns|1 ns|2 ns',
-    'The intervals lie on opposite sides of the edge.',
     'Setup protects the approach to the edge. Hold protects the departure. Violating either can leave a flip-flop temporarily undecided.',
     tune('Arrival in ns', 10, 6, (x) =>
       line(
@@ -100,8 +90,6 @@ export const arithmetic = [
   p(
     'The Critical Path',
     'Two parallel paths take 3 and 7 ns to settle. Ignoring register overhead, which limits the clock?',
-    'The 7 ns path|The 3 ns path|Their 10 ns sum',
-    'Both paths begin together.',
     'The latest required value sets the minimum period. Serial delays add, while independent parallel paths compete for the maximum.',
     positive(
       'Period in ns',
@@ -117,8 +105,6 @@ export const arithmetic = [
   p(
     'A State Machine',
     'A door unlocks only after the sequence A then B. What must survive the pause between presses?',
-    'Whether A was seen|The voltage of every old input|A second clock',
-    'Identify which history changes the response to B.',
     'A finite state machine compresses the past into a state. Logic uses that state and the current input to choose the next state.',
     swap('B B|A A|B A|A B', 3, (x) =>
       line(
@@ -131,10 +117,8 @@ export const arithmetic = [
     'A moves Idle to Armed. Only B arriving while Armed opens the door.',
   ),
   p(
-    'Challenge · Cross a Clock Boundary',
+    'Put it together · Cross a Clock Boundary',
     'A slow status bit arrives from an unrelated clock domain. Why pass it through two destination flip-flops?',
-    'Allow time for metastability to settle|Double the source frequency|Capture every short pulse',
-    'The first stage may sample during a transition.',
     'A second stage reduces the probability of an unsettled level reaching logic. It cannot guarantee zero risk or preserve an arbitrary multi-bit word.',
     order(
       'Use stable output|Sample in first stage|Wait for settling|Sample in second stage',
@@ -151,8 +135,6 @@ export const arithmetic = [
   p(
     'Three Bits Enter',
     'A full adder takes two inputs and a carry-in. If all three equal 1, what pair comes out as carry and sum?',
-    '11|10|01',
-    'Convert decimal three to binary.',
     'The sum bit records parity. The carry bit records whether at least two inputs are high.',
     tune('Input code', 7, 6, (x) => {
       const n = (x >> 2) + ((x >> 1) & 1) + (x & 1)
@@ -169,8 +151,6 @@ export const arithmetic = [
   p(
     'A Ripple of Carries',
     'Adding 1 to 0111 changes how many of the four result bits?',
-    '4|1|3',
-    'Follow the carry into the first zero.',
     'Each trailing one turns to zero and passes a carry left. The first zero absorbs it and becomes one.',
     tune('Addend', 15, 15, (x) =>
       tracks(
@@ -191,8 +171,6 @@ export const arithmetic = [
   p(
     'Carry Lookahead',
     'A column has A = 1 and B = 0. What happens to its incoming carry?',
-    'It propagates to the next column|It is always killed|A carry is always generated',
-    'Compare totals one and two.',
     'With propagate P = A XOR B and generate G = A AND B, the next carry is G OR (P AND Cin). Groups can compute these signals in parallel.',
     pick(
       '00|10|11|01',
@@ -209,8 +187,6 @@ export const arithmetic = [
   p(
     'Subtract by Adding',
     'What turns a binary word into its additive inverse at the same width?',
-    'Invert every bit and add 1|Invert the sign bit alone|Shift it right',
-    'A word and its bitwise inverse sum to all ones.',
     'Adding one more wraps that all-ones sum to zero. The ALU can invert B and set the first carry-in to perform A − B.',
     tune('B', 15, 6, (x) =>
       signal(
@@ -226,8 +202,6 @@ export const arithmetic = [
   p(
     'Two Kinds of Overflow',
     'Four-bit 0111 + 0001 produces 1000. Which warning applies?',
-    'Signed overflow only|Unsigned carry only|Both warnings',
-    'Compare 8 with each representation’s maximum.',
     'Unsigned eight fits. Signed seven plus one crosses the positive limit, so the resulting sign is inconsistent with both operands.',
     swap('7 + 1|15 + 1|2 + 1', 1, (x) => {
       const a = [7, 15, 2][x]
@@ -244,8 +218,6 @@ export const arithmetic = [
   p(
     'Shift and Fill',
     'Arithmetic right shift copies the sign bit. What does one such shift do to signed 1100?',
-    '1110|0110|1000',
-    'The old top bit fills the vacancy.',
     'Signed −4 becomes −2. A logical right shift instead fills zeros, useful for unsigned quantities and field extraction.',
     swap('Logical right|Left|Arithmetic right', 2, (x) =>
       bits([5, 6, 13][x], 'Input 1011 · signed output ' + signed([5, 6, 13][x])),
@@ -256,8 +228,6 @@ export const arithmetic = [
   p(
     'Multiply in Pieces',
     'A multiplier sees 0101 as the second operand. Which shifted copies of the first operand does it add?',
-    'Shifts of 0 and 2|Shifts of 1 and 3|All four shifts',
-    'Set bits represent one and four.',
     'Binary multiplication forms one partial product per set bit. A tree of adders can reduce several partial products concurrently.',
     tune('Multiplier', 15, 11, (x) =>
       bars(
@@ -270,10 +240,8 @@ export const arithmetic = [
     '1011 selects 3, 6 and 24. Four-bit factors can need eight result bits.',
   ),
   p(
-    'Challenge · Build a Saturating ALU',
+    'Put it together · Build a Saturating ALU',
     'An unsigned four-bit brightness control is already at 14. Adding 5 should clamp at maximum. Which result is correct?',
-    '15|3|19',
-    'Saturation holds at the largest representable value.',
     'Wraparound would turn a bright pixel dark. Saturation uses the carry signal to select all ones when the true sum exceeds 15.',
     order(
       'Select maximum on carry|Compute widened sum|Write four bits|Inspect carry',

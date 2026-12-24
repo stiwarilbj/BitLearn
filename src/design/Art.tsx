@@ -93,7 +93,7 @@ export function Route({
   )
 }
 export function Capacity({ f, change }: { f: Meter; change?: (x: number) => void }) {
-  const { m, x, value, graded, target, ok } = f
+  const { m, x, value, limited, target, ok } = f
   const values = Array.from({ length: 10 }, (_, i) => compute(m, i + 1))
   const peak = Math.max(...values, 1)
   const part = (v: number) => (v / peak) * 100 + '%'
@@ -102,11 +102,11 @@ export function Capacity({ f, change }: { f: Meter; change?: (x: number) => void
     <div className="sd-chart">
       <div className="sd-name">
         <span>{m[5]}</span>
-        <span>{graded ? 'Capacity test' : 'Worked example'}</span>
+        <span>{limited ? 'With a limit' : 'Example'}</span>
       </div>
       <div className="sd-value">
         <strong>{fmt(value)}</strong>
-        {graded ? (
+        {limited ? (
           <span data-pass={ok}>
             <Icon size={18} /> Limit {fmt(target)}
           </span>
@@ -117,7 +117,7 @@ export function Capacity({ f, change }: { f: Meter; change?: (x: number) => void
         )}
       </div>
       <div className="sd-plot">
-        {graded && <i style={{ bottom: part(target) }} />}
+        {limited && <i style={{ bottom: part(target) }} />}
         {values.map((v, i) => {
           const content = (
             <>
@@ -126,7 +126,7 @@ export function Capacity({ f, change }: { f: Meter; change?: (x: number) => void
             </>
           )
           const title = setting(m, i + 1) + ' → ' + fmt(v) + ' ' + m[5]
-          return graded && change ? (
+          return limited && change ? (
             <button
               key={i}
               onClick={() => change(i + 1)}

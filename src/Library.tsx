@@ -140,7 +140,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             ? course.intro
             : 'Course complete! You finished all ' +
               lessons.length +
-              ' lessons. Revisit a favorite or choose a new challenge in Practice.'}
+              ' lessons. In Practice, you can run their programs and models again.'}
         </p>
         <div className="meta">
           <span>
@@ -157,12 +157,12 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         </button>
         {course === databases && (
           <a className="mock-start" href="#labs/db-0">
-            Interviews and SQL lab <ArrowRight size={18} />
+            SQL lab and interview guide <ArrowRight size={18} />
           </a>
         )}
         {course === agents && (
           <a className="mock-start" href="#labs/agent-0">
-            Open interview room <ArrowRight size={18} />
+            Open the interview guide <ArrowRight size={18} />
           </a>
         )}
         {course === design && (
@@ -172,7 +172,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === concepts && (
           <a className="mock-start" href="#labs/mock-interview">
-            Practice a mock interview <ArrowRight size={18} />
+            Open the interview guide <ArrowRight size={18} />
           </a>
         )}
       </section>
@@ -230,7 +230,14 @@ export function Courses({ p, begin }: Props) {
     items: course.lessons.filter(
       (l) =>
         text &&
-        [l.title, course.units[l.unit], l.prompt, l.why, l.task[0], isConcept(l) ? l.followup : '']
+        [
+          l.title,
+          course.units[l.unit],
+          l.prompt,
+          l.why,
+          l.task?.[0] ?? '',
+          isConcept(l) ? l.followup : '',
+        ]
           .join(' ')
           .toLowerCase()
           .includes(text),
@@ -332,8 +339,8 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
         ))}
       </div>
       <p>
-        {completed.length} of {lessons.length} lessons complete. Revisit a difficult idea or try a
-        challenge.
+        {completed.length} of {lessons.length} lessons complete. Here you get only the programs and
+        models of a lesson, to run and change again.
       </p>
       <div className="tabs">
         {['Review', 'Bookmarks', 'Completed'].map((t) => (
@@ -355,12 +362,12 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === databases && (
         <a className="mock-start" href="#labs/db-0">
-          Interviews and SQL lab <ArrowRight size={18} />
+          SQL lab and interview guide <ArrowRight size={18} />
         </a>
       )}
       {course === agents && (
         <a className="mock-start" href="#labs/agent-0">
-          Open interview room <ArrowRight size={18} />
+          Open the interview guide <ArrowRight size={18} />
         </a>
       )}
       {course === design && (
@@ -370,10 +377,10 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === concepts && (
         <a className="lm-link" href="#labs/mock-interview">
-          Open mock interview room <ArrowRight />
+          Open the interview guide <ArrowRight />
         </a>
       )}
-      <h2>Unit challenges</h2>
+      <h2>The last lesson of each unit</h2>
       {units.map((u, i) => (
         <button key={u} className="listitem" onClick={() => begin(lessons[i * 8 + 7].id, true)}>
           <Art i={7} />

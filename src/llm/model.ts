@@ -59,7 +59,8 @@ export const ribbon = (title: string, s: Cells, note: string, hot: number[] = []
   hot,
   chain,
 })
-export const flow = (s: Cells, i: number, note: string) => ribbon('Follow the signal', s, note, [i], true)
+export const flow = (s: Cells, i: number, note: string) =>
+  ribbon('Follow the signal', s, note, [i], true)
 export const bars = (s: Cells, v: number[], note: string, unit = '', max?: number) => ({
   kind: 'bars' as const,
   labels: split(s),
@@ -126,7 +127,13 @@ export type Frame =
   | ReturnType<typeof scene | typeof grid>
   | ReturnType<typeof tracks>
   | ReturnType<
-      typeof ribbon | typeof heat | typeof fan | typeof plane | typeof curve | typeof bars | typeof budget
+      | typeof ribbon
+      | typeof heat
+      | typeof fan
+      | typeof plane
+      | typeof curve
+      | typeof bars
+      | typeof budget
     >
 type Change = (x: number) => Frame
 export type Demo = {
@@ -167,47 +174,7 @@ function chips(mode: 'pick' | 'order', s: string, key: string, frame: Frame): De
 }
 export const pick = (s: string, key: string, frame: Frame) => chips('pick', s, key, frame)
 export const order = (s: string, key: string, frame: Frame) => chips('order', s, key, frame)
-export function p(
-  title: string,
-  prompt: string,
-  opts: string,
-  hint: string,
-  why: string,
-  demo: Demo,
-  goal: string,
-  reason: string,
-) {
-  return { title, prompt, choices: opts.split('|'), hint, why, demo, goal, reason }
+export function p(title: string, prompt: string, why: string, demo: Demo, goal: string, reason: string) {
+  return { title, prompt, why, demo, goal, reason }
 }
 export type LanguageLesson = Lesson & { demo: Demo }
-export function showKey(d: Demo) {
-  if (d.mode === 'tune') return d.label + ' = ' + d.key
-  if (d.mode === 'swap') return d.items[+d.key]
-  return Array.from(d.key, (i) => d.items[+i]).join(d.mode === 'order' ? ' → ' : ' · ')
-}
-export function advice(d: Demo, a: string) {
-  if (d.mode === 'tune')
-    return a
-      ? 'Try a ' + (+a > +d.key ? 'lower' : 'higher') + ' value. Recheck the boundary.'
-      : 'Move the slider and follow the numbers below the diagram.'
-  if (d.mode === 'swap')
-    return (
-      'Compare the results of all ' +
-      d.items.length +
-      ' settings. Look for the one that meets every constraint.'
-    )
-  if (d.mode === 'pick')
-    return (
-      (Array.from(a).some((i) => !d.key.includes(i))
-        ? 'One of your choices conflicts with the rule. '
-        : '') +
-      'Find ' +
-      d.key.length +
-      ' matching items.'
-    )
-  let n = 0
-  while (n < a.length && a[n] === d.key[n]) n++
-  return n < a.length
-    ? 'Reconsider item ' + (n + 1) + '. Undo the last choice or click a step to rewind.'
-    : 'Follow the dependencies. You need ' + d.key.length + ' steps.'
-}

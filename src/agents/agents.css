@@ -303,16 +303,6 @@
 .ai-matrix > div {
   min-width: 0;
 }
-.ai-room label,
-.ai-room details {
-  display: block;
-  margin: 12px 0;
-  font-weight: 650;
-}
-.ai-room summary {
-  cursor: pointer;
-}
-.ai-room textarea,
 .ai-room select,
 .sim[data-sim] select[aria-label='Mission'] {
   display: block;

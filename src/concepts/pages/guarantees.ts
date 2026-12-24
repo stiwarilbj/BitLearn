@@ -80,15 +80,6 @@ A good value comes from measuring: if 99% of answers are there within 300 ms, th
       ),
     ],
     [],
-    [
-      'A timeout tells you that you stopped waiting. It doesn’t tell you what the server did. Which sentences are about *you*, and which ones claim to know something about the *server*?',
-      'There was silence. Which of these stories would sound exactly like that from the outside, for all you know?',
-    ],
-    [
-      'You know when you stopped waiting. Everything else is a guess.',
-      'Several very different stories sound the same: like nothing.',
-    ],
-    'That’s exactly what a timeout means.|That’s possible, so don’t rule it out.|You can’t know that.|It may just be slow.',
   ),
   lesson(
     [
@@ -131,14 +122,6 @@ You’ve been sent to different copies, one of which is further behind. The guar
       ),
     ],
     [],
-    [
-      'If you write to one copy and read from another, you may be faster than the replication. How much of the 120 ms is already over when you reload?',
-      'You know which version your own change has. How new does the copy have to be that you read from?',
-    ],
-    [
-      'The old value is visible until the copy has caught up.',
-      'Remember what you’ve written, and don’t accept anything older.',
-    ],
   ),
   lesson(
     [
@@ -183,15 +166,6 @@ And two people who write at the same time can still get in each other’s way. I
       ),
     ],
     [],
-    [
-      'If the write group and the read group are large enough, they have to share a member. Add up both numbers and compare them with the number of copies.',
-      'Two copies have the new value. How many can you ask *without* meeting one of them?',
-    ],
-    [
-      'If both groups together are larger than the whole, they have to overlap.',
-      'One more than can miss it, and you’re safe.',
-    ],
-    '3 + 3 is more than 5.|4 + 2 is more than 5.|5 + 1 is more than 5.|3 + 2 is exactly 5.|2 + 2 is far too few.',
   ),
   lesson(
     [
@@ -238,14 +212,6 @@ And: four machines survive only one failure, just as three do. So the fourth cos
       ),
     ],
     [],
-    [
-      'Both sides sell the same seat, and neither knows about the other. Which promise can’t be kept any more?',
-      'There are five votes, split into three and two. Which side can still get a majority?',
-    ],
-    [
-      'If both sides carry on selling, they’ll contradict each other sooner or later.',
-      'Only one side can have more than half. The other one has to stop.',
-    ],
   ),
   lesson(
     [
@@ -299,15 +265,6 @@ So think about how long a message can still turn up again. If the broker repeats
       ),
     ],
     [],
-    [
-      'A message may be delivered twice. Your job is to make sure that the second time does nothing. When is it safe to tell the broker that you’re done?',
-      'What has to be in one transaction, so that a crash can’t separate them? And what comes only afterward?',
-    ],
-    [
-      'First remember, act, and save both. Only then say that you’re done.',
-      'If the note and the effect are saved together, repeating is harmless.',
-    ],
-    'From here on, it’s all or nothing.|It’s already there? Then you’re done.|Only the first time.|Neither is there without the other.|If it crashes before this, it comes again.',
   ),
   lesson(
     [
@@ -376,15 +333,6 @@ And a transfer between two shards isn’t a simple transaction any more. So the 
       ),
     ],
     [],
-    [
-      'Sharding splits the data up. Replication copies it. They solve different problems. For each one, ask: do I need *more room*, or *more copies*?',
-      'The data has to fit. How large is one part if there are three of them, and is that small enough?',
-    ],
-    [
-      'Splitting helps with size and writing, and copying with reading and failures.',
-      'Divide until each part fits, with room to spare.',
-    ],
-    'One part fits where the whole doesn’t.|Each part takes on a share of them.|Then there’s another copy.|Every copy can answer.',
   ),
   lesson(
     [
@@ -429,14 +377,6 @@ It’s worse with *the last one to write wins*. If one server’s clock is two s
       ),
     ],
     [],
-    [
-      'The answer seems to have arrived before the question. So don’t trust the clocks. What do you know for certain, even without a clock?',
-      'The larger of the two numbers wins, and then you add one. What do you need to end up at seven?',
-    ],
-    [
-      'A message can’t arrive before it’s been sent, whatever the clock says.',
-      'Take the larger one and add one: that keeps the order right.',
-    ],
   ),
   lesson(
     [
@@ -485,14 +425,6 @@ Next, it gets practical: how much can a system take, and what happens if it’s 
           'Timeout?=You know **nothing**. Ask again, with the same ID.|Quorum?=**W + R > N.**|Twice the same message?=Write down the number **together with** the effect.|An old owner wakes up?=The **store** checks the number.',
         ),
       ),
-    ],
-    [
-      'The old owner doesn’t know that their time’s up. So don’t rely on *them*. Who else could notice?',
-      'The store has already seen number 9. Which numbers can only come from someone who’s too late?',
-    ],
-    [
-      'The one who’s being written to has to check, not the one who writes.',
-      'Everything below the highest number is from yesterday.',
     ],
   ),
 ]

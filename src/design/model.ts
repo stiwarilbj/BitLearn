@@ -14,7 +14,8 @@ export type Card = [
   prompt: string,
   mechanism: string,
   evidence: string,
-  challenge: string,
+  // 'r' if the points happen one after the other
+  order: string,
   model: Model,
   assumptions: string,
   tradeoff: string,
@@ -88,7 +89,7 @@ export function boundary(m: Model) {
   const target = compute(m, m[1])
   return { more, target, lowest: more || !increasing(m) }
 }
-export function meter(m: Model, x: number, graded: boolean) {
+export function meter(m: Model, x: number, limited: boolean) {
   const { more, target } = boundary(m)
   const value = compute(m, x)
   const ok = more ? value >= target : value <= target
@@ -97,10 +98,10 @@ export function meter(m: Model, x: number, graded: boolean) {
     m,
     x,
     value,
-    graded,
+    limited,
     target,
     ok,
-    note: graded
+    note: limited
       ? value === target
         ? 'Right at the limit. Does the adjacent setting still work?'
         : `${fmt(Math.abs(value - target))} ${m[5]} ${value > target ? 'above the limit' : 'below the limit'}. ${ok ? 'Check the neighboring setting too.' : 'Outside the requested range.'}`

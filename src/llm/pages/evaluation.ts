@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, curve, fmt, heat, pct, swap, tune } from '../model.ts'
-import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   balance,
   box,
@@ -9,6 +8,7 @@ import {
   dial,
   labels,
   lengths,
+  lesson,
   lines,
   machine,
   page,
@@ -16,7 +16,6 @@ import {
   story,
   strip,
   talk,
-  teach,
   tiles,
   versus,
   waffle,
@@ -24,7 +23,7 @@ import {
 
 const lost = [0.96, 0.88, 0.7, 0.52, 0.65, 0.82, 0.94]
 export const evaluation = [
-  teach(
+  lesson(
     [
       page(
         'Did it study, or did it see the exam?',
@@ -88,20 +87,8 @@ It doesn't make the score worthless. It means you should look for a second, fres
         ),
       ),
     ],
-    [
-      'A reworded copy leaks the answer just as an exact copy does.',
-      'A similarity threshold picks out the items that need a second look.',
-    ],
-    spot(
-      'The training text contains the question “What is 17 × 24?” with its answer. Tap every test question that no longer tells you anything about multiplication skill.',
-      'What is 17 × 24?|Compute 17 times 24.|What is 31 × 16?|What is 58 × 7?',
-      '01',
-      1,
-      'Would remembering the training text be enough to answer it?',
-      'The second question is worded differently, but the answer the model memorized still works. The last two need actual multiplication.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Marking is harder than it looks',
@@ -172,18 +159,8 @@ If you want the reasoning too, ask for it, followed by the final answer on a lin
         box('The foundation was laid in 1928.|Work took about four years.|> ANSWER: 1932'),
       ),
     ],
-    [
-      'Every rule for marking accepts some variations and rejects others, so the rule is part of the result.',
-      'An approved list accepts a known abbreviation while keeping the check strict.',
-    ],
-    match(
-      'The reference answer is “New York City”. Match each reply with the gentlest rule that would accept it.',
-      'New York City=Compare letter by letter|new york city=Ignore capital letters|NYC=Keep a list of nicknames|Probably the one with the Statue of Liberty=Ask a person',
-      'Start with the strictest rule and see what it lets through.',
-      'Every step accepts more and costs more. No simple rule handles the last reply, and that is where people or a judge model come in.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'When it says 80%',
@@ -247,21 +224,8 @@ You need a set of answers you've checked to work out the translation, and it onl
         ),
       ),
     ],
-    [
-      'For a calibrated model, stated confidence and actual accuracy rise together, step for step.',
-      'Calibration for one group means that its share of correct answers matches the confidence it stated.',
-    ],
-    sketch(
-      'Sketch the line for a perfectly calibrated model: how often it is right, for each level of confidence it states.',
-      '10%|30%|50%|70%|90%',
-      '13579',
-      ['It says', 'It is right'],
-      'When it says 50%, how often should it be right?',
-      'A straight diagonal. An overconfident model’s line sags below it, especially at the right end, where it claims 90% and gets maybe 70.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The value of “I don’t know”',
@@ -331,20 +295,8 @@ A good model has a line that stays high for a long time. A model that doesn't kn
         ),
       ),
     ],
-    [
-      'Skipped questions don’t count against accuracy, so accuracy alone hides how much was skipped.',
-      'Answering more cases raises coverage, and at some point accuracy falls below what you can accept.',
-    ],
-    place(
-      'Out of ten questions, a model answers six correctly, gets two wrong and skips two. How accurate is it on the questions it answered?',
-      [0, 100, 75],
-      '%',
-      'It answered eight.',
-      'Six of eight is 75%. Of all ten questions it got 60%. Both numbers are honest, as long as you say which one you are quoting.',
-      5,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Same question, different clothes',
@@ -412,12 +364,8 @@ Being consistent isn't the same as being right. A model that always answers *Cus
         versus('Consistent: Same answer each time', 'Correct: The right answer'),
       ),
     ],
-    [
-      'Only by keeping the task fixed and changing the wording can you blame the wording for a change.',
-      'Two flips in opposite directions cancel in the average, so you have to look at each item.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Lost in the middle',
@@ -482,21 +430,8 @@ There's also the mask. The first words can be seen from everywhere, and the last
         ),
       ),
     ],
-    [
-      'Fitting in the window doesn’t mean being used. Position can decide whether a fact gets noticed.',
-      'Moving one fact while everything else stays the same shows where the model is weakest.',
-    ],
-    sketch(
-      'You hide one fact at different places in a long prompt. Sketch how often the model you just saw finds it: nearly always at the start, about half the time in the middle.',
-      'Start|A quarter in|Middle|Three quarters|End',
-      '97579',
-      ['Where the fact is', 'How often it is used'],
-      'Think of the twenty names. Which ones did you remember?',
-      'The line dips in the middle and recovers. How deep the dip is depends on the model and the task, so measure your own.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Best of how many?',
@@ -566,20 +501,8 @@ So real gains are smaller than the simple sum suggests. For some problems a hund
         ),
       ),
     ],
-    [
-      'More attempts raise the chance of at least one success without making any single attempt better.',
-      'Failures shrink by the same factor with each attempt, so reaching 90% takes several.',
-    ],
-    place(
-      'Each attempt succeeds half the time. You allow two attempts. What is the chance that at least one succeeds?',
-      [0, 100, 75],
-      '%',
-      'What is the chance that both fail?',
-      'Both fail 25% of the time, so at least one works 75% of the time. Adding 50% and 50% would promise certainty, which two coin flips can’t give you.',
-      5,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One point apart',
@@ -653,16 +576,5 @@ In the last unit you'll put this to use. Something is broken, and you have to fi
         ),
       ),
     ],
-    [
-      'A comparison is fair only if everything except the model is held the same.',
-      'Matching questions and budgets, and showing the parts behind the average, makes a small gap interpretable.',
-    ],
-    sort(
-      'You want to know which of two models is better. Which choices help, and which spoil the comparison?',
-      'Makes it fair|Spoils it',
-      'Both answer the same questions>0|Both get the same number of attempts>0|You report how much the result could wobble>0|One gets a prompt you spent a week on>1|You keep testing until your favorite wins>1',
-      'Would the losing side call it fair?',
-      'The first three hold conditions equal and admit the uncertainty. The last two measure your effort and your patience, not the models.',
-    ),
   ),
 ]

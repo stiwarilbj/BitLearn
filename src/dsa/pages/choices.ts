@@ -96,14 +96,6 @@ else:
         ),
       ),
     ],
-    [
-      'For every item, you decide: take it or leave it. Those choices multiply, so think about what one more item does to the total.',
-      'Start with one subset, the empty one. Each item doubles the number, so double it five times.',
-    ],
-    [
-      'Each new item doubles the number of subsets, because it can join each of them or stay out.',
-      'With n items, there are 2 to the power of n subsets, and the empty one is included.',
-    ],
   ),
   lesson(
     [
@@ -173,14 +165,6 @@ Notice the pairs of lines before and after the call. Whatever you do before goin
           'Two steps in, two steps out',
         ),
       ),
-    ],
-    [
-      'When you arrange things, each choice leaves one fewer for the next place. Go through the row place by place.',
-      'In dictionary order, all words with A in front come first. Which is the smallest word that begins with the next letter?',
-    ],
-    [
-      'Every place has one choice fewer than the one before, so the numbers multiply down to 1.',
-      'Once every order with one first letter is used up, the next one starts with the next letter.',
     ],
   ),
   lesson(
@@ -267,15 +251,6 @@ print("copied letters:", copied)`,
         ),
       ),
     ],
-    [
-      '',
-      'Think of one visit from beginning to end: you arrive, you keep what you’ve found, and you leave everything as it was.',
-    ],
-    [
-      'If a choice isn’t taken back, it leaks into every branch that comes later.',
-      'A visit has to end with the same path it started with.',
-    ],
-    'This adds the choice, as it should.|Going deeper is right.|Here, the last choice should have been removed.|A copy is exactly what you want.',
   ),
   lesson(
     [
@@ -337,15 +312,6 @@ print(found)`,
       ),
     ],
     [],
-    [
-      '',
-      'You have 5 left to spend. Which numbers are too large on their own? A perfect fit isn’t too large.',
-    ],
-    [
-      'In a sorted list, the first number that’s too large ends the search on this level.',
-      'A number can be ruled out only if it’s larger than what’s left.',
-    ],
-    'It leaves 3, and that can still be filled.|It leaves 2.|More than the 5 you still need.|Even larger than the 6.',
   ),
   lesson(
     [
@@ -391,14 +357,6 @@ Test it with a list like 1, 1. If the selection with both ones is missing, you k
       ),
     ],
     [],
-    [
-      'A branch is a copy if it starts from the same place with the same value. Compare two ones on the *same* level with two on different levels.',
-      'At the top level, each different value deserves one try. Take the first of every group.',
-    ],
-    [
-      'Equal values repeat a branch only if they’re tried at the same level.',
-      'Trying the first of each group is enough, since the others would lead to the same results.',
-    ],
   ),
   lesson(
     [
@@ -466,15 +424,6 @@ print("can be completed:", good, "of 32 ways")`,
       ),
     ],
     [],
-    [
-      '',
-      'Count the opening and closing brackets in each start. More closing than opening can’t be repaired, and neither can a fourth opening one.',
-    ],
-    [
-      'You may open as long as pairs are left, and close as long as something is open.',
-      'A start is hopeless as soon as it closes too early or opens too many.',
-    ],
-    'One pair is left to open, and two are waiting to be closed.|Nothing is open, so there’s nothing to close.|All three are used, so only closing is left.',
   ),
   lesson(
     [
@@ -546,14 +495,6 @@ In practice, most paths end after one or two letters, since the next one doesn�
         ),
       ),
     ],
-    [
-      'The search came back from a dead end. Could another path still need the squares that the failed one was standing on?',
-      'Begin at C and look for an O that shares a side with it. Then go on, and never step on the same square twice.',
-    ],
-    [
-      'A square is blocked only for the path that’s standing on it, so a failed path has to release it.',
-      'Each step goes to a neighbor that shares a side, and no square is used twice.',
-    ],
   ),
   lesson(
     [
@@ -624,14 +565,6 @@ Before you speed up a search, check whether you’re searching through things th
           'The same puzzle, with fewer pointless candidates. The diagonals then cut it down much further.',
         ),
       ),
-    ],
-    [
-      'Move one square along a diagonal and watch the row and the column. Which combination of the two stays the same?',
-      'Strike out the queen’s row, her column and both diagonals. Whatever is left is safe.',
-    ],
-    [
-      'All squares on one diagonal share the same sum or the same difference of row and column.',
-      'One queen covers a large part of the board, and safe squares alone don’t promise a full solution.',
     ],
   ),
 ]

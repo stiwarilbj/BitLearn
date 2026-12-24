@@ -11,14 +11,8 @@ import {
   formula,
   labels,
   lesson,
-  lines,
-  live,
   machine,
-  map,
-  note,
-  own,
   page,
-  ruler,
   sim,
   story,
   talk,
@@ -83,15 +77,6 @@ In all of them the difficult part isn’t the voting. It’s deciding what *clos
         chips('This photo|Closest 1|Closest 2|Closest 3', [0]),
       ),
     ],
-    [
-      'Nearest-neighbor methods have a simple belief: things that are close together are probably alike. So the first job is always to measure who’s close.',
-      'Add neighbors two at a time and watch the count. Stop as soon as blue has more votes.',
-    ],
-    [
-      'The closest examples decide, so distance is the only thing this method looks at.',
-      'A few more neighbors can outvote one misleading example.',
-    ],
-    'Only 1 away.|3 away from you.|4 away from you.|7 away, so it comes last.',
   ),
   lesson(
     [
@@ -146,14 +131,6 @@ That softens the choice of k, because the distant ones hardly matter anymore, ev
       ),
     ],
     [],
-    [
-      '',
-      'Keep widening the circle. At some point the neighbors further away have the majority, for better or worse.',
-    ],
-    [
-      'A slightly larger k shields you from a single wrong label.',
-      'Ask too many neighbors and the distant ones outvote the close ones.',
-    ],
   ),
   lesson(
     [
@@ -198,14 +175,6 @@ Changing the ruler changes who your neighbors are. So it’s a decision, and it 
       ),
     ],
     [],
-    [
-      'Straight-line distance is the Pythagorean theorem in action. Take the difference in each direction, square both, add them, and take the root.',
-      'Measure from the origin, so you can use the coordinates themselves. Square both, add, and compare with 25.',
-    ],
-    [
-      'The straight-line distance comes from squaring the differences, adding them and taking the root.',
-      'Points in quite different directions can be equally far away.',
-    ],
   ),
   lesson(
     [
@@ -279,15 +248,6 @@ If you’re unsure, scale. It rarely does harm, and forgetting it can quietly ru
         ),
       ),
     ],
-    [
-      '',
-      'Adding the same amount to everyone keeps all differences as they are. Stretching a single column doesn’t.',
-    ],
-    [
-      'In a raw distance, the column with the largest numbers does nearly all the talking.',
-      'Stretching one column can change who is nearest, while shifting it can’t.',
-    ],
-    'A gap of 12,000 swallows everything else.|A gap of 50 is next to nothing beside 12,000.|A gap of 4 disappears completely.',
   ),
   lesson(
     [
@@ -350,14 +310,6 @@ print(f"margin {margin}: {crossed} of 100 on the wrong side")`,
       ),
     ],
     [],
-    [
-      'Many boundaries can separate two groups. The safest one keeps its distance from both, so that a slightly unusual point still lands on the right side.',
-      'Same idea with other points. The best spot gives both sides the same amount of room.',
-    ],
-    [
-      'The widest margin puts the boundary exactly in the middle of the gap.',
-      'Only the closest point on each side matters for where the boundary goes.',
-    ],
   ),
   lesson(
     [
@@ -416,14 +368,6 @@ print("no gap left" if gap < 2 else "still a wide gap")`,
       ),
     ],
     [],
-    [
-      'Look for the blue point that stands closest to the coral ones. That’s the one the boundary has to worry about.',
-      'Only the innermost pair counts. Put the separator halfway between those two, and don’t let the points further out distract you.',
-    ],
-    [
-      'The points closest to the other group hold the boundary in place.',
-      'Points far from the boundary can move around without changing it.',
-    ],
   ),
   lesson(
     [
@@ -484,14 +428,6 @@ The difference is that a network *learns* that space from the data. Nobody has t
         machine('Tangled points', 'New space', 'A simple cut'),
       ),
     ],
-    [
-      'The groups differ in how far they are from the center, not in which direction. Which new column says that?',
-      'Square both coordinates and add them. Compare the result with nine, which is three squared.',
-    ],
-    [
-      'A circle around the center becomes a single cut once you add the distance as a feature.',
-      'You can compare squared distances directly, without ever taking a root.',
-    ],
   ),
   lesson(
     [
@@ -538,13 +474,5 @@ If the columns are a mixed bag of units, categories and gaps, trees are usually 
       ),
     ],
     [],
-    [
-      'Nothing about the objects has changed, only the unit in one column. Think about which part of a distance model cares about units.',
-      'The support points have moved because of the new scale. Find the middle of the new gap.',
-    ],
-    [
-      'A distance model depends on units, so scaling is the first thing to check when one of them changes.',
-      'The widest margin is only the widest in the scale you’re using.',
-    ],
   ),
 ]

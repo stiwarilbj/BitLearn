@@ -19,16 +19,6 @@ import {
   versus,
 } from '../../read/model.ts'
 
-const grow =
-  (who: string, s: string, more = 1) =>
-  (i: number) =>
-    lanes(
-      who,
-      s
-        .split('|')
-        .slice(0, i + more)
-        .join('|'),
-    )
 export const transactions = [
   lesson(
     [
@@ -81,15 +71,6 @@ What’s left over needs a protocol. The most famous one is next, and it has a f
         steps('Can it live on one machine?|Can it be done in small steps?|If not: two-phase commit'),
       ),
     ],
-    [
-      '',
-      'There’s one decision for both bookings. Which outcomes would you accept as a traveler who needs both or neither?',
-    ],
-    [
-      'Atomic means that you’ll see everything or nothing, and never half of it.',
-      'One shared decision covers all the parts, so mixed results are impossible.',
-    ],
-    'Both halves happened.|Ann lost 50, and nobody got it.|Ben got 50 out of thin air.|Nothing happened, and that’s fine.',
   ),
   lesson(
     [
@@ -135,15 +116,6 @@ Within one building, it’s bearable. Between continents, it’s painful.`,
       ),
     ],
     [],
-    [
-      '',
-      'A participant must be able to keep its word even after a crash. So what has to be on disk before the vote goes out?',
-    ],
-    [
-      'The commit record on disk is the point after which a transaction can’t be called off.',
-      'A yes is only honest if everything it promises has been saved first.',
-    ],
-    'First somebody has to ask.|A yes means that they can still do it after a crash.|From here on, the decision is final.|The result follows the decision.',
   ),
   lesson(
     [
@@ -198,12 +170,6 @@ elif disk_is_full:
       ),
     ],
     [],
-    ['', 'Look for an explicit no. A missing answer is a problem as well, but it isn’t a veto.'],
-    [
-      'A transaction needs a yes from everyone, so a single no or a long silence ends it.',
-      'A veto is a clear no, and silence only means that you don’t know yet.',
-    ],
-    'Everyone is ready, so go ahead.|One no is enough.|You can’t count on someone who doesn’t answer.',
   ),
   lesson(
     [
@@ -249,14 +215,6 @@ So only commits need a record. Aborts are simply forgotten.`,
       ),
     ],
     [],
-    [
-      'Imagine the coordinator crashing right after it has told the first participant. What will it need after the restart?',
-      'The votes come first, and the messages come last. What has to happen between them so that a restart can’t change the outcome?',
-    ],
-    [
-      'A saved decision can be repeated after a crash, and a decision in memory can’t.',
-      'The decision is written to disk before anyone hears about it.',
-    ],
   ),
   lesson(
     [
@@ -324,14 +282,6 @@ else:
         ),
       ),
     ],
-    [
-      'A has promised to go along with whatever is decided. Is there a way for it to be sure that no commit has been decided?',
-      'Only something that tells you the *result* helps. A vote tells you what somebody was willing to do.',
-    ],
-    [
-      'A prepared participant can’t decide alone, because the decision may already exist somewhere.',
-      'Only a trustworthy record of the final decision can release a prepared participant.',
-    ],
   ),
   lesson(
     [
@@ -384,14 +334,6 @@ One participant that’s been gone for weeks can keep a record alive for weeks. 
 Some teams go further and have no normal shutdown at all. They just pull the plug. Then the recovery is tested every single day.`,
         loop('Run|Stop at any moment|Read the log|Finish what’s open'),
       ),
-    ],
-    [
-      'The decision is on disk. Two participants haven’t confirmed yet. Is there anything left to decide, or only something left to deliver?',
-      'Look for the participants without a final confirmation. Even those who may have finished already count, because the coordinator can’t know.',
-    ],
-    [
-      'After a restart, the coordinator repeats the saved decision and never makes a new one.',
-      'Everyone who hasn’t confirmed gets the decision again, even if they’ve acted on it already.',
     ],
   ),
   lesson(
@@ -459,15 +401,6 @@ In the end, there’s a list that a person looks at. Not every mess can be clean
         ),
       ),
     ],
-    [
-      '',
-      'Undo the steps in the opposite order, last one first, because the later ones depend on the earlier ones.',
-    ],
-    [
-      'Each finished step needs its own undo action, and some effects can only be apologized for.',
-      'Undo steps run backward, so nothing is removed while something still depends on it.',
-    ],
-    'The seat becomes free again.|The money goes back as a new payment.|A sent email can’t be unsent.',
   ),
   lesson(
     [
@@ -524,14 +457,6 @@ That’s a small [[saga]], by the way: reserve, pay, confirm, and a timer as the
             `Holding a seat for {} ${n === 1 ? 'minute' : 'minutes'}: ${n === 1 ? 'some buyers **lose it while typing**' : n === 10 ? 'enough time to pay, and **soon free** if you leave' : 'a sold-out show with **hundreds of empty seats** in abandoned carts'}.`,
         ),
       ),
-    ],
-    [
-      'Both customers looked first and then bought. By the time they bought, what they had seen was no longer true. What would have to be checked, and when?',
-      'There are three dangers here: the same request twice, two different buyers, and a decision that gets lost in a crash. Which measures cover them?',
-    ],
-    [
-      'Checking and taking have to be one step, or two buyers can both see a free seat.',
-      'All-or-nothing doesn’t stop two people from winning, so you also need a rule about the seat.',
     ],
   ),
 ]

@@ -74,7 +74,7 @@ export const concepts = {
   art: './concepts.webp',
   alt: 'A golden question bubble and a mint bubble with a branching diagram',
   intro:
-    'Practice explaining how software works. Trace a problem, defend your choice and tackle a follow-up question.',
+    'See how software works, from threads to security, and how to explain it when somebody asks in an interview.',
 }
 export function isConcept(l: Lesson): l is ConceptLesson {
   return 'followup' in l
@@ -100,8 +100,7 @@ export const agents = {
   units: agentUnits,
   art: './agents.webp',
   alt: 'A mint robot with a gold wrench and a purple checklist',
-  intro:
-    'Build an agent loop, choose tools and trace decisions. Test your design in eight interview scenarios.',
+  intro: 'Build an agent loop, choose tools and trace every decision through eight real cases.',
 }
 export function isAgent(l: Lesson): l is AgentLesson {
   return 'agent' in l

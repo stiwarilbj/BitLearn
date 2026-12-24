@@ -72,15 +72,6 @@ If it depends on circumstances, *only your own documents, only on weekdays*, you
       ),
     ],
     [],
-    [
-      'Who are you? And are you allowed to do this? These are two questions, and passing the first doesn’t settle the second. What does each check look at?',
-      'Start from *nothing’s allowed*. Then go through the list: what does this customer have a reason for?',
-    ],
-    [
-      'Knowing who someone is doesn’t tell you what they’re allowed to do.',
-      'Everything’s forbidden until there’s a reason for it.',
-    ],
-    'It proves who you are.|It proves it as well.|You’re known. But is it yours?|It’s about rights, not names.',
   ),
   lesson(
     [
@@ -123,14 +114,6 @@ And passwords don’t belong in the code. They come from a secret store and are 
       ),
     ],
     [],
-    [
-      'The report needs one number per day. What’s the least you have to give it so that it can do its job?',
-      'It shouldn’t see any buyers, and it shouldn’t change anything, either. Which access avoids both of these?',
-    ],
-    [
-      'Give only what’s needed for the job, and nothing just in case.',
-      '“Read only” isn’t enough if there’s too much to read.',
-    ],
   ),
   lesson(
     [
@@ -183,15 +166,6 @@ In a cookie with *HttpOnly*, no script can get at it. So that’s the better def
       ),
     ],
     [],
-    [
-      'A session cookie is as good as a password. Three attributes guard it against three kinds of trouble. The names help you: who’s HTTP only? What’s secure? What’s the same site?',
-      'Two requirements are listed in the table. Which attribute takes care of each one of them?',
-    ],
-    [
-      'Three attributes protect against three quite different thieves.',
-      'Each attribute closes one door. It doesn’t close the others.',
-    ],
-    'Then only the browser sees it.|Only over HTTPS.|Other sites can’t use it.',
   ),
   lesson(
     [
@@ -244,15 +218,6 @@ The cure’s always the same, too: keep the command and the data apart. If you c
       ),
     ],
     [],
-    [
-      'If you glue user input into a query, the user gets to write part of your query. Look for the place where text and input are joined.',
-      'The query comes first, and with a gap in it. When’s the value added, and what do you give back at the end?',
-    ],
-    [
-      'It gets dangerous where input and command are glued together.',
-      'If the query’s fixed before the value arrives, the value can’t change it.',
-    ],
-    'That’s only reading it.|Here, input turns into a command.|The question mark’s only a gap.|The value’s passed along separately.',
   ),
   lesson(
     [
@@ -303,14 +268,6 @@ That’s why XSS is the worse one: it gets past all of your CSRF protection. It�
       ),
     ],
     [],
-    [
-      'The cookie’s sent along automatically. Does that alone prove that the person really *wanted* this request?',
-      'Signed in, wanted it, allowed to: these are three questions. Which three checks belong to them?',
-    ],
-    [
-      'A cookie says who you are. It doesn’t say what you want.',
-      'Who, whether they want to, and whether they may: only all three together are enough.',
-    ],
   ),
   lesson(
     [
@@ -362,14 +319,6 @@ A common compromise is a short token for 15 minutes, plus a long-lived one that�
       ),
     ],
     [],
-    [
-      'The user has clicked on “sign out”. Someone may have copied the cookie before that. What makes it worthless?',
-      'Two things have to be cleaned up: in the browser and on the server. Which choice takes care of both?',
-    ],
-    [
-      'It’s only over when the server no longer recognizes it.',
-      'Clearing up the browser is polite. Clearing up the server is what counts.',
-    ],
   ),
   lesson(
     [
@@ -413,15 +362,6 @@ That’s called *structured logging*. If you’re asked how you’d find a probl
       ),
     ],
     [],
-    [
-      'Logs are read by many people and kept for a long time. Write down what helps, not what opens doors. For each one, ask: what could a stranger do with it?',
-      'What do you need to find the request again, and to see how it went? Everything else stays out.',
-    ],
-    [
-      'What opens doors has no place in a log.',
-      'Three small facts are often enough: which one, how long, and how it ended.',
-    ],
-    'You can find it again with this.|It shows whether it was slow.|Whoever reads it is signed in.|It’s nearly the right one.|It’s worth money.',
   ),
   lesson(
     [
@@ -481,14 +421,6 @@ We’ve nearly made it. How do you notice that something’s broken before your 
           'Signed in?=That doesn’t mean **allowed**.|Input in a query=Keep them **apart**, always.|A session cookie=**HttpOnly, Secure, SameSite.**|Signed out?=Only when the **server** has forgotten it.',
         ),
       ),
-    ],
-    [
-      'The page has been open for an hour. A lot can happen in an hour. When does the server have to look?',
-      'The right’s taken away between opening and saving. When’s the check, and what happens to the document?',
-    ],
-    [
-      'What counts is what applies now, not what applied when the page was loaded.',
-      'Check, reject, change nothing. In this order, nothing can go wrong.',
     ],
   ),
 ]

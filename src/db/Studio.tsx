@@ -8,7 +8,8 @@ import { DatabaseBench } from './Bench'
 import { DbIcon } from './Art'
 import Sql from './Sql'
 
-const checks = [
+// What an answer should mention for each case
+const points = [
   [
     'Choose enrollment grain',
     'Enforce the unique pair and reference',
@@ -37,7 +38,6 @@ export default function DatabaseStudio({ unit }: { unit: number }) {
     [title, brief, how, , , , defense, , , goal] = cards[i]
   const [question, answer] = defense.split('? ')
   const [choice, change] = useState(''),
-    [review, mark] = useState([false, false, false]),
     [example, pick] = useState(i)
   return (
     <section className="page labpage db-room">
@@ -45,7 +45,7 @@ export default function DatabaseStudio({ unit }: { unit: number }) {
         <ArrowLeft />
         All labs
       </a>
-      <h1>Database interviews</h1>
+      <h1>Database interview guide</h1>
       <select
         aria-label="Interview scenario"
         value={unit}
@@ -59,7 +59,7 @@ export default function DatabaseStudio({ unit }: { unit: number }) {
       </select>
       <h2>
         <DbIcon unit={unit} />
-        {title.replace('Challenge · ', '')}
+        {title.replace('Put it together · ', '')}
       </h2>
       <p>{brief}</p>
       <p>{engines[unit].about}</p>
@@ -77,41 +77,26 @@ export default function DatabaseStudio({ unit }: { unit: number }) {
         <p>{cards[example][7]}</p>
         <Sql program={cards[example][8]} key={example} />
       </details>
-      <label>
-        Your design
-        <textarea
-          rows={4}
-          placeholder="State the invariant, trace the example and defend the tradeoff."
-        />
-      </label>
-      <small>Practice notes stay here until you leave this case.</small>
-      <details>
-        <summary>Interviewer follow-up</summary>
-        <p>{question}?</p>
-        <textarea rows={3} aria-label="Follow-up response" placeholder="What changes in your design?" />
-      </details>
-      <details>
-        <summary>Compare with a worked answer</summary>
-        <p>{how}</p>
-        <p>{recipe(i)}</p>
-        <p>{answer}</p>
-      </details>
-      <h3>Self-review · {review.filter(Boolean).length}/3</h3>
-      {checks[unit].map((item, j) => (
-        <label key={item}>
-          <input
-            type="checkbox"
-            checked={review[j]}
-            onChange={() => mark(review.map((v, k) => (k === j ? !v : v)))}
-          />{' '}
-          {item}
-        </label>
-      ))}
+      <h3>How you could explain it</h3>
+      <p>{how}</p>
+      <p>
+        <b>One way to set it up:</b> {recipe(i)}
+      </p>
+      <h3>If they want to know more</h3>
+      <p>
+        <b>{question}?</b> {answer}
+      </p>
+      <h3>What to mention</h3>
+      <ul>
+        {points[unit].map((r) => (
+          <li key={r}>{r}</li>
+        ))}
+      </ul>
       <a className="maplink" href={'#lesson/' + (945 + i)}>
         Open this lesson <ArrowRight />
       </a>
       <a className="maplink" href={'#labs/db-' + ((unit + 1) % 10)}>
-        Next interview <ArrowRight />
+        Next case <ArrowRight />
       </a>
     </section>
   )

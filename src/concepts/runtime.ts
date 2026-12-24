@@ -16,8 +16,7 @@ export const runtime = [
   question(
     'Growth beats a stopwatch',
     'On tiny inputs a quadratic loop beats sorting. Why might that reverse?',
-    'Constants dominate early but growth dominates later|The asymptotic bound changes with processor speed|Faster at one size implies a smaller growth rate',
-    'Compare doubling factors.',
+    'Constants dominate early but growth dominates later',
     'An n² cost quadruples on doubling. A model of 3n log₂ n grows more slowly even if its start is expensive.',
     positive(
       'Exponent k',
@@ -39,8 +38,7 @@ export const runtime = [
   question(
     'The expensive append',
     'Why can a dynamic array promise amortized constant append time?',
-    'Geometric growth spreads copying over many appends|Each resize copies only the new item|Growing capacity by one slot has the same bound',
-    'Sum the old capacities.',
+    'Geometric growth spreads copying over many appends',
     'Growing by a factor of two copies 1, 2, 4 and so on. Their sum stays linear in the total item count.',
     positive('Append number', 10, 9, (x) =>
       bars(
@@ -59,8 +57,7 @@ export const runtime = [
   question(
     'Hash collisions',
     'Two distinct keys land in bucket 2. What distinguishes them in separate chaining?',
-    'An equality check against stored keys|Always return the first entry in the bucket|Compare only the bucket numbers',
-    'A bucket may hold several entries.',
+    'An equality check against stored keys',
     'A hash narrows the search. Equality resolves candidates, so a long chain can turn an expected constant lookup into a linear scan.',
     swap('Key 2|Key 10|Key 6', 1, (x) =>
       ribbon(
@@ -79,8 +76,7 @@ export const runtime = [
   question(
     'The sorted range',
     'A growing directory needs frequent ordered range scans and inserts. Which index fits?',
-    'Balanced search tree|Hash table with no ordering|Min-heap ordered only by parent and child',
-    'You need a starting point and successors.',
+    'Balanced search tree',
     'A balanced tree can seek a lower bound in logarithmic time then walk successive keys in order.',
     pick('15|20|24|25|30', '12', line('Keys', '10 15 20 24 25 30', 'The requested range is [20, 25).')),
     'Select exactly the keys the scan should emit.',
@@ -91,8 +87,7 @@ export const runtime = [
   question(
     'Top three scores',
     'A stream is too large to sort. What belongs at the root of a heap keeping the largest three?',
-    'The smallest retained score|The largest rejected score|The latest arrival',
-    'Which item would the next winner evict?',
+    'The smallest retained score',
     'A min-heap of size k exposes the cutoff. Replace the root only when an arriving score beats it.',
     tune('New score', 10, 6, (x) =>
       bars(
@@ -111,8 +106,7 @@ export const runtime = [
   question(
     'Which frontier?',
     'Every puzzle move costs one turn. Which search finds the fewest moves first?',
-    'Breadth-first search|Depth-first search with early exit|Best-first search by distance to the goal alone',
-    'Try all states at distance one first.',
+    'Breadth-first search',
     'A FIFO frontier handles nearer states before deeper ones. Marking on discovery avoids enqueuing a state repeatedly.',
     order(
       'B|D|S|A|C',
@@ -131,8 +125,7 @@ export const runtime = [
   question(
     'Keep the most recent',
     'An LRU cache must fetch and promote an arbitrary key in expected constant time. Which pair fits?',
-    'Hash map and doubly linked list|Array and linear scan|FIFO queue alone',
-    'Find the node, then detach it.',
+    'Hash map and doubly linked list',
     'The map points to list nodes. Neighbor links support removal and reinsertion at the recent end without searching.',
     swap('Read A|Read B|Read C', 1, (x) =>
       ribbon(
@@ -148,10 +141,9 @@ export const runtime = [
     'A hit mutates ordering links. Concurrent promotions or eviction could corrupt the list unless the map and list updates are coordinated.',
   ),
   question(
-    'Challenge · A rolling window',
+    'Put it together · A rolling window',
     'A server needs exact counts for the last 60 seconds. Events arrive in time order. What lets old events leave cheaply?',
-    'A deque of timestamps|One lifetime counter|A stack of arrivals',
-    'The earliest event expires first.',
+    'A deque of timestamps',
     'Append each timestamp at the back and expire from the front. Each item enters and leaves once, giving amortized constant maintenance per arrival.',
     tune(
       'Now in seconds',
@@ -160,7 +152,9 @@ export const runtime = [
       (x) =>
         grid(
           'Event|State',
-          [1, 5, 12, 59].map((t) => t + ' s|' + (t > x ? 'Future' : t <= x - 60 ? 'Expired' : 'Counted')),
+          [1, 5, 12, 59].map(
+            (t) => t + ' s|' + (t > x ? 'Future' : t <= x - 60 ? 'Expired' : 'Counted'),
+          ),
           'Use the interval (now − 60, now].',
         ),
       60,
@@ -173,8 +167,7 @@ export const runtime = [
   question(
     'Names and objects',
     'A helper appends to a list passed by a Python caller. Why can the caller see it?',
-    'Both names refer to the same object|Every argument is copied recursively|Helpers always rebind the caller’s variable',
-    'Follow the references.',
+    'Both names refer to the same object',
     'The parameter is a local name bound to the argument object. Mutating that object affects aliases. Rebinding the parameter changes one name.',
     swap('Append 3|Bind new list|Clear list', 1, (x) =>
       grid(
@@ -191,8 +184,7 @@ export const runtime = [
   question(
     'Objects as keys',
     'Why can changing a field used in a key’s hash break a map lookup?',
-    'The key may now lead to another bucket|The map reindexes the key on every field assignment|A matching object identity forces a full scan',
-    'Insertion chose a bucket earlier.',
+    'The key may now lead to another bucket',
     'Hash and equality behavior should remain stable while a key is stored. Equal keys must also have equal hashes.',
     pick(
       'Immutable account ID|Editable profile name|Tuple of fixed integers|Mutable list of tags',
@@ -207,8 +199,7 @@ export const runtime = [
   question(
     'What a type promises',
     'A read-only file object raises on every write. Why is it a poor substitute for a writer that promises successful writes to available space?',
-    'It violates a behavioral contract|Its method takes the same parameter types|It implements fewer unrelated operations',
-    'A matching method name is insufficient.',
+    'It violates a behavioral contract',
     'Substitutability includes what callers can rely on. A subtype should honor the preconditions and guarantees of the interface it implements.',
     pick(
       'Read only|Write only|Read and write',
@@ -227,8 +218,7 @@ export const runtime = [
   question(
     'Composition or inheritance',
     'A report may use any combination of three exporters and four themes. Which design lets each vary independently?',
-    'Inject an exporter and a theme|Create one subclass per pair|Duplicate the exporter in each theme',
-    'Which axes change separately?',
+    'Inject an exporter and a theme',
     'Composition delegates responsibilities to interchangeable objects. A subclass per combination grows with the product of the choices.',
     positive('Themes', 6, 5, (x) =>
       bars(
@@ -245,8 +235,7 @@ export const runtime = [
   question(
     'Who closes the file?',
     'A parser throws after opening a file. Which pattern gives a predictable release point?',
-    'A context manager around parsing|Wait for eventual garbage collection|Return without cleanup',
-    'Consider the exceptional exit.',
+    'A context manager around parsing',
     'A well-implemented context manager releases its resource on both normal and exceptional exits. Collection timing can vary.',
     order(
       'Release file|Enter context|Propagate failure|Parse raises',
@@ -267,8 +256,7 @@ export const runtime = [
   question(
     'Reachability and cycles',
     'Two objects point at each other after their last external link disappears. Why might pure reference counting retain them?',
-    'Each still has an incoming reference|Every cycle becomes a root automatically|Both counts automatically fall to zero',
-    'Count incoming links separately from root paths.',
+    'Each still has an incoming reference',
     'Pure reference counting cannot distinguish a disconnected cycle with positive counts. A tracing collector can discover that neither object is reachable.',
     swap('Root points to A|Remove root|Root points to B', 1, (x) =>
       grid(
@@ -288,8 +276,7 @@ export const runtime = [
   question(
     'Streaming instead of collecting',
     'A report needs only a running total over ten million records. What keeps extra memory bounded?',
-    'Consume a lazy stream one batch at a time|Keep every record until the end|Sort all records first',
-    'The sum needs only one accumulator.',
+    'Consume a lazy stream one batch at a time',
     'Streaming can bound working memory when both the source and consumer release processed data.',
     positive('Batch size in hundreds', 10, 4, (x) =>
       budget(
@@ -305,10 +292,9 @@ export const runtime = [
     'A driver that preloads every row or a consumer that accumulates results can dominate memory. I would inspect both ends.',
   ),
   question(
-    'Challenge · A snapshot that changes',
+    'Put it together · A snapshot that changes',
     'An audit log stores a shallow copy of an order with a nested shipping address. A later edit changes history. Why?',
-    'Both records still share the address|A shallow copy duplicates every nested value|Only identical outer records can share nested data',
-    'Look one level below the order.',
+    'Both records still share the address',
     'Copying an outer record copies the links inside it. Historical records should own immutable values for every field whose history matters.',
     swap('Same order|Copy outer|Copy both levels', 2, (x) =>
       grid(

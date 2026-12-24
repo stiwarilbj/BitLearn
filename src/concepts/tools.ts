@@ -4,8 +4,7 @@ export { positive } from '../arch/tools.ts'
 export function question(
   title: string,
   prompt: string,
-  options: string,
-  hint: string,
+  answer: string,
   why: string,
   demo: Demo,
   goal: string,
@@ -13,7 +12,7 @@ export function question(
   followup: string,
   sample: string,
 ) {
-  return { ...p(title, prompt, options, hint, why, demo, goal, reason), followup, sample }
+  return { ...p(title, prompt, why, demo, goal, reason), answer, followup, sample }
 }
 export const scene = (labels: string, states: string, note: string, focus = -1) => ({
   kind: 'scene' as const,

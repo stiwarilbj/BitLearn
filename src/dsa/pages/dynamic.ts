@@ -75,14 +75,6 @@ Say these four aloud in an interview, and the code nearly writes itself. The fir
         ),
       ),
     ],
-    [
-      '',
-      'The last step onto stair 6 came from one stair below or from two. Which two saved results do you need?',
-    ],
-    [
-      'Each result is the sum of the two before it, so the whole row builds itself.',
-      'Two saved numbers are all you need for the next one.',
-    ],
   ),
   lesson(
     [
@@ -136,14 +128,6 @@ print("you lose:", best - max(odd, even))`,
       ),
     ],
     [],
-    [
-      '',
-      'Compare a few combinations without neighbors. The most valuable single prize may cost you two others.',
-    ],
-    [
-      'The largest prize isn’t always part of the best selection, because it blocks both of its neighbors.',
-      'The best selection weighs each prize against what it rules out.',
-    ],
   ),
   lesson(
     [
@@ -233,14 +217,6 @@ print("pay 7:", need[7] if need[7] < 99 else "not possible")`,
         ),
       ),
     ],
-    [
-      'Taking the biggest coin first feels right, and with some sets of coins, it isn’t. Try a few combinations before you decide.',
-      'For each coin, ask: if this were the last one, what amount was there before it? Subtract each coin from 7.',
-    ],
-    [
-      'Paying with the largest coin first can lead to more coins than necessary.',
-      'The best way to pay an amount is one coin more than the best way to pay a smaller one.',
-    ],
   ),
   lesson(
     [
@@ -314,14 +290,6 @@ print("ways:", ways[-1])`,
         ),
       ),
     ],
-    [
-      'You can only come from above or from the left. The blocked square in the middle sends nobody.',
-      'How can you enter the middle square? You only move right or down, so just two of its neighbors lead there.',
-    ],
-    [
-      'The number of ways to a square is the sum of the ways to the squares you can come from.',
-      'If you only move right and down, each square depends on just two others.',
-    ],
   ),
   lesson(
     [
@@ -385,15 +353,6 @@ print("longest:", len(endings))`,
         ),
       ),
     ],
-    [
-      '',
-      'You may skip numbers but never go back. Look for four of them that keep rising from left to right.',
-    ],
-    [
-      'For sequences of equal length, the one with the smallest ending leaves the most room.',
-      'The longest rising sequence can have gaps, but it has to follow the order of the list.',
-    ],
-    'Ends in 4, so a 5 could follow.|Ends in 7.|Ends in 9.|After 20, there’s hardly anything left.',
   ),
   lesson(
     [
@@ -451,15 +410,6 @@ Not bad for a table with two rules.`,
         ),
       ),
     ],
-    [
-      'A common subsequence keeps the order and may skip letters. Go through ABCD and check what BAD offers in the same order.',
-      'Go through the letters in order and look for A, C and E. You may skip letters, but you may not turn back.',
-    ],
-    [
-      'A common subsequence has to appear in the same order in both words.',
-      'Gaps are allowed, so letters in between don’t disturb a match.',
-    ],
-    'It’s in BAD, and D follows it in both.|B, D would be just as long, but here A is used.|There’s no C in BAD at all.|The last letter in both words.',
   ),
   lesson(
     [
@@ -532,14 +482,6 @@ print("best value:", best[4])`,
       ),
     ],
     [],
-    [
-      'You’re updating the table in place. When you compute an entry, the smaller one it needs should still be from *before* this item.',
-      'Try the pairs that fit into the limit, and compare their values. The most valuable single item may waste space.',
-    ],
-    [
-      'Going from high to low means that every item is still unused in the numbers it builds on.',
-      'The best pack uses the limit well, and that’s not always the pack with the most valuable item.',
-    ],
   ),
   lesson(
     [
@@ -605,14 +547,6 @@ else:
           'days 1 and 3',
         ),
       ),
-    ],
-    [
-      'Compare the last total with the one before it. If they were equal, you could have done without the last item. Are they?',
-      'At each position, compare *skip* and *take*. If the total went up, the prize was taken, so jump over its neighbor.',
-    ],
-    [
-      'If the total rises at an item, that item must have been taken.',
-      'Walking backward through the totals tells you which choices led to the best one.',
     ],
   ),
 ]

@@ -69,15 +69,6 @@ So passwords and personal data don’t belong there. With POST, they’re in the
       ),
     ],
     [],
-    [
-      'GET means “just looking”. Browsers and crawlers send it without asking anyone. Which of these would you let a crawler do?',
-      'Which of these only fetch something and leave everything as it was? The rest changes the world.',
-    ],
-    [
-      'If it changes anything, it isn’t a GET.',
-      'Reading may be repeated, prefetched and stored. Changing may not.',
-    ],
-    'You only read something.|Searching doesn’t change anything, either.|Afterward, it’s gone.|Afterward, there’s an order.',
   ),
   lesson(
     [
@@ -123,15 +114,6 @@ Everything that’s safe is also idempotent. The other way around isn’t true: 
       ),
     ],
     [],
-    [
-      'A request is idempotent if sending it twice leaves the server in the same state as sending it once. So what’s different after the second time?',
-      'One sets, the other adds. What does each of them have after the third time?',
-    ],
-    [
-      '“Set it to” can be repeated, and “add to it” can’t.',
-      'The replacement is always the same. The addition keeps growing.',
-    ],
-    'The same profile as before.|It’s still gone.|Nothing changes at all.|Now there are two orders.|Now it’s 20.',
   ),
   lesson(
     [
@@ -183,15 +165,6 @@ So you answer at once with *202 Accepted* and give an address. The client asks t
       ),
     ],
     [],
-    [
-      'A status code tells the client in three digits what happened and what to do next. The first digit is the most important. Whose fault was it?',
-      'The export takes a while. What does the client get first, so that it knows where to ask?',
-    ],
-    [
-      '2 means it’s fine, 4 means you made a mistake, 5 means we did.',
-      '“Accepted” comes with an address where you can ask how it’s going.',
-    ],
-    'Everything worked out fine.|It’s accepted, but not done.|You asked for something that isn’t there.|It’s our fault, not yours.',
   ),
   lesson(
     [
@@ -244,14 +217,6 @@ The *server* has to allow it, with one line in its answer. For requests that cou
       ),
     ],
     [],
-    [
-      'The request goes out, the server answers, and still the script gets nothing. Who’s standing in between?',
-      'An origin has three parts. If one of them is different, it’s a different origin. What about the path?',
-    ],
-    [
-      'The browser holds back the answer. The server had long since replied.',
-      'Scheme, host and port have to match. The path doesn’t matter.',
-    ],
   ),
   lesson(
     [
@@ -299,15 +264,6 @@ HTTP/3 therefore replaces TCP with QUIC. There, only the answer that’s missing
       ),
     ],
     [],
-    [
-      'HTTP/2 cuts answers into frames and mixes them on one connection. The total stays the same. So for each case, ask: how much is sent *before* the icon is complete?',
-      'When is it B’s turn for the first time? Everything that’s sent before it counts as waiting time.',
-    ],
-    [
-      'The work stays the same. Only who has to wait changes.',
-      'Being in between early is enough, if you’re small.',
-    ],
-    'It waits for the whole video.|The two take turns, 5 ms each.|It’s sent right away.',
   ),
   lesson(
     [
@@ -364,11 +320,6 @@ An endless feed on a phone: a cursor. Nobody wants *page 7* there. If you say it
       ),
     ],
     [],
-    [
-      '“Give me items 11 to 20” is a shaky request if the list changes while you’re reading. What happens to all positions if something new is put on top?',
-      'You’ve seen everything down to 8. How do you ask for the next ones without mentioning a position?',
-    ],
-    ['Positions shift, and items stay what they are.', '“After number 8” is still right tomorrow.'],
   ),
   lesson(
     [
@@ -408,14 +359,6 @@ A well-known example is Stripe. They still support versions that are over ten ye
       ),
     ],
     [],
-    [
-      'The old clients are out there, and you can’t change them. They need a *name*, as text. Which change doesn’t bother them?',
-      'The reader needs its name and ignores anything it doesn’t know. Which edits leave the name alone?',
-    ],
-    [
-      'You may add things. Take nothing away, and don’t change what’s there.',
-      'If you’re generous with unknown things, you’ll live longer.',
-    ],
   ),
   lesson(
     [
@@ -470,14 +413,6 @@ Behind almost every website, there’s a database. That’s up next.`,
           'GET=Changes nothing. **Everyone relies on it.**|Idempotent=Can be repeated **without harm**.|CORS=Protects the **visitor**, not your server.|Changing an API=You may **add**, but not take away.',
         ),
       ),
-    ],
-    [
-      'The HTML was there quickly. Still, nobody saw anything. What happens between the last byte and the first picture?',
-      'The time’s fixed, and part of it is already spent. How much is left for the stylesheet?',
-    ],
-    [
-      'If the HTML is quick and the picture is late, look at what’s in between.',
-      'Whatever blocks counts in full, down to the last millisecond.',
     ],
   ),
 ]

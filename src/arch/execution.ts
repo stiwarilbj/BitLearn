@@ -17,8 +17,6 @@ export const execution = [
   p(
     'The Next Fetch',
     'A conditional branch might jump or fall through. What does fetch need before the comparison has finished?',
-    'A prediction of the next PC|The final result of every instruction|A larger data word',
-    'Which address should supply the next instruction?',
     'A conditional branch creates a control hazard. Waiting for the outcome loses fetch opportunities. Prediction risks work on a path that might be discarded.',
     swap('Fall through|Taken', 1, (x) =>
       signal(
@@ -34,8 +32,6 @@ export const execution = [
   p(
     'A Fixed Guess',
     'A loop branch is taken seven times and then falls through once. How many correct guesses does always taken make?',
-    '7|8|1',
-    'Include the exit in the sequence.',
     'Loops often repeat the same direction many times. A fixed direction can do well on one pattern and badly on another.',
     tune('Taken prefix', 7, 5, (x) => trace('T'.repeat(x) + 'N'.repeat(8 - x), 0)),
     'Give an always-fall-through predictor exactly three correct guesses in eight tries.',
@@ -44,8 +40,6 @@ export const execution = [
   p(
     'One Bit of History',
     'A last-outcome predictor sees T, T, T, N. What will it predict for the next loop entry?',
-    'N|T|A tie',
-    'Only the most recent direction survives.',
     'A single bit remembers the outcome of the last visit. An exit can cause both an exit miss and a miss when the loop runs again.',
     tune('Index', 7, 4, (x) => trace('TTTNTTTN', 1, x, 1)),
     'Find the first incorrect guess immediately after an exit.',
@@ -54,8 +48,6 @@ export const execution = [
   p(
     'Two Bits of Patience',
     'A two-bit counter predicts taken in states 2 and 3. It starts at 3 and sees one N. What does it predict next?',
-    'Taken|Fall through|Both equally',
-    'An N decrements the state once.',
     'A saturating counter moves one step toward the observed direction and stops at either end. Two consecutive misses can overturn a strong prediction.',
     tune('Outcomes seen', 5, 2, (x) => {
       const s = predict('NNNTT'.slice(0, x), 2, 3).at(-1)?.state ?? 3
@@ -67,8 +59,6 @@ export const execution = [
   p(
     'Pattern Versus Last Outcome',
     'A branch alternates T and N forever. What goes wrong with predicting the last outcome?',
-    'Each next outcome is the opposite|The branch never executes|All targets coincide',
-    'Use the previous result as the next guess.',
     'A history-based predictor can learn different decisions after T and after N. A single direction bit cannot express that correlation by simply repeating the last result.',
     swap('Last outcome|Always N|Two-bit', 1, (x) => trace('TNTNTN', [1, 0, 2][x], -1, x === 2 ? 1 : 0)),
     'Select the predictor that gets exactly three correct here. The last-outcome bit starts N and the two-bit counter starts at 1.',
@@ -77,8 +67,6 @@ export const execution = [
   p(
     'Where to Jump',
     'A prediction says taken. What other value allows fetch to redirect immediately?',
-    'A target address|The number of arithmetic ports|A cache line’s dirty flag',
-    'Direction says whether, not where.',
     'A branch target buffer associates a fetch address with a likely destination. An entry needs enough identity information to distinguish competing branch addresses.',
     tune('PC', 7, 5, (x) =>
       tracks(
@@ -94,8 +82,6 @@ export const execution = [
   p(
     'Discard the Wrong Path',
     'A branch resolves taken while two younger instructions from the other path are in flight. Which instructions must lose permission to retire?',
-    'Both younger instructions|Only the branch|Every older instruction',
-    'Identify work fetched using the wrong decision.',
     'A flush invalidates younger speculative results. The processor restarts at the correct PC while preserving work preceding the branch.',
     pick(
       'Older ADD|Branch|Wrong LOAD|Wrong SUB',
@@ -106,10 +92,8 @@ export const execution = [
     'LD and SUB came from the incorrect path. Neither may update architectural state.',
   ),
   p(
-    'Challenge · Price a Prediction',
+    'Put it together · Price a Prediction',
     'Twenty branches each have a 10% miss probability and each miss costs five cycles. How many extra cycles are expected?',
-    '10|2|100',
-    'Multiply expected misses by the penalty.',
     'Misprediction cost depends on branch frequency, accuracy and recovery latency. A longer pipeline can turn rare mistakes into a large penalty.',
     tune('Misses', 10, 4, (x) =>
       budget('Base|Recovery', [100, 5 * x], 120, 'Twenty branches · five cycles per miss.'),
@@ -120,8 +104,6 @@ export const execution = [
   p(
     'Issue More Than One',
     'A core can issue two independent operations per cycle. With enough units, what is the minimum issue time for seven independent adds?',
-    '4 cycles|3 cycles|7 cycles',
-    'The final cycle may be partly empty.',
     'Superscalar cores exploit instruction-level parallelism. Width is an upper bound because dependencies and resources can leave slots empty.',
     positive(
       'Issue width',
@@ -136,8 +118,6 @@ export const execution = [
   p(
     'Dataflow Beats Width',
     'Four dependent adds each take two cycles. Can four adders finish the chain in two cycles?',
-    'No, each add needs the previous answer|Yes, one add per adder|Yes, with a larger cache',
-    'Trace the longest chain of required results.',
     'Dataflow sets a lower bound on execution time. Four serial two-cycle operations still need eight cycles even with abundant resources.',
     positive(
       'Independent chains',
@@ -157,8 +137,6 @@ export const execution = [
   p(
     'Remove a False Dependency',
     'Two instructions write R5 but the second never reads the first result. What can remove the name conflict?',
-    'Assign separate physical registers|Give both the same storage|Force an extra read',
-    'A name can refer to different versions over time.',
     'Register renaming maps one architectural name to different physical destinations. It removes write-after-write and write-after-read constraints while preserving true dataflow.',
     swap('Reuse P2|Allocate P6|Erase P2', 1, (x) =>
       signal(
@@ -174,8 +152,6 @@ export const execution = [
   p(
     'Wake a Waiting Instruction',
     'A multiply needs physical registers P3 and P8. Only P3 is ready. What event supplies its missing operand?',
-    'Completion tagged P8|Any addition completing|Retirement of an unrelated store',
-    'A consumer tracks the exact producer tag.',
     'An issue queue tracks operand readiness. A matching completion wakes dependents that can compete for a suitable execution unit.',
     tune('Cycle', 5, 3, (x) =>
       tracks(
@@ -191,8 +167,6 @@ export const execution = [
   p(
     'Finish Early, Retire Later',
     'A long load is oldest. A younger add has finished. Why can the add still be waiting?',
-    'Retirement preserves program order|An add always uses memory|Its result has no destination',
-    'Separate execution from architectural commitment.',
     'A reorder buffer holds speculative outcomes in age order. A delay at the head can block retirement while younger operations continue to execute.',
     tune('Cycle', 6, 5, (x) =>
       tracks(
@@ -207,8 +181,6 @@ export const execution = [
   p(
     'Forward from a Store',
     'An older store has address 12 and data 7 buffered. A younger load reads the exact same word. What value must it receive if there are no other writers?',
-    '7|The older cached value|The address 12',
-    'Use the newest older store to that word.',
     'Store-to-load forwarding supplies data before a buffered store reaches cache. Unknown addresses or partial overlaps may require waiting.',
     tune('Address', 7, 4, (x) =>
       line(
@@ -224,8 +196,6 @@ export const execution = [
   p(
     'A Precise Exception',
     'The third instruction faults. Two older instructions finished, and a younger one also completed speculatively. What state should the handler see?',
-    'Only the two older results|Every completed result|Only the younger result',
-    'Find the boundary immediately before the fault.',
     'In-order retirement can make an exception appear at a precise instruction boundary. Speculative completion by itself does not authorize a visible update.',
     pick(
       'First ADD|Second SUB|Faulting load|Younger OR',
@@ -236,10 +206,8 @@ export const execution = [
     'Both older operations belong to the committed prefix. The load and OR can be retried or discarded.',
   ),
   p(
-    'Challenge · Reconstruct Retirement',
+    'Put it together · Reconstruct Retirement',
     'A two-wide retire unit sees entries A, B, C and D. A is done, B waits and C and D are done. How many can retire now?',
-    'One|Two|Three',
-    'Retire only a consecutive ready prefix.',
     'A can leave, but the blocked B prevents younger entries from passing. This is head-of-line blocking.',
     order(
       'Retire B and C|Retire D|Retire A|B becomes ready',

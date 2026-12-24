@@ -3,8 +3,6 @@ export const paging = [
   p(
     'The Cost of a Flat Table',
     'A 16-bit virtual address uses eight offset bits. How many virtual pages exist?',
-    '256|8|65,536',
-    'Count possible upper-bit patterns.',
     'Eight page-number bits encode 256 indices. A flat page table needs an entry for every virtual page even when most are unused.',
     tune('Page number bits', 12, 10, (x) =>
       bars('Table bytes', [4 * 2 ** x], 'Four bytes per entry · ' + 2 ** x + ' entries'),
@@ -15,8 +13,6 @@ export const paging = [
   p(
     'A Sparse Directory',
     'Why split a page table into levels?',
-    'Unused ranges can omit leaf tables|Every lookup becomes one access|Offsets disappear',
-    'Consider a process with huge gaps.',
     'A parent entry covers many virtual pages. An absent subtree needs no lower-level table pages, trading extra traversal for space savings.',
     tune('Occupied regions', 8, 3, (x) =>
       budget('Root|Leaves', [1, x], 4, 'One root page · one leaf per active region'),
@@ -27,8 +23,6 @@ export const paging = [
   p(
     'Walk the Levels',
     'With two directory bits and two leaf bits, virtual page 11 is binary 1011. Which directory index is used?',
-    '2|3|11',
-    'Read the high pair first.',
     'The walker uses high bits for the root and the next group for its chosen child. The final entry supplies frame and access flags.',
     tune('Virtual page', 15, 13, (x) =>
       ribbon(
@@ -45,8 +39,6 @@ export const paging = [
   p(
     'Translation Lookaside Buffer',
     'A TLB hit supplies what information?',
-    'A cached translation|The file contents|A CPU timeslice',
-    'What can skip a page-table walk?',
     'The TLB caches recent mappings and permissions. A miss can be resolved by a walk even when the data page is already resident.',
     swap('Hit|Miss, present|Miss, absent', 1, (x) =>
       line(
@@ -61,8 +53,6 @@ export const paging = [
   p(
     'Reach of a TLB',
     'A 32-entry TLB covers how much memory with distinct 4 KiB pages?',
-    '128 KiB|32 KiB|8 KiB',
-    'Multiply entries by page size.',
     'Reach estimates how many mapped bytes a full TLB can represent. Large pages increase it but can waste physical space inside partially used pages.',
     tune('Page size exponent', 6, 4, (x) =>
       bars('Reach', [16 * 2 ** x], '16 entries · ' + 2 ** x + ' KiB per page', ' KiB'),
@@ -73,8 +63,6 @@ export const paging = [
   p(
     'Average Access Time',
     'A hit costs 10 ns and a miss costs 50 ns total. What is the mean at 90% hits?',
-    '14 ns|15 ns|46 ns',
-    'Weight each total cost by its frequency.',
     'The mean is 0.9 × 10 + 0.1 × 50. Rare expensive paths can dominate averages even when most accesses are fast.',
     tune('Hits per ten', 10, 8, (x) => bars('Mean', [50 - 4 * x], 'Hit 10 ns · miss 50 ns', ' ns', 50)),
     'Find the lowest hit count that meets an 18 ns average budget.',
@@ -83,8 +71,6 @@ export const paging = [
   p(
     'Stale Translations',
     'A core removes a mapping. Why might another core still use the old frame?',
-    'Its TLB can hold the translation|The disk is empty|A stack grew',
-    'Updating memory may leave cached state.',
     'A TLB shootdown coordinates invalidation on other CPUs using that mapping. Reusing a frame too soon can expose unrelated data.',
     order(
       'Wait for acknowledgments|Clear mapping|Reuse frame|Request invalidation',
@@ -99,10 +85,8 @@ export const paging = [
     'First prevent fresh walks from finding the entry. Reuse must wait until the affected cores can no longer use stale translations.',
   ),
   p(
-    'Challenge · Copy on First Write',
+    'Put it together · Copy on First Write',
     'A parent and child initially share a private, copy-on-write page. What triggers separation?',
-    'A write to the protected page|An ordinary read|A clock tick',
-    'Follow the first attempted change.',
     'After fork the kernel can share frames while marking private writable mappings read-only. A write fault can allocate and copy a still-shared page.',
     tune('Child pages written', 6, 3, (x) =>
       budget('Original|Copies', [6, x], 9, 'Six shared pages · one copy per distinct written page'),
@@ -113,8 +97,6 @@ export const paging = [
   p(
     'Minor and Major Faults',
     'A first touch needs a zero-filled anonymous page from free RAM. Does this inherently require storage I/O?',
-    'No|Always a disk read|Only a file write',
-    'Where do the initial zeros come from?',
     'A minor fault can be handled without reading from storage. A major fault requires I/O to obtain the needed page. A TLB miss alone implies neither.',
     pick(
       'Zero-fill in RAM|Read swapped page from disk|Reuse resident cache page|Fetch file block from disk',
@@ -127,8 +109,6 @@ export const paging = [
   p(
     'Locality in a Trace',
     'Accessing nearby elements of a contiguous array illustrates which locality?',
-    'Spatial|Temporal only|Priority',
-    'Compare the distance between addresses.',
     'Spatial locality reuses neighboring data. Temporal locality revisits the same data soon. Pages transfer groups of bytes so both can help.',
     swap('Stride one|Stride four|Repeat', 1, (x) =>
       line('Address', ['0 1 2 3', '0 4 8 12', '0 0 0 0'][x], 'Four-byte pages · empty memory'),
@@ -139,8 +119,6 @@ export const paging = [
   p(
     'First In, First Out',
     'Frames hold A, B and C in arrival order. A was just read again. Under FIFO who leaves for D?',
-    'A|B|C',
-    'A hit leaves arrival time unchanged.',
     'FIFO evicts the longest-resident page. It can discard frequently accessed data because it ignores hits when choosing a victim.',
     path('Reference', 'Start|A|B|C|A|D', 'Empty|Load A|Load B|Load C|A hit|Evict A for D', 5),
     'Stop when D first forces an eviction with three initially empty frames. The counter starts before the first reference.',
@@ -149,8 +127,6 @@ export const paging = [
   p(
     'Least Recently Used',
     'The trace A B C A fills three frames. Under LRU, which page leaves for D?',
-    'B|A|C',
-    'Rank the last uses.',
     'LRU tracks each page’s most recent use. The last access to B was earlier than the last accesses to C or A.',
     order('A|B|C', '120', line('Trace', 'A B C A', 'Three frames · order by last touch')),
     'Order the resident pages from least to most recently used.',
@@ -159,8 +135,6 @@ export const paging = [
   p(
     'Second Chances',
     'A clock hand reaches a page with its reference bit set. What does basic Clock do?',
-    'Clear it and advance|Immediately evict it|Remove every page',
-    'The bit records recent use.',
     'Clock approximates recency with a circular scan. A referenced page gets another chance while the scan searches for a zero bit.',
     tune('Inspections', 4, 3, (x) =>
       line(
@@ -182,8 +156,6 @@ export const paging = [
   p(
     'The Cost of Dirty Pages',
     'A clean file-backed page has a valid disk copy. What can reclaim do with it?',
-    'Drop it without writing|Write it twice|Keep it forever',
-    'Does any unique change exist?',
     'Dirty data may need writeback before a frame can be reused. Background flushing can hide some of that delay.',
     gauges(
       'Dirty victims',
@@ -199,18 +171,16 @@ export const paging = [
   p(
     'Working Sets and Thrashing',
     'Two tasks repeatedly touch six distinct pages each. They share eight frames with no common pages. What is the risk?',
-    'Repeated eviction and refault|Zero page faults|A CPU deadlock',
-    'Compare live demand with capacity.',
     'A working set approximates recently used pages. If active sets exceed RAM, a machine can spend much of its time moving data between storage and RAM.',
-    tune('Active jobs', 6, 3, (x) => budget('Hot pages', [4 * x], 14, 'Four distinct hot pages per job')),
+    tune('Active jobs', 6, 3, (x) =>
+      budget('Hot pages', [4 * x], 14, 'Four distinct hot pages per job'),
+    ),
     'Admit as many complete working sets as possible into fourteen frames.',
     'Three jobs use twelve frames. The fourth raises demand to sixteen. Limiting concurrency can improve total progress.',
   ),
   p(
-    'Challenge · More Frames, More Faults',
+    'Put it together · More Frames, More Faults',
     'Which policy can suffer Belady’s anomaly, where more frames cause more faults on the same trace?',
-    'FIFO|Exact LRU|Optimal replacement',
-    'Which policy lacks the stack inclusion property?',
     'For exact LRU, pages in a smaller cache are a subset of those in a larger one for the same trace. FIFO queues can diverge after different hits.',
     swap('Two frames|Three frames|Four frames', 2, (x) =>
       line('Trace', '1 2 3 4 1 2 5 1 2 3 4 5', 'Cold FIFO · ' + [12, 9, 10][x] + ' faults'),

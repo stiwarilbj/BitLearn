@@ -70,12 +70,6 @@ An SSD has no arm. There, the gap between scattered and in order is much smaller
       ),
     ],
     [],
-    ['', 'Rotation and transfer are fixed. How much of the ten milliseconds is left for the arm?'],
-    [
-      'The reading itself is quick. It’s getting there that takes so long.',
-      'For small requests, the movement decides, so that’s where you can save.',
-    ],
-    'The arm has to get to the right track.|The right spot has to come around.|Now it finally reads.|That’s for people, not for disks.',
   ),
   lesson(
     [
@@ -119,15 +113,6 @@ You know this already: it’s [[starvation]]. The rule is good on average and cr
       ),
     ],
     [],
-    [
-      '',
-      'Work out the distance from track 40 to each of the requests. The one that’s closest wins the next turn.',
-    ],
-    [
-      'The distance is measured anew after each step, so the plan can take surprising turns.',
-      'The closest one is the best next step. Whether it’s the best route is a different question.',
-    ],
-    'Only 6 away from 50.|27 away. The others are farther.|Just 9 more from there.|68 away, and it’s the only one left.',
   ),
   lesson(
     [
@@ -184,14 +169,6 @@ For an SSD, it’s useless, since there’s no arm that has to travel. The kerne
       ),
     ],
     [],
-    [
-      'The arm is on its way up. Who lies in this direction, and who’s first on the way?',
-      'First everything above, in rising order. Then turn around and take the rest on the way back.',
-    ],
-    [
-      'The direction counts, not the distance. What’s behind you has to wait until you come back.',
-      'A single trip there and back serves everyone, and nobody’s forgotten.',
-    ],
   ),
   lesson(
     [
@@ -244,15 +221,6 @@ If the same place were used again and again, it would be dead within days, and t
       ),
     ],
     [],
-    [
-      '',
-      'Writing the new page alone isn’t enough. As long as the table shows the old place, everyone still reads the old version.',
-    ],
-    [
-      'Each update leaves an old version behind that still takes up space.',
-      'It’s the table that decides which version counts. When it changes, the new one becomes visible.',
-    ],
-    'Replaced long ago.|Never changed, so it’s valid.|Replaced by version 3.|This one is still valid.|That’s the current one.|There’s nothing here yet.',
   ),
   lesson(
     [
@@ -319,14 +287,6 @@ print("the drive copies", len(copies), "pages")`,
       ),
     ],
     [],
-    [
-      'Before a block is erased, everything that’s still needed has to be saved elsewhere. The garbage can go.',
-      'Every page that’s still alive has to be copied. So which block has the fewest of them?',
-    ],
-    [
-      'Only the live pages have to be copied. The rest disappears with the block.',
-      'The best block is the one with the most garbage, since it needs the least work.',
-    ],
   ),
   lesson(
     [
@@ -371,14 +331,6 @@ That isn’t fraud. It’s the empty space that every moving puzzle needs. With 
       ),
     ],
     [],
-    [
-      'Divide what’s really written inside the drive by what was ordered from outside. The result is never less than one.',
-      'One and a half times eight pages gives you the most that may be written. How many of those are extra?',
-    ],
-    [
-      'The disk works more than you asked it to, and this factor says how much more.',
-      'The limit applies to the total. Your own pages are already part of it.',
-    ],
   ),
   lesson(
     [
@@ -438,15 +390,6 @@ A mirror protects you when a *disk* breaks. It doesn’t protect you from yourse
       ),
     ],
     [],
-    [
-      'With two disks, you can keep everything twice, or have twice the room. Think about what’s lost if one disk dies.',
-      'There are two pairs: 0 and 1, 2 and 3. For each case, check whether one of each pair is still alive.',
-    ],
-    [
-      'Whoever writes everything twice can lose one. Whoever splits it up can’t lose any.',
-      'It isn’t about how many disks fail, but whether both copies of the same data are gone.',
-    ],
-    'The other one has everything.|Half the room is for the copy.|Nothing is stored twice.|Each disk holds half of every file.',
   ),
   lesson(
     [
@@ -510,14 +453,6 @@ In large data centers, people go further: ten disks for data and four for parity
           'Mirror=Half the space. Fast, simple, quickly repaired.|One parity disk=Little space lost. **One** disk may fail.|Two parity disks=A bit more lost. **Two** may fail, even during the repair.',
         ),
       ),
-    ],
-    [
-      '',
-      'Two of the bits are 1 and cancel each other out. The parity is 1. So what must the missing one be?',
-    ],
-    [
-      'One lost value can be worked out from all the others, because the parity ties them together.',
-      'There’s exactly one value that fits. With two unknowns, there’d be several.',
     ],
   ),
 ]

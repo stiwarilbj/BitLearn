@@ -83,14 +83,6 @@ Not because anyone will test you. You’ll simply recognize them, like the faces
         strip('1|2|4|8|16|32|64|128'),
       ),
     ],
-    [
-      '',
-      'Start with the largest switch that isn’t too big. Then ask the same question about what’s left.',
-    ],
-    [
-      'Every number is a sum of powers of two, and there’s exactly one way to put it together.',
-      'The switches that stay off matter as much as the ones that are on.',
-    ],
   ),
   lesson(
     [
@@ -158,11 +150,6 @@ Real systems use the spare ones for a space, a period or a *shift* key. The tele
         runs('Signal:abc H I 123 2 3', [0, 3], true),
       ),
     ],
-    ['', 'Count how many patterns you get with each number of wires. It has to be at least 26.'],
-    [
-      'Each additional bit doubles what you can tell apart.',
-      'If the number of things isn’t a power of two, a few codes are left over.',
-    ],
   ),
   lesson(
     [
@@ -211,15 +198,6 @@ But a byte has eight bits, and eight can’t be divided by three. It can be divi
         versus('Groups of 3: 11 · 101 · 010; A rest is left', 'Groups of 4: 1110 · 1010; Fits exactly'),
       ),
     ],
-    [
-      'Hexadecimal is shorthand for binary. Each digit stands for exactly four bits, so you can translate piece by piece.',
-      'Split the byte into two halves of four bits. A is ten, so which switches make ten? And which make five?',
-    ],
-    [
-      'One hex digit and four bits are two spellings of the same thing.',
-      'You never have to look at the whole number. Each half can be translated on its own.',
-    ],
-    'A is ten: 8 and 2.|All four on, fifteen, the last digit.|4 + 2 + 1, below ten.|8 + 1, still an ordinary digit.',
   ),
   lesson(
     [
@@ -276,15 +254,6 @@ If you change the ending, nothing changes in the file. You’ve only put a diffe
       ),
     ],
     [],
-    [
-      'The pattern stays exactly the same. What changes is only the agreement by which it’s read, so each reader sees something else.',
-      'You’re looking for the reader that has a table with letters. Try all three and see what comes out.',
-    ],
-    [
-      'The meaning isn’t in the bits. It’s in the agreement about how to read them.',
-      'The same byte is a number, a code and a letter, and only one of the readers shows it as a letter.',
-    ],
-    '64 and 1 are on, that’s 65.|In the table, 65 is the capital A.|0100 is 4, 0001 is 1.|About a quarter of full brightness.',
   ),
   lesson(
     [
@@ -337,15 +306,6 @@ Most of the time, a library takes care of it. But if you ever see a number that�
       ),
     ],
     [],
-    [
-      '',
-      'Compare both orders. In which one does the first memory cell, the one with the lower address, hold CA?',
-    ],
-    [
-      'The number stays the same. Only the order of the bytes in memory is different.',
-      'As long as everybody uses the same order, nobody notices. It only matters when two of them meet.',
-    ],
-    'The smallest part goes first.|Next comes the second smallest.|Then the second largest.|The largest part ends up last.',
   ),
   lesson(
     [
@@ -408,14 +368,6 @@ That’s no coincidence. With a sign, the first bit counts −8 instead of +8, a
         table('Pattern,Without a sign,With a sign/0111,7,7/1000,8,−8/1100,12,−4/1111,15,−1'),
       ),
     ],
-    [
-      'To allow negative numbers, the first bit gets a negative weight. All the others stay as they were.',
-      'Switch on the −8 first, since only that one makes numbers negative. How much do you have to add to get to −6?',
-    ],
-    [
-      'The first bit pulls down, and the others pull back up.',
-      'The same bits would be 10 without a sign. The pattern doesn’t change, only the way it’s counted.',
-    ],
   ),
   lesson(
     [
@@ -467,14 +419,6 @@ print("is left:", number % 2 ** keep)`,
       ),
     ],
     [],
-    [
-      'A number in two’s complement gets more room. What has to be in the new places on the left, so that its value stays the same?',
-      'Look at the first bit of 1110. It’s a 1, so the number is negative. What has to be in the new places?',
-    ],
-    [
-      'If you repeat the first bit, the value stays the same.',
-      'Zeros would turn a small negative number into a large positive one.',
-    ],
   ),
   lesson(
     [
@@ -535,14 +479,6 @@ So far, the bits were just there. But who switches them? For that, we have to go
           '1000001 as a number=It’s **65**.|1000001 as a letter=It’s a capital **A**.|1001 with a sign, in 4 bits=It’s −8 + 1, so **−7**.|1001 without a sign=It’s 8 + 1, so **9**.',
         ),
       ),
-    ],
-    [
-      'The byte is divided into three pieces. How many patterns do 3 bits have, and how many do 2?',
-      'The three pieces have nothing to do with each other. Set one after the other, each to its own number.',
-    ],
-    [
-      'The number of bits decides how fine the steps are. Whoever gets fewer has coarser ones.',
-      'Several small numbers can share one byte, as long as everybody knows where each of them lives.',
     ],
   ),
 ]

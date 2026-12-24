@@ -1,10 +1,10 @@
 # Writing lessons
 
-BitLearn teaches first and asks second. A page explains one idea, and the next interaction lets the reader see that the idea is true. Use this guide for new courses and when you add explanations to an existing one.
+BitLearn explains an idea and then lets the reader see that it’s true, with a program to change or a model to use. **There are no quizzes.** Picking the right answer teaches nothing, so nothing is asked, checked, scored or locked. Use this guide for new courses and when you add explanations to an existing one.
 
 ## Voice
 
-These are the project’s writing guidelines. They apply to every page, question, hint and piece of feedback.
+These are the project’s writing guidelines. They apply to every page, task and comment in the code.
 
 > Write in simple, natural, casual-professional English that is easy to read and feels genuinely human. Keep the writing concise, but not flat or robotic, and make sure each sentence has a clear purpose. Vary sentence length, structure, rhythm, and openings so the writing does not sound monotone, repetitive, templated, or AI-generated. Use creative phrasing and interesting transitions when they make the writing more engaging, but avoid forced jokes, dramatic language, gimmicks, or anything that sounds overly polished in an unnatural way.
 
@@ -18,43 +18,40 @@ In practice:
 
 ## Shape of a lesson
 
-| Screen | Job |
+| Page | Job |
 | --- | --- |
-| Page | A concrete situation and the main idea |
-| Page | How it works, often with a figure to touch |
-| Question | Predict something, using those pages |
-| Page | Why it happened, a little deeper |
-| Page | Another side of it: a real case, a cost, a common mistake |
-| Question | The same idea under different conditions |
-| Page | What to keep, its limits, or a link to the next lesson |
+| Before | A concrete situation and the main idea |
+| Before | How it works, often with something to touch |
+| **Hands-on** | Run it: a short program, or the lesson’s own model |
+| Between | Why it happened, a little deeper |
+| Between | Another side of it: a real case, a cost, a common mistake |
+| **Hands-on** | The same idea under different conditions |
+| After | What to keep, its limits, or a link to the next lesson |
 
-- **Every course keeps this mix**, counted over all its screens. The tests check it.
+- **Every course keeps this mix**, counted over all its pages. The tests check it.
 
-  | Share | Kind of screen | What’s on it |
+  | Share | Kind of page | What’s on it |
   | --- | --- | --- |
   | 40–50% | Text with a graphic | An explanation and a picture that shows what the words say |
   | About 30% | Mixed | An explanation with something to run, build or change between the paragraphs |
-  | 20–30% | Hands-on | A short text, then the reader does the work: a question, a simulator or a program |
+  | 20–30% | Hands-on | A sentence or two, then a program or a model. The reader does the work |
 
+- Every lesson has exactly two hands-on pages. They’re in `src/<course>/hands/`, and the other pages are in `src/<course>/pages/`.
 - A page has a title and 25 to 130 words, usually in two or three short paragraphs. About 60 words is typical.
 - Most lessons have five pages, some have four. Leave one out when it has nothing to add.
-- A page before a question teaches with a different example from the question, so it doesn’t give away the answer.
+- The two hands-on pages of a lesson show different things. Neither repeats an example from the pages next to it.
 
-## Mix the two
+## Something to touch
 
-Explanations have something to touch, and questions have something to read.
-
-**On explanation pages.** About four in ten hold an interactive part. It sits between two paragraphs: the first one sets it up, and the next one says what it means. It is always optional, nothing is saved, and Continue is never locked. Builders are in `src/read/model.ts`.
+About four in ten explanation pages hold an interactive part. It sits between two paragraphs: the first one sets it up, and the next one says what it means. It is always optional, nothing is saved, and Continue is never locked. Builders are in `src/read/model.ts`.
 
 | Part | Use it to | Write |
 | --- | --- | --- |
 | `dial` | Change a number and see the consequence | `dial('Servers', '3\|*5\|7', (n) => 'With {} servers, a majority is **…**')` |
 | `choose` | Compare two to five cases in one sentence | `choose('TCP\|UDP', ['With {}, …', 'With {}, …'])` |
-| `guess` | Commit before reading on | `guess('Which finishes first?', '*B=Right, because …\|A=…')` |
 | `walk` | Follow a process, one sentence per step | `walk('Trap=…\|Load=…\|Retry=…')` |
 | `parts` | Name the pieces of a row, stack or grid | `parts('stack', 'Cache=…\|Memory=…')` |
 | `flip` | Compare before and after, with a picture each | `flip('Before=…', 'After=…', show, show)` |
-| `cards` | Turn over a myth, a symptom or a case | `cards('More threads are faster=…\|…')` |
 | `race` | Feel a difference in time or size | `race('Memory:100\|Disk:9000', 'ns', '…')` |
 | `python`, `js`, `sql`, `html`, `c`, `shell` | Change a short program and run it | see [Programs to run](#programs-to-run) |
 | `sim` | Build, run or break the real thing | `sim('net', { data: 'circle', layers: [1] }, 'Get 98% right.', 'accuracy>=98')` |
@@ -63,7 +60,7 @@ Explanations have something to touch, and questions have something to read.
 - No page has text and nothing else. If there is nothing to touch, use an [illustration](#illustrations) or a picture: `lines`, `lanes`, `code`, `waffle`, `branch`, `ruler`, `strip`, `venn`, `cloud`, `board`, `table`, a figure from the course, or `own` for the lesson’s own diagram.
 - The example numbers have to be right at every setting. If they are made up, say so on the page.
 
-**Database lessons** pair one editable SQLite example with every concept. Introduce a specific change above the query, such as moving a filter from ON to WHERE. Keep the starter short. Include a final SELECT after a write so the effect is visible. Use the six seeded tables or create temporary data in the same script. Keep concurrent sessions, remote replicas and hardware costs in the visual models. Each experiment should name its assumptions and accept any setting that meets its stated goal. Run the database browser suite after editing a card.
+**Database lessons** pair one editable SQLite example with every concept. Introduce a specific change above the query, such as moving a filter from ON to WHERE. Keep the starter short. Include a final SELECT after a write so the effect is visible. Use the six seeded tables or create temporary data in the same script. Keep concurrent sessions, remote replicas and hardware costs in the visual models. Each model should name its assumptions and accept any setting that reaches its goal. Run the database browser suite after editing a card.
 
 ### Programs to run
 
@@ -76,10 +73,10 @@ servers = 2  # try 4
 
 # Each server takes an equal share.
 print("per server:", visitors // servers)`,
-  'Set `servers` to `4`. How many visitors does each one get?',
-  'servers = 2 ~> servers = 4',
-  'per server: 225',
-)
+  "Set `servers` to `4`. How many visitors does each one get?",
+  "servers = 2 ~> servers = 4",
+  "per server: 225",
+);
 ```
 
 The arguments are the program, the task, one way to do it (`old ~> new`, one per line) and what the output has to contain afterward. Between slashes, that last one is a pattern. For SQL and the shell, a fifth argument holds the tables or files.
@@ -95,7 +92,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 
 ### Illustrations
 
-These explain without asking for anything. Use them where a card or a switch would only hide text.
+Use a picture where an interactive part would only hide text.
 
 | Illustration | Use it for | Write |
 | --- | --- | --- |
@@ -109,7 +106,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim` and not a card or a quiz. A reader who adds three neurons and sees the border bend has understood more than one who picked the right answer. There are 61 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 61 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -119,63 +116,53 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 - Record a solution in `tests/moves.mjs` under `'<lesson> <page title>'`. The steps are the labels a reader would press, for example `'More: Neurons*2 > Train'`.
 - If no simulator fits, build one from the parts in `src/sims/kit.tsx`. The model goes into a `.ts` file without any drawing, so that Node can test it.
 
-**On questions.** Each question has 15 to 48 words above it that say what to look at and why, without giving the answer away. After the answer comes the reason. When a sort, match, spot or rank needs it, add a short reason for each piece.
+## Hands-on pages
 
-## Prove the text
+These have little text: a sentence or two above that says what the reader is looking at, and one below that says what it means. Everything in between is theirs.
 
-A question earns its place by demonstrating something the reader was just told. In `claims`, write down the sentence each question supports. The player shows it as “What this shows” once the answer is right.
+```ts
+hands(
+  'Give the second server some work',
+  'All 900 visitors arrive at one address. With a second server, each one gets half of them.',
+  python(…),
+  'That’s why a busy site adds servers before it buys a bigger one.',
+)
+```
 
-Before you keep a question, ask:
+| Use | When |
+| --- | --- |
+| A program in one of the six languages | One changed line makes the idea visible. This is the usual choice |
+| `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
+| `sim(…)` | One of the simulators shows it better than either |
 
-1. Could someone answer it from the pages before it, without outside knowledge?
-2. Would a wrong answer reveal a real misunderstanding?
-3. Does it feel different from the last few questions?
+Before you keep one, ask:
 
-Two questions in a lesson should never ask for the same answer in different words. Calculate every number that appears in the text. If a figure shows it, take it from the function that draws the figure.
+1. **Does it prove something the text says?** If the reader changes it and sees no difference that matters, it’s decoration.
+2. **Can the reader play with it?** A good program stays interesting after its task is done. Other values should give other results.
+3. **Is it clear what to change?** The task names the line or the control, and the names in the code explain themselves.
+4. **Does it feel different from the last few?** Look for new ways to show things. Programs can draw with `chart(data, title)` and `grid(rows, title)`.
 
-## Question formats
+**Change it for me** and **Show me** do the task for readers who would rather watch. Nobody has to finish a task to move on.
 
-Pick the format that matches the thinking. Builders are in `src/play/model.ts`.
-
-| Format | Good for | Example |
-| --- | --- | --- |
-| `sort` | Telling categories apart | Is this fact in the weights or in the context? |
-| `place` | Estimating a number | How many zeros are in this one-hot vector? |
-| `match` | Linking parts with their jobs | Query, key and value in a library visit |
-| `spot` | Finding a fault, a cell or a line of code | Tap the line with the bug |
-| `fill` | Completing a rule or a calculation | New state = x + change |
-| `sketch` | Predicting the shape of a curve | Draw the validation loss |
-| `build` | Reaching a target from parts | Flip switches that make 11 |
-| `rank` | Ordering steps or sizes | Order storage from fastest to slowest |
-
-Multiple choice, sliders and the simulations in each course still have their place. Consecutive lessons shouldn’t open with the same format. Going forward, look for new ways to interact as well. If an idea needs a format that doesn’t exist, add one to `src/play/`.
-
-Every format must work with a click, with the keyboard and at 390 pixels wide. Dragging is an extra. Two or more correct answers are fine for `build`, as long as the feedback fits all of them.
-
-Things that trip up the builders:
-
-- `match` splits each pair at the first `=`.
-- In `fill`, square brackets mark the blanks, so the sentence can’t contain any others.
-- `spot` needs enough cells to fill its last row. With one column it looks like numbered code and keeps the indentation.
-- A question can have up to ten pieces.
+Calculate every number that appears in the text. If a figure shows it, take it from the function that draws the figure.
 
 ## Where things go
 
 | What | Where |
 | --- | --- |
 | Explanation pages | `src/<course>/pages/`, one file per unit, collected in `index.ts` |
+| Hands-on pages | `src/<course>/hands/`, one file per unit with two pages per lesson |
 | Terms with a definition | `terms.ts` in the same folder |
 | Page layout, pictures and interactive parts | `src/read/` |
 | Simulators, their settings and the gallery | `src/sims/` |
 | The code editor, its languages and the samples under Labs | `src/run/` |
 | Which course loads which pages | `src/read/library.ts` |
-| Question formats | `src/play/model.ts` and `src/play/Play.tsx` |
-| New openers for the other six courses | `src/play/<course>.ts`, by lesson ID. The text above a question comes from the lesson’s pages |
+| The model of a lesson, on a hands-on page | `src/read/Lab.tsx` |
 
-To add pages to a course, write them with `lesson()` from `src/read/model.ts`, export `taught` and `terms` from the folder’s `index.ts`, and add one line to `src/read/library.ts`. The browser then loads those pages only when somebody opens a lesson of that course.
+To add pages to a course, write them with `lesson(before, between, after)` from `src/read/model.ts`, add the hands-on pages with `withHands`, export `taught` and `terms` from the folder’s `index.ts`, and add one line to `src/read/library.ts`. The browser then loads those pages only when somebody opens a lesson of that course.
 
-**Never change** a lesson ID, an existing `demo` or the storage key `bitlearn.ml.1`. Saved progress on people’s devices depends on them. To replace a question, add an opener or a `two`.
+**Never change** a lesson ID, an existing `demo` or the storage key `bitlearn.ml.1`. Saved progress on people’s devices depends on them.
 
 ## Before you publish
 
-Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, claims, answers, variety, and each interactive part at every setting. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
+Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.

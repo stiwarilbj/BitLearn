@@ -37,7 +37,11 @@ export function lookup(plan: number, owner: string, day: number) {
     hit: match(row),
     seen: plan === 0 || (plan === 1 ? row.customer === owner : match(row)),
   }))
-  return { rows, examined: rows.filter((r) => r.seen).length, returned: rows.filter((r) => r.hit).length }
+  return {
+    rows,
+    examined: rows.filter((r) => r.seen).length,
+    returned: rows.filter((r) => r.hit).length,
+  }
 }
 export function prices(ttl: number, update: number, invalidate: boolean) {
   let cache = 0,
@@ -64,11 +68,4 @@ export function backlog(workers: number, slots: number, burst: number) {
     queued = available - done - lost
     return { arrivals, done, lost, queued }
   })
-}
-export function drawRound<T>(pool: T[], count: number) {
-  const remaining = [...pool]
-  return Array.from(
-    { length: Math.min(count, pool.length) },
-    () => remaining.splice(Math.floor(Math.random() * remaining.length), 1)[0],
-  )
 }

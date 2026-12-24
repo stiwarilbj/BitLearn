@@ -19,8 +19,6 @@ export const evaluation = [
   p(
     'Separate Training and Testing',
     'A held-out question is a close paraphrase of a training example. What could an unusually high score reflect?',
-    'Contamination|Proof of general reasoning|A larger context limit',
-    'Look for shared information across splits.',
     'Benchmark contamination can inflate estimates of generalization. Split related examples by source, time or semantic group and audit near duplicates. A string match alone may miss paraphrases.',
     pick(
       'A|B|C|D',
@@ -39,8 +37,6 @@ export const evaluation = [
   p(
     'Exact Match Can Miss Meaning',
     'Reference “New York City” and answer “NYC” differ as strings. What does strict exact match return?',
-    '0|1|A probability of 0.5',
-    'Strict comparison does not expand aliases.',
     'Automatic metrics encode a definition of success. Exact matching suits canonical outputs but may reject correct alternatives. Define normalization and permitted aliases before comparing systems.',
     swap('Strict|Lowercase|Approved aliases', 2, (x) =>
       ribbon(
@@ -55,8 +51,6 @@ export const evaluation = [
   p(
     'Calibration Buckets',
     'A group of answers each has 80% reported confidence. What observed accuracy would be perfectly calibrated in this group?',
-    '80%|100%|20%',
-    'Compare the forecast with the long-run frequency.',
     'Calibration compares reported confidence with observed correctness among comparable predictions. A next-token probability is not automatically an answer-level confidence estimate. Small buckets have sampling noise.',
     tune(
       'Correct out of 10',
@@ -76,8 +70,6 @@ export const evaluation = [
   p(
     'Coverage Versus Accuracy',
     'A model answers six questions correctly, answers two incorrectly and abstains on two. What is its accuracy among answered questions?',
-    '75%|60%|80%',
-    'Use answered questions as the denominator.',
     'Selective accuracy conditions on attempted answers. Coverage reports how often the system answers. Report both so a model cannot appear perfect merely by declining most questions.',
     tune(
       'Cases answered · highest confidence first',
@@ -99,8 +91,6 @@ export const evaluation = [
   p(
     'Robust to Rewording?',
     'Two equivalent instructions yield different answers. Which test best isolates wording sensitivity?',
-    'Keep the task fixed and vary phrasing|Change the task and model together|Compare unrelated benchmarks',
-    'Change one factor at a time.',
     'Construct paired paraphrases that preserve intent. Hold sampling settings and other inputs fixed or repeat across matched random seeds. Measure both correctness and consistency, since consistently wrong outputs can agree.',
     pick(
       'Item 1|Item 2|Item 3|Item 4',
@@ -123,8 +113,6 @@ export const evaluation = [
   p(
     'Lost in a Long Context',
     'A system accepts 50,000 tokens. Does this guarantee equal recall at every position?',
-    'No, test where evidence appears|Yes, capacity guarantees use|Only for token ID zero',
-    'Distinguish fitting evidence from using it.',
     'Long-context tests can place the same fact at different depths among matched distractors. A position effect is an empirical result. It may depend on task, prompt, model and training.',
     tune('Evidence slot', 6, 3, (x) =>
       curve(
@@ -140,8 +128,6 @@ export const evaluation = [
   p(
     'What Sampling Hides',
     'A model succeeds independently on each attempt with probability 0.5. What is the chance that at least one of two attempts succeeds?',
-    '75%|100%|50%',
-    'Subtract the chance that both fail.',
     'With independent draws at success rate p, the chance of at least one success in k trials is 1 − (1 − p)ᵏ. This assumes you can recognize success. A real selector may choose a poor candidate.',
     tune(
       'Independent attempts',
@@ -154,10 +140,8 @@ export const evaluation = [
     'Four attempts give 93.75%. This increases sampling cost and measures a different capability from getting the first response right.',
   ),
   p(
-    'Challenge · Compare Fairly',
+    'Put it together · Compare Fairly',
     'Model B gets 81 of 100 items right while A gets 80. Is the one-point gap alone convincing proof that B is better?',
-    'No, estimate uncertainty|Yes, B is always better|Yes, if B is larger',
-    'Compare the same items and inspect differences.',
     'Evaluate on matched prompts under comparable budgets. A paired analysis focuses on disagreements. Report uncertainty, slices, latency and cost alongside any average. Avoid tuning repeatedly on the final test set.',
     pick(
       'Use paired prompts|Give B all the easier items|Match decoding budgets|Report slice results|Tune on final test',
@@ -180,8 +164,6 @@ export const cases = [
   p(
     'A Tokenization Regression',
     'A formerly short prompt doubles in length before its first embedding lookup. Which component should you compare first?',
-    'Tokenizer and chat template|Final sampling draw|Optimizer during inference',
-    'Find the earliest point where the two traces diverge.',
     'A model expects a specific vocabulary and serialization. Compare exact rendered input bytes, token IDs, roles and delimiters before trusting differences in later layers.',
     swap('Training template|Repeated header|Split vocabulary', 2, (x) =>
       ribbon(
@@ -196,8 +178,6 @@ export const cases = [
   p(
     'Find the Leaking Layer',
     'A decoder’s early logits change when you edit only a later token, with positions fixed and randomness off. Which invariant is violated?',
-    'Causality|Vocabulary size|Weight tying',
-    'A prefix prediction should be independent of its suffix.',
     'Run two forward passes with identical prefixes and different suffixes. Compare intermediate prefix states with a numerical tolerance. The first significant divergence narrows the investigation to that operation.',
     tune('Layer', 5, 2, (x) => {
       const v = [0, 0, 0.24, 0.41, 0.4, 0.7]
@@ -209,8 +189,6 @@ export const cases = [
   p(
     'A Repeated Pattern',
     'The context reads “red fox blue red …”. A head matches earlier red and attends to the token that followed it. What continuation does this support?',
-    'fox|blue|red by definition',
-    'Look one step after the earlier occurrence.',
     'An induction-like circuit can use an earlier layer to carry information about preceding tokens into keys. A later head can match the current token to those keys and copy a likely continuation. A single attention plot does not establish the whole circuit.',
     swap('Repeat current|Copy successor|Nearest token', 1, (x) =>
       fan(
@@ -232,8 +210,6 @@ export const cases = [
   p(
     'Test a Causal Hypothesis',
     'A head gives 90% attention to a city name. What would better test whether it contributes to predicting the country?',
-    'Intervene and measure the change|Read the heatmap alone|Count the prompt characters',
-    'Measure the output with and without the suspected contribution.',
     'Ablation removes a component and compares behavior with a baseline. A drop can suggest a contribution under this intervention. Redundancy and out-of-distribution activations complicate strong conclusions.',
     swap('Baseline|Remove head A|Remove head B|Remove head C', 2, (i) =>
       probs(
@@ -253,8 +229,6 @@ export const cases = [
   p(
     'A Cache That Remembers Too Much',
     'A cached response differs from full recomputation only after changing a system prompt. What must be checked first?',
-    'Whether the cached prefix still matches|Whether top-k is large enough|Whether the output uses punctuation',
-    'Keys and values depend on their prefix.',
     'Cache reuse requires compatible model weights, positions, attention settings and preceding tokens. A changed token can alter all later contextual representations. A shared text suffix alone cannot justify reuse.',
     tune(
       'Reusable positions',
@@ -275,8 +249,6 @@ export const cases = [
   p(
     'Diagnose an Unsupported Answer',
     'The correct source was retrieved but removed while fitting the prompt. Which measurement reveals the failure?',
-    'Inspect the final serialized context|Measure retrieval rank alone|Measure tokens per second',
-    'Follow the source across stage boundaries.',
     'Log or inspect the selected passages and their final placement using a controlled example. Retrieval recall can be perfect while the generator never sees the decisive sentence. Fix the earliest failed stage.',
     swap('Search results|After packing|Verified answer', 1, (x) =>
       ribbon(
@@ -291,8 +263,6 @@ export const cases = [
   p(
     'A Confident Wrong Answer',
     'The incorrect token has the largest logit. What does lowering temperature do to its probability?',
-    'Increases it|Corrects the underlying fact|Removes it from consideration',
-    'The largest score gets a larger relative advantage.',
     'Temperature controls concentration, not factual verification. Improving evidence or correcting the learned preference can change rankings. A more decisive distribution can make an existing error more consistent.',
     swap('T = 2|T = 1|T = 0.5|Add evidence', 3, (x) =>
       probs(
@@ -305,10 +275,8 @@ export const cases = [
     'Only the evidence intervention changes the example logits. In practice, verify the source and measure whether the new context actually changes accuracy.',
   ),
   p(
-    'Challenge · Trace the Whole Answer',
+    'Put it together · Trace the Whole Answer',
     'A decoder is asked for a fact from a supplied notice. Which comparison separates a missing-evidence failure from failure to use present evidence?',
-    'Compare ordinary retrieval with the correct passage supplied directly|Change model, prompt and dataset together|Inspect response length alone',
-    'Isolate evidence availability.',
     'A controlled run with the relevant source injected bypasses retrieval. If it succeeds where normal retrieval fails, inspect selection and packing. If both fail, test formatting, reasoning, decoding and grading before drawing conclusions.',
     order(
       'Check evidence support|Compute vocabulary logits|Retrieve the notice|Sample and append|Tokenize packed prompt|Run causal blocks',

@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, curve, fmt, nums, ribbon, sigmoid, swap, tune } from '../model.ts'
-import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   balance,
   choose,
@@ -9,6 +8,7 @@ import {
   dial,
   formula,
   lengths,
+  lesson,
   lines,
   live,
   loop,
@@ -19,7 +19,6 @@ import {
   stack,
   steps,
   story,
-  teach,
   tiles,
   versus,
 } from '../../read/model.ts'
@@ -33,7 +32,7 @@ const drop = (() => {
   })
 })()
 export const training = [
-  teach(
+  lesson(
     [
       page(
         'A patient piano teacher',
@@ -95,20 +94,8 @@ What's needed now is a way to say *how* wrong. *Dog* instead of *cat* is a bette
         ruler('0:cat|2:dog|9:seventeen'),
       ),
     ],
-    [
-      'In training, the input is always the original text, whatever the model guessed along the way.',
-      'When a model writes, its own mistakes become part of what it reads next.',
-    ],
-    spot(
-      'Training text on top, the model’s guesses below. Tap the words it reads before making its fourth guess.',
-      'The|cat|sat|A|dog|ran',
-      '012',
-      3,
-      'Does a wrong guess ever go back in during training?',
-      'It reads “The cat sat”, the real text. The guesses are only graded. They never become input.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'How surprised were you?',
@@ -164,21 +151,8 @@ After *The sky was*, it should be fairly open. After *Once upon a*, it should be
         ),
       ),
     ],
-    [
-      'Loss is small when the real word was given a good chance, and it climbs steeply as that chance nears zero.',
-      'Each halving of the chance adds one more bit of loss.',
-    ],
-    sketch(
-      'Sketch the loss for different chances the model gave to the word that actually came next.',
-      '1%|25%|50%|75%|100%',
-      '93110',
-      ['Chance given to the real word', 'Loss'],
-      'At 100% there is no surprise at all. At 50% it is one bit.',
-      'The loss is about 6.6 bits at 1%, then 2, 1 and 0.4, and zero at 100%. The steep left end is where confident mistakes are punished.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One grade for a whole page',
@@ -249,18 +223,8 @@ So the curve flattens out over the course of training. Part of what remains is i
         ),
       ),
     ],
-    [
-      'Perplexity is the number of equally likely choices that would feel just as uncertain.',
-      'You average the losses first and convert afterward, so one hard token can lift the whole result.',
-    ],
-    match(
-      'Match each average loss with how it feels: a choice between that many equally likely doors.',
-      '0 bits=1 door|1 bit=2 doors|2 bits=4 doors|3 bits=8 doors',
-      'Each extra bit doubles the number of doors.',
-      'Two to the power of the loss gives the doors. One door means no doubt at all, and that is a loss of zero.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Which way should each score go?',
@@ -315,19 +279,8 @@ So the question has to travel backward, through every layer, until it reaches th
         stack('Weights|Layers|Scores|Loss', 0),
       ),
     ],
-    [
-      'The right word is pushed up and all others are pushed down, each in line with its error.',
-      'The label decides which score has the negative gradient, and so which one rises.',
-    ],
-    sort(
-      'The model said tea 50%, juice 30%, water 15%, soda 5%. The real next word was water. Which way does training push each score?',
-      'Up|Down',
-      'tea>1|juice>1|water>0|soda>1',
-      'Only one of them should have had 100%.',
-      'Water goes up by the largest push, 0.85. The others all go down, and tea falls hardest because it took the most share it didn’t deserve.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Who is to blame?',
@@ -393,19 +346,8 @@ That's one of the reasons training takes far more memory than using a model. Whe
         ),
       ),
     ],
-    [
-      'Along a single path, the effects multiply.',
-      'Separate paths add up, so two strong effects can still cancel out.',
-    ],
-    place(
-      'Raising a weight by a little raises a feature 3 times as much. Each unit of that feature changes the loss by −2. How fast does the loss change with the weight?',
-      [-10, 10, -6],
-      '',
-      'Multiply the two effects, and mind the sign.',
-      '3 × −2 = −6. Raising this weight lowers the loss, so training will raise it.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Downhill in the fog',
@@ -467,12 +409,8 @@ That sounds like a flaw. But a thousand rough steps beat one perfect step, becau
         ),
       ),
     ],
-    [
-      'Each update moves a weight against its gradient, by the gradient times the learning rate.',
-      'Repeated steps keep improving the prediction, but each one helps less as the error shrinks.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Too timid, too bold',
@@ -541,18 +479,8 @@ The best rate usually sits just below the point where things blow up. Small mode
         ),
       ),
     ],
-    [
-      'The same slope can lead to progress, endless bouncing or runaway growth, depending on the stride.',
-      'In this bowl, one particular rate cancels the distance exactly, which real problems never allow.',
-    ],
-    match(
-      'You are 2 away from the bottom of a simple bowl. Match each learning rate with what happens.',
-      'Rate 0.2=Creeps down slowly|Rate 1=Lands on the bottom in one step|Rate 2=Hops from side to side forever|Rate 2.5=Climbs higher every step',
-      'After each step, the distance is multiplied by 1 minus the rate.',
-      'The distance is multiplied by 0.8, 0, −1 or −1.5. If the size of that number is below 1 you get closer, and above 1 you get further away.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The whole loop',
@@ -603,17 +531,5 @@ The next unit is about the scale you have just stripped away. How much text, how
         curve(drop, 8, 'Loss falling over the first few steps of a tiny example'),
       ),
     ],
-    [
-      'Gradients from several small batches can be added together before a single update.',
-      'The order matters: clear, predict, measure, trace back, then update.',
-    ],
-    place(
-      'Memory only fits 8 examples at a time. You add up the gradients of 4 such pieces before updating. How many examples shape each step?',
-      [0, 100, 32],
-      '',
-      'All four pieces count toward one update.',
-      '4 × 8 = 32. The step is the same as with one batch of 32, as long as the weights stay put until all four are done.',
-      4,
-    ),
   ),
 ]

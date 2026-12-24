@@ -71,15 +71,6 @@ Notice the order: cause, solution, price, next step. You can use this frame in e
       ),
     ],
     [],
-    [
-      'If something disappears now and then, ask where it’s kept, and who else can see that place. What happens if the next request ends up on another server?',
-      'Server A is going to disappear completely. Where does the cart have to be so that nobody notices?',
-    ],
-    [
-      'What only one server knows is gone for all the others.',
-      'If it matters, it has to live outside the server.',
-    ],
-    'Everyone asks there.|Everyone can get at it.|The next server has a memory of its own.|The next server has a disk of its own.',
   ),
   lesson(
     [
@@ -123,14 +114,6 @@ Get a list of all threads. If everyone’s at the line *get a connection from th
       ),
     ],
     [],
-    [
-      'A pool can lock up although nothing is broken. All it takes is for everyone to hold one and need another. How many are left once all five have started?',
-      'Everyone keeps one and needs a second. How many may start so that one’s left over for somebody?',
-    ],
-    [
-      'Everyone holds one and waits for a second. So nobody ever lets go.',
-      'One free place is enough for the first to finish and make room.',
-    ],
   ),
   lesson(
     [
@@ -179,15 +162,6 @@ And one more: show *when* the number’s from. “As of 10:42” costs one line,
       ),
     ],
     [],
-    [
-      'When data is outdated, walk from the source to the screen and find the first place where it’s wrong. What does each place *receive*, and what does it *pass on*?',
-      'The cache has the old one and won’t let go. How do you get to the right value without touching anything?',
-    ],
-    [
-      'The culprit’s where the right thing goes in and the wrong thing comes out.',
-      'If a copy’s in the way, go around it.',
-    ],
-    'That’s the source, and it’s right.|It’s just as new.|Here, it’s suddenly the old one.|It only shows what it was given.',
   ),
   lesson(
     [
@@ -230,14 +204,6 @@ That’s fine, because *twice* can be handled: the receiver writes down the numb
       ),
     ],
     [],
-    [
-      'The order’s been saved, and then the program dies. Nobody learns about it. Where should the message have been so that it survives the crash?',
-      'What has to be saved together? And who sends it later, if the first program’s long gone?',
-    ],
-    [
-      'If it’s saved together with the order, it can’t get lost any more.',
-      'First save both, then send, then check it off.',
-    ],
   ),
   lesson(
     [
@@ -290,14 +256,6 @@ Suggest something else: *the request only creates a job. A worker writes the fil
       ),
     ],
     [],
-    [
-      'Reading in small batches saves memory only if you also let go of them. After each batch, ask: what’s been added, and what’s been freed?',
-      'Each batch takes 5 MB. How many have to be kept until it’s 40 MB altogether?',
-    ],
-    [
-      'Whoever keeps everything fills up, no matter how small the pieces are.',
-      'One grows with the number of pages, and the other stays where it is.',
-    ],
   ),
   lesson(
     [
@@ -350,14 +308,6 @@ Then ask back: *are all customers equal?* Someone who pays more may well get a l
       ),
     ],
     [],
-    [
-      'One sends so much that everyone else gets stuck behind them. What would have to be different so that the others also get their turn?',
-      'There are two places. A was first. How do you make sure that B gets one of them?',
-    ],
-    [
-      'One shared line isn’t fair if somebody brings a thousand jobs.',
-      'If everyone takes turns, the small ones are done quickly.',
-    ],
   ),
   lesson(
     [
@@ -407,15 +357,6 @@ After each of the small steps, you can stop or go one back, since both are still
       ),
     ],
     [],
-    [
-      'While you update a system, old and new versions run side by side. Every step has to work for both. When can the old column go, and what has to be true first?',
-      'Nobody may read a field that’s missing or empty. So what has to be complete before the readers move?',
-    ],
-    [
-      'Add first, then move over, and only take away at the very end.',
-      'First everything has to be filled in and checked. Only then may anyone read it.',
-    ],
-    'Nobody’s using it yet, so it does no harm.|From now on, no new gaps.|Now the old ones are there, too.|Now it’s complete.|Nobody needs it any more.',
   ),
   lesson(
     [
@@ -468,14 +409,5 @@ Take them with you. And if you’re nervous before an interview: these questions
         ),
       ),
     ],
-    [
-      'In a design interview, start with what must never happen. The rest of the design follows from it. For each one, ask: what’s the damage if it’s broken once?',
-      'From the first request to the last email. What has to be in one transaction, and what may only come after it?',
-    ],
-    [
-      'Whatever must never go wrong shapes the design. The rest is polish.',
-      'Claim, reserve, commit, tell, remember: every step has its place for a reason.',
-    ],
-    'Two people at the same seat is a disaster.|That costs trust and money.|A second is annoying, nothing more.|Later is all right as well.',
   ),
 ]

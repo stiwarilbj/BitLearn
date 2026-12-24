@@ -7,13 +7,11 @@ import { rounds, traffic, designLinks } from '../src/design/cases.ts'
 import { taught } from '../src/design/pages/index.ts'
 import { boundary, compute, python } from '../src/design/model.ts'
 import { replay } from '../src/design/experiments.ts'
-import { openers } from '../src/play/openers.ts'
 import { touches } from '../src/read/model.ts'
-import { screens } from '../src/read/screens.ts'
+import { pagesOf } from '../src/read/screens.ts'
 import { validate, empty } from '../src/progress.ts'
-import { solution } from '../src/play/model.ts'
 import { solutions } from './design-events.mjs'
-test('system design has eight original interviews and exactly 192 illustrated, 128 mixed and 128 exploration screens', () => {
+test('system design has eight original interviews and exactly 192 illustrated, 128 mixed and 128 hands-on pages', () => {
   const count = [0, 0, 0]
   const unique = new Set()
   assert.equal(rounds.length, 8)
@@ -27,24 +25,23 @@ test('system design has eight original interviews and exactly 192 illustrated, 1
     assert.equal(l.unit, Math.floor(i / 8))
     assert(!unique.has(l.title))
     unique.add(l.title)
-    if (l.id % 8 === 0) assert.match(l.title, /^Challenge/)
-    const list = screens(taught[l.id])
+    if (l.id % 8 === 0) assert.match(l.title, /^Put it together/)
+    const list = pagesOf(taught[l.id])
     assert.equal(list.length, 7)
-    assert(openers[l.id])
-    for (const s of list) {
-      if ('ask' in s) count[2]++
-      else if (touches(s.page).length) count[1]++
+    for (const p of list) {
+      if (p.hands) count[2]++
+      else if (touches(p).length) count[1]++
       else {
-        assert(s.page.show)
+        assert(p.show)
         count[0]++
       }
     }
-    assert.equal(list[4].page.act.code, python(cards[i][5]))
+    assert.equal(list[4].act.code, python(cards[i][5]))
     assert.ok(designLinks[l.unit].every((j) => j > l.unit && j < 8))
   }
   assert.deepEqual(count, [192, 128, 128])
 })
-test('every slider has one optimal answer, valid results at every setting and a portable saved attempt', () => {
+test('every slider has one best setting, valid results at every setting and a portable saved attempt', () => {
   const p = empty()
   for (const [i, l] of design.lessons.entries()) {
     const m = cards[i][5],
@@ -63,9 +60,6 @@ test('every slider has one optimal answer, valid results at every setting and a 
   }
   const copy = validate(JSON.parse(JSON.stringify(p)))
   for (const l of design.lessons) assert.equal(copy.work[l.id].answer, l.demo.key)
-  for (const l of design.lessons)
-    p.work[l.id] = { step: 0, at: 10, page: 2, draft: solution(openers[l.id]) }
-  assert.equal(Object.keys(validate(p).work).length, 64)
 })
 test('undoable incident paths can be recovered and load is conserved across one-node failure', () => {
   for (const [unit, r] of rounds.entries()) {

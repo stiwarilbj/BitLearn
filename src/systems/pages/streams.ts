@@ -21,16 +21,6 @@ import {
   walk,
 } from '../../read/model.ts'
 
-const grow =
-  (who: string, s: string, more = 1) =>
-  (i: number) =>
-    lanes(
-      who,
-      s
-        .split('|')
-        .slice(0, i + more)
-        .join('|'),
-    )
 export const streams = [
   lesson(
     [
@@ -85,15 +75,6 @@ print("sent again:", taken - confirmed)`,
       ),
     ],
     [],
-    [
-      '',
-      'The queue forgets a job as soon as it’s confirmed. In which order do things have to happen so that the job is confirmed and never done?',
-    ],
-    [
-      'When you say “done” decides whether a crash loses the work or repeats it.',
-      'If you confirm before you work, a crash in between loses the job for good.',
-    ],
-    'It’s marked as finished before it was started.|It wasn’t confirmed, so it’s handed out again.|There’s no gap for the crash to fall into.',
   ),
   lesson(
     [
@@ -143,14 +124,6 @@ The next lesson looks at how to remember them safely.`,
       ),
     ],
     [],
-    [
-      'The work is done, but the broker doesn’t know that. What will it do with a job that nobody has confirmed?',
-      'The job runs once for each delivery. Three confirmations get lost, and the fourth arrives. Count the runs.',
-    ],
-    [
-      'If the confirmation is lost, the same job comes back and may be done a second time.',
-      'Each lost confirmation leads to one more run of the same job.',
-    ],
   ),
   lesson(
     [
@@ -222,15 +195,6 @@ That second idea works surprisingly often, and it needs a single number for each
         ]),
       ),
     ],
-    [
-      '',
-      'Go through the deliveries from left to right and take each ID only when you see it for the first time.',
-    ],
-    [
-      'A list of handled IDs turns repeated deliveries into a single effect.',
-      'Only the first delivery of an ID has an effect, and all later ones are skipped.',
-    ],
-    'New, so apply it.|New, so apply it.|The same ID right after.|New, so apply it.|It was the very first one.|New, so apply it.|It came as the fourth.|New, so apply it.',
   ),
   lesson(
     [
@@ -293,15 +257,6 @@ print("moves of one match stay in order:", lanes <= matches)`,
       ),
     ],
     [],
-    [
-      'A stream keeps its order inside each partition. Between partitions, anything goes, so check A, B, C and X, Y separately.',
-      'There are two rules: 1 before 2, and 3 before 4. Any mix that respects both of them is possible.',
-    ],
-    [
-      'Order is guaranteed inside a partition and nowhere else.',
-      'Every merge that keeps each partition’s own order is a legal one.',
-    ],
-    'A, B, C and X, Y both keep their order.|First one partition, then the other.|The other way around is fine as well.|C comes before B, and that can’t be.|Y comes before X, and that can’t be.',
   ),
   lesson(
     [
@@ -362,14 +317,6 @@ Since you can handle repeats, saving less often is usually fine.`,
         ),
       ),
     ],
-    [
-      'The number you save is the position where you want to continue. Everything before it must be finished, and nothing unfinished may be skipped.',
-      'Go up from 10 and stop at the first gap. What was finished after the gap doesn’t count.',
-    ],
-    [
-      'The saved position says where to go on, so it’s one past the last finished record.',
-      'The position can’t jump over a gap, even if later records are finished.',
-    ],
   ),
   lesson(
     [
@@ -420,14 +367,6 @@ It’s one of the best reasons to keep events instead of only their results.`,
       ),
     ],
     [],
-    [
-      'The work was done, and the bookmark wasn’t moved. Where will the reader go on after the restart?',
-      'The effects are saved together with their IDs, so repeats are harmless. When is it safe to move the bookmark forward?',
-    ],
-    [
-      'If the position isn’t saved after the work, the work is repeated after a crash.',
-      'Save the effects first and the position last, and a crash can never skip anything.',
-    ],
   ),
   lesson(
     [
@@ -481,11 +420,6 @@ Give messages an expiry date. Throwing away what nobody needs anymore is the fas
         versus('Drop it: “Ana is typing…”; “Your taxi is here”', 'Keep it: Chat messages; Invoices'),
       ),
     ],
-    ['', 'If more flows in than can be handled, the line grows. At which rate is it just about stable?'],
-    [
-      'If work arrives faster than it’s done, the backlog grows by the difference every second.',
-      'A queue stays stable only if no more comes in than can be handled.',
-    ],
   ),
   lesson(
     [
@@ -532,14 +466,5 @@ Repeat until it’s confirmed. Recognize repeats by their ID. Save the result be
       ),
     ],
     [],
-    [
-      '',
-      'Find the end of the finished stretch without gaps. A success after a failed record doesn’t move the position.',
-    ],
-    [
-      'Going back a little and skipping what’s done loses nothing.',
-      'The next position is the first unfinished record, whatever succeeded after it.',
-    ],
-    'It’s before the saved position.|Its ID is in the list already.|Finished before the crash, so skip it.|This one was never done.',
   ),
 ]

@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, curve, heat, nums, probs, ribbon, swap, tune } from '../model.ts'
-import { build, fill, match, place, sketch, spot } from '../../play/model.ts'
 import {
   arcs,
   balance,
@@ -9,13 +8,13 @@ import {
   dial,
   formula,
   lengths,
+  lesson,
   lines,
   machine,
   page,
   steps,
   story,
   talk,
-  teach,
   tiles,
   versus,
 } from '../../read/model.ts'
@@ -24,7 +23,7 @@ const rows = 'A|B|C|D|E|F'
 const mask = (see: (i: number, j: number) => boolean) =>
   nums(6).map((i) => nums(6).map((j) => (j <= i && see(i, j) ? 1 : null)))
 export const advanced = [
-  teach(
+  lesson(
     [
       page(
         'Everyone shakes hands',
@@ -95,21 +94,8 @@ The first group does *exactly* the same calculation, only arranged better. The s
         ),
       ),
     ],
-    [
-      'The number of pairs grows with the square of the length, so long texts cost far more than their size suggests.',
-      'Looking back only cuts the count about in half but still adds a longer row for every new token.',
-    ],
-    sketch(
-      'Sketch how many pairs attention has to compare as a text gets longer.',
-      '1K|2K|3K|4K|5K|6K',
-      '012469',
-      ['Tokens', 'Pairs compared'],
-      'Going from 3K to 6K should make it four times as high, not twice.',
-      'The curve bends upward: 1, 4, 9, 16, 25, 36 million pairs in the full table. A straight line would mean that doubling the text doubles the work, and here it takes four times as much.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One plate at a time',
@@ -185,19 +171,8 @@ The sums still grow with the square, so long texts still take time. But they no 
         ),
       ),
     ],
-    [
-      'Tiling saves memory and time without dropping a single comparison.',
-      'The tile size trades the space needed at one time against the number of trips.',
-    ],
-    fill(
-      'Sum up what FlashAttention does.',
-      'It gives the [same] result while using less [memory]. The number of [comparisons] does not change.',
-      'approximate|text',
-      'It works in tiles, and it skips nothing.',
-      'Working tile by tile changes where the numbers are kept, not what is computed. Only leaving pairs out would change the result.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Sharing out before you’ve seen everyone',
@@ -259,12 +234,8 @@ Attention seemed to need the entire row at once. It only needed the right few nu
         ),
       ),
     ],
-    [
-      'A running total can be corrected with a single multiplication when a higher score turns up.',
-      'A new score two points higher shrinks the old total to about 13.5%, or e to the power −2.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Drop some handshakes',
@@ -321,20 +292,8 @@ It turned out that heads with nothing to do tend to rest their attention on the 
         arcs('BEGIN|and|then|she|left', 4, [0]),
       ),
     ],
-    [
-      'A window with an anchor keeps the neighborhood and the start of the text, and drops the middle.',
-      'Adding an anchor restores a link that the window had cut, without bringing back all the others.',
-    ],
-    spot(
-      'Attention uses a window of 2, counting the word itself, plus an anchor on the first word. Tap every word that F can read directly.',
-      'A|B|C|D|E|F',
-      '045',
-      6,
-      'The window covers F and one word before it. What does the anchor add?',
-      'F reads itself and E through the window, and A through the anchor. B, C and D can reach it only through other words.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Call in the specialists',
@@ -399,20 +358,8 @@ The total tells you how much memory you need. The active number tells you roughl
         ]),
       ),
     ],
-    [
-      'Only the chosen experts compute, so the work per token is a small part of the total size.',
-      'The chosen experts’ scores are rescaled to 100%, and everyone else contributes nothing.',
-    ],
-    place(
-      'A layer has 8 experts of equal size, and the router picks 2 for each token. What share of the expert weights works on that token?',
-      [0, 100, 25],
-      '%',
-      'Two out of eight.',
-      'A quarter of the weights are used, though all eight experts have to be kept in memory. Attention and routing come on top of that.',
-      5,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The popular doctor',
@@ -473,20 +420,8 @@ Too strong a penalty and tokens are sent to the wrong expert just to keep the nu
         ),
       ),
     ],
-    [
-      'A layer is as slow as its fullest expert, so the goal is to get everyone within capacity.',
-      'Moving too few leaves the first expert overloaded, and moving too many overloads the second.',
-    ],
-    build(
-      'Expert 1 has 7 tokens and room for 4. Choose groups to send elsewhere so that it is exactly full.',
-      'A comma:1|Two numbers:2|Four names:4|A pair of verbs:2',
-      3,
-      ' tokens',
-      'How many are over the limit?',
-      'Three tokens have to go. Sending away more than that would leave expert 1 with idle capacity and add pressure somewhere else.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Let the intern write the draft',
@@ -548,20 +483,8 @@ So the best length depends on how predictable the text is. Clever systems adjust
         lines('Speedup:1 1.6 2.1 2.4 2.5 2.45 2.3', 'Draft length', 'Times faster'),
       ),
     ],
-    [
-      'Everything before the first disagreement can be kept. Everything after it was built on a wrong word.',
-      'Only the matching beginning of a draft is reusable, whatever comes later.',
-    ],
-    spot(
-      'The big model checks this draft and would have written “The cat sat beside…”. Tap the draft words that are kept.',
-      'The|cat|sat|on|the|mat',
-      '012',
-      6,
-      'Read from the left and stop at the first difference.',
-      'Three words are kept and “beside” is added, which makes four words from one pass of the big model. “the mat” was written to follow “on”, so it goes too.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Name the bottleneck first',
@@ -623,15 +546,5 @@ None of that is a reason to avoid them. It's a reason to write the price down ne
         balance('Speed and memory', 'What the model can see', 0),
       ),
     ],
-    [
-      'Every optimization targets one cost, so it only helps if that cost is the one holding you back.',
-      'Exact methods change the order or reuse of the work, while others change the model’s answers.',
-    ],
-    match(
-      'Match each complaint with the tool that addresses it.',
-      'The table of scores doesn’t fit in memory=Compute it in tiles|The cache takes too much room=Share key and value heads|There are too many comparisons=Use a sliding window|The big model writes too slowly=Let a small model draft',
-      'Ask what each complaint is running out of.',
-      'Four complaints, four different costs. Swap any two of the tools and neither problem would be solved.',
-    ),
   ),
 ]

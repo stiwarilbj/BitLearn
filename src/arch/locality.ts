@@ -17,8 +17,6 @@ export const locality = [
   p(
     'A Small Fast Copy',
     'A core reads the same address twice with no intervening eviction. What makes the second read fast?',
-    'The block is already cached|The physical address has changed|The second read needs fewer bits',
-    'Look for reuse over time.',
     'Temporal locality means recently accessed data is likely to be needed again. A cache keeps a small working set close to the core.',
     tune('Access index', 5, 3, (x) => tally([2, 7, 5, 2, 5, 7], 1, 1, x)),
     'Locate the first cache hit in this initially empty cache.',
@@ -27,8 +25,6 @@ export const locality = [
   p(
     'Bring the Neighbors',
     'A four-byte line contains addresses 8 through 11. After a cold read of 9, which other byte is already present?',
-    '11|12|7',
-    'Lines start at multiples of four.',
     'Fetching nearby bytes exploits spatial locality. Sequential reads can share one memory transfer.',
     tune('Next byte', 7, 4, (x) => tally([1, x], 1, 4, 1)),
     'Find the smallest nonnegative next byte that causes another miss.',
@@ -37,8 +33,6 @@ export const locality = [
   p(
     'The Block Offset',
     'A line holds 64 bytes. How many low address bits select the byte within it?',
-    '6|64|5',
-    'Count the codes from 0 to 63.',
     'A power-of-two block size makes the offset the low bits. Higher address bits identify the containing block.',
     tune('Address', 63, 29, (x) =>
       word(
@@ -53,8 +47,6 @@ export const locality = [
   p(
     'The Set Index',
     'A direct-mapped cache has four lines. Which line receives memory block 10?',
-    '2|0|3',
-    'Take the block number modulo four.',
     'Each block has one home. Blocks separated by four compete for that same line even if the other lines are empty.',
     tune('Block', 11, 7, (x) =>
       line('Set', '0 1 2 3', 'Block ' + x + ' maps to set ' + (x % 4) + '.', x % 4),
@@ -65,8 +57,6 @@ export const locality = [
   p(
     'A Tag Match',
     'A request maps to set 2, where the line is valid but its tag differs. What happens?',
-    'A cache miss|A guaranteed hit|An offset error',
-    'Several memory blocks can share one index.',
     'The tag identifies which of those blocks is resident. A valid bit distinguishes initialized contents from leftover bits.',
     tune('Byte', 63, 42, (x) =>
       word(
@@ -81,8 +71,6 @@ export const locality = [
   p(
     'Count the Data Bytes',
     'A cache has eight sets, two ways per set and 16 bytes per line. What is its data capacity?',
-    '256 bytes|128 bytes|26 bytes',
-    'Every way holds one line per set.',
     'Data capacity multiplies sets, ways and line bytes. Tags, valid bits and replacement information require extra physical storage.',
     positive('Ways', 5, 3, (x) =>
       bars('Capacity|Target', [8 * 16 * x, 384], 'Eight sets · sixteen bytes per line.'),
@@ -93,8 +81,6 @@ export const locality = [
   p(
     'A Costly Miss',
     'A hit check costs 2 cycles and a miss adds 50 more. With a 10% miss rate, what is average access time?',
-    '7 cycles|5 cycles|52 cycles',
-    'Pay the check on every access.',
     'Average memory access time is hit time plus miss probability times extra penalty. The penalty excludes the initial check here.',
     tune('Miss rate in %', 20, 6, (x) =>
       bars('Lookup|Miss cost', [2, x * 0.5], 'Mean ' + fmt(2 + x * 0.5) + ' cycles per access.'),
@@ -103,10 +89,8 @@ export const locality = [
     'Only three extra cycles are affordable on average. 3/50 = 6%.',
   ),
   p(
-    'Challenge · Find the Missing Block',
+    'Put it together · Find the Missing Block',
     'An empty direct-mapped cache has four lines, one byte each. Access 0, 4, 0. Why does the last access miss?',
-    'Block 4 displaced block 0|The cache is completely full|Byte 0 cannot be cached',
-    'Follow the low two index bits.',
     'A conflict miss can occur with unused space. A cache offering two places in the same set could keep both blocks.',
     swap('Direct|Two ways|Four ways', 1, (x) => tally([0, 4, 0, 4], [1, 2, 4][x], 1)),
     'Choose the smallest associativity that gives two hits on the alternating trace.',
@@ -115,8 +99,6 @@ export const locality = [
   p(
     'Pick a Victim',
     'A two-way set sees A, B, A, then C. Least recently used replacement evicts which line?',
-    'B|A|C',
-    'A hit also refreshes recency.',
     'The second use of A makes B the oldest resident. LRU ranks references within one set, independently of other sets.',
     tune('Reference', 5, 3, (x) => tally([0, 2, 0, 4, 0, 2], 2, 1, x)),
     'Find the first index where a new block replaces a valid line.',
@@ -125,8 +107,6 @@ export const locality = [
   p(
     'Compulsory or Capacity?',
     'Five distinct blocks cycle through a fully associative four-line LRU cache. Why does the first block miss again?',
-    'The working set exceeds capacity|The address has no valid index|It is still a first reference',
-    'A fully associative cache can place a block anywhere.',
     'Four different blocks have intervened. Even an unrestricted LRU placement cannot keep the first block until it is reused.',
     swap('Three blocks|Four blocks|Five blocks', 1, (x) => tally([...nums(x + 3), 0], 4, 1)),
     'Choose the largest working set that still hits on the final return to zero.',
@@ -135,8 +115,6 @@ export const locality = [
   p(
     'Write Through or Back?',
     'A write-back cache modifies a resident line. What records that memory may be stale?',
-    'A dirty bit|The byte offset|A branch history bit',
-    'The cache owes memory an update.',
     'Write-back defers traffic until a dirty line must be written out. Write-through sends each update onward, often through a buffer.',
     swap('Write-through|Write-back', 1, (x) =>
       bars(
@@ -151,8 +129,6 @@ export const locality = [
   p(
     'A Store That Misses',
     'Which policy fills the cache on a store miss?',
-    'Write allocate|No write allocate|Least recently used',
-    'Allocation decides whether to bring in a line.',
     'Write allocation can benefit a later read or another write to the same block. Bypassing can spare the cache a one-pass stream.',
     swap('Bypass|Allocate', 1, (x) =>
       tracks(
@@ -167,8 +143,6 @@ export const locality = [
   p(
     'Multiple Cache Levels',
     'Of 100 accesses, 10 miss L1. Two of those also miss L2. What is the local L2 miss rate?',
-    '20%|2%|10%',
-    'Use only requests reaching L2 as the denominator.',
     'Two misses in ten L2 lookups give a 20% local rate. The global fraction reaching memory is just 2%.',
     tune('L2 misses', 10, 3, (x) =>
       bars(
@@ -183,8 +157,6 @@ export const locality = [
   p(
     'A Matrix in Memory',
     'A matrix is stored row by row. Which traversal touches consecutive elements?',
-    'Walking across each row|Walking down each column|Jumping by a whole row',
-    'The last index changes fastest.',
     'Unit stride can consume a full line before moving on. Strided accesses may keep fetching lines for a single useful element.',
     swap('Stride 4|Stride 2|Stride 1', 2, (x) =>
       tally(
@@ -199,8 +171,6 @@ export const locality = [
   p(
     'Blocking for Reuse',
     'An algorithm repeatedly uses three square tiles of side n with four-byte elements. How many bytes must fit together?',
-    '12n²|4n²|12n',
-    'Count elements across all three tiles.',
     'Blocking reorganizes work so the active data can remain cached. A capacity check is necessary, though conflicts can still evict tiles early.',
     positive('Tile side', 12, 8, (x) =>
       budget('A|B|C', [4 * x * x, 4 * x * x, 4 * x * x], 768, 'Usable cache capacity 768 bytes.'),
@@ -209,10 +179,8 @@ export const locality = [
     'Three 8 × 8 tiles consume 768 bytes. A ninth row and column in each would exceed the budget.',
   ),
   p(
-    'Challenge · Prefetch in Time',
+    'Put it together · Prefetch in Time',
     'A stream consumes one line every four cycles and misses take 12 cycles. How far ahead must a perfect prefetcher start?',
-    'Three lines|One line|Twelve lines',
-    'Divide latency by time between uses.',
     'Prefetching exchanges known future demand for earlier traffic. Starting too early risks eviction and incorrect guesses waste bandwidth.',
     tune('Lead in lines', 8, 5, (x) =>
       bars('Lead cycles|Latency', [x * 4, 18], 'One new line every four cycles. Ignore contention.'),

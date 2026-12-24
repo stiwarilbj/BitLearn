@@ -100,15 +100,6 @@ print("kept:", max(saves, key=lambda s: s[1])[0])`,
         ),
       ),
     ],
-    [
-      '',
-      'Both clocks were read at the same instant, so their difference is the error. How much does B have to add to catch up?',
-    ],
-    [
-      'A message can’t arrive before it was sent, so a log that says otherwise has a wrong clock.',
-      'The offset between two clocks is the difference in what they show at the same instant.',
-    ],
-    'A sends, and its own clock is our reference.|Received two seconds before it was sent.|After its own receive, so B is consistent with itself.|Later than its own send at A.',
   ),
   lesson(
     [
@@ -167,15 +158,6 @@ If each message says what it depends on, your phone can hold the answer back for
         ),
       ),
     ],
-    [
-      '',
-      'Something can only be received after it was sent, and B can only answer what it has seen. Start with the one event that needs nothing else.',
-    ],
-    [
-      'Order within a machine plus the arrows between machines gives you a sequence without any clock.',
-      'When every step depends on the one before, only one order is possible.',
-    ],
-    'Nothing can come before the original.|It needs the photo to be sent.|B comments on what it saw.|C can only laugh at a comment that exists.',
   ),
   lesson(
     [
@@ -224,15 +206,6 @@ Any dependency you add removes orders. That’s what coordination is: ruling out
       ),
     ],
     [],
-    [
-      'Two events are concurrent if neither could have known about the other. For each pair, look for a message or a shared machine that connects them.',
-      'One pair has a fixed order. The third event is independent of both, so think about all the places where it may go.',
-    ],
-    [
-      'Events are concurrent when no information could have passed between them, however far apart in time they are.',
-      'An independent event can be placed anywhere without breaking the order of the others.',
-    ],
-    'Neither could see the other’s change.|No message passed between the shops.|Reading needs the letter to be sent.|Same machine, so one is clearly first.',
   ),
   lesson(
     [
@@ -292,14 +265,6 @@ The rule is always the same. *Never go back, and jump ahead when you hear a bigg
         strip('1|2|7|8|9|15', [2, 5], 'event|event|receive|event|event|receive'),
       ),
     ],
-    [
-      '',
-      'Do it in two moves. First the receipt, which jumps past both numbers. Then the send, which is one more event.',
-    ],
-    [
-      'A receiver jumps past the stamp on the message, so an effect always has a larger number than its cause.',
-      'Every event counts, so sending a message after receiving one adds another tick.',
-    ],
   ),
   lesson(
     [
@@ -354,14 +319,6 @@ print("the truth:", "no conflict" if had_read_it else "a conflict")`,
       ),
     ],
     [],
-    [
-      'These clocks guarantee one direction only: a cause always gets a smaller number than its effect. Check each claim against that rule.',
-      'If one event had influenced the other, their numbers couldn’t be the same. Think about what that leaves, and about what you may still decide yourself.',
-    ],
-    [
-      'A smaller number never belongs to an effect of a larger one, and that’s all you can conclude.',
-      'Equal stamps on different machines mean there is no causal link, though you may still pick an order.',
-    ],
   ),
   lesson(
     [
@@ -419,14 +376,6 @@ So real systems usually count the *servers* that accept writes and not the users
 If you see something like \`{"tokyo": 4, "paris": 2}\` attached to a record, now you know what it means. This version contains four changes made in Tokyo and two made in Paris.`,
         code('{\n  "title": "Trip",\n  "version": { "tokyo": 4, "paris": 2 }\n}', [2]),
       ),
-    ],
-    [
-      'First take the larger number in each position. Then remember that receiving a message is an event too, and that it happens at B.',
-      'B merges when the message arrives, and B counts its own events. Send comes after receive, so look for the state that fits each moment.',
-    ],
-    [
-      'Merging keeps the best knowledge from both sides, and the receiver then counts its own event.',
-      'Merging and counting are separate: only the machine’s own entry goes up by one.',
     ],
   ),
   lesson(
@@ -490,14 +439,6 @@ For a mouse position, that’s fine. For a shopping cart, a customer loses an it
         ),
       ),
     ],
-    [
-      'Compare the lists one position at a time. Is one of them ahead everywhere, or does each know something that the other doesn’t?',
-      'Strictly after means at least as large in both positions and larger in at least one. Check both positions for every snapshot.',
-    ],
-    [
-      'If each version knows something the other lacks, neither came first and the edits are concurrent.',
-      'A vector is later only when it is ahead in some position and behind in none.',
-    ],
   ),
   lesson(
     [
@@ -554,14 +495,6 @@ In the next unit, we’ll use version numbers to answer a very practical questio
           'Show a date: Wall clock|Measure a duration: Monotonic clock|Agree on some order: Lamport clock|Detect a conflict: Vector clock',
         ),
       ),
-    ],
-    [
-      'Two of these events both need the post. Compare their vectors with each other: does either one contain everything the other has seen?',
-      'One event has to be first and one has to be last. The two in between don’t know each other, so consider both ways around.',
-    ],
-    [
-      'Effects of the same cause can be shown in either order if neither has seen the other.',
-      'Every order that keeps causes before effects is correct, and there may be more than one.',
     ],
   ),
 ]

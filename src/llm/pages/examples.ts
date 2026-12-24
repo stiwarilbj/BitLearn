@@ -1,5 +1,5 @@
 import { js, python, sql } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { between, type Examples } from '../../run/lessons.ts'
 
 export const examples: Examples = {
   273: [
@@ -81,32 +81,7 @@ if product == 0:
       ),
     ),
   ],
-  278: [
-    first(
-      'Let the loop write until it says “stop” by itself.',
-      'The model only ever adds one word. Then the longer text goes back in, and the model reads it again. This tiny model looks at the last word alone, but the loop is the same one that large models use.',
-      python(
-        `
-next_word = {"once": "upon", "upon": "a", "a": "time",
-             "time": "there", "there": "was", "was": "stop"}
-max_words = 4  # try 20
 
-text = ["once"]
-while len(text) < max_words:
-    word = next_word[text[-1]]  # the model reads and guesses
-    if word == "stop":
-        print("(the model is done)")
-        break
-    text.append(word)           # the guess becomes input
-    print(" ".join(text))`,
-        'The limit of 4 words cuts it off. Raise `max_words` to `20`.',
-        'max_words = 4  ~> max_words = 20  ',
-        '(the model is done)',
-      ),
-      'With enough room, the model reaches its own stop word. Until then, each new word depended on the one before.',
-      'Generating text is a loop: guess, append, read again. It ends when the model says stop or when the limit does.',
-    ),
-  ],
   281: [
     between(
       'Cut words into known pieces',
@@ -154,31 +129,7 @@ for (const letter of text) {
       ),
     ),
   ],
-  283: [
-    first(
-      'Change the text so that “t h” becomes the most common pair.',
-      'Before a tokenizer can glue letters together, it has to find out which ones appear side by side most often. The program walks through each word and counts neighbors.',
-      python(
-        `
-text = "low lower lowest slow"  # change me
 
-pairs = {}
-for word in text.split():
-    for left, right in zip(word, word[1:]):
-        pair = left + " " + right
-        pairs[pair] = pairs.get(pair, 0) + 1
-
-chart(pairs, "Neighbors")
-best = max(pairs, key=pairs.get)
-print("merge first:", best)`,
-        'Use words such as `the`, `this`, `that` and `with`.',
-        '"low lower lowest slow"  # change me ~> "the this that with"',
-        'merge first: t h',
-      ),
-      'All four words contain t and h side by side, so this pair wins. No other pair appears that often.',
-      'A tokenizer learns its pieces by counting. What you feed it decides which pieces it knows.',
-    ),
-  ],
   284: [
     between(
       'Replay the merges in order',
@@ -286,33 +237,7 @@ print("cat got the numbers of", table[ids["cat"]])`,
       ),
     ),
   ],
-  291: [
-    first(
-      'Change what Ann likes so that the comedy gets the higher score.',
-      'Each list has one number per topic. Multiply the numbers that belong together and add the results. A high total means that the two lists agree.',
-      python(
-        `
-#        action, jokes, romance
-ann =    [3,     1,     0]  # change me
-movies = {"thriller": [3, 0, 1], "comedy": [0, 3, 1]}
 
-def dot(a, b):
-    total = 0
-    for x, y in zip(a, b):
-        total += x * y
-    return total
-
-scores = {name: dot(ann, movie) for name, movie in movies.items()}
-chart(scores, "How well it fits Ann")
-print("watch the", max(scores, key=scores.get))`,
-        'The second number stands for jokes. Raise it above the first one.',
-        '[3,     1,     0]  # change me ~> [1,     3,     0]',
-        'watch the comedy',
-      ),
-      'Jokes now count 3 times 3, while action counts only 1 times 0 for the comedy. The total follows the largest matches.',
-      'A dot product measures agreement. Attention uses exactly this number to decide which words matter to each other.',
-    ),
-  ],
   292: [
     between(
       'Same direction, different volume',
@@ -545,31 +470,7 @@ print("softmax can work" if typical < 2 else "way too loud")`,
       ),
     ),
   ],
-  310: [
-    first(
-      'Make the softmax survive scores around 1000.',
-      'Softmax raises e to the power of each score. For a score of 1000, the result is too large for a computer. But only the gaps between scores matter, so you may subtract the same number from all of them.',
-      js(
-        `
-const scores = [1000, 1001, 999]
-const subtractMax = false // try true
 
-const highest = subtractMax ? Math.max(...scores) : 0
-const grown = scores.map((s) => Math.exp(s - highest))
-console.log('grown:', grown)
-
-const total = grown.reduce((a, b) => a + b, 0)
-const shares = grown.map((g) => +(g / total).toFixed(3))
-console.log('shares:', shares)
-if (shares.some(Number.isNaN)) console.log('broken!')`,
-        'Subtract the highest score first. The largest one becomes 0, and e to the power of 0 is just 1.',
-        'subtractMax = false // try true ~> subtractMax = true',
-        '[ 0.245, 0.665, 0.09 ]',
-      ),
-      'After subtracting 1001, the scores are -1, 0 and -2. The gaps are the same, so the shares are, too.',
-      'Softmax only cares about differences. Shifting all scores changes nothing except whether the computer can handle them.',
-    ),
-  ],
   312: [
     between(
       'One attention head, from start to finish',
@@ -664,33 +565,7 @@ print("next word:", max(scores, key=scores.get))`,
       ),
     ),
   ],
-  323: [
-    first(
-      'Set the temperature so that the best word gets almost all the chance.',
-      'The scores stay the same. The temperature divides them before softmax, so a low one stretches the gaps and a high one flattens them. Run it, then turn the dial in both directions.',
-      python(
-        `
-import math
-scores = {"tea": 3.0, "coffee": 2.0, "soup": 1.0, "sand": -1.0}
-temperature = 1.0  # try 0.2 and 5
 
-grown = {w: math.exp(s / temperature) for w, s in scores.items()}
-total = sum(grown.values())
-shares = {w: 100 * g / total for w, g in grown.items()}
-
-chart(shares, "Chance in percent")
-if shares["tea"] > 95:
-    print("Tea, every single time.")
-if shares["sand"] > 10:
-    print("Would you like a cup of sand?")`,
-        'Go below 0.35, for example to `0.2`.',
-        'temperature = 1.0  ~> temperature = 0.2  ',
-        'Tea, every single time.',
-      ),
-      'Dividing by 0.2 makes every gap five times as large, so tea wins by far.',
-      'Temperature doesn’t add knowledge. It only decides how much weight the favorites get.',
-    ),
-  ],
   324: [
     between(
       'The same seed, the same luck',
@@ -716,34 +591,7 @@ print("identical" if first == second else "different luck")`,
       ),
     ),
   ],
-  326: [
-    first(
-      'Lower the limit until the strange word “zebra” has no chance anymore.',
-      'Sort the words by chance and keep them until their sum reaches the limit. The word that crosses the line still counts. Everything after it is out, and the rest shares 100% again.',
-      python(
-        `
-chances = {"blue": 0.5, "gray": 0.3, "red": 0.15, "zebra": 0.05}
-limit = 1.0  # try 0.9
 
-kept, total = {}, 0
-for word in sorted(chances, key=chances.get, reverse=True):
-    if total >= limit:
-        print("cut off:", word)
-        continue
-    kept[word] = chances[word]
-    total += chances[word]
-
-shares = {w: 100 * c / total for w, c in kept.items()}
-chart(shares, "New chances in percent")
-print("words left:", len(kept))`,
-        'Blue, gray and red add up to 0.95, so any limit up to that works. Try `0.9`.',
-        'limit = 1.0  ~> limit = 0.9  ',
-        'cut off: zebra',
-      ),
-      'Blue and gray reach 0.8. Red crosses the line at 0.9 and stays, and zebra never gets its turn.',
-      'Nucleus sampling keeps as many words as it takes to reach the limit. A sure model keeps few, an unsure one keeps many.',
-    ),
-  ],
   327: [
     between(
       'The best first step isn’t always the best trip',
@@ -1066,34 +914,7 @@ print("the whole chat:", round(total / 1024 ** 3, 1), "GB")`,
       ),
     ),
   ],
-  366: [
-    first(
-      'Use fewer bits until a weight gets rounded all the way to 0.',
-      'Store a rough mark instead of the exact number. Eight bits give you a fine ruler with 255 marks. With fewer bits, the marks move apart and small weights lose their detail.',
-      python(
-        `
-weights = [0.82, -0.41, 0.05, -0.97]
-bits = 8  # try 4 and 2
 
-marks = 2 ** (bits - 1) - 1        # on each side of 0
-step = max(abs(w) for w in weights) / marks
-
-stored = [round(w / step) for w in weights]
-back = [round(s * step, 3) for s in stored]
-
-print("marks on each side:", marks)
-print("stored:", stored)
-print("back:  ", back)
-if 0 in stored:
-    print("One weight is gone.")`,
-        'With `4` bits there are only 7 marks on each side.',
-        'bits = 8  ~> bits = 4  ',
-        'One weight is gone.',
-      ),
-      'With 4 bits, one step is about 0.14. The weight 0.05 is closer to 0 than to the first mark.',
-      'Quantizing saves memory by rounding. The step size decides how small a weight can be before it disappears.',
-    ),
-  ],
   371: [
     between(
       'Fix the earlier shares when a new favorite appears',
@@ -1256,35 +1077,7 @@ print("first result:", max(points, key=points.get))`,
       ),
     ),
   ],
-  383: [
-    first(
-      'The model wants to refund 900 dollars. Make the program refuse that and ask a person.',
-      'A tool call is only text that the model wrote. Your code reads it, checks it and decides. If nobody checks, the model’s mistakes become real.',
-      js(
-        `
-// this is what the model wrote
-const reply = '{"tool": "refund", "order": 7, "amount": 900}'
 
-const limit = 1000 // try 100
-
-const call = JSON.parse(reply)
-const allowed = ['refund', 'look_up']
-
-if (!allowed.includes(call.tool)) {
-  console.log('unknown tool:', call.tool)
-} else if (call.amount > limit) {
-  console.log('Too much. A person has to approve this.')
-} else {
-  console.log('refunding', call.amount, 'dollars …')
-}`,
-        'Lower the `limit` to `100`.',
-        'limit = 1000 // try 100 ~> limit = 100',
-        'A person has to approve this.',
-      ),
-      'The model’s text didn’t change. Only your rule did, and it stands between the text and the money.',
-      'The model proposes and your code decides. Limits belong in the code, not in the prompt.',
-    ),
-  ],
   385: [
     between(
       'Did the test leak into the training text?',

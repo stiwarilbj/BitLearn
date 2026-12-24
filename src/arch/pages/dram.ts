@@ -67,15 +67,6 @@ Shorter wires need less energy and allow thousands of connections instead of a f
       ),
     ],
     [],
-    [
-      'There are two common kinds of memory. One is fast and takes up space, the other is compact and needs care. Which of them would you use for a few megabytes, and which for many gigabytes?',
-      'Each design has an area and an average waiting time. Which one stays below both limits?',
-    ],
-    [
-      'Fast and large at the same time isn’t available. So you take a bit of each.',
-      'A little of the fast kind catches most of the requests, and the large one holds the rest.',
-    ],
-    'A whole circle of them.|It has to be quick there.|That’s why it needs care.|It has to be large and cheap.|Otherwise it would forget everything.',
   ),
   lesson(
     [
@@ -126,14 +117,6 @@ Researchers have used that for a trick. They cooled the memory of a running lapt
       ),
     ],
     [],
-    [
-      'A DRAM cell is like a tiny leaky bucket. Before it runs dry, somebody has to top it up. So the charge falls, jumps back to full, and falls again.',
-      'The charge goes down with each tick. When’s the last moment at which there are still four units?',
-    ],
-    [
-      'It leaks all the time. That’s why someone has to come by regularly.',
-      'You have to be there before it’s too low. Afterward, nobody can tell what was in it.',
-    ],
   ),
   lesson(
     [
@@ -200,14 +183,6 @@ The attack is called *Rowhammer*, and it’s been possible to take over whole co
       ),
     ],
     [],
-    [
-      'The address is split into a row and a column. Which of them comes first when a bank has nothing open?',
-      'A row has four bytes. Which one is byte 11 in? Divide, and don’t forget that rows start at 0.',
-    ],
-    [
-      'First the whole row is opened, and only then is a piece of it chosen.',
-      'The row is the quotient, and the column is the remainder.',
-    ],
   ),
   lesson(
     [
@@ -255,15 +230,6 @@ A clever controller takes both for row 5 first. That’s faster for everyone. Bu
       ),
     ],
     [],
-    [
-      'DRAM opens a whole row at a time. As long as you stay in that row, reading is quick. So first ask: what’s open right now?',
-      'Row 5 is already open, and it stays that way until another one is needed. Which request needs neither closing nor opening?',
-    ],
-    [
-      'The same request can be quick or slow, depending on who was here before you.',
-      'If the right row is open, two of the three steps fall away.',
-    ],
-    'The page is already open.|First close one, then open the other.|Nothing has to be closed.',
   ),
   lesson(
     [
@@ -337,15 +303,6 @@ It’s called a bank conflict. With 32 banks, it doesn’t happen all the time, 
       ),
     ],
     [],
-    [
-      'Memory is divided into banks. While one bank opens a row, another can do the same. In which case does something have to be done twice, one after the other?',
-      'Both reads should be done by the fourth slot. That works only if the second one doesn’t have to wait for the first row to be closed.',
-    ],
-    [
-      'If the work is spread over two banks, the waiting overlaps.',
-      'Only the wire for the data is shared. Everything before it can happen at the same time.',
-    ],
-    'The row is already open for both.|Each opens its own at the same time.|The second has to wait for the first.',
   ),
   lesson(
     [
@@ -388,14 +345,6 @@ Graphics cards and AI chips do it with width. Their memory sits right next to th
       ),
     ],
     [],
-    [
-      'Eight bytes per beat, two beats per clock. How many beats are there in four clocks?',
-      'A line has 64 bytes, and each beat brings 8. How many does it take?',
-    ],
-    [
-      'Width times beats, that’s all it is.',
-      'A line comes in one go, without a new address for each piece.',
-    ],
   ),
   lesson(
     [
@@ -454,11 +403,6 @@ When it’s full, even the best core can’t ask for any more. That’s why one 
       ),
     ],
     [],
-    ['', '256 bytes have to be on their way at all times. One line has 64. How many is that?'],
-    [
-      'The longer the way, the more has to be on it at the same time.',
-      'Distance times delivery rate: that’s how much has to be in the pipe.',
-    ],
   ),
   lesson(
     [
@@ -517,14 +461,6 @@ There’s one more piece missing. The addresses that your program uses aren’t 
           'SRAM=Fast, large cells. For **caches**.|DRAM=Tiny buckets that **leak**.|Row buffer=The **open** page. Whatever’s on it is quick.|Banks=Several rows open **at the same time**.',
         ),
       ),
-    ],
-    [
-      'One row at a time, that’s the rule. So what has to happen before B can be opened?',
-      'It’s the same as with the encyclopedia: put it back, get the other one, find the line, read.',
-    ],
-    [
-      'Before something new can be opened, the old one has to be put away.',
-      'Every step needs the one before. That’s why this case is the slowest.',
     ],
   ),
 ]

@@ -71,9 +71,7 @@ try {
     await loc('.lm-lab h1').getByText(title, { exact: true }).waitFor()
     const see = async (text) => page.getByText(text, { exact: true }).waitFor()
     if (slug === 'mock-interview') {
-      await page.getByLabel('Interview topic').selectOption('1')
-      await click('Start interview')
-      await loc('.cs-response textarea').fill('Try making the update atomic')
+      await loc('.cs-pad').scrollIntoViewIfNeeded()
       const pad = await loc('.cs-pad').boundingBox()
       await page.mouse.move(pad.x + 20, pad.y + 20)
       await page.mouse.down()
@@ -82,27 +80,18 @@ try {
       assert.equal(await loc('.cs-pad path').count(), 1)
       await click('Undo')
       assert.equal(await loc('.cs-pad path').count(), 0)
-      const prompts = new Set()
-      for (let i = 0; i < 5; i++) {
-        const prompt = await loc('.cs-room h2').innerText()
-        prompts.add(prompt)
-        const q = course.lessons.find((l) => l.prompt === prompt)
-        assert.equal(q.unit, 1)
-        if (i) assert.equal(await loc('.cs-response textarea').inputValue(), '')
-        await click('Compare answer')
-        await see(q.followup)
-        await click('Show sample answer')
-        assert.ok((await loc('.cs-answer').innerText()).includes(q.sample))
-        await click(i === 2 ? 'Practice again' : 'I can explain it')
+      // The answer is on the page right away, for every question of the course.
+      for (const l of course.lessons) {
+        await loc('.cs-room h2').getByText(l.prompt, { exact: true }).waitFor()
+        const text = await loc('.cs-answer').innerText()
+        for (const part of [l.answer, l.why, l.followup, l.sample]) assert(text.includes(part), l.title)
+        await click('Next question')
       }
-      assert.equal(prompts.size, 5)
-      await see('Interview recap')
-      await click('Retry marked questions')
-      await page.getByText(/Question 1 of 1 ·/).waitFor()
-      assert.equal(
-        await page.evaluate(() => JSON.stringify(localStorage).includes('Try making the update atomic')),
-        false,
-      )
+      await loc('.cs-room h2').getByText(course.lessons[0].prompt, { exact: true }).waitFor()
+      await click('Previous question')
+      await loc('.cs-room h2').getByText(course.lessons.at(-1).prompt, { exact: true }).waitFor()
+      await page.getByLabel('Interview topic').selectOption('1')
+      await loc('.cs-room h2').getByText(course.lessons[8].prompt, { exact: true }).waitFor()
     } else if (slug === 'last-seat') {
       await see('2 confirmed · 0 available · Oversold')
       await click('Atomic check and claim')

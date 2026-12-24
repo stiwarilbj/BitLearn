@@ -17,8 +17,6 @@ export const files = [
   p(
     'A Name Is a Mapping',
     'On a Unix-like filesystem, where is the association between a filename and inode number normally stored?',
-    'Directory entry|CPU register|Free-space bitmap',
-    'Think of a directory as a lookup table.',
     'An inode records file metadata and information needed to locate content. Several directory entries can refer to one inode.',
     tune('Directory entry', 3, 2, (x) =>
       ribbon('Lookup', ['tmp', 'game', 'notes', 'log'], 'Inode ' + [15, 3, 42, 17][x], [x]),
@@ -29,8 +27,6 @@ export const files = [
   p(
     'Resolve an Absolute Path',
     'Where does resolution of /home/lee/report begin in a typical Unix process?',
-    'Its root directory|Its current directory|The last opened file',
-    'Check the leading slash.',
     'Each intermediate component selects another directory. Permissions and links can affect each lookup. Relative paths normally begin at the working directory.',
     order(
       'lee|report|Root|home',
@@ -43,8 +39,6 @@ export const files = [
   p(
     'Hard and Symbolic Links',
     'Two hard links refer to what common object?',
-    'The same inode|Two identical copies|A path string only',
-    'Removing one name leaves the other usable.',
     'A hard link adds a directory entry for an inode. A symbolic link is a separate object containing a path that may become dangling.',
     swap(
       'Hard link|Relative symlink|Independent copy',
@@ -67,8 +61,6 @@ export const files = [
   p(
     'Unlink While Open',
     'A process opens a file, then removes its last name. Can it still read from the open descriptor?',
-    'Yes|No|Only after reboot',
-    'Name lifetime and open references differ.',
     'Unlink removes a directory entry. In this model storage becomes reclaimable after the last name and last open reference disappear.',
     path(
       'Event',
@@ -82,8 +74,6 @@ export const files = [
   p(
     'Direct and Indirect Blocks',
     'Four direct pointers each address one 4 KiB block. What data size fits without indirection?',
-    '16 KiB|4 KiB|64 KiB',
-    'Count directly reachable blocks.',
     'Indirect pointers refer to a block of additional pointers. It provides more capacity at the cost of another lookup on a cold path.',
     tune('Data blocks', 10, 5, (x) =>
       bars(
@@ -98,8 +88,6 @@ export const files = [
   p(
     'Extents and Runs',
     'Which structure can describe 100 contiguous blocks with a start and length?',
-    'An extent|A scheduler queue|A mutex',
-    'Compress a sequence of consecutive block numbers.',
     'An extent maps a logical range to a physical run. Fragmentation can create more ranges and increase metadata work.',
     swap('Layout A|Layout B|Layout C', 1, (x) =>
       line('Physical', ['2 5 8 9 13', '2 3 4 9 10', '1 2 3 4 5'][x], 'Blocks shown in logical order'),
@@ -110,8 +98,6 @@ export const files = [
   p(
     'Read Through the Page Cache',
     'What can satisfy a second buffered read of the same unchanged block if it remains cached?',
-    'RAM|A mandatory disk seek|A new inode',
-    'Check the cached file page before storage.',
     'A page cache retains file data in memory across accesses. A cache hit avoids a device request while still requiring lookup and often copying.',
     tune('Reads issued', 7, 5, (x) =>
       line(
@@ -125,10 +111,8 @@ export const files = [
     'A repeats at three and B repeats at five. C’s first appearance is a miss even though other blocks are warm.',
   ),
   p(
-    'Challenge · Follow an Append',
+    'Put it together · Follow an Append',
     'Extending a file into a new block may change which state besides payload?',
-    'Allocation and inode metadata|Only the filename|Only the CPU clock',
-    'The new data must be reachable.',
     'A new data block must be allocated and associated with a file range. Updating file size makes the appended bytes visible to readers.',
     pick(
       'Block bitmap|Inode size|New data block|Parent name|Block mapping',
@@ -141,8 +125,6 @@ export const files = [
   p(
     'Visible or Durable?',
     'A buffered write returns successfully. Are the bytes guaranteed to survive sudden power loss?',
-    'No|Always|Only for small writes',
-    'Which layer has acknowledged the data?',
     'A write may finish in the page cache. Durability depends on later writeback and storage guarantees. Applications need a suitable synchronization operation when persistence matters.',
     path(
       'Write stage',
@@ -156,8 +138,6 @@ export const files = [
   p(
     'An Interrupted Allocation',
     'A bitmap says free but a live inode points to the same block. What is the danger?',
-    'Two files may claim it|The disk doubles capacity|The directory is always empty',
-    'What could the allocator choose next?',
     'A crash between related metadata writes can leave references and allocation records inconsistent. A later allocation might overwrite existing content.',
     swap('Neither persisted|Pointer only|Bitmap only|Both persisted', 1, (x) =>
       heat('Block 9', 'Referenced|Allocated', [[x % 2, Math.floor(x / 2)]], '1 means yes · 0 means no'),
@@ -168,8 +148,6 @@ export const files = [
   p(
     'Scan for Inconsistency',
     'A checker reconstructs block use from all live inodes. What should it compare the result with?',
-    'Allocation bitmap|Timer queue|Current shell variables',
-    'Compare two accounts of the same resource.',
     'Offline checking walks metadata to find mismatches such as leaks or duplicate owners. Detecting corruption cannot always recover the intended data.',
     pick('B0|B1|B2|B3', '12', tracks('In use|Bitmap', ['1 1 0 0', '1 0 1 0'], '1 denotes a used block')),
     'Select every block whose two records disagree.',
@@ -178,8 +156,6 @@ export const files = [
   p(
     'A Write-Ahead Journal',
     'Why persist a transaction’s journal payload before committing it?',
-    'Replay needs a complete record|To bypass all writes|To change the file name',
-    'Imagine failure immediately after commit.',
     'A redo journal first records replacement data. A durable commit tells recovery which complete transactions may be applied to home locations.',
     order(
       'Write home blocks|Persist log payload|Reclaim log space|Persist commit',
@@ -192,8 +168,6 @@ export const files = [
   p(
     'Replay or Discard?',
     'A crash leaves a complete log payload without its commit record. What does a redo-only recovery pass do here?',
-    'Ignore the transaction|Always replay it|Always discard every file',
-    'Look for the commit decision.',
     'Uncommitted redo records do not authorize changes. Our protocol delays all home writes until after commit and assumes atomic, validated log records.',
     path(
       'Durable writes',
@@ -207,8 +181,6 @@ export const files = [
   p(
     'Replay Twice',
     'Which redo operation is idempotent when replayed twice?',
-    'Set size to 12|Add 12 to size|Double size',
-    'Compare the second result with the first.',
     'Idempotence allows recovery to restart after another crash. Writing an absolute after-image is one simple way to get it.',
     compare(
       'Increment|Assign|Double',
@@ -227,8 +199,6 @@ export const files = [
   p(
     'Order a File Replacement',
     'A same-filesystem rename can atomically replace a visible name. Does that alone guarantee durability after power loss?',
-    'No|Yes on every device|Only for text files',
-    'Visibility and persistence are different guarantees.',
     'On Linux, a common durable replacement protocol syncs a completed temporary file, renames it in the same directory and syncs that directory, checking errors throughout.',
     order(
       'Sync directory|Write temp file|Rename over old|Sync temp file',
@@ -243,10 +213,8 @@ export const files = [
     'First persist the new content. Rename changes the visible binding. Directory synchronization then persists that namespace change.',
   ),
   p(
-    'Challenge · Survive a Torn Checkpoint',
+    'Put it together · Survive a Torn Checkpoint',
     'A committed two-block redo transaction reaches only the first home block before a crash. What restores consistency?',
-    'Replay the committed after-images|Ignore the journal|Erase the second block',
-    'The log is still intact.',
     'A checkpoint can be partial even though the transaction itself committed. The retained journal lets recovery finish all changes as a unit.',
     swap('Before commit|After one home write|After both home writes', 1, (x) =>
       tracks(

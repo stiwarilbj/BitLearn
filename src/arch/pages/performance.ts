@@ -67,15 +67,6 @@ And today? Around 5,000. If it had gone on as before, we’d be past a million b
       ),
     ],
     [],
-    [
-      'A faster clock leaves less time for each tick. One gigahertz means a billion ticks per second, so how long is one of them?',
-      'A quarter of a nanosecond per tick. How many of those fit into one whole nanosecond?',
-    ],
-    [
-      'Twice the rate, half the time. The two always go hand in hand.',
-      'One divided by the other: that’s how you get from ticks per nanosecond to nanoseconds per tick.',
-    ],
-    'One billion ticks share one second.|Twice as many, so half as long.|Four fit into a nanosecond.|Half a billion, so twice as long.',
   ),
   lesson(
     [
@@ -116,14 +107,6 @@ But a chip with very simple instructions needs more of them for the same job. It
       ),
     ],
     [],
-    [
-      'CPI is the average number of cycles for each instruction. Lower is better. First count the cycles, then turn them into time.',
-      '180 ns at 2 GHz: how many ticks is that? Then share them among the 120 instructions.',
-    ],
-    [
-      'The number of instructions, the ticks for each, and the length of a tick: that’s all there is to it.',
-      'If you know the time, you can work your way back to the CPI.',
-    ],
   ),
   lesson(
     [
@@ -168,14 +151,6 @@ That’s why a [[benchmark]] that fits somebody else’s program may tell you no
       ),
     ],
     [],
-    [
-      'Imagine ten instructions: five take 1 tick, and five take 5. What’s the total, and what’s the average?',
-      'Ten instructions should take 30 ticks. The cheap ones take 1, the slow ones 5. How many slow ones can there be?',
-    ],
-    [
-      'A few slow instructions can take up most of the time.',
-      'It’s the mix that counts, not only what each kind costs.',
-    ],
   ),
   lesson(
     [
@@ -227,14 +202,6 @@ It takes three days until the first byte arrives. That’s a terrible latency. B
       ),
     ],
     [],
-    [
-      'The unit takes in a new job every tick, although each one takes four. So when’s the entrance free again?',
-      'The first result takes four ticks. After that, one is finished in every tick. How many are there after nine?',
-    ],
-    [
-      'The second job doesn’t have to wait until the first is done, only until the entrance is free.',
-      'The long wait is paid only once, at the beginning.',
-    ],
   ),
   lesson(
     [
@@ -289,15 +256,6 @@ It sounds too simple, but that’s the only method that nobody can argue with. A
       ),
     ],
     [],
-    [
-      '',
-      'For each core, divide the cycles for one instruction by its clock rate. Then multiply by 120.',
-    ],
-    [
-      'A high clock rate is worth nothing if each instruction takes many ticks.',
-      'Only both numbers together tell you how long you’ll have to wait.',
-    ],
-    'Two billion instructions per second.|One and a half billion per second.|One billion, despite the 4 GHz.|Only half a billion per second.',
   ),
   lesson(
     [
@@ -360,14 +318,6 @@ A weather forecast doesn’t get done in a second. It still takes an hour, but i
       ),
     ],
     [],
-    [
-      '',
-      '25 of the 100 ms always stay. So how long may the other 75 take if everything should be done in 50?',
-    ],
-    [
-      'The part that can’t be sped up is a floor. You can get close to it, but never below it.',
-      'It’s enough to compare what’s left over with the time you have.',
-    ],
   ),
   lesson(
     [
@@ -410,14 +360,6 @@ Nearly the same power, 60% more work. If the work can be split, that is. You’v
           'One core=100% speed at 100% power.|Slower=80% speed. Power: 0.8 × 0.8 × 0.8 = 51%.|Two of them=160% speed at 102% power.',
         ),
       ),
-    ],
-    [
-      '',
-      'With the clock unchanged, only the voltage counts, squared. Which number, multiplied by itself, gives 0.64?',
-    ],
-    [
-      'Half the voltage means half times half, and that’s a quarter.',
-      'A little less voltage already saves a lot. That’s what the square does.',
     ],
   ),
   lesson(
@@ -470,14 +412,6 @@ And you know the goal: less time per instruction, without more heat. The best id
           'Clock rate=How often it **ticks**. It says little on its own.|CPI=How many **ticks** an instruction needs.|Latency=How long **one** thing takes.|Amdahl=The part you **can’t** speed up sets the limit.',
         ),
       ),
-    ],
-    [
-      'Energy is power times time. The task draws four watts for ten seconds, so how much does it use in total?',
-      'Two conditions have to be met: done in time, and within the energy budget. Check each core against both.',
-    ],
-    [
-      'A strong engine that’s done quickly can use less than a weak one that runs for ages.',
-      'Neither the fastest nor the most economical wins here. It’s the one that meets both conditions.',
     ],
   ),
 ]

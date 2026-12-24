@@ -18,8 +18,6 @@ export const feedback = [
   p(
     'Compare Two Answers',
     'Why ask a reviewer to choose between two answers to the same prompt?',
-    'It measures a relative preference|It proves the winner is true|It determines an absolute reward scale',
-    'Keep the request fixed.',
     'Pairwise data records a chosen response and a rejected alternative. Preferences can reflect usefulness, style or errors. The result depends on the prompt, rubric and population of reviewers.',
     pick(
       'Prompt|Chosen response|Reviewer’s screen width|Rejected response',
@@ -32,8 +30,6 @@ export const feedback = [
   p(
     'Predict a Preference',
     'A pairwise reward model estimates P(A wins) = sigmoid(rA − rB). What happens when the scores tie?',
-    '50%|0%|100%',
-    'Evaluate sigmoid at zero.',
     'The logistic comparison depends on the score difference. A common offset does not affect the probability, so absolute reward values are not inherently calibrated measures of quality.',
     tune(
       'Score of A',
@@ -51,8 +47,6 @@ export const feedback = [
   p(
     'When Length Wins',
     'A reward gives two points per sentence regardless of accuracy. What behavior does maximizing it encourage?',
-    'Adding sentences|Checking facts|Reducing latency',
-    'Look for a way to improve the score without improving the answer.',
     'Optimizing a proxy can amplify an unintended shortcut. If reviewers or automated judges reward length independently of utility, an answer can grow while factual quality stagnates.',
     tune('Redundant sentences', 6, 4, (x) =>
       bars(
@@ -69,8 +63,6 @@ export const feedback = [
   p(
     'Keep a Reference Policy',
     'Why penalize divergence from a reference model during reward optimization?',
-    'To discourage excessive distribution drift|To guarantee truthful output|To eliminate every new behavior',
-    'A familiar distribution anchors updates.',
     'A KL penalty trades reward against deviation from a reference distribution. For distributions P and Q, KL(P∥Q) averages log(P/Q) under P. It is directional and nonnegative.',
     tune(
       'New probability of A · tenths',
@@ -89,8 +81,6 @@ export const feedback = [
   p(
     'An RLHF Update',
     'What does a positive advantage indicate in a policy-gradient update?',
-    'Outcome above its baseline|Every token is factual|The model should forget the prompt',
-    'Compare observed reward to expected reward.',
     'Reinforcement learning from human feedback can train a reward model from comparisons, then optimize a policy using generated replies. An advantage estimates how much better an action was than expected. Practical updates can include clipping and penalties.',
     tune(
       'Observed return',
@@ -105,8 +95,6 @@ export const feedback = [
   p(
     'Direct Preference Optimization',
     'What data does standard DPO compare directly?',
-    'Chosen and rejected replies with reference log probabilities|Only a single unlabelled answer|Human-written model weights',
-    'Track how each answer changes relative to a reference.',
     'Direct Preference Optimization uses differences in policy-to-reference log ratios. It can train on preference pairs without fitting a separate explicit reward model. The margin here uses β = 1.',
     tune('Chosen log-ratio plus 2', 6, 3, (x) => {
       const m = x - 2 - -1
@@ -124,8 +112,6 @@ export const feedback = [
   p(
     'Distill a Distribution',
     'Why might a student benefit from a teacher distribution instead of only its most likely token?',
-    'It exposes plausible alternatives|It removes the need for inputs|It makes the student identical',
-    'Two distributions can have the same winner.',
     'Distillation can fit soft targets or train on generated demonstrations. Soft targets transfer relative preferences among alternatives. Students can inherit teacher errors, so independent evaluation remains important.',
     swap('Student A|Student B|Student C', 1, (i) => {
       const v = [
@@ -139,10 +125,8 @@ export const feedback = [
     'All three select red greedily. Only B matches both lower-probability alternatives and achieves zero KL divergence to this teacher.',
   ),
   p(
-    'Challenge · Audit the Judge',
+    'Put it together · Audit the Judge',
     'A model judge favors the first response in a comparison. Which control most directly tests this bias?',
-    'Swap answer order and repeat|Increase answer length|Add more first-place answers',
-    'Keep the content unchanged.',
     'Position bias can inflate preference results. Randomize positions and measure consistency under swapping. Compare automated judgments with independent human reviews on a held-out sample.',
     pick(
       'Pair 1|Pair 2|Pair 3|Pair 4',
@@ -169,8 +153,6 @@ export const serving = [
   p(
     'Prefill and Decode',
     'Why can a decoder process all prompt positions in a prefill but usually generates new tokens sequentially?',
-    'Prompt tokens are already known|A prompt has no causal mask|Generated tokens have no embeddings',
-    'Which inputs depend on earlier samples?',
     'During prefill, the whole prompt is available for parallel matrix operations. Each standard decoding step then consumes the latest chosen token. The final prefill logits already supply the first sample.',
     tune(
       'New tokens requested',
@@ -192,8 +174,6 @@ export const serving = [
   p(
     'Reuse Keys and Values',
     'With a fixed causal prefix, which tensors from earlier positions can be reused by a new query in each attention layer?',
-    'Keys and values|Only the final chosen words|Future attention probabilities',
-    'Older positions cannot see the newly appended token.',
     'A KV cache stores earlier keys and values. A new query scores those keys and reads the values. Old attention probabilities cannot substitute for a new query-dependent score row.',
     swap('Recompute|Use cache', 1, (x) =>
       bars(
@@ -210,8 +190,6 @@ export const serving = [
   p(
     'Size a KV Cache',
     'Why does the cache formula include a factor of two before layers × positions × KV heads × head width × bytes?',
-    'Keys and values are both stored|Everything runs twice|Every token uses two positions',
-    'Count the arrays retained per head.',
     'For dense unpadded storage, multiply the number of K and V elements by bytes per element and active sequences. Leave additional room for weights, work buffers and allocation overhead.',
     tune(
       'Thousands of positions · 1,024 each',
@@ -229,8 +207,6 @@ export const serving = [
   p(
     'Share Heads with GQA',
     'Eight query heads share two key-value heads equally. How many query heads use each KV head?',
-    '4|2|8',
-    'Partition the queries into two groups.',
     'Grouped-query attention shares a key-value head across multiple query heads. Multi-query attention is the special case with one KV head. The number of query outputs need not shrink with cache size.',
     swap('8 KV|4 KV|2 KV|1 KV', 2, (x) => {
       const h = [8, 4, 2, 1][x]
@@ -246,8 +222,6 @@ export const serving = [
   p(
     'Batch Uneven Requests',
     'Why can a static batch waste work after shorter generations finish?',
-    'Their slots stay idle|All prompts have equal length|The longest reply gets shorter automatically',
-    'Compare active rows at each step.',
     'Continuous batching can admit new requests as slots become available. It can raise utilization, although scheduling, memory capacity and per-request latency impose constraints.',
     swap('Static|Continuous', 1, (x) =>
       heat(
@@ -267,8 +241,6 @@ export const serving = [
   p(
     'Quantize a Weight',
     'With symmetric quantization step 0.5, what does rounding 1.2 to the nearest representable multiple produce?',
-    '1.0|1.5|1.2',
-    'Divide, round and multiply back.',
     'Quantization stores discrete codes plus scale information. A coarser step generally increases rounding error but gives a wider representable range at fixed bit width. Values outside the range can saturate.',
     swap('Step 1|Step 0.5|Step 0.25', 2, (i) => {
       const s = [1, 0.5, 0.25][i],
@@ -287,20 +259,21 @@ export const serving = [
   p(
     'Weight Memory in Bytes',
     'Ignoring metadata, how much space do 8 billion weights at 16 bits each require?',
-    '16 decimal GB|8 decimal GB|128 decimal GB',
-    'Eight bits make one byte.',
     'Multiply parameter count by bits per weight and divide by eight. Low-bit storage can reduce memory traffic. Speed depends on hardware support and dequantization overhead.',
     swap('16 bits|8 bits|4 bits|2 bits', 2, (i) =>
-      budget('Weights|Other memory', [16 / 2 ** i, 3], 8, 'Total · ' + (16 / 2 ** i + 3) + ' decimal GB'),
+      budget(
+        'Weights|Other memory',
+        [16 / 2 ** i, 3],
+        8,
+        'Total · ' + (16 / 2 ** i + 3) + ' decimal GB',
+      ),
     ),
     'Choose the highest listed precision that fits 8 GB with 3 GB reserved for everything else.',
     'Four-bit weights occupy 4 GB before overhead. Eight-bit weights alone fill 8 GB and leave no room for the reserved 3 GB.',
   ),
   p(
-    'Challenge · Admit or Queue',
+    'Put it together · Admit or Queue',
     'If cache bytes per token stay fixed, what happens when both sequence count and context length double?',
-    'Cache memory quadruples|Memory doubles|Memory stays fixed',
-    'Count the total active positions.',
     'Cache memory grows with total live tokens. A scheduler must account for both existing prompts and potential generation growth. A system can queue excess work to avoid exhausting capacity.',
     tune(
       'Concurrent requests',

@@ -144,22 +144,18 @@ export function ModelView({
   code,
   value,
   onChange,
-  locked = false,
 }: {
   code: string
-  locked?: boolean
   value?: number
   onChange: (n: number) => void
 }) {
   const { mode, a, b, label, loss, inspect, seed, start, end, step, votes, cases, isError } =
     scenario(code)
   const v = value ?? seed
-  const move = locked
-    ? undefined
-    : (n: number) => {
-        const next = Math.max(start, Math.min(end, n))
-        if (v !== next) onChange(next)
-      }
+  const move = (n: number) => {
+    const next = Math.max(start, Math.min(end, n))
+    if (v !== next) onChange(next)
+  }
   const vals = Array.from({ length: end - start + 1 }, (_, i) => i + start)
   const max = Math.max(...vals.map(loss), mode === 'capacity' ? 24 : 0, 1)
   const path = (fn: (n: number) => number) =>
@@ -266,7 +262,6 @@ export function ModelView({
         {label}
         <input
           type="range"
-          disabled={locked}
           aria-valuetext={String(mode === 'rate' ? v / 10 : v)}
           aria-label={label}
           min={start}

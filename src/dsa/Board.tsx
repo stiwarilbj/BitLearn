@@ -1,5 +1,5 @@
 import { lazy, Suspense, useId, useState } from 'react'
-import { ArrowRight, ChevronDown, CodeXml, RotateCcw, Undo2 } from 'lucide-react'
+import { ArrowRight, ChevronDown, CodeXml } from 'lucide-react'
 import type { Board, Interview } from './model'
 import './board.css'
 const Python = lazy(() => import('../Python').then((m) => ({ default: m.Python })))
@@ -43,10 +43,8 @@ type Props = {
   board: Board
   marked?: number[]
   order?: boolean
-  pick?: (i: number) => void
-  locked?: boolean
 }
-export function BoardView({ board, marked = [], order, pick, locked }: Props) {
+export function BoardView({ board, marked = [], order }: Props) {
   const { kind, cells, caption } = board
   const id = useId()
   const diagram = kind === 'tree' || kind === 'graph'
@@ -61,7 +59,9 @@ export function BoardView({ board, marked = [], order, pick, locked }: Props) {
       {caption && <figcaption>{caption}</figcaption>}
       <div
         className="dsa-items"
-        style={kind === 'grid' ? { gridTemplateColumns: 'repeat(' + board.columns + ',1fr)' } : undefined}
+        style={
+          kind === 'grid' ? { gridTemplateColumns: 'repeat(' + board.columns + ',1fr)' } : undefined
+        }
       >
         {diagram && (
           <svg viewBox="0 0 480 260" aria-hidden="true">
@@ -108,8 +108,8 @@ export function BoardView({ board, marked = [], order, pick, locked }: Props) {
             ? { left: points[i][0] / 4.8 + '%', top: points[i][1] / 2.6 + '%' }
             : undefined
           const [lo, hi] = kind === 'intervals' ? v.split('-').map(Number) : [0, 0]
-          const content = (
-            <>
+          return (
+            <div key={i} className={'dsa-cell ' + (on ? 'lit' : '')} style={pos}>
               {kind === 'bars' && <i style={{ height: Math.max(5, (+v / top) * 100) + '%' }} />}
               {kind === 'intervals' && (
                 <i style={{ left: (lo / end) * 100 + '%', width: ((hi - lo) / end) * 100 + '%' }} />
@@ -118,25 +118,6 @@ export function BoardView({ board, marked = [], order, pick, locked }: Props) {
               {(kind === 'row' || kind === 'bars') && <small>{i}</small>}
               {kind === 'links' && i < cells.length - 1 && <ArrowRight aria-hidden />}
               {on && order && <em>{index + 1}</em>}
-            </>
-          )
-          const classes = 'dsa-cell ' + (on ? 'lit' : '')
-          return pick ? (
-            <button
-              key={i}
-              type="button"
-              className={classes}
-              style={pos}
-              disabled={locked}
-              aria-label={v + ', index ' + i}
-              aria-pressed={on}
-              onClick={() => pick(i)}
-            >
-              {content}
-            </button>
-          ) : (
-            <div key={i} className={classes} style={pos}>
-              {content}
             </div>
           )
         })}
@@ -149,75 +130,25 @@ export function InterviewTask({
   action: a,
   value,
   choose,
-  locked,
 }: {
-  action: Interview['action']
+  action: NonNullable<Interview['action']>
   value: string
   choose: (s: string) => void
-  locked: boolean
 }) {
-  const { mode, board } = a
-  if (mode === 'dial')
-    return (
-      <div className="dsa-task">
-        <BoardView board={board} />
-        <div className="dsa-dial">
-          <output>{value || 0}</output>
-          <input
-            aria-label="Adjust value"
-            type="range"
-            min={0}
-            max={a.max}
-            value={value || '0'}
-            disabled={locked}
-            onChange={(e) => choose(e.target.value)}
-          />
-          <b>{a.preview?.(+value)}</b>
-        </div>
-      </div>
-    )
-  const ordered = mode === 'path',
-    windowed = mode === 'span'
-  const selected = Array.from(value, Number)
-  const marked =
-    windowed && value.length === 2
-      ? board.cells.map((_, i) => i).filter((i) => i >= selected[0] && i <= selected[1])
-      : selected
-  function toggle(i: number) {
-    const c = String(i)
-    if (windowed) choose(value.length === 1 && i >= selected[0] ? value + c : c)
-    else if (ordered) choose(value.includes(c) ? value.slice(0, value.indexOf(c)) : value + c)
-    else choose(value.includes(c) ? value.replace(c, '') : [...value, c].sort().join(''))
-  }
-  const labels = marked.map((i) => board.cells[i])
-  const metric = labels.length > 0 && a.observe?.(marked, labels.map(Number))
-  const prompt = ordered
-    ? 'Pick in order'
-    : windowed
-      ? 'Pick the first and last cells'
-      : 'Select on the diagram'
   return (
     <div className="dsa-task">
-      <BoardView board={board} marked={marked} order={ordered} pick={toggle} locked={locked} />
-      <div className="dsa-selection">
-        <output aria-live="polite">
-          {!value
-            ? prompt
-            : windowed && value.length === 1
-              ? 'Start at ' + selected[0] + ' · pick the last cell'
-              : (ordered ? labels.join(' → ') : marked.length + ' selected') +
-                (metric ? ' · ' + metric : '')}
-        </output>
-        {(ordered || windowed) && (
-          <button disabled={locked || !value} onClick={() => choose(value.slice(0, -1))}>
-            <Undo2 />
-            Undo
-          </button>
-        )}
-        <button disabled={locked || !value} onClick={() => choose('')}>
-          <RotateCcw />
-          Clear
-        </button>
+      <BoardView board={a.board} />
+      <div className="dsa-dial">
+        <output>{value || 0}</output>
+        <input
+          aria-label="Adjust value"
+          type="range"
+          min={0}
+          max={a.max}
+          value={value || '0'}
+          onChange={(e) => choose(e.target.value)}
+        />
+        <b>{a.preview(+value)}</b>
       </div>
     </div>
   )

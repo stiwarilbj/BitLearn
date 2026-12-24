@@ -97,28 +97,7 @@
   border-top: 1px solid var(--line);
   font-weight: 600;
 }
-.cs-follow {
-  margin: 16px 0 0;
-  padding: 16px;
-  background: var(--bg);
-  border-radius: 14px;
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.4;
-  text-align: left;
-}
-.cs-follow strong {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 6px;
-}
-.cs-follow summary {
-  cursor: pointer;
-  color: var(--accent);
-  font-weight: 740;
-  margin: 10px 0 5px;
-}
+
 .cs-room h2 {
   max-width: 28em;
   margin: 12px auto 22px;
@@ -139,18 +118,16 @@
   font-size: 16px;
   font-weight: 715;
 }
-.cs-response {
-  margin-bottom: 22px;
-}
-.cs-response label,
+
 .cs-sketch {
+  margin-top: 14px;
   display: grid;
   grid-template-rows: 32px 180px;
   gap: 6px;
   font-size: 17px;
   line-height: 32px;
 }
-.cs-response textarea,
+
 .cs-pad {
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -160,16 +137,10 @@
   height: 100%;
   display: block;
 }
-.cs-response textarea {
-  padding: 14px;
-  resize: none;
-  font-weight: 500;
-  line-height: 1.4;
-}
+
 .cs-sketch > div,
 .cs-sketch b,
-.cs-sketch button,
-.cs-review {
+.cs-sketch button {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -190,7 +161,7 @@
   background-size: 16px 16px;
   cursor: crosshair;
 }
-.cs-review,
+
 .cs-answer {
   background: var(--bg);
   padding: 16px;
@@ -199,22 +170,13 @@
   text-align: left;
   line-height: 1.4;
 }
-.cs-answer strong,
-.cs-review b {
+.cs-answer strong {
   color: var(--accent);
 }
 .cs-answer p {
   margin: 6px 0 16px;
 }
-.cs-review {
-  margin: 6px auto;
-  justify-content: space-between;
-  text-decoration: none;
-  font-size: 17px;
-}
-.cs-review:hover {
-  text-decoration: underline;
-}
+
 .lm-lab .cs-room .lm-hint {
   font-size: 15px;
   margin: 22px auto 0;
@@ -298,9 +260,7 @@
   .cs-orders {
     grid-template-columns: repeat(3, 1fr);
   }
-  .cs-response label {
-    grid-template-rows: 32px 130px;
-  }
+
   .cs-waterfall > div {
     font-size: 14px;
   }
@@ -318,9 +278,7 @@
 .dark .cs-labs .lm-stage > .cs-warning {
   color: #ff9989;
 }
-.cs-labs .lm-lab-actions button:focus-visible,
-.cs-review:focus-visible,
-.cs-follow summary:focus-visible {
+.cs-labs .lm-lab-actions button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }

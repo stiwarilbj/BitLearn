@@ -16,8 +16,7 @@ export const process = [
   question(
     'One address, two workers',
     'Two processes both use address 120. Why can a write in A leave B unchanged?',
-    'Each process can map 120 to a different physical location|Each context switch resets private data to zero|Equal virtual addresses always share bytes',
-    'Who owns the address map?',
+    'Each process can map 120 to a different physical location',
     'Virtual addresses are names inside a process. The OS can map the same name to different physical frames. Shared mappings are an explicit exception.',
     swap('Private pages|Shared mapping|Threads', 1, (x) =>
       scene(
@@ -37,8 +36,7 @@ export const process = [
   question(
     'Where a local lives',
     'A function returns a list. Why can the caller still read it after the call frame is gone?',
-    'The returned reference keeps the list reachable|Returning copies the entire call stack|A list becomes global when returned',
-    'Separate a variable from its target.',
+    'The returned reference keeps the list reachable',
     'A frame can hold a reference to a heap object. Popping that frame discards the local binding while another live reference retains the object.',
     path(
       'Phase',
@@ -54,8 +52,7 @@ export const process = [
   question(
     'Copy on write',
     'Why can a fork of a large process start with little extra physical memory?',
-    'Private data pages can be shared until written|The child runs in the parent’s address space until exit|Fork copies only the stack and discards the heap',
-    'Think in pages, not variables.',
+    'Private data pages can be shared until written',
     'A copy-on-write fork initially protects shared data pages. The first private write to a shared page can trigger a fault and a copy.',
     tune('Distinct pages changed', 8, 3, (x) =>
       bars(
@@ -74,8 +71,7 @@ export const process = [
   question(
     'A fault without a crash',
     'A valid newly allocated page faults on its first read. What might the kernel do?',
-    'Install a zero-filled mapping and retry|Treat every missing translation as an invalid pointer|Read page data from swap even on first use',
-    'Valid and resident are different properties.',
+    'Install a zero-filled mapping and retry',
     'Demand paging defers work until access. A fault can request a mapping, report a permission violation or bring data back into memory.',
     order(
       'Retry load|Check valid region|Install mapping|Trap to kernel',
@@ -94,8 +90,7 @@ export const process = [
   question(
     'Why memory keeps growing',
     'A managed service retains every former session in a global map. Why does collection fail to help?',
-    'The map still reaches those objects|The collector follows only thread stacks|Idle sessions count as unreachable automatically',
-    'Trace the links from live roots.',
+    'The map still reaches those objects',
     'A collector answers which objects remain reachable. It cannot infer when a business rule makes a reachable session obsolete.',
     pick(
       'Expire inactive entries|Collect twice as often|Bound map size|Add a second global alias',
@@ -110,8 +105,7 @@ export const process = [
   question(
     'The busy disk',
     'A thread waits for a blocking read. How can a single core still make progress?',
-    'Schedule another runnable thread|Switch only when the disk responds|Let the blocked thread execute its next instruction',
-    'Waiting consumes elapsed time.',
+    'Schedule another runnable thread',
     'Blocking removes this thread from the runnable set until the event completes. A different thread can use the otherwise idle core.',
     tune('Time slot', 5, 4, (x) =>
       tracks(
@@ -129,8 +123,7 @@ export const process = [
   question(
     'Crossing into the kernel',
     'Which operation in an ordinary process generally requires the kernel?',
-    'Opening a file by path|Adding two register values|Comparing two local integers',
-    'Consider who checks filesystem permissions.',
+    'Opening a file by path',
     'System calls let a process request privileged work through a controlled entry point. The calling thread may return directly without switching to a different thread.',
     compare(
       'One byte|8 bytes|32 bytes',
@@ -149,10 +142,9 @@ export const process = [
     'If the producer waits for a full batch, the first item sits longer. I would flush on either a size limit or a time limit.',
   ),
   question(
-    'Challenge · Choose a worker boundary',
+    'Put it together · Choose a worker boundary',
     'An unstable plugin must restart without losing the editor’s unsaved text. Which boundary best fits?',
-    'A supervised child process|A second thread with a dedicated stack|A separately loaded library inside the editor',
-    'Which component survives a plugin crash?',
+    'A supervised child process',
     'Keep authoritative state in the editor. Isolating the plugin makes replacing a failed worker easier and forces updates through a checkable interface.',
     order(
       'Apply valid edits|Start plugin|Check version|Receive proposed edits|Send document snapshot',
@@ -171,8 +163,7 @@ export const process = [
   question(
     'The lost increment',
     'Two threads each finish adding one to 5. How could the final value be 6?',
-    'Both read 5 before either store|Each thread used an atomic fetch-and-add|One thread read only after the other finished',
-    'Split one increment into a read and a write.',
+    'Both read 5 before either store',
     'Each thread can derive the same new value from an old snapshot. Making each read and store individually atomic still leaves a gap between them.',
     swap('Overlap|Serialize', 1, (x) =>
       tracks(
@@ -189,8 +180,7 @@ export const process = [
   question(
     'How wide is the lock?',
     'A balance check and debit must agree. Which work needs one critical section?',
-    'Check funds and update the balance together|Only read the current balance|Only write the final number',
-    'Another payment could arrive between actions.',
+    'Check funds and update the balance together',
     'Protect the invariant that a debit cannot take funds below zero. All writers must use the same coordination rule.',
     pick(
       'Read current funds|Fetch an avatar|Subtract if sufficient|Format receipt from saved result',
@@ -205,8 +195,7 @@ export const process = [
   question(
     'A cycle of waiting',
     'A owns X and needs Y. B owns Y and needs X. Neither can release early. What happened?',
-    'Deadlock|Starvation from uneven scheduling|Livelock caused by continuous retries',
-    'Follow the wait arrows back to the start.',
+    'Deadlock',
     'Each worker holds something the other needs. Without intervention, neither can reach its release point.',
     swap('Opposite order|X before Y|Longer wait', 1, (x) =>
       grid(
@@ -224,8 +213,7 @@ export const process = [
   question(
     'Limit the pool',
     'Ten requests share three database connections. What controls admission without exclusive access to the entire pool?',
-    'A counting semaphore with three permits|One global exclusive lock held through every query|An unbounded task list',
-    'Each connection serves one query at a time.',
+    'A counting semaphore with three permits',
     'A semaphore represents how many entrants can proceed. The pool still needs to assign a distinct connection to each admitted caller.',
     tune('Concurrent requests', 10, 7, (x) =>
       bars(
@@ -244,8 +232,7 @@ export const process = [
   question(
     'Wake up and recheck',
     'A consumer wakes after a signal but finds an empty queue. What should it do?',
-    'Recheck the predicate under the lock and wait again|Treat the wakeup as an exclusive claim|Wait again without checking the predicate',
-    'Another consumer can run first.',
+    'Recheck the predicate under the lock and wait again',
     'Condition variables notify waiters about possible changes. The actual queue state decides whether a consumer can proceed.',
     order(
       'Reacquire lock|Check empty under lock|Recheck queue|Release and sleep atomically|Receive signal',
@@ -264,8 +251,7 @@ export const process = [
   question(
     'Blocking the event loop',
     'An async handler spends 80 ms parsing without yielding. Why does an unrelated timer fire late?',
-    'The loop cannot dispatch callbacks during that work|An async function always runs on another thread|Expired timers can preempt running callbacks',
-    'One loop executes one callback at a time.',
+    'The loop cannot dispatch callbacks during that work',
     'Awaiting unfinished I/O can return control. Long synchronous computation still occupies the thread that dispatches timers.',
     compare(
       'One chunk|Four chunks|Eight chunks',
@@ -286,8 +272,7 @@ export const process = [
   question(
     'Make the result visible',
     'One thread initializes a result and publishes a ready flag. What must the reader know?',
-    'Observing ready also makes prior initialization visible|The writer ran several milliseconds earlier|Both threads use the same type for the flag',
-    'Consider what orders the writer and reader.',
+    'Observing ready also makes prior initialization visible',
     'A release store and an acquire load that observes it can establish a happens-before edge. The payload must also stay stable for the reader.',
     order(
       'Read result|Publish ready with release|Fill result|Acquire sees ready',
@@ -306,10 +291,9 @@ export const process = [
     'The first publication orders earlier writes only. I would synchronize subsequent mutations too or publish new immutable snapshots.',
   ),
   question(
-    'Challenge · Reserve the last seat',
+    'Put it together · Reserve the last seat',
     'Two agents see one remaining seat and both confirm. What rule belongs at the shared store?',
-    'Decrement only if stock is positive, in one atomic operation|Read again before a separate write|Cache a copy at each agent',
-    'Checking twice can still leave a gap.',
+    'Decrement only if stock is positive, in one atomic operation',
     'An atomic condition and update decide a winner at the authority. The response depends on whether a row actually changed.',
     swap('Both read first|Guarded debit|Both wait 1 s', 1, (x) =>
       grid(

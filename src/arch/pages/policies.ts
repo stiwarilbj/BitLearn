@@ -73,15 +73,6 @@ So most chips cheat a little. They remember only roughly which half was used las
       ),
     ],
     [],
-    [
-      '',
-      'The index starts at 0. A set has two places. Who’s the first to be thrown out because both are taken?',
-    ],
-    [
-      'Whoever hasn’t been needed for the longest time is probably the least missed.',
-      'As long as there’s an empty place, nobody has to go.',
-    ],
-    'It was used last of all.|It was used just a moment ago.|Nobody has asked for it since the start.|It was used after C.',
   ),
   lesson(
     [
@@ -137,15 +128,6 @@ A list with 4,000 numbers fits in L1. With 100,000, it goes to L2, and with a fe
       ),
     ],
     [],
-    [
-      'Cache misses have different causes, and each has a different cure. For each one, ask: would a larger cache have helped? Would more places per set?',
-      'In the end, it comes back to 0. That’s a hit only if everything read in between still fits next to it.',
-    ],
-    [
-      'First find the cause, then look for the cure. The three need different ones.',
-      'As long as everything in use fits, you come back to a hit. One more, and it’s gone.',
-    ],
-    'Nobody could have it yet.|There just isn’t enough space.|There’s space, but in the wrong place.',
   ),
   lesson(
     [
@@ -191,11 +173,6 @@ But what if another core reads the same address? Or a network card? They’d see
       ),
     ],
     [],
-    ['', 'Five stores to the same line. With which policy does only the final state go to memory?'],
-    [
-      'Whoever collects saves trips. Only the last state has to arrive.',
-      'Several changes to the same line become a single trip.',
-    ],
   ),
   lesson(
     [
@@ -244,14 +221,6 @@ It’s often *three*. The target is read as well before it’s overwritten. If y
       ),
     ],
     [],
-    [
-      'The address isn’t in the cache, and someone’s writing to it. What’s the policy called that brings the line in?',
-      'Right after the store, the same address is read. What has to have happened for that to be a hit?',
-    ],
-    [
-      'Fetch it first, then change it: it sounds odd, but it’s often worth it.',
-      'If the line is there after the store, the next read has nothing to wait for.',
-    ],
   ),
   lesson(
     [
@@ -299,14 +268,6 @@ That’s practical when several cores work on the same data. It’s annoying if 
       ),
     ],
     [],
-    [
-      'L2 is asked only when L1 has missed. How many times was it asked? And how many of those did it miss?',
-      'Ten questions reach L2. 30% of those are supposed to go on to memory. How many is that?',
-    ],
-    [
-      'A level is judged only by the questions that reach it.',
-      'It looks bad from up close, but only few get through in the end.',
-    ],
   ),
   lesson(
     [
@@ -358,15 +319,6 @@ If you translate a program from one to the other without swapping the loops, it�
       ),
     ],
     [],
-    [
-      'A matrix is stored row by row. How you walk through it decides how often the cache can help. Which ways stay on the same line for a while?',
-      'A line has four bytes. With which step size do you use the most of what you’ve already fetched?',
-    ],
-    [
-      'It’s the same work and the same sum, but a different number of trips.',
-      'The smaller the step, the more hits you get from each line.',
-    ],
-    'One neighbor after the other.|Backward works just as well.|Each step lands in a new line.|Only one of eight is used.',
   ),
   lesson(
     [
@@ -425,14 +377,6 @@ A simple matrix multiplication in three loops can be *a hundred times* slower th
       ),
     ],
     [],
-    [
-      'Three tiles have to be there at the same time. Each has n × n numbers, and each number has four bytes.',
-      'The budget is given, and each number takes four bytes. Try larger tiles until three of them no longer fit.',
-    ],
-    [
-      'It’s about what’s needed at the same time, not about the whole matrix.',
-      'As large as possible, but not one row more: that’s where a tile is at its best.',
-    ],
   ),
   lesson(
     [
@@ -491,14 +435,6 @@ But where does the data come from when it’s in none of the caches? We’ll now
           'Go in order=The next one’s **right there**.|Come back soon=It’s **still there**.|Keep it small=What’s in use should **fit**.|Avoid pointers=Nobody can see **where they lead**.',
         ),
       ),
-    ],
-    [
-      'If you know what will be needed next, you can fetch it before anybody asks. How many lines go by while one’s being fetched?',
-      'A line is used every 4 cycles, and it takes 18 to get one. How many whole lines do you need as a head start?',
-    ],
-    [
-      'Fetch it as early as the trip takes. Not later, and not much earlier either.',
-      'With whole lines, you round up. Better two cycles too early than two too late.',
     ],
   ),
 ]

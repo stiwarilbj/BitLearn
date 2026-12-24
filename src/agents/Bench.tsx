@@ -18,12 +18,10 @@ export function Bench({
   index,
   answer,
   change,
-  locked = false,
 }: {
   index: number
   answer: string
   change: (s: string) => void
-  locked?: boolean
 }) {
   const [pinned, pin] = useState(''),
     unit = unitOf(index)
@@ -42,7 +40,6 @@ export function Bench({
             {opts.map((o, n) => (
               <button
                 key={o}
-                disabled={locked}
                 aria-pressed={+inputs[i] === n}
                 onClick={() => change(inputs.slice(0, i) + n + inputs.slice(i + 1))}
               >
@@ -58,7 +55,6 @@ export function Bench({
           {pinned ? 'Unpin' : 'Pin to compare'}
         </button>
         <button
-          disabled={locked}
           onClick={() => {
             change('')
             pin('')

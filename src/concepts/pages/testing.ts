@@ -71,15 +71,6 @@ Then go through it in this order: the normal case, the limits, wrong input, and 
       ),
     ],
     [],
-    [
-      'A small test is quick and points right at the mistake. A big one shows that everything works together. How much do you *need* to have running to answer each question?',
-      'The mistake is usually right at the limit. Which three numbers are closest to it?',
-    ],
-    [
-      'Take the smallest test that can answer your question.',
-      'One below, one exactly on it, one above: that’s where it goes wrong.',
-    ],
-    'That’s one function, nothing more.|For that, you need the real database.|For that, you need everything.',
   ),
   lesson(
     [
@@ -125,14 +116,6 @@ It costs a few milliseconds for each test. In exchange, you’re testing your re
       ),
     ],
     [],
-    [
-      'The fake database accepts everything. The real one doesn’t. What’s never been tried out so far?',
-      'You start with an empty database. How do you get it to complain about a duplicate?',
-    ],
-    [
-      'A fake can only do what you taught it.',
-      'If you want to see whether a rule holds, you have to try to break it.',
-    ],
   ),
   lesson(
     [
@@ -185,15 +168,6 @@ After you’ve written your solution, say: *whatever goes in, the result has to 
       ),
     ],
     [],
-    [
-      'Instead of examples, you can test rules that must always hold. One rule is often not enough. Go through the answers and ask only one thing: is it in ascending order?',
-      'Now there are two rules. Which result is in ascending order *and* still has the same contents?',
-    ],
-    [
-      'A rule on its own lets surprisingly many wrong answers through.',
-      'Together, two simple rules leave only what’s right.',
-    ],
-    'It’s right, so it’s not what we’re looking for.|An empty list is always in order.|It’s going down, not up.|Three equal ones are in order.|In order, but something’s missing.|2 comes before 1. That’s not in order.',
   ),
   lesson(
     [
@@ -249,15 +223,6 @@ In the test, you say: *it’s now March 1*. And then: *it’s now March 31*. Tha
       ),
     ],
     [],
-    [
-      'A test that waits a fixed time is betting on the speed of the machine. For each way, ask: does it wait for the *event*, or only for a while?',
-      'It’s done at a different time in each run. Which way of waiting always works?',
-    ],
-    [
-      'Don’t wait for a time. Wait until it’s happened.',
-      'If you wait for the condition, you don’t need to know how long it takes.',
-    ],
-    'It comes exactly when it’s done.|It looks until it’s there.|On a slow day, it’s not enough.|That only hides it.',
   ),
   lesson(
     [
@@ -300,14 +265,6 @@ The last one is easily missed: the request isn’t slow. It just hasn’t had it
       ),
     ],
     [],
-    [
-      'Two seconds have gone by, and only 40 ms of them were computing. Where’s the rest, and which tool would show it to you?',
-      'Add up what you already know about this request. What’s missing to get to 2,000 ms?',
-    ],
-    [
-      'If the processor’s hardly been busy, the time’s gone somewhere else.',
-      'Whatever’s left over is what you’re looking for.',
-    ],
   ),
   lesson(
     [
@@ -365,11 +322,6 @@ print("wrongly called good:", round(100 * 0.5 ** times), "%")`,
       ),
     ],
     [],
-    [
-      'If you know a good version and a bad one, test the middle. Each test cuts the suspects in half. How often can you halve 64?',
-      'Take the one that leaves about the same number on both sides, whichever way the test goes.',
-    ],
-    ['Each test throws out half of the suspects.', 'In the middle, you’ve got the least to lose.'],
   ),
   lesson(
     [
@@ -427,14 +379,6 @@ Two hills usually mean two *different* things, such as *from the cache* and *not
       ),
     ],
     [],
-    [
-      'The average of two averages isn’t the overall average, unless both had the same amount of traffic. Work out first how much time all the requests took together.',
-      'The two slow ones add up to 200 ms. How many quick ones do you need for the average to be 28?',
-    ],
-    [
-      'First add everything up, and then divide by everyone.',
-      'The more quick ones there are, the further they pull the average down.',
-    ],
   ),
   lesson(
     [
@@ -496,14 +440,6 @@ You now have all the tools. In the last unit, you’ll put them together, in eig
           'Which test?=The **smallest** that can answer the question.|Mock?=For the outside world. **Not for your database.**|Flaky?=Wait for the **event**, not for a time.|Slow?=First look at **where the time goes**.',
         ),
       ),
-    ],
-    [
-      'The new version came, and then it got slow. Was it the new version, or just Monday? What would you have to compare to find out?',
-      'Put both versions side by side. Which part’s different, and does it explain the whole difference?',
-    ],
-    [
-      'If only one thing’s different, you know what it was.',
-      'The part that’s grown by exactly the difference is your culprit.',
     ],
   ),
 ]

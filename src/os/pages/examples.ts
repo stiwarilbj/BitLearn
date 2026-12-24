@@ -1,5 +1,5 @@
 import { c, js, python, shell } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { before, between, type Examples } from '../../run/lessons.ts'
 
 export const examples: Examples = {
   401: [
@@ -32,31 +32,7 @@ while waiting:
       ),
     ),
   ],
-  403: [
-    first(
-      'Make the program continue after its mistake, instead of being stopped by the division.',
-      'Dividing by zero is a trap. The program’s own instruction causes it, and it happens at exactly the same line on every run. An interrupt comes from outside and could hit any line.',
-      c(
-        `
-#include <stdio.h>
 
-int main() {
-  int cookies = 12;
-  int people = 0; // try 4
-
-  printf("before the division\\n");
-  int each = cookies / people;
-  printf("everyone gets %d\\n", each);
-  return 0;
-}`,
-        'Divide by `4` people instead of 0.',
-        'people = 0; // try 4 ~> people = 4;',
-        'everyone gets 3',
-      ),
-      'The error always hits the same line, because the instruction itself causes it. With 4 people, there’s nothing to trap.',
-      'A trap belongs to the instruction that’s running. An interrupt has nothing to do with it.',
-    ),
-  ],
   407: [
     between(
       'How many trips to the kernel?',
@@ -211,38 +187,7 @@ print("all done at:", clock)`,
       ),
     ),
   ],
-  421: [
-    first(
-      'Shorten the turns until every program has had its first turn after 3 minutes at the latest.',
-      'Three programs share a core. Each one gets a slice, and whoever isn’t done goes to the back of the line. The slice decides how soon the last one gets to say something.',
-      python(
-        `
-slice = 4  # try 1
 
-line = [("A", 5), ("B", 5), ("C", 5)]
-clock = 0
-first_turn = {}
-order = ""
-while line:
-    name, left = line.pop(0)
-    if name not in first_turn:
-        first_turn[name] = clock
-    work = min(slice, left)
-    clock += work
-    order += name * work
-    if left > work:
-        line.append((name, left - work))
-
-print(order)
-print("C first runs at minute", first_turn["C"])`,
-        'C has to wait for two slices, A’s and B’s. Set `slice` to `1`.',
-        'slice = 4  ~> slice = 1  ',
-        'C first runs at minute 2',
-      ),
-      'With a slice of 1, C waits for only two minutes. In exchange, the core switches programs far more often.',
-      'Short slices feel quick, because everyone gets a first turn soon. The price is more switching.',
-    ),
-  ],
   423: [
     between(
       'A lottery for the processor',
@@ -550,41 +495,7 @@ while True:
       ),
     ),
   ],
-  451: [
-    first(
-      'Both threads grab one lock and wait for the other forever. Give them the same order.',
-      'Two people move money between the accounts X and Y at the same time. Each needs both locks. They take turns, one step at a time, and each step locks one account.',
-      python(
-        `
-wants = {
-    "Ann": ["X", "Y"],
-    "Bo":  ["Y", "X"],  # try the same order as Ann
-}
-holder = {}  # lock → who holds it
-done = []
 
-for turn in range(8):
-    who = "Ann" if turn % 2 == 0 else "Bo"
-    if who in done:
-        continue
-    lock = [x for x in wants[who] if holder.get(x) != who][0]
-    if lock in holder:
-        print(who, "waits for", lock)
-        continue
-    holder[lock] = who
-    print(who, "locks", lock)
-    if list(holder.values()) == [who, who]:
-        done.append(who)
-        holder = {}  # done, so let go of both
-print("finished:", done)`,
-        'Let Bo take `X` first, too.',
-        '["Y", "X"],  # try the same order as Ann ~> ["X", "Y"],',
-        "finished: ['Ann', 'Bo']",
-      ),
-      'Now Bo waits at the first lock and holds nothing. So Ann can take both, finish and let Bo in.',
-      'If everyone takes locks in the same order, no circle of waiting can form.',
-    ),
-  ],
   453: [
     between(
       'Let the waiting threads age',
@@ -773,38 +684,7 @@ else:
       ),
     ),
   ],
-  468: [
-    first(
-      'Read the memory in a friendlier order, so that at least 9 of 10 lookups are hits.',
-      'The notebook has room for only four pages. Reading one number after another stays on a page for a long time. Jumping from page to page always needs a new entry.',
-      python(
-        `
-jump = 1000  # try 10
-page_size = 1000
-notebook = []  # the 4 latest pages
 
-hits = 0
-address = 0
-for i in range(200):
-    page = address // page_size
-    if page in notebook:
-        hits += 1
-        notebook.remove(page)
-    notebook.append(page)
-    notebook = notebook[-4:]
-    address = (address + jump) % 50000
-
-print("hits:", hits, "of 200")
-if hits >= 180:
-    print("The notebook does its job.")`,
-        'A jump of `10` stays on the same page for 100 steps.',
-        'jump = 1000  ~> jump = 10  ',
-        'The notebook does its job.',
-      ),
-      'With a jump of 10, one entry serves a hundred reads. With a jump of 1,000, every read is on a new page.',
-      'A small table is enough because programs stay in one place for a while. If they don’t, it’s useless.',
-    ),
-  ],
   472: [
     between(
       'Copy only what someone changes',
@@ -1171,38 +1051,7 @@ print("take the", "truck" if truck < internet else "internet")`,
       ),
     ),
   ],
-  506: [
-    first(
-      'Let the arm serve its requests in a smarter order, so that it travels less than 300 tracks.',
-      'The arm of a disk has to move to each requested track. In the order of arrival, it crosses the disk again and again. It could also always go to the nearest one.',
-      python(
-        `
-requests = [98, 183, 37, 122, 14, 124, 65, 67]
-arm = 53
-nearest_first = False  # try True
 
-path = [arm]
-travelled = 0
-while requests:
-    if nearest_first:
-        track = min(requests, key=lambda t: abs(t - arm))
-    else:
-        track = requests[0]
-    requests.remove(track)
-    travelled += abs(track - arm)
-    arm = track
-    path.append(arm)
-
-chart(path, "Position of the arm")
-print("travelled:", travelled, "tracks")`,
-        'Turn on `nearest_first`.',
-        'nearest_first = False  # try True ~> nearest_first = True',
-        'travelled: 236 tracks',
-      ),
-      'The arm now finishes one area before it crosses the disk. The distance drops from 640 to 236 tracks.',
-      'The order alone can save more than half of the trip. The catch is that a request at the far edge may wait for a long time.',
-    ),
-  ],
   512: [
     between(
       'Bring a dead disk back',
@@ -1402,27 +1251,7 @@ echo "after the crash: '$(cat settings.txt)'"`,
       ),
     ),
   ],
-  529: [
-    first(
-      'Change the permissions so that the group may read the file, but others can’t.',
-      'Nine letters say who may do what: three for the owner, three for the group and three for everyone else. As a number, r counts 4, w counts 2 and x counts 1.',
-      shell(
-        `
-chmod 600 diary.txt  # try 640
 
-# owner, group, others
-stat -c '%a = %A' diary.txt
-
-# The same with letters: chmod g+r diary.txt`,
-        'The middle digit is for the group. Reading counts 4.',
-        'chmod 600 diary.txt  # try 640 ~> chmod 640 diary.txt',
-        '640 = -rw-r-----',
-        `diary.txt=Dear diary`,
-      ),
-      'The middle digit went from 0 to 4, so the group’s part changed from --- to r--.',
-      'Three digits, one for each kind of person. Every digit is the sum of what they may do.',
-    ),
-  ],
   533: [
     between(
       'Use up the budget',

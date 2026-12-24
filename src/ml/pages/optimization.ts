@@ -77,11 +77,6 @@ There is such a way, and it’s the same thing you’d use on a hill at night. Y
         lines('Loss:9 7 5.4 4 2.8 1.9 1.3 1', 'Steps downhill', 'Height'),
       ),
     ],
-    ['', 'The curve is drawn for you now. Move along it until no direction takes you lower.'],
-    [
-      'Training means searching for the weight where the loss is lowest.',
-      'The bottom of the bowl can sit between the points you happened to try.',
-    ],
   ),
   lesson(
     [
@@ -128,12 +123,6 @@ It barely moves at first, because the ground is nearly level. Then it finds a wa
       ),
     ],
     [],
-    ['', 'Seven is too far right. Follow the slope down, and stop where the ground is level.'],
-    [
-      'The slope points uphill, so a lower loss is always in the opposite direction.',
-      'At the lowest point of a smooth curve, the slope is zero.',
-    ],
-    'The ground rises to the right, so go left.|Also rising to the right, only gently.|It falls to the right, so go right.|This is level ground.',
   ),
   lesson(
     [
@@ -192,14 +181,6 @@ Real landscapes change under your feet, and the slope only describes the spot wh
           lines('Loss:9 6.6 4.8 3.5 2.5 1.8 1.3 1', 'Step', 'Loss'),
         ),
       ),
-    ],
-    [
-      '',
-      'The step is the learning rate times the slope. You know how far you have to go and how steep it is, so work out the rate.',
-    ],
-    [
-      'New weight equals old weight minus learning rate times slope.',
-      'With the right learning rate, a single step can land exactly at the bottom of a simple bowl.',
     ],
   ),
   lesson(
@@ -265,15 +246,6 @@ So many people start high and lower the rate as they go. It’s a bit like parki
         lines('Learning rate:10 9.6 8.6 7 5 3 1.4 0.4', 'Steps', 'Rate'),
       ),
     ],
-    [
-      '',
-      'The slope is five times the distance this time. See what that means for a step that should cover the distance exactly.',
-    ],
-    [
-      'Too small a learning rate crawls, and too large a one jumps over the bottom and climbs.',
-      'The steeper the bowl, the smaller the learning rate has to be.',
-    ],
-    'Hardly any progress in three steps.|Quick at first, then settling down.|It lands on the same two spots forever.|Every step makes things worse.',
   ),
   lesson(
     [
@@ -336,14 +308,6 @@ Wide valleys are good news. They mean that the model still works if things are s
         ),
       ),
     ],
-    [
-      'Compare how many examples each method looks at before it moves. One of them is content with a single one.',
-      'Divide the number of rows by the size of a batch. That tells you how many steps fit into one pass.',
-    ],
-    [
-      'Stochastic gradient descent takes a step after looking at only one random example, or a few.',
-      'The number of updates in an epoch is the number of rows divided by the batch size.',
-    ],
   ),
   lesson(
     [
@@ -394,14 +358,6 @@ In a training run, this shows up as a loss that rises and falls in slow, wide wa
       ),
     ],
     [],
-    [
-      'The next velocity is half of the old one plus what the ground says now. Put in the numbers and watch the sign.',
-      'Half of the old velocity carries on. To turn around, the new push has to be stronger than that.',
-    ],
-    [
-      'With momentum, part of the last step carries over into the next one.',
-      'One opposing push reverses the direction only if it outweighs what is carried over.',
-    ],
   ),
   lesson(
     [
@@ -456,15 +412,6 @@ Make it a habit to plot both. It takes a minute, and it answers most of the ques
         branch('Validation loss?{falling~Keep going;flat~Change the rate;rising~Go back to the best}'),
       ),
     ],
-    [
-      '',
-      'One of these data sets has to stay closed until the very end. The other curves you may watch all day.',
-    ],
-    [
-      'The model worth keeping is the one with the lowest validation loss, not the last one.',
-      'You can watch training and validation as often as you like, as long as the test stays untouched.',
-    ],
-    'It’s still learning here.|It’s still improving fast.|Close, but not the best.|The lowest point of all.|Slightly worse than the last one.|Clearly on the way up.',
   ),
   lesson(
     [
@@ -517,14 +464,6 @@ Try to make it memorize ten examples first. A healthy setup reaches almost zero 
 The solution is neat. We don’t predict the name. We predict a *probability*, and that can slide up and down as smoothly as you like.`,
         ruler('0:Dog|50:No idea|100:Cat', '%'),
       ),
-    ],
-    [
-      'Watch the minus sign in the formula. The slope here is negative, and subtracting something negative moves you to the right.',
-      'This bowl is even steeper: ten times the distance. Think about what that does to the best rate.',
-    ],
-    [
-      'Minus a negative slope is a step to the right, and the rate sets its length.',
-      'The same learning rate can be perfect in one bowl and far too large in another.',
     ],
   ),
 ]

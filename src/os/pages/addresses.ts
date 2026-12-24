@@ -83,12 +83,6 @@ print("the other one sees", second["number"])`,
       ),
     ],
     [],
-    ['', 'Each process adds its own number to the address. Which one turns 100 into 600?'],
-    [
-      'An address means something only together with the process that uses it.',
-      'The program says 100. Where that is, the hardware decides, with a value for each process.',
-    ],
-    'Page 1 of A is in frame 7.|Page 1 of B is somewhere else.|There’s nothing behind this address.',
   ),
   lesson(
     [
@@ -156,12 +150,6 @@ And between the programs, gaps appear that are too small for anyone. We need som
       ),
     ],
     [],
-    ['', 'Ten bytes, and the first one has the number 0. What number does the tenth one have?'],
-    [
-      'An offset is fine if it’s smaller than the length. The length itself is already too much.',
-      'Counting from zero makes the last valid number one less than the length.',
-    ],
-    'The very first byte.|Somewhere in the middle.|The hundredth byte, and the last.|That would be the hundred and first.|An offset, not a real address. Far too large.',
   ),
   lesson(
     [
@@ -225,14 +213,6 @@ It’s a small effort with a large effect, and it has made many attacks much har
         ),
       ),
     ],
-    [
-      'Where does a program put something new whose size it only learns while running, and which should outlive the current function?',
-      'Go through the regions and ask: does the running program have to change something there?',
-    ],
-    [
-      'What’s created while the program is running lives on the heap.',
-      'Code and constants never change, so they can be protected against writing.',
-    ],
   ),
   lesson(
     [
@@ -276,14 +256,6 @@ That’s why the translator needs only one entry per page and not one per byte. 
       ),
     ],
     [],
-    [
-      'An address has two parts: which page, and where on that page. Divide by the page size and keep the remainder.',
-      'How many bytes come before page 2 if each page has eight? Then add the position within the page.',
-    ],
-    [
-      'Dividing gives you the page, and the remainder is the place on it.',
-      'Page times size, plus offset: that’s how you put an address back together.',
-    ],
   ),
   lesson(
     [
@@ -338,14 +310,6 @@ else:
       ),
     ],
     [],
-    [
-      'Two steps: find the start of frame 5, then go 3 bytes further. The number of the page isn’t needed for that anymore.',
-      'Work backward. In which frame of eight bytes is byte 51? Then look for the page that leads there.',
-    ],
-    [
-      'The table swaps the page for a frame, and the offset is added unchanged.',
-      'You can also read the table backward: from the real place to the page.',
-    ],
   ),
   lesson(
     [
@@ -390,15 +354,6 @@ It then does what it has to do, corrects the stamp and lets the program continue
       ),
     ],
     [],
-    [
-      '',
-      'For each action, look at the page’s permissions: is the letter for it missing? Text and heap have different ones.',
-    ],
-    [
-      'Every access is checked against the page’s permissions, not just the first one.',
-      'A page can be there and still say no.',
-    ],
-    'It’s allowed to be read.|Writing is one of its permissions.|There’s no permission to write.|Data isn’t supposed to run.',
   ),
   lesson(
     [
@@ -459,14 +414,6 @@ Look at the memory of all your processes and add it up. The sum is often larger 
           'The standard library=Nearly every program needs it. It’s in memory **once**.|Ten windows of one program=They share the **code**.|After a fork=Parent and child share **everything**, until somebody writes.',
         ),
       ),
-    ],
-    [
-      'The address is only a name. What matters is which frame it leads to. Could two names lead to the same one?',
-      'A’s second page leads to a certain frame. Which number does B’s first page need for both to see the same thing?',
-    ],
-    [
-      'If two page tables name the same frame, a change by one is visible to the other.',
-      'The page numbers may differ. Only the frame has to be the same.',
     ],
   ),
   lesson(
@@ -531,14 +478,5 @@ If one read takes three trips to memory in place of one, everything gets three t
         ),
       ),
     ],
-    [
-      '',
-      'Before anything is fetched, somebody has to check whether the address is allowed at all. And the entry comes only after the data.',
-    ],
-    [
-      'The program waits, but it never learns that something was missing.',
-      'First check, then fetch, then enter it in the table, then try again.',
-    ],
-    'The table says: not there.|The block has to come from the disk.|Now there’s a frame for this page.|This time, it works.',
   ),
 ]

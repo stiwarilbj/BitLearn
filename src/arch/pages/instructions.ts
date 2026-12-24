@@ -72,15 +72,6 @@ Both are right. Both fulfill the same contract. One of them costs 50 cents, and 
       ),
     ],
     [],
-    [
-      '',
-      'Which of these four would a program notice if it changed? It can’t see speed or power, only results.',
-    ],
-    [
-      'The contract fixes the results. How the chip gets there is its own business.',
-      'Software may rely on what’s in the contract, and on nothing else.',
-    ],
-    'Otherwise, programs would calculate wrong.|Programs call them by name.|That’s a question of speed.|The program can’t see it.|The contract says nothing about it.',
   ),
   lesson(
     [
@@ -128,14 +119,6 @@ Fixed lengths are like parking spaces: you know right away where the next one st
       ),
     ],
     [],
-    [
-      'Two bits are reserved for the command. How many different patterns do two bits have?',
-      'STORE is 10, so the byte starts with that. Then comes 9 in six bits. Switch on what’s needed.',
-    ],
-    [
-      'The number of bits for the command limits how many commands there can be.',
-      'An instruction is just a number. Only the agreement makes it a command.',
-    ],
   ),
   lesson(
     [
@@ -183,14 +166,6 @@ The compiler does. It looks at how long each value is needed. Two values that ar
       ),
     ],
     [],
-    [
-      'An instruction has to name its registers, and each name costs bits. How many bits does it take to tell 32 of them apart?',
-      'Four of the 16 bits are taken by the command. Three names have to share what’s left. How many bits does each get?',
-    ],
-    [
-      'Each name costs bits in every single instruction. So the number of registers has a price.',
-      'The names have to fit in the instruction. One bit more for each would be three bits more in total.',
-    ],
   ),
   lesson(
     [
@@ -246,15 +221,6 @@ Most constants are tiny: 0, 1, 4, 8, 100. The 0 alone is so common that some pro
       ),
     ],
     [],
-    [
-      'The same number in an instruction can mean three different things. Where does the processor have to look, so that a 6 becomes a value?',
-      'The six should be added directly. Compare what the ALU gets in each of the three cases.',
-    ],
-    [
-      'The command decides whether a number is meant literally or as a place.',
-      'A value inside the instruction is there at once. All the others have to be fetched first.',
-    ],
-    'The value is already in the instruction.|6 is the name of a register here.|6 is a place in memory here.',
   ),
   lesson(
     [
@@ -309,14 +275,6 @@ LOAD R3, [R1 + R2]`,
       ),
     ],
     [],
-    [
-      '',
-      'The array starts at 64, and you want to get to 84. How many bytes is that? And how many elements of 4 bytes?',
-    ],
-    [
-      'The start plus number times size: that’s how every element is found, however long the list is.',
-      'The element number isn’t the address. Its size has to be taken into account.',
-    ],
   ),
   lesson(
     [
@@ -369,14 +327,6 @@ That’s worth knowing. A processor can fetch the next few instructions ahead of
       ),
     ],
     [],
-    [
-      'Each cell in memory has one byte, and an instruction takes up four of them. So where does the next one start?',
-      'Each instruction moves the pointer four bytes ahead. How many does it take to get from 100 to 116?',
-    ],
-    [
-      'The pointer moves on by the length of an instruction, not by one.',
-      'As long as nothing jumps, it goes straight on, step by step.',
-    ],
   ),
   lesson(
     [
@@ -443,15 +393,6 @@ BLE again`,
       ),
     ],
     [],
-    [
-      '',
-      'Four instructions back, and each is four bytes long. What’s the distance in bytes, and which sign does it have?',
-    ],
-    [
-      'The distance says how far, the sign says in which direction.',
-      'The distance counts bytes here, not instructions. If you forget that, you land in the middle of nowhere.',
-    ],
-    'The sign is minus, so it goes back.|All the way to the start.|Plus means further down.|Far ahead, past the loop.',
   ),
   lesson(
     [
@@ -507,14 +448,6 @@ Who fetches the byte, cuts it up and flips the right switches? In the next unit,
           'Instruction set=The **contract** between program and chip.|Opcode=**What** should be done.|Operand=**With what** it should be done.|Program counter=**Where** we are.',
         ),
       ),
-    ],
-    [
-      'The first two bits name the command, and the other six the address. Split the byte in the right place.',
-      'Take one byte after the other and look at its first two bits: 00, 01, 10, 11. A program has to load something first.',
-    ],
-    [
-      'Two bits say what to do, and six say with what. Once you know that, the byte is easy to read.',
-      'Four bytes are a complete program. Each of them is one simple step.',
     ],
   ),
 ]

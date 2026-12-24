@@ -71,15 +71,6 @@ Because every switch from 0 to 1 costs energy, and it grows with the *square* of
       ),
     ],
     [],
-    [
-      '',
-      'Go through the voltages from below. Where does the area begin in which nobody can object to a 1?',
-    ],
-    [
-      'Between low and high there’s a gap in which nobody promises anything.',
-      'The limit applies to the receiver. A good sender stays well above it.',
-    ],
-    'Well below the limit.|Right on the limit, and that still counts.|Above 0.7, so it’s certain.|In the middle of no man’s land.|Close to high, but not there yet.',
   ),
   lesson(
     [
@@ -139,14 +130,6 @@ A few trillionths of a second per gate. That’s nothing, until you put fifty of
 One of them is nothing. But billions of buckets, billions of times per second, make a chip that needs a fan. And a wire that *doesn’t* change costs almost nothing. That’s why your phone lasts longer when it’s doing less.`,
         versus('Changes: Fills a bucket; Costs energy', 'Stays: Nothing flows; Almost free'),
       ),
-    ],
-    [
-      'One switch leads up to the supply, and the other one leads down to ground. Which one is open, and which one is closed?',
-      'The output should be high. So which of the two switches has to be closed? And what must the input be for that?',
-    ],
-    [
-      'The output is always connected to exactly one side, up or down.',
-      'A low input connects the output to the upper side and cuts off the lower one. So the output is turned around.',
     ],
   ),
   lesson(
@@ -208,12 +191,6 @@ To get a real AND, you add a NOT at the end. So in silicon, the odd-looking gate
       ),
     ],
     [],
-    ['', 'The path leads through both switches. What has to be true for each of them?'],
-    [
-      'In a row means: everyone has to agree.',
-      'A single open switch breaks the whole path, wherever it is.',
-    ],
-    'No path anywhere.|A blocks the way.|B blocks the way.|The path is complete from end to end.',
   ),
   lesson(
     [
@@ -274,14 +251,6 @@ print("zero:", "no" if any_bit else "yes")`,
       ),
     ],
     [],
-    [
-      'There are two ways for the current, and one of them is enough. What happens if both are complete at the same time?',
-      'B stays off, so its path is cut. Who has to complete the other path so that the bell rings?',
-    ],
-    [
-      'Side by side means: one is enough. It doesn’t have to be exactly one.',
-      'As long as one path is complete, it doesn’t matter what happens on the other.',
-    ],
   ),
   lesson(
     [
@@ -335,12 +304,6 @@ And the *but* in the middle is another AND, because both halves have to be true.
       ),
     ],
     [],
-    ['', 'The first one is low, and the lamp is supposed to glow. So what must the second one be?'],
-    [
-      'The result marks exactly the places where something’s different.',
-      'It’s not about how much is on. It’s about whether the two disagree.',
-    ],
-    'Both are 1, no difference.|Both are 0, no difference.|One is 1, the other isn’t.|The same again.|No difference here either.|Here they differ, too.|Both are 1 here.|Both are 0 here.',
   ),
   lesson(
     [
@@ -394,15 +357,6 @@ There are only switches that turn two bits into one. What makes the difference i
       ),
     ],
     [],
-    [
-      '',
-      'The output should be 0. In the table, there’s only one row like that. What do both inputs have to be?',
-    ],
-    [
-      'With nothing but this one gate, you can build all the others.',
-      'The output is 0 only if both are 1. Everything else leaves it at 1.',
-    ],
-    'Two equal inputs, turned around.|Turned around twice, so it’s a plain AND.|It’s 0 only if both are 0.',
   ),
   lesson(
     [
@@ -461,11 +415,6 @@ You’ll meet both when we build a processor. The decoder finds the right regist
 You’ll come across this often: *more to choose from* always means *a bit slower*. That’s one reason why a processor has 32 registers and not 32,000.`,
         branch('Output{0~Left half{0~Input 0;1~Input 1};1~Right half{0~Input 2;1~Input 3}}'),
       ),
-    ],
-    ['', 'The port has the number 6 on it. But the select bits want the position. Count from zero.'],
-    [
-      'The number of select bits grows slowly: double the tracks, one bit more.',
-      'The select bits name the position of an input, not what’s in it.',
     ],
   ),
   lesson(
@@ -533,14 +482,6 @@ All of this works without any memory. As soon as the inputs change, the result i
           'A transistor=A switch, operated by a wire.|A gate=A few switches with a fixed rule.|A half adder=Two gates that can calculate 1 + 1.|A multiplexer=Gates that choose.',
         ),
       ),
-    ],
-    [
-      'The sum of 1 and 1 has two digits. Look at only the last one. Which gate gives a 0 for two ones and a 1 for exactly one?',
-      'The sum should be 1 and the carry 0. So how many ones may come in?',
-    ],
-    [
-      'The last digit is an XOR, and the carry is an AND.',
-      'Two gates look at the same two bits and answer different questions.',
     ],
   ),
 ]

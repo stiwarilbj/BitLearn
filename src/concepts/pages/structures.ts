@@ -61,15 +61,6 @@ And in which case: usually, or in the worst case? A [[hash table]] is O(1) *on a
       ),
     ],
     [],
-    [
-      'A slow-growing algorithm may start out behind. As the input grows, it always catches up. Calculate both for each size.',
-      'Go up in steps of a power of two and calculate both costs. When does sorting become cheaper for the first time?',
-    ],
-    [
-      'With small inputs, the constant decides. With large ones, it’s the growth.',
-      'There’s a crossover point, and you can calculate it.',
-    ],
-    'The small constant wins.|This is where they meet.|Now growth decides.',
   ),
   lesson(
     [
@@ -126,15 +117,6 @@ For a website, nobody cares. For the brakes of a car, it could be fatal. If you�
       ),
     ],
     [],
-    [
-      'A growing array moves to a bigger space when it’s full. Doubling makes those moves rare. After how many items is it full each time?',
-      'It moves when it’s full. At which size are there exactly eight in it, and what happens with the next one?',
-    ],
-    [
-      'The moves get bigger, but also rarer. That evens out.',
-      'The expensive append is always the one right after a full array.',
-    ],
-    'There’s room for one.|Full at 1.|Full at 2.|There’s still room.|Full at 4.|There’s room again.|Still some room.|The last free place.|Full at 8.|Plenty of room again.',
   ),
   lesson(
     [
@@ -180,15 +162,6 @@ That isn’t just theory. In Java, the three names in the picture really do end 
       ),
     ],
     [],
-    [
-      'A hash table turns a key into a bucket number. Two keys can end up in the same bucket. Count the letters and divide by 3. What’s left?',
-      'In a full bucket, you search from front to back. Which key is the last one in the row?',
-    ],
-    [
-      'If the calculation is poor, everything ends up in the same place.',
-      'The fuller a bucket, the longer the search.',
-    ],
-    '3 letters: remainder 0.|6 letters: remainder 0.|4 letters: remainder 1.|4 letters: remainder 1.|5 letters: remainder 2.',
   ),
   lesson(
     [
@@ -228,15 +201,6 @@ So take both! They point to the same players. That’s completely normal. It cos
       ),
     ],
     [],
-    [
-      'There’s no best data structure. There’s only one that’s good at what you do most. For each need, ask: do I search for *one* thing, or does order matter?',
-      'The lower bound counts, and the upper one doesn’t. Which keys are in between, and where can you stop?',
-    ],
-    [
-      'First ask what’s done most often. Then the choice is easy.',
-      'Whoever keeps things sorted can stop as soon as the limit’s reached.',
-    ],
-    'It’s just one, and you know its name.|“Between” needs an order.|You always need the smallest or largest.|The last one in is the first one out.',
   ),
   lesson(
     [
@@ -288,14 +252,6 @@ Turn it around in your mind: for the k *largest*, a *min*-heap. For the k *small
       ),
     ],
     [],
-    [
-      'You keep three. Now a fourth one comes. Which of the three does it have to beat?',
-      'What’s the cutoff right now, and does an equal score beat it? The next larger whole number is enough.',
-    ],
-    [
-      'The weakest of the best is the one to compare with.',
-      'A new one has to be better than the cutoff. Equal isn’t enough.',
-    ],
   ),
   lesson(
     [
@@ -350,14 +306,6 @@ So you always take the one that’s closest *so far*. For that, you replace the 
       ),
     ],
     [],
-    [
-      'If every move costs the same, search in rings: everything one move away, then two, and so on. Each position leads to three new ones. So what do you multiply by?',
-      'Whoever joins the line first is served first. Who does S put in the line, and who’s added after that?',
-    ],
-    [
-      'The rings grow by the same factor each time. Three moves already mean 27.',
-      'A line keeps the order: first those nearby, then those further away.',
-    ],
   ),
   lesson(
     [
@@ -399,14 +347,6 @@ In Python, there’s *OrderedDict*, which can already do all of this. Ask if you
       ),
     ],
     [],
-    [
-      'You need two things: find any key at once, and move it to the front at once. Which structure can do which?',
-      'The order goes from oldest to newest. Which one has to be used so that A stays the oldest and C ends up in the middle?',
-    ],
-    [
-      'One finds, and the other keeps the order. Together, they can do both.',
-      'Being used means moving to the newest end.',
-    ],
   ),
   lesson(
     [
@@ -462,14 +402,6 @@ Next, we’ll look inside the programs themselves: what’s a variable, really, 
           '“How fast is it?”=Also say **what n is**, and in which case.|Growing list=Now and then expensive, **cheap overall**.|“Between”, “next larger”=An **order** is needed.|The k largest=A **min**-heap with k places.',
         ),
       ),
-    ],
-    [
-      'New ones come in at one end, and old ones leave at the other. What do you need so that both are quick?',
-      'The event was at second 5. The window is 60 seconds long. When is it exactly at the edge?',
-    ],
-    [
-      'If you only touch the two ends, nothing in between has to move.',
-      'At the edge, you have to decide: does it still count, or not? Say it out loud.',
     ],
   ),
 ]

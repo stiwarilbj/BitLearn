@@ -25,16 +25,6 @@ import {
   walk,
 } from '../../read/model.ts'
 
-const grow =
-  (who: string, s: string, more = 1) =>
-  (i: number) =>
-    lanes(
-      who,
-      s
-        .split('|')
-        .slice(0, i + more)
-        .join('|'),
-    )
 export const quorums = [
   lesson(
     [
@@ -89,14 +79,6 @@ print("copies left:", len(copies))`,
       ),
     ],
     [],
-    [
-      'The goal is three different machines that have stored the write. Look at which machines have replied so far and whether each counts once.',
-      'A reply counts only if the machine has really stored the write. A promise in memory or no reply at all doesn’t.',
-    ],
-    [
-      'A quorum counts different machines, so a second reply from the same one adds nothing.',
-      'Only confirmed, durable copies count toward the number you need.',
-    ],
   ),
   lesson(
     [
@@ -148,14 +130,6 @@ So the members have to be fixed. When you add or replace machines, you need a ca
 The rule guarantees that the right answer is *in the pile*. Finding it is the next lesson.`,
         talk('Copy 1: It’s “tea”.|Copy 3: It’s “juice”.|Copy 5: It’s “tea”.'),
       ),
-    ],
-    [
-      '',
-      'Seven copies, five of them have the write. How many could have missed it? Ask one more than that.',
-    ],
-    [
-      'Reads and writes are sure to meet when together they’re larger than the number of copies.',
-      'With more writers you need fewer readers, as long as the two add up to more than all.',
     ],
   ),
   lesson(
@@ -223,15 +197,6 @@ You’ve seen the tools for it: a list of counters shows that it’s a real [[co
         versus('v8 and v7: Take the higher one; Done', 'v8 and v8: Different values; A real conflict'),
       ),
     ],
-    [
-      '',
-      'Compare each reply with the winning version. Everyone who answered with something lower needs an update.',
-    ],
-    [
-      'The highest version decides, not the first reply or the most frequent one.',
-      'A read shows you which copies are behind, so you can repair them right away.',
-    ],
-    'Fast, but two versions behind.|The highest number wins, even in last place.|Close by, and one version behind.',
   ),
   lesson(
     [
@@ -298,15 +263,6 @@ That’s the payoff. The waiting was unpleasant, and the reunion is easy.`,
         ),
       ),
     ],
-    [
-      '',
-      'For every machine, count how many it can reach, itself included. Then compare that number with 2 for reading and with 4 for writing.',
-    ],
-    [
-      'Only one side of a split can hold a majority, so both sides can never decide at once.',
-      'The numbers you choose for reads and writes decide which side can do what during a split.',
-    ],
-    'Three out of five is a majority.|Four are left, and three are enough.|Two can’t reach three.|One vote is not enough.',
   ),
   lesson(
     [
@@ -363,15 +319,6 @@ So the everyday version of the question is *correct or quick?*`,
         ),
       ),
     ],
-    [
-      '',
-      'The replica can’t know whether something new exists. Which reactions avoid claiming something it isn’t sure of?',
-    ],
-    [
-      'During a partition, a server gives up either certainty or a proper answer.',
-      'Refusing or waiting keeps the promise of correctness, at the cost of availability.',
-    ],
-    'It answers, and the answer may be wrong.|It says no, so nobody is served.|It stays silent for as long as it takes.',
   ),
   lesson(
     [
@@ -424,14 +371,6 @@ The hints don’t live forever. If B is gone for days, the background comparison
       ),
     ],
     [],
-    [
-      'The rule about overlap assumes a fixed group of machines. Compare who stored this write with who is asked by the reader.',
-      'A hint is a note about who the data was meant for. Which machines are holding something that belongs to somebody else?',
-    ],
-    [
-      'The overlap rule fails if writes go to machines that the reader doesn’t ask.',
-      'A stand-in passes on what it stored as soon as the real owner is back.',
-    ],
   ),
   lesson(
     [
@@ -488,14 +427,6 @@ If *many* machines have to agree on *one* order of changes, you need a stronger 
           'Any copy=Fast, and possibly old.|Overlapping quorums=Finds every finished write.|With write back=One writer, and never backward.|Consensus=Many writers, one agreed order.',
         ),
       ),
-    ],
-    [
-      'Follow the two reads in order. The first one saw the new value. Is there a contract that forbids the second one to see the old value?',
-      'The reader has to find the newest version first, then make sure that a quorum has it, and only then may it answer.',
-    ],
-    [
-      'Even when reads and writes overlap, an unfinished write can appear and vanish again.',
-      'If the reader stores the newest value on a quorum before it returns, later readers can’t miss it.',
     ],
   ),
   lesson(
@@ -555,13 +486,5 @@ With two copies gone, everything still works. The third one stops it all. You've
       ),
     ],
     [],
-    [
-      'Bigger quorums overlap more, but they also need more servers to be alive. Find the size where both conditions hold.',
-      'Two things have to hold: reads and writes must overlap, and as many machines as possible may be missing. Find the smallest R that still overlaps.',
-    ],
-    [
-      'The right quorum is large enough to overlap and small enough to survive failures.',
-      'The smallest read quorum that still overlaps leaves the most room for failures.',
-    ],
   ),
 ]

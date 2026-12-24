@@ -82,15 +82,6 @@ for second in range(3):
       ),
     ],
     [],
-    [
-      '',
-      'A line has an end, and a circle doesn’t. Give each of the two something that the other one needs.',
-    ],
-    [
-      'It’s the circle that’s dangerous, not the waiting. A chain ends with somebody who can still move.',
-      'Two threads are enough for a circle, if each one wants what the other has.',
-    ],
-    'A waits for B, and B waits for A.|Three in a row, and the row closes.|B is still working and will finish.|C works, and then both can go on.',
   ),
   lesson(
     [
@@ -154,15 +145,6 @@ print("after", hours, "h:", "still stuck" if hours > 1 else "stuck")`,
         ),
       ),
     ],
-    [
-      '',
-      'For each condition, ask yourself: if it were missing, could somebody still get out? How busy the machine is doesn’t matter.',
-    ],
-    [
-      'It’s enough to break one of the four conditions, and you can choose which one.',
-      'All four conditions are about who holds what. None of them is about speed.',
-    ],
-    'Then nobody waits with something in hand.|Then the arrows can’t form a circle.|Then a lock isn’t held forever.',
   ),
   lesson(
     [
@@ -215,15 +197,6 @@ The Linux kernel has thousands of locks. It has a tool that watches the order in
       ),
     ],
     [],
-    [
-      'If everybody takes locks in the same order, no circle can form. Going up is fine, even if you skip a number.',
-      'Look up the rank of each lock and start with the smallest. The names themselves mean nothing.',
-    ],
-    [
-      'A step backward in the order is all it takes to make a circle possible again.',
-      'If everyone climbs in the same direction, nobody can wait for someone further down.',
-    ],
-    'Upward, so it’s fine.|Upward as well.|From 3 back to 1.|Skipping is allowed.|From 2 back to 1.',
   ),
   lesson(
     [
@@ -284,14 +257,6 @@ But the thought behind it lives on. It’s the same as in [[admission control]]:
         ),
       ),
     ],
-    [
-      'A plan on paper is a proof that it *can* work. It isn’t a promise about the next minute.',
-      'One unit is free. Look for someone who needs no more than that, and take back what they give you when they’re done.',
-    ],
-    [
-      'If there’s one order in which everyone gets done, nobody has to get stuck.',
-      'Each one who finishes returns what they had, and that makes the next one possible.',
-    ],
   ),
   lesson(
     [
@@ -343,14 +308,6 @@ There’s no right number. There’s only the question: how long may the least i
       ),
     ],
     [],
-    [
-      'The system is busy and work gets done. Just never yours. Think about what each minute of waiting should be worth.',
-      'At the beginning, the waiting job is behind. It gains one point per tick, and a tie isn’t enough.',
-    ],
-    [
-      'If waiting counts, everybody’s turn comes at some point.',
-      'The gap is closed one tick at a time, so you can calculate when the job will run.',
-    ],
   ),
   lesson(
     [
@@ -391,14 +348,6 @@ So don’t ask *is it doing something?* Ask *is anything getting finished?* A co
       ),
     ],
     [],
-    [
-      'The two are awake, react and try again. It isn’t a deadlock, since nobody’s asleep. What do you call something that lives but doesn’t move forward?',
-      'As long as both do the same at the same time, nothing changes. Which plan makes them different?',
-    ],
-    [
-      'Being busy isn’t the same as making progress.',
-      'One of them has to behave differently from the other. Then the problem dissolves.',
-    ],
   ),
   lesson(
     [
@@ -451,15 +400,6 @@ A watchdog noticed that the important task was late and pulled the emergency bra
       ),
     ],
     [],
-    [
-      '',
-      'Medium has a 5. Who has to be faster than Medium so that High can go on, and how much does that take?',
-    ],
-    [
-      'Whoever holds up an important task is important for that moment.',
-      'The borrowed priority only has to be enough to get past the ones in the middle.',
-    ],
-    'Now nobody in the middle can push in.|It can work without interruption.|The lock is free, and High is the most important.|Now nobody more important is left.',
   ),
   lesson(
     [
@@ -531,14 +471,6 @@ If you can name what you see, you’re halfway to the solution.`,
           'Everyone sleeps, in a circle=**Deadlock**: agree on an order.|Everyone’s busy, nothing gets done=**Livelock**: add some chance.|One is always passed over=**Starvation**: let waiting count.|An important one waits for an unimportant one=**Priority inversion**: lend the priority.',
         ),
       ),
-    ],
-    [
-      'Follow the arrows to the end. Is there somebody who can still work, or do you get back to the beginning?',
-      'Add one arrow at a time and look for a closed circle. Someone waiting *in front of* a circle isn’t part of it.',
-    ],
-    [
-      'A chain with someone who’s still working at the end resolves itself.',
-      'The circle closes with a single arrow. Everything that comes later only gets stuck behind it.',
     ],
   ),
 ]

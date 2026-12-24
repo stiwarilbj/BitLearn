@@ -26,8 +26,6 @@ export const vectors = [
   p(
     'An ID Is an Address',
     'Token 2 follows token 1 in the vocabulary. Does that imply similar meanings?',
-    'No, the IDs are row addresses|Yes, adjacent IDs always match|Only for short words',
-    'Inspect the vector stored in each row.',
     'An ID is a discrete index. Coordinates in the selected embedding row are learned from training signals. Reordering IDs consistently with the table leaves the lookup unchanged.',
     tune('Token ID', 2, 1, (x) =>
       heat(
@@ -43,8 +41,6 @@ export const vectors = [
   p(
     'One-Hot to Dense',
     'What does multiplying [0, 1, 0] by a three-row embedding table do?',
-    'Selects the second row|Sums all three rows|Returns the second column',
-    'Expand the product as a weighted sum of rows.',
     'A one-hot vector has a single one. Multiplication zeroes out every other row. A direct lookup computes the same result without allocating a vocabulary-wide input vector.',
     swap('First|Second|Third', 2, (x) =>
       bars(words, eye(3)[x], 'Lookup · [' + table[x].join(', ') + ']', '', 1),
@@ -55,8 +51,6 @@ export const vectors = [
   p(
     'A Dot Product by Hand',
     'For q = [2, 1] and k = [3, −1], what is q · k?',
-    '5|7|6',
-    'Multiply matching coordinates, then add.',
     'Two times three contributes six. The second pair contributes negative one. Their sum, five, is a scalar compatibility score. Attention repeats this comparison across positions.',
     tune('First key coordinate', 5, 3, (x) =>
       bars(
@@ -73,8 +67,6 @@ export const vectors = [
   p(
     'Direction and Magnitude',
     'If a nonzero key doubles in length without rotating, which comparison with a fixed query stays unchanged?',
-    'Cosine similarity|A positive dot product|Euclidean distance in every case',
-    'Cosine divides by both lengths.',
     'Cosine similarity is the dot product divided by the product of the norms. It tracks angle. A raw dot product also responds to magnitude, which can matter for attention scores.',
     tune(
       'Scale of key',
@@ -100,8 +92,6 @@ export const vectors = [
   p(
     'Neighbors in a Small Space',
     'With Euclidean distance, which vector is closest to cat at [1, 0]?',
-    'kitten [0.8, 0.2]|engine [−0.6, 0.7]|Both tie',
-    'Measure the size of each displacement.',
     'In this illustrative space kitten differs by 0.2 along each axis. The distance is about 0.28. Real embeddings use many coordinates and their geometry depends on the objective.',
     swap('cat|kitten|engine', 1, (x) =>
       bars(
@@ -118,8 +108,6 @@ export const vectors = [
   p(
     'Matrix as a Feature Mixer',
     'A matrix maps [x,y] to [x+y,x−y]. What does [2,1] become?',
-    '[3,1]|[2,−1]|[1,3]',
-    'Each output is one dot product.',
     'Learned projections recombine features. With row vectors, each output is the dot product of the input and a column of the matrix. Attention learns separate matrices for queries, keys and values.',
     tune('Second coordinate y', 5, 2, (y) =>
       plane(
@@ -137,8 +125,6 @@ export const vectors = [
   p(
     'One Word, Two States',
     'The token bank has the same ID in two prompts. At which stage can earlier words change its representation?',
-    'Contextual transformer layers|The fixed lookup alone|Renumbering the vocabulary',
-    'Compare input and output states.',
     'A static lookup begins with the same row. After attention and nonlinear updates, the hidden state at that position can reflect earlier clues. These two axes illustrate a distinction, not a literal dictionary inside a model.',
     swap('No clue|river bank|central bank', 2, (x) =>
       plane(
@@ -158,10 +144,8 @@ export const vectors = [
     'Central shifts this illustrative bank state toward the finance region. In a causal decoder, later tokens cannot rewrite an earlier position in that same forward pass.',
   ),
   p(
-    'Challenge · Read the Shapes',
+    'Put it together · Read the Shapes',
     'A four-token input looks up rows of a width-three table. What shape enters the first block, ignoring batch?',
-    '4 × 3|3 × 4|4 × vocabulary',
-    'Keep positions as rows.',
     'A sequence of T token IDs becomes a T × d array. A projection from d to h changes the last axis, keeping positions separate. Mixing positions needs another operation such as attention.',
     tune(
       'Projection width',
@@ -187,8 +171,6 @@ export const position = [
   p(
     'What Order Adds',
     'Why would averaging the same three token vectors lose the difference between “dogs chase cats” and “cats chase dogs”?',
-    'Addition ignores order|The tokens have no IDs|Averages always equal zero',
-    'Swap the first and last terms of a sum.',
     'Commutative pooling loses order. Transformers can distinguish positions through explicit position features and, in causal models, unequal patterns of visible context.',
     swap('Original|Swap subjects|Repeat dogs', 1, (x) =>
       ribbon(
@@ -203,8 +185,6 @@ export const position = [
   p(
     'Learned Positions',
     'What does adding a learned position vector to a token embedding preserve?',
-    'The vector width|The exact coordinates|Identical states at every occurrence',
-    'Addition is coordinate by coordinate.',
     'A learned absolute position table gives each supported index its own vector. Adding it to the token embedding keeps the residual width fixed. Untrained positions need special handling.',
     tune('Position index', 4, 3, (i) =>
       plane(
@@ -222,8 +202,6 @@ export const position = [
   p(
     'A Clock for Each Frequency',
     'Two circular position features turn at different rates. Why use more than one?',
-    'A single feature repeats periodically|They increase vocabulary size|Each encodes a particular word',
-    'A full turn returns to the start.',
     'Sinusoidal representations combine sine and cosine pairs with different wavelengths. Two positions can alias on a fast pair while remaining distinct on a slower one.',
     tune(
       'Position',
@@ -243,8 +221,6 @@ export const position = [
   p(
     'Rotate Queries and Keys',
     'What happens to the length of a vector under a two-dimensional rotation?',
-    'It stays constant|It doubles each turn|It becomes the angle',
-    'Track the tip along a circle.',
     'Rotary position embeddings, or RoPE, rotate pairs of query and key coordinates by position-dependent angles. A rotation preserves length while changing alignment with an unrotated vector.',
     tune(
       'Quarter turns',
@@ -266,13 +242,15 @@ export const position = [
   p(
     'Relative Phase in RoPE',
     'If both query and key are rotated by the same extra angle, what happens to their dot product?',
-    'It stays unchanged|It always rises|It always becomes zero',
-    'Look at the angle between them.',
     'For a rotation R, RᵀR is the identity. In a rotated query-key dot product, the two positions enter through the difference of their angles. This concerns the rotary operation itself, not every part of a full network.',
     tune('Common offset', 6, 3, (i) => {
       const q = rotate(1, 0, ((i + 2) * Math.PI) / 6),
         k = rotate(1, 0, (i * Math.PI) / 6)
-      return plane('Query|Key', [q, k], 'Positions ' + (i + 2) + ' and ' + i + ' · dot ' + fmt(dot(q, k)))
+      return plane(
+        'Query|Key',
+        [q, k],
+        'Positions ' + (i + 2) + ' and ' + i + ' · dot ' + fmt(dot(q, k)),
+      )
     }),
     'Move the key to position 3 while preserving the gap of two and the score of 0.5.',
     'The query moves to position 5. A difference of two 30° steps keeps the angle at 60° and its cosine at 0.5.',
@@ -280,8 +258,6 @@ export const position = [
   p(
     'A Causal Field of View',
     'For inclusive causal attention at position C, which inputs are available?',
-    'A, B and C|Only C|All five positions',
-    'Information flows from earlier positions.',
     'A causal mask excludes positions after the query. The diagonal remains available because the output at C predicts the next token. Masked cells have no attention mass.',
     pick('A|B|C|D|E', '34', heat(five, five, mask(5, 5), 'Rows query columns · blank cells are hidden')),
     'Select every column that must be blocked for the query at C.',
@@ -290,8 +266,6 @@ export const position = [
   p(
     'Slide the Local Window',
     'A sliding attention window includes the current position and two predecessors. How many direct keys can E read?',
-    '3|2|5',
-    'Include E itself.',
     'A local attention mask limits each direct interaction. Stacking layers can relay older information through intermediate positions. Direct visibility and indirect influence are different.',
     tune(
       'Visible positions',
@@ -304,10 +278,8 @@ export const position = [
     'With width three, E reads C, D and E. Width two omits C in one layer, though D could carry a previous summary of C.',
   ),
   p(
-    'Challenge · Relay a Clue',
+    'Put it together · Relay a Clue',
     'Each layer can move information back by at most two positions. How far can a clue travel through three such layers?',
-    '6 positions|3 positions|8 positions',
-    'Follow the farthest edge in each layer.',
     'With inclusive window width w, a stack of L such causal layers reaches at most L(w−1) positions back. A possible path does not guarantee that useful information survives.',
     tune(
       'Local layers',

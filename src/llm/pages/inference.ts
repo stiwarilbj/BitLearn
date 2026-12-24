@@ -1,7 +1,6 @@
 import { python } from '../../run/model.ts'
 import { bars, budget, fmt, heat, nums, ribbon, swap, tune } from '../model.ts'
 import { memory } from '../math.ts'
-import { build, match, place, rank, sort, spot } from '../../play/model.ts'
 import {
   choose,
   compare,
@@ -9,20 +8,19 @@ import {
   formula,
   labels,
   lengths,
+  lesson,
   live,
   machine,
-  note,
   page,
   sim,
   story,
   talk,
-  teach,
   tiles,
   versus,
 } from '../../read/model.ts'
 
 export const inference = [
-  teach(
+  lesson(
     [
       page(
         'A pause, then a stream',
@@ -99,19 +97,8 @@ So the *answer* costs far more time than the question, although it's much shorte
         ),
       ),
     ],
-    [
-      'Reading a prompt can be done in parallel because all of its tokens are known. Writing cannot.',
-      'The first new token comes out of prefill, so later tokens need one decode pass each.',
-    ],
-    sort(
-      'Which phase does each of these belong to?',
-      'Reading the prompt|Writing the reply',
-      'All tokens are known at the start>0|A long document makes it slower>0|It decides how long you wait for the first word>0|Each step waits for the one before>1|It sets how fast the words stream>1',
-      'Which phase already has all of its tokens?',
-      'A long prompt lengthens the pause. The streaming that follows is a separate process, with its own speed.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Don’t reread the book',
@@ -183,19 +170,8 @@ Add it all up and you get about half a million preparations where a thousand wou
         ),
       ),
     ],
-    [
-      'Without a cache, the work adds up like 1 + 2 + 3 and so on. With one, each token is prepared once.',
-      'A cache cuts the keys and values computed per step to one, while all earlier keys are still read.',
-    ],
-    place(
-      'Without a cache, writing token 1 takes 1 unit of work, token 2 takes 2, and so on. How much work do 8 tokens take in total?',
-      [0, 64, 36],
-      ' units',
-      'Add 1 + 2 + 3 + … + 8.',
-      '36 units, compared with 8 if every token’s notes are kept. At 1,000 tokens it would be 500,500 against 1,000.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The cache has a size',
@@ -263,20 +239,8 @@ Starting a new chat for a new topic is good for more than tidiness. It's faster 
         ),
       ),
     ],
-    [
-      'Cache memory depends on the total number of live tokens, however they are divided among chats.',
-      'The memory per token is fixed by the design, so a limit on memory is a limit on length.',
-    ],
-    build(
-      'There are 64 MiB for caches. Choose chats that fill it exactly.',
-      'Note, 0.5K tokens:8|Chat, 1K tokens:16|Another chat, 1K tokens:16|Long chat, 2K tokens:32|Report, 3K tokens:48',
-      64,
-      ' MiB',
-      'Every thousand tokens costs 16 MiB.',
-      'Several combinations work, and each holds 4K tokens in total. The memory doesn’t care whether that is one long report or several short chats.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Eight readers, two notebooks',
@@ -356,18 +320,8 @@ You can spend the savings in several ways. You could serve four times as many pe
         ),
       ),
     ],
-    [
-      'The cache shrinks in proportion to the number of key and value heads, whatever the number of query heads.',
-      'Sharing notes cuts the cache while all eight heads go on asking their own questions.',
-    ],
-    match(
-      'A model has 8 query heads. Match the number of key and value heads with the size of its cache.',
-      '8 heads=Full size|4 heads=A half|2 heads=A quarter|1 head=An eighth',
-      'The cache holds only keys and values.',
-      'The cache follows the number of notebooks. The eight query heads don’t appear in it, as a query is used once and thrown away.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A table for eight',
@@ -444,21 +398,8 @@ The scheduler only has to answer one small question after every step: *who's don
         ),
       ),
     ],
-    [
-      'In a fixed batch, a finished reply leaves its slot idle until the longest one is done.',
-      'Admitting new work after every step keeps the slots full.',
-    ],
-    spot(
-      'Three replies are processed together, and the batch ends when the longest is finished. Tap the slots where the chip does nothing useful.',
-      'A₁|A₂|A₃|B₁|done|done|C₁|C₂|done',
-      '458',
-      3,
-      'Reply B needs one step and reply C needs two.',
-      'Three of nine slots go to waste. With continuous batching, waiting requests would have moved in as soon as B finished.',
-      'Step 1|Step 2|Step 3',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Round to the nearest',
@@ -520,19 +461,8 @@ So take twenty examples from your own work, run them on the full and the rounded
         ),
       ),
     ],
-    [
-      'The rounding error depends on how far the value lies from the nearest step, and wide steps can miss by a lot.',
-      'Finer steps allow a closer match, at the cost of more digits per weight.',
-    ],
-    rank(
-      'You round 0.7 to the nearest multiple of each step size. Order the steps from smallest error to largest.',
-      'Step 0.25|Step 0.5|Step 1|Step 2',
-      ['Smallest error', 'Largest error'],
-      'Find the nearest multiple for each, then compare it with 0.7.',
-      'They give 0.75, 0.5, 1 and 0, so the errors are 0.05, 0.2, 0.3 and 0.7. With a step of 2, the weight disappears altogether.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Will it fit on your laptop?',
@@ -593,18 +523,8 @@ If you have a choice, compare file sizes. The slightly bigger one of the two has
         ),
       ),
     ],
-    [
-      'The size of a model is its number of weights times the bits for each, divided by eight.',
-      'The largest precision that fits is limited by what else has to share the memory.',
-    ],
-    match(
-      'A model has 8 billion weights. Match each precision with the space it takes.',
-      '32 bits=32 GB|16 bits=16 GB|8 bits=8 GB|4 bits=4 GB',
-      'Eight bits make one byte.',
-      'At 8 bits, a billion weights take one gigabyte. Every halving of the bits halves the download.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The doorman’s problem',
@@ -674,17 +594,5 @@ The next unit pushes on the most stubborn part, which is the cost of length. Wha
         talk('User: Here are all 900 pages.|Assistant: One moment, please.'),
       ),
     ],
-    [
-      'What fits is decided by the total cache, so a few big requests can crowd out many small ones.',
-      'Reserving the full length up front gives a hard limit on how many requests can run safely.',
-    ],
-    build(
-      'After weights and buffers, 160 MiB is free. Admit requests so that the memory is exactly full.',
-      'Quick question:16|Email draft:32|Code review:48|Long chat:64|Contract:96',
-      160,
-      ' MiB',
-      'The contract and one other large request will nearly fill it.',
-      'Contract and long chat fill it with just two users. Swap the contract for the three smaller requests and four people fit in the same memory.',
-    ),
   ),
 ]

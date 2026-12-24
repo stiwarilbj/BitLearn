@@ -80,12 +80,6 @@ for name in asks:
       ),
     ],
     [],
-    ['', 'Give B the key first. When B is done with it, A gets its chance.'],
-    [
-      'Exactly one of them sees the zero, because reading and writing are a single step.',
-      'A lock changes hands only when the one who holds it gives it back.',
-    ],
-    'It was free, so A sees a 0.|A was faster and left a 1.|A has put back the 0.',
   ),
   lesson(
     [
@@ -143,15 +137,6 @@ print("looks untouched" if same else "noticed, it was changed twice")`,
       ),
     ],
     [],
-    [
-      'Compare-and-swap says: change this to 8, but only if it’s still 5. Look at what’s really in memory first.',
-      'The write happens only if your guess about the old value is right. What’s in there at the moment?',
-    ],
-    [
-      'If the value isn’t what you expected, somebody else was there, and nothing gets overwritten.',
-      'Comparing and writing are one single step, so nobody can slip in between.',
-    ],
-    'The expectation is right.|Right again, and the new value is up to you.|There’s no 5 in memory anymore.|It isn’t an 8 yet.',
   ),
   lesson(
     [
@@ -209,15 +194,6 @@ You’re waiting for somebody whom you’re keeping from working. It only ends w
       ),
     ],
     [],
-    [
-      '',
-      'Going to sleep has a fixed price, and spinning costs one unit per tick. From when on is the fixed price lower?',
-    ],
-    [
-      'For a very short wait, going to sleep would cost more than the wait itself.',
-      'There’s a point where both cost the same. Beyond it, sleeping always wins.',
-    ],
-    'It’s over before you could fall asleep.|Still shorter than the trip.|An eternity compared with 5 μs.|People are even slower than disks.',
   ),
   lesson(
     [
@@ -261,14 +237,6 @@ That’s useful for signals, and dangerous if you mix it up. A thread that gives
       ),
     ],
     [],
-    [
-      '',
-      'All four permits are taken, and two more people are at the door. How many have come in total?',
-    ],
-    [
-      'The number of tokens is the number of people who may still enter.',
-      'If more arrive than there are permits, the rest wait, and nobody gets lost.',
-    ],
   ),
   lesson(
     [
@@ -326,14 +294,6 @@ If you’re not sure who’s waiting for what, wake them all. It’s slower, but
       ),
     ],
     [],
-    [
-      'The signal says *look again*. It doesn’t say *it’s yours*. What may have happened between the signal and your turn?',
-      'Look first, then sleep, then look again. And you may only look while you hold the lock.',
-    ],
-    [
-      'A signal is a hint, not a promise. Somebody else may have been quicker.',
-      'The check comes before the sleep and after it, always with the lock in hand.',
-    ],
   ),
   lesson(
     [
@@ -402,15 +362,6 @@ print("in memory:", in_memory)`,
         ),
       ),
     ],
-    [
-      '',
-      'In the end, three new ones have come in, and one of the six slots is free. So how many may be in there before?',
-    ],
-    [
-      'A full buffer slows down one side, and an empty one slows down the other.',
-      'You have to make room for the new items and for the reserve, before the items come.',
-    ],
-    'There’s no room for more.|There’s nothing to take.|Room to put, and something to take.|One item is enough for the consumer.',
   ),
   lesson(
     [
@@ -470,14 +421,6 @@ It pays off when reading takes a while and is much more common than writing. For
       ),
     ],
     [],
-    [
-      'Reading changes nothing. So who could disturb whom, as long as nobody in the room is holding a brush?',
-      'Go through each group and ask yourself: could somebody in it see a change that’s only half finished?',
-    ],
-    [
-      'Readers don’t disturb each other, so there’s no reason to keep them apart.',
-      'As soon as a writer is in the group, it has to be alone.',
-    ],
   ),
   lesson(
     [
@@ -538,14 +481,6 @@ You’ve now got a small toolbox. Before you use it, there’s one danger you sh
           'One at a time?=A **lock**.|A few at a time?=A **semaphore**.|Wait for a change?=A **condition variable**.|All together?=A **barrier**.',
         ),
       ),
-    ],
-    [
-      'A barrier is for people who want to go on *together*. Who decides when that is?',
-      'The arrival times are 2, 7, 3 and 5. Nobody goes on before the last one is there.',
-    ],
-    [
-      'At a barrier, everyone waits for the slowest.',
-      'The release time is the latest arrival. The others’ head start is lost.',
     ],
   ),
 ]

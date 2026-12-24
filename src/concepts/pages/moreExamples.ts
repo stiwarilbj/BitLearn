@@ -1,5 +1,5 @@
 import { html, js, python, shell, sql } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { after, between, type Examples } from '../../run/lessons.ts'
 
 const shop = `customers(id, name): 1, Ann; 2, Bo; 3, Cy
 orders(id, customer_id, total): 10, 1, 40; 11, 1, 25; 12, 2, 90`
@@ -27,35 +27,7 @@ console.log(a.origin === b.origin ? 'same origin' : 'a stranger')`,
       ),
     ),
   ],
-  750: [
-    first(
-      'While someone reads page 1, a new post arrives. Load page 2 without showing a post twice.',
-      'Pages of three posts each, with the newest first. “Skip the first three” counts from the top. If something new comes in up there, everything moves down by one place.',
-      js(
-        `
-const useCursor = false // try true
-let posts = [9, 8, 7, 6, 5, 4, 3, 2, 1] // newest first
 
-const page1 = posts.slice(0, 3)
-posts = [10, ...posts] // someone writes a new post
-
-const last = page1.at(-1)
-const page2 = useCursor
-  ? posts.filter((id) => id < last).slice(0, 3)
-  : posts.slice(3, 6)
-
-console.log('page 1:', page1.join(' '))
-console.log('page 2:', page2.join(' '))
-const twice = page2.filter((id) => page1.includes(id))
-console.log(twice.length ? 'shown twice: ' + twice : 'no doubles')`,
-        'Turn on `useCursor`. It asks for “everything older than the last post I saw”.',
-        'useCursor = false // try true ~> useCursor = true',
-        'no doubles',
-      ),
-      'The cursor remembers post 7, not position 3. New posts at the top no longer matter.',
-      'Positions move when data changes. A cursor points to an item, so the next page always starts in the right place.',
-    ),
-  ],
   752: [
     between(
       'From text to pixels, live',
@@ -83,24 +55,7 @@ console.log(twice.length ? 'shown twice: ' + twice : 'no doubles')`,
       ),
     ),
   ],
-  753: [
-    first(
-      'Find the pets whose age nobody knows. The query below finds none.',
-      'NULL means “unknown”. If you ask whether something unknown equals something unknown, the answer is unknown, too, and the row is left out. SQL has a special question for this case.',
-      sql(
-        `
-SELECT name
-FROM pets
-WHERE age = NULL;  -- try IS NULL`,
-        'Use `IS NULL` instead of the equals sign.',
-        'age = NULL;  -- try IS NULL ~> age IS NULL;',
-        'Kiki',
-        'pets(name, age): Rex, 4; Tweety, 2; Kiki, NULL',
-      ),
-      '`IS NULL` asks whether the value is missing. That has a clear answer, so Kiki shows up.',
-      'NULL is not a value but a gap. Comparing with it never gives “true”, not even with another NULL.',
-    ),
-  ],
+
   754: [
     between(
       'Who’s missing in the class photo?',
@@ -223,28 +178,7 @@ console.log('with 5 ms each:', trips * 5, 'ms')`,
       ),
     ),
   ],
-  761: [
-    first(
-      'The transfer breaks off in the middle, and 30 dollars are gone. Undo the half-finished work.',
-      'A transfer has two steps: take money from one account and add it to the other. Here, the program stops after the first one. A transaction holds both together, and you can take all of it back.',
-      sql(
-        `
-BEGIN;
-UPDATE accounts SET money = money - 30 WHERE name = 'Ann';
--- the power fails before Bo gets the money
-COMMIT;  -- try ROLLBACK
 
-SELECT name, money FROM accounts;
-SELECT SUM(money) AS together FROM accounts;`,
-        'Replace `COMMIT` with `ROLLBACK`.',
-        'COMMIT;  -- try ROLLBACK ~> ROLLBACK;',
-        'together\n150',
-        'accounts(name, money): Ann, 100; Bo, 50',
-      ),
-      'ROLLBACK takes back everything since BEGIN. The accounts look as if nothing had happened.',
-      'All or nothing: that’s what the A in ACID stands for. Half a transfer must never become visible.',
-    ),
-  ],
   765: [
     between(
       'Was somebody faster?',
@@ -394,32 +328,7 @@ else:
       ),
     ),
   ],
-  776: [
-    first(
-      'Bo sees Ann’s bill. Repair the key of the cache.',
-      'The server saves finished pages. The key decides who gets which copy. Here, the key contains only the address of the page, so the first visitor’s page goes to everyone.',
-      js(
-        `
-const cache = new Map()
 
-function bill(user) {
-  const key = '/bill' // try '/bill?' + user
-  if (!cache.has(key)) cache.set(key, 'the bill of ' + user)
-  return cache.get(key)
-}
-
-console.log('Ann sees', bill('Ann'))
-const seen = bill('Bo')
-console.log('Bo sees', seen)
-console.log(seen.includes('Bo') ? 'private' : 'A LEAK!')`,
-        'Put the user into the key, too.',
-        "'/bill' // try '/bill?' + user ~> '/bill?' + user",
-        'Bo sees the bill of Bo',
-      ),
-      'Now each person has a key of their own, so nobody gets a page that was made for someone else.',
-      'Everything that changes the answer belongs in the key. If the answer is private, it’s best not to share the cache at all.',
-    ),
-  ],
   779: [
     between(
       'Who has heard the news?',
@@ -677,57 +586,7 @@ print("down per month:", round(down, 1), "minutes")`,
       ),
     ),
   ],
-  793: [
-    first(
-      'Bo is logged in and reads Ann’s message by changing the number in the address. Stop that.',
-      'Knowing who somebody is and deciding what they may do are two different questions. The program checks the first and forgets the second. It’s one of the most common security holes.',
-      js(
-        `
-const messages = {
-  1: { owner: 'Ann', text: 'My PIN is 4711' },
-  2: { owner: 'Bo', text: 'Lunch at noon?' },
-}
 
-function read(user, id) {
-  if (!user) return 'please log in'
-  const message = messages[id]
-  // if (message.owner !== user) return 'not yours'
-  return message.text
-}
-
-console.log('nobody asks for 1:', read(null, 1))
-console.log('Bo asks for 2:', read('Bo', 2))
-console.log('Bo asks for 1:', read('Bo', 1))`,
-        'Remove the `//` in front of the check.',
-        '// if (message.owner ~> if (message.owner',
-        'Bo asks for 1: not yours',
-      ),
-      'The check compares the owner with the person asking. Being logged in is no longer enough.',
-      'Check permissions for every single object, and do it on the server. An address that’s hard to guess isn’t protection.',
-    ),
-  ],
-  796: [
-    first(
-      'Someone types a trick instead of a name and sees all accounts. Make the input harmless.',
-      'The input is pasted into the query. The quote ends the text early, and what follows becomes part of the command. This is an SQL injection, and it’s real: run it.',
-      sql(
-        `
--- the program expected a name, such as Ann
--- and pasted this in: ' OR '1'='1
-
-SELECT name, secret
-FROM accounts
-WHERE name = '' OR '1'='1';
--- try WHERE name = ''' OR ''1''=''1';`,
-        'Treat the whole input as text. In SQL, a quote inside text is written twice, which is what a parameter does for you.',
-        "WHERE name = '' OR '1'='1';\\n ~> WHERE name = ''' OR ''1''=''1';\\n",
-        'no rows',
-        'accounts(name, secret): Ann, likes jazz; Bo, hates jazz',
-      ),
-      'Now the database looks for someone whose name really is `’ OR ’1’=’1`. Nobody is called that.',
-      'Never paste input into a query. With parameters, the command and the data travel separately, so text stays text.',
-    ),
-  ],
   797: [
     between(
       'A comment that runs as code',
@@ -797,35 +656,7 @@ console.log(failed ? failed + ' failed' : 'all tests pass')`,
       ),
     ),
   ],
-  803: [
-    first(
-      'Let the computer invent a hundred tests, find the bug and fix it.',
-      'You don’t need to know the right answer to test a sort. A rule is enough: the result has to be in order and must contain as many items as before. The program tries random lists.',
-      python(
-        `
-import random
 
-def my_sort(items):
-    return sorted(set(items))  # try sorted(items)
-
-for test in range(100):
-    items = [random.randint(1, 9)
-             for i in range(random.randint(0, 5))]
-    result = my_sort(items)
-    if len(result) != len(items):
-        print("test", test, "broke the rule")
-        print(items, "→", result)
-        break
-else:
-    print("100 random tests, no problem found")`,
-        'Look at the failing list: doubles disappear. Leave out the `set`.',
-        'sorted(set(items))  # try sorted(items) ~> sorted(items)',
-        'no problem found',
-      ),
-      'A set keeps each value only once. With `sorted(items)`, doubles survive and the rule holds.',
-      'Rules find mistakes that you’d never think of. The computer has more patience with strange inputs than you do.',
-    ),
-  ],
   804: [
     between(
       'A test that fails now and then',

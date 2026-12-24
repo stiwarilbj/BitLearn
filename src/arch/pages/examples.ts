@@ -1,5 +1,5 @@
 import { c, html, js, python } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { between, type Examples } from '../../run/lessons.ts'
 import { more } from './moreExamples.ts'
 
 export const examples: Examples = {
@@ -87,32 +87,7 @@ int main() {
       ),
     ),
   ],
-  548: [
-    first(
-      'Change the numbers so that the program prints “Hey” instead of “Hi!”.',
-      'A byte is only a pattern. The same three bytes are printed twice here, once as numbers and once as letters. Which one you see depends on the reader, not on the byte.',
-      c(
-        `
-#include <stdio.h>
 
-int main() {
-  char bytes[4] = {72, 105, 33, 0}; // e is 101, y is 121
-
-  for (int i = 0; i < 3; i++) {
-    printf("as a number: %3d   as a letter: %c\\n",
-           bytes[i], bytes[i]);
-  }
-  printf("all together: %s\\n", bytes);
-  return 0;
-}`,
-        'H is 72. The next two are 101 and 121.',
-        '{72, 105, 33, 0}; ~> {72, 101, 121, 0};',
-        'all together: Hey',
-      ),
-      'Letters are numbers from a table: 72 is H, 101 is e and 121 is y.',
-      'Bits have no meaning of their own. The program that reads them decides whether they’re a number, a letter or a color.',
-    ),
-  ],
   549: [
     between(
       'Look at a number byte by byte',
@@ -288,35 +263,7 @@ print("the reader sees:", read)`,
       ),
     ),
   ],
-  558: [
-    first(
-      'Everything here is made of NAND. Repair the OR gate, which has one mistake.',
-      'NAND says 0 only if both inputs are 1. From this single brick, you can build all the others. The program tests each gate against the operator that JavaScript already has.',
-      js(
-        `
-const nand = (a, b) => (a && b ? 0 : 1)
 
-const not = (a) => nand(a, a)
-const and = (a, b) => not(nand(a, b))
-const or = (a, b) => nand(a, not(b)) // flip both inputs
-
-let good = 0
-for (const a of [0, 1]) {
-  for (const b of [0, 1]) {
-    const ok = and(a, b) === (a & b) && or(a, b) === (a | b)
-    if (ok) good += 1
-    console.log(a, b, 'and', and(a, b), 'or', or(a, b), ok)
-  }
-}
-console.log(good, 'of 4 cases are right')`,
-        'Both inputs have to be flipped: `nand(not(a), not(b))`.',
-        'nand(a, not(b)) ~> nand(not(a), not(b))',
-        '4 of 4 cases are right',
-      ),
-      'With both inputs flipped, NAND says 0 only if a and b are both 0. That’s OR.',
-      'One kind of gate is enough to build every other one, and with them a whole computer.',
-    ),
-  ],
   560: [
     between(
       'Add two bits without a plus sign',
@@ -414,35 +361,7 @@ for event in events:
       ),
     ),
   ],
-  569: [
-    first(
-      'The full adder forgets something. Repair the carry, so that all eight cases are right.',
-      'Three bits go in: two digits and the carry from the column before. Two bits come out. The program tests all eight cases and compares them with ordinary math.',
-      js(
-        `
-function fullAdder(a, b, carryIn) {
-  const half = a ^ b
-  const sum = half ^ carryIn
-  const carry = a & b // also: | (half & carryIn)
-  return carry * 2 + sum
-}
 
-let right = 0
-for (let i = 0; i < 8; i++) {
-  const [a, b, c] = [i >> 2, (i >> 1) & 1, i & 1]
-  const result = fullAdder(a, b, c)
-  if (result === a + b + c) right += 1
-  console.log(a, '+', b, '+', c, '=', result)
-}
-console.log(right, 'of 8 cases are right')`,
-        'A carry can also come from the second half adder. Add `| (half & carryIn)`.',
-        'a & b // also: | (half & carryIn) ~> (a & b) | (half & carryIn)',
-        '8 of 8 cases are right',
-      ),
-      'Cases such as 1 + 0 + 1 have no carry from a and b alone. The second part catches them.',
-      'Two half adders and one OR make a full adder. Put 64 of them in a row and you can add any two numbers.',
-    ),
-  ],
   570: [
     between(
       'How far does the carry run?',
@@ -645,36 +564,7 @@ console.log('safe up to', Number.MAX_SAFE_INTEGER)`,
       ),
     ),
   ],
-  581: [
-    first(
-      'Add the numbers in a better order, so that the small ones aren’t lost.',
-      'A float keeps about seven digits. If you add 1 to a hundred million, the 1 is too small to matter and disappears. The same numbers in another order give a different result.',
-      c(
-        `
-#include <stdio.h>
 
-int main() {
-  int small_first = 0; // try 1
-  float total = 0;
-
-  if (!small_first) total += 100000000;
-  for (int i = 0; i < 1000; i++) {
-    total += 1; // a thousand single dollars
-  }
-  if (small_first) total += 100000000;
-
-  printf("total:    %.0f\\n", total);
-  printf("expected: 100001000\\n");
-  return 0;
-}`,
-        'Collect the small ones first with `small_first = 1`.',
-        'small_first = 0; // try 1 ~> small_first = 1;',
-        'total:    100001000',
-      ),
-      'A thousand ones add up to 1,000 first, and that’s large enough to survive next to a hundred million.',
-      'With floating point, the order of additions matters. Small numbers should meet other small numbers first.',
-    ),
-  ],
   583: [
     between(
       'Not a number, and proud of it',
@@ -833,35 +723,7 @@ int main() {
       ),
     ),
   ],
-  605: [
-    first(
-      'Reorder the fields so that the record gets smaller without losing anything.',
-      'An int wants an address that’s divisible by 4. If a single byte comes right before it, the compiler leaves three bytes empty. The order of the fields decides how many holes there are.',
-      c(
-        `
-#include <stdio.h>
 
-struct pet {
-  char size;   // 1 byte
-  int id;      // 4 bytes
-  char color;  // 1 byte, try it above the int
-};
-
-int main() {
-  printf("useful: 6 bytes\\n");
-  printf("one pet takes %ld bytes\\n", sizeof(struct pet));
-  printf("a million pets: %ld MB\\n",
-         sizeof(struct pet) * 1000000 / 1000000);
-  return 0;
-}`,
-        'Move `color` up, so that both small fields are next to each other.',
-        '  int id;      // 4 bytes\\n  char color;  // 1 byte, try it above the int ~>   char color;\\n  int id;',
-        'one pet takes 8 bytes',
-      ),
-      'Both small fields now share one group of four bytes. Only two bytes stay empty instead of six.',
-      'Put fields of the same size together. It costs nothing, and a million records get a third smaller.',
-    ),
-  ],
   610: [
     between(
       'Three knobs for the running time',

@@ -1,5 +1,5 @@
 import { python, sql } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { after, before, between, type Examples } from '../../run/lessons.ts'
 
 export const examples: Examples = {
   1: [
@@ -97,32 +97,7 @@ for distance in [5, 10, 300]:  # try 20
       ),
     ),
   ],
-  6: [
-    first(
-      'Run the program, then let it practice longer until its guess for 10 km is right.',
-      'This is supervised learning in four steps: guess, look at the answer key, measure the mistake and adjust a little. The true rule is 3 minutes per kilometer, but the program only sees examples.',
-      python(
-        `
-examples = [(1, 3), (2, 6), (4, 12)]  # km, minutes
-rounds = 2  # try 20
 
-pace = 0.0  # knows nothing yet
-for step in range(rounds):
-    for km, answer in examples:
-        guess = pace * km
-        mistake = answer - guess
-        pace += 0.02 * mistake * km
-
-print("learned pace:", round(pace, 2))
-print("10 km takes", round(10 * pace), "minutes")`,
-        'Two rounds aren’t enough. Set `rounds` to `20`.',
-        'rounds = 2  ~> rounds = 20  ',
-        '10 km takes 30 minutes',
-      ),
-      'Each round moves the pace a little closer to 3. After 20 rounds the mistakes are so small that nothing changes anymore.',
-      'Learning from labeled examples means correcting yourself many times. The answers do the teaching.',
-    ),
-  ],
   9: [
     between(
       'Shuffle first, then cut',
@@ -267,30 +242,7 @@ chart(costs, "Cost of guessing 0, 1, 2 …")`,
       ),
     ),
   ],
-  18: [
-    first(
-      'Change the model so that it charges 5 per kilometer and the ride of 10 km costs 53.',
-      'A line has two numbers. The intercept is what you pay before anything happens, and the slope is what every extra kilometer adds. Run the taxi meter first and look at the prices.',
-      python(
-        `
-start_price = 3    # the intercept
-per_km = 2         # the slope, try 5
 
-prices = []
-for km in [0, 1, 2, 10]:
-    price = start_price + per_km * km
-    prices.append(price)
-    print(km, "km costs", price)
-
-chart(prices[:3], "The first two kilometers")`,
-        'Change `per_km` to `5`. The start price stays the same.',
-        'per_km = 2  ~> per_km = 5  ',
-        '10 km costs 53',
-      ),
-      'The price at 0 km is still 3, because the slope has nothing to multiply there. Every kilometer now adds 5.',
-      'The intercept fixes where the line starts, and the slope fixes how fast it climbs. You can change one without the other.',
-    ),
-  ],
   20: [
     between(
       'Who causes the cost?',
@@ -408,33 +360,7 @@ chart(path, "Position after each step")`,
       ),
     ),
   ],
-  28: [
-    first(
-      'Find a step size that makes the program run away from the goal instead of toward it.',
-      'The learning rate decides how far one step goes. The lowest point sits at 0. With small steps the program creeps there, and with larger ones it jumps from side to side. Try a few before you decide.',
-      python(
-        `
-learning_rate = 0.1  # try 0.4, 0.9 and 1.1
 
-position = 10.0
-path = [position]
-for step in range(12):
-    slope = 2 * position
-    position -= learning_rate * slope
-    path.append(position)
-
-chart(path, "Distance from the goal")
-print("ended at", round(position, 2))
-if abs(position) > 10:
-    print("It ran away!")`,
-        'Go above `1`, for example `1.1`.',
-        'learning_rate = 0.1 ~> learning_rate = 1.1',
-        'It ran away!',
-      ),
-      'With 1.1, every step jumps over the goal and lands farther away than before. The mistakes grow instead of shrinking.',
-      'A larger learning rate is faster only up to a point. Beyond it, each step overshoots by more than it gains.',
-    ),
-  ],
   29: [
     between(
       'A slope from a handful of rows',
@@ -755,32 +681,7 @@ print("Will it sell?", answer)`,
       ),
     ),
   ],
-  51: [
-    first(
-      'Fill the basket so that its Gini impurity becomes 0.',
-      'Gini impurity answers a small question: if you draw two fruits, how likely are they to be different? A tidy basket scores 0. Run the program, then change what is inside.',
-      python(
-        `
-basket = ["apple", "apple", "pear", "pear"]  # change me
 
-def gini(items):
-    impurity = 1.0
-    for kind in set(items):
-        share = items.count(kind) / len(items)
-        impurity -= share * share
-    return impurity
-
-print("impurity:", round(gini(basket), 2))
-if gini(basket) == 0:
-    print("Perfectly tidy")`,
-        'Two draws can only always match if there is just one kind of fruit.',
-        '"pear", "pear"] ~> "apple", "apple"]',
-        'Perfectly tidy',
-      ),
-      'With one kind of fruit, two draws always match. The share is 1, and 1 minus 1 squared leaves 0.',
-      'Gini measures how mixed a group is. It’s highest for an even mix and 0 for a pure group.',
-    ),
-  ],
   52: [
     between(
       'Try every cut and keep the best',
@@ -907,35 +808,7 @@ print("distance:", distance(you, friend))`,
       ),
     ),
   ],
-  60: [
-    first(
-      'Find out who the most similar person is once both columns count equally.',
-      'Income is in dollars and age is in years, so a small gap in income drowns out a huge gap in age. The program looks for the person most like you. Run it before you change anything.',
-      python(
-        `
-you = (30, 50000)  # age, income
-people = {"Ann": (31, 52000), "Bo": (75, 50100)}
 
-scale_columns = False  # try True
-
-def gap(a, b):
-    age_gap = a[0] - b[0]
-    income_gap = a[1] - b[1]
-    if scale_columns:
-        age_gap /= 50         # typical range of ages
-        income_gap /= 100000  # typical range of incomes
-    return (age_gap ** 2 + income_gap ** 2) ** 0.5
-
-closest = min(people, key=lambda name: gap(you, people[name]))
-print("most like you:", closest)`,
-        'Set `scale_columns` to `True`.',
-        'scale_columns = False ~> scale_columns = True',
-        'most like you: Ann',
-      ),
-      'Without scaling, 100 dollars beat 45 years. Divided by their usual range, the 45 years become the larger gap.',
-      'Distances add up whatever units you feed them. Scaling makes sure that the unit doesn’t decide who is similar.',
-    ),
-  ],
   66: [
     between(
       'Everyone joins the closest truck',
@@ -1091,29 +964,7 @@ print("broken machines found:", found)`,
       ),
     ),
   ],
-  76: [
-    first(
-      'Choose a cutoff that finds every sick person.',
-      'Recall asks how many of the sick people you found. Precision asks how many of your alarms were right. Both come from the same cutoff. Move it and watch what the second number does.',
-      python(
-        `
-scores = [0.9, 0.8, 0.6, 0.5, 0.3, 0.2]
-sick   = [1,   1,   0,   1,   0,   0]
-cutoff = 0.7  # try other values
 
-alarms = [s for score, s in zip(scores, sick) if score >= cutoff]
-found = sum(alarms)
-
-print("recall:   ", found, "of", sum(sick), "sick people")
-print("precision:", found, "of", len(alarms), "alarms")`,
-        'The third sick person has a score of 0.5, so the cutoff can’t be higher than that.',
-        'cutoff = 0.7 ~> cutoff = 0.5',
-        'recall:    3 of 3',
-      ),
-      'At 0.5 all three are found, but a healthy person with 0.6 now gets an alarm as well.',
-      'Finding everyone costs some false alarms. Lowering the cutoff raises recall and usually lowers precision.',
-    ),
-  ],
   77: [
     between(
       'An average that can’t be fooled',

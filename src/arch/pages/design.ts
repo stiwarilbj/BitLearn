@@ -66,15 +66,6 @@ With 100 million elements, nothing’s in the cache. Now it’s all about bandwi
       ),
     ],
     [],
-    [
-      'Some programs compute a lot with each byte they load. Others mostly move data around. For each one, divide the operations by the bytes.',
-      'The bytes stay the same. How many operations do you need so that dividing them by 8 gives 2.5?',
-    ],
-    [
-      'It isn’t the number of operations that counts, but how many there are for each byte.',
-      'If the traffic stays the same, more work per byte is the only way up.',
-    ],
-    '64 ÷ 8 = 8.|16 ÷ 8 = 2.|8 ÷ 8 = 1.|2 ÷ 16 is only an eighth.',
   ),
   lesson(
     [
@@ -122,14 +113,6 @@ But it does tell you if it’s worth looking. If you’re at 55 of 60, leave it.
       ),
     ],
     [],
-    [
-      'A program runs only as fast as the tighter of two limits: how fast you compute, and how fast data arrives. Multiply first, then compare it with 80.',
-      'At first, 40 is the limit, and it comes from memory. Which change moves exactly this limit?',
-    ],
-    [
-      'First, the data sets the limit, and then the chip does. In between, there’s a sharp bend.',
-      'Improve what’s holding you back. Everything else changes nothing.',
-    ],
   ),
   lesson(
     [
@@ -180,14 +163,6 @@ After every improvement, the picture changes. So measure again before you go on.
       ),
     ],
     [],
-    [
-      'Before you improve a program, look at where the time goes. Half of the stalls disappear. What about the computing?',
-      'The computing stays at 40. How many of the 60 stall cycles may be left if it should be done in 65?',
-    ],
-    [
-      'Take the biggest piece. A small one can’t save much, however good you are.',
-      'The goal tells you how much has to go. Everything beyond that is extra.',
-    ],
   ),
   lesson(
     [
@@ -243,14 +218,6 @@ So a compiler has to weigh it all: fewer jumps against more registers, more para
       ),
     ],
     [],
-    [
-      'Five are taken, and each copy needs three more. How many copies fit, if there are 16 in total?',
-      'Now there are 20 registers. Take away the five that are always needed, and divide the rest.',
-    ],
-    [
-      'More copies are good, until the registers run out.',
-      'With more registers, the loop can be made wider.',
-    ],
   ),
   lesson(
     [
@@ -298,15 +265,6 @@ This is how teams try out hundreds of variants before a single one is built. Out
       ),
     ],
     [],
-    [
-      'An improvement in one place can cost you something elsewhere. Only the total time counts. For each one, divide the cycles by the clock rate.',
-      'For each design, multiply cycles by 100 and divide by the clock. Which one stays below 95?',
-    ],
-    [
-      'Fewer cycles are no help if each of them takes longer.',
-      'The best design isn’t the best at any one thing. It has the smallest product.',
-    ],
-    '2 ÷ 2 = 1.|1.5 ÷ 1.5 = 1.|1.5 ÷ 2 = 0.75.|2 ÷ 4 = 0.5.',
   ),
   lesson(
     [
@@ -359,14 +317,6 @@ A weather forecast still takes an hour, but now with a grid ten times finer. The
       ),
     ],
     [],
-    [
-      'Extra cores help only with the part that can be shared. Split the 100 into two parts, and divide only one of them.',
-      'For each number of cores, add three things: the fixed part, the divided part, and the talking. Where’s the smallest sum?',
-    ],
-    [
-      'What can’t be shared is left over in the end, no matter how many are helping.',
-      'At some point, talking to each other costs more than the help is worth.',
-    ],
   ),
   lesson(
     [
@@ -430,14 +380,6 @@ No. What counts is what’s there in the end: the right value at the right addre
       ),
     ],
     [],
-    [
-      'The program adds two numbers and stores the result. Eight bits aren’t enough for 300. What’s left of it?',
-      'After ADD, the accumulator has the result, but memory doesn’t know about it yet. When is it there as well?',
-    ],
-    [
-      'It’s only finished when the result is in its place.',
-      'First the register, and then memory: each instruction changes only one of them.',
-    ],
   ),
   lesson(
     [
@@ -484,14 +426,6 @@ What’s left is being clever: special chips, more cores, better use of caches. 
 They’re fetching instructions, guessing at branches, keeping copies, waiting for memory. All of it for a few letters on a screen. There’s no magic in there. But it’s a wonder all the same.`,
         shelf('Switches:12|Gates:9|Cores:4|You:1'),
       ),
-    ],
-    [
-      'The first two bits say *what*, and the other six say *where*. 01 stands for ADD. What’s still missing for the calculation?',
-      'Go through the seven stages for ADD, and then for STORE. What has to have happened before the 44 can be stored?',
-    ],
-    [
-      'You can’t add something that you haven’t fetched yet.',
-      'Every step needs the result of the one before. That’s the whole secret of a computer.',
     ],
   ),
 ]

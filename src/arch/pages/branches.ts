@@ -79,15 +79,6 @@ How can that be? Because programs are creatures of habit. An error check almost 
       ),
     ],
     [],
-    [
-      'When a program reaches a fork, the processor doesn’t know yet which way it will go. So it guesses and keeps running. What’s that work worth in each case?',
-      'The loop starts again at address 16, but the branch hasn’t been decided yet. Which guess sends the processor back there?',
-    ],
-    [
-      'A right guess costs nothing. A wrong one costs about as much as waiting would have.',
-      'The guess decides what’s fetched next, long before the condition is known.',
-    ],
-    'The work counts, as if it had been known.|It was the wrong work.|Nothing was started, so nothing’s lost or won.',
   ),
   lesson(
     [
@@ -130,14 +121,6 @@ That doesn’t change the guess in the chip. But the instructions that are neede
       ),
     ],
     [],
-    [
-      '',
-      'The guess is always “doesn’t jump”. So it’s right only when the branch really falls through. How many T may there be if three of eight guesses should be right?',
-    ],
-    [
-      'For a loop, even the simplest guess is surprisingly good.',
-      'A fixed guess is right exactly as often as the program happens to agree with it.',
-    ],
   ),
   lesson(
     [
@@ -189,15 +172,6 @@ So two branches can end up with the same entry and confuse each other, like two 
       ),
     ],
     [],
-    [
-      'The simplest predictor remembers one thing: what happened last time. Compare each outcome with the one right before it. Where do they differ?',
-      'The index starts at 0. Find the exit, the N, and then look at what comes right after it.',
-    ],
-    [
-      'A single surprise leads to two mistakes: one now, and one when things go back to normal.',
-      'After an exit, it still believes in “no jump”, just when the loop starts again.',
-    ],
-    'This is where it starts.|The same as before.|Still the same as before.|It expected another T.|It had just learned N.|Back to normal again.|Still the same as before.|The next surprise.',
   ),
   lesson(
     [
@@ -251,14 +225,6 @@ Is it enough? With 15 cycles lost each time and a branch at every fifth instruct
       ),
     ],
     [],
-    [
-      'With two bits, a predictor needs two surprises in a row before it changes its mind. Go step by step: T is one up, N is one down, and there’s a ceiling at 3.',
-      'It starts at 3 and says “jump” as long as it’s at 2 or 3. How many steps down does it take?',
-    ],
-    [
-      'A single exception isn’t enough to change its mind.',
-      'Only the second surprise in a row pushes it over the line.',
-    ],
   ),
   lesson(
     [
@@ -311,14 +277,6 @@ Others use tiny neural networks that learn while the program is running. They ha
       ),
     ],
     [],
-    [
-      'T, N, T, N. What does the last outcome tell you here? And what does the next one do?',
-      'There are eight outcomes in all. Work out for each predictor how many it gets right.',
-    ],
-    [
-      'If something keeps alternating, “same as last time” is always wrong.',
-      'The clever one isn’t always the best. It depends on the pattern.',
-    ],
   ),
   lesson(
     [
@@ -373,14 +331,6 @@ That’s why it’s checked every single time: the instruction is decoded, the r
       ),
     ],
     [],
-    [
-      '“It jumps” is only half an answer. What else do you have to know before you can fetch the next instruction?',
-      'Look through the table for the entry with target 3. Which address belongs to it?',
-    ],
-    [
-      'Without a target, even the best guess is no use.',
-      'The table is searched by the address of the branch, not by its target.',
-    ],
   ),
   lesson(
     [
@@ -442,14 +392,6 @@ The results disappear, but the memory near the core has changed: some values are
       ),
     ],
     [],
-    [
-      'Which instructions are only there because of the wrong guess? Everything older than the branch was needed in any case.',
-      'The branch itself was right to be there. Which entries came in only after it, from the wrong road?',
-    ],
-    [
-      'The wrong path is erased, and what came before it stays.',
-      'Anything that may still be wrong must not leave a mark anywhere.',
-    ],
   ),
   lesson(
     [
@@ -512,14 +454,6 @@ But it still processes one instruction after the other. If one of them has to wa
           'One bit=Bets on **the same as last time**.|Two bits=Needs **two surprises** to change its mind.|History=Recognizes **patterns**.|Target buffer=Knows **where** it goes.',
         ),
       ),
-    ],
-    [
-      '',
-      '100 cycles are needed in any case, and 120 are allowed. How many mistakes at 5 cycles each fit into the rest?',
-    ],
-    [
-      'How often, how wrong, how expensive: multiply the three, and you have the price.',
-      'If you know your budget, you know how good the guesses have to be.',
     ],
   ),
 ]

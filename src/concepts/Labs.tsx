@@ -1,10 +1,10 @@
 import { useState, type PointerEvent } from 'react'
-import { ArrowLeft, ArrowRight, RotateCcw, Undo2, Trash2, PencilLine, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, RotateCcw, Undo2, Trash2, PencilLine } from 'lucide-react'
 import { Figure, Slider, Switches } from '../llm/Visual'
 import { Steps } from '../Steps'
-import { conceptLabs, conceptLessons, conceptUnits, type ConceptLesson } from './course'
+import { conceptLabs, conceptLessons, conceptUnits } from './course'
 import { grid, bars, scene, ribbon, line, nums, sum } from './tools'
-import { drawRound, backlog, lookup, waterfall, prices, reservations } from './simulation'
+import { backlog, lookup, waterfall, prices, reservations } from './simulation'
 
 function Sketch() {
   const [strokes, draw] = useState<string[]>([])
@@ -24,7 +24,7 @@ function Sketch() {
       <div>
         <b>
           <PencilLine size={18} />
-          Sketchpad
+          Draw it yourself
         </b>
         <button disabled={!strokes.length} onClick={() => draw((s) => s.slice(0, -1))}>
           <Undo2 size={16} /> Undo
@@ -59,156 +59,60 @@ function Sketch() {
   )
 }
 
-function InterviewQuestion({
-  lesson,
-  index,
-  total,
-  rate,
-}: {
-  lesson: ConceptLesson
-  index: number
-  total: number
-  rate: (ready: boolean) => void
-}) {
-  const [phase, advance] = useState(0)
-  return (
-    <>
-      <div className="cs-count">
-        Question {index + 1} of {total} · {conceptUnits[lesson.unit]}
-      </div>
-      <h2>{lesson.prompt}</h2>
-      <div className="lm-fields cs-response">
-        <label>
-          Your reasoning
-          <textarea
-            spellCheck={false}
-            placeholder="Say your answer aloud or jot it down here. What assumption matters? Can you give an example?"
-          />
-        </label>
-        <Sketch />
-      </div>
-      {phase > 0 && (
-        <div className="cs-answer">
-          <b>{lesson.choices[0]}</b>
-          <p>{lesson.why}</p>
-          <strong>Follow-up</strong>
-          <div>{lesson.followup}</div>
-          {phase === 2 && (
-            <p>
-              <b>Sample answer</b>
-              <br />
-              {lesson.sample}
-            </p>
-          )}
-        </div>
-      )}
-      {phase < 2 ? (
-        <div className="lm-lab-actions">
-          <button className="primary" onClick={() => advance(phase + 1)}>
-            {phase === 0 ? 'Compare answer' : 'Show sample answer'} <ArrowRight />
-          </button>
-        </div>
-      ) : (
-        <>
-          <p>Did you explain the mechanism and address the follow-up?</p>
-          <div className="lm-lab-actions">
-            <button onClick={() => rate(false)}>
-              <RotateCcw />
-              Practice again
-            </button>
-            <button className="primary" onClick={() => rate(true)}>
-              <Check />I can explain it
-            </button>
-          </div>
-        </>
-      )}
-    </>
-  )
-}
-
+// Interview questions to read through, with an answer next to each of them
 function Interview() {
-  const [unit, setUnit] = useState(-1),
-    [size, setSize] = useState(0),
-    [deck, deal] = useState<ConceptLesson[]>([]),
-    [marks, mark] = useState<boolean[]>([])
-  function begin(questions: ConceptLesson[]) {
-    deal(questions)
-    mark([])
-    window.scrollTo(0, 0)
+  const [unit, setUnit] = useState(0),
+    [at, go] = useState(0)
+  const deck = conceptLessons.filter((l) => l.unit === unit),
+    l = deck[at]
+  const step = (n: number) => {
+    if (deck[at + n]) return go(at + n)
+    setUnit((unit + n + conceptUnits.length) % conceptUnits.length)
+    go(n > 0 ? 0 : 7)
   }
-  const review = deck.filter((_, i) => !marks[i])
   return (
     <section className="lm-stage cs-room">
-      {!deck.length ? (
-        <>
-          <img src="./concepts.webp" width={148} alt="" />
-          <h2>Choose your interview</h2>
-          <label>
-            Topic{' '}
-            <select aria-label="Interview topic" value={unit} onChange={(e) => setUnit(+e.target.value)}>
-              <option value={-1}>All 14 units</option>
-              {conceptUnits.map((name, i) => (
-                <option key={name} value={i}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <Switches items={['5 questions', '8 questions']} index={size} change={setSize} />
-          <div className="lm-lab-actions">
-            <button
-              className="primary"
-              onClick={() =>
-                begin(
-                  drawRound(
-                    conceptLessons.filter((l) => unit === -1 || unit === l.unit),
-                    size ? 8 : 5,
-                  ),
-                )
-              }
-            >
-              Start interview <ArrowRight />
-            </button>
-          </div>
-        </>
-      ) : marks.length < deck.length ? (
-        <InterviewQuestion
-          key={marks.length}
-          lesson={deck[marks.length]}
-          index={marks.length}
-          total={deck.length}
-          rate={(ready) => {
-            mark([...marks, ready])
-            window.scrollTo(0, 0)
+      <label>
+        Topic{' '}
+        <select
+          aria-label="Interview topic"
+          value={unit}
+          onChange={(e) => {
+            setUnit(+e.target.value)
+            go(0)
           }}
-        />
-      ) : (
-        <>
-          <h2>Interview recap</h2>
-          <p>
-            {review.length ? review.length + ' to practice again' : 'You marked every answer ready.'}{' '}
-            Choose a question to revisit its lesson.
-          </p>
-          {deck.map((l, i) => (
-            <a className="cs-review" key={l.id} href={'#lesson/' + l.id}>
-              <span>{l.title}</span>
-              <b>{marks[i] ? 'Ready' : 'Review'}</b>
-            </a>
+        >
+          {conceptUnits.map((name, i) => (
+            <option key={name} value={i}>
+              {name}
+            </option>
           ))}
-          <div className="lm-lab-actions">
-            {!!review.length && (
-              <button className="primary" onClick={() => begin(review)}>
-                Retry marked questions
-              </button>
-            )}
-            <button onClick={() => begin([])}>New interview</button>
-          </div>
-        </>
-      )}
-      <p className="lm-hint">
-        Untimed and self-assessed. BitLearn doesn’t record audio. Notes and sketches disappear when you
-        leave a question.
-      </p>
+        </select>
+      </label>
+      <div className="cs-count">
+        {l.title} · {at + 1} of {deck.length}
+      </div>
+      <h2>{l.prompt}</h2>
+      <div className="cs-answer">
+        <b>{l.answer}</b>
+        <p>{l.why}</p>
+        <strong>If they want to know more</strong>
+        <div>{l.followup}</div>
+        <p>{l.sample}</p>
+      </div>
+      <Sketch key={l.id} />
+      <div className="lm-lab-actions">
+        <button onClick={() => step(-1)}>
+          <ArrowLeft />
+          Previous question
+        </button>
+        <button className="primary" onClick={() => step(1)}>
+          Next question <ArrowRight />
+        </button>
+      </div>
+      <a className="lm-link" href={'#lesson/' + l.id}>
+        Try it out in the lesson <ArrowRight />
+      </a>
     </section>
   )
 }
@@ -345,7 +249,11 @@ function Query() {
     { rows, examined, returned } = lookup(plan, name, day)
   return (
     <>
-      <Switches items={['Table scan', 'Customer index', 'Customer + day']} index={plan} change={select} />
+      <Switches
+        items={['Table scan', 'Customer index', 'Customer + day']}
+        index={plan}
+        change={select}
+      />
       <section className="lm-stage">
         <h2>
           Orders for {name} since day {day}
@@ -376,8 +284,8 @@ function Query() {
       </section>
       <p>
         Each tile names a customer and a day. A customer-only index narrows the candidates to one person.
-        A composite index can also seek to the first requested day. Try day one to see when the second key
-        stops saving checks.
+        A composite index can also seek to the first requested day. Try day one to see when the second
+        key stops saving checks.
       </p>
     </>
   )

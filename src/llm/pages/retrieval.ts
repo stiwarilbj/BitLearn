@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, fmt, pct, plane, ribbon, swap, tune } from '../model.ts'
-import { place, rank, sort, spot } from '../../play/model.ts'
 import {
   box,
   choose,
@@ -9,6 +8,7 @@ import {
   dial,
   labels,
   lengths,
+  lesson,
   loop,
   machine,
   map,
@@ -16,7 +16,6 @@ import {
   steps,
   story,
   talk,
-  teach,
   tiles,
   venn,
   versus,
@@ -26,7 +25,7 @@ import {
 const nums10 = '1|2|3|4|5|6|7|8|9|10'
 const range = (a: number, b: number) => Array.from({ length: b - a }, (_, i) => a + i)
 export const retrieval = [
-  teach(
+  lesson(
     [
       page(
         'An open-book exam',
@@ -78,19 +77,8 @@ A lookup has three advantages. You can correct a page in a minute. You can show 
         ),
       ),
     ],
-    [
-      'Common knowledge may be stored in the weights, but private or recent facts have to be supplied.',
-      'The search has to come before the answer, because the answer can only use what is in the prompt.',
-    ],
-    sort(
-      'Which of these could a model know from training, and which would it have to look up?',
-      'Likely in its weights|Has to be looked up',
-      'The capital of France>0|How photosynthesis works>0|Your company’s vacation policy>1|This morning’s exchange rate>1|Page 40 of your contract>1',
-      'Was it public, common and old enough to be in the training text?',
-      'The first two appear in countless documents. The others are private or too recent, and a model that answers them without a source is guessing.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Cutting up the library',
@@ -167,20 +155,8 @@ for piece in pieces:
         ),
       ),
     ],
-    [
-      'A cut between a rule and its exception produces a chunk that is true to the text and still misleading.',
-      'A small overlap keeps a sentence whole even when a boundary falls inside it.',
-    ],
-    spot(
-      'A shop’s policy was cut into chunks. A customer asks whether a sale item can be returned. Which chunk would lead to the wrong answer if it were found alone?',
-      'You can return any item within 30 days,|except for sale items, which cannot be returned.|Shipping takes three days.|The shop opens at nine.',
-      '0',
-      1,
-      'Look for a sentence that isn’t finished.',
-      'The first chunk promises returns for everything. Its exception went into the next chunk, where the search may never look.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Search by meaning',
@@ -256,19 +232,8 @@ It's an easy mistake to make. Someone upgrades the model, new questions use the 
         ),
       ),
     ],
-    [
-      'Dense retrieval ranks by meaning, so a page can come first without sharing a word with the question.',
-      'A document scores highest when the question points the same way it does.',
-    ],
-    rank(
-      'A customer asks “How do I get my money back?” Rank these pages as a good meaning-based search would.',
-      'Refund policy|Exchanging an item|Shipping times|The history of our company',
-      ['Closest in meaning', 'Furthest away'],
-      'Think about what the customer wants, not which words they used.',
-      'None of the pages contains “money back”. The order comes from meaning: refunds, then the related topic of exchanges, then other shop matters, then something else altogether.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'When only the exact word will do',
@@ -326,19 +291,8 @@ Word search doesn't know that a *couch* is a *sofa*. Meaning search barely notic
         venn('Exact codes', 'Everyday questions', 'Same meaning', 'lbr'),
       ),
     ],
-    [
-      'Exact codes and vague descriptions need different kinds of search.',
-      'The mix decides the winner, and near the middle a small change can flip it.',
-    ],
-    sort(
-      'Which kind of search suits each question better?',
-      'Exact words|Meaning',
-      'part ZX-41>0|error E1047>0|shoes that won’t hurt my feet>1|how to calm a crying baby>1',
-      'Would changing one character change what they want?',
-      'Codes must match to the letter. The other two could be answered by a page that uses entirely different words.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'If it isn’t there, it isn’t there',
@@ -404,12 +358,8 @@ It takes a minute, and it tells you which half of the system to work on. We'll u
         versus('Right with the passage: Fix the search', 'Still wrong: Look at the model or prompt'),
       ),
     ],
-    [
-      'A passage that was cut from the list can’t influence the answer, however close it came.',
-      'Including one more result can be the difference between having the evidence and not having it.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Skim first, then read',
@@ -470,20 +420,8 @@ You can even draw a line. If the best passage scores badly, pass on none at all 
         waffle('Read by the model:3|Passed the first round:97'),
       ),
     ],
-    [
-      'Careful reading is affordable only because the fast search has cut the pile down first.',
-      'A reranker can promote a passage that the first search undervalued, provided it was in the list.',
-    ],
-    place(
-      'A careful model needs 10 milliseconds per document. For a million documents, that is almost three hours. How long does it take for 100 candidates?',
-      [0, 10, 1],
-      ' s',
-      '100 × 10 milliseconds, and 1,000 milliseconds make a second.',
-      'One second. A quick first round makes the careful second one affordable.',
-      0.5,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'It writes the order, someone else cooks',
@@ -542,20 +480,8 @@ The loop is powerful, and it lets mistakes pile up. If each step works 95% of th
         ),
       ),
     ],
-    [
-      'A model’s call is only a proposal, and it can be badly formed. The program has to check it.',
-      'Checking comes before running, and the model answers only after the result has come back.',
-    ],
-    spot(
-      'The user asked for 19 + 23, and the model proposed this call. Tap the line your program should reject.',
-      'tool: calculator|operation: add|first number: 19|second number: "about twenty"',
-      '3',
-      1,
-      'Could a calculator use every line as it stands?',
-      'A calculator can’t add “about twenty”. The call looks tidy, but looking tidy isn’t the same as being valid, so check each argument before running anything.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A citation is not proof',
@@ -615,16 +541,5 @@ You'll have noticed how often the question was "how do we *know* it works?" That
         loop('Cut and index|Search|Rerank|Answer and check'),
       ),
     ],
-    [
-      'A claim can be supported, contradicted or simply not mentioned, and only the first counts as grounded.',
-      'Being about the right museum is not enough. Each claim needs its own support in the notice.',
-    ],
-    sort(
-      'The notice says: “Saturday 10 to 5. Sunday closed. Weekdays 9 to 5.” Judge each claim using only the notice.',
-      'Supported|Contradicted|Not mentioned',
-      'It opens at 10 on Saturday>0|You can visit on Sunday at noon>1|It opens at 8 on Mondays>1|Saturday entry is free>2|There is a café>2',
-      'If the notice is silent, that is a verdict of its own.',
-      'Free entry and the café may well be true. The notice just can’t tell you, so an answer that cites it for either one is overreaching.',
-    ),
   ),
 ]

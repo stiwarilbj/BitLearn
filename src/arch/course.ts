@@ -68,13 +68,11 @@ export const archLessons: ArchLesson[] = [
   parallel,
 ]
   .flat()
-  .map(({ title, prompt, choices, hint, why, demo, goal, reason }, i) => ({
+  .map(({ title, prompt, why, demo, goal, reason }, i) => ({
     id: 545 + i,
     unit: Math.floor(i / 8),
     title,
     prompt,
-    choices,
-    hint,
     why,
     demo,
     minutes: [6, 7, 7, 8, 8, 9, 9, 11][i % 8],

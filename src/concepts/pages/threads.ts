@@ -65,15 +65,6 @@ The switch can happen *between* two steps. Reading is one, and writing is anothe
       ),
     ],
     [],
-    [
-      'One line of code is three steps: read, add, write. Another thread can slip in between any of them. What has to happen before the first write?',
-      'B should build on what A has done. So when does B have to read?',
-    ],
-    [
-      'The update gets lost between reading and writing.',
-      'If they don’t overlap, nothing can get lost.',
-    ],
-    'A knows only the 5.|B knows only the 5 as well.|One more than 5.|The same again. A’s work is gone.',
   ),
   lesson(
     [
@@ -120,15 +111,6 @@ So you give each account a lock of its own. That’s faster, but it brings a new
       ),
     ],
     [],
-    [
-      'A lock has to cover everything that belongs together. Covering only the write isn’t enough. Which lines make one decision?',
-      'What has to stay true between the check and the change? Everything needed for that goes inside, and nothing else.',
-    ],
-    [
-      'Checking and acting belong together. Whatever’s slow stays outside.',
-      'As much as necessary under the lock, and as little as possible.',
-    ],
-    'It’s slow, and nobody else needs it.|This is where it’s decided.|This has to follow without a gap.|Nobody should have to wait for this.',
   ),
   lesson(
     [
@@ -176,15 +158,6 @@ You can have a list of all threads printed out. If two of them have been waiting
       ),
     ],
     [],
-    [
-      'Threads can fail to get anywhere in more than one way, and each has its own name. For each scene, ask: are they moving? And is anyone getting through?',
-      'They wait in a circle. If everyone always took the same one first, could a circle still form?',
-    ],
-    [
-      'Standing still, dancing around each other, never getting a turn: three different illnesses.',
-      'If everyone goes in the same order, nobody can hold what the other needs first.',
-    ],
-    'Nobody moves, and nobody lets go.|They move, but only around each other.|The others keep getting ahead.|Nobody waits. The result is just wrong.',
   ),
   lesson(
     [
@@ -231,14 +204,6 @@ After a few days, none are left, and everything stands still. That’s why givin
       ),
     ],
     [],
-    [
-      'A semaphore lets a fixed number in at a time, like a parking lot with a counter at the gate. How many leave each second, so that the next ones can come in?',
-      'Three get in, and the rest wait. How many have to arrive so that four are left over?',
-    ],
-    [
-      'The line gets shorter by as many as the lot can hold.',
-      'Whoever doesn’t get a place waits. It’s a simple subtraction.',
-    ],
   ),
   lesson(
     [
@@ -296,14 +261,6 @@ In an interview, you may be asked to build one from scratch. Then show that you 
       ),
     ],
     [],
-    [
-      'Someone called: *there’s something new!* But the shelf’s empty. Perhaps somebody was faster. What do you do now?',
-      'First look, then sleep, then look again. Where is the lock given up, and where is it taken back?',
-    ],
-    [
-      'A wake-up call is a hint, not a guarantee.',
-      'Sleeping gives up the lock, and waking takes it back. Then you look again.',
-    ],
   ),
   lesson(
     [
@@ -358,15 +315,6 @@ If it’s waiting for thousands of slow connections, a chat server for example, 
       ),
     ],
     [],
-    [
-      'An event loop is one waiter serving many tables. While they carve a roast at one table, all the others wait. So for each one, ask: is it waiting, or is it working?',
-      'There are 80 ms of work in all. How many pieces do you need if none may be longer than 10?',
-    ],
-    [
-      'Waiting doesn’t block anyone. Computing blocks everyone.',
-      'The work stays the same, but in between, others get their turn.',
-    ],
-    'The database is working, not we.|The clock runs by itself.|That’s pure computing.|It’s slow on purpose.',
   ),
   lesson(
     [
@@ -418,14 +366,6 @@ What you should be able to say: *I share data only with a lock or an atomic vari
       ),
     ],
     [],
-    [
-      'The flag says *ready*. But what does the reader have to be able to count on when they see it?',
-      'First the contents, then the flag. And on the other side? First look at the flag, then at the contents.',
-    ],
-    [
-      '“Ready” is a promise about everything that was done before.',
-      'If one of the two sides leaves out its part, the promise doesn’t hold.',
-    ],
   ),
   lesson(
     [
@@ -486,14 +426,6 @@ if not answers:
           'an endless loop',
         ),
       ),
-    ],
-    [
-      'Both have seen the same seat. It’s too late to warn them now. So where can it still be decided who gets it?',
-      'There’s one seat. The first one gets it. What has to be true for the second one to get a *no*?',
-    ],
-    [
-      'It’s decided where the seat is kept, not where it’s displayed.',
-      'If checking and booking are one step, there’s only one winner.',
     ],
   ),
 ]

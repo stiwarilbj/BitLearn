@@ -70,15 +70,6 @@ Nearly everything interesting has a *before*. Without memory, a computer would b
       ),
     ],
     [],
-    [
-      'Some circuits only calculate, and others remember. Ask whether the same input could need a different answer next time.',
-      'Follow the counter tick by tick. It has only two bits, so at some point it starts again from the beginning.',
-    ],
-    [
-      'If the answer depends on what was before, something has to remember it.',
-      'The next state comes from the old one. That’s why the counter moves on, although nothing changes at its input.',
-    ],
-    'The digits are all it needs.|Both bits are right there.|It has to know the last count.|It has to know what’s been pressed so far.|The same press has two effects.',
   ),
   lesson(
     [
@@ -132,15 +123,6 @@ print("second door:", "open" if clock else "closed")`,
       ),
     ],
     [],
-    [
-      '',
-      'The latch is closed, and still the input is already high. Look for the first moment at which both are true.',
-    ],
-    [
-      'A latch passes everything on while it’s open. A flip-flop only looks for a moment.',
-      'A closed latch keeps its old value, whatever happens outside.',
-    ],
-    'The door is still open.|The camera has already clicked.|There’s nothing to hold it back.',
   ),
   lesson(
     [
@@ -205,14 +187,6 @@ But nobody looks. The next click comes only when everything has calmed down. Tha
         waves('Clock:001111000011|Gates:000101101111|Output:000000000011', [3, 4, 5, 6, 7]),
       ),
     ],
-    [
-      'The camera clicks only when the clock *rises*. What does it do at every other moment?',
-      'Go through the rising edges one by one, and look at the data at each of them. When is it a 1 for the first time?',
-    ],
-    [
-      'Between two edges, the input may do what it likes. Nobody’s looking.',
-      'Only what’s there at the edge counts. A change right after it has to wait.',
-    ],
   ),
   lesson(
     [
@@ -266,14 +240,6 @@ print("edges:", edges, "(there should be just one)")`,
       ),
     ],
     [],
-    [
-      'The edge comes, but nobody has given permission to write. What does the register do with the new value?',
-      'Two things have to come together: an edge, and permission. Find the first edge at which both are there and the data is 0.',
-    ],
-    [
-      'Without permission, an edge is just a tick. The old value stays.',
-      'The first edge with a 0 is wasted if writing isn’t allowed yet.',
-    ],
   ),
   lesson(
     [
@@ -334,12 +300,6 @@ So a faster clock doesn’t only shorten the calculating. The fixed parts stay j
         runs('5 ns:work work work work setup|3 ns:work work setup - -'),
       ),
     ],
-    ['', 'The edge comes at 8. How long before that does the data have to be calm? Count back.'],
-    [
-      'The moment of the picture has a small width, before and after the edge.',
-      'If you arrive in time and then stay calm, you’re safe. One tick later is too late.',
-    ],
-    'Long before the picture is taken.|The picture has long been taken.|In the middle of getting ready.|The picture is still being taken.',
   ),
   lesson(
     [
@@ -393,14 +353,6 @@ print("tick:", max([slow] + others), "ns")`,
       ),
     ],
     [],
-    [
-      'The next edge may come only when everyone has arrived. So which of the paths decides how long that takes?',
-      'Three delays come one after the other. Add them up. The clock can’t be any shorter.',
-    ],
-    [
-      'One slow path is enough to slow down the entire chip.',
-      'Not only the calculating counts. The storage cell at each end needs its time as well.',
-    ],
   ),
   lesson(
     [
@@ -452,14 +404,6 @@ print("bits:", bits, " unused patterns:", 2 ** bits - states)`,
       ),
     ],
     [],
-    [
-      '',
-      'You need two presses that lead from Idle to Open. Which key takes you to the state in between?',
-    ],
-    [
-      'The state is a very short summary of everything that’s happened so far.',
-      'The same key does different things, depending on where you are.',
-    ],
   ),
   lesson(
     [
@@ -521,14 +465,6 @@ What’s still missing is a proper calculator. We’ll build one in the next uni
           'Latch=A **door**. It follows as long as it’s open.|Flip-flop=A **camera**. It looks only at the edge.|Critical path=The **slowest** route. It sets the pace.|State machine=A few states and the **rules** between them.',
         ),
       ),
-    ],
-    [
-      'The two clocks know nothing of each other. So the signal may change at exactly the wrong moment. What does the second stage give it?',
-      'First catch the signal, then wait, and only then look again. When may the rest of the chip use it?',
-    ],
-    [
-      'The first flip-flop may hesitate. By the time the second one looks, it’s usually made up its mind.',
-      'The waiting is the actual protection, not the second flip-flop.',
     ],
   ),
 ]

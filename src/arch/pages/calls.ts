@@ -75,14 +75,6 @@ This is one of the oldest tricks of attackers. They send a text that’s too lon
       ),
     ],
     [],
-    [
-      '',
-      'The return leads to the instruction *after* the call. So where does the call itself have to be if it goes on at 96?',
-    ],
-    [
-      'What’s noted is where the call would have gone on, not where it was.',
-      'How far away the function is doesn’t matter. The way back depends only on the call.',
-    ],
   ),
   lesson(
     [
@@ -145,14 +137,6 @@ This saves time, but there’s a catch: secrets like passwords can lie around th
       ),
     ],
     [],
-    [
-      'A stack grows downward in memory on most machines, so each push makes the address smaller. Three pushes, 8 bytes each: how far down is that?',
-      'It starts at 128 and should be at 96. How far is that, and how many steps of 8 bytes does it take?',
-    ],
-    [
-      'Each push moves the pointer down, by exactly the size of what’s put there.',
-      'The pointer is the only thing that moves. Nothing is copied or cleared.',
-    ],
   ),
   lesson(
     [
@@ -229,15 +213,6 @@ That’s why variables inside a function are so cheap. And it’s why you must n
       ),
     ],
     [],
-    [
-      '',
-      'The first frame begins at 160, and each one takes up 16 bytes. How many frames down is the one with the cell 116?',
-    ],
-    [
-      'Each call has its own frame, so its variables can’t disturb anyone else’s.',
-      'The position within a frame is always the same. Only where the frame starts changes.',
-    ],
-    'It waits until everything’s over.|It’s waiting for the next one.|This one is waiting, too.|It has nothing left to wait for.',
   ),
   lesson(
     [
@@ -281,15 +256,6 @@ On ARM, the first eight arguments are in the registers x0 to x7, and the result 
       ),
     ],
     [],
-    [
-      'Functions share the registers, so they need an agreement about who tidies up. For each place, ask who’s allowed to write there.',
-      'Two questions for each value: is it still needed later? And might the function overwrite it? Only if both are true does it have to be saved.',
-    ],
-    [
-      'Whether a value survives depends on the agreement, not on luck.',
-      'What nobody needs any more doesn’t have to be saved. That’s the cheapest solution of all.',
-    ],
-    'The other side has to restore it.|Nobody else writes there.|The function may use it freely.',
   ),
   lesson(
     [
@@ -357,14 +323,6 @@ With a million records, that’s 4 megabytes for free. All it takes is swapping 
       ),
     ],
     [],
-    [
-      'Draw the borders in your mind: 0 to 3, 4 to 7, 8 to 11. The read starts at 3 and is four bytes long. Which blocks does it touch?',
-      'The four bytes should stick out over a border. What’s the first starting point for which that’s true?',
-    ],
-    [
-      'A value that crosses a border costs two trips instead of one.',
-      'If you start at the beginning of a block, you never cross a border.',
-    ],
   ),
   lesson(
     [
@@ -408,14 +366,6 @@ So good programs don’t ask for each letter separately. They collect 8,000 of t
       ),
     ],
     [],
-    [
-      'If a program could choose the address itself, it could jump anywhere inside the operating system. So who’d better decide?',
-      'First comes the jump, then the look at the request, then the work. In which phase is the request checked?',
-    ],
-    [
-      'A program can knock on the door, but it can’t choose where it comes in.',
-      'Being inside isn’t enough. The request itself still has to be checked.',
-    ],
   ),
   lesson(
     [
@@ -467,15 +417,6 @@ All registers are saved, someone else gets their turn, and later everything’s 
       ),
     ],
     [],
-    [
-      '',
-      'The load at 100 didn’t get its data. Which address leads to exactly this instruction, not to the one before or after it?',
-    ],
-    [
-      'If the work wasn’t done, it’s repeated. If it was, the program goes on.',
-      'One instruction too early repeats something, and one too late skips it.',
-    ],
-    'It hasn’t done its work yet.|Its work is already done.|There’s nothing to go back to.',
   ),
   lesson(
     [
@@ -539,14 +480,6 @@ The machine is complete. It’s correct, and it’s slow. From here on, it’s a
           'Return address=**Where** it goes on after the call.|Stack=A pile that grows **downward**.|Frame=The space of **one** call.|Trap=The only door into the **operating system**.',
         ),
       ),
-    ],
-    [
-      'There’s only one place for the note, and the next call writes over it. So what does A have to put somewhere safe?',
-      'Before A calls anyone, it saves its way back. Then it goes in and out like nested brackets: last in, first out.',
-    ],
-    [
-      'A single place for the note is enough only as long as nobody else calls.',
-      'The calls close in the opposite order in which they were opened.',
     ],
   ),
 ]

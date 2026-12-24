@@ -1,5 +1,5 @@
 import { python } from '../../run/model.ts'
-import { bars, fmt } from '../../llm/model.ts'
+import { bars } from '../../llm/model.ts'
 import {
   code,
   compare,
@@ -65,15 +65,6 @@ The columns show you what the machine is doing. The rows show you what happens t
       ),
     ],
     [],
-    [
-      '',
-      'The index starts at 0, not at 1. Follow the first instruction through its five stages. In which cycle does it reach the last one?',
-    ],
-    [
-      'A single instruction takes just as long as before. But one gets done in every cycle.',
-      'The first result makes you wait. From then on, there’s one in each cycle.',
-    ],
-    'It has to pass all five.|They’re right behind each other.|Then one waits for the other.',
   ),
   lesson(
     [
@@ -139,11 +130,6 @@ But the hose gets longer, too. Each time it runs dry, it takes longer to fill. W
       ),
     ],
     [],
-    ['', 'The first one takes five cycles, and each further one takes one more. How many fit into 13?'],
-    [
-      'After a short start, one instruction is done per cycle.',
-      'The cycles for filling up are paid once, no matter how many instructions follow.',
-    ],
   ),
   lesson(
     [
@@ -191,14 +177,6 @@ That’s where designers get creative. A slow stage can be built twice, and they
       ),
     ],
     [],
-    [
-      'All stages move on at the same tick. So who decides how long that tick has to be?',
-      'Take the slowest stage of each design and add the half nanosecond for the registers. Which one stays within 4.5 ns?',
-    ],
-    [
-      'It’s the slowest stage that counts, not the average.',
-      'If you even out the work, the clock can run faster, although there’s just as much to do.',
-    ],
   ),
   lesson(
     [
@@ -253,14 +231,6 @@ So there’s only one, and if two divisions come along, the second waits. That�
       ),
     ],
     [],
-    [
-      'Two stages want the same thing in the same cycle, and there’s only one of it. What kind of trouble is that?',
-      'One request is for an instruction, the other for data. How many doors do they need so that neither has to wait?',
-    ],
-    [
-      'The program isn’t to blame. There’s simply too little hardware for everyone.',
-      'If each one has its own door, the conflict is gone.',
-    ],
   ),
   lesson(
     [
@@ -310,15 +280,6 @@ Today, the hardware does it. In each cycle, it compares register names: *does an
       ),
     ],
     [],
-    [
-      '',
-      'The register is written in the first half of the cycle and read in the second. So in which cycle does ADD get to W? The index starts at 0.',
-    ],
-    [
-      'Only those who really need the result have to wait. Everyone else could go ahead.',
-      'Until the value has arrived in the register, waiting is the only safe thing to do.',
-    ],
-    'It’s the one that makes the value.|It reads R3 right away.|None of its registers is R3.|It reads R3 as well.',
   ),
   lesson(
     [
@@ -368,15 +329,6 @@ If six instructions can run at once, each of them might need the result of any o
       ),
     ],
     [],
-    [
-      'The sum exists at the end of the calculation. Everything after that is only storing it. Which way gets it to the next instruction soonest?',
-      'The ADD calculates in the cycle with the index 2. For the SUB to go right after it, how does the result have to get there?',
-    ],
-    [
-      'The value is there long before it’s in the register.',
-      'With a shortcut, an addition can follow an addition without any pause.',
-    ],
-    'It’s handed over right away.|It takes two more stages.|That’s a long detour.',
   ),
   lesson(
     [
@@ -430,14 +382,6 @@ If it isn’t there, it takes 10 cycles, or 40, or even 300. Then it’s no long
       ),
     ],
     [],
-    [
-      'The load has its value only at the *end* of the cycle. The next instruction needs it at the *beginning*. What’s missing?',
-      'Follow the load: F, D, E, M. The index starts at 0. In which cycle is it reading from memory while the other one waits?',
-    ],
-    [
-      'The shortcut can carry a value through space, but not back in time.',
-      'One pause is left, even with the best wiring.',
-    ],
   ),
   lesson(
     [
@@ -503,14 +447,5 @@ But one kind is still missing, and it’s the worst: what if we don’t even kno
         ),
       ),
     ],
-    [
-      'If an instruction would have to wait, a clever compiler puts something useful in the gap. Which of these can do without R1?',
-      'The load has to be first and the store last. Two are left. Which one shouldn’t come right after the load?',
-    ],
-    [
-      'If something doesn’t need the value, it can move into the gap.',
-      'Same work, different order: that alone saves a cycle.',
-    ],
-    'It has nothing to do with R1.|It works with other registers.|It wants to read R1.|It wants it, even twice.',
   ),
 ]

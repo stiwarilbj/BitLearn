@@ -81,14 +81,6 @@ except IndexError:
       ),
     ],
     [],
-    [
-      'One part of the kernel speaks the device’s own language. All the others only say what they want.',
-      'Follow the request downward. At first, it’s about files, then about blocks, and at some point about one particular device.',
-    ],
-    [
-      'The driver translates a general wish into the commands of one certain device.',
-      'Everything above the driver works for any disk. Only from there on does the model matter.',
-    ],
   ),
   lesson(
     [
@@ -140,15 +132,6 @@ So for such devices, it can be worth it to simply keep looking, with a whole cor
       ),
     ],
     [],
-    [
-      '',
-      'There are twelve ticks and at most four checks. How far apart do the checks have to be to fit?',
-    ],
-    [
-      'If the answer comes almost at once or without a break, asking is cheaper than being called.',
-      'Fewer checks cost less, but you find out later that something has happened.',
-    ],
-    'The answer is there before an interrupt could be handled.|There’s always something new, so each look pays off.|Hours can pass between two keys.|It’s idle most of the day.',
   ),
   lesson(
     [
@@ -214,15 +197,6 @@ It’s the same card and the same driver, only with a different number. Whoever 
       ),
     ],
     [],
-    [
-      '',
-      'There may be four calls at most. How many events have to go into each one so that all of them fit?',
-    ],
-    [
-      'Bundling divides the cost of the calls by the size of the bundle.',
-      'The first event of a bundle pays for it, since it has to wait for the others.',
-    ],
-    'Full price for each one.|A tenth of the calls.|A hundredth, and the longest wait.',
   ),
   lesson(
     [
@@ -275,15 +249,6 @@ So modern computers have a second translator, one for devices. It works like the
       ),
     ],
     [],
-    [
-      '',
-      'Before the device may write, somebody has to say where. And the data may be read only after the device has reported.',
-    ],
-    [
-      'The processor starts the transfer and is told when it’s done. It doesn’t carry anything itself.',
-      'The buffer belongs to the device while it’s being filled, and to the processor afterward.',
-    ],
-    'Without an address, the device wouldn’t know where to write.|Meanwhile, the processor does something else.|It says that it’s finished.|Now the data can be used.',
   ),
   lesson(
     [
@@ -350,11 +315,6 @@ print(questions // at_once, "rounds")`,
           '3 rounds',
         ),
       ),
-    ],
-    ['', 'Twelve requests in three rounds. How many have to be on their way in each round?'],
-    [
-      'A device that can do several things at once only shows its speed if it always has enough to do.',
-      'The right depth fills all the lanes. More doesn’t help and only makes the line longer.',
     ],
   ),
   lesson(
@@ -423,14 +383,6 @@ But the picture you see is older then. In a game, this means: you press, and the
       ),
     ],
     [],
-    [
-      'One is writing and one is reading. What must never happen with the page that somebody’s reading at the moment?',
-      'Look for the plan in which both work in the same tick, but never on the same buffer.',
-    ],
-    [
-      'The point isn’t to work one after the other. It’s that nobody overwrites what’s still needed.',
-      'With two buffers, both sides can work all the time and only swap at the end.',
-    ],
   ),
   lesson(
     [
@@ -497,15 +449,6 @@ A kernel does this with files. If you read block 1 and then block 2, it fetches 
       ),
     ],
     [],
-    [
-      'Latency is how long one thing takes. Bandwidth is how much gets through altogether. Ask whether waiting or quantity is the problem.',
-      'Two seconds, twelve MiB in each, and every transfer brings four. How many transfers is that?',
-    ],
-    [
-      'One is about how long you wait for the first byte, the other about how many come per second.',
-      'The bandwidth adds up all the transfers. How long a single one waited isn’t visible in it.',
-    ],
-    'It’s about the start, not the amount.|A delay per action.|It’s about the amount.|The pipe is too narrow for both.',
   ),
   lesson(
     [
@@ -555,14 +498,6 @@ Next, we’ll look inside the devices that store your data. There, it’s about 
           'Who speaks to the device?=The **driver**.|Who carries the data?=The device itself, with **DMA**.|How do you know it’s done?=An **interrupt**, or by asking.|How do you use it well?=Keep **enough requests** on their way.',
         ),
       ),
-    ],
-    [
-      'The disk needed a while. In the meantime, the core did something else. So who’s running when the disk reports?',
-      'The signal hits somebody who has nothing to do with it. Only then does the search for the right one begin.',
-    ],
-    [
-      'A device doesn’t know who’s running. It simply reports, and the kernel finds out whom it’s for.',
-      'Waking up and running are separate steps, with a decision by the scheduler in between.',
     ],
   ),
 ]

@@ -96,14 +96,6 @@ Most of the time, your computer runs *your* programs. The kernel appears when it
         ),
       ),
     ],
-    [
-      '',
-      'Sound breaks up if the player waits too long between two turns. So look at the longest gap, not only at the number of turns.',
-    ],
-    [
-      'A few short turns per second are enough for a program to seem as if it were always running.',
-      'Equal shares aren’t enough. The turns also have to be spread out.',
-    ],
   ),
   lesson(
     [
@@ -159,15 +151,6 @@ Today, a crash usually costs you one window. That’s what the counter is for.`,
         ),
       ),
     ],
-    [
-      '',
-      'A program hands over a file number and asks for data. Somebody has to check that number before the disk moves.',
-    ],
-    [
-      'Anything that only touches a program’s own memory needs no help. Everything shared goes through the kernel.',
-      'The check happens on the kernel’s side of the boundary, where the program can’t interfere.',
-    ],
-    'Your own numbers, your own registers.|The list is already in your memory.|The disk belongs to everybody.|So does the network.|A new program needs memory and processor time.',
   ),
   lesson(
     [
@@ -212,15 +195,6 @@ Think of a button on the counter that says *please ring*. You interrupt the cler
       ),
     ],
     [],
-    [
-      '',
-      'Run the program twice in your head. An event that hits a different instruction the second time came from outside.',
-    ],
-    [
-      'An exception belongs to an instruction. An interrupt just happens to arrive during one.',
-      'Outside events don’t wait for a convenient moment, so they can hit any instruction.',
-    ],
-    'It’s caused by that very instruction.|The program asks on purpose.|The clock doesn’t care what’s running.|Packets come when they come.',
   ),
   lesson(
     [
@@ -297,14 +271,6 @@ print("they go on at", back)`,
         ),
       ),
     ],
-    [
-      'Imagine you put a book away because the phone rings. What do you need to know to continue reading at the right place?',
-      'Instructions that have finished must not run again. The one that comes after them hasn’t begun yet.',
-    ],
-    [
-      'The program counter is the bookmark that brings the program back to the right place.',
-      'The program continues with the first instruction that isn’t finished.',
-    ],
   ),
   lesson(
     [
@@ -354,14 +320,6 @@ In Linux, you can give each task a class with its own rule, for example a normal
       ),
     ],
     [],
-    [
-      'A timer gives you the chance to choose. It says nothing about the choice itself. Look for the part that makes decisions.',
-      'One plan goes by arrival, one by length and one by importance. Read what C needs before you pick.',
-    ],
-    [
-      'The timer only creates the opportunity. The policy decides who benefits from it.',
-      'With the same mechanism, a different rule leads to a completely different order.',
-    ],
   ),
   lesson(
     [
@@ -426,15 +384,6 @@ That’s also why a real restart cures so many problems. Everything is built up 
         ),
       ),
     ],
-    [
-      '',
-      'Each step has to be loaded by the one before it. Services for the login need somebody who starts them.',
-    ],
-    [
-      'At every stage, something small loads something bigger that couldn’t have started alone.',
-      'Everything you use later descends from the first process that the kernel starts.',
-    ],
-    'It’s stored on the board and always there.|It’s small enough for the firmware to load.|Now somebody understands files and devices.|Programs need a running kernel.',
   ),
   lesson(
     [
@@ -489,14 +438,6 @@ Between speed and freshness, there’s no perfect answer, only a suitable one.`,
       ),
     ],
     [],
-    [
-      '',
-      'Count the calls, not the bytes. Twelve bytes in at most three trips: how many have to fit into each trip?',
-    ],
-    [
-      'Seven of the eight trips were unnecessary, and each one had cost the full price.',
-      'Doubling the batch halves the number of trips, but the last batch may be partly empty.',
-    ],
   ),
   lesson(
     [
@@ -553,14 +494,6 @@ So the same line of code can take a microsecond or many milliseconds. If a progr
           lanes('Program|Kernel|Disk', '0>1 Read|1 Still have it|1>0 Here'),
         ),
       ),
-    ],
-    [
-      'A disk needs thousands of times longer than an instruction. Think about what the core could do in the meantime, and who decides that.',
-      'Two different things happen at the end: the reader is allowed to run again, and it actually runs.',
-    ],
-    [
-      'A waiting program doesn’t need the core, so somebody else gets it.',
-      'The answer from the disk makes the reader ready. It still has to be chosen.',
     ],
   ),
 ]

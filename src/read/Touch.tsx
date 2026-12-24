@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { ArrowLeft, ArrowRight, Check, Flag, Minus, Plus, RotateCcw, RotateCw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Flag, Minus, Plus, RotateCcw } from 'lucide-react'
 import type { Setting, Touch } from './model'
 import { LabPart } from './Lab'
 import { Runner } from '../run/Runner'
@@ -61,32 +61,6 @@ function Sentence({ a }: { a: Setting }) {
           onChange={(e) => set(+e.target.value)}
         />
       )}
-    </>
-  )
-}
-
-function Guess({ a }: { a: Of<'guess'> }) {
-  const [picked, pick] = useState(-1)
-  const best = (s: string) => s[0] === '*'
-  return (
-    <>
-      <p className="rd-ask">{a.ask}</p>
-      <div className="rd-guesses">
-        {a.choices.map(([c], i) => (
-          <button
-            key={c}
-            aria-pressed={picked === i}
-            className={picked === i && best(c) ? 'best' : ''}
-            onClick={() => pick(i)}
-          >
-            {picked === i && best(c) && <Check />}
-            <Inline text={c.replace(/^\*/, '')} />
-          </button>
-        ))}
-      </div>
-      <p className="rd-reply" aria-live="polite">
-        {picked < 0 ? <i>Take a guess before you read on.</i> : <Inline text={a.choices[picked][1]} />}
-      </p>
     </>
   )
 }
@@ -171,34 +145,6 @@ function Flip({ a }: { a: Of<'flip'> }) {
   )
 }
 
-function Cards({ a }: { a: Of<'cards'> }) {
-  const [up, turn] = useState<number[]>([])
-  return (
-    <div className="rd-cards">
-      {a.cards.map(([front, back], i) => {
-        const on = up.includes(i)
-        return (
-          <button
-            key={i}
-            className={on ? 'up' : ''}
-            style={paint(i)}
-            aria-expanded={on}
-            onClick={() => turn((up) => (up.includes(i) ? up.filter((k) => k !== i) : [...up, i]))}
-          >
-            <span aria-hidden={on}>
-              <Inline text={front} />
-              <RotateCw />
-            </span>
-            <span aria-hidden={!on}>
-              <Inline text={back} />
-            </span>
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 // The slowest lane takes three seconds, and the others keep their true proportions.
 function Race({ a }: { a: Of<'race'> }) {
   const [run, go] = useState(0)
@@ -242,11 +188,9 @@ export function TouchPart({ a }: { a: Touch }) {
   return (
     <section className="rd-touch" data-touch={a.touch}>
       {(a.touch === 'dial' || a.touch === 'choose') && <Sentence a={a} />}
-      {a.touch === 'guess' && <Guess a={a} />}
       {a.touch === 'walk' && <Walk a={a} />}
       {a.touch === 'parts' && <Parts a={a} />}
       {a.touch === 'flip' && <Flip a={a} />}
-      {a.touch === 'cards' && <Cards a={a} />}
       {a.touch === 'race' && <Race a={a} />}
       {a.touch === 'sim' && <SimView a={a} />}
       {a.touch === 'lab' && <LabPart a={a} />}

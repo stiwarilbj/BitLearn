@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
-import { bars, fan, fmt, norm, pct, plane, swap, tune } from '../model.ts'
-import { fill, match, place, sort, spot } from '../../play/model.ts'
+import { bars, fan, fmt, pct, plane, swap, tune } from '../model.ts'
 import {
   arcs,
   code,
@@ -8,6 +7,7 @@ import {
   dial,
   formula,
   labels,
+  lesson,
   lines,
   loop,
   machine,
@@ -16,7 +16,6 @@ import {
   stack,
   steps,
   story,
-  teach,
   tiles,
   versus,
   walk,
@@ -24,7 +23,7 @@ import {
 
 const words = 'The|fox|ran|because|it'
 export const blocks = [
-  teach(
+  lesson(
     [
       page(
         'More than one question',
@@ -86,12 +85,8 @@ At some point the slices are too thin to say anything useful. Most designs settl
         ),
       ),
     ],
-    [
-      'Heads differ because each one has its own learned projections, not because they read different text.',
-      'One head can follow a distant noun while another watches the word next door.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Put the notes together',
@@ -143,20 +138,8 @@ The mix lets a finding go wherever it's useful. It also lets the model turn a he
       ),
     ],
     [],
-    [
-      'Joining heads adds their widths together and loses nothing.',
-      'The joined width is the number of heads times the width of each one.',
-    ],
-    place(
-      'A layer has 8 heads, and each one returns 64 numbers per word. How wide is the vector once they are joined?',
-      [0, 1024, 512],
-      '',
-      'They are placed end to end.',
-      '8 × 64 = 512. Joining puts them side by side, so the widths add up. The output projection then mixes them.',
-      32,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Edit, don’t rewrite',
@@ -215,19 +198,8 @@ Doing nothing turns out to be hard to learn if you have to rebuild your input fr
         lines('With shortcut:9 6 4 2.8 2|Without:9 6.4 5.4 5 5.2', 'Layers', 'Training error'),
       ),
     ],
-    [
-      'Each layer contributes a change, so doing nothing means passing the input on untouched.',
-      'Repeating the same update moves the vector further along the same direction.',
-    ],
-    fill(
-      'Complete the rule for a residual connection.',
-      'New state = [x] + [change]. If the change is zero, the layer simply passes on [x].',
-      'weights|average',
-      'Which part was there before the layer ran?',
-      'The input travels along the shortcut whatever the layer does. The layer can only add to it.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Numbers drift',
@@ -297,21 +269,8 @@ It is one of those parts that let you use bigger learning steps and deeper stack
         lines('With norm:9 5 3.4 2.6 2.1|Without:9 6 5 9 9', 'Training steps', 'Loss'),
       ),
     ],
-    [
-      'The statistics come from a single word’s own numbers and from nowhere else.',
-      'Subtracting the average centers the numbers. Dividing by the spread sets their scale.',
-    ],
-    spot(
-      'Rows are words and columns are features. Tap every number LayerNorm uses when it normalizes “cat”.',
-      'the 1|the 4|the 2|cat 3|cat 0|cat 6|sat 5|sat 2|sat 1',
-      '345',
-      3,
-      'It works on one word at a time.',
-      'Only the row for “cat” is involved. Changing the numbers for “the” or “sat” would make no difference to it.',
-      'x|y|z',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Gather, then think',
@@ -377,19 +336,8 @@ It looks wasteful to widen something only to narrow it again. But the kink needs
         ),
       ),
     ],
-    [
-      'Attention is the only part where words exchange information. The feed-forward part treats each word alone.',
-      'The kink lets a unit ignore weak signals and respond to strong ones.',
-    ],
-    sort(
-      'Which part of the block does each job?',
-      'Attention|Feed-forward network',
-      'Lets “it” find “the ball”>0|Copies a name from earlier>0|Works on one word at a time>1|Spreads a vector over many more numbers>1|Sets negative signals to zero>1',
-      'Does the job need to look at another word?',
-      'If two words are involved, it is attention. If it can be done with one word’s vector alone, it is the feed-forward network.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A dimmer, not a switch',
@@ -456,18 +404,8 @@ print("gain that's left:", score_new - score_old)`,
         ),
       ),
     ],
-    [
-      'A gate multiplies the signal, so it can block it, pass it or do anything in between.',
-      'With a smooth gate, zero input shuts the signal off and nearby inputs let a little through.',
-    ],
-    match(
-      'A signal of 8 meets different gates. Match each gate with what comes out.',
-      'Gate 0=0|Gate 0.25=2|Gate 0.5=4|Gate 1=8',
-      'Multiply the signal by the gate.',
-      'The gate scales the signal. Nothing about the signal itself has to change for the output to go from full strength to silence.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Where to reset the volume',
@@ -519,12 +457,8 @@ Pre-norm has a loose end: since the main road is never normalized, the values on
         ),
       ),
     ],
-    [
-      'In pre-norm, only the copy on the side branch is normalized. The main road keeps the original x.',
-      'The order is normalize, attend, then add, and the thing added back to is the untouched input.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'One block, start to finish',
@@ -571,16 +505,5 @@ The next step is short but full of choices. That last vector has to be turned in
         steps('Text|Tokens|Vectors|Blocks|One word'),
       ),
     ],
-    [
-      'Attention mixes across words, the feed-forward part mixes within a word, and the shortcut keeps the original.',
-      'The path from IDs to scores is fixed, with the attention and feed-forward pair repeated in the middle.',
-    ],
-    fill(
-      'Describe a transformer block in one go.',
-      'Attention mixes information between [words]. The feed-forward network mixes [features] within one word. The shortcut adds back the [input].',
-      'batches|loss',
-      'Which part looks sideways, and which part looks inward?',
-      'Two kinds of mixing take turns, and the shortcut makes sure that neither of them can wipe out what was already known.',
-    ),
   ),
 ]

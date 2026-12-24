@@ -304,12 +304,10 @@
   font-size: 14px;
 }
 .db-board details,
-.db-room > details,
-.db-room > label {
+.db-room > details {
   display: block;
   margin: 15px 0;
 }
-.db-room > label,
 .db-board summary,
 .db-room summary {
   font-weight: 700;
@@ -395,8 +393,6 @@
   padding: 4px 8px;
   font-size: 13px;
 }
-.db-room > label textarea,
-.db-room details > textarea,
 .db-room select,
 .db-editor textarea {
   display: block;
@@ -430,9 +426,6 @@
 .db-editor textarea:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
-}
-.db-room > label textarea {
-  font-weight: 450;
 }
 @media (max-width: 640px) {
   .db-cards {
@@ -598,24 +591,6 @@
 .db-editor textarea::selection {
   background: rgba(101, 154, 246, 0.3);
   color: transparent;
-}
-.db-keyword {
-  color: #5f31b3;
-}
-.db-value {
-  color: #075ab5;
-}
-.db-comment {
-  color: #146940;
-}
-.dark .db-keyword {
-  color: #d4adff;
-}
-.dark .db-value {
-  color: #8acaff;
-}
-.dark .db-comment {
-  color: #72daae;
 }
 @media (forced-colors: active) {
   .db-editor pre {

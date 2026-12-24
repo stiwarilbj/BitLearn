@@ -80,12 +80,6 @@ else:
       ),
     ],
     [],
-    ['', 'Look for the line in P’s table that leads to notes. The number of that line is the answer.'],
-    [
-      'The number only makes sense together with the process it belongs to.',
-      'A descriptor is just the position in a table. What’s in it can change.',
-    ],
-    'Where a program reads from.|Where results go.|Where complaints go.|The next free number.',
   ),
   lesson(
     [
@@ -136,14 +130,6 @@ This inheritance is practical, but it can also surprise you. A child may hold a 
       ),
     ],
     [],
-    [
-      'There’s one bookmark in the book, and two people are holding the book. What happens if one of them turns the page?',
-      'The bookmark is at 3 and should move to 8. B does the reading, but whose bookmark is it?',
-    ],
-    [
-      'A duplicate is a second number for the same open file, with the same position.',
-      'It doesn’t matter through which number you read. The shared position moves.',
-    ],
   ),
   lesson(
     [
@@ -194,15 +180,6 @@ echo "done, and we never saw line 100000"`,
       ),
     ],
     [],
-    [
-      '',
-      'Two things have to be true: nothing is left in the pipe, and nobody can put anything in anymore.',
-    ],
-    [
-      'An empty pipe alone doesn’t mean the end. Somebody may still be about to write.',
-      'The end is reached only when the pipe is empty and all writing ends are closed.',
-    ],
-    'There’s something to read.|It might still get something.|Nobody can bring anything anymore.|The rest is delivered first.',
   ),
   lesson(
     [
@@ -249,11 +226,6 @@ If both pipes are full, A waits for B to read, and B waits for A to read. That�
       ),
     ],
     [],
-    ['', 'Two more bytes go in than come out per round. How many rounds until there are eight?'],
-    [
-      'A full pipe makes the writer exactly as fast as the reader.',
-      'The buffer only delays the moment at which the slower one sets the pace.',
-    ],
   ),
   lesson(
     [
@@ -305,14 +277,6 @@ With five tiny programs that are all older than you, perhaps, you can find the t
       ),
     ],
     [],
-    [
-      'What are the three standard numbers for? One is for input, and two are for output. Which of them is for normal results?',
-      'Each program keeps only the end that it really uses. And the parent doesn’t take part in the conversation.',
-    ],
-    [
-      'A program writes to number 1 as always, and doesn’t notice that it leads into a pipe.',
-      'Every end that isn’t needed has to be closed, or the reader waits in vain.',
-    ],
   ),
   lesson(
     [
@@ -358,14 +322,6 @@ So there are special operations. A *release* says: everything I’ve written bef
       ),
     ],
     [],
-    [
-      'Both can write to the same place at the same time. What have you learned to use in such situations?',
-      'First the message, then the sign that it’s there. And the reader looks at the sign before reading the message.',
-    ],
-    [
-      'Shared memory carries data very quickly, but it doesn’t say when the data is complete.',
-      'The flag comes after the data for the writer, and before the data for the reader.',
-    ],
   ),
   lesson(
     [
@@ -430,14 +386,6 @@ If you mix up the last two, you hang up on people who were just thinking for a m
         ),
       ),
     ],
-    [
-      'The bell rings: something’s there. But are you the only one who heard it, or might somebody else be faster?',
-      'There’s nothing to read at the moment, and the connection is still open. What’s the most useful thing you can do now?',
-    ],
-    [
-      '*Readable* is a snapshot, not a reservation.',
-      '*Nothing there right now* isn’t an error and isn’t the end. You just move on.',
-    ],
   ),
   lesson(
     [
@@ -500,14 +448,5 @@ Outside of the computer, it goes on: disks, networks, keyboards. They have their
         ),
       ),
     ],
-    [
-      '',
-      'The writer finishes, the parent cleans up, and the reader empties the pipe. The end comes at the very end.',
-    ],
-    [
-      'The kernel counts open ends. It can’t know who still intends to write.',
-      'What’s in the pipe is delivered before the end is reported.',
-    ],
-    'The kernel does that by itself at the exit.|It’s the reading side. It doesn’t matter here.|One writing end is still there, so nobody can say it’s over.|That’s how it should be.',
   ),
 ]

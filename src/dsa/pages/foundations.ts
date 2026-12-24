@@ -1,5 +1,5 @@
 import { python } from '../../run/model.ts'
-import { fmt } from '../../llm/model.ts'
+import {} from '../../llm/model.ts'
 import { net, row, squares, tall } from './boards.ts'
 import {
   choose,
@@ -89,15 +89,6 @@ Write the answers down where the interviewer can see them. They’re the [[contr
         ),
       ),
     ],
-    [
-      '',
-      'Move through the list and ask at each step whether the partner has already gone by. A number can’t be its own partner.',
-    ],
-    [
-      'Two equal values in different places count as two items, and one value never counts twice.',
-      'If you look for the partner before you save a number, it can’t be paired with itself.',
-    ],
-    'Two fours, in two different places.|3 and 5 are different items that fit.|It would need its only 4 twice.|No two of them add to 8.',
   ),
   lesson(
     [
@@ -170,15 +161,6 @@ If your solution survives all of them, it’ll probably survive the interviewer�
         ),
       ),
     ],
-    [
-      '',
-      'Imagine the loop with a start value of 0. Which lists contain nothing that could ever beat that zero?',
-    ],
-    [
-      'A start value that isn’t in the list can end up as the answer.',
-      'Zero is only a safe start if at least one item is zero or larger.',
-    ],
-    'The header is fine.|Zero isn’t in the list, and it can win.|Every number gets its turn.|Keeping the larger one is right.|It returns whatever survived.',
   ),
   lesson(
     [
@@ -236,14 +218,6 @@ Say the simple version first, say what it costs, and *then* ask whether the inpu
           'Hundreds of thousands: Far too slow; Look for a shortcut',
         ),
       ),
-    ],
-    [
-      '',
-      'Each new item adds one check for every item before it. How long can you go on before you’ve spent 45?',
-    ],
-    [
-      'Every new item can be paired with all the earlier ones, so pairs grow faster and faster.',
-      'With n items there are n(n − 1)/2 pairs, so a budget of checks limits the size of the list.',
     ],
   ),
   lesson(
@@ -314,15 +288,6 @@ print("values in memory:", len(memory))`,
         ),
       ),
     ],
-    [
-      '',
-      'Multiply the size by itself and compare the result with 400. The other two methods would allow a much larger list.',
-    ],
-    [
-      'What matters is how the work reacts when the input grows, not how much there is today.',
-      'With a square loop, even a generous budget pays only for a short list.',
-    ],
-    'Halving once more takes care of the second half.|Each item costs the same, and there are twice as many.|Both loops are twice as long.|Each added item doubles it, and you add n of them.',
   ),
   lesson(
     [
@@ -374,14 +339,6 @@ If you can say that, you’ve understood it. If you can’t, you’ve memorized 
           'Interviewer: Why is one pass enough?|You: Every climb ends somewhere, and I look at every end.|You: For each one, the lowest point before it is the best start.',
         ),
       ),
-    ],
-    [
-      '',
-      'For every possible selling day, picture the cheapest day before it. A low price that comes too late doesn’t help.',
-    ],
-    [
-      'The cheapest earlier price is the only thing about the past that you need.',
-      'The best trade pairs a day with the lowest price before it, never with one after it.',
     ],
   ),
   lesson(
@@ -437,14 +394,6 @@ It’s slower than the set, and you lose the original order. Neither one is *bet
           'Sort first: More work; No extra memory; Order is lost',
         ),
       ),
-    ],
-    [
-      'You keep asking the same question about the past: *was this value there before?* Pick the tool that answers it without searching.',
-      'Read from left to right and remember everything you’ve passed. Stop at the first value that’s already in your memory.',
-    ],
-    [
-      'A set answers “have I seen this before?” in about one step, however long the past is.',
-      'The first repeat is the earliest position whose value is already in the set.',
     ],
   ),
   lesson(
@@ -525,14 +474,6 @@ print("difference:", fast - slow)`,
         ),
       ),
     ],
-    [
-      'An independent check should be simple enough that you trust it more than your clever solution. Speed doesn’t matter for small inputs.',
-      'Try the obvious segments first, and check whether adding a neighbor would help or hurt. Negative numbers can still connect two good parts.',
-    ],
-    [
-      'Trying every range is slow, simple and hard to get wrong, which makes it a good judge.',
-      'The best segment is the one that can’t be improved by growing or shrinking it.',
-    ],
   ),
   lesson(
     [
@@ -587,14 +528,6 @@ So combine all the positions with all the values. Everything that’s there canc
           'Pairs cancel, one remains',
         ),
       ),
-    ],
-    [
-      'The sum formula describes a complete set of numbers. Ask what must be true of your list so that *one number* explains the whole difference.',
-      'Check each list for two things: does any number appear twice, and is any number outside the allowed range?',
-    ],
-    [
-      'Subtraction finds the missing number only if everything else is there exactly once.',
-      'A repeated or foreign number shifts the sum, and the result looks right although it isn’t.',
     ],
   ),
 ]

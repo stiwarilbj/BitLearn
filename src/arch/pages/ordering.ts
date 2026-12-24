@@ -63,14 +63,6 @@ It gets interesting when you share something *without* a lock. Then you’re on 
       ),
     ],
     [],
-    [
-      'One question is about a single address. The other is about the order of two different ones. Does an answer to the first settle the second?',
-      'Go through each question and count: how many different addresses does it mention? Coherence covers only one at a time.',
-    ],
-    [
-      'Agreeing on one thing doesn’t mean agreeing on the order of two.',
-      'As soon as a second address comes into play, coherence no longer helps.',
-    ],
   ),
   lesson(
     [
@@ -123,15 +115,6 @@ Then came the disappointment: hardly any real computer keeps to it. It’d be to
       ),
     ],
     [],
-    [
-      'Threads can interleave in many ways. But each thread’s own steps stay in order. So you only have to check one thing: does X come before Y?',
-      'X, then Y: that’s fixed. How many slots are there for Z, and which one is in between?',
-    ],
-    [
-      'It isn’t about Z at all. It’s only about X and Y staying in order.',
-      'There’s exactly one place between the two.',
-    ],
-    'X is before Y.|X is before Y, with Z in between.|X is before Y, and Z is first.|Y is before X. A never does that.|Y is before X here, too.',
   ),
   lesson(
     [
@@ -183,15 +166,6 @@ It costs 20 to 50 cycles, about as much as a small detour. That’s why it isn�
       ),
     ],
     [],
-    [
-      'A write doesn’t reach the other cores at once. It waits in a small buffer first, and only its own core can see it there. So where does each one look?',
-      'A sees the 1 immediately, because it’s in its own buffer. When does B see it as well?',
-    ],
-    [
-      'For a short time, there are two truths.',
-      'From the moment the buffer’s been emptied, everyone agrees.',
-    ],
-    'It looks in its own buffer first.|It can’t see into A’s buffer.|Now it’s there for everyone.',
   ),
   lesson(
     [
@@ -240,15 +214,6 @@ We tried it on a normal server: 29,756 times in a million, so about 3 in 100. Wi
       ),
     ],
     [],
-    [
-      'Two threads each write one variable and then read the other. Whoever reads last: what has already happened by then?',
-      'The 1s are still in the buffers. When does each core have to read so that it still gets a 0?',
-    ],
-    [
-      'In a single order, at least one of them has to see a 1.',
-      'Both are quick to read, and both 1s arrive too late.',
-    ],
-    'Both wrote before anyone read.|B came second.|A came second.|One of the reads has to be last.',
   ),
   lesson(
     [
@@ -295,15 +260,6 @@ That’s why whoever gets the lock sees everything that the last one did. You ne
       ),
     ],
     [],
-    [
-      'To hand over a message, write it first and raise the flag afterward. The reader looks at the flag first. What if one of them did it the other way around?',
-      'Two things have to stay in order on each side. What does the writer do first, and what does the reader do last?',
-    ],
-    [
-      'The flag is a promise: whoever sees it will also find the message.',
-      'Release on one side and acquire on the other. One without the other is no use.',
-    ],
-    'It has to be there before anyone’s told.|Everything before it is now visible.|From here on, reading is safe.|It’s guaranteed to be complete.',
   ),
   lesson(
     [
@@ -351,14 +307,6 @@ Without atomic instructions, about 1,150,000 came out in our test. And each time
       ),
     ],
     [],
-    [
-      'Adding one consists of a read, an addition and a write. Unless they’re welded together, someone can slip in between. What if both read the 5?',
-      'Both should count. So what must never happen between one core’s read and its write?',
-    ],
-    [
-      'With separate steps, an update can get lost without a trace.',
-      'If the three steps are one, it doesn’t matter who’s first.',
-    ],
   ),
   lesson(
     [
@@ -401,14 +349,6 @@ With numbers, it doesn’t matter. With pointers, it can be fatal: the address i
       ),
     ],
     [],
-    [
-      '“I think it says 4. If so, put this in.” But it says 6. What’s the honest answer?',
-      'The value in memory is given. What do you have to expect so that the swap goes through?',
-    ],
-    [
-      'If you were wrong, nothing happens. That’s what makes it safe.',
-      'The swap goes through only if your picture of the world is still right.',
-    ],
   ),
   lesson(
     [
@@ -467,14 +407,6 @@ You now know how to keep a handful of cores in agreement. What if you have ten t
           'Store buffer=Makes writes fast and **late**.|Fence=**Wait** until it’s visible.|Release and acquire=First the **contents**, then the flag.|Atomic=Three steps in **one piece**.',
         ),
       ),
-    ],
-    [
-      'It was at 10, but now it’s at 11. What’s the 11 that this thread has calculated worth now?',
-      'First the other one gets in between. Then comes the attempt, the failure, and the second try. What’s it based on?',
-    ],
-    [
-      'After a failure, you don’t just try again. You calculate again.',
-      'Both additions count, even though one of them needed a second attempt.',
     ],
   ),
 ]

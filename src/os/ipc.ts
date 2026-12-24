@@ -18,8 +18,6 @@ export const ipc = [
   p(
     'Free Space in Pieces',
     'Holes of 3, 4 and 3 KiB remain. Can a contiguous 6 KiB request fit?',
-    'No|Yes, in the middle|Yes, in the first hole',
-    'Look at the largest hole.',
     'External fragmentation leaves enough aggregate space but no suitable contiguous run. Virtual contiguity can hide this when scattered frames are allowed.',
     tune('Request KiB', 9, 4, (x) =>
       line('Memory', '· · · A · · · · B · · ·', x <= 4 ? 'Fits a hole' : 'No contiguous fit'),
@@ -30,8 +28,6 @@ export const ipc = [
   p(
     'First Fit or Best Fit?',
     'A request for four units sees holes 8, 5 and 6. Which does first fit choose?',
-    '8|5|6',
-    'Scan in address order.',
     'First fit stops at the first sufficient hole. Best fit searches for the tightest adequate space and can leave very small fragments.',
     swap('First fit|Best fit|Last fit', 1, (x) =>
       bars(
@@ -50,8 +46,6 @@ export const ipc = [
   p(
     'Merge Adjacent Holes',
     'Two free blocks touch in address order. What can coalescing do?',
-    'Combine them into one run|Increase total bytes|Copy them to disk',
-    'Only adjacency changes.',
     'Allocators can merge neighboring free blocks to reduce external fragmentation. Boundary metadata helps find physical neighbors efficiently.',
     swap('Release A|Release B|Release C', 1, (x) =>
       line(
@@ -66,8 +60,6 @@ export const ipc = [
   p(
     'Buddy Blocks',
     'A buddy allocator rounds a five-unit request up to which power of two?',
-    '8|6|4',
-    'The block must cover the request.',
     'Buddy allocation recursively halves larger blocks. Only the original matching pair of free buddies can merge at a given size.',
     tune(
       'Requested units',
@@ -88,8 +80,6 @@ export const ipc = [
   p(
     'Internal Fragmentation',
     'A 10 KiB allocation occupies three 4 KiB pages. How much internal slack remains?',
-    '2 KiB|3 KiB|6 KiB',
-    'Subtract requested from reserved.',
     'Internal fragmentation is unused space inside allocated units. It differs from holes between allocations.',
     tune(
       'Request KiB',
@@ -110,8 +100,6 @@ export const ipc = [
   p(
     'Slabs of Objects',
     'Why cache equal-sized kernel objects in a slab?',
-    'Reuse fixed-size slots|Force disk access|Prevent all faults',
-    'Consider frequent allocations of one object type.',
     'A slab maintains slots for objects of a given type or size class. Reusing a free slot avoids a general search for every request.',
     tune('Live objects', 12, 8, (x) =>
       line(
@@ -128,8 +116,6 @@ export const ipc = [
   p(
     'Reserve Versus Commit',
     'A process maps a huge anonymous range but touches one page. Must the full range already occupy RAM?',
-    'No|Always|Only on multicore CPUs',
-    'Demand allocation defers work.',
     'A virtual reservation can precede physical allocation. Residency depends on pages actually faulted in, reclaim and the system’s commitment policy.',
     gauges(
       'Pages touched',
@@ -143,10 +129,8 @@ export const ipc = [
     'Three first writes need three frames. The forty-KiB virtual span remains intact.',
   ),
   p(
-    'Challenge · Choose a Heap Layout',
+    'Put it together · Choose a Heap Layout',
     'Three objects are six units each. What is their total payload?',
-    '18|24|16',
-    'Count useful bytes before rounding.',
     'Size classes trade simplicity against slack. A design must consider the full mix of allocation sizes.',
     compare(
       '8-unit|6-unit|10-unit',
@@ -165,8 +149,6 @@ export const ipc = [
   p(
     'Descriptors Are Handles',
     'Two processes both call read on descriptor 3. Are they guaranteed to refer to the same file?',
-    'No|Always|Only on a single core',
-    'Each process has its own table.',
     'A descriptor is a small process-local index. The referenced open file description contains information such as the current file offset.',
     tune('Descriptor', 4, 3, (x) =>
       ribbon(
@@ -183,8 +165,6 @@ export const ipc = [
   p(
     'Duplicate the Handle',
     'A process duplicates a regular file descriptor using dup. What do the two descriptors share?',
-    'Current file offset|Descriptor number|All future process IDs',
-    'Both entries reference one open description.',
     'A read through one descriptor advances the offset seen through its duplicate. Two independent opens normally create separate offsets.',
     tune('Bytes read by B', 8, 5, (x) =>
       bars('A offset|B offset', [3 + x, 3 + x], 'A read 3 from offset zero · B is a duplicate'),
@@ -195,8 +175,6 @@ export const ipc = [
   p(
     'A Pipe Has Two Ends',
     'A blocking read encounters an empty pipe with a live writer. What normally happens?',
-    'Reader sleeps|Immediate end of file|An empty file is created',
-    'Can more bytes arrive?',
     'A pipe transports a byte stream through a kernel buffer. A reader can block until bytes arrive or the final writer closes.',
     swap('Empty, writer open|Data waiting|Empty, writers closed', 2, (x) =>
       line(
@@ -211,8 +189,6 @@ export const ipc = [
   p(
     'Pressure Travels Upstream',
     'A producer writes faster than a consumer drains a bounded pipe. What eventually limits the producer?',
-    'A full buffer|The reader’s PID|The file name',
-    'Track net growth.',
     'Blocking writes can stall when the pipe lacks capacity. This backpressure bounds queued data and couples the producer’s speed to its consumer.',
     tune('Rounds', 6, 4, (x) =>
       budget('Queued', [Math.min(8, x * 2)], 8, 'Net gain 2 bytes per round · excess waits'),
@@ -223,8 +199,6 @@ export const ipc = [
   p(
     'Connect a Pipeline',
     'To send a producer’s normal output into a pipe, which standard descriptor should it redirect?',
-    '1|0|2',
-    'Standard input is zero.',
     'A Unix shell can use dup2 to install a pipe endpoint under a standard descriptor. The consumer receives its input through descriptor zero.',
     pick(
       'Producer keeps read end|Producer keeps write end|Consumer keeps read end|Parent keeps write end',
@@ -237,8 +211,6 @@ export const ipc = [
   p(
     'Shared Memory Messages',
     'After two processes map the same buffer, what additional mechanism protects concurrent changes?',
-    'Synchronization|More file names|Different clock frequencies',
-    'Shared bytes need an ownership rule.',
     'Shared memory avoids copying each message through a pipe. Locks or release and acquire operations coordinate access to initialized data.',
     order(
       'Observe ready with acquire|Write payload|Read payload|Publish ready with release',
@@ -255,8 +227,6 @@ export const ipc = [
   p(
     'Readiness Notifications',
     'A readiness API reports that a socket is readable. Does that reserve its bytes for this worker?',
-    'No|Yes, until exit|Only for large messages',
-    'Another reader might act first.',
     'Readiness can change before a worker runs. Nonblocking reads let an event loop handle a stale event without getting stuck.',
     swap('Block indefinitely|Return to polling|Treat as EOF', 1, (x) =>
       line(
@@ -269,10 +239,8 @@ export const ipc = [
     'EAGAIN means the operation would currently block. Return to the readiness loop instead of treating temporary emptiness as EOF.',
   ),
   p(
-    'Challenge · End the Pipeline',
+    'Put it together · End the Pipeline',
     'A consumer has drained the buffer. The producer exited, but the parent still holds a write descriptor. Why is the consumer stuck?',
-    'A writer reference remains|The pipe is full|Consumer priority is too high',
-    'Count references across processes.',
     'Kernel pipe lifetime depends on open endpoints, including inherited duplicates. Process exit closes only that process’s descriptors.',
     order(
       'Reader sees EOF|Drain buffered bytes|Close parent duplicate|Producer writes|Producer closes',

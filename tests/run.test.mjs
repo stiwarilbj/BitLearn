@@ -6,22 +6,18 @@ import { pieces } from '../src/run/highlight.ts'
 import { samples } from '../src/run/samples.ts'
 import { run, wasm } from './engines.mjs'
 import { shelves, taught } from './lessons.mjs'
-import { screens } from '../src/read/screens.ts'
+import { pagesOf } from '../src/read/screens.ts'
 
 // Every program in the lessons, on a page or as the first question
 const programs = shelves.flatMap(({ course, taught }) =>
   Object.entries(taught).flatMap(([id, t]) =>
-    [
-      ...[...t.before, ...t.between, ...t.after, ...(t.tries ?? [])].map((p) => p.act),
-      ...(t.tries ? [] : [t.one, t.two].map((d) => d?.kind === 'run' && d.run)),
-    ]
+    [...pagesOf(t).map((p) => p.act)]
       .filter((a) => a && a.touch === 'run')
       .map((r) => ({ course, id: +id, r, at: `${course.title} ${id} (${languages[r.lang]})` })),
   ),
 )
 const queries = (course) =>
-  course.lessons.flatMap((l) => screens(taught[l.id])).filter((s) => s.page?.show?.database === 'sql')
-    .length
+  course.lessons.flatMap((l) => pagesOf(taught[l.id])).filter((p) => p.show?.database === 'sql').length
 // These start with an error on purpose. Fixing it is the task.
 const broken = [403, 434, 815]
 const text = (lang, code, before) => run({ lang, code, before }).then(printed)

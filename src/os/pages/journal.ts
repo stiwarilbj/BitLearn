@@ -66,15 +66,6 @@ A bank that says *transfer complete* has made a promise. And a promise has to su
       ),
     ],
     [],
-    [
-      '',
-      'The disk has a small memory of its own that needs power. At which stage is the data beyond even that?',
-    ],
-    [
-      'Each step protects against a bit more: first against a crash of the program, then against a power cut.',
-      'An answer of *received* isn’t the same as *stored for good*.',
-    ],
-    'If the editor crashes, it’s gone.|It survives the editor, but not a power cut.|It’s on the disk and survives both.',
   ),
   lesson(
     [
@@ -128,15 +119,6 @@ Clean up afterward: check everything after a crash and repair it. Write it down 
       ),
     ],
     [],
-    [
-      '',
-      'For a reachable block that’s also considered free, one entry has to be there and another one missing. Which is which?',
-    ],
-    [
-      'Each possible half has its own kind of damage. Some of it is harmless, and some isn’t.',
-      'The pointer without the map is the dangerous half, because the block will be given away again.',
-    ],
-    'The text exists, but no file leads to it.|It’s marked as taken, though nobody uses it.|The map says free, so it’ll be given out again.',
   ),
   lesson(
     [
@@ -191,14 +173,6 @@ A hundred terabytes would mean more than a day in which nobody can work, after e
       ),
     ],
     [],
-    [
-      'The checker has made its own list of all the blocks that files really use. What does it make sense to compare it with?',
-      'Go block by block: does the map say the same as the files? Mark the ones where it doesn’t.',
-    ],
-    [
-      'The same fact is written down in two places. If they disagree, something went wrong.',
-      'The two mistakes are opposite: one is used and marked as free, the other is unused and marked as taken.',
-    ],
   ),
   lesson(
     [
@@ -260,15 +234,6 @@ print("ready after", look_at / 200, "s")`,
         ),
       ),
     ],
-    [
-      '',
-      'The original places may only be touched when the plan is safe. And the plan may only be thrown away when the original places are safe.',
-    ],
-    [
-      'First the plan, then the promise, then the work. In this order, no crash can do any harm.',
-      'At every moment, there’s at least one complete version on the disk.',
-    ],
-    'First you say what you’re about to do.|Now the plan is complete.|Only now are the originals touched.|It’s done, so the note can go.',
   ),
   lesson(
     [
@@ -328,15 +293,6 @@ So the system waits until the plan is safely written before it sends the mark. N
       ),
     ],
     [],
-    [
-      '',
-      'A new version is guaranteed as soon as the journal has all of it, with the mark. How many writes does that take?',
-    ],
-    [
-      'The mark decides alone. How much of the work was already done doesn’t matter.',
-      'The promise is made with the commit, not when the last block has been copied.',
-    ],
-    'The plan is complete, so it counts.|Copying the first half again does no harm.|Nobody ever said that it was complete.|Only half a plan. Nobody can work with that.',
   ),
   lesson(
     [
@@ -396,15 +352,6 @@ print("shoes sent:", sent)`,
       ),
     ],
     [],
-    [
-      '',
-      'The first time, 3 has to become 4, and the second time, it has to stay a 4. Which of the actions does that?',
-    ],
-    [
-      'It’s harmless to repeat something if it says what should be true, and not what should be added.',
-      'If you write down the result, you can carry it out as often as you like.',
-    ],
-    'Afterward it’s 12, no matter how often.|The same letters in the same place.|Twice gives 24.|Then it says “catcat”.',
   ),
   lesson(
     [
@@ -469,14 +416,6 @@ If you can, let others do it. A small database such as SQLite has all of this bu
       ),
     ],
     [],
-    [
-      'A rename is a single step for everyone who’s *looking*. But is the change already on the disk?',
-      'First the content has to be safe. Then the name is switched. And last, the list with the names has to be safe as well.',
-    ],
-    [
-      '*Nobody sees anything half done* and *it survives a power cut* are two different promises.',
-      'If the new content is safe before the name points to it, there’s a complete file at every moment.',
-    ],
   ),
   lesson(
     [
@@ -542,14 +481,6 @@ A crash isn’t a rare exception that you may forget about. It’s a state that 
           'Is it on the disk?=Only after **fsync**.|Does it fit together?=Thanks to the **journal**.|Can I repeat it?=If it says the **result** and not the change.|Can anyone see something half done?=Not with an **atomic rename**.',
         ),
       ),
-    ],
-    [
-      'The transaction is complete in the journal. Only the copying was interrupted. What’s still there, undamaged?',
-      'In one of the three moments, one block is new and the other is old. Is there also a complete plan at that point?',
-    ],
-    [
-      'The originals may be half finished as long as a complete plan exists.',
-      'After the commit, any mixed state can be turned into the new one by a replay.',
     ],
   ),
 ]

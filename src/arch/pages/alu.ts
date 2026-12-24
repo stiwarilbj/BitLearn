@@ -88,15 +88,6 @@ It’s a surprisingly small part of a modern chip. Most of the area is used for 
         machine('A|B|what to do', 'ALU', 'result'),
       ),
     ],
-    [
-      '',
-      'Three switches go in: A, B and the carry from the right. How many of them have to be on for the sum to be 0 and the carry 1?',
-    ],
-    [
-      'A column only has to count its ones. The sum and the carry are that count, written in binary.',
-      'Which of the ones is the carry makes no difference. Only how many there are counts.',
-    ],
-    'Nothing comes in, so nothing comes out.|A single one simply stays.|Two is written as 10.|Three is written as 11.',
   ),
   lesson(
     [
@@ -145,15 +136,6 @@ But the clock can’t bet on *usually*. It has to be set so slow that even the w
       ),
     ],
     [],
-    [
-      '',
-      'The carry should fall out at the very left. So what does every single bit have to be for that?',
-    ],
-    [
-      'The carry runs on as long as it meets ones. The first zero catches it.',
-      'If there’s no zero to catch the carry, it leaves the number altogether.',
-    ],
-    'It’s too far left to notice.|Nothing gets this far.|The carry stopped before it.|Nothing gets here either.|The carry ends here and turns it into 1.|It falls over and passes the carry on.|It falls over, too.|This is where the 1 is added.',
   ),
   lesson(
     [
@@ -204,14 +186,6 @@ It takes more gates and more wires for that. This trade comes up again and again
       ),
     ],
     [],
-    [
-      'In this column, there’s exactly one 1. So what happens if a carry comes in from the right, and what happens if it doesn’t?',
-      'You’re looking for columns that simply pass the carry on. Try each of them once with a carry and once without.',
-    ],
-    [
-      'A column with exactly one 1 passes the carry on unchanged, whatever it is.',
-      'To know whether a carry gets through, you don’t have to wait for it. Looking at the inputs is enough.',
-    ],
   ),
   lesson(
     [
@@ -252,15 +226,6 @@ It subtracts them and throws the result away. Only a few notes are kept: *was it
       ),
     ],
     [],
-    [
-      'A computer doesn’t need a circuit for subtraction. It adds the negative instead. So first, the 2 has to become a −2.',
-      'A is 9, and the result should be 3. What do you have to take away? The machine does the flipping for you.',
-    ],
-    [
-      'Flip and add one, and you have the negative. Subtracting is just adding, then.',
-      'The adder didn’t notice that it was subtracting. It got different inputs, that’s all.',
-    ],
-    'This is what we want to take away.|Every 0 becomes 1, and every 1 becomes 0.|Now it’s the pattern for −2.|What falls out on the left doesn’t matter.',
   ),
   lesson(
     [
@@ -314,15 +279,6 @@ Java and Go just carry on with the wrong number. Python takes as many bits as it
       ),
     ],
     [],
-    [
-      '',
-      'Read each sum twice, with a sign and without one. Where does it only go wrong without a sign?',
-    ],
-    [
-      'Whether a sum fits depends on how the bits are read, not on the bits themselves.',
-      'The same addition can be fine with a sign and wrong without one.',
-    ],
-    'Seven is just barely possible.|They pull in opposite directions.|Minus eight is just barely possible.|Eight is one too many.|Minus eleven is far below.',
   ),
   lesson(
     [
@@ -365,14 +321,6 @@ It always rounds *down*, toward the smaller number. A normal division usually ro
       ),
     ],
     [],
-    [
-      'The number is negative, so its first bit is 1. What’s put in on the left when you shift to the right and copy the sign?',
-      'There are three ways to shift. Which one keeps a negative number negative, and fills in the right bit on the left?',
-    ],
-    [
-      'Copying the sign keeps a negative number negative.',
-      'With zeros on the left, −5 would suddenly have become a positive number.',
-    ],
   ),
   lesson(
     [
@@ -434,14 +382,6 @@ So it’s by far the slowest of the four basic operations, often ten times slowe
       ),
     ],
     [],
-    [
-      'For each 1 in the second number, a shifted copy of the first one is added. At which places does 0101 have a one?',
-      'The first number is 3. Shifted copies of it are 3, 6, 12 and 24. Which of them add up to 33?',
-    ],
-    [
-      'The ones in the second number decide which copies are added.',
-      'Multiplying is nothing but shifting and adding, a few times over.',
-    ],
   ),
   lesson(
     [
@@ -501,14 +441,6 @@ But so far, there are only whole numbers. What about 0.5, or the distance to the
           'Subtract=Flip, add one, and **add**.|Multiply=**Shift** and add, once for each 1.|Compare=**Subtract** and look only at the notes.|Overflow=The result needs **more bits** than there are.',
         ),
       ),
-    ],
-    [
-      '',
-      'First, there has to be a sum with room for one more bit. Only then can anyone see whether it’s too large.',
-    ],
-    [
-      'Wrapping around turns bright into dark. Stopping at the top looks right.',
-      'The carry isn’t waste here. It’s the signal that the limit has been passed.',
     ],
   ),
 ]

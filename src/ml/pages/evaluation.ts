@@ -95,12 +95,6 @@ That’s often the quickest way to find out what to fix. If wolves and huskies a
         ),
       ),
     ],
-    ['', 'An error is any cell where the truth and the guess disagree. Compare the two signs.'],
-    [
-      'There are two ways to be right and two ways to be wrong, and each has its own name.',
-      'In a confusion matrix, all the mistakes are off the diagonal.',
-    ],
-    'It rang, and it was right.|It rang, and it was wrong.|It said no, and it was wrong.|It said no, and it was right.',
   ),
   lesson(
     [
@@ -162,11 +156,6 @@ You need two better questions. *When it rings, is it right? And did it find what
         ),
       ),
     ],
-    ['', 'The classifier never says yes. Work out what that means for each of these numbers.'],
-    [
-      'With rare events, always saying no gives high accuracy and finds nothing.',
-      'A model that never says yes has zero recall and also zero false alarms.',
-    ],
   ),
   lesson(
     [
@@ -227,14 +216,6 @@ If you’re going to act on a yes, you want the yes to be right. If a yes only m
         ),
       ),
     ],
-    [
-      'Precision answers one question: when the alarm rings, how often is it right? Work out how many true alarms 80% of ten would be.',
-      'Perfect precision means no false alarm at all. Find the lowest cutoff where that’s the case and something still gets flagged.',
-    ],
-    [
-      'Precision looks only at the alarms and asks how many of them were real.',
-      'A stricter cutoff can raise precision and lose real cases at the same time.',
-    ],
   ),
   lesson(
     [
@@ -290,15 +271,6 @@ So nobody can promise you *more of both* by moving a slider. That takes a better
         lines('Recall:100 99 96 88 74 52 24|Precision:12 24 41 60 76 89 97', 'Threshold', '%'),
       ),
     ],
-    [
-      '',
-      'Look at the lowest score among the real positives. The cutoff can go that high and no higher.',
-    ],
-    [
-      'Recall counts how many of the real cases were found, and only misses lower it.',
-      'To keep every real case, the cutoff can’t go above the lowest-scoring one.',
-    ],
-    'This one was found.|Missed, so it lowers recall.|This one was found.|This one was found.|Missed, so it counts against you.|Another one that got away.|This one was found.|This one was found.|Missed, the fourth and last.|This one was found.',
   ),
   lesson(
     [
@@ -342,14 +314,6 @@ That balance is a decision, and somebody made it for you. If a miss is much wors
       ),
     ],
     [],
-    [
-      'Put the two values into the formula. The result lies closer to the smaller one than the ordinary average would.',
-      'Work out two times P times R, divided by P plus R, for each pair. Different pairs can meet at the same value.',
-    ],
-    [
-      'F1 is pulled toward the smaller of precision and recall, so one can’t hide the other.',
-      'The same F1 can come from very different mixes of precision and recall.',
-    ],
   ),
   lesson(
     [
@@ -412,14 +376,6 @@ So look at the part of the curve where you’ll really be working. If your team 
           'Caught %',
         ),
       ),
-    ],
-    [
-      'Read what is on the axes of each plot. One of them has the quality of the alerts right there.',
-      'The false-positive rate is about the harmless cases. Which two boxes hold all the harmless cases together?',
-    ],
-    [
-      'For rare events, precision shows false alarms that the false-positive rate makes look tiny.',
-      'The false-positive rate divides false alarms by all the cases that are truly negative.',
     ],
   ),
   lesson(
@@ -497,12 +453,6 @@ The average looks perfect. For anyone in the second hospital, every number is to
         ),
       ),
     ],
-    ['', 'Compare each estimate with 0.4. A miss by up to 0.05 is fine, in either direction.'],
-    [
-      'A model is well calibrated when its stated confidence matches how often it’s right.',
-      'Calibration is about the distance between the forecast and the observed rate.',
-    ],
-    'Only 1 off from 70.|It’s 6 points off.|15 off, and too modest is a miss too.|30 off, the worst of the four.',
   ),
   lesson(
     [
@@ -561,13 +511,5 @@ chart(closed, "Tickets closed")`,
       ),
     ],
     [],
-    [
-      'Turn both kinds of mistakes into one currency, with a miss worth ten false alarms. Then compare the totals.',
-      'No false alarms allowed this time. Move the cutoff to just above the highest harmless case.',
-    ],
-    [
-      'With prices on the mistakes, the model with the most errors can still be the best one.',
-      'A new policy calls for a new threshold, even though the model stays the same.',
-    ],
   ),
 ]

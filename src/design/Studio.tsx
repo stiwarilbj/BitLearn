@@ -105,7 +105,7 @@ function CapacityLab({ unit }: { unit: number }) {
   return (
     <section className="sd-panel">
       <div className="sd-head">
-        <h3>Capacity drill</h3>
+        <h3>Capacity</h3>
         <button aria-pressed={outage} onClick={() => fail(!outage)}>
           {outage ? 'Restore node' : 'Fail one node'}
         </button>
@@ -150,8 +150,8 @@ function CapacityLab({ unit }: { unit: number }) {
       <Slider label={r.lever + ' (%)'} min={0} max={100} step={5} value={pct} change={reduce} />
       <Slider label="Nodes" min={1} max={10} value={nodes} change={resize} />
       <p>
-        Unserved work is shown per second. Explain whether you would queue it, reject it or lower the
-        demand. Increasing the diverted share also changes the service users receive.
+        Unserved work is shown per second. You could queue it, reject it or lower the demand. Diverting
+        more of it helps too, but it also changes the service people get.
       </p>
     </section>
   )
@@ -190,8 +190,8 @@ export default function Studio({ unit }: { unit: number }) {
         <section className="sd-panel sd-brief">
           <h3>Ask the interviewer</h3>
           <p>
-            State your assumptions out loud, then open each question. Use these constraints for your
-            proposal. The drills below isolate individual effects with example values.
+            Good designs start with good questions. Open each one to see what the interviewer would say.
+            The models below show the effects one at a time, with example values.
           </p>
           {briefs[unit].map(([ask, answer]) => (
             <details key={ask}>
@@ -209,24 +209,15 @@ export default function Studio({ unit }: { unit: number }) {
           <Runner r={python(programs[unit].code)} />
         </details>
         <section className="sd-panel">
-          <h3>Defend your design</h3>
-          <p>{r.twist}</p>
-          <textarea
-            aria-label="Practice answer"
-            placeholder="State a guarantee, walk through one request and explain what breaks first."
-            rows={4}
-          />
-          <small>
-            Private scratch space for this visit. Leaving or resetting the lab clears your notes.
-          </small>
-          <details className="sd-pitch">
-            <summary>Compare with one possible answer</summary>
-            <p>{r.pitch}</p>
-          </details>
+          <h3>When the requirements change</h3>
+          <p>
+            <b>{r.twist}</b>
+          </p>
+          <p>{r.pitch}</p>
         </section>
       </div>
       <a className="lm-link" href={'#labs/' + next.slug}>
-        Next interview · {next.title}
+        Next design · {next.title}
         <ArrowRight />
       </a>
       <a className="lm-link" href={'#lesson/' + (817 + unit * 8)}>

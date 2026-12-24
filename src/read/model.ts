@@ -1,6 +1,5 @@
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
-import type { Play } from '../play/model.ts'
 import type { Run } from '../run/model.ts'
 import type { Sim, SimName, Sims } from '../sims/model.ts'
 
@@ -49,11 +48,9 @@ export type Setting = {
 // never graded, and nothing about them is saved.
 export type Touch =
   | Setting
-  | { touch: 'guess'; ask: string; choices: string[][] }
   | { touch: 'walk'; stops: string[][]; view?: (i: number) => Show }
   | { touch: 'parts'; shape: 'row' | 'stack' | 'grid' | 'nest'; items: string[][] }
   | { touch: 'flip'; sides: { name: string; say: string; show?: Show }[] }
-  | { touch: 'cards'; cards: string[][] }
   | { touch: 'race'; lanes: string[][]; unit: string; say: string }
   | Sim
   // The model that belongs to the lesson itself, with something to aim for
@@ -103,22 +100,10 @@ export type Page = {
   // A page where the reader does most of the work
   hands?: boolean
 }
-export type Taught = {
-  // The two hands-on pages: one after `before`, one after `between`
-  tries?: [Page, Page]
-  before: Page[]
-  between: Page[]
-  after: Page[]
-  // Shown above each question. An empty note leaves the primer of the question in place.
-  notes?: [string, string]
-  // One reason per piece of the first question, shown once it is solved.
-  reasons?: string[]
-  // Replacements for the first and second question.
-  one?: Play
-  two?: Play
-  // What each question proves about the text.
-  claims: [string, string]
-}
+// The pages of a lesson, in three groups with a hands-on page after the first and the second
+export type Taught = { tries: [Page, Page]; before: Page[]; between: Page[]; after: Page[] }
+// What a course writes down. The hands-on pages come from a file of their own.
+export type Told = Omit<Taught, 'tries'>
 const list = (s: string) => curly(s).split('|')
 export const curly = (s: string) =>
   s
@@ -139,32 +124,11 @@ export function page(
     else if (x) made.show = x
   return made
 }
-// The usual lesson: pages, a question, pages, a question, and sometimes a last page.
-export const lesson = (
-  before: Page[],
-  between: Page[],
-  after: Page[],
-  notes: [string, string],
-  claims: [string, string],
-  reasons = '',
-): Taught => ({
+export const lesson = (before: Page[], between: Page[], after: Page[]): Told => ({
   before,
   between,
   after,
-  notes: [curly(notes[0]), curly(notes[1])],
-  claims: [curly(claims[0]), curly(claims[1])],
-  reasons: reasons ? list(curly(reasons)) : undefined,
 })
-export function teach(
-  before: Page[],
-  between: Page[],
-  after: Page[],
-  claims: [string, string],
-  one?: Play,
-  two?: Play,
-): Taught {
-  return { before, between, after, claims, one, two }
-}
 
 const head = (s: string) => {
   const i = s.indexOf(':')
@@ -354,11 +318,11 @@ export const lab = (goal: string, done = ''): Touch => ({
   goal: curly(goal),
   done: curly(done),
 })
-export function withHands(taught: Record<number, Taught>, ...sets: Record<number, [Page, Page]>[]) {
-  const out = { ...taught }
-  for (const [id, tries] of sets.flatMap((s) => Object.entries(s))) out[+id] = { ...out[+id], tries }
-  return out
-}
+export const withHands = (told: Record<number, Told>, tries: Record<number, [Page, Page]>) =>
+  Object.fromEntries(Object.entries(told).map(([id, l]) => [id, { ...l, tries: tries[+id] }])) as Record<
+    number,
+    Taught
+  >
 
 // "Label=text|Label=text"
 const facts = (s: string) =>
@@ -400,12 +364,6 @@ export const choose = (options: string, say: string[], view?: (i: number) => Sho
   say: say.map(curly),
   view,
 })
-// A star marks the best answer: "*Yes=Right, because…|No=…"
-export const guess = (ask: string, choices: string): Touch => ({
-  touch: 'guess',
-  ask: curly(ask),
-  choices: facts(choices),
-})
 export const walk = (s: string, view?: (i: number) => Show): Touch => ({
   touch: 'walk',
   stops: facts(s),
@@ -423,7 +381,6 @@ export const flip = (one: string, two: string, first?: Show, second?: Show): Tou
     return { name, say, show: i ? second : first }
   }),
 })
-export const cards = (s: string): Touch => ({ touch: 'cards', cards: facts(s) })
 // "Memory:100|Disk:9000" with times in the same unit.
 export const race = (s: string, unit: string, say = ''): Touch => ({
   touch: 'race',

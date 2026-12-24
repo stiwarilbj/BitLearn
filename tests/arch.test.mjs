@@ -7,7 +7,7 @@ import { add4, latch, runCPU, dram, msi, roof } from '../src/arch/simulation.ts'
 import { empty, validate } from '../src/progress.ts'
 
 const { lessons, units } = architecture
-test('Architecture curriculum, route boundaries, unique challenges and valid links', () => {
+test('Architecture curriculum, route boundaries, unique topics and valid links', () => {
   assert.equal(units.length, 20)
   assert.equal(lessons.length, 160)
   for (const read of [(l) => l.title, (l) => l.prompt, (l) => l.task[0]])
@@ -23,10 +23,9 @@ test('Architecture curriculum, route boundaries, unique challenges and valid lin
     assert.equal(l.unit, Math.floor(i / 8))
     assert.equal(l.id, 545 + i)
     assert.equal(courseOf(l.id), architecture)
-    assert.equal(l.title.startsWith('Challenge · '), i % 8 === 7)
+    assert.equal(l.title.startsWith('Put it together · '), i % 8 === 7)
     assert.equal(isLast(l.id), i === 159)
-    assert.ok(l.hint && l.why && l.task[3] && l.minutes <= 15)
-    assert.equal(new Set(l.choices).size, 3)
+    assert.ok(l.why && l.task[3] && l.minutes <= 15)
   }
 })
 test('All diagrams have valid dimensions and all interactive goals are reachable', () => {
@@ -86,18 +85,16 @@ test('All diagrams have valid dimensions and all interactive goals are reachable
     }
   }
 })
-test('Architecture attempts survive backup validation, including an eight-step final answer', () => {
+test('Answers saved by an older version survive a backup', () => {
   const p = empty()
   for (const l of lessons) p.work[l.id] = { at: l.id, step: 1, answer: l.demo.key }
   const restored = validate(JSON.parse(JSON.stringify(p)))
   for (const l of lessons) assert.equal(restored.work[l.id].answer, l.demo.key)
   assert.equal(restored.work[704].answer, '53174602')
   for (const [id, answer] of [
-    [545, '16'],
-    [609, '0'],
-    [704, '77'],
-    [704, '11'],
     [704, 'x'],
+    [704, '12345678901'],
+    [704, 5],
   ])
     assert.throws(() => validate({ ...p, work: { [id]: { step: 1, at: 1, answer } } }))
 })

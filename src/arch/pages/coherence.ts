@@ -73,12 +73,6 @@ You don’t have to do anything for this, and you can’t turn it off. But it is
       ),
     ],
     [],
-    [
-      'If two cores each keep a copy of the same value, one of them can change without the other noticing. Go through it step by step and write down who has what.',
-      'A wants to write. What has to happen to B’s copy so that B can’t use the old value any more?',
-    ],
-    ['It’s the read that goes wrong, not the write.', 'If the old copy is gone, B has to ask again.'],
-    'It’s fresh from memory.|Nothing’s been changed yet.|Only A knows about it.|Too late: x is already 1.|It builds on a wrong value.',
   ),
   lesson(
     [
@@ -121,15 +115,6 @@ What’s it good for? Most data is used by a single core. If it first reads some
       ),
     ],
     [],
-    [
-      'Each cache line has a state that says what a core may do with it. For each one, ask: may I read? And may I write?',
-      'In which states does the core have a copy that’s up to date? Those are the ones it can read from right away.',
-    ],
-    [
-      'Many may read, or one may write. Never both at the same time.',
-      'For reading, any valid copy is enough.',
-    ],
-    'It has the only copy.|Nobody may change it now.|There’s nothing useful in it.',
   ),
   lesson(
     [
@@ -179,15 +164,6 @@ Then they all wait for the same line, one after the other. In our test, that was
       ),
     ],
     [],
-    [
-      'Before a core may write to a shared line, all the other copies have to go. What does it have to wait for before it can start?',
-      'The state changes at the very end. In which phase does it say that A may write?',
-    ],
-    [
-      'It isn’t the writing that takes time, it’s waiting for the answer.',
-      'Only when nobody else has a copy left may A begin.',
-    ],
-    'It can’t just go ahead.|From now on, it can’t read an old value.|Now A knows for sure.|There’s nobody left who could see the old one.',
   ),
   lesson(
     [
@@ -225,14 +201,6 @@ The letter moves from one cache to the next, perhaps ten times in all, and it ma
       ),
     ],
     [],
-    [
-      'A has changed the value, and memory still has the old number. Who has the right one now?',
-      'After this, all three should have the 9: both cores and memory. Who has to pass it on?',
-    ],
-    [
-      'The latest value isn’t always in memory. Sometimes, only one core has it.',
-      'A single handover makes everything right again: A, B and memory.',
-    ],
   ),
   lesson(
     [
@@ -275,14 +243,6 @@ It’s in the small buffer in between, so that has to be searched as well. Such 
       ),
     ],
     [],
-    [
-      'It’s the only correct copy in the whole system. What happens if it’s simply thrown away?',
-      'Each changed line has 64 bytes, and unchanged ones cost nothing. How many changed ones make 192 bytes?',
-    ],
-    [
-      'Whoever has the only copy is responsible for it.',
-      'Only what’s been changed has to be sent back.',
-    ],
   ),
   lesson(
     [
@@ -332,15 +292,6 @@ In many languages, there’s a keyword for it. Java programmers write *@Contende
       ),
     ],
     [],
-    [
-      'Cores own whole lines, not single variables. So don’t ask whether the counters are the same, but whether they’re on the same line.',
-      'A line has 16 bytes here, and the first counter is at 0. At which address does the next line begin?',
-    ],
-    [
-      'It’s not what you’re using that matters, but what’s next to it.',
-      'A bit of distance is enough to end the argument.',
-    ],
-    'Both in the line from 0 to 63.|The same line as well.|64 is where the next one starts.|Three lines in all, and they use two different ones.',
   ),
   lesson(
     [
@@ -404,14 +355,6 @@ This is called *NUMA*: *non-uniform memory access*. The same instruction takes 9
       ),
     ],
     [],
-    [
-      'With many cores, you don’t want to ask everybody. A directory keeps track of who has a copy. How many are there besides core 0?',
-      'Each 1 in the list stands for a core with a copy. All of these have to be told.',
-    ],
-    [
-      'If you know who has it, you don’t have to bother everyone.',
-      'The list says exactly who gets a message. No more and no less.',
-    ],
   ),
   lesson(
     [
@@ -476,14 +419,6 @@ But what about two? If A first writes x and then y, does B see it in the same or
           'M=The **only** copy, and it’s been changed.|S=Several have it, and all may **only read**.|I=**Worthless.** Ask again.|False sharing=Different things on the **same line**.',
         ),
       ),
-    ],
-    [
-      'Three steps, one after the other. After each one, write down the letter for A and the one for B.',
-      'Every change of letters needs a request first. And nobody may write as long as the other one has a copy.',
-    ],
-    [
-      'After a write, there’s always exactly one with an M, and everyone else has an I.',
-      'A simple program sets off a whole chain of messages.',
     ],
   ),
 ]

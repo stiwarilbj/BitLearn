@@ -93,12 +93,6 @@ On a map, you usually want the second. For that, there’s another method, and i
         ]),
       ),
     ],
-    ['', 'Keep a queue. Take the first one out, and add its unseen neighbors in alphabetical order.'],
-    [
-      'The number of steps is fixed the first time you reach a node, because closer nodes come first.',
-      'Whoever joins the queue first is visited first, so the search moves outward in layers.',
-    ],
-    'A direct neighbor.|Through B or through C.|One step behind D.|That’s where you start.',
   ),
   lesson(
     [
@@ -158,15 +152,6 @@ A rule of thumb: *shortest* suggests breadth first. *Is there any* and *all of t
         ),
       ),
     ],
-    [
-      '',
-      'Follow the first unvisited neighbor right away, before you look at the others. Go back only when there’s nowhere left to go.',
-    ],
-    [
-      'A depth-first search finishes everything behind the first door before it opens the second.',
-      'If a deeper path reaches a node first, it won’t be visited again from the top.',
-    ],
-    'You begin right here.|The first neighbor of A.|You go on before you turn back.|Only now is it the second neighbor’s turn.|It’s behind C.',
   ),
   lesson(
     [
@@ -221,14 +206,6 @@ print("not", people * friendships)`,
       ),
     ],
     [],
-    [
-      '',
-      'Ignore the directions of the arrows. Start at A, mark everything connected to it, and then begin again at the first unmarked letter.',
-    ],
-    [
-      'One search marks one whole group, so the number of starts is the number of groups.',
-      'Each group is found from its first unmarked member, even if that’s a node without any connections.',
-    ],
   ),
   lesson(
     [
@@ -317,14 +294,6 @@ print("caller still has:", row)`,
         ),
       ),
     ],
-    [
-      'Two pieces of land belong together only if they share a *side*. Two squares that meet at a corner don’t count.',
-      'Start in the upper left corner and move only up, down, left and right. Mark every square you can walk to.',
-    ],
-    [
-      'The rule for what counts as a neighbor decides how many islands there are.',
-      'A flood from one square finds exactly the land you can reach without crossing water.',
-    ],
   ),
   lesson(
     [
@@ -398,15 +367,6 @@ If it asks for the *alphabetically first* one, use a [[heap]] in place of the qu
         chips('Shop|Dough or cream|the other one|Cake'),
       ),
     ],
-    [
-      '',
-      'A new arrow closes a circle if you can already get from its end back to its start. Check that for each one.',
-    ],
-    [
-      'A task becomes free once everything it was waiting for is finished.',
-      'A dependency in the opposite direction of an existing path leaves both tasks waiting for each other.',
-    ],
-    'They depend on nothing.|It doesn’t need anything either.|The socks have to come first.|The shirt has to come first.',
   ),
   lesson(
     [
@@ -481,14 +441,6 @@ print("without Ben:", 2 - len(left), "clubs")`,
         ),
       ),
     ],
-    [
-      'Joining two people from the *same* group changes nothing. Look at the numbers: who already has the same representative?',
-      'Find the representative of both ends of each connection. If they differ, two groups become one.',
-    ],
-    [
-      'A new connection matters only if it joins two different groups.',
-      'Two items are in the same group exactly when they have the same representative.',
-    ],
   ),
   lesson(
     [
@@ -555,14 +507,6 @@ If you’re not sure, say your thoughts aloud: *all steps cost the same, so brea
         ),
       ),
     ],
-    [
-      '',
-      'Add up the lengths along each possible route and compare the totals. The number of stops doesn’t matter.',
-    ],
-    [
-      'A route with more stops can be shorter, so a first distance is only provisional.',
-      'The best route has the smallest total, even if it takes more roads than the others.',
-    ],
   ),
   lesson(
     [
@@ -626,14 +570,6 @@ Turning a question around is one of the most valuable habits you can take from t
           'Hospitals=How far is each town from the closest one?|Rotting fruit=Several bad oranges infect their neighbors. How many days until the whole crate is bad?|Coastlines=Which square of land is the farthest from the water?',
         ),
       ),
-    ],
-    [
-      'Searching from every square would repeat the same work. What if the exits send out the search, both at the same moment?',
-      'Two waves start in opposite corners. Mark the squares that both of them reach only in the second round.',
-    ],
-    [
-      'If all exits start together, the first wave to arrive at a square comes from its nearest exit.',
-      'Each square gets its distance once, from whichever exit reaches it first.',
     ],
   ),
 ]

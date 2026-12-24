@@ -129,16 +129,20 @@ try {
   await page.waitForURL(url + '#lesson/929')
   await follow('labs')
 
-  await loc('.listitem').getByText('Agent interview room', { exact: true }).click()
+  await loc('.listitem').getByText('Agent interview guide', { exact: true }).click()
   for (const [u, key] of keys.entries()) {
     await follow('labs/agent-' + u)
     await page.setViewportSize(u % 2 ? { width: 390, height: 844 } : { width: 1280, height: 800 })
     await loc('.ai-room').waitFor()
     if (u === 1) await click('Use dark mode')
-    await loc('.ai-room textarea').first().fill('Test proposal')
-    for (const summary of await loc('.ai-room summary').all()) await summary.click()
-    await loc('.ai-room input').first().check()
-    await page.getByText('Self-review · 1/3').waitFor()
+    await page.getByText('How you could explain it', { exact: true }).waitFor()
+    assert.equal(await loc('.ai-room ul li').count(), 3)
+    assert.equal(await loc('.ai-room textarea').count(), 0)
+    // The example settings below the model reach its goal.
+    const groups = loc('.ai-control'),
+      setup = missions[u * 8 + 7][3]
+    for (const [j, n] of [...setup].entries()) await groups.nth(j).locator('button').nth(+n).click()
+    await page.getByText('Goal met', { exact: true }).waitFor()
     await checkWidth()
     await follow('labs/sim-' + key)
     await page.getByLabel('Mission', { exact: true }).selectOption(String(u * 8 + 7))

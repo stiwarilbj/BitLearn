@@ -3,8 +3,7 @@ export const data = [
   question(
     'What does NULL mean?',
     'A price is unknown. Why does a filter for prices unequal to 5 leave it out?',
-    'The comparison evaluates to unknown|NULL equals 5|NULL is always zero',
-    'WHERE retains only true predicates.',
+    'The comparison evaluates to unknown',
     'SQL comparisons involving NULL generally yield unknown. Use IS NULL to explicitly test missing values.',
     pick(
       'A|B|C|D',
@@ -23,8 +22,7 @@ export const data = [
   question(
     'Customers with no orders',
     'A report must show every customer even without an order. Which join should start from customers?',
-    'LEFT JOIN|INNER JOIN|CROSS JOIN',
-    'Which side is preserved?',
+    'LEFT JOIN',
     'A left join retains unmatched left rows and fills right columns with NULL. A right-side filter applied later can discard them.',
     swap('WHERE paid|ON match AND paid|INNER JOIN paid', 1, (x) =>
       grid(
@@ -41,8 +39,7 @@ export const data = [
   question(
     'A join multiplies totals',
     'An order has two lines and three separate payments. Joining both child tables by order creates how many rows?',
-    'Six|Five|Three',
-    'Pair every line with every payment.',
+    'Six',
     'Independent one-to-many relationships multiply each other. Summing a repeated amount inflates the report.',
     positive('Payments', 5, 4, (x) =>
       bars('Lines|Joined rows', [2, 2 * x], 'Each of two lines joins every payment.'),
@@ -55,8 +52,7 @@ export const data = [
   question(
     'Filter before or after?',
     'A shop wants regions with over 100 in paid sales. What filters the grouped totals?',
-    'HAVING|WHERE applied to each sale|ORDER BY alone',
-    'A group total exists only after aggregation.',
+    'HAVING',
     'WHERE filters individual records, GROUP BY forms groups and HAVING applies to aggregates. The optimizer may implement an equivalent physical plan.',
     order(
       'Test total above 100|Keep paid rows|Sort surviving regions|Group and sum by region',
@@ -75,8 +71,7 @@ export const data = [
   question(
     'Why normalize?',
     'A customer’s current email is copied into every invoice row. What can go wrong when it changes?',
-    'Rows can disagree after a partial update|Updates automatically propagate to every copy|A primary key enforces identical emails across invoices',
-    'One fact now has many writers.',
+    'Rows can disagree after a partial update',
     'Normalization separates facts according to what determines them. A customer ID can reference a single current profile.',
     pick(
       'Invoice ID|Customer ID|Current customer email|Amount charged',
@@ -95,8 +90,7 @@ export const data = [
   question(
     'Leading columns',
     'A common query selects one shop and a date interval. Which B-tree ordering makes that region contiguous?',
-    'Shop then date|Date then shop for every shop|Random request ID',
-    'Group equalities before a range.',
+    'Shop then date',
     'In a lexicographic index, rows for one leading shop are adjacent. Within that block the date interval is also continuous.',
     swap('Date first|Shop first', 1, (x) =>
       line(
@@ -113,8 +107,7 @@ export const data = [
   question(
     'Why skip an index?',
     'A query reads almost every row and needs large columns outside an index. Why might a scan win?',
-    'Sequential access can cost less than scattered row fetches|A B-tree cannot support a query returning many rows|A full scan always requires sorting the table first',
-    'Compare the number of pages touched.',
+    'Sequential access can cost less than scattered row fetches',
     'Using an index introduces traversal and possibly random table access. At low selectivity, reading the whole table once can be cheaper.',
     positive('Matching rows', 30, 16, (x) =>
       bars('Scan|Index', [50, 2 + 3 * x], 'Model costs 50 for a scan or 2 plus 3 per match.'),
@@ -125,10 +118,9 @@ export const data = [
     'Each index uses space and must be maintained as rows change. I would measure read benefit against write amplification.',
   ),
   question(
-    'Challenge · The N plus one query',
+    'Put it together · The N plus one query',
     'A feed loads 20 posts, then asks for the author of each in a separate query. Which cost repeats?',
-    'Database round-trip overhead|Building every index from scratch|Opening the schema once for the whole request',
-    'Count trips across the connection.',
+    'Database round-trip overhead',
     'One initial query plus N dependent lookups is the N+1 pattern. Batching related IDs can remove many serial waits.',
     positive('Author IDs per batch', 20, 10, (x) =>
       bars(
@@ -145,8 +137,7 @@ export const data = [
   question(
     'A transfer interrupted',
     'A debit succeeds but a crash occurs before the matching credit. Which transaction property prevents a half-transfer?',
-    'Atomicity|Isolation|Durability',
-    'Both writes form one business action.',
+    'Atomicity',
     'Inside one transaction, either both changes commit or neither survives as committed state. Durability addresses the fate of acknowledged commits.',
     swap('Two commits|One transaction|No transaction', 1, (x) =>
       grid(
@@ -163,8 +154,7 @@ export const data = [
   question(
     'Reading a dirty value',
     'A reads a value written by B, then B rolls back. What kind of anomaly is this?',
-    'Dirty read|Lost update|A phantom from a committed insert',
-    'Did the writer commit?',
+    'Dirty read',
     'A dirty read exposes tentative data. Read committed excludes such reads, though multiple statements can see different committed states.',
     path(
       'Event',
@@ -180,8 +170,7 @@ export const data = [
   question(
     'A changing report',
     'One transaction reads the same row twice and sees two different committed prices. What happened?',
-    'Nonrepeatable read|Dirty read|Write skew',
-    'The row already existed.',
+    'Nonrepeatable read',
     'Under PostgreSQL read committed each statement can get a new snapshot. A concurrent commit between them can change the answer.',
     swap('Read committed|Repeatable read', 1, (x) =>
       grid(
@@ -199,8 +188,7 @@ export const data = [
   question(
     'A new matching row',
     'A second range query returns a newly inserted matching row. What changed?',
-    'The membership of the result set|Only a column of the original row|A read of an uncommitted update',
-    'Compare row IDs.',
+    'The membership of the result set',
     'A phantom occurs when the predicate picks up a changed set of rows. Snapshot behavior depends on the database and isolation level.',
     pick(
       '1|2|3|4',
@@ -219,8 +207,7 @@ export const data = [
   question(
     'Version conflict',
     'Two clients edit version 7. How can the server reject an obsolete save without holding a lock during editing?',
-    'Compare the expected version and update atomically|Validate only when the editor opens|Choose whichever save arrives last',
-    'Guard the write itself.',
+    'Compare the expected version and update atomically',
     'Optimistic concurrency control detects a mismatch at save time. A successful update increments the version in the same operation.',
     tune('Expected version', 10, 8, (x) =>
       scene(
@@ -238,8 +225,7 @@ export const data = [
   question(
     'Two doctors off call',
     'Each doctor sees the other on call and independently goes off duty. Their writes touch different rows. What anomaly threatens coverage?',
-    'Write skew|A dirty read|A lost update to the same row',
-    'The rule spans both rows.',
+    'Write skew',
     'Each snapshot satisfies the rule before its own update. The combined result violates a cross-row invariant even without a direct write conflict.',
     swap('Independent snapshots|Serialize and recheck', 1, (x) =>
       grid(
@@ -257,8 +243,7 @@ export const data = [
   question(
     'A durable commit',
     'Why can a database acknowledge a change before rewriting the affected table page?',
-    'Durable write-ahead log records can support recovery|The changed buffer survives a power failure|A successful query guarantees its data page was flushed',
-    'Recovery needs a persistent account of committed changes.',
+    'Durable write-ahead log records can support recovery',
     'With durable synchronous commit, the necessary log and commit record reach stable storage. A dirty data page can be written later.',
     order(
       'Acknowledge|Prepare change records|Flush through commit|Append commit record',
@@ -275,10 +260,9 @@ export const data = [
     'Local durability alone cannot protect against losing the entire device. I would define a recovery point and plan independent copies.',
   ),
   question(
-    'Challenge · A retry-safe checkout',
+    'Put it together · A retry-safe checkout',
     'Payment confirmation disappears after a successful database commit. What should a duplicate request with the same key and payload return?',
-    'The saved outcome of the original order|A second charge|An unconditional claim that payment failed',
-    'An absent reply does not prove rollback.',
+    'The saved outcome of the original order',
     'Persist a request identity and its outcome atomically with the local order change. A uniqueness constraint arbitrates simultaneous submissions.',
     order(
       'Commit order and outcome|Begin transaction|Return result|Claim unique request ID|Create order',

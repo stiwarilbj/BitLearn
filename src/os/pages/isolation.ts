@@ -73,14 +73,6 @@ So the most important rule is: don’t work as root. If a program with these rig
       ),
     ],
     [],
-    [
-      '',
-      'Three groups and two actions. The owner may do both, the group may do one of them, and the others neither.',
-    ],
-    [
-      'The first group that fits you decides, and only its three letters count.',
-      'Write access for the owner says nothing about the group.',
-    ],
   ),
   lesson(
     [
@@ -134,14 +126,6 @@ print("deleted" if "w" in folder and "x" in folder
       ),
     ],
     [],
-    [
-      'Folders have three permissions as well, but they mean something different. Which one lets you walk through?',
-      'You know the name already, so you don’t need the list. What’s the least that gets you to the file?',
-    ],
-    [
-      'For a folder, *run* means: you may go through it.',
-      'Going through and looking around are separate rights, and here one is enough.',
-    ],
   ),
   lesson(
     [
@@ -205,12 +189,6 @@ else:
         ),
       ),
     ],
-    ['', 'It reads from one side and writes to the other. Is there anything else it needs?'],
-    [
-      'Everything that a program doesn’t need is only useful to an attacker.',
-      'Two handles are enough. Each additional one would be a risk without a benefit.',
-    ],
-    'It can’t work without it.|The result has to go somewhere.|It only needs a single photo.|A resizer doesn’t have to call anybody.|There’s nothing to administer.',
   ),
   lesson(
     [
@@ -271,14 +249,6 @@ print("sees", sees, "and takes", takes, "%")`,
           'takes 20 %',
         ),
       ),
-    ],
-    [
-      'A person can have a badge number in the company and a different one at the gym. How’s that possible with processes?',
-      'In one of the three views, this task is the first one of all. Which number does it have there?',
-    ],
-    [
-      'A number is only valid within a certain view, and a process can appear in several of them.',
-      'Different numbers don’t mean different processes. It’s the same one, seen from another place.',
     ],
   ),
   lesson(
@@ -346,14 +316,6 @@ Good runtimes ask about the budget today, and not about the cores.`,
         ),
       ),
     ],
-    [
-      '',
-      'Two workers use up two milliseconds of processor time in each millisecond. When are twelve used up?',
-    ],
-    [
-      'The budget counts the time on all cores together, so four threads use it up four times as fast.',
-      'It’s about processor time, not about the clock on the wall.',
-    ],
   ),
   lesson(
     [
@@ -411,14 +373,6 @@ else:
       ),
     ],
     [],
-    [
-      'The building has plenty of room. But this one tenant has a lease with a limit. What happens when they reach it?',
-      'Add the new charge to what’s already there, and compare it with the limit. The difference has to go.',
-    ],
-    [
-      'It’s the group’s own limit that counts. What’s free elsewhere doesn’t help it.',
-      'You only have to clear out as much as you’re over the limit.',
-    ],
   ),
   lesson(
     [
@@ -480,15 +434,6 @@ Sometimes the weight is exactly what you want to pay for.`,
         ),
       ),
     ],
-    [
-      '',
-      'Two translations, one after the other. The program starts with its own address, and the last one is the real one.',
-    ],
-    [
-      'The less they share, the thicker the wall is, and the heavier it is as well.',
-      'The guest believes in its own memory. It’s only the second translation that makes it real.',
-    ],
-    'They live in the same system and see each other.|The same kernel, but a curtain in between.|Each one has its own kernel.',
   ),
   lesson(
     [
@@ -551,14 +496,6 @@ What’s missing is the skill to look into a running system and find what’s wr
           'Hardware=Shared by everyone.|Virtual machine=A thick wall. Its own kernel.|Container=A curtain and a budget. The same kernel.|Process=Its own memory, but otherwise among others.',
         ),
       ),
-    ],
-    [
-      'Separate names don’t slow anybody down. What you need is something that measures and stops.',
-      'Add up both columns for each plan. And don’t forget what Batch needs at least.',
-    ],
-    [
-      'A view hides the others, and a quota limits what you can take from them. You need both.',
-      'A plan is good only if it keeps *all* the limits at the same time.',
     ],
   ),
 ]

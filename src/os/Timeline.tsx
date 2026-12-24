@@ -64,14 +64,23 @@ function Processor({ active, apps }: { active: string; apps: string[] }) {
         stroke="#151618"
         strokeWidth="3"
       />
-      <rect x="195" y="14" width="90" height="38" rx="7" fill="#fff" stroke="#151618" strokeWidth="2.5" />
+      <rect
+        x="195"
+        y="14"
+        width="90"
+        height="38"
+        rx="7"
+        fill="#fff"
+        stroke="#151618"
+        strokeWidth="2.5"
+      />
       <text x="240" y="40">
         CPU
       </text>
     </svg>
   )
 }
-export function Timeline({ f, locked }: { f: Grid; locked: boolean }) {
+export function Timeline({ f }: { f: Grid }) {
   const [cursor, move] = useState(0)
   const ticks = f.data[0]
   const apps = f.cpu
@@ -105,7 +114,6 @@ export function Timeline({ f, locked }: { f: Grid; locked: boolean }) {
                     style={style}
                     aria-label={'Inspect tick ' + (i + 1) + ' · ' + s}
                     aria-pressed={i === focus}
-                    disabled={locked}
                     onClick={() => move(i)}
                   >
                     {s}
@@ -120,9 +128,7 @@ export function Timeline({ f, locked }: { f: Grid; locked: boolean }) {
           ))}
         </div>
       </div>
-      {interactive && !locked && (
-        <div className="lm-caption">Select a block to inspect its turn on the CPU.</div>
-      )}
+      {interactive && <div className="lm-caption">Select a block to inspect its turn on the CPU.</div>}
     </>
   )
 }

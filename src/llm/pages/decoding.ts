@@ -12,7 +12,6 @@ import {
   truncate,
   tune,
 } from '../model.ts'
-import { match, place, rank, sort, spot } from '../../play/model.ts'
 import {
   box,
   choose,
@@ -21,6 +20,7 @@ import {
   formula,
   lanes,
   lengths,
+  lesson,
   lines,
   live,
   machine,
@@ -30,7 +30,6 @@ import {
   steps,
   story,
   talk,
-  teach,
   tiles,
   versus,
 } from '../../read/model.ts'
@@ -38,7 +37,7 @@ import {
 const drinks = 'tea|juice|water|soda'
 const menu = [0.5, 0.3, 0.15, 0.05]
 export const decoding = [
-  teach(
+  lesson(
     [
       page(
         'Back to words',
@@ -102,19 +101,8 @@ Early on, the guesses are vague or silly. They get sharper from layer to layer, 
         ),
       ),
     ],
-    [
-      'A word’s score measures how well the final vector lines up with that word’s row.',
-      'Moving the final vector changes every score at once, and at some point the winner changes.',
-    ],
-    rank(
-      'The final vector is [2, 3]. Rank the words by score.',
-      'juice [0, 1]|tea [1, 0]|water [1, −1]|coal [0, −1]',
-      ['Highest score', 'Lowest score'],
-      'Take the dot product of [2, 3] with each row.',
-      'The scores are 3, 2, −1 and −3. Every word gets one, even those that make no sense here.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'What a gap is worth',
@@ -184,18 +172,8 @@ Scores have no rules. The network can push any of them up or down freely, and so
         versus('Scores: Any number; Easy to nudge', 'Shares: Between 0 and 1; Must add up to 1'),
       ),
     ],
-    [
-      'The gap between two scores fixes their odds, and each extra point multiplies the odds by about 2.7.',
-      'Odds grow by multiplying, so even a gap of 2 gives a clear favorite.',
-    ],
-    match(
-      'Two words compete. Match the gap between their scores with the odds in favor of the leader.',
-      'No gap=1 to 1|1 point=About 2.7 to 1|2 points=About 7.4 to 1|3 points=About 20 to 1',
-      'Every extra point multiplies the odds by the same number.',
-      'The odds go 1, 2.7, 7.4, 20. Each is about 2.7 times the one before, so confidence builds up fast.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The adventure dial',
@@ -252,19 +230,8 @@ Turn it up, and you get more variety out of the same few facts. If a model gives
         ),
       ),
     ],
-    [
-      'Temperature changes the size of the gaps, never the order of the words.',
-      'A higher temperature takes share from the leader and hands it to the rest.',
-    ],
-    sort(
-      'You raise the temperature from 1 to 2. What happens to each of these?',
-      'Goes up|Goes down|Stays the same',
-      'The top word’s chance>1|The least likely word’s chance>0|Which word is on top>2|The model’s weights>2',
-      'All the gaps between the scores get smaller.',
-      'Shares move from the favorite toward the outsiders. The order holds, because dividing every score by the same number cannot swap two of them.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Throwing a dart',
@@ -333,20 +300,8 @@ That's why two replies often start the same and then drift apart completely. All
         ),
       ),
     ],
-    [
-      'Over many draws, each word turns up about as often as its share says it should.',
-      'Each word owns a stretch as wide as its chance, and the dart’s position decides which one you get.',
-    ],
-    place(
-      'Tea has 50%, juice 30%, water 15% and soda 5%. If you draw 1,000 times, about how often will you get juice?',
-      [0, 1000, 300],
-      ' times',
-      'Its strip covers 30% of the line.',
-      'About 300. A single draw can go anywhere, but over many draws the counts settle close to the shares.',
-      50,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The long tail of odd words',
@@ -413,12 +368,8 @@ A fixed k can't adapt. The next lesson lets the number of survivors change from 
         ),
       ),
     ],
-    [
-      'Words outside the top k get no chance at all, however close they came.',
-      'The survivors keep their proportions but grow until they fill 100% again.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Keep enough, not a number',
@@ -480,20 +431,8 @@ Trimming the tail doesn't make a model wiser. It only stops that first strange w
         ),
       ),
     ],
-    [
-      'Top-p keeps adding words until the target is covered, and the word that crosses the line stays.',
-      'A tiny change in the target can bring in a whole new word.',
-    ],
-    spot(
-      'Top-p is set to 90%. Tap every word that stays in the running.',
-      'tea 50%|juice 30%|water 15%|soda 5%',
-      '012',
-      4,
-      'Add from the left until you reach at least 90%.',
-      'Tea and juice make 80%, which is not enough. Water takes the total to 95%, so it stays and soda goes.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The scenic route',
@@ -543,19 +482,8 @@ The usual cure is to divide by the length, more or less, and compare the *averag
         ),
       ),
     ],
-    [
-      'The path that starts worse can finish better, because the whole path is what gets multiplied.',
-      'The lead changes only once the second step is counted, which is too late for a greedy choice.',
-    ],
-    place(
-      'Path A has a chance of 0.6 × 0.4 = 24%. Path B starts at 0.4 and continues with 0.9. What is the chance of the whole of path B?',
-      [0, 100, 36],
-      '%',
-      'Multiply the two steps.',
-      '0.4 × 0.9 = 0.36, which beats 24%. Greedy decoding would never have found it, because B looked worse after one word.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Who says stop?',
@@ -616,16 +544,5 @@ It is worth remembering when a model seems to "behave badly". Before blaming the
         talk('You: It keeps repeating itself!|Assistant: Try a little more temperature first.'),
       ),
     ],
-    [
-      'Only a rule stops the loop: an end token, a stop sequence or a limit. Being right or well punctuated does not.',
-      'The end token uses up a place in the limit too, even when you never see it.',
-    ],
-    sort(
-      'Which of these ends the generation loop?',
-      'Ends it|Changes nothing',
-      'The model writes the end token>0|The token limit is reached>0|A stop sequence you set appears>0|A sentence ends with a period>1|The answer is already correct>1',
-      'The loop follows rules. It cannot judge the answer.',
-      'A period is a token like any other, and nothing in the loop checks for correctness. Only the three rules can end it.',
-    ),
   ),
 ]

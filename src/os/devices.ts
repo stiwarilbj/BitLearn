@@ -17,8 +17,6 @@ export const devices = [
   p(
     'Behind a Device Driver',
     'Which component translates a generic block request into controller-specific commands?',
-    'Device driver|User shell|CPU scheduler',
-    'Look at the hardware boundary.',
     'A driver implements device operations behind a stable kernel interface. This lets filesystem logic work with different controllers.',
     path(
       'Layer',
@@ -32,8 +30,6 @@ export const devices = [
   p(
     'Polling for Completion',
     'How does polling discover that a device has finished?',
-    'Repeated status checks|Replacing the driver|Reading a different file',
-    'Who initiates each check?',
     'Polling can give low latency for fast operations but spends processor cycles even when nothing has changed.',
     tune(
       'Poll interval',
@@ -55,8 +51,6 @@ export const devices = [
   p(
     'Interrupt Moderation',
     'Why might a device group several completions into one interrupt?',
-    'Reduce entry overhead|Double bus speed|Make every packet arrive sooner',
-    'One interrupt can report multiple completions.',
     'Coalescing amortizes handler overhead but the first arrival in a group may wait for others or a timeout.',
     gauges(
       'Events per interrupt',
@@ -73,8 +67,6 @@ export const devices = [
   p(
     'Direct Memory Access',
     'Who moves the payload during a DMA transfer after the CPU configures it?',
-    'Device or DMA engine|The shell|A file descriptor',
-    'Separate setup from transfer.',
     'Direct memory access lets hardware transfer data to or from memory. Software provides valid mappings and observes ownership and synchronization rules.',
     order(
       'Handle completion|Prepare buffer|Start DMA|Consume received bytes',
@@ -91,8 +83,6 @@ export const devices = [
   p(
     'Keep Transfers in Flight',
     'A device handles four independent requests simultaneously. How many waves do twelve equal requests need at full utilization?',
-    '3|4|12',
-    'Divide work by parallel capacity.',
     'Queue depth can expose device parallelism. Beyond saturation additional outstanding work may raise queueing delay without increasing throughput.',
     tune(
       'Outstanding requests',
@@ -112,8 +102,6 @@ export const devices = [
   p(
     'Overlap with Double Buffering',
     'A device fills one buffer while a CPU processes another. What must be prevented?',
-    'Overwriting data still in use|Working at the same time|Using two addresses',
-    'Track who owns each buffer.',
     'Double buffering separates producer and consumer ownership. After startup, the slower stage often sets throughput.',
     swap('Same buffer|Ping-pong|Fully serial', 1, (x) =>
       tracks(
@@ -132,18 +120,16 @@ export const devices = [
   p(
     'Latency Versus Bandwidth',
     'A device transfers 8 MiB in four seconds. What is its average throughput?',
-    '2 MiB/s|4 MiB/s|32 MiB/s',
-    'Divide completed bytes by elapsed time.',
     'Throughput measures a rate over an interval. Latency follows one operation from issue to completion, including queueing.',
-    tune('Transfers', 10, 6, (x) => bars('MiB/s', [x * 2], 'Each transfer is 4 MiB · two-second window')),
+    tune('Transfers', 10, 6, (x) =>
+      bars('MiB/s', [x * 2], 'Each transfer is 4 MiB · two-second window'),
+    ),
     'Complete enough transfers for exactly twelve MiB per second.',
     'Six transfers move 24 MiB in two seconds. Aggregate bandwidth alone cannot tell us which request waited longest.',
   ),
   p(
-    'Challenge · Follow the Completion',
+    'Put it together · Follow the Completion',
     'A disk interrupt signals a completed read. Does the interrupted process have to be the reader?',
-    'No|Always|Only for DMA',
-    'Which task might the scheduler have dispatched?',
     'The controller can finish while unrelated code runs. The driver matches a completion to its request and can wake the waiting thread.',
     order(
       'Dispatch reader|Match request|Reader resumes|Signal completion|Wake reader',
@@ -156,8 +142,6 @@ export const devices = [
   p(
     'Seek, Rotate, Transfer',
     'A disk spends 4 ms seeking, 3 rotating and 1 transferring. What is total service time without queueing?',
-    '8 ms|4 ms|1 ms',
-    'Add the serial stages.',
     'Magnetic drives move a head, wait for the target sector and transfer data. Random access can spend most of its time positioning.',
     tune('Seek ms', 10, 5, (x) =>
       budget('Seek|Rotate|Transfer', [x, 3, 2], 10, 'Ten millisecond service target'),
@@ -168,8 +152,6 @@ export const devices = [
   p(
     'Shortest Seek First',
     'The head is at track 50. Requests wait at 12, 44 and 71. Which is nearest?',
-    '44|71|12',
-    'Use absolute distances.',
     'Shortest seek time first greedily minimizes the next movement in a distance model. Far requests may wait while nearby requests keep arriving.',
     swap('Track 5|Track 45|Track 80', 1, (x) =>
       bars('Distance', [Math.abs([5, 45, 80][x] - 40)], 'Head starts at 40', ' tracks', 40),
@@ -180,8 +162,6 @@ export const devices = [
   p(
     'Sweep with LOOK',
     'A head moves upward from 40. Requests are at 10, 55 and 90. Which does LOOK serve first?',
-    '55|10|90',
-    'Stay in the current direction while requests remain.',
     'LOOK reverses at the final pending request in a direction. SCAN goes to the device boundary under the classic definition.',
     order('20|85|10|50', '3102', line('Tracks', '10 20 40 50 85', 'Start 40 · sweep right first', 2)),
     'Serve all requests with one LOOK sweep and return.',
@@ -190,8 +170,6 @@ export const devices = [
   p(
     'Flash Writes Out of Place',
     'Why might an SSD write an updated logical page to a different physical location?',
-    'Erase operates on larger blocks|Its head needs to rotate|Logical addresses are immutable data',
-    'Compare program and erase granularity.',
     'Flash translation maps logical addresses to physical pages. An overwrite can program a fresh page, update the mapping and mark the old copy stale.',
     path(
       'Update',
@@ -205,8 +183,6 @@ export const devices = [
   p(
     'Garbage Collection',
     'An erase block has eight pages, three still live. How many must be preserved before erasing?',
-    '3|5|8',
-    'Only current versions carry needed data.',
     'Flash garbage collection relocates valid pages then erases a whole block. Copying live data adds internal writes.',
     swap('Block A|Block B|Block C', 1, (x) =>
       line(
@@ -221,8 +197,6 @@ export const devices = [
   p(
     'Write Amplification',
     'The host writes four pages while flash programs six. What is write amplification?',
-    '1.5×|0.67×|2×',
-    'Divide physical writes by host writes.',
     'Internal copying and metadata can increase physical traffic. More spare capacity can make it easier to reclaim sparsely populated blocks.',
     tune('Extra pages', 10, 4, (x) =>
       bars('Host|Physical', [8, 8 + x], fmt((8 + x) / 8) + '× amplification'),
@@ -233,8 +207,6 @@ export const devices = [
   p(
     'Mirrors and Stripes',
     'Two equal disks store identical copies of every block. What is usable capacity relative to one disk?',
-    'One disk|Two disks|Half a disk',
-    'Count unique blocks.',
     'Mirroring stores redundant copies. Striping alone spreads different blocks across devices for capacity and parallelism without redundancy.',
     pick(
       'Disk 0 fails|Disks 0 and 2 fail|Disks 0 and 1 fail|Disks 2 and 3 fail',
@@ -245,10 +217,8 @@ export const devices = [
     'Losing one drive from each pair is survivable. Losing both copies of either pair removes some data.',
   ),
   p(
-    'Challenge · Parity Recovery',
+    'Put it together · Parity Recovery',
     'A stripe stores data bits 1 and 0 plus their XOR parity. What is parity?',
-    '1|0|2',
-    'XOR is one when inputs differ.',
     'Single parity allows reconstruction of one missing member of a stripe. The surviving data and parity jointly constrain the missing value.',
     swap('Missing 0|Missing 1', 1, (x) =>
       line('Stripe', '1 1 ' + x + ' 1', 'Three data bits then parity · computed XOR ' + (1 ^ 1 ^ x)),

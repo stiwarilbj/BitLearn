@@ -86,15 +86,6 @@ The final exam, so to speak, is choosing which one belongs where.`,
         ),
       ),
     ],
-    [
-      'Different screens need different promises. Paying for strong guarantees everywhere is slow and unnecessary, so think about the damage an old answer would do.',
-      'One seat, one owner: that’s about buyers competing. A confirmed order that never goes backward: that’s about what one buyer sees.',
-    ],
-    [
-      'Decide for each screen what a wrong or old answer would cost, and pay only for what matters.',
-      'A design starts with promises, and each promise needs its own mechanism.',
-    ],
-    'The buyer knows about it, so it has to be there.|Two people can’t have the same seat.|A new show can appear a minute later.|Nobody will ever check this number.',
   ),
   lesson(
     [
@@ -161,15 +152,6 @@ print("too much" if clicks // shards > 1000 else "fine")`,
         ),
       ),
     ],
-    [
-      '',
-      'The claim must be decided and safely stored on several machines before anybody says yes. Put the answer to the buyer at the very end.',
-    ],
-    [
-      'A shard key that contains the seat brings all rivals for that seat to one place.',
-      'Tell the buyer yes only after a majority has stored the decision.',
-    ],
-    'The same show and seat give the same key.|The whole show is in one place.|Two buyers have two different keys.|Two clicks have two different times.',
   ),
   lesson(
     [
@@ -235,15 +217,6 @@ So the payment gets a stable ID as well, for example *Q81-pay*. Ask as often as 
         ),
       ),
     ],
-    [
-      '',
-      'The order exists already. Which responses give the buyer the same result again, without a second purchase?',
-    ],
-    [
-      'Repeating a request is fine as long as it carries the same ID.',
-      'A repeated request gets the saved result, and nothing is bought or charged again.',
-    ],
-    'The first try, with its ID.|Waiting does no harm.|From now on, it looks like a new purchase.|The damage was done one line earlier.',
   ),
   lesson(
     [
@@ -295,14 +268,6 @@ That’s what makes it cheap. The strict rule applies to a handful of requests, 
       ),
     ],
     [],
-    [
-      'The guarantee is about versions, not about places. Which plan checks the version first and only then looks at the distance?',
-      'The floor starts with the purchase and goes up with every answer. Each time, take the fastest one that qualifies.',
-    ],
-    [
-      'Any copy that has reached the floor will do, so choose the closest one of those.',
-      'Every answer raises the floor, so a fast but older copy may no longer be used.',
-    ],
   ),
   lesson(
     [
@@ -347,14 +312,6 @@ The price is that every sale has to wait for a reply from another region.`,
       ),
     ],
     [],
-    [
-      'There are five voters, and the split is two against three. Which side can win an election and store a claim on a majority?',
-      'A side needs three of five. Work out who’s together, and pick everyone in the larger group.',
-    ],
-    [
-      'During a split, only the side with a majority may sell the seat.',
-      'All the members of the larger group can take part in electing a leader and storing the sale.',
-    ],
   ),
   lesson(
     [
@@ -419,15 +376,6 @@ You’ve separated *selling* from *everything that follows from it*. If the stat
         branch('Seat sold{Email;Statistics;Seat map;Fraud check}'),
       ),
     ],
-    [
-      '',
-      'The order and the note are saved together. After that, a separate program sends the note, and it may have to send it twice.',
-    ],
-    [
-      'Between saving and announcing there’s always a gap, and only a saved note bridges it.',
-      'The outbox makes sure that the message is sent at least once, and its ID makes a repeat harmless.',
-    ],
-    'The crash comes after the save, so no one is told.|The crash comes after the send, so there’s no sale.|The note survives and is sent after the restart.',
   ),
   lesson(
     [
@@ -473,14 +421,6 @@ Let it catch up first, then give it a little, and then its full share.`,
       ),
     ],
     [],
-    [
-      'A higher term has shown up. What does that say about the old leader, and what does it have to do before it may answer a strict read?',
-      'At first, only one copy has reached 48. Keep the highest version you’ve seen in mind, and watch who’s available each time.',
-    ],
-    [
-      'A returning leader steps down and catches up before it answers for the group again.',
-      'As machines come and go, the best copy changes, and the floor still decides who may answer.',
-    ],
   ),
   lesson(
     [
@@ -534,14 +474,5 @@ Ask them whenever two computers have to work together. You’ll be surprised how
         ),
       ),
     ],
-    [
-      'When you can’t give a correct answer, you can still give an honest one. Imagine being the buyer who reads each message.',
-      'Four reads, one transfer in the middle, and one machine that drops out. Keep the floor in mind, and remember that waiting is allowed.',
-    ],
-    [
-      'An honest “we don’t know right now” is better than a wrong answer that sounds sure.',
-      'You can lose a machine and still keep every promise, if you accept a short wait.',
-    ],
-    'Honest, and it calms the buyer down.|Not helpful, but not false.|False, and it scares people.|False, and it leads to a second purchase.',
   ),
 ]

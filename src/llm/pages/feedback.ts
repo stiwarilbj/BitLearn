@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, fmt, pct, probs, sigmoid, softmax, swap, tune } from '../model.ts'
-import { fill, match, rank, sketch, sort, spot } from '../../play/model.ts'
 import {
   balance,
   box,
@@ -9,6 +8,7 @@ import {
   dial,
   formula,
   lengths,
+  lesson,
   lines,
   loop,
   machine,
@@ -16,7 +16,6 @@ import {
   steps,
   story,
   talk,
-  teach,
   tiles,
   venn,
   versus,
@@ -24,7 +23,7 @@ import {
 } from '../../read/model.ts'
 
 export const feedback = [
-  teach(
+  lesson(
     [
       page(
         'Easier to judge than to write',
@@ -73,12 +72,8 @@ It is worth remembering when you hear that a model was "aligned with human prefe
         waffle('Prefer the short answer:46|Prefer the long one:38|Can’t decide:16'),
       ),
     ],
-    [
-      'A comparison tells you which reply someone preferred, not whether it was true or how good it was.',
-      'Both replies need the same prompt, or the comparison would mean nothing.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'A model that keeps score',
@@ -139,21 +134,8 @@ Show it a kind of text that wasn't in the pairs, and it still returns a number. 
         ),
       ),
     ],
-    [
-      'Only the gap between two scores predicts a preference, and it does so along an S-shaped curve.',
-      'A tie means a coin flip, and a small lead already makes a win quite likely.',
-    ],
-    sketch(
-      'Sketch the chance that A is preferred as its lead over B grows.',
-      '−4|−2|0|2|4',
-      '01589',
-      ['A’s lead over B', 'Chance A wins'],
-      'A tie is a coin flip. Can the chance ever go above 100%?',
-      'The chances are about 2%, 12%, 50%, 88% and 98%. The curve is steepest near a tie and flattens at both ends.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Be careful what you reward',
@@ -216,20 +198,8 @@ At first both lines rise together. Later the second one flattens and falls while
         ),
       ),
     ],
-    [
-      'Optimizing a score finds its loopholes, so the best-scoring reply may not be the best reply.',
-      'The points can grow without the reply becoming any more useful.',
-    ],
-    spot(
-      'A careless reward gives two points for each sentence. The question was “What is the capital of France?” Tap the reply that scores highest.',
-      'Paris.|It’s Paris, on the Seine.|Great question! France is a country. It has a capital. Capitals are cities. It is Paris.|London. I am quite sure.',
-      '2',
-      1,
-      'Count the sentences, not the sense.',
-      'Five sentences earn 10 points, and only one of them says anything. The wrong answer, London, beats the simple right one 4 to 2. That is how a careless reward goes wrong.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A dog on a leash',
@@ -283,19 +253,8 @@ If both have the same habits, there's no extra surprise and the penalty is zero.
       ),
     ],
     [],
-    [
-      'Divergence is zero when the chances match and grows as a model moves away from its starting point.',
-      'Only an exact match with the reference brings the penalty down to zero.',
-    ],
-    rank(
-      'The reference model gives two words a 50/50 chance. Order these new versions from closest to furthest.',
-      '50 / 50|60 / 40|75 / 25|99 / 1',
-      ['Closest', 'Furthest'],
-      'How much has each one moved from an even split?',
-      'The divergences are 0, 0.02, 0.13 and 0.64. Small shifts cost almost nothing, while near certainty costs a lot.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Practice, applause, repeat',
@@ -360,19 +319,8 @@ Take away the baseline and it learns slowly from noisy signals. Take away the le
         ),
       ),
     ],
-    [
-      'A reply is encouraged only if it did better than usual, however high its score looks.',
-      'The advantage is the score minus the baseline, and that is what drives the update.',
-    ],
-    sort(
-      'This prompt usually earns a score of 5. The model tried four replies. What happens to each?',
-      'More likely next time|Less likely next time',
-      'Reply scoring 9>0|Reply scoring 6>0|Reply scoring 4>1|Reply scoring 2>1',
-      'Compare each score with the usual one.',
-      'The scores are judged against 5, not against 0. A 4 is a positive number, and it is still discouraged.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Cut out the middleman',
@@ -430,19 +378,8 @@ That counts for a lot. A method you can actually run, check and repeat often end
         ]),
       ),
     ],
-    [
-      'DPO needs only a winner, a loser and a frozen reference. It has no separate reward model.',
-      'The loss depends on the gap, so progress can come from raising the winner or lowering the loser.',
-    ],
-    fill(
-      'Describe what DPO does with one pair.',
-      'It raises the chance of the [chosen] reply and lowers the chance of the [rejected] one. Both are compared with a frozen [reference] model.',
-      'longest|reward',
-      'The first two come from the reviewer. The third is where the model started.',
-      'The reviewer’s choice gives the direction, and the reference keeps the change in proportion. No reward model is needed.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Learning from a bigger model',
@@ -507,12 +444,8 @@ Distilling from someone else's model also raises a question of permission, since
         machine('Question', 'Teacher', 'A good answer|A confident mistake'),
       ),
     ],
-    [
-      'The teacher’s full set of chances carries information about the alternatives, not just the answer.',
-      'Two students can agree on the top choice and still have learned very different things.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Who judges the judge?',
@@ -581,15 +514,5 @@ What people like and what is true are close relatives, but not twins. Keep that 
         ),
       ),
     ],
-    [
-      'Every bias calls for its own check, and each check changes one thing while keeping the rest the same.',
-      'If the winner depends on the order, the judge is reacting to position, not quality.',
-    ],
-    match(
-      'You suspect your automated judge. Match each suspicion with a test.',
-      'It favors whatever comes first=Show the pair in the opposite order|It favors long answers=Compare answers of equal length|It favors its own style=Ask a different judge as well|It disagrees with people=Have people score a sample',
-      'Change the one thing you suspect and hold everything else still.',
-      'Each test isolates one habit. If the verdict changes when only the order changed, then the order was doing the judging.',
-    ),
   ),
 ]

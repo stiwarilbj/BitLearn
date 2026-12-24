@@ -83,15 +83,6 @@ You can fix it in two lines. It’s worth practicing until you can do it without
       ),
     ],
     [],
-    [
-      'Passing an object to a function hands over a second name for the same thing, not a copy. Does the line change the thing, or only the name?',
-      'The caller’s list has to stay as it is. So may the function touch it, or should it get one of its own?',
-    ],
-    [
-      'You notice a change to the object. You don’t notice a change to the name.',
-      'A new list gets a new name, and the old one is left in peace.',
-    ],
-    'It changes the list itself.|This, too, goes to the shared list.|Only the name moves on.|It makes a new list from the old one.',
   ),
   lesson(
     [
@@ -143,15 +134,6 @@ This comes up all the time, for example if you want to remember which squares yo
       ),
     ],
     [],
-    [
-      'A dictionary files each key under its hash. If you change the key afterward, it’s in the wrong drawer. What has to happen first for that?',
-      'A good key never changes. Which of these can’t be changed any more once it’s been made?',
-    ],
-    [
-      'The entry is still there. It’s just that nobody looks in the right drawer.',
-      'Whatever can’t change is always found again.',
-    ],
-    'It starts out in the right place.|That’s the mistake.|The new name gives another drawer.|The entry’s in drawer 3.',
   ),
   lesson(
     [
@@ -207,14 +189,6 @@ An interviewer has heard the definitions a hundred times. An example shows that 
       ),
     ],
     [],
-    [
-      'A type is a promise and not just a list of functions. What does someone rely on who writes to a file?',
-      'The importer only wants to read. Who can do that? And does it matter if they can do more?',
-    ],
-    [
-      'It’s not enough to have the same functions. They have to keep the promise as well.',
-      'Ask only for what you really need. Then more things will fit.',
-    ],
   ),
   lesson(
     [
@@ -286,14 +260,6 @@ You’ll see that again in the unit about testing. Code that’s put together fr
         ),
       ),
     ],
-    [
-      'If two things vary independently, don’t write a class for every combination. Do you multiply, or do you add?',
-      'It’s about pairs against parts. With three exporters, how many themes do you need for 15 pairs?',
-    ],
-    [
-      'Combinations multiply, and parts only add up.',
-      'The more variants there are, the more the parts pay off.',
-    ],
   ),
   lesson(
     [
@@ -354,11 +320,6 @@ Then the data may not have been saved, although every *write* seemed to work. So
       ),
     ],
     [],
-    [
-      'Something goes wrong between opening and closing. Which way out does the program take, and does it still pass by the closing?',
-      'The error is raised inside. Who gets to do something first: the cleanup or the one who catches it?',
-    ],
-    ['If closing is tied to leaving, no error can skip it.', 'First clean up, then pass on the error.'],
   ),
   lesson(
     [
@@ -401,15 +362,6 @@ If there’s no second collector, as in Swift, you have to break the circle your
       ),
     ],
     [],
-    [
-      'Reference counting frees an object when nobody refers to it any more. A pair that points at each other can fool it. Count the arrows that *arrive*.',
-      'Cut the only connection from the outside, and then count again. What count does each one still have?',
-    ],
-    [
-      'Counting only sees how many arrows there are, not where they come from.',
-      'Two that hold on to each other never reach zero.',
-    ],
-    'The count is at zero.|Each one keeps the other at 1.|Someone still needs it.',
   ),
   lesson(
     [
@@ -458,14 +410,6 @@ The second time, it’s empty, *without an error message*. If you need the total
       ),
     ],
     [],
-    [
-      'A total needs only one number at a time. What would you have to keep if you didn’t want to keep the records?',
-      'What’s fixed, and what grows with the batch? Take the fixed part off first, and then divide.',
-    ],
-    [
-      'Anything you’ve already added up, you can let go.',
-      'The size of the batch is a choice, and the memory is your limit.',
-    ],
   ),
   lesson(
     [
@@ -535,14 +479,5 @@ Now we’ll leave the computer. What happens when you type in an address and pre
         ),
       ),
     ],
-    [
-      'A shallow copy copies the outer box, and whatever’s inside is still shared. Which line reaches *into* something that both have?',
-      'The inner object must not be shared any more. What needs to happen to it before someone changes it?',
-    ],
-    [
-      'What’s inside belongs to both, until someone copies it, too.',
-      'A real snapshot needs its own copy of every part that can change.',
-    ],
-    'It changes only the outer box.|This one goes right into the shared part.|The original gets a different one.|A new entry on the outside.',
   ),
 ]

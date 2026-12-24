@@ -39,7 +39,7 @@ export const conceptLinks = [
   [13],
   [],
 ]
-export type ConceptLesson = Lesson & { demo: Demo; followup: string; sample: string }
+export type ConceptLesson = Lesson & { demo: Demo; answer: string; followup: string; sample: string }
 export const conceptLessons: ConceptLesson[] = [
   process,
   runtime,
@@ -50,13 +50,12 @@ export const conceptLessons: ConceptLesson[] = [
   rounds,
 ]
   .flat()
-  .map(({ title, prompt, choices, hint, why, demo, goal, reason, followup, sample }, i) => ({
+  .map(({ title, prompt, answer, why, demo, goal, reason, followup, sample }, i) => ({
     id: 705 + i,
     unit: Math.floor(i / 8),
     title,
     prompt,
-    choices,
-    hint,
+    answer,
     why,
     demo,
     followup,
@@ -68,8 +67,8 @@ export const conceptLessons: ConceptLesson[] = [
 export const conceptLabs = [
   [
     'mock-interview',
-    'Mock interview room',
-    'Practice out loud or type a response. Sketch your reasoning, compare with a sample answer and revisit anything you want to practice again.',
+    'Interview guide',
+    'All 112 questions of the course, each with an answer you could give and what to say when somebody wants to know more. There’s room to draw along.',
   ],
   [
     'last-seat',

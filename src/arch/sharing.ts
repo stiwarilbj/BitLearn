@@ -16,8 +16,6 @@ export const sharing = [
   p(
     'Two Copies, One Address',
     'Both cores cache x = 0. A writes 1 and B keeps using its old copy forever. Which property is missing?',
-    'Cache coherence|Address alignment|Arithmetic precision',
-    'The two values refer to the same location.',
     'Coherence coordinates copies of a single location. In an invalidation protocol, a writer gains exclusive permission before modifying a line.',
     swap('Do nothing|Invalidate B|Evict unrelated line', 1, (x) =>
       tracks('A|B', ['0 1', x === 1 ? '0 I' : '0 0'], 'I means the local copy cannot serve a read.'),
@@ -28,8 +26,6 @@ export const sharing = [
   p(
     'Three Letters for a Line',
     'In MSI, what can a core do with a Shared line without first requesting ownership?',
-    'Read it|Modify it silently|Assume every other copy is invalid',
-    'Shared copies may coexist.',
     'Modified gives exclusive write permission and may leave memory stale. Shared permits reads. Invalid cannot satisfy an access.',
     pick(
       'Modified|Shared|Invalid',
@@ -42,8 +38,6 @@ export const sharing = [
   p(
     'Upgrade a Shared Copy',
     'A and B both hold Shared copies. A wants to write. What must happen to B’s permission?',
-    'It must be revoked|It becomes Modified too|It stays Shared forever',
-    'Only one writer is permitted.',
     'An upgrade can request exclusive rights without fetching the same data again. The writer waits for the required acknowledgments.',
     path(
       'Phase',
@@ -57,8 +51,6 @@ export const sharing = [
   p(
     'A Dirty Intervention',
     'A has x = 9 in Modified and RAM has 3. B requests a read of x. Which data is current?',
-    'A’s 9|RAM’s 3|The average, 6',
-    'Modified can hold a newer copy than memory.',
     'A snooping MSI implementation can collect the modified data, update memory and downgrade A. Both readers then have a clean shared copy.',
     swap('Read RAM alone|Get A’s data', 1, (x) =>
       tracks(
@@ -73,8 +65,6 @@ export const sharing = [
   p(
     'Evict a Modified Line',
     'A core replaces the only modified copy with another block. What must it preserve?',
-    'The latest dirty data|Only its tag|Only its old replacement rank',
-    'RAM can still contain an earlier value.',
     'A writeback transfers responsibility for the new data to the next level. Clean shared copies can usually be discarded without writing their payload.',
     tune('Dirty victims', 6, 3, (x) =>
       bars(
@@ -89,8 +79,6 @@ export const sharing = [
   p(
     'False Sharing',
     'Two threads update different counters on the same cache line. Why can the line still bounce between cores?',
-    'Ownership applies to an entire line|Both use the same register|Each counter needs a lock by definition',
-    'Compare the coherence unit with the variable size.',
     'False sharing causes invalidations even when variables are logically independent. Separating hot writers can trade space for less traffic.',
     positive(
       'Byte gap',
@@ -111,8 +99,6 @@ export const sharing = [
   p(
     'A Directory of Sharers',
     'A directory knows that only cores 1 and 3 hold a line. Core 0 needs exclusive access. Which cores need invalidations?',
-    '1 and 3|All cores except 0|Only 0',
-    'Follow the recorded sharer bits.',
     'A directory can target messages instead of broadcasting to everyone. Tracking exact sharers costs metadata and protocol coordination.',
     pick(
       'Core 0|Core 1|Core 2|Core 3|Core 4',
@@ -123,10 +109,8 @@ export const sharing = [
     'The set bits identify cores 0, 2 and 4. The writer needs acknowledgments covering all of them.',
   ),
   p(
-    'Challenge · Follow Ownership',
+    'Put it together · Follow Ownership',
     'In MSI, A writes x, B reads x, then B writes x. What state pair follows the final write?',
-    'A invalid, B modified|Both shared|Both modified',
-    'Follow the most recent writer.',
     'B’s read first forces A to supply dirty data and share. B then invalidates A on its upgrade.',
     order(
       'B invalidates A|A writes|B writes|Both share|B requests read',
@@ -139,8 +123,6 @@ export const sharing = [
   p(
     'Coherence Versus Consistency',
     'All observers agree on writes to each individual word. Does that alone determine the order between writes to two different words?',
-    'No, the memory model matters|Yes, every system has one total order|Only if both are integers',
-    'One address and two addresses are different questions.',
     'Coherence constrains a single location. Consistency specifies which observations across locations and threads are permitted.',
     pick(
       'Writes to x alone|Reads of x after its writes|Order between x and y',
@@ -153,8 +135,6 @@ export const sharing = [
   p(
     'A Sequential Interleaving',
     'Sequential consistency preserves each thread’s program order. A runs X then Y, B runs Z. Which order is impossible?',
-    'Y X Z|Z X Y|X Z Y',
-    'Project each sequence onto A alone.',
     'A valid interleaving preserves local order and places all operations into one total sequence. Reads see the last preceding write there.',
     swap('Y Z X|X Z Y|Z Y X', 1, (x) =>
       line('Time', ['Y Z X', 'X Z Y', 'Z Y X'][x], 'A must perform X before Y.'),
@@ -165,8 +145,6 @@ export const sharing = [
   p(
     'Store Buffers',
     'A core retires a store before another core can see it. Where can the write wait?',
-    'A store buffer|The instruction opcode|The return address stack',
-    'The core has accepted responsibility for the write.',
     'A store buffer lets execution advance while the line is acquired. Loads of the same address may use local forwarding before remote readers see the change.',
     tune('Time', 5, 3, (x) =>
       tracks(
@@ -182,8 +160,6 @@ export const sharing = [
   p(
     'Two Surprising Zeros',
     'Initially x and y are zero. A stores x = 1 then reads y. B stores y = 1 then reads x. Can both read zero under sequential consistency?',
-    'No|Always|Yes, with any order',
-    'Whichever store comes first precedes the other thread’s read.',
     'A single total order would require each read before the other store, forming a cycle. Store buffers can permit both zeros on some weaker models.',
     swap('Drain first|Delay both drains|Run A then B', 1, (x) =>
       tracks(
@@ -198,8 +174,6 @@ export const sharing = [
   p(
     'Publish a Message',
     'A writes a payload then sets an atomic flag with release semantics. What should B do before consuming the payload?',
-    'Acquire the flag value from that release|Read the payload before the flag|Overwrite the flag blindly',
-    'The synchronization must connect both participants.',
     'An acquire that observes the corresponding release orders the earlier payload write before the later read. Assume one publication and no further writes.',
     order(
       'Consume data|Release flag|Write data|Acquire published flag',
@@ -212,8 +186,6 @@ export const sharing = [
   p(
     'Atomic Read-Modify-Write',
     'Two cores both read 5 before either writes its increment. What can two separate read and write pairs leave behind?',
-    '6|Only 7|10',
-    'Both compute from the same old value.',
     'Each plain store can write 6. A hardware atomic increment orders the full read-modify-write operations on that word, preventing a lost update.',
     swap('Interleaved|Atomic', 1, (x) =>
       tracks(
@@ -228,8 +200,6 @@ export const sharing = [
   p(
     'Compare and Swap',
     'A compare-and-swap expects 4, but memory holds 6. What does a strong CAS do?',
-    'Reports failure and leaves 6|Stores 4 first|Always installs the new value',
-    'The update is conditional on equality.',
     'A strong CAS compares and conditionally updates as one atomic operation. Software can use the observed value to recompute and retry.',
     tune('Expected', 9, 6, (x) =>
       signal(
@@ -243,10 +213,8 @@ export const sharing = [
     'Expected must equal 6. Success says the comparison matched at the atomic operation, not that the value never changed earlier.',
   ),
   p(
-    'Challenge · Repair a Counter',
+    'Put it together · Repair a Counter',
     'A thread reads 10 and plans to increment with CAS. A competitor writes 11 first. What must the thread do after its CAS fails?',
-    'Recompute from the observed value|Declare its update complete|Store its stale result directly',
-    'Its proposed 11 no longer advances the counter.',
     'An atomic retry loop needs a fresh expected value and a corresponding desired value. Progress of the system need not imply fairness for one thread.',
     order(
       'Retry CAS 11 → 12|Read 10|See failed CAS|Other core writes 11|Compute 12',

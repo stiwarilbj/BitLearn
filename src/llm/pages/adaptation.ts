@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, budget, fmt, plane, probs, ribbon, tune } from '../model.ts'
-import { fill, match, place, rank, sort } from '../../play/model.ts'
 import {
   box,
   choose,
@@ -9,6 +8,7 @@ import {
   formula,
   labels,
   lengths,
+  lesson,
   machine,
   map,
   page,
@@ -16,7 +16,6 @@ import {
   steps,
   story,
   talk,
-  teach,
   tiles,
   venn,
   versus,
@@ -24,7 +23,7 @@ import {
 } from '../../read/model.ts'
 
 export const adaptation = [
-  teach(
+  lesson(
     [
       page(
         'It answers with more questions',
@@ -86,18 +85,8 @@ print("it learned to admit it" if honest else "it always sounds sure")`,
         ),
       ),
     ],
-    [
-      'A model continues whatever kind of text it was trained on, so the training examples decide how it responds.',
-      'A complete demonstration shows both how to answer and where to stop.',
-    ],
-    match(
-      'You ask the same question of three models. Match what each one was trained on with how it carries on.',
-      'Pages of quiz questions=Writes another question|Forum arguments=Disagrees with you|Requests with good replies=Answers you',
-      'Each model continues the way its training text usually continues.',
-      'All three do the same thing: predict what usually comes next. Only the examples are different.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Grade the reply, not the question',
@@ -149,12 +138,8 @@ If a fine-tuned model rambles, check whether the end marker was part of what it 
         ),
       ),
     ],
-    [
-      'The question shapes the answer even though it is not graded, because the model still reads it.',
-      'The end marker belongs to the reply, so it must be graded as well.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Teach by example, on the spot',
@@ -221,19 +206,8 @@ What happens is closer to recognition. Somewhere in training it met many lists t
         ]),
       ),
     ],
-    [
-      'A pattern in the prompt is enough to steer the answer, with no training involved.',
-      'Examples compete with the question and the reply for the same limited space.',
-    ],
-    fill(
-      'No rule is given, only examples. Finish the last line.',
-      'If happy → HAPPY! and slow → SLOW! then quiet → [QUIET!]',
-      'quiet|LOUD!|Quiet!',
-      'What happened to each word on its way across the arrow?',
-      'Nobody told you to use capitals and an exclamation point. You worked it out from two examples, which is just what a model does with a few-shot prompt.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Changing everything at once',
@@ -285,20 +259,8 @@ For a change in tone or format, it is like rebuilding the house to repaint a doo
         stack('Block 4: trained|Block 3: frozen|Block 2: frozen|Block 1: frozen', 0),
       ),
     ],
-    [
-      'Training a weight costs several times more memory than merely using it.',
-      'Freezing blocks removes their training extras but not the weights themselves.',
-    ],
-    place(
-      'With Adam, training keeps four numbers for every weight: the weight, its gradient and two averages. At 4 bytes each, how much memory does a model with one billion weights need?',
-      [0, 40, 16],
-      ' GB',
-      'One billion numbers at 4 bytes each take 4 GB.',
-      'Four sets of 4 GB make 16 GB, before counting any text. Just running the same model needs 4 GB or less.',
-      2,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Sticky notes on a textbook',
@@ -368,19 +330,8 @@ More notes in more places can do more. If a small adapter doesn't get you there,
         ),
       ),
     ],
-    [
-      'Two thin grids can describe a change with far fewer numbers, as long as the rank stays low.',
-      'The saving disappears once the rank gets close to half the width of the grid.',
-    ],
-    rank(
-      'The grid is 8 × 8, and a LoRA of rank r uses 16 × r numbers. Order these by how many numbers they train.',
-      'LoRA of rank 1|LoRA of rank 2|A full change to the grid|LoRA of rank 6',
-      ['Fewest numbers', 'Most numbers'],
-      'Work out 16 × r for each one, then compare with 8 × 8.',
-      'They need 16, 32, 64 and 96. LoRA only pays off when the rank is low. At rank 6, it would cost more than changing the grid directly.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A side road',
@@ -443,12 +394,8 @@ Requests from different customers can even share a batch. Everyone uses the same
         ),
       ),
     ],
-    [
-      'The adapter’s result is added to the frozen layer’s result, so the original is always recoverable.',
-      'Changing the strength slides the output along the one direction the adapter learned.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Good at one thing, worse at another',
@@ -500,19 +447,8 @@ They all do the same thing in the end: they limit how far the model can move fro
         ),
       ),
     ],
-    [
-      'Damage to an old skill is invisible unless you test that skill.',
-      'Mixing in general text buys back the old skill at some cost to the new one.',
-    ],
-    sort(
-      'A model was fine-tuned on code, and its everyday writing got worse. Which of these checks would tell you?',
-      'Would reveal it|Would miss it',
-      'Writing tasks scored before and after>0|People comparing old and new emails>0|A higher score on code tests>1|A lower loss on the code examples>1|The number of training steps>1',
-      'Does the check look at writing at all?',
-      'Only a test of the old skill can show that it has slipped. Good news about code says nothing about letters.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Reach for the lightest tool',
@@ -570,15 +506,5 @@ Yet you can usually tell which of two is better. The next unit builds on that sm
         ),
       ),
     ],
-    [
-      'The right tool depends on what is missing: a fact, an instruction, a habit or a skill.',
-      'A baseline comes first, because improvement can only be measured against something.',
-    ],
-    match(
-      'Match each problem with the first thing you would try.',
-      'It doesn’t know today’s prices=Let it look them up|It got your tone wrong once=Say what you want in the prompt|It breaks your format in thousands of replies, whatever you ask=Fine-tune on good examples|It slips up on long multiplications=Give it a calculator',
-      'Is it missing a fact, an instruction, a habit or a tool?',
-      'Each problem has its own cause. Training could be pushed to help with several of these, but it would be the slowest and most expensive route.',
-    ),
   ),
 ]

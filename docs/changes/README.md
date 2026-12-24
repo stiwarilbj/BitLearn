@@ -4,7 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
-| 2026-12-23 | [No more quizzes](2026-12-23-no-quizzes.md) | Every question gives way to a program you can change and run, or to a model you can use. Goes live course by course |
+| 2026-12-24 | [No more quizzes](2026-12-23-no-quizzes.md) | Every question in all ten courses gives way to a program you can change and run, or to a model you can use. The interview rooms and the page maker have no questions either |
 | 2026-12-23 | [Code you can run, and a new mix of pages](2026-12-23-runnable-code.md) | 565 programs to edit and run in ten courses, 750 new illustrations, and the same mix of text, mixed and hands-on pages everywhere |
 | 2026-12-23 | [Databases & Management](2026-12-23-databases.md) | Part 10, in-browser SQLite, ten simulator models and ten interview cases |
 | 2026-12-23 | [Agentic systems and Part 8 integration](2026-12-23-agentic-systems.md) | Course 9, eight interview cases and simulator support across every course |

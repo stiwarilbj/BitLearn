@@ -3,20 +3,13 @@ import assert from 'node:assert/strict'
 import { launch } from './solve.mjs'
 import { taught } from './lessons.mjs'
 import { exerciseSim } from './sim-play.mjs'
-import { pagesOf, screens } from '../src/read/screens.ts'
+import { pagesOf } from '../src/read/screens.ts'
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:4173/'
 const [from = 1, to = 9999] = process.argv.slice(2).map(Number)
 const list = Object.entries(taught)
   .filter(([id]) => +id >= from && +id <= to)
-  .flatMap(([id, t]) =>
-    (t.tries ? pagesOf(t).map((page) => ({ page })) : screens(t)).map((s, page) => ({
-      id,
-      page,
-      a: s.page?.act,
-      title: s.page?.title,
-    })),
-  )
+  .flatMap(([id, t]) => pagesOf(t).map((p, page) => ({ id, page, a: p.act, title: p.title })))
   .filter((s) => s.a?.touch === 'sim')
 const browser = await launch()
 const failed = []

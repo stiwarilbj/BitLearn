@@ -69,15 +69,6 @@ So never put a call to another service in there. If the payment provider takes t
       ),
     ],
     [],
-    [
-      'ACID is four promises in one word. In interviews, people want to know which one prevents which disaster. When does each thing go wrong: in the middle, afterward, or in parallel?',
-      'A crash between the two steps. Which grouping makes sure that no money is lost?',
-    ],
-    [
-      'In the middle, afterward, in parallel, against the rules: four disasters, four promises.',
-      'Whatever belongs together has to be in the same transaction.',
-    ],
-    'It crashed in the middle.|It was already confirmed.|The other one wasn’t finished.|A rule was broken.',
   ),
   lesson(
     [
@@ -125,15 +116,6 @@ Read committed means: you only ever see what’s been confirmed. That sounds goo
       ),
     ],
     [],
-    [
-      'A dirty read sees something that never officially happened. Go through it from the end: what was undone, and who’d seen it before that?',
-      '“Read committed” means: only what’s been confirmed may be seen. Where does someone see something that hasn’t been yet?',
-    ],
-    [
-      'What’s been rolled back never happened, except for those who saw it.',
-      'Writing is allowed. Showing it to others too early isn’t.',
-    ],
-    'That’s still allowed.|It reads something unfinished.|Now it’s as if it had never been.|That’s the real value.',
   ),
   lesson(
     [
@@ -185,15 +167,6 @@ Say in a sentence *which surprise* you want to prevent. That’s worth more than
       ),
     ],
     [],
-    [
-      'Even if you only see finished changes, the world can change between two of your reads. What exactly is different the second time?',
-      'The second question should get the same answer as the first. What does the transaction have to hold on to?',
-    ],
-    [
-      'Each surprise has its own name, and each level rules out one more.',
-      'A snapshot stays the same, no matter what happens outside.',
-    ],
-    'It never officially happened.|It’s the same row, with a new value.|It’s a row that wasn’t there before.',
   ),
   lesson(
     [
@@ -243,14 +216,6 @@ So the right answer often begins with *it depends on the database*. That’s not
       ),
     ],
     [],
-    [
-      'No row was changed. Still, the second answer is different from the first. So what’s different?',
-      'The old rows are all still there, and one has been added. Which of them match the filter?',
-    ],
-    [
-      'A phantom isn’t a changed row. It’s a new one.',
-      'The same question can suddenly have more answers.',
-    ],
   ),
   lesson(
     [
@@ -301,14 +266,6 @@ So never throw away their text. Show what the other one has changed, and let the
       ),
     ],
     [],
-    [
-      'Optimistic locking doesn’t lock at all. It checks at the end whether anyone else has been there. Which version does each of the two expect?',
-      'The row has moved on in the meantime. Which version do you have to have seen to be allowed to change it?',
-    ],
-    [
-      'Whoever read an old version doesn’t get to overwrite the new one.',
-      'First look at the current state, then save.',
-    ],
   ),
   lesson(
     [
@@ -357,15 +314,6 @@ At least one admin has to remain. The total of all accounts mustn’t fall below
       ),
     ],
     [],
-    [
-      'Two transactions can each follow the rules, and break them together. For that, both have to look before either of them does something.',
-      'The second one should see what the first has done. When does it have to look?',
-    ],
-    [
-      'Each one was right on its own. Together, they weren’t.',
-      'If the second one looks after the first has acted, the rule holds.',
-    ],
-    'The rule’s still fine for Ann.|For Ben as well, and that’s the problem.|One left. Still allowed.|Now nobody’s left.',
   ),
   lesson(
     [
@@ -408,14 +356,6 @@ But then “saved” only means: *it’s in the operating system’s memory*. If
       ),
     ],
     [],
-    [
-      'Writing the change down in a list is quick. Putting it in the right place in the table takes longer. Which of the two is enough for a promise?',
-      'The customer only hears “done” when nothing can be lost any more. What has to be on the disk by then?',
-    ],
-    [
-      'It’s enough if it’s written down somewhere safe. It can be tidied up later.',
-      'First the log on disk, then the answer. The table can wait.',
-    ],
   ),
   lesson(
     [
@@ -478,14 +418,6 @@ Databases are correct, but not always fast. That’s why people put something in
           'Crash in the middle=**Atomicity.** All or nothing.|Two edit the same thing=A **version number**.|Two break a rule together=**Serializable**, or a shared lock.|The answer got lost=An **idempotency key**.',
         ),
       ),
-    ],
-    [
-      'The order is in the database. Only the answer got lost. The same request comes again. What should happen?',
-      'Who’s allowed to order is decided at the very beginning. What has to be together in one transaction, and when does the customer get their answer?',
-    ],
-    [
-      'The second time, you give the answer, and don’t do the work.',
-      'First claim the key, then work, then confirm it all together.',
     ],
   ),
 ]

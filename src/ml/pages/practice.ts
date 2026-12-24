@@ -93,15 +93,6 @@ So a model isn’t a building that you finish and leave standing. It’s more li
         lines('Right answers:9 8.8 8.4 7.9 7.2 6.4 5.5', 'Months after launch', 'Score'),
       ),
     ],
-    [
-      '',
-      'A changed mix of inputs isn’t a problem by itself. Pick what would show whether the predictions got worse.',
-    ],
-    [
-      'The inputs can change while both the model and the meaning of the labels stay the same.',
-      'To know whether a shift hurts, you have to measure errors, best split by condition.',
-    ],
-    'There’s far more snow in Norway.|Winters are dark up there.|A car is a car everywhere.|Nobody touched the model.',
   ),
   lesson(
     [
@@ -160,15 +151,6 @@ You can give recent examples more weight or simply leave out the old ones. How f
         balance('1,000 old examples', '50 new ones', -1),
       ),
     ],
-    [
-      '',
-      'Think about which of these compares a prediction with what really happened. That’s when you need the outcome.',
-    ],
-    [
-      'With concept drift, the same input now deserves a different answer.',
-      'You can’t see concept drift without fresh outcomes to compare with.',
-    ],
-    'The mix has changed. The meaning hasn’t.|The same word now means something else.|The world is fine. Your data isn’t.',
   ),
   lesson(
     [
@@ -230,14 +212,6 @@ Each of these has its own repair. “Collect more data from them” is the most 
         ),
       ),
     ],
-    [
-      'An average over everyone can hide a group for whom the model works badly. Count the right answers in each group, and then add them up.',
-      'One group has far fewer people, so its numbers wobble more. Pick the steps that help you find out what’s going on.',
-    ],
-    [
-      'An overall average is dominated by the largest group and can hide a failing one.',
-      'A poor result in a small group calls for a closer look, not for leaving it out.',
-    ],
   ),
   lesson(
     [
@@ -284,14 +258,6 @@ Do this before every release. It takes a few minutes, and it catches what no amo
       ),
     ],
     [],
-    [
-      'One side says 200 and the other says 2, for the very same two meters. Think about which part of the pipeline produced those numbers.',
-      'You want both sides to do the same thing, and to be able to prove it. One of the options would ruin your test.',
-    ],
-    [
-      'If training and real use prepare data differently, a good model gives bad answers.',
-      'Shared code and replayed inputs catch a mismatch before your users do.',
-    ],
   ),
   lesson(
     [
@@ -355,14 +321,6 @@ People get tired, or they start to agree with whatever the model suggests. Give 
           'Model: 62% fraud. Please check|Person: Why 62%?|Model: New device, and 3 times the usual amount|Person: She’s on vacation. Approved',
         ),
       ),
-    ],
-    [
-      'The rule says *below* 0.8. Compare each confidence with it, and take care with the one at the border.',
-      'The bar is higher now. Keep the cases that the model may still answer by itself.',
-    ],
-    [
-      'A model that passes on its uncertain cases makes fewer mistakes on the rest.',
-      'A higher bar means fewer automatic answers and more work for people.',
     ],
   ),
   lesson(
@@ -431,15 +389,6 @@ Such a stand-in lets you react faster. Just check now and then that it still goe
         ruler('30:Missed payment|365:Real answer', 'days'),
       ),
     ],
-    [
-      '',
-      'Think about what you know a second after the prediction, and what you’ll only know weeks later.',
-    ],
-    [
-      'A prediction can only be graded once its outcome is known.',
-      'Some signals are there at once, and quality has to wait for the labels.',
-    ],
-    'Its answer arrived on day 35.|Its answer arrived on day 50.|Day 60. Just in time.|One day short.|Its labels are due on day 75.|Fresh, and nothing is known yet.',
   ),
   lesson(
     [
@@ -492,15 +441,6 @@ If going back needs a meeting, you’ll wait too long before you do it. And deci
         ),
       ),
     ],
-    [
-      'Shipping a model means meeting every requirement at once, not winning on one. Check both numbers of each candidate against the two limits.',
-      'A new model is a guess about the future. Pick what lets you notice trouble and get back quickly.',
-    ],
-    [
-      'A model is ready when it meets all the requirements, not when it wins at one of them.',
-      'A careful launch keeps the old version ready and watches the new one closely.',
-    ],
-    'Accurate enough, but 30 ms too slow.|It meets both limits.|Fast, and one point short.|Exactly on both limits, and that counts.',
   ),
   lesson(
     [
@@ -568,14 +508,6 @@ You’ll run into nearly everything from this course in a single afternoon, and 
           'Pick a question|Split the rows|Try the lazy answer|Try a small tree|Look at the mistakes',
         ),
       ),
-    ],
-    [
-      'Recall is a hard limit, so apply it first. Only the rules that pass it get compared on false alarms.',
-      'It’s a month later, and most of the labels are still on their way. Choose the steps that give you honest information now.',
-    ],
-    [
-      'Filter by what you can’t give up, and then pick the best of what’s left.',
-      'When things change, compare inputs, grade only what’s complete, and look at the groups.',
     ],
   ),
 ]

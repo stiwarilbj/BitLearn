@@ -8,7 +8,6 @@ import {
   dial,
   fit,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -89,14 +88,6 @@ So the next step is to let the guess *depend* on something. Not one number for a
         ),
       ),
     ],
-    [
-      '',
-      'Squared errors have a balance point. Find the place where the pull from the left equals the pull from the right.',
-    ],
-    [
-      'With squared errors, the best single guess for a set of numbers is their average.',
-      'At the average, the errors above and below cancel out exactly.',
-    ],
   ),
   lesson(
     [
@@ -155,15 +146,6 @@ Fertilizer helps a plant until it kills it. The first hour of practice teaches y
         ),
       ),
     ],
-    [
-      'A line needs two facts: where it starts, and how steeply it climbs. With those two, you can work out the fare for any trip.',
-      'The start is fixed. Look at how much the answer rises when x goes up by one, and set the slope to that.',
-    ],
-    [
-      'The intercept is where a line starts, and the slope is what each step adds.',
-      'Changing the slope tilts the whole line, so one number adjusts all its predictions.',
-    ],
-    'The price before the first mile.|What each extra mile adds.|2 + 3 × 1.|2 + 3 × 4.',
   ),
   lesson(
     [
@@ -217,15 +199,6 @@ Before you add misses, you have to stop them from canceling. You can drop the si
       ),
     ],
     [],
-    [
-      '',
-      'An underestimate means that reality came in higher than the model said. Compare the two numbers in each pair.',
-    ],
-    [
-      'The sign of a residual shows the direction of the mistake: positive means the guess was too low.',
-      'You find the underestimates by looking for observations above their predictions.',
-    ],
-    'Reality was 3 higher.|Reality was 1 higher.|A perfect hit.|Reality was 5 lower.',
   ),
   lesson(
     [
@@ -280,15 +253,6 @@ It’s also what you get if you assume that errors follow a bell curve, which th
         curve([16, 9, 4, 1, 0, 1, 4, 9, 16], 4, 'A smooth bowl with one lowest point', 'Guess'),
       ),
     ],
-    [
-      'Squaring an error makes big mistakes count far more than small ones. Square each pair, take the average, and see who suffers for one large miss.',
-      'With squared errors, one far-off value counts a lot. Look for the spot where the total is smallest, and check whether it’s a number you recognize.',
-    ],
-    [
-      'Squaring makes one large miss cost more than several small ones that add up to the same.',
-      'The guess that minimizes squared error is the average, even though no value may sit there.',
-    ],
-    'The average is 1.|The average is 4.|The average is 8.|The average is 18.',
   ),
   lesson(
     [
@@ -339,14 +303,6 @@ The model will faithfully chase whichever you pick. So the decision belongs to w
       ),
     ],
     [],
-    [
-      'Being 10 off costs ten times as much as being 1 off, and not a hundred times. Try each candidate and add up the distances.',
-      'Now a miss costs just its size. Watch what the far-away value can and cannot do.',
-    ],
-    [
-      'If each miss costs its plain size, the best single guess is the middle value.',
-      'The middle value stays the best guess, however far away the largest value moves.',
-    ],
   ),
   lesson(
     [
@@ -414,14 +370,6 @@ The predictions stay fine. The coefficients become nonsense, and they jump aroun
         venn('°C', 'same fact', '°F', 'b'),
       ),
     ],
-    [
-      'Two inputs, two rates and a starting value. Change one thing and hold the rest still.',
-      'The two inputs have different rates, so you need different amounts of each to reach the same total.',
-    ],
-    [
-      'A coefficient tells you what one more unit of its feature adds while the others stay fixed.',
-      'Different features can move a prediction by the same amount, each at its own rate.',
-    ],
   ),
   lesson(
     [
@@ -487,14 +435,6 @@ That matters because linear models are quick to fit and easy to understand. A go
         machine('x|x²', 'Multiply and add', 'Prediction'),
       ),
     ],
-    [
-      '',
-      'Square the first number and compare it with the second. Watch the sign, because squaring does something to it.',
-    ],
-    [
-      'Give a linear model a transformed input, and it can follow a curve.',
-      'Squaring removes the sign, so opposite inputs end up with the same value.',
-    ],
   ),
   lesson(
     [
@@ -502,7 +442,7 @@ That matters because linear models are quick to fit and easy to understand. A go
         'What you can do now',
         `You’ve built a regression model from the ground up. One number, then a line, then several inputs, then curves. At every step the question was the same: *how far off are we, and what does that cost?*
 
-Before the challenge, it’s worth putting the pieces in order once.`,
+Before you put it all together, it’s worth putting the pieces in order once.`,
         steps('Choose the inputs|Choose what a miss costs|Find the best numbers|Look at the leftovers'),
       ),
       page(
@@ -540,14 +480,6 @@ A real model may have a million. Nobody slides a million handles. The next unit 
           'Weight',
         ),
       ),
-    ],
-    [
-      'Add up the squares for each line. Two medium misses and one large one don’t cost the same.',
-      'The offset is settled, so only the scale is yours to set. Slide it until the line meets the points.',
-    ],
-    [
-      'Under squared loss, one large miss costs more than two medium ones with the same total.',
-      'Fitting a line means choosing the numbers that bring its predictions closest to the data.',
     ],
   ),
 ]

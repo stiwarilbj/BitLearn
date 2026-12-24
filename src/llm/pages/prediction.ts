@@ -1,12 +1,12 @@
 import { python } from '../../run/model.ts'
 import { curve, fmt, heat, nums, pct, probs, ribbon, swap, tune } from '../model.ts'
-import { match, place, sketch, sort, spot } from '../../play/model.ts'
 import {
   arcs,
   chips,
   choose,
   compare,
   dial,
+  lesson,
   live,
   loop,
   machine,
@@ -16,14 +16,13 @@ import {
   stack,
   steps,
   talk,
-  teach,
   tiles,
   versus,
   walk,
 } from '../../read/model.ts'
 
 export const prediction = [
-  teach(
+  lesson(
     [
       page(
         'You already do this',
@@ -68,19 +67,8 @@ It also tells you something about trust. A high chance means "this continuation 
         machine('The sky is', 'Model', 'blue: 62%|clear: 21%|falling: 1%'),
       ),
     ],
-    [
-      'The network scores every token it knows. Picking one, and checking whether it is true, happen somewhere else.',
-      'The same model gives a different distribution when the text in front of it changes.',
-    ],
-    sort(
-      'One prediction step has just finished. Which of these came out of the network itself?',
-      'From the network|From somewhere else',
-      'A score for “blue”>0|A score for “falling”>0|A check that the sky is blue>1|The final choice of one word>1',
-      'The network stops at the list. Ask whether each item is part of that list.',
-      'The network returns scores for every token, likely or not. A separate rule picks one, and nothing in the step looks out of the window to check the sky.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One sentence, many lessons',
@@ -150,18 +138,8 @@ The habit is learned one word ahead. Yet to guess the next word well in a proof,
         ),
       ),
     ],
-    [
-      'Every position has its own target, and the target is always the token one step ahead.',
-      'The answer at a position must stay out of its own input, so the prefix stops just before the target.',
-    ],
-    match(
-      'The training text is “A fox jumps high”. Match what the model has read with the word it should predict.',
-      'A=fox|A fox=jumps|A fox jumps=high|A fox jumps high=END',
-      'Read the left side aloud and say the very next word in the sentence.',
-      'Slide the sentence one place and the answers line up. After the last word, the target is the end marker, which is how a model learns where to stop.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Keep a tally',
@@ -208,21 +186,8 @@ Hold on to one detail from the last question. Each new example changes the total
         ),
       ),
     ],
-    [
-      'A prediction can be nothing more than a count divided by a total.',
-      'Adding an example raises the count and the total together, so a share grows in smaller and smaller steps.',
-    ],
-    place(
-      'A model has seen “rain” six times. Four times the next word was “falls”. What chance does it give “falls” now?',
-      [0, 100, 67],
-      '%',
-      'Divide the times it saw “falls” by all the times it saw “rain”.',
-      'Four out of six is about 67%. No meaning is involved, only a count and a total.',
-      1,
-      2,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The same word, two stories',
@@ -292,20 +257,8 @@ It explains a practical habit too. When a model misreads you, adding one telling
         ),
       ),
     ],
-    [
-      'One earlier word can decide the meaning, so a model that reads only the last word must miss it.',
-      'Different words can point to different senses, while the shared ending points nowhere.',
-    ],
-    spot(
-      'Which word tells you what “bank” means here?',
-      'After|rowing|all|day|we|finally|reached|the|bank',
-      '1',
-      3,
-      'Cover the words one at a time. Which loss leaves you unsure?',
-      'Take away “rowing” and the sentence could end at a cash machine. Every other word could stay the same in both stories.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A chain of small bets',
@@ -360,21 +313,8 @@ Adding logs gives the same ranking as multiplying chances, without the vanishing
         ),
       ),
     ],
-    [
-      'Multiplying a chance by itself drops it steeply at first, then flattens toward zero.',
-      'A few ordinary steps are enough to make one exact path unlikely.',
-    ],
-    sketch(
-      'Every word in a sentence is a 50/50 guess. Draw the chance of getting the whole sentence exactly right as it grows.',
-      '0|1|2|3|4|5',
-      '942110',
-      ['Words', 'Chance'],
-      'Each extra word keeps half of whatever was left.',
-      'The chance halves each time: 100%, 50%, 25%, 12.5% and so on. It loses the most at the start and never quite reaches zero.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Write one, read again',
@@ -439,12 +379,8 @@ Each token appears once it has been chosen, because there is nothing else to sho
         ),
       ),
     ],
-    [
-      'Generation changes the text, not the model. The chosen token joins the input for the next step.',
-      'The four actions repeat in a fixed order, and only the last one changes what the model will read.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Two kinds of memory',
@@ -499,19 +435,8 @@ You can often move a fact from one place to the other. Pasting in a document is 
         ),
       ),
     ],
-    [
-      'Facts from training are there in every chat. Facts from the conversation last as long as the text does.',
-      'Tables and matrices learned in training are parameters. Prompts and outputs belong to one run.',
-    ],
-    sort(
-      'Where does the model keep each of these?',
-      'In its weights|In the context',
-      'How English plurals work>0|The PDF you just pasted>1|Paris is in France>0|A nickname from two messages ago>1|Its own last reply>1',
-      'Would a stranger in a new chat get it too?',
-      'General knowledge was baked in during training. The PDF, the nickname and the last reply exist only as text in this conversation.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The whole trip',
@@ -557,15 +482,5 @@ The next units open one box at a time. First comes the cutting: why *unhappiness
         ),
       ),
     ],
-    [
-      'Each stage hands a different kind of thing to the next: IDs, then vectors, then vectors that know their context, then scores.',
-      'The order is forced, since every stage needs what the one before it produces.',
-    ],
-    match(
-      'Match each part of the model with what it hands on.',
-      'Tokenizer=Token IDs|Embedding table=One vector per token|Transformer layers=Vectors that know their context|Output layer=A score for every token',
-      'Follow the stack from the top. Text comes in first and scores come out last.',
-      'The tokenizer deals in IDs and the table turns them into vectors. Layers add context to those vectors, and the output layer turns the last one into scores.',
-    ),
   ),
 ]

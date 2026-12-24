@@ -65,14 +65,6 @@ And if the cache is ever empty, everyone does. So ask first *why* the query take
       ),
     ],
     [],
-    [
-      'A cache isn’t free. You pay for looking in it every time, even when there’s nothing there. Where does the line start at 0% hits, and where does it end at 100%?',
-      'Everyone pays the first 2 ms. How many of ten may still go to the slow place, so that it averages 6?',
-    ],
-    [
-      'Below a certain hit rate, a cache only makes things slower.',
-      'Every hit saves the slow trip, and only that one.',
-    ],
   ),
   lesson(
     [
@@ -121,12 +113,6 @@ You don’t have to know the names by heart. It’s enough if you can say *who w
       ),
     ],
     [],
-    [
-      'With cache-aside, the application does the legwork. The cache is only a shelf. Who’s asked first, and who’s asked only if that fails?',
-      'The key isn’t there. The value is needed twice now: for the shelf and for the person waiting.',
-    ],
-    ['The cache never fetches anything on its own.', 'First look, then fetch, then store, then answer.'],
-    'It’s the quickest place to look.|Only if it wasn’t there.|So the next one has it easier.|Now the person gets their answer.',
   ),
   lesson(
     [
@@ -186,14 +172,6 @@ If a like count’s behind by a minute, nobody cares. If someone sees an old pri
       ),
     ],
     [],
-    [
-      'The price changed one second after it was stored. How much of the 60 seconds is left?',
-      'The value may be wrong for five seconds. It changed at second two. When does the copy have to be gone?',
-    ],
-    [
-      'The worst case is a change right after storing.',
-      'With the TTL, you decide how long something may be wrong.',
-    ],
   ),
   lesson(
     [
@@ -249,15 +227,6 @@ There’s no perfect order. Even with *change, then clear*, there’s a tiny gap
       ),
     ],
     [],
-    [
-      'The order in which you update the database and clear the cache matters more than you’d think. Who puts something in the cache here, and how old is it?',
-      'For the race, somebody has to fetch the old value exactly between two steps. Between which ones?',
-    ],
-    [
-      'Whoever clears too early makes room for the old value.',
-      'First change it, then clear it. Otherwise, the old one comes back.',
-    ],
-    'It’s cleared, but too early.|It’s still the old price.|There it is again, the old price.|That’s right, but it comes too late.',
   ),
   lesson(
     [
@@ -298,15 +267,6 @@ This is one of the hardest situations there is. Many systems couldn’t survive 
       ),
     ],
     [],
-    [
-      'When a popular entry expires, everybody notices at the same moment. And everybody runs to the database. In each plan, who’s allowed to go?',
-      'Each server lets only one request through. So what does the number of trips depend on?',
-    ],
-    [
-      'It’s enough if one goes and the others wait.',
-      'One per server isn’t one in total. But it’s few enough.',
-    ],
-    'Nobody knows about the others.|Only the first one goes.|One goes for each server.',
   ),
   lesson(
     [
@@ -358,14 +318,6 @@ If you publish something new, only the HTML changes, and it points to new names.
       ),
     ],
     [],
-    [
-      'The browser has a copy and doesn’t know whether it’s still right. Can it ask without downloading everything again?',
-      'Which label do you have to send along so that the server can say “nothing’s changed”?',
-    ],
-    [
-      '“Is mine still right?” costs nearly nothing, compared with “send it again”.',
-      'If the labels match, a short “still valid” is enough.',
-    ],
   ),
   lesson(
     [
@@ -418,15 +370,6 @@ It sounds sloppy, but it’s nearly as good as the real thing. A nice example of
       ),
     ],
     [],
-    [
-      'FIFO throws out what came first. LRU throws out what hasn’t been used for the longest time. Write down two orders: when did each one arrive, and when was it last used?',
-      'A has just been used again. Which of the two rules pays attention to that?',
-    ],
-    [
-      'Arriving first and being used last are two different things.',
-      'LRU remembers what was needed. FIFO only remembers who came first.',
-    ],
-    'It’s been there the longest.|A was used again, and B wasn’t.|It came last of the three.',
   ),
   lesson(
     [
@@ -482,14 +425,6 @@ One database and one cache: we’ve got that. What if there are many computers t
           'Is it worth it?=Look at the **misses**.|How old may it be?=Ask **what happens** if it’s wrong.|Which order?=**Change first**, then clear. And a TTL.|Private data?=**Never** in a shared cache.',
         ),
       ),
-    ],
-    [
-      'Two people ask for the same path, and each should get something different. What does the cache go by?',
-      'One of them protects the data at the source. The other makes sure that no copy is left lying around. Which two are those?',
-    ],
-    [
-      'A cache knows only the key. If it doesn’t say who’s asking, everyone gets the same.',
-      'Check at the server, and store nothing on the way.',
     ],
   ),
 ]

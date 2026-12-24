@@ -76,15 +76,6 @@ print("cheaper:", "locking" if lock_cost < retry_cost else "checking")`,
       ),
     ],
     [],
-    [
-      '',
-      'A has to look again before it can try again. Which value should its new calculation be based on?',
-    ],
-    [
-      'If two people calculate from the same old value, the second write erases the first.',
-      'After a conflict, read the new value and calculate again instead of sending the old result.',
-    ],
-    'Reading does no harm.|Ben starts from the same number.|Ann’s click is counted.|Ann’s 6 is replaced by another 6.',
   ),
   lesson(
     [
@@ -144,15 +135,6 @@ If somebody was faster, you get error 412, *precondition failed*. It’s one of 
         ),
       ),
     ],
-    [
-      '',
-      'An edit is accepted only if it’s based on exactly version 9. Lower ones are outdated, and higher ones can’t be right.',
-    ],
-    [
-      'An edit goes through only if it was based on the version that’s still current.',
-      'Only edits that name the current version pass the check.',
-    ],
-    'Nothing has happened since then.|Someone else has saved in between.|A version that doesn’t exist yet can’t be the base.',
   ),
   lesson(
     [
@@ -212,14 +194,6 @@ To delete something for good, you have to remember *that it was deleted*. That n
         strip('book|pen|lamp', [1], 'both|deleted here|both'),
       ),
     ],
-    [
-      'Compare the two lists entry by entry. If each is ahead in one place, ask what would be lost by throwing one away.',
-      'A version is covered if the merged list is at least as large in every position. One larger entry means there’s something new in it.',
-    ],
-    [
-      'If neither version contains the other, a careful store keeps both until someone merges them.',
-      'A merged version replaces everything that it already contains and nothing else.',
-    ],
   ),
   lesson(
     [
@@ -266,14 +240,6 @@ Then a change that was made after reading another one always wins over it, even 
       ),
     ],
     [],
-    [
-      '',
-      'The higher stamp wins, and if they’re equal, A wins. So B’s clock has to be strictly ahead of 15.',
-    ],
-    [
-      'The latest timestamp wins, and that isn’t always the latest change.',
-      'A small clock correction can change who wins, without anyone editing anything.',
-    ],
   ),
   lesson(
     [
@@ -326,14 +292,6 @@ if can_be_removed:
       ),
     ],
     [],
-    [
-      'Put both sets together and count each color once, no matter how many replicas have it.',
-      'Everything that either side has belongs in the merged set. An item that both have still appears once.',
-    ],
-    [
-      'Merging by union keeps everything exactly once, in whatever order the sets arrive.',
-      'A set that only grows keeps every item from every replica.',
-    ],
   ),
   lesson(
     [
@@ -399,14 +357,6 @@ print("inside:", inside, "of 100 allowed")`,
         ),
       ),
     ],
-    [
-      '',
-      'Take the larger number in each column, and then add up the columns. Don’t add the two totals.',
-    ],
-    [
-      'If everyone counts in their own column, merging can’t count anything twice.',
-      'The merged total is the sum of the largest number in each column.',
-    ],
   ),
   lesson(
     [
@@ -457,14 +407,6 @@ Many systems simply set a limit: a tombstone lives for ten days. Whoever was off
       ),
     ],
     [],
-    [
-      'The removal knew about one of the two tags only. What happens to the tag it had never heard of?',
-      'The removal takes out exactly the tags it has seen. Cross those out and look at what’s left.',
-    ],
-    [
-      'A removal deletes only what it has seen, so an addition made at the same time survives.',
-      'An item stays in the set as long as at least one of its tags is alive.',
-    ],
   ),
   lesson(
     [
@@ -528,14 +470,6 @@ Use the relaxed tools for the first part and the strict ones for the second. It�
           'Kind of data,Good tool/Likes and views,A counter that merges/Shared notes,A CRDT/Stock,Shares or a single owner/Usernames,Consensus',
         ),
       ),
-    ],
-    [
-      'Both counters will match after the merge. That’s not the question. What rule about the real world could two offline shops still break?',
-      'Rights that have been given out can’t be given out again. Subtract what the others hold.',
-    ],
-    [
-      'Merging makes copies agree, but it can’t enforce a limit that needs both sides.',
-      'If you divide the stock into separate shares, everyone can sell alone and nobody oversells.',
     ],
   ),
 ]

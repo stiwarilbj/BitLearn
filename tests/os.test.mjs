@@ -16,7 +16,7 @@ import {
 import { empty, validate } from '../src/progress.ts'
 
 const { lessons, units } = operating
-test('OS curriculum, route boundaries, unique challenges and valid links', () => {
+test('OS curriculum, route boundaries, unique topics and valid links', () => {
   assert.equal(units.length, 18)
   assert.equal(lessons.length, 144)
   for (const read of [(l) => l.title, (l) => l.prompt, (l) => l.task[0]])
@@ -32,10 +32,9 @@ test('OS curriculum, route boundaries, unique challenges and valid links', () =>
     assert.equal(l.unit, Math.floor(i / 8))
     assert.equal(l.id, 401 + i)
     assert.equal(courseOf(l.id), operating)
-    assert.equal(l.title.startsWith('Challenge · '), i % 8 === 7)
+    assert.equal(l.title.startsWith('Put it together · '), i % 8 === 7)
     assert.equal(isLast(l.id), i === 143)
-    assert.ok(l.hint && l.why && l.task[3] && l.minutes <= 15)
-    assert.equal(new Set(l.choices).size, 3)
+    assert.ok(l.why && l.task[3] && l.minutes <= 15)
   }
 })
 test('All diagrams have valid dimensions and all interactive goals are reachable', () => {
@@ -78,17 +77,16 @@ test('All diagrams have valid dimensions and all interactive goals are reachable
     }
   }
 })
-test('OS attempts survive backup validation, including a seven-step final answer', () => {
+test('Answers saved by an older version survive a backup', () => {
   const p = empty()
   for (const l of lessons) p.work[l.id] = { at: l.id, step: 1, answer: l.demo.key }
   const restored = validate(JSON.parse(JSON.stringify(p)))
   for (const l of lessons) assert.equal(restored.work[l.id].answer, l.demo.key)
   assert.equal(restored.work[544].answer, '4136052')
   for (const [id, answer] of [
-    [401, '9'],
-    [544, '77'],
-    [544, '11'],
     [544, 'x'],
+    [544, '12345678901'],
+    [544, 5],
   ])
     assert.throws(() => validate({ ...p, work: { [id]: { step: 1, at: 1, answer } } }))
 })

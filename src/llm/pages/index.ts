@@ -1,8 +1,7 @@
-import { withHands, type Taught } from '../../read/model.ts'
+import { withHands, type Told } from '../../read/model.ts'
 import { withExamples } from '../../run/lessons.ts'
 import { tries } from '../hands/index.ts'
 import { examples } from './examples.ts'
-import { notes } from './notes.ts'
 import { adaptation } from './adaptation.ts'
 import { advanced } from './advanced.ts'
 import { attention } from './attention.ts'
@@ -21,7 +20,7 @@ import { training } from './training.ts'
 import { vectors } from './vectors.ts'
 
 const first = 273
-const units: Taught[][] = [
+const units: Told[][] = [
   prediction,
   tokens,
   vectors,
@@ -39,16 +38,9 @@ const units: Taught[][] = [
   evaluation,
   cases,
 ]
-export const taught: Record<number, Taught> = withHands(
+export const taught = withHands(
   withExamples(
-    Object.fromEntries(
-      units.flatMap((unit, u) =>
-        unit.map((t, i) => {
-          const id = first + u * 8 + i
-          return [id, { ...t, ...notes[id] }]
-        }),
-      ),
-    ),
+    Object.fromEntries(units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t]))),
     examples,
   ),
   tries,

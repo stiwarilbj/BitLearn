@@ -3,7 +3,8 @@ export type Card = [
   brief: string,
   explanation: string,
   parts: string,
-  exercise: string,
+  // 'r' if the parts happen one after the other
+  order: string,
   comparison: string,
   interview: string,
 ]

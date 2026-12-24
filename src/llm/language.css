@@ -1,6 +1,3 @@
-.lm-question > p {
-  font-size: 0.9em;
-}
 .lm-demo,
 .lm-lab {
   font-size: clamp(16px, 0.67em, 21px);
@@ -40,8 +37,6 @@
 .lm-controls,
 .lm-switches,
 .lm-slider,
-.lm-selection,
-.lm-picks,
 .lm-plane,
 .lm-lab-actions,
 .lm-lab-nav {
@@ -54,8 +49,7 @@
 .lm-ribbon span {
   flex-wrap: nowrap;
 }
-.lm-ribbon b,
-.lm-piece {
+.lm-ribbon b {
   padding: 0.48em 0.75em;
   border: 2px solid #15171b;
   color: #13171b;
@@ -259,7 +253,6 @@
 }
 .lm-icon,
 .lm-switches button,
-.lm-selection button,
 .lm-lab-actions button,
 .lm-lab-nav button {
   font-weight: 720;
@@ -275,7 +268,6 @@
   padding: 0.4em;
 }
 .lm-icon svg,
-.lm-selection svg,
 .lm-lab-actions svg,
 .lm-lab-nav svg {
   width: 1.15em;
@@ -291,36 +283,7 @@
 .lm-lab button:enabled:hover {
   border-color: var(--ink);
 }
-.lm-piece {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--ink);
-  font-weight: 700;
-}
-.lm-piece:hover:enabled {
-  background: var(--shade);
-}
-.lm-piece[aria-pressed='true'],
-.lm-piece[aria-pressed='true']:hover {
-  background: #7aeab4;
-  color: #101b15;
-  border-color: #121914;
-}
-.lm-piece b {
-  font-size: 0.83em;
-  background: #182922;
-  color: #fff;
-  border-radius: 1em;
-  min-width: 1.6em;
-}
-.lm-selection {
-  font-weight: 680;
-  font-size: 0.84em;
-  margin-top: 1em;
-}
-.lm-selection button {
-  border: 0;
-}
+
 .lm-demo button:disabled:not([aria-pressed]),
 .lm-lab button:disabled {
   opacity: 0.45;
@@ -447,9 +410,7 @@
   .lm-lab-nav {
     justify-content: center;
   }
-  .lm-piece {
-    font-size: 0.94em;
-  }
+
   .lm-ribbon {
     row-gap: 0.9em;
   }

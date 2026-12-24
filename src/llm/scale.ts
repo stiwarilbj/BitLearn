@@ -20,8 +20,6 @@ export const scale = [
   p(
     'Choose the Data Mixture',
     'A corpus contains 90% prose and 10% code by token count. If we sample uniformly over tokens, how much code should we expect in 1,000 draws?',
-    '100 tokens|500 tokens|900 tokens',
-    'Multiply the sampling share by the number of draws.',
     'Training depends on the sampling distribution. Oversampling a small source can improve coverage of a domain while increasing repeated exposure to its examples. Expected counts vary across finite batches.',
     tune(
       'Code share · tenths',
@@ -36,8 +34,6 @@ export const scale = [
   p(
     'Duplicate Documents',
     'One example is copied nine times alongside one other example. How much of uniform document sampling goes to the repeated one?',
-    '90%|50%|10%',
-    'Count documents, including copies.',
     'Duplicate content changes the effective weight of an example. Deduplication reduces repeated gradients and helps avoid evaluating on near copies of training material. Similarity thresholds can also discard useful variants.',
     pick(
       'A|B|C|D',
@@ -54,8 +50,6 @@ export const scale = [
   p(
     'Pack a Batch',
     'Three independent sequences have lengths 6, 3 and 1. With padding to length 6, how many of 18 positions are wasted?',
-    '8|10|12',
-    'Sum the lengths before subtracting.',
     'Packing concatenates examples to reduce unused positions. When examples must remain independent, reset boundaries and mask cross-document attention and targets. Otherwise a neighbor can become an unintended clue.',
     swap('Padded|Packed together|Packed and isolated', 2, (x) =>
       heat(
@@ -73,8 +67,6 @@ export const scale = [
   p(
     'Global Batch Size',
     'Four data-parallel workers each process two sequences of 128 tokens. What is the global token count before accumulation?',
-    '1,024|256|512',
-    'Multiply workers, sequences and length.',
     'Data-parallel replicas process different examples and combine gradients. With equal-length, unpadded samples, the global batch is the product of workers, local batch, length and accumulation count.',
     tune(
       'Microbatches per update',
@@ -96,8 +88,6 @@ export const scale = [
   p(
     'Momentum Remembers',
     'Successive gradients are positive, positive, then slightly negative. Why might an optimizer still move in the old direction?',
-    'It carries a moving average|It ignores all gradients|Its learning rate is zero',
-    'Inspect the history term.',
     'Momentum smooths a gradient with previous estimates. Adam also tracks squared gradients to adapt the scale of each parameter update. Early moving averages starting at zero are biased toward zero.',
     tune(
       'History weight · tenths',
@@ -121,8 +111,6 @@ export const scale = [
   p(
     'Budget the Training Run',
     'A rough dense-transformer estimate is 6ND operations for N active parameters and D training tokens. What happens if both double?',
-    'Cost grows fourfold|Cost doubles|Cost stays fixed',
-    'Both quantities multiply the budget.',
     'The 6ND rule approximates dense matrix work in forward and backward passes. It omits effects such as long-context attention, communication and hardware utilization. It does not predict wall-clock time directly.',
     tune(
       'Billions of parameters',
@@ -138,8 +126,6 @@ export const scale = [
   p(
     'When Validation Turns',
     'Which measurement most directly shows generalization to an unseen sample from the target distribution?',
-    'Held-out loss|Training loss|Parameter count',
-    'Separate optimization from model selection.',
     'A falling training loss can accompany a rising held-out loss. Inspect matched validation sets and uncertainty before interpreting a gap as overfitting. Keep a separate test set for the final estimate.',
     tune('Checkpoint', 6, 3, (i) =>
       curve(val, i, 'Validation · ' + val[i] + '   /   training · ' + train[i], 'Checkpoint'),
@@ -148,10 +134,8 @@ export const scale = [
     'Checkpoint three reaches 1.8. Training continues improving but validation worsens. Selecting solely by training loss would choose the final checkpoint.',
   ),
   p(
-    'Challenge · Recover a Run',
+    'Put it together · Recover a Run',
     'Why can loading model weights alone change the trajectory of a resumed Adam training run?',
-    'Optimizer moments are missing|Weights contain every random draw|Token IDs are always reassigned',
-    'Think about state beyond parameters.',
     'To reproduce training closely, save model and optimizer state, schedule position, random state and the data cursor. Hardware and nondeterministic kernels may still introduce differences.',
     pick(
       'Optimizer moments|Dashboard color|Data cursor|Random generator state|Schedule step',
@@ -166,8 +150,6 @@ export const adaptation = [
   p(
     'From Completion to Instruction',
     'Why can a base model continue a list of questions instead of answering one?',
-    'Its objective rewards plausible continuations|It lacks any output layer|Questions have no tokens',
-    'Think about sequences it might have read.',
     'Supervised fine-tuning, or SFT, trains on demonstrations of the desired response behavior. The next-token mechanism can stay the same while the distribution of training examples changes.',
     swap('Raw list|Instruction pair|Unrelated passage', 1, (x) =>
       ribbon(
@@ -182,8 +164,6 @@ export const adaptation = [
   p(
     'Mask the Prompt Loss',
     'When only assistant responses are supervised, can prompt tokens still affect the model update?',
-    'Yes, they condition the response|No, they are deleted|Only if they are generated twice',
-    'Loss masking and attention masking differ.',
     'Masking a target removes its direct loss term. Later response positions can still attend to prompt states, allowing gradients to flow through them. The following exercise marks target tokens, not the preceding prediction positions.',
     pick(
       'USER|Add|2+3|ASSISTANT|5|END',
@@ -200,8 +180,6 @@ export const adaptation = [
   p(
     'Prompting with Examples',
     'What changes when you add two demonstrations at inference time with learning disabled?',
-    'Input context|Stored model weights|The optimizer moments',
-    'The examples are tokens in this request.',
     'Few-shot prompting illustrates a pattern in context. It can change the conditional distribution immediately, at the cost of more input tokens and sensitivity to the examples and order.',
     tune('Demonstrations', 6, 3, (x) =>
       budget('Task|Examples|Answer', [12, 8 * x, 12], 48, 'Total · ' + (24 + 8 * x) + ' tokens'),
@@ -212,8 +190,6 @@ export const adaptation = [
   p(
     'Full Fine-Tuning',
     'Why is updating every parameter more memory-intensive than freezing a backbone and training a small head?',
-    'Gradients and optimizer state cover more parameters|Training needs fewer activations|Frozen layers have no weights',
-    'Separate stored weights from trainable state.',
     'Frozen weights still occupy memory and take part in forward computation. Excluding them from updates can save parameter gradients and optimizer state. Activation savings depend on which gradients must flow through the model.',
     tune(
       'Trainable blocks',
@@ -234,8 +210,6 @@ export const adaptation = [
   p(
     'Low-Rank Adapters',
     'A full 8 × 8 weight update takes 64 entries. How many entries do factors 8 × 2 and 2 × 8 require together?',
-    '32|16|64',
-    'Add the sizes of both factors.',
     'LoRA freezes a base matrix W and learns a low-rank change BA, often with a scale factor. The update rank cannot exceed the inner dimension r. Parameter savings are strongest when r is small.',
     tune(
       'Rank r',
@@ -257,8 +231,6 @@ export const adaptation = [
   p(
     'Trace an Adapter Update',
     'With W frozen, where does a LoRA branch enter a linear layer?',
-    'Added to the base output|Replaces the tokenizer|After the final sampled text',
-    'The two branches share an input.',
     'For column input x, compute Wx + sB(Ax). The small branch first projects down, then back up. With an appropriate linear layer the learned change can be merged into W for deployment.',
     tune('Adapter strength', 4, 2, (x) =>
       plane(
@@ -276,8 +248,6 @@ export const adaptation = [
   p(
     'Forgetting Old Skills',
     'A code adaptation improves coding scores but hurts general writing. What extra evidence would reveal this trade-off?',
-    'Evaluate both before and after|Measure code only|Count training steps alone',
-    'Keep a test for the skill you might lose.',
     'Fine-tuning can reduce performance on earlier tasks. Mixing in representative examples and tracking separate evaluations can help manage the trade-off. A single aggregate may conceal a regression.',
     tune('General examples · tenths', 6, 3, (x) =>
       bars('Code|Writing', [94 - 3 * x, 64 + 5 * x], 'Illustrative validation scores', '%', 100),
@@ -286,10 +256,8 @@ export const adaptation = [
     'At 30% general examples, writing reaches 79% and code stays at 85%. More general data would violate the code threshold on this measured curve.',
   ),
   p(
-    'Challenge · Choose an Intervention',
+    'Put it together · Choose an Intervention',
     'An assistant follows instructions well but needs a product price that changes daily. What should you try first?',
-    'Retrieve the current catalog entry|Retrain the tokenizer every day|Increase sampling temperature',
-    'Separate missing information from behavior.',
     'Retrieval supplies changing facts. Prompt demonstrations can specify local conventions. Fine-tuning can teach repeated behavior across inputs. Test which failure is actually present before choosing an intervention.',
     order(
       'Check held-out format accuracy|Train on formatted responses|Collect correct demonstrations|Measure baseline errors',

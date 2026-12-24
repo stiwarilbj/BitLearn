@@ -126,18 +126,37 @@ try {
   await page.getByRole('combobox').selectOption('3')
   await find('.tree .pill').filter({ hasText: 'Optimization' }).waitFor()
   await go('studio')
-  for (const [i, text] of [
-    'Test challenge',
-    'What is the answer?',
-    'Yes\nNo',
-    'This example is true.',
-  ].entries())
-    await find('.studio textarea').nth(i).fill(text)
-  await button('Save and play').click()
-  await button('Yes').click()
-  await page.getByText(/Correct. This example/).waitFor()
+  const field = (name) => page.getByLabel(name, { exact: true })
+  await field('Title').fill('My first loop')
+  await field('What is it about?').fill('A loop repeats a line for you.')
+  await field('Program or model').selectOption('js')
+  assert.match(await field('Code').inputValue(), /console\.log/, 'a new page starts with an example')
+  await field('Code').fill('for (let i = 1; i <= 3; i++) console.log(i * 10)')
+  // Another language must not throw away what somebody has written.
+  await field('Program or model').selectOption('python')
+  await field('Program or model').selectOption('js')
+  assert.match(await field('Code').inputValue(), /i \* 10/)
+  await button('Save and open').click()
+  await button('Run').click()
+  await page.locator('.run-out').filter({ hasText: '30' }).waitFor()
+  // A page from an older version, with answers to choose from, still opens as text and a model.
+  await page.evaluate(() => {
+    const key = 'bitlearn.studio.1'
+    const old = {
+      title: 'Old page',
+      question: 'Which side?',
+      lab: 'line:3:2',
+      answers: 'A\nB',
+      why: 'Up.',
+    }
+    localStorage.setItem(key, JSON.stringify([...JSON.parse(localStorage.getItem(key)), old]))
+  })
   await page.reload()
-  await page.getByText('Test challenge').click()
+  await page.getByText('Old page').click()
+  await page.getByText('Up.', { exact: true }).waitFor()
+  await page.locator('.plot').first().waitFor()
+  await page.getByText('My first loop').click()
+  await page.locator('.run-code').waitFor()
   await button('Use light mode').click()
   await context.setOffline(false)
   // No Google traffic in the browser test. Drive itself is exercised with in-memory fixtures.

@@ -79,15 +79,6 @@ print(winners if on_tie == "all" else winners[0])`,
       ),
     ],
     [],
-    [
-      '',
-      'Count each letter first and only then decide. Afterward, mark all the places where the winner stands.',
-    ],
-    [
-      'A dictionary of counts needs one entry per different thing, not one per occurrence.',
-      'Once the counting is done, one more walk finds every place where the most frequent letter stands.',
-    ],
-    'It shows up three times.|It shows up twice.|Just once, at the front.|It never came by, so nobody wrote it down.',
   ),
   lesson(
     [
@@ -153,15 +144,6 @@ Keep the candidates in a line. When the one at the front has been seen twice, it
         ),
       ),
     ],
-    [
-      '',
-      'Count all the letters first. Then walk from the left again and stop at the first one with a count of one.',
-    ],
-    [
-      'You can only call a letter unique once you’ve seen the whole word.',
-      'The first pass counts, and the second one keeps the original order.',
-    ],
-    'It comes back later.|The w returns near the end.|It never shows up again, and it’s the earliest.|This is the second s.|The third one already.|Another e follows.|The second w.|The second e.|Unique as well, but later.',
   ),
   lesson(
     [
@@ -217,14 +199,6 @@ For one question, just add. For a thousand, you’d be sorry you didn’t build 
 If the data changes all the time, you need a structure that repairs itself more cheaply. Those exist, and they’re called Fenwick trees and segment trees. It’s enough to know their names and when you’d want one.`,
         strip('0|5|6|10', [1, 2, 3], 'fine|wrong|wrong|wrong'),
       ),
-    ],
-    [
-      '',
-      'A prefix stands *before* a position. Count how many values must have been added to get to 10.',
-    ],
-    [
-      'A running total turns a list into answers you can look up.',
-      'The entry at position 4 holds the sum of the first four values, because entry 0 stands for none.',
     ],
   ),
   lesson(
@@ -294,14 +268,6 @@ Take the big total, subtract the strip above and the strip on the left. The corn
         formula('all|−|above|−|left|+|corner:removed twice'),
       ),
     ],
-    [
-      '',
-      'The range [2, 5) starts at index 2 and stops before index 5. Which two totals stand exactly at those borders?',
-    ],
-    [
-      'Two totals and one subtraction give you the sum of any stretch, whatever its length.',
-      'Everything before the start is contained in both totals, so it cancels.',
-    ],
   ),
   lesson(
     [
@@ -367,14 +333,6 @@ print("stretches:", count)`,
           'edited=1 ended=1 answer=1',
         ),
       ),
-    ],
-    [
-      'You’re at a running total of S, and you want a stretch that adds up to exactly k. How high was the total just before that stretch began?',
-      'Work out which earlier total you need. Then look for *all* the places where it occurred, since each one is a different start.',
-    ],
-    [
-      'A stretch with sum k ends here if the total was exactly k lower at some earlier point.',
-      'The same earlier total can occur several times, and every occurrence counts.',
     ],
   ),
   lesson(
@@ -442,15 +400,6 @@ The next time you have to compare things that *look* different and *are* the sam
         ),
       ),
     ],
-    [
-      '',
-      'A label must keep repeated letters. Go through each word and check that it has two o’s, one p and one l.',
-    ],
-    [
-      'A label that depends only on the letters puts all anagrams in the same group.',
-      'Two words are anagrams only if every letter occurs equally often in both.',
-    ],
-    'Sorted, it’s aet.|The same three letters: aet.|Sorted, it’s ant.|The same letters: ant.|Sorted, it’s att, with two t’s.',
   ),
   lesson(
     [
@@ -507,14 +456,6 @@ That’s a nice check for your tests: one list for each of these three cases.`,
           'With {}, someone always has a zero among the others. **Everything is 0.**',
         ]),
       ),
-    ],
-    [
-      'Dividing is a kind of undoing: it takes one factor back out of the product. Think of a factor that can’t be taken out again.',
-      'The product of the others becomes zero as soon as one of them is zero. Where do you have to stand so that this doesn’t happen?',
-    ],
-    [
-      'Multiplying can destroy information that no division brings back.',
-      'With a single zero in the list, only its own position escapes it.',
     ],
   ),
   lesson(
@@ -593,14 +534,6 @@ Offer it first. *I could sort, that’s n log n. With a set, I can get it down t
           'Set: About n steps; Memory for all; One clever line',
         ),
       ),
-    ],
-    [
-      'Think of numbers as links in a chain. You want to walk along each chain only once, so choose carefully where a walk may begin.',
-      'For each number, ask whether the one before it is in the list as well. If it isn’t, a chain begins here.',
-    ],
-    [
-      'A chain has exactly one number without a predecessor, so starting there walks every chain once.',
-      'The starts are the numbers whose predecessor is missing, wherever they stand in the list.',
     ],
   ),
 ]

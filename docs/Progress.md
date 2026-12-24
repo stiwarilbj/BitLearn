@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
 ## Courses
 
@@ -30,9 +30,12 @@ All ten courses are complete: 1,024 lessons, 7,085 pages, 2,252 programs you can
 
 Newest first.
 
+### 2026-12-24
+
+- **No more quizzes.** Every question, answer check and guess in all ten courses gives way to a program you can change and run, or to a model you can use. The mock interview became a guide you can read, the interview rooms show their answers openly, and Lesson Studio now makes pages with your own programs. The old quiz code is deleted. [Details](changes/2026-12-23-no-quizzes.md)
+
 ### 2026-12-23
 
-- **No more quizzes.** Every question, answer check and guess gives way to a program you can change and run, or to a model you can use. This goes live course by course. [Details](changes/2026-12-23-no-quizzes.md)
 - **Code you can run, and a new mix of pages.** Built an editor that really runs Python, JavaScript, SQL, HTML, C and shell, and put 485 short programs into nine courses. Each has a small task and shows the real output or error. Added 750 illustrations, mostly in place of quiz-like cards and switches, so every course now has 40–50% text with graphics, about 30% mixed and 20–30% hands-on pages. [Details](changes/2026-12-23-runnable-code.md)
 - **Databases & Management.** Added 80 lessons, 80 editable SQL examples, ten visual models, ten optional experiments and ten interview cases. [Details](changes/2026-12-23-databases.md)
 - **AI Agents and Agentic Systems and the Part 8 update.** Added 64 lessons, 32 editable Python examples, 32 optional simulator experiments and eight interview cases. Integrated the eight System Design incidents with the shared gallery, kept keyboard controls and tested recovery of an agent challenge on another device. [Details](changes/2026-12-23-agentic-systems.md)

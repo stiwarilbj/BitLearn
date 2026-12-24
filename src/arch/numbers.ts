@@ -20,8 +20,6 @@ export const numbers = [
   p(
     'Fractions in Binary',
     'The first two places after a binary point weigh one half and one quarter. What is 0.11 in base two worth?',
-    '0.75|0.11|1.5',
-    'Add the two active fractions.',
     'Every position to the right halves the previous weight. A fixed number of places gives a uniform grid of representable values.',
     tune('Sixteenths', 15, 10, (x) =>
       signal(
@@ -37,8 +35,6 @@ export const numbers = [
   p(
     'Float the Point',
     'Which normalized binary expression equals 110.1₂?',
-    '1.101₂ × 2²|1.101₂ × 2³|1.101₂ × 2¹',
-    'Move the point until one leading 1 remains.',
     'A floating-point number separates significant digits from scale. Normalization makes that leading one predictable, so a format can omit it.',
     tune('Exponent', 5, 3, (x) =>
       signal(
@@ -54,8 +50,6 @@ export const numbers = [
   p(
     'Decode an Exponent',
     'Our tiny format uses a three-bit exponent with bias 3. What power does stored exponent 5 select for a normal number?',
-    '2²|2⁵|2⁸',
-    'Subtract the bias from the stored code.',
     'A bias allows unsigned exponent codes to name negative and positive powers. The two extreme codes have special meanings.',
     tune('Stored exponent', 7, 2, (x) =>
       word(
@@ -69,8 +63,6 @@ export const numbers = [
   p(
     'Distance Between Neighbors',
     'With four stored fraction bits, what happens to normal spacing when the binary exponent rises by one?',
-    'It doubles|It halves|It stays fixed',
-    'One fraction step is 1/16 times the scale.',
     'Floating point spends more absolute precision near zero. Within a normal exponent range the gap is constant, then it doubles at the next power of two.',
     tune('Exponent', 3, 2, (x) =>
       bars('Lower|Next', [2 ** x, (2 ** x * 17) / 16], 'One step = ' + 2 ** x / 16),
@@ -81,8 +73,6 @@ export const numbers = [
   p(
     'When Addition Loses a Bit',
     'A machine rounds to the nearest representable value. What can happen to a tiny positive increment smaller than half the next gap?',
-    'The stored sum may stay unchanged|The sum always rises|The sign must flip',
-    'Compare distances to the neighboring values.',
     'The adder aligns exponents first. A small operand may fall almost entirely below the precision retained when rounding the sum.',
     swap('4 + 0.1|4 + 0.125|4 + 0.2', 2, (x) =>
       line(
@@ -98,8 +88,6 @@ export const numbers = [
   p(
     'Gradual Underflow',
     'Our smallest normal is 0.25. How can the format represent smaller positive numbers?',
-    'Use a leading zero at the minimum scale|Raise the exponent|Use a negative sign',
-    'Reserve the all-zero exponent field.',
     'Subnormals replace the implicit leading one with zero. The step stays fixed as significant bits gradually disappear near zero.',
     tune('Raw code', 20, 15, (x) => bits(x, mini(x).kind + ' · ' + mini(x).label, 8)),
     'Find the largest positive subnormal before the first normal.',
@@ -108,8 +96,6 @@ export const numbers = [
   p(
     'Exceptional Patterns',
     'With IEEE-style reserved exponents, all exponent bits are 1 and the fraction is nonzero. What does the word represent?',
-    'NaN|Infinity|The greatest normal',
-    'Infinity reserves a zero fraction.',
     'NaN represents an invalid numerical result such as zero divided by zero under default IEEE behavior. A sign and a zero fraction with the maximal exponent encode infinity.',
     swap('01101111|11110000|01110001', 1, (x) => {
       const v = [111, 240, 113][x]
@@ -122,10 +108,8 @@ export const numbers = [
     'A sign of 1, exponent 111 and fraction 0000 produce negative infinity in this teaching format.',
   ),
   p(
-    'Challenge · Encode a Negative Fraction',
+    'Put it together · Encode a Negative Fraction',
     'How do you change the sign of a normal floating-point number while keeping its magnitude?',
-    'Toggle the sign bit|Negate the whole word as an integer|Invert its exponent',
-    'The fields have separate jobs.',
     'The sign multiplies the magnitude by +1 or −1. Exponent and stored fraction are unchanged.',
     tune(
       'Raw byte',
@@ -145,8 +129,6 @@ export const numbers = [
   p(
     'What an ISA Promises',
     'Two processors execute the same instruction set architecture. What must agree for a defined integer add with identical inputs?',
-    'The specified result|The cycle count|The internal wiring',
-    'Separate visible behavior from implementation.',
     'An ISA specifies registers, operations and visible effects. Different microarchitectures can honor it with different pipelines or circuitry.',
     pick(
       'Register effects|Cache size|Instruction meaning|Number of adders',
@@ -165,8 +147,6 @@ export const numbers = [
   p(
     'Instruction Fields',
     'A teaching CPU uses an eight-bit instruction with a two-bit opcode. How many primary operations can it name?',
-    '4|2|8',
-    'Use all patterns including 00.',
     'The opcode directs the control circuit. The remaining six bits can name any of 64 byte locations.',
     tune('Instruction', 255, 137, (x) =>
       word(
@@ -181,8 +161,6 @@ export const numbers = [
   p(
     'Registers Close to the ALU',
     'A register file contains 32 named registers. How many bits select one register?',
-    '5|4|32',
-    'Double the choices for every selector bit.',
     'Five bits name 32 entries. An instruction with two source fields and one destination field may spend 15 bits on register names alone.',
     tune('Bits per name', 7, 4, (x) =>
       budget(
@@ -198,8 +176,6 @@ export const numbers = [
   p(
     'Literal or Address?',
     'An ADD-immediate instruction contains the number 6. Where does the second operand come from?',
-    'The instruction itself|The contents of memory at 6|Register 6 in every ISA',
-    'Immediate means a literal in the encoding.',
     'Embedding a small constant avoids a data lookup. Its range depends on field width and the extension rule.',
     swap('Memory|Register|Immediate', 2, (x) =>
       signal(
@@ -215,8 +191,6 @@ export const numbers = [
   p(
     'Base Plus Offset',
     'A load reads four-byte elements from a byte-addressed array. Which offset selects element 3, counting from zero?',
-    '12|3|16',
-    'Multiply index by element size.',
     'Address arithmetic scales an index into bytes, then adds a base address. A load reads the value found there.',
     tune('Element index', 7, 5, (x) =>
       signal(
@@ -232,8 +206,6 @@ export const numbers = [
   p(
     'An Instruction Pointer',
     'A machine fetches one four-byte instruction at address 100. Without a jump, which instruction address follows?',
-    '104|101|108',
-    'The address counts bytes.',
     'The program counter, or PC, selects the next instruction to fetch. Sequential execution advances by the encoded length.',
     tune('Instructions', 6, 4, (x) =>
       line('PC', '100 104 108 112 116 120 124', 'Next fetch at ' + (100 + 4 * x), x),
@@ -244,8 +216,6 @@ export const numbers = [
   p(
     'Relative Branches',
     'An ISA adds a signed byte displacement to the current instruction address. Which displacement goes from 40 back to 28?',
-    '−12|−3|+12',
-    'Subtract the base address from the target.',
     'Relative addressing lets a loop move with the program. Architectures differ on the base and the unit of displacement.',
     swap('−4|−8|−16|+16', 2, (x) =>
       signal(
@@ -259,15 +229,17 @@ export const numbers = [
     'A displacement of −16 bytes reaches address 24. Counting instructions without scaling would land at 36.',
   ),
   p(
-    'Challenge · Decode a Program',
+    'Put it together · Decode a Program',
     'The teaching CPU uses 00 for LOAD, 01 for ADD, 10 for STORE and 11 for HALT. What does 01001001 do?',
-    'Adds memory at 9|Loads memory at 9|Adds the literal 73',
-    'Split off the first two bits.',
     'The six low bits are 001001, or address 9. ADD reads that byte and combines it with the accumulator.',
     order(
       'STORE 10|HALT|ADD 9|LOAD 8',
       '3201',
-      tracks('PC|Byte', ['0 1 2 3', '08 49 8A C0'], 'Program bytes in hexadecimal · start at address 0.'),
+      tracks(
+        'PC|Byte',
+        ['0 1 2 3', '08 49 8A C0'],
+        'Program bytes in hexadecimal · start at address 0.',
+      ),
     ),
     'Decode the four bytes into execution order.',
     '08 loads byte 8, 49 adds byte 9, 8A stores at 10, then C0 stops the processor.',

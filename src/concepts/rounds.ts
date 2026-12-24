@@ -16,8 +16,7 @@ export const rounds = [
   question(
     'Which test belongs where?',
     'A discount calculation is wrong at exactly 100 points. What gives the fastest focused regression check?',
-    'A unit test around the threshold|A complete browser checkout for every input|A production load test',
-    'Is the calculation independent of storage?',
+    'A unit test around the threshold',
     'An isolated deterministic rule is cheap to exercise directly. Integration and end-to-end tests cover other risks, such as whether the correct value reaches the rule.',
     pick(
       '0|99|100|101|500',
@@ -36,8 +35,7 @@ export const rounds = [
   question(
     'A mock that always passes',
     'Tests pass against a fake database but fail on real unique constraints. What coverage is missing?',
-    'An integration test using the actual database engine|More assertions about mock call counts|A longer sleep before the mock returns',
-    'The fake omits a storage rule.',
+    'An integration test using the actual database engine',
     'A fake helps isolate decisions. Real migrations, constraint behavior and transaction semantics deserve tests against the target engine in an isolated environment.',
     order(
       'Insert duplicate|Apply migrations|Verify expected conflict|Insert first row',
@@ -56,8 +54,7 @@ export const rounds = [
   question(
     'Properties beyond examples',
     'A sorting implementation returns an empty list for every input. Why might a test that checks only adjacent order pass?',
-    'There is no out-of-order pair in an empty list|Adjacent comparisons also verify element counts|Every empty result is a permutation of its input',
-    'Which promise did the test forget?',
+    'There is no out-of-order pair in an empty list',
     'A sort must return a nondecreasing sequence with exactly the input multiset. Ordering alone cannot detect lost values.',
     pick(
       '1, 2, 2|1, 2|2, 1, 2|1, 1, 2',
@@ -72,8 +69,7 @@ export const rounds = [
   question(
     'A flaky clock',
     'A test waits 100 ms then expects a background job to finish. Why can it fail under load?',
-    'Scheduling delays can exceed the fixed wait|Sleeping guarantees completion|A passing retry proves correctness',
-    'Wait for the event itself.',
+    'Scheduling delays can exceed the fixed wait',
     'Use a completion signal or observable condition with a bounded timeout. A controlled clock is useful when time itself is part of the behavior.',
     swap('Sleep 100 ms|Wait for completion|Check immediately', 1, (x) =>
       grid(
@@ -90,8 +86,7 @@ export const rounds = [
   question(
     'CPU or waiting?',
     'A request takes two seconds while its thread uses only 40 ms of CPU. What evidence would you seek first?',
-    'An elapsed-time trace of blocking and dependencies|A CPU profile alone for the busiest thread|Instruction counts for the response serializer alone',
-    'CPU time excludes waiting.',
+    'An elapsed-time trace of blocking and dependencies',
     'Wall-clock time includes locks, queueing, networking and scheduling. A CPU profile alone can omit the dominant delay.',
     tune('Database wait in tenths of a second', 20, 18, (x) =>
       budget(
@@ -109,8 +104,7 @@ export const rounds = [
   question(
     'The first bad revision',
     'A regression appears somewhere in a linear history with a clean first build and failing last build. Which strategy reduces tests fastest under a single reliable transition?',
-    'Binary search the history|Always rerun the latest build|Test every build from the start',
-    'A midpoint result can eliminate half the interval.',
+    'Binary search the history',
     'Bisect keeps one known good and one known bad endpoint. A deterministic midpoint test shrinks the suspect interval logarithmically.',
     tune('Revision', 8, 4, (x) =>
       line(
@@ -128,8 +122,7 @@ export const rounds = [
   question(
     'A misleading average',
     'Two instances report mean latency of 10 and 100 ms. Why can the fleet average be much closer to 10?',
-    'The faster instance handled more requests|Percentiles determine the mean directly|Each instance contributes equal weight regardless of volume',
-    'Weight by request counts.',
+    'The faster instance handled more requests',
     'The overall mean is the total elapsed request time divided by total requests. Averaging per-instance means gives equal weight to unequal traffic.',
     positive('Fast requests', 10, 8, (x) =>
       bars(
@@ -146,10 +139,9 @@ export const rounds = [
     'The second instance remains ten times slower. I would inspect per-instance distributions, traffic mix and error rates before declaring the fleet healthy.',
   ),
   question(
-    'Challenge · Investigate a slow release',
+    'Put it together · Investigate a slow release',
     'A rollout coincides with a spike in slow requests. What comparison would strengthen a causal explanation?',
-    'Compare old and new versions on matched traffic|Compare unrelated weekdays|Inspect only successful fast requests',
-    'Hold the workload constant.',
+    'Compare old and new versions on matched traffic',
     'A matched control reduces confounding from traffic mix, load and infrastructure. A reproducible change in one trace segment helps identify a mechanism.',
     swap('Network|Database|Rendering', 1, (x) =>
       bars(
@@ -172,8 +164,7 @@ export const rounds = [
   question(
     'Round one · The vanishing cart',
     'A cart disappears when a load balancer sends the next request to another healthy server. What would you check first?',
-    'Whether carts live only in process memory|Whether the browser uses persistent TCP connections|Whether every instance has the same CPU count',
-    'Follow the cart across workers.',
+    'Whether carts live only in process memory',
     'A session ID can travel with every request while its data remains on a single worker. Affinity hides this until a restart or rebalance.',
     swap('Local only|Sticky sessions|Shared durable cart', 2, (x) =>
       grid(
@@ -190,8 +181,7 @@ export const rounds = [
   question(
     'Round two · Frozen checkout',
     'Checkout hangs with low CPU. Each request holds a database connection while waiting for a nested call that also needs one. What can stop progress?',
-    'All permits can be occupied by waiting parents|Idle CPUs rule out waiting for resources|Nested calls automatically inherit a pool slot',
-    'Who can release the next connection?',
+    'All permits can be occupied by waiting parents',
     'With one pool and no spare connection, child calls cannot finish and parent calls cannot release. This is resource starvation that can form a deadlock.',
     positive('Concurrent parents', 6, 5, (x) =>
       bars(
@@ -208,8 +198,7 @@ export const rounds = [
   question(
     'Round three · A stale dashboard',
     'After saving, a user sees old totals. A direct primary read is current, and a cache bypass against the same replica is current too. Where is the strongest lead?',
-    'The cached dashboard result|A lost primary write|An uncommitted database transaction',
-    'Compare one changed variable at a time.',
+    'The cached dashboard result',
     'Bypassing only the cache changes the observed result. Trace keys, stored versions and invalidation before changing replication settings.',
     swap('Change replica|Bypass cache|Repeat hit', 1, (x) =>
       scene(
@@ -226,8 +215,7 @@ export const rounds = [
   question(
     'Round four · The missing event',
     'An order commits, then the process crashes before publishing its notification. What closes the local gap?',
-    'Commit an outbox row in the same transaction|Publish immediately after the transaction returns|Retry the HTTP response from process memory',
-    'Persist the intent to publish.',
+    'Commit an outbox row in the same transaction',
     'The transactional outbox records the business change and delivery intent together. A relay can publish later and resume after a crash.',
     order(
       'Publish message|Commit both|Write order|Mark delivered|Write outbox using order ID',
@@ -246,8 +234,7 @@ export const rounds = [
   question(
     'Round five · The runaway export',
     'An export crashes only on large datasets. Heap usage rises with every page even though rows are fetched in batches. What is a likely cause?',
-    'The output builder retains every previous row|Each batch releases every downstream reference|A fixed database fetch size limits the output buffer',
-    'Inspect the downstream consumer.',
+    'The output builder retains every previous row',
     'A bounded input batch can feed an unbounded accumulator. Measure retained memory and write incrementally to an output stream that respects backpressure.',
     positive('Pages processed', 12, 8, (x) =>
       bars(
@@ -266,8 +253,7 @@ export const rounds = [
   question(
     'Round six · The loud neighbor',
     'One tenant sends enough work to fill a shared FIFO. Other tenants’ small requests time out. Which policy best protects their progress?',
-    'Per-tenant admission and fair scheduling|One larger shared queue|Longer retries for the busiest tenant',
-    'Who consumes each slot?',
+    'Per-tenant admission and fair scheduling',
     'A shared queue can put legitimate small jobs behind a burst from one sender. Fair scheduling and per-tenant limits provide isolation.',
     swap('FIFO|Round robin|A first', 1, (x) =>
       line(
@@ -284,8 +270,7 @@ export const rounds = [
   question(
     'Round seven · A bad migration',
     'New servers write a new field but old servers still read the original. How can a rolling migration avoid breaking either?',
-    'Expand the schema, migrate readers, then contract|Replace the column before upgrading readers|Switch writers first and remove the original field immediately',
-    'Expect two application versions to coexist.',
+    'Expand the schema, migrate readers, then contract',
     'Add a compatible representation before relying on it. During the transition keep old data readable and verify equivalence before removal.',
     order(
       'Remove old field|Backfill and verify|Add optional field|Retire old readers|Start writing both|Switch reads to new',
@@ -304,10 +289,9 @@ export const rounds = [
     'While the original field is still complete and maintained, readers can go back to it. I would leave a rollback window before destructive cleanup.',
   ),
   question(
-    'Challenge · Round eight · The last ticket',
+    'Put it together · Round eight · The last ticket',
     'Two users race for one ticket. A response can be lost and a confirmation worker can restart. Which invariant comes first?',
-    'At most one committed reservation for the seat|Every retry must get a fresh reservation ID|The worker must send an email before the store commits',
-    'Separate the business decision from its delivery.',
+    'At most one committed reservation for the seat',
     'Enforce uniqueness at the authoritative store, bind the outcome to a retry key and commit a delivery record with the reservation. A duplicate request can recover the same decision.',
     order(
       'Publish event|Check and claim request key|Mark event delivered|Reserve seat if available|Begin transaction|Save result and outbox|Commit all records|Consumer records effect once',

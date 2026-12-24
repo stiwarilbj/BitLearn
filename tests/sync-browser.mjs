@@ -1,7 +1,6 @@
-import { answerFirst, launch, pages, read } from './solve.mjs'
+import { launch, read } from './solve.mjs'
 import { taught } from './lessons.mjs'
 import { pagesOf } from '../src/read/screens.ts'
-import { allLessons } from '../src/courses.ts'
 import assert from 'node:assert/strict'
 const files = new Map(),
   writes = [],
@@ -60,7 +59,6 @@ try {
   }
   const a = await openDevice()
   // Read up to a question of a lesson, wherever its pages are.
-  const reach = (device, id, part) => read(device, pages(allLessons[id - 1], part))
   // The last page of a lesson where the reader does the work.
   const half = (id) => pagesOf(taught[id]).findLastIndex((p) => p.hands)
   // Read a lesson up to that page, bookmark it and leave.
@@ -148,7 +146,7 @@ try {
   await finish(b, 227, 'dsa-to-pass-interviews')
   await click(b, 'Exit lesson')
   await save(b)
-  // Transfer the last language challenge in progress, then finish it on the other device.
+  // Transfer the last language lesson in progress, then finish it on the other device.
   await click(a, 'Close')
   await a.goto(url + '#lesson/400')
   // First stop halfway through its explanation, and carry on reading on the other device.
@@ -226,25 +224,25 @@ try {
   await third.locator('.row').getByText('Inorder and Sorted Keys').waitFor()
   await click(third, 'Large Language Models')
   await third.getByText(/1 of 128/).waitFor()
-  await third.locator('.row').getByText('Challenge · Trace the Whole Answer').waitFor()
+  await third.locator('.row').getByText('Put it together · Trace the Whole Answer').waitFor()
   await click(third, 'Operating Systems')
   await third.getByText(/1 of 144/).waitFor()
-  await third.locator('.row').getByText('Challenge · From Keystroke to Disk').waitFor()
+  await third.locator('.row').getByText('Put it together · From Keystroke to Disk').waitFor()
   await click(third, 'Computer Architecture')
   await third.getByText(/1 of 160/).waitFor()
-  await third.locator('.row').getByText('Challenge · From Bits to a Result').waitFor()
+  await third.locator('.row').getByText('Put it together · From Bits to a Result').waitFor()
   await click(third, 'CS Concepts for Technical Interviews')
   await third.getByText(/1 of 112/).waitFor()
-  await third.locator('.row').getByText('Challenge · Round eight · The last ticket').waitFor()
+  await third.locator('.row').getByText('Put it together · Round eight · The last ticket').waitFor()
   await click(third, 'System Design Interviews')
   await third.getByText(/1 of 64/).waitFor()
-  await third.locator('.row').getByText('Challenge · A noisy tenant').waitFor()
+  await third.locator('.row').getByText('Put it together · A noisy tenant').waitFor()
   await click(third, 'AI Agents and Agentic Systems')
   await third.getByText(/1 of 64/).waitFor()
-  await third.locator('.row').getByText('Challenge · Release review').waitFor()
+  await third.locator('.row').getByText('Put it together · Release review').waitFor()
   await click(third, 'Databases & Management')
   await third.getByText(/1 of 80/).waitFor()
-  await third.locator('.row').getByText('Challenge · Regional outage').waitFor()
+  await third.locator('.row').getByText('Put it together · Regional outage').waitFor()
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(

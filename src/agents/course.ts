@@ -31,21 +31,17 @@ export const keys = [
   'evaluator',
 ] as const
 export type AgentLesson = Lesson & { agent: true }
-export const agentLessons: AgentLesson[] = cards.map(
-  ([title, prompt, why, display, , comparison], i) => {
-    const [, goal, , example] = missions[i]
-    return {
-      id: 881 + i,
-      unit: Math.floor(i / 8),
-      agent: true,
-      title,
-      prompt,
-      why,
-      display,
-      choices: comparison.split('|'),
-      hint: display.split('|')[0].replace('=', ' → '),
-      minutes: i % 8 === 7 ? 10 : 6,
-      task: [goal, 'agents', example, why],
-    }
-  },
-)
+export const agentLessons: AgentLesson[] = cards.map(([title, prompt, why, display], i) => {
+  const [, goal, , example] = missions[i]
+  return {
+    id: 881 + i,
+    unit: Math.floor(i / 8),
+    agent: true,
+    title,
+    prompt,
+    why,
+    display,
+    minutes: i % 8 === 7 ? 10 : 6,
+    task: [goal, 'agents', example, why],
+  }
+})

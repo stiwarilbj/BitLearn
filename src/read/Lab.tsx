@@ -20,7 +20,8 @@ export const OwnLab = createContext<Lesson | null>(null)
 // "Show me" sets it up for readers who’d rather watch.
 export function LabPart({ a }: { a: Extract<Touch, { touch: 'lab' }> }) {
   const lesson = use(OwnLab)!
-  const { id, task } = lesson
+  const { id } = lesson
+  const [, code, solution, reason] = lesson.task!
   const [value, set] = useState('')
   const [won, win] = useState(false)
   const change = (next: string) => {
@@ -30,11 +31,10 @@ export function LabPart({ a }: { a: Extract<Touch, { touch: 'lab' }> }) {
         ? databasePasses(id - 945, next)
         : isAgent(lesson)
           ? agentPasses(id - 881, next)
-          : next === task[2]
+          : next === solution
     )
       win(true)
   }
-  const shared = { value, choose: change, locked: false }
   return (
     <div className="lab">
       {isDatabase(lesson) ? (
@@ -44,12 +44,12 @@ export function LabPart({ a }: { a: Extract<Touch, { touch: 'lab' }> }) {
       ) : isVisual(lesson) ? (
         <VisualDemo d={lesson.demo} answer={value} choose={change} />
       ) : isInterview(lesson) ? (
-        <InterviewTask action={lesson.action} {...shared} />
+        <InterviewTask action={lesson.action!} value={value} choose={change} />
       ) : isSystem(lesson) ? (
-        <SystemExperiment id={id} d={lesson.drill} {...shared} />
+        <SystemExperiment id={id} d={lesson.drill!} value={value} choose={change} />
       ) : (
         <ModelView
-          code={task[1]}
+          code={code}
           value={value ? Number(value) : undefined}
           onChange={(n) => change(String(n))}
         />
@@ -63,12 +63,12 @@ export function LabPart({ a }: { a: Extract<Touch, { touch: 'lab' }> }) {
           </p>
           {won && (
             <p>
-              <Inline text={a.done || task[3]} />
+              <Inline text={a.done || reason} />
             </p>
           )}
         </div>
         {!won && (
-          <button onClick={() => change(task[2])}>
+          <button onClick={() => change(solution)}>
             <WandSparkles />
             Show me
           </button>

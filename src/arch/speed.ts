@@ -16,18 +16,20 @@ export const speed = [
   p(
     'Clock Rate and Period',
     'A 2 GHz clock ticks two billion times per second. How far apart are the ticks?',
-    '0.5 ns|2 ns|0.5 ms',
-    'Period is one divided by frequency.',
     'One GHz is one cycle per nanosecond. Doubling the frequency halves the time available for each circuit path.',
-    positive('GHz', 6, 4, (x) => bars('Period|Target', [1 / x, 0.25], 'Nanoseconds per cycle', ' ns'), 1),
+    positive(
+      'GHz',
+      6,
+      4,
+      (x) => bars('Period|Target', [1 / x, 0.25], 'Nanoseconds per cycle', ' ns'),
+      1,
+    ),
     'Find the lowest frequency giving at most 0.25 ns per cycle.',
     'Four cycles per nanosecond mean a quarter nanosecond between edges.',
   ),
   p(
     'Count the Cycles',
     'A task retires 100 instructions at an average of 1.5 cycles per instruction. How many cycles elapsed?',
-    '150|100|67',
-    'Multiply instruction count by CPI.',
     'CPI averages across the entire workload, including delays. Total CPU time is instruction count × CPI divided by clock rate.',
     positive(
       'CPI',
@@ -48,8 +50,6 @@ export const speed = [
   p(
     'Instruction Mix',
     'Half the operations cost one cycle and half cost five. What is the average CPI with no overlap?',
-    '3|6|2.5',
-    'Average the two costs with equal weights.',
     'A weighted average accounts for how often each operation occurs. Improving an uncommon expensive instruction may barely move the overall CPI.',
     tune('Slow operations', 10, 5, (x) =>
       bars('Fast cycles|Slow cycles', [10 - x, x * 5], 'Ten operations · CPI ' + fmt((10 + 4 * x) / 10)),
@@ -60,8 +60,6 @@ export const speed = [
   p(
     'Throughput Versus Latency',
     'A unit takes four cycles to produce each result but accepts one job per cycle. When can job two enter after job one starts at cycle 0?',
-    'Cycle 1|Cycle 4|Cycle 5',
-    'Ask how often it can accept inputs.',
     'Latency measures the wait for one result. Throughput measures completed work over time after overlapping jobs fill the unit.',
     tune('Jobs', 8, 6, (x) =>
       bars('Serial|Overlapped', [4 * x, x ? x + 3 : 0], 'Cycles from first issue to final result.'),
@@ -72,8 +70,6 @@ export const speed = [
   p(
     'A Faster Clock Can Lose',
     'Core A runs at 3 GHz and CPI 3. Core B runs at 2 GHz and CPI 1. Which wins for equal instruction counts?',
-    'B|A|They tie',
-    'Compare cycles per instruction divided by cycles per ns.',
     'A needs one ns per instruction on average. B needs half a nanosecond even with a slower clock.',
     compare(
       'A|B|C',
@@ -92,8 +88,6 @@ export const speed = [
   p(
     'Amdahl’s Limit',
     'A program spends 25% of its time in serial work. Even with infinitely fast parallel work, what is its speedup limit?',
-    '4×|25×|Unlimited',
-    'The serial quarter still runs.',
     'Speedup divides old time by new time. Accelerating one part makes the unaccelerated fraction a larger share of what remains.',
     positive(
       'Parallel speedup',
@@ -108,8 +102,6 @@ export const speed = [
   p(
     'Pay for Switching',
     'Dynamic power scales with frequency and the square of supply voltage at fixed activity and capacitance. What does halving voltage alone do?',
-    'Cuts power to a quarter|Halves power|Doubles power',
-    'Square the voltage ratio.',
     'Charging a capacitance costs energy proportional to voltage squared. Real chips also leak current and may need lower clock rates at lower voltage.',
     positive(
       'Tenths of a volt',
@@ -128,10 +120,8 @@ export const speed = [
     '0.8² is 0.64. The model isolates dynamic power and assumes frequency remains feasible.',
   ),
   p(
-    'Challenge · Pick a Core',
+    'Put it together · Pick a Core',
     'A task takes 10 seconds at 4 watts. How much energy does it consume?',
-    '40 joules|2.5 joules|14 joules',
-    'One watt is one joule per second.',
     'Energy equals average power times elapsed time. A fast high-power chip can use less total energy if it finishes soon enough.',
     swap('Eco|Balanced|Sprint', 1, (x) =>
       signal(
@@ -147,8 +137,6 @@ export const speed = [
   p(
     'Split the Work',
     'An instruction crosses five stages. After filling an ideal single-issue pipeline, how often can one instruction finish?',
-    'Every cycle|Every fifth cycle|Five per cycle',
-    'Different instructions can occupy different stages.',
     'Pipeline registers hold intermediate results. Overlap raises throughput even when an individual instruction still crosses all five stages.',
     tune('Cycle index', 6, 4, (x) => pipe(0, true, x).diagram),
     'Find the first cycle index with a writeback.',
@@ -157,8 +145,6 @@ export const speed = [
   p(
     'Fill and Drain',
     'How many cycles does an ideal five-stage pipeline take to finish eight independent instructions from empty?',
-    '12|8|40',
-    'Account for the wait for the first completion.',
     'Five cycles yield the first result. Each of the remaining seven adds one cycle, giving N + depth − 1.',
     tune('Instructions', 12, 9, (x) =>
       bars('Fill cost|Instructions', [x ? 4 : 0, x], 'Elapsed cycles · ' + (x ? x + 4 : 0)),
@@ -169,8 +155,6 @@ export const speed = [
   p(
     'Balance the Stages',
     'Pipeline stages have delays 2, 5 and 3 ns. With no boundary overhead, what period can all stages meet?',
-    '5 ns|3.33 ns|2 ns',
-    'Every stage uses the same clock.',
     'Throughput is limited by the longest stage. Moving logic across a boundary can reduce idle time elsewhere.',
     swap('2 / 5 / 3|3 / 3 / 4|1 / 6 / 3', 1, (x) =>
       bars(
@@ -191,8 +175,6 @@ export const speed = [
   p(
     'A Structural Hazard',
     'Fetch and a data load both need a single memory port in one cycle. What creates the conflict?',
-    'Two requests for one resource|A wrong branch target|An incorrect sum',
-    'The requests can involve independent addresses.',
     'A resource conflict can force one stage to wait. Separate instruction and data ports allow concurrent accesses in this model.',
     positive(
       'Ports',
@@ -207,8 +189,6 @@ export const speed = [
   p(
     'Read After Write',
     'An ADD writes R3. The next SUB reads R3. Why might SUB see an old value?',
-    'It reads before writeback|It writes an unrelated register|It executes too slowly',
-    'Compare the D of SUB with the W of ADD.',
     'A true data dependency requires the new value. Without forwarding, decode can wait until writeback updates the register file.',
     tune('Cycle index', 8, 4, (x) => pipe(1, false, x).diagram),
     'Find the final SUB decode cycle if a same-cycle write is readable.',
@@ -217,8 +197,6 @@ export const speed = [
   p(
     'Forward a Result',
     'An ADD produces its answer at the end of execute. Where can a bypass send it next cycle?',
-    'A dependent ALU input|An earlier clock edge|The instruction opcode',
-    'The value exists before register writeback.',
     'Forwarding routes an intermediate result directly to a consumer. Selection logic checks register identities and whether the producer will write.',
     swap('Wait for writeback|Forward', 1, (x) => pipe(1, !!x, 3).diagram),
     'Let SUB execute at index 3 while consuming the previous ADD result.',
@@ -227,18 +205,14 @@ export const speed = [
   p(
     'The Load-Use Bubble',
     'A load returns data at the end of M. Its immediate consumer needs data at the start of E in that same cycle. What is missing?',
-    'One cycle of time|Another instruction register name|A wider opcode',
-    'Bypassing cannot send data backward in time.',
     'A load followed immediately by a use requires a bubble here even with forwarding. An independent instruction could fill the gap.',
     tune('Cycle index', 7, 3, (x) => pipe(2, true, x).diagram),
     'Locate the single cycle with the load in M and SUB held in D.',
     'At index 3 memory is still producing the value. SUB can execute one cycle later.',
   ),
   p(
-    'Challenge · Schedule Away a Stall',
+    'Put it together · Schedule Away a Stall',
     'A load writes R1. A multiply needs R1 and an unrelated add uses R7 and R8. What can fill the load-use gap?',
-    'The independent add|The dependent multiply|A second use of R1',
-    'Move only work that preserves all dependencies.',
     'Scheduling independent work between producer and consumer can hide latency without changing the final values. Assume no exceptions or other side effects here.',
     order(
       'Multiply R1 into R2|Load R1|Store R2|Add R7 and R8 into R9',

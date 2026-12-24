@@ -73,15 +73,6 @@ That’s convenient, and it’s dangerous. If your program is slow because of it
         ),
       ),
     ],
-    [
-      'A cache keeps recently used data close by. Just how much closer is easy to underestimate. Which of these places is part of the core itself?',
-      'The index starts at 0. A hit needs an address that’s been read before and hasn’t been pushed out since.',
-    ],
-    [
-      'Every step further away costs many times as much.',
-      'The first visit is always a miss. The second one pays off.',
-    ],
-    'It’s inside the core itself.|It’s right next door.|It’s outside the chip.|It’s a completely different device.',
   ),
   lesson(
     [
@@ -136,15 +127,6 @@ If you want to know the average age, the second one is much better. A line then 
       ),
     ],
     [],
-    [
-      'When a byte is fetched, its neighbors come along. A cache always moves whole lines. In which line does address 9 lie?',
-      'The first line has four bytes, beginning with 0. Which byte is the first one that isn’t in it?',
-    ],
-    [
-      'You ask for one byte and get its whole neighborhood.',
-      'A new trip is needed only when you leave the line.',
-    ],
-    'It’s in the line before.|The line starts here.|This is the one you asked for.|It came along for free.|The last one in the line.|The next line starts here.',
   ),
   lesson(
     [
@@ -204,14 +186,6 @@ Then two lines have to be checked, and in the worst case, two are missing. That�
       ),
     ],
     [],
-    [
-      'How many different positions are there within a line of 64 bytes? And how many bits do you need to tell them apart?',
-      'Block 3 starts at 3 × 8. The offset says how far into the block you go, and it’s added to that.',
-    ],
-    [
-      'The lowest bits choose the byte. The others say which block it is.',
-      'An address is a block number and a position, written one after the other.',
-    ],
   ),
   lesson(
     [
@@ -271,12 +245,6 @@ Then both always want the same line. Each one throws out the other, every single
       ),
     ],
     [],
-    ['', 'Block 3 goes to line 3. Which is the next number with the same remainder when divided by 4?'],
-    [
-      'If two blocks have the same remainder, they fight over the same place.',
-      'The conflicts repeat at regular intervals, exactly as far apart as there are lines.',
-    ],
-    '4 ÷ 4 leaves no remainder.|8 ÷ 4 leaves none either.|5 ÷ 4 leaves 1.|10 ÷ 4 leaves 2.|2 is smaller than 4, so it stays.',
   ),
   lesson(
     [
@@ -327,15 +295,6 @@ The longer the lines, the fewer labels you need. That’s another reason for 64 
       ),
     ],
     [],
-    [
-      'Two conditions have to be met for a hit. The label has to be the right one, and there has to be something real behind it.',
-      'Tag, then set, then offset: each of them is a 2, and each takes up two bits. Write them one after the other.',
-    ],
-    [
-      'The label alone proves nothing. The line has to be valid, too.',
-      'Three small numbers in a row make a complete address.',
-    ],
-    'Right label, real contents.|The place is right, the tenant isn’t.|Only random bits that look right.',
   ),
   lesson(
     [
@@ -395,14 +354,6 @@ An image with a width of 4,096 pixels, for example. If you go down a column, eve
       ),
     ],
     [],
-    [
-      'Multiply three things: how many sets there are, how many places each has, and how many bytes fit in one place.',
-      'With one way, it’s 8 × 16 = 128 bytes. How many of those do you need for 384?',
-    ],
-    [
-      'The size is a simple product of three numbers.',
-      'Each additional way is like one more complete, simple cache next to the others.',
-    ],
   ),
   lesson(
     [
@@ -445,14 +396,6 @@ For the total, that doesn’t matter. But if you’re wondering why a frame in y
       ),
     ],
     [],
-    [
-      'Misses are rare, but they’re so slow that they shape the average. Everyone pays the 2 cycles, and one in ten pays 50 more.',
-      'Two of the five cycles are taken by the normal access. The other three are for misses at 50 cycles each. How many out of 100 is that?',
-    ],
-    [
-      'A few slow cases can outweigh many fast ones.',
-      'If you turn the formula around, you get how many misses you can afford.',
-    ],
   ),
   lesson(
     [
@@ -518,14 +461,6 @@ print("mine:" if place["label"] == wanted else "somebody else's:",
           "somebody else's",
         ),
       ),
-    ],
-    [
-      'Go through it step by step. Where does 0 go? Where does 4 go? And what’s left of 0 after that?',
-      'Two blocks take turns. How many places does the set need so that neither has to leave?',
-    ],
-    [
-      'A cache can be almost empty and still have no room for you.',
-      'One more place is enough, as long as only two are fighting.',
     ],
   ),
 ]

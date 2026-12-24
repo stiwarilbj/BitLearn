@@ -69,14 +69,6 @@ With a TTL of a day, hardly anyone would. So it’s a trade-off: *quick to chang
       ),
     ],
     [],
-    [
-      'A DNS answer comes with an expiry time. Until then, others may keep using the old one. How much of it is already used up?',
-      'The resolver asks again as soon as its answer has expired. When was it stored, and how long is it valid?',
-    ],
-    [
-      'What counts is when the answer was fetched, not when you changed it.',
-      'Before it expires, it isn’t asked again. Right after, it is.',
-    ],
   ),
   lesson(
     [
@@ -133,15 +125,6 @@ Don’t tell everything at once. Give an overview, and then ask: *where should I
       ),
     ],
     [],
-    [
-      'Nobody knows all the names. DNS works by asking one server, which points you to the next. A name is read from right to left. Who’s responsible for the last part?',
-      'The laptop asks only once. Who does the running around for it, and in which order?',
-    ],
-    [
-      'Each one knows only who to ask next.',
-      'The resolver asks its way through, and the laptop only waits.',
-    ],
-    'It knows who’s responsible for .com.|They know who’s responsible for example.com.|They know the address.',
   ),
   lesson(
     [
@@ -196,15 +179,6 @@ You can watch it with *traceroute*. It shows each stop and how long it took. If 
       ),
     ],
     [],
-    [
-      'A router may know several routes that fit. The most specific one wins. So for each address, check first how many numbers match from the left.',
-      'For exit C, the first three numbers have to be right. Which address starts exactly like that?',
-    ],
-    [
-      'The longest match wins, no matter where it is in the list.',
-      '/24 means: the first three numbers have to be the same.',
-    ],
-    'The first three numbers fit.|Only 10.1 fits.|Only the 10 fits.|No route fits, so it takes the way out.',
   ),
   lesson(
     [
@@ -256,14 +230,6 @@ Either the old one is still running. Or it’s closed, but the system keeps the 
       ),
     ],
     [],
-    [
-      'A server has one address and one port, and still talks to thousands of clients. How does it tell them apart?',
-      'The server’s side always stays the same. What on the client’s side may be different, so that it’s a new connection?',
-    ],
-    [
-      'A connection is four numbers, two from each side.',
-      'It’s enough if one of the four numbers is different.',
-    ],
   ),
   lesson(
     [
@@ -313,15 +279,6 @@ If someone sends a hundred thousand first messages and never a third one, the se
       ),
     ],
     [],
-    [
-      'Before any data flows, both sides agree on where they’ll start counting. That’s the three-way handshake. Who begins, and who answers?',
-      'The answer says which number comes next. If 7 has arrived, what are you waiting for?',
-    ],
-    [
-      'It takes three messages until both know that the other one can hear them.',
-      'The answer always names the next number that’s expected.',
-    ],
-    'It knocks and says where it begins.|It confirms, and names its own start.|It confirms the server’s start.|Now it’s about the content.',
   ),
   lesson(
     [
@@ -367,15 +324,6 @@ TCP knows only bytes, and not where your message ends. You have to mark that you
       ),
     ],
     [],
-    [
-      'TCP hands over data in order. If a piece is missing, everything after it has to wait. How far does it go without a gap?',
-      'The program gets everything before the gap. For 6 to be the first gap, what has to be there already?',
-    ],
-    [
-      'What has arrived isn’t necessarily readable. Everything before it has to be there, too.',
-      'The gap closes, and suddenly everything behind it is free.',
-    ],
-    'It’s there, and nothing’s missing before it.|Everything is still in order.|This is the gap.|It’s waiting for 3.|This one, too.|And this one.',
   ),
   lesson(
     [
@@ -425,14 +373,6 @@ That’s why there’s *QUIC*, the basis of HTTP/3. It’s built on UDP and brin
       ),
     ],
     [],
-    [
-      'In a game, a position from two seconds ago is worthless. Would you want to wait until it’s been sent again?',
-      'The packets don’t arrive in order. Which of those that have arrived is the newest?',
-    ],
-    [
-      'If only the latest counts, waiting for old data makes things worse.',
-      'Whoever’s late is ignored. Nobody moves backward.',
-    ],
   ),
   lesson(
     [
@@ -488,14 +428,6 @@ The connection’s there. In the next unit, somebody finally says something: HTT
           'DNS=From a name to an address. With an **expiry time**.|TCP=Everything arrives, **in order**. Or you’re told.|UDP=Quick to forget. For whatever **expires**.|Small page, slow anyway?=Count the **round trips**.',
         ),
       ),
-    ],
-    [
-      'The answer’s tiny, and the line is wide. So the time doesn’t go into the data. How often does something travel back and forth?',
-      'What’s left out if the connection is already there? Only the request itself should remain.',
-    ],
-    [
-      'With small answers, you pay for the trips and not for the data.',
-      'The cheapest round trip is the one you don’t make.',
     ],
   ),
 ]

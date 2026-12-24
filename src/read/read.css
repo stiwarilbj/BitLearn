@@ -727,17 +727,14 @@
   min-height: 2.5em;
   cursor: pointer;
 }
-.rd-ask {
-  margin-bottom: 0.6em;
-  font-weight: 700;
-}
+
 .rd-reply {
   min-height: 2.9em;
 }
 .rd-reply i {
   color: var(--soft);
 }
-.rd-guesses,
+
 .rd-tabs,
 .rd-moves {
   display: flex;
@@ -745,7 +742,7 @@
   gap: 0.5em;
   margin-bottom: 0.7em;
 }
-.rd-guesses button,
+
 .rd-tabs button,
 .rd-moves button {
   display: inline-flex;
@@ -763,15 +760,13 @@
   width: 1.05em;
   height: 1.05em;
 }
-.rd-guesses [aria-pressed='true'],
+
 .rd-tabs [aria-pressed='true'] {
   background: #ffcf4a;
   border-color: #15171b;
   color: #15171b;
 }
-.rd-guesses .best {
-  background: #7fe5b4;
-}
+
 .rd-moves {
   justify-content: center;
   margin: 0.7em 0 0;
@@ -958,46 +953,7 @@
 .rd-parts-nest div button + div {
   margin-top: 0.55em;
 }
-.rd-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11.5em, 1fr));
-  gap: 0.8em;
-}
-.rd-cards button {
-  position: relative;
-  display: grid;
-  justify-content: start;
-  min-height: 5.6em;
-  border: 2.5px solid #15171b;
-  border-radius: 0.8em;
-  background: var(--paint);
-  color: #15171b;
-  overflow: hidden;
-}
-.rd-cards button > span {
-  grid-area: 1 / 1;
-  display: block;
-  align-self: center;
-  justify-self: start;
-  text-align: left;
-  padding: 0.8em 0.9em 1.5em;
-  line-height: 1.32;
-}
-.rd-cards button > span:first-child {
-  font-weight: 720;
-}
-.rd-cards svg {
-  position: absolute;
-  right: 0.6em;
-  bottom: 0.55em;
-}
-.rd-cards .up {
-  background: #fff;
-}
-.rd-cards button:not(.up) > span:last-child,
-.rd-cards .up > span:first-child {
-  visibility: hidden;
-}
+
 .rd-race {
   display: grid;
   gap: 0.6em;
@@ -1030,17 +986,7 @@
 .rd-race[data-run='true'] > div > b {
   opacity: 1;
 }
-.play-reasons {
-  display: grid;
-  grid-template-columns: fit-content(42%) 1fr;
-  gap: 0.35em 1em;
-  margin-top: 0.7em;
-  padding-top: 0.7em;
-  border-top: 1px solid var(--line);
-}
-.play-reasons dt {
-  font-weight: 720;
-}
+
 @media (max-width: 550px) {
   .rd-track span {
     font-size: 0.82em;
@@ -1066,9 +1012,7 @@
     stroke-dasharray: 1;
     animation: rd-draw 1.1s ease-out both;
   }
-  .rd-cards button > span {
-    animation: rd-turn 0.24s ease-out;
-  }
+
   .rd-race[data-run='true'] i i {
     animation: rd-run var(--time) linear;
   }

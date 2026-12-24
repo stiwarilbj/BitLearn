@@ -193,10 +193,10 @@ function Groups({ rows, id }: Rows & { id: number }) {
   )
 }
 
-export function Example({ lesson, selected }: { lesson: Lesson; selected?: string }) {
+export function Example({ lesson }: { lesson: Lesson }) {
   const [focus, set] = useState(-1),
     [table, toggle] = useState(false)
-  if (lesson.display === 'scatter') return <Scatter axis={selected} />
+  if (lesson.display === 'scatter') return <Scatter />
   const [head, ...rows] = lesson.display.split('/').map((r) => r.split(','))
   const props = { id: lesson.id, head, rows }
   const coordinates = [7, 59, 70, 71].includes(lesson.id)

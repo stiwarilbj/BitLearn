@@ -73,14 +73,6 @@ print("needed:", round(queries * takes), "and a small reserve")`,
       ),
     ],
     [],
-    [
-      'The number of customers in a shop is how many come in per minute, times how long they stay. Be careful with the units: 200 ms is a fifth of a second.',
-      'There should be 48 at any time, and 120 come in each second. So how long does each one stay?',
-    ],
-    [
-      'How many are inside depends on how many come and how long they stay.',
-      'If you know two of the three, you can work out the third.',
-    ],
   ),
   lesson(
     [
@@ -134,15 +126,6 @@ You need the individual measurements, or at least counts per range: how many und
       ),
     ],
     [],
-    [
-      'p99 is the time that 99% of requests stay below. It talks about the unlucky ones. Sort all 100 in your mind, and count from the quickest.',
-      'The slow ones begin somewhere in the row. Which is the very first position that’s one of them?',
-    ],
-    [
-      'Each number tells a different story about the same hundred requests.',
-      'A percentile stays harmless until it reaches the slow ones. Then it jumps.',
-    ],
-    'Half of them were this quick or quicker.|The 99th in the row.|The very last one.|(4,500 + 1,800 + 5,000) ÷ 100.',
   ),
   lesson(
     [
@@ -190,14 +173,6 @@ So always ask what really *depends* on what. You often need the user first, and 
       ),
     ],
     [],
-    [
-      'If a page needs many services, it only takes one slow one to make it slow. With one, it’s 90%. What do you multiply by for each additional one?',
-      'Keep multiplying by 0.9. When do you fall below one half for the first time?',
-    ],
-    [
-      'The chances get multiplied, and that goes down fast.',
-      'Even with good services, a page that needs enough of them is slow more often than not.',
-    ],
   ),
   lesson(
     [
@@ -247,14 +222,6 @@ The last one is called [[backpressure]]. An honest *not now, please* right away 
       ),
     ],
     [],
-    [
-      '40 are done, and 50 come in. What’s left over each second, and where does it go?',
-      'It’s growing at a steady rate. After how many seconds have exactly 70 jobs piled up?',
-    ],
-    [
-      'If more comes in than goes out, no line is long enough.',
-      'The line grows by the difference, second by second.',
-    ],
   ),
   lesson(
     [
@@ -305,14 +272,6 @@ Retry only when it might work the next time: with a timeout, a 503, or a broken 
       ),
     ],
     [],
-    [
-      'If three layers each try twice, the bottom one gets a lot more than two calls. Calculate for one attempt of the app first. How many arrive at the bottom?',
-      'Three layers, and each has the same number of attempts. Which number, multiplied by itself three times, gives 27?',
-    ],
-    [
-      'Attempts are multiplied from layer to layer, not added.',
-      'A small number at each layer becomes a big one at the bottom.',
-    ],
   ),
   lesson(
     [
@@ -357,14 +316,6 @@ Do you remember [[Little’s law]]? If everyone waits for 2 seconds, your own se
       ),
     ],
     [],
-    [
-      'The service is failing nearly every call. What’s the good thing about not even trying for a while?',
-      'It might have recovered. How do you find out, without sending everyone there at once?',
-    ],
-    [
-      'If you stop asking for a moment, both sides can catch their breath.',
-      'First send one ahead. If it works for that one, the others may follow.',
-    ],
   ),
   lesson(
     [
@@ -415,14 +366,6 @@ With a budget, there’s nothing to argue about. As long as there’s some left,
       ),
     ],
     [],
-    [
-      'A target of 99.9% also says how much may go wrong. That’s your budget. Which share is left over from 100?',
-      'Twelve requests have already failed. How many more can you afford before the budget’s used up?',
-    ],
-    [
-      '99.9% means: one in a thousand may fail.',
-      'A budget is there to be used, but not to be overdrawn.',
-    ],
   ),
   lesson(
     [
@@ -495,14 +438,6 @@ Now for something every company cares about: who’s allowed to do what?`,
           'How many are inside?=Arrivals × **time inside**.|Average or p99?=The average describes **nobody**.|Retry?=One layer, with **longer and longer breaks**.|Queue’s full?=Say so **right away**.',
         ),
       ),
-    ],
-    [
-      '120 of the 300 ms are gone. What happens if the next service takes 300 for itself?',
-      'What’s left once you’ve taken off both what’s been used and what’s been set aside?',
-    ],
-    [
-      'If the caller’s gone, nobody needs the work any more.',
-      'Pass on what’s left of the time, not a new clock.',
     ],
   ),
 ]

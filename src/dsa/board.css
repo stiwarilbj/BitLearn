@@ -11,8 +11,6 @@
   font-weight: 620;
 }
 .dsa-items,
-.dsa-selection,
-.dsa-selection button,
 .dsa-dial,
 .dsa-explore > button,
 .dsa-tape,
@@ -227,7 +225,7 @@ button.dsa-cell:not(:disabled):hover {
 .intervals-board .lit i {
   background: #61e6a1;
 }
-.dsa-selection,
+
 .dsa-dial {
   font-size: clamp(16px, 0.65em, 22px);
   font-weight: 670;
@@ -235,14 +233,7 @@ button.dsa-cell:not(:disabled):hover {
   flex-wrap: wrap;
   margin: 1em auto;
 }
-.dsa-selection button {
-  font-size: 0.86em;
-  font-weight: 650;
-}
-.dsa-selection svg {
-  width: 1em;
-}
-.dsa-selection button:disabled,
+
 .dsa-controls button:disabled {
   opacity: 0.4;
 }
@@ -378,9 +369,7 @@ button.dsa-cell:not(:disabled):hover {
   .links-board svg {
     left: 100%;
   }
-  .dsa-selection {
-    gap: 0.6em;
-  }
+
   .dsa-results pre,
   .dsa-settings + textarea {
     font-size: 14px;

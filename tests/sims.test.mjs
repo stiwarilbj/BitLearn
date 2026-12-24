@@ -23,14 +23,14 @@ import {
   use,
   walks,
 } from '../src/sims/machine.ts'
-import { pagesOf, screens } from '../src/read/screens.ts'
+import { pagesOf } from '../src/read/screens.ts'
 import { taught } from './lessons.mjs'
 import { moves } from './moves.mjs'
 
 const placed = Object.entries(taught).flatMap(([id, t]) =>
-  (t.tries ? pagesOf(t).map((page) => ({ page })) : screens(t))
-    .filter((s) => s.page?.act?.touch === 'sim')
-    .map((s) => ({ at: id + ' ' + s.page.title, ...s.page.act })),
+  pagesOf(t)
+    .filter((p) => p.act?.touch === 'sim')
+    .map((p) => ({ at: id + ' ' + p.title, ...p.act })),
 )
 
 test('every simulator page has a goal that can be measured and a recorded solution', () => {

@@ -227,14 +227,14 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <h2>{databases.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/db-0')}>
-        <DbIcon unit={0} /> Database interviews and SQL <ChevronRight />
+        <DbIcon unit={0} /> SQL lab and interview guide <ChevronRight />
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
       </button>
       <h2>{agents.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/agent-0')}>
-        <AgentIcon unit={0} /> Agent interview room <ChevronRight />
+        <AgentIcon unit={0} /> Agent interview guide <ChevronRight />
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + agents.path)}>
         <Network /> Agent concept map <ArrowRight />
@@ -342,7 +342,7 @@ export function Labs({ slug }: { slug?: string }) {
         <ArrowRight />
       </button>
       <button className="maplink" onClick={() => (location.hash = 'studio')}>
-        Lesson Studio
+        Make your own page
         <ArrowRight />
       </button>
     </section>

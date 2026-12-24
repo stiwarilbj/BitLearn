@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { fmt, heat, nums, plane, ribbon, rotate, swap, tune } from '../model.ts'
-import { place, sketch, sort, spot } from '../../play/model.ts'
 import {
   arcs,
   chips,
@@ -9,6 +8,7 @@ import {
   dial,
   formula,
   labels,
+  lesson,
   lines,
   machine,
   page,
@@ -17,7 +17,6 @@ import {
   steps,
   story,
   talk,
-  teach,
   tiles,
   versus,
   waffle,
@@ -27,7 +26,7 @@ const letters = 'A|B|C|D|E'
 const turn = (deg: number, r = 1) => rotate(r, 0, (deg * Math.PI) / 180)
 
 export const position = [
-  teach(
+  lesson(
     [
       page(
         'Order is half the meaning',
@@ -88,19 +87,8 @@ The three methods in this unit each do well on some of these and less well on ot
         ),
       ),
     ],
-    [
-      'A sum throws order away, so sentences with the same words become identical.',
-      'Two sentences can share an average and still mean opposite things.',
-    ],
-    sort(
-      'A model only adds up its word vectors. Can it tell the two sentences in each pair apart?',
-      'Looks identical|Can tell apart',
-      'dogs chase cats / cats chase dogs>0|only I love you / I love only you>0|dogs chase cats / dogs chase birds>1|not bad / bad>1',
-      'Check whether both sentences use exactly the same words.',
-      'If the words match, the sums match, however different the meaning. A sum only changes when a word is added, removed or swapped for a different one.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Give each seat a number tag',
@@ -162,12 +150,8 @@ Look at a trained one, though, and neighbors resemble each other. Texts can star
       ),
     ],
     [],
-    [
-      'Adding a position vector changes where a token starts, but not how many numbers describe it.',
-      'Each position shifts the same token to a different place.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'One hand is not enough',
@@ -223,20 +207,8 @@ The next lesson says no, or at least not always. It keeps the clock hands and ch
         versus('Table: Learned; Has a last row', 'Clock hands: Computed; Never runs out'),
       ),
     ],
-    [
-      'A single fast hand gives the same reading again and again, so it cannot tell far-apart positions apart.',
-      'Two positions that match on one hand usually differ on another.',
-    ],
-    spot(
-      'A hand makes a full turn every four positions. Which of these positions look the same as position 1 on that hand?',
-      '2|3|4|5|6|7|8|9',
-      '37',
-      4,
-      'Start at 1 and keep adding a full turn.',
-      'Positions 5 and 9 are one and two full turns after position 1, so this hand can’t separate them. A slower hand could.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Turn it instead of moving it',
@@ -294,21 +266,8 @@ It's a neat division of labor. Position helps to choose what to read, and it lea
         machine('Query|Key', 'Turn by position', 'Score'),
       ),
     ],
-    [
-      'Rotation changes how well two vectors line up while leaving their lengths alone.',
-      'A half turn flips the match from its best to its worst without stretching anything.',
-    ],
-    sketch(
-      'Two arrows start out facing the same way. One makes a full turn. Sketch their match score along the way.',
-      '0°|90°|180°|270°|360°',
-      '95059',
-      ['Angle turned', 'Match score'],
-      'Best when they face the same way, worst when they face opposite ways.',
-      'The score falls from 1 to 0 to −1, then climbs back. That smooth wave is a cosine.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'What matters is the gap',
@@ -375,19 +334,8 @@ The price is that neighbors are now closer together on the dial, so fine detail 
         ),
       ),
     ],
-    [
-      'Under rotation, the match between two words depends on the distance between them, not on where they are.',
-      'Moving both words by the same amount turns both arrows equally, so their score survives.',
-    ],
-    place(
-      'With RoPE, a word at position 5 scores 0.5 against the same word at position 2. Now the first word moves to position 105. Where must the other be to score 0.5 the same way?',
-      [95, 105, 102],
-      '',
-      'Keep the gap the same.',
-      'The gap was 3, so 105 − 3 = 102. A hundred extra positions turned both arrows by the same amount.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Cover the answers',
@@ -467,20 +415,8 @@ Models of that kind drop the mask and look both ways. They are good at judging a
       ),
     ],
     [],
-    [
-      'Row by row, a causal mask allows the past and the present and blocks everything later.',
-      'Leaving even one future column open would hand the model its answer.',
-    ],
-    spot(
-      'Rows look, columns are looked at. Tap every cell a causal mask must block.',
-      'A → A|A → B|A → C|B → A|B → B|B → C|C → A|C → B|C → C',
-      '125',
-      3,
-      'Which pairs have an arrow pointing to a later letter?',
-      'A may not see B or C, and B may not see C. Everything else is the past or the position itself.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Reading through a slot',
@@ -532,12 +468,8 @@ The next lesson follows this idea, because it decides how many layers a clue nee
         arcs('A|B|C|D|E', 4, [2, 3]),
       ),
     ],
-    [
-      'A window counts the current position too, so a width of three reaches back two places.',
-      'A window has to be wide enough to include a word before that word can be read directly.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Pass it down the line',
@@ -582,16 +514,5 @@ One question is left. Out of everything a word is *allowed* to see, how does it 
         steps('Give each word a place|Hide the future|Perhaps limit how far back|Decide what matters'),
       ),
     ],
-    [
-      'Stacked layers extend the reach by a fixed amount each time.',
-      'A clue needs enough layers to cover the distance, one hop at a time.',
-    ],
-    place(
-      'Every layer has a window of 5, counting the word itself. How far back can information travel through 3 layers?',
-      [0, 20, 12],
-      ' places',
-      'One layer reaches back by the width minus one.',
-      'Each layer moves information back by 4 places, and three of them cover 12. Using 5 per layer would count the word itself as a step.',
-    ),
   ),
 ]

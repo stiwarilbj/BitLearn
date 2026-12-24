@@ -26,16 +26,6 @@ import {
   walk,
 } from '../../read/model.ts'
 
-const grow =
-  (who: string, s: string, more = 1) =>
-  (i: number) =>
-    lanes(
-      who,
-      s
-        .split('|')
-        .slice(0, i + more)
-        .join('|'),
-    )
 export const replication = [
   lesson(
     [
@@ -94,15 +84,6 @@ A follower that applies fewer changes than arrive never catches up. It only fall
         ),
       ),
     ],
-    [
-      '',
-      'One of the followers has caught up and one is paused. A machine serves what it has applied, not what others have.',
-    ],
-    [
-      'After a leader confirms a write, its followers can still hold the old value for a while.',
-      'Followers catch up one by one, so some can be current while others are still behind.',
-    ],
-    'It accepted the write itself.|Close by, but the copy hasn’t arrived yet.|The update is still crossing the ocean.',
   ),
   lesson(
     [
@@ -146,15 +127,6 @@ That’s the whole point of writing things down first. You’ll meet this idea a
       ),
     ],
     [],
-    [
-      '',
-      'Follow the change from the leader to the reader. It has to travel and be stored before it can take effect, and only then can someone see it.',
-    ],
-    [
-      'Readers see what a replica has applied, not everything it has received.',
-      'An update passes through several stages, and it becomes visible only near the end.',
-    ],
-    'It hasn’t reached this machine.|Stored safely, but not yet in use.|Now it’s part of what readers see.',
   ),
   lesson(
     [
@@ -214,15 +186,6 @@ It works well as long as people remember *which* reads are the sensitive ones.`,
         ),
       ),
     ],
-    [
-      '',
-      'Always take the copy that answers fastest, and don’t look at how new it is. The fastest one may change between the two reads.',
-    ],
-    [
-      'The speed of an answer says nothing about how current it is.',
-      'If you choose by speed alone, the value you see depends on the network.',
-    ],
-    'The newest, and also the slowest.|One version behind.|Fastest of all, and two versions behind.|Quick enough, and five versions behind.',
   ),
   lesson(
     [
@@ -277,14 +240,6 @@ print("phone shows:", open_on("phone"))`,
       ),
     ],
     [],
-    [
-      'Someone saved a change, and their next page showed the old text. Name the promise that this person, in particular, was relying on.',
-      'First drop every replica that’s older than your save. Then take the fastest of those that remain.',
-    ],
-    [
-      'Read your writes is a promise to one person about their own changes, not to everyone.',
-      'The right replica is the fastest among those that are new enough, not the fastest overall.',
-    ],
   ),
   lesson(
     [
@@ -352,15 +307,6 @@ print("ask for version", "at least", floors[log])`,
         ),
       ),
     ],
-    [
-      '',
-      'A replica needs two things: a version that’s high enough and a connection that works. One without the other doesn’t help.',
-    ],
-    [
-      'Any replica at or above your minimum is fine, because later versions contain the earlier ones.',
-      'Being fresh enough and being reachable are two separate conditions, and you need both.',
-    ],
-    'One version short.|Exactly at the minimum, and that’s enough.|Newer than needed, so it includes everything.|Far too old.|One newer, so it’s fine.|Still two behind.',
   ),
   lesson(
     [
@@ -411,15 +357,6 @@ It’s a small trick with a big effect. Most of the “haunted” behavior in ap
         formula('new floor|=|max(old floor, version you just wrote or read)'),
       ),
     ],
-    [
-      '',
-      'Take the fastest one that isn’t older than what you’ve already seen. Every answer may raise the bar for the next one.',
-    ],
-    [
-      'Once you’ve seen a version, being shown an older one breaks the promise of monotonic reads.',
-      'With monotonic reads, each answer raises the minimum for the next one.',
-    ],
-    'Nothing to compare with yet.|The same again, which is allowed.|A step forward.|Another step forward.|Back from 9 to 7.|Higher than 9, so it’s fine again.',
   ),
   lesson(
     [
@@ -475,14 +412,6 @@ This is one of the nastiest situations in the field. The cure is a number that g
           'New leader: Really is in charge; Has everything since',
         ),
       ),
-    ],
-    [
-      'The leader is unreachable, and the others are a little behind. What would keep the promise that this session was given, even if it’s inconvenient?',
-      'At first, nobody qualifies. Waiting is a move too, because a follower can still finish applying what it has already received.',
-    ],
-    [
-      'If no reachable copy is new enough, the honest answer is to wait or to say no.',
-      'Waiting helps when a follower has already received the missing change.',
     ],
   ),
   lesson(
@@ -543,13 +472,5 @@ For most apps, that’s enough. For some it isn’t. If two people can act on th
       ),
     ],
     [],
-    [
-      'The session has written something, and it has read something. Whatever number it carries has to protect both of these.',
-      'Before each read, ask which copies are at your floor or above. After each answer and after your own save, move the floor up.',
-    ],
-    [
-      'One number, the highest version written or read, is enough for both promises.',
-      'Your own save raises the floor at once, and that can leave nobody able to answer for a while.',
-    ],
   ),
 ]

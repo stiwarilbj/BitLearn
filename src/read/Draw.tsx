@@ -5,7 +5,6 @@ import type { Send, Twig } from './model'
 const Arrowhead = ({ x, y, turn, fill }: { x: number; y: number; turn: number; fill: string }) => (
   <path d="M-13 -8L2 0L-13 8Z" fill={fill} transform={`translate(${x} ${y}) rotate(${turn})`} />
 )
-const angle = (x: number, y: number, u: number, v: number) => (Math.atan2(v - y, u - x) * 180) / Math.PI
 const order = (i: number) => ({ '--i': i }) as CSSProperties
 
 // Curves over time or size, scaled to the largest value.

@@ -8,7 +8,6 @@ import {
   compare,
   dial,
   formula,
-  guess,
   lengths,
   lesson,
   lines,
@@ -72,14 +71,6 @@ That second idea became one of the most useful tricks in the field. It’s what 
       ),
     ],
     [],
-    [
-      'Only one column counts here. Leave the cities out of it, and compare how far apart the purchase counts are.',
-      'Two customers are neighbors if their counts differ by two at most. Check the gap in each pair.',
-    ],
-    [
-      'Similar always means similar in the columns you chose, and nothing beyond that.',
-      'A distance and a limit together decide who counts as a neighbor.',
-    ],
   ),
   lesson(
     [
@@ -130,15 +121,6 @@ Tap the map to add points where no star is near, and see who gets them. A group 
       ),
     ],
     [],
-    [
-      'K-means repeats two steps. In the first, every point joins its nearest center. Measure both distances for each point, and take the shorter one.',
-      'With two centers, the border is easy to find. Put it where both are equally far away.',
-    ],
-    [
-      'Each point joins the center it’s closest to, even if that separates two neighbors.',
-      'Between two centers, the border runs exactly through the middle.',
-    ],
-    '1 away from A, 8 away from B.|3 from A, 4 from B.|4 from A, 3 from B.|5 from A, 2 from B.',
   ),
   lesson(
     [
@@ -200,14 +182,6 @@ So it’s fair to say that it stores a big dataset as a few averages. People rea
           'A picture with 8 million pixels, at 24 bits for each and at 4 bits. The little color list needs almost no space.',
         ),
       ),
-    ],
-    [
-      '',
-      'New members, new middle. Slide the center to where the total of the squared distances is smallest.',
-    ],
-    [
-      'A center moves to the average of its members, even if no member is there.',
-      'The average is the spot with the smallest total of squared distances.',
     ],
   ),
   lesson(
@@ -271,14 +245,6 @@ And don’t look at the *numbers* of the groups. What’s called cluster 1 today
       ),
     ],
     [],
-    [
-      'Both runs did the same job with different luck at the start. The cost measures how far points are from their centers.',
-      'Before you tell anyone about your clusters, find out whether they’d show up again. Pick the steps that would tell you.',
-    ],
-    [
-      'A different start can lead to a different result, and a lower cost means a tighter fit.',
-      'Groups are worth trusting if they come back when you repeat the run.',
-    ],
   ),
   lesson(
     [
@@ -348,11 +314,6 @@ If you’re after fraud or broken sensors, those loners are what you want. A met
         ),
       ),
     ],
-    ['', 'Fewer groups fit the data less tightly, and there are good reasons to want them anyway.'],
-    [
-      'The cost always falls with more clusters, so look for where it stops falling fast.',
-      'The right number of groups is the one people can use and that stays stable.',
-    ],
   ),
   lesson(
     [
@@ -408,15 +369,6 @@ The same goes for data. Keep the directions in which the points differ a lot, an
       ),
     ],
     [],
-    [
-      '',
-      'This time only y survives. Look for the pairs whose second numbers match, because those can’t be told apart anymore.',
-    ],
-    [
-      'When you drop a direction, points that differed only there become the same.',
-      'Which pairs collapse depends on which direction you keep.',
-    ],
-    'They differed only in the part you threw away.|Their whole difference is in x, and x stays.|Part of the distance was in y, and that part is gone.',
   ),
   lesson(
     [
@@ -490,14 +442,6 @@ And a component is a mixture. *0.4 × age + 0.3 × income − 0.2 × visits* has
         formula('0.4 × age|+|0.3 × income|−|0.2 × visits|=|1st component'),
       ),
     ],
-    [
-      'Picture the points on the page. In which direction would you lay a ruler so that they spread out along it the most?',
-      'An axis has no front and no back. Look for vectors that lie on the same line through the origin.',
-    ],
-    [
-      'The first principal component points where the data spreads out the most.',
-      'Flipping the sign of a component doesn’t change the axis it describes.',
-    ],
   ),
   lesson(
     [
@@ -549,10 +493,5 @@ Nobody had to label a single failure for this. It just isn’t like anything you
       ),
     ],
     [],
-    ['', 'Now pay the plain distance and not its square. You’ve met the point that wins in that case.'],
-    [
-      'An extreme value drags the mean a long way, and the median hardly moves.',
-      'With plain distances, the best center is the middle value.',
-    ],
   ),
 ]

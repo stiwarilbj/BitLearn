@@ -77,15 +77,6 @@ print("p99 of all calls:", both[int(len(both) * 0.99) - 1])`,
       ),
     ],
     [],
-    [
-      '',
-      'Sort the 100 calls by time in your head: 95 fast ones, then four slower ones, then the slowest. At which place does the first 200 ms call stand?',
-    ],
-    [
-      'Median, maximum and average answer three different questions about the same calls.',
-      'A percentile shows the call at a certain place in the line, so where the slow ones begin matters.',
-    ],
-    'The one in the middle is a fast one.|The slowest single call.|The few slow ones pull it up.',
   ),
   lesson(
     [
@@ -131,15 +122,6 @@ Do it only for the slowest few percent, and it costs you hardly any extra load.`
       ),
     ],
     [],
-    [
-      '',
-      'One minus the chance that all branches are fast. Try a few numbers and find the first one above 5%.',
-    ],
-    [
-      'A page that needs several answers is as slow as the slowest of them.',
-      'Every additional branch raises the chance that at least one of them is slow.',
-    ],
-    'No outlier, so 40 ms in total.|60 ms, because of the last one.|90 ms, in spite of two very fast ones.|Two excellent services wait for the third.',
   ),
   lesson(
     [
@@ -199,14 +181,6 @@ That’s why well-run systems look a little bored.`,
         ),
       ),
     ],
-    [
-      'A queue shrinks only as fast as your spare capacity allows. Subtract what keeps coming in before you divide.',
-      'In 5 seconds, the 150 waiting jobs have to go, and in the same time new ones keep coming. Work out how many per second that is.',
-    ],
-    [
-      'A backlog shrinks only by the capacity that’s left after serving new arrivals.',
-      'To catch up in time, you need enough capacity for the new work and for the old.',
-    ],
   ),
   lesson(
     [
@@ -247,14 +221,6 @@ Whatever you choose, tell the others that you’re doing it. Many systems pass a
       ),
     ],
     [],
-    [
-      'If several layers each retry three times, the retries multiply. Start with one layer and work out the next one from it.',
-      'The two upper layers together cause four calls. How many attempts may the last layer make so that you stay at 12?',
-    ],
-    [
-      'Retries in several layers multiply, so a short outage can turn into a flood.',
-      'The total is the product of the attempts in every layer.',
-    ],
   ),
   lesson(
     [
@@ -303,14 +269,6 @@ So don’t open the doors all at once. Let a tenth of the traffic in, wait until
       ),
     ],
     [],
-    [
-      'They all arrive in one slot, and it has room for 15. What’s left over has to wait or fail.',
-      'Divide the clients by the capacity of one slot. If you spread them evenly, that’s how many slots you need.',
-    ],
-    [
-      'Whatever exceeds the capacity of a moment is refused, even if there’s plenty of room later.',
-      'Spreading the same work over enough slots keeps every slot within its limit.',
-    ],
   ),
   lesson(
     [
@@ -382,14 +340,6 @@ print(page)`,
         ),
       ),
     ],
-    [
-      '',
-      'Payments and other core work come first. How many of the optional ones still fit, and how many have to go?',
-    ],
-    [
-      'In a crisis, drop the extras so that the important work still fits.',
-      'You shed only as much as the lost capacity requires, and only from the optional part.',
-    ],
   ),
   lesson(
     [
@@ -452,14 +402,6 @@ print("page waits", round(wait), "ms")`,
         ),
       ),
     ],
-    [
-      'One request, two pieces of work inside it. Compare their times. Whatever isn’t covered by a piece is still unexplained.',
-      'All the parts of one request carry the same ID, no matter which service they ran in.',
-    ],
-    [
-      'A trace shows where the time went, and that’s where you start looking.',
-      'A shared trace ID ties together the work of many services on one request.',
-    ],
   ),
   lesson(
     [
@@ -512,13 +454,5 @@ print("steps that still work:", steps - outdated, "of", steps)`,
       ),
     ],
     [],
-    [
-      'Everything here feeds on itself: slow answers, more tries, longer lines. Which step takes work away from the system right now?',
-      'The line has to shrink before anyone new is let in. Start by stopping the flood, and open the doors last.',
-    ],
-    [
-      'In a spiral of retries, less incoming work helps and more patience doesn’t.',
-      'Recover in stages: stop the flood, drain the queue, test with a little traffic, then open up.',
-    ],
   ),
 ]

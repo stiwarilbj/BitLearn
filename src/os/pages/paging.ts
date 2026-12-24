@@ -84,15 +84,6 @@ A computer without swap space isn’t faster. It just has fewer options when thi
         ),
       ),
     ],
-    [
-      '',
-      'Ask for each case: is the content already somewhere in memory, or does it have to come from outside?',
-    ],
-    [
-      'What counts isn’t whether there’s a fault, but whether the disk has to help.',
-      'Only content that exists nowhere in memory has to be read from storage.',
-    ],
-    'It’s just an empty frame full of zeros.|It’s already in memory. Only the entry is missing.|It was moved to the disk, so it has to come back.|Nobody has loaded it so far.',
   ),
   lesson(
     [
@@ -141,14 +132,6 @@ Horizontal bands are places that are used again and again. Slanted lines are lis
       ),
     ],
     [],
-    [
-      'If you’ve just read one item of a list, which one will you probably need next?',
-      'Four items fit on one page. How far does each step have to be so that you land on a new page every time?',
-    ],
-    [
-      'Neighbors are on the same page, so whoever goes in order needs few pages.',
-      'Large steps touch a new page each time and use hardly anything of it.',
-    ],
   ),
   lesson(
     [
@@ -202,14 +185,6 @@ print(out, "leaves, because it's needed last")`,
       ),
     ],
     [],
-    [
-      '',
-      'The first three misses fill the empty frames. After that, look for the next page that isn’t in memory yet.',
-    ],
-    [
-      'FIFO only looks at when something arrived, not at how popular it is.',
-      'Nothing has to leave until all frames are taken and something new arrives.',
-    ],
   ),
   lesson(
     [
@@ -262,15 +237,6 @@ When D arrives, LRU throws out A. Which one is next? A. Then it throws out B, an
       ),
     ],
     [],
-    [
-      '',
-      'Go through the sequence and note the *last* time that each page appears. The earliest of them is the first in line.',
-    ],
-    [
-      'Every use makes a page young again, whatever time it arrived.',
-      'Only the last visit counts, not the first and not the number of visits.',
-    ],
-    'Not touched since the second access.|Used at the start and then once more, in fourth place.|Used shortly before the end.|Used just now.',
   ),
   lesson(
     [
@@ -330,14 +296,6 @@ Linux, Windows and macOS all use relatives of this idea. When you hear *second c
       ),
     ],
     [],
-    [
-      'The bit is set, so the page has been used since the last visit. Should it leave right away?',
-      'The first two bits are set, and the third isn’t. Follow the hand and count its stops.',
-    ],
-    [
-      'A page that was used gets one more round before it has to leave.',
-      'The hand clears bits until it finds one that’s already clear. That one is the victim.',
-    ],
   ),
   lesson(
     [
@@ -385,14 +343,6 @@ Writing more often means more safety and more work. The usual compromise is a fe
       ),
     ],
     [],
-    [
-      'If there’s a perfect copy on the disk already, what would you lose by throwing the page away?',
-      'The six reads are fixed. How many units are left for writing, and how many pages is that?',
-    ],
-    [
-      'A clean page can go at once. A changed one has to be saved first.',
-      'Every dirty victim costs two trips instead of one: write the old, read the new.',
-    ],
   ),
   lesson(
     [
@@ -454,14 +404,6 @@ else:
 And the set changes. While a program is starting up, it needs other pages than later on. Between two phases, there’s a short burst of faults, and that’s perfectly normal.`,
         lines('Faults:9 3 1 1 0 8 4 1 0 0 7 2 0', 'Time', 'Per second'),
       ),
-    ],
-    [
-      '',
-      'Each job needs four frames to run properly. How many complete groups of four fit into fourteen?',
-    ],
-    [
-      'Beyond a certain point, more programs mean less work gets done.',
-      'A job with half its pages makes no progress, so only complete sets count.',
     ],
   ),
   lesson(
@@ -530,14 +472,5 @@ First understand the rule by which it’s working. Then you’ll know whether mo
         steps('Understand the rule|Predict|Measure|Then buy'),
       ),
     ],
-    [
-      '',
-      'Three frames cause nine faults. You’re looking for the setting that causes ten, so exactly one more than that.',
-    ],
-    [
-      'With FIFO, additional memory can change the order in such a way that things get worse.',
-      'The surprise doesn’t come from the memory. It comes from the rule.',
-    ],
-    'The base case.|One more frame, and one more fault.|Everything fits, so there are only the first visits.',
   ),
 ]

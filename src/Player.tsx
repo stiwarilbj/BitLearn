@@ -23,7 +23,6 @@ import {
 import { rounds } from './design/cases'
 import { Example } from './Example'
 import { OSLink } from './os/Art'
-import { Quiz } from './Quiz'
 import { Trace } from './Systems'
 import { RelatedLab } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
@@ -48,11 +47,9 @@ type Props = {
 }
 export function Player(props: Props) {
   const { taught, terms } = use(shelf(courseOf(props.lesson.id).path))
-  const lessonPages = taught[props.lesson.id]
-  if (!lessonPages?.tries) return <Quiz {...props} />
   return (
     <Terms value={terms}>
-      <Walk {...props} all={pagesOf(lessonPages)} />
+      <Walk {...props} all={pagesOf(taught[props.lesson.id])} />
     </Terms>
   )
 }

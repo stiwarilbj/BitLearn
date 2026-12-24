@@ -18,8 +18,6 @@ export const logic = [
   p(
     'Light Up a Number',
     'Each switch stores one bit, either 0 or 1. Flip the switches marked 8 and 2 on. What number lights up?',
-    '10|82|6',
-    'Add the weights under the blue switches.',
     'Binary assigns a power of two to each position. Each active switch contributes its weight exactly once.',
     tune('Number', 15, 13, (x) =>
       bits(x, 'Tap a bit or move the slider. The active weights add up to ' + x + '.', 4, true),
@@ -30,8 +28,6 @@ export const logic = [
   p(
     'How Many Patterns?',
     'You add one wire to a bus carrying three independent bits. What happens to its number of patterns?',
-    'It doubles|It increases by one|It triples',
-    'Pair each old pattern with both values of the new wire.',
     'Every extra bit splits each choice into two. Four wires have 16 possible patterns, including zero.',
     tune('Wires', 8, 5, (x) =>
       bars(
@@ -46,8 +42,6 @@ export const logic = [
   p(
     'From Bits to Hex',
     'A hexadecimal digit runs from 0 through F. How many binary positions does one hex digit replace?',
-    '4|6|8',
-    'F has decimal value 15.',
     'Four bits encode all 16 possibilities. A byte of eight bits therefore fits in two hex digits.',
     tune(
       'Byte',
@@ -67,8 +61,6 @@ export const logic = [
   p(
     'Reading the Same Byte',
     'A register contains 01000001. What determines whether it means the integer 65 or the letter A?',
-    'How the reader interprets it|The register’s location alone|The number of active wires alone',
-    'Imagine sending the same byte to two different displays.',
     'A physical byte has no inherent type. A character decoder and an integer display can give the same pattern different meanings.',
     swap('Unsigned|ASCII|Two hex digits', 1, (x) =>
       bits(65, ['65', 'A', '41'][x] + ' · Same eight bits, different reader.', 8),
@@ -79,8 +71,6 @@ export const logic = [
   p(
     'Byte Order',
     'A 16-bit value is 0x1234. A little-endian machine puts which byte at the lower address?',
-    '0x34|0x12|0x43',
-    'Little-endian puts the least significant byte first.',
     'Byte order tells the processor how significance maps onto consecutive addresses. Each byte keeps its internal bit order.',
     swap('Little-endian|Big-endian', 1, (x) =>
       tracks(
@@ -95,8 +85,6 @@ export const logic = [
   p(
     'A Negative Weight',
     'In four-bit two’s complement the top bit has weight −8. What signed value does 1101 encode?',
-    '−3|−5|13',
-    'Add −8, 4 and 1.',
     'The top bit subtracts 8 when set. The same pattern read unsigned adds 8 instead, a difference of 16.',
     tune('Raw code', 15, 10, (x) =>
       word(
@@ -111,8 +99,6 @@ export const logic = [
   p(
     'Making a Word Wider',
     'How can a processor widen the signed pattern 1011 from four to eight bits without changing its value?',
-    'Copy the sign into every new bit|Always fill with zeros|Append four zeros on the right',
-    'The original value is −5.',
     'Sign extension preserves a two’s complement value. Zero extension would reinterpret this input as positive eleven.',
     swap('Zero extend|Shift left|Sign extend', 2, (x) =>
       bits([14, 224, 254][x], 'Start at 1110 · signed result ' + signed([14, 224, 254][x], 8), 8),
@@ -121,10 +107,8 @@ export const logic = [
     '11111110 means −2. The extra ones supply exactly the correction required by the heavier sign bit.',
   ),
   p(
-    'Challenge · Pack a Pixel',
+    'Put it together · Pack a Pixel',
     'A tiny display packs red, green and blue into 3, 3 and 2 bits. Which channel has the fewest distinct levels?',
-    'Blue|Red|Green',
-    'Two bits encode four levels.',
     'Packing assigns fields to different parts of one word. Red and green each have eight possible levels while blue has four.',
     tune('Pixel', 255, 177, (x) =>
       word(
@@ -146,8 +130,6 @@ export const logic = [
   p(
     'Voltages Become Bits',
     'A receiver accepts up to 0.3 V as low and at least 0.7 V as high. What can it guarantee about 0.5 V?',
-    'Neither logic value is guaranteed|It must read low|It stores a half bit',
-    'Compare the input to both limits.',
     'Real wires carry continuous voltages. A digital specification reserves a gap where different receivers might disagree.',
     tune('Tenths of a volt', 10, 7, (x) =>
       bars(
@@ -164,8 +146,6 @@ export const logic = [
   p(
     'The CMOS Inverter',
     'A high input closes the nMOS path to ground and opens the pMOS path to supply. Where does the output settle?',
-    'Low|High|At the old value forever',
-    'Trace the conducting path.',
     'A complementary pair pulls toward opposite rails. Charging or discharging the output capacitance takes time even in an inverter.',
     swap('Input 1|Input 0', 1, (x) =>
       signal(
@@ -181,8 +161,6 @@ export const logic = [
   p(
     'Two Switches in Series',
     'A lamp needs a closed path through A and then B. When does it light?',
-    'Only with both switches on|When either switch alone is on|Only when the inputs differ',
-    'An open switch anywhere breaks a series path.',
     'An AND gate implements this rule. In CMOS, series nMOS devices pulling an output low give an inverted AND called NAND.',
     swap('00|01|10|11', 3, (x) => gate('AND', x, 'Green carries 1. The lamp shows the output.')),
     'Energize the AND output.',
@@ -191,8 +169,6 @@ export const logic = [
   p(
     'Parallel Paths',
     'Two independent buttons can ring a bell. Pressing both still rings it. Which gate fits?',
-    'OR|AND|XOR',
-    'One complete branch is enough.',
     'Inclusive OR accepts either input or both. Parallel switches give charge more than one way through.',
     swap('00|01|10|11', 2, (x) => gate('OR', x, 'Left digit controls A. Right digit controls B.')),
     'Ring the bell while keeping B off.',
@@ -201,8 +177,6 @@ export const logic = [
   p(
     'A Difference Detector',
     'Two sensors report the same value. What does their exclusive OR produce?',
-    '0 for both equal cases|1 for both equal cases|The value of the first sensor',
-    'Exclusive OR tests disagreement.',
     'XOR is 1 for 01 and 10. Across a word it marks every position where two inputs differ.',
     swap('11|10|00|01', 3, (x) => gate('XOR', [3, 2, 0, 1][x], 'Watch the lamp as the sensors change.')),
     'Make the lamp glow with the first sensor low.',
@@ -211,8 +185,6 @@ export const logic = [
   p(
     'A Gate That Builds Gates',
     'Connect both inputs of a NAND gate to one switch. What circuit have you made?',
-    'An inverter|A constant one|A memory cell',
-    'NAND flips the result of AND.',
     'AND of identical inputs copies the input. NAND then flips it. Cascading two NAND stages can recover AND, making NAND a useful universal building block.',
     swap('00|01|10|11', 3, (x) => gate('NAND', x, 'Output is the inverse of A AND B.')),
     'Force the NAND output low.',
@@ -221,8 +193,6 @@ export const logic = [
   p(
     'Choose a Wire',
     'A multiplexer routes one of eight data inputs onto a shared output. How many binary select bits does it need?',
-    '3|8|2',
-    'Count the codes that name inputs.',
     'Three bits choose among eight inputs. Each data input can itself be a whole bundle of wires.',
     tune('Select', 7, 5, (x) =>
       line(
@@ -236,10 +206,8 @@ export const logic = [
     'Code 101 selects port five. A decoder could turn that code into one active enable among eight.',
   ),
   p(
-    'Challenge · Build a Half Adder',
+    'Put it together · Build a Half Adder',
     'Two single-bit inputs are both 1. Their sum is binary 10. Which gate produces the low bit for every input pair?',
-    'XOR|OR|AND',
-    'The low bit is high only for a sum of one.',
     'XOR gives the low sum and AND gives the carry. Together they form a half adder with no incoming carry.',
     pick(
       '00|01|10|11',

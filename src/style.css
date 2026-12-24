@@ -553,14 +553,7 @@ progress::-moz-progress-bar {
   width: calc(715 * var(--s));
   max-width: 100%;
 }
-.choices {
-  display: flex;
-  justify-content: center;
-  gap: 0.9em;
-  width: 90%;
-  margin: 1em auto 0;
-}
-.choices button,
+
 .actions button,
 .tabs button,
 .tree div button {
@@ -573,41 +566,11 @@ progress::-moz-progress-bar {
   line-height: 1.19;
   min-height: 2.8em;
 }
-.choices button:hover:not(:disabled),
+
 .tree div button:hover {
   background: var(--shade);
 }
-.choices button.picked {
-  background: #e1efff;
-  border-color: #1982e4;
-  color: #004d88;
-}
-.choices button.pass {
-  background: var(--good);
-  color: var(--accent);
-  border-color: var(--green);
-}
-.choices.multi {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.55em;
-  margin-top: 0.6em;
-}
-.choices.multi button {
-  font-size: 0.82em;
-  min-height: 3.35em;
-  justify-content: flex-start;
-  text-align: left;
-}
-.tick {
-  flex-shrink: 0;
-  border: 2px solid;
-  width: 1.16em;
-  height: 1.16em;
-  border-radius: 0.3em;
-  display: grid;
-  place-content: center;
-}
+
 /* Anything that gets the focus stops above the fixed bar. */
 html:has(.checkbar) {
   scroll-padding-bottom: calc(clamp(75px, 10.7vh, 112px) + 14px);
@@ -639,20 +602,7 @@ html:has(.checkbar) {
   height: auto;
   stroke-width: 1.65;
 }
-.feedback {
-  margin: 0.9em auto 1em;
-  padding: 0.85em 1.15em;
-  border-radius: 16px;
-  background: var(--shade);
-  font-size: 0.79em;
-  line-height: 1.35;
-}
-.feedback strong {
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
-  margin-bottom: 0.23em;
-}
+
 .good {
   background: var(--good);
 }
@@ -951,6 +901,17 @@ textarea {
 .studio form {
   margin: 1.5em 0;
 }
+.studio textarea {
+  width: 100%;
+}
+.studio .studio-code {
+  font:
+    14px/1.6 ui-monospace,
+    Menlo,
+    monospace;
+  white-space: pre;
+  overflow: auto;
+}
 .studio select {
   margin-top: 0.6em;
 }
@@ -1083,12 +1044,8 @@ dialog .actions {
     font-size: 1.6em;
     text-align: left;
   }
-  .experiment,
-  .choices {
+  .experiment {
     width: 100%;
-  }
-  .choices {
-    gap: 10px;
   }
 }
 @media (max-width: 550px) {
@@ -1147,15 +1104,7 @@ dialog .actions {
   .question {
     font-size: 19px;
   }
-  .choices,
-  .choices.multi {
-    display: flex;
-    flex-direction: column;
-    font-size: 18px;
-  }
-  .choices.multi button {
-    font-size: 17px;
-  }
+
   .checkbar > div {
     font-size: 16px;
   }
@@ -1191,9 +1140,6 @@ dialog .actions {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .feedback {
-    animation: reveal 0.18s ease-out;
-  }
   .row .art {
     transition: translate 0.18s ease;
   }
@@ -1224,9 +1170,7 @@ dialog .actions {
 .python pre {
   background: var(--good);
 }
-.feedback {
-  scroll-margin-bottom: calc(clamp(75px, 10.7vh, 112px) + 14px);
-}
+
 .example {
   flex-direction: column;
   align-items: center;

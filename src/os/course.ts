@@ -62,14 +62,12 @@ export const osLessons: OperatingLesson[] = [
   isolation,
 ]
   .flat()
-  .map(({ title, prompt, choices, hint, why, demo, goal, reason }, i) => ({
+  .map(({ title, prompt, why, demo, goal, reason }, i) => ({
     id: i + 401,
     title,
     unit: Math.floor(i / 8),
     minutes: [6, 7, 8, 7, 9, 8, 9, 11][i % 8],
     prompt,
-    choices,
-    hint,
     why,
     demo,
     os: true,

@@ -1,52 +1,81 @@
 import { useState } from 'react'
 import { Sandbox } from './Plot'
-const templates = ['boundary', 'line:3:2', 'capacity:4', 'margin:2:8', 'votes:1']
-type Draft = { title: string; question: string; lab: string; answers: string; why: string }
-const blank = { title: '', question: '', lab: templates[0], answers: '', why: '' }
+import './read/read.css'
+import { languages, type Lang } from './run/model'
+import { Runner } from './run/Runner'
+
+// What can go on a page: a program in one of the languages, or a model to move around
+const models = {
+  boundary: 'Boundary',
+  'line:3:2': 'Regression',
+  'capacity:4': 'Generalization',
+  'margin:2:8': 'Margin',
+  'votes:1': 'Neighbors',
+}
+const starters: Record<Lang, string> = {
+  python: 'price = 20\nprint("With tax:", price * 1.2)',
+  js: "const price = 20\nconsole.log('With tax:', price * 1.2)",
+  sql: 'SELECT 20 * 1.2 AS with_tax;',
+  html: '<h1>Hello</h1>\n<style>h1 { color: tomato }</style>',
+  c: '#include <stdio.h>\n\nint main() {\n  printf("%d\\n", 6 * 7);\n}',
+  shell: 'echo "Hello" > note.txt\ncat note.txt',
+}
+// `question` and `why` are the text above and below. Pages from an older version also have a list of
+// answers, which is no longer shown.
+type Draft = { title: string; question: string; lab: string; why: string; code?: string }
+const blank: Draft = { title: '', question: '', lab: 'python', why: '', code: starters.python }
 const key = 'bitlearn.studio.1'
+const isLang = (s: string): s is Lang => s in languages
+
 export function Studio() {
   const [list, update] = useState<Draft[]>(() => JSON.parse(localStorage.getItem(key) || '[]'))
   const [draft, change] = useState(blank),
-    [preview, view] = useState(false),
-    [pick, choose] = useState(-1),
+    [reading, read] = useState(false),
     [index, edit] = useState(-1)
-  const answers = draft.answers
-    .split('\n')
-    .map((x) => x.trim())
-    .filter(Boolean)
+  const { lab, code = '' } = draft
   function open(d: Draft, i: number, show: boolean) {
     change(d)
     edit(i)
-    view(show)
-    choose(-1)
+    read(show)
     window.scrollTo(0, 0)
   }
+  const field = (name: 'title' | 'question' | 'why', label: string, needed = true) => (
+    <label>
+      {label}
+      <textarea
+        aria-label={label}
+        rows={name === 'title' ? 1 : 3}
+        required={needed}
+        value={draft[name]}
+        onChange={(e) => change({ ...draft, [name]: e.target.value })}
+      />
+    </label>
+  )
   return (
     <section className="page studio">
-      <h1>{preview ? draft.title : 'Lesson Studio'}</h1>
-      {preview ? (
+      <h1>{reading ? draft.title : 'Make your own page'}</h1>
+      {reading ? (
         <>
           <p>{draft.question}</p>
-          <Sandbox key={draft.lab} code={draft.lab} />
-          <div className="choices">
-            {[...answers.slice(1), answers[0]].map((a, i) => (
-              <button key={i} onClick={() => choose(i)}>
-                {a}
-              </button>
-            ))}
-          </div>
-          {pick >= 0 && (
-            <p role="status">
-              {pick === answers.length - 1 ? 'Correct. ' + draft.why : 'Try another experiment.'}
-            </p>
+          {isLang(lab) ? (
+            <Runner
+              key={lab + code}
+              r={{ touch: 'run', lang: lab, code, before: '', task: '', fix: [], want: '' }}
+            />
+          ) : (
+            <Sandbox key={lab} code={lab} />
           )}
-          <button className="maplink" onClick={() => view(false)}>
-            Edit lesson
+          <p>{draft.why}</p>
+          <button className="maplink" onClick={() => read(false)}>
+            Edit page
           </button>
         </>
       ) : (
         <>
-          <p>Build a visual challenge and save it in this browser. Drafts stay on this device.</p>
+          <p>
+            Write a few sentences and add a program or a model to go with them. Your pages stay in this
+            browser.
+          </p>
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -58,51 +87,65 @@ export function Studio() {
               open(draft, id, true)
             }}
           >
+            {field('title', 'Title')}
+            {field('question', 'What is it about?')}
             <label>
-              Experiment
-              <select value={draft.lab} onChange={(e) => change({ ...draft, lab: e.target.value })}>
-                {templates.map((t, i) => (
-                  <option key={t} value={t}>
-                    {['Boundary', 'Regression', 'Generalization', 'Margin', 'Neighbors'][i]}
-                  </option>
-                ))}
+              Program or model
+              <select
+                aria-label="Program or model"
+                value={lab}
+                onChange={(e) => {
+                  const next = e.target.value
+                  // A starting program is replaced, but never one that somebody has written.
+                  const untouched = !code || (isLang(lab) && code === starters[lab])
+                  const own = isLang(next) && untouched ? starters[next] : code
+                  change({ ...draft, lab: next, code: own })
+                }}
+              >
+                <optgroup label="Programs">
+                  {Object.entries(languages).map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Models">
+                  {Object.entries(models).map(([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
             </label>
-            {(['title', 'question', 'answers', 'why'] as const).map((k, i) => (
-              <label key={k}>
-                {
-                  [
-                    'Title',
-                    'Question',
-                    'Answers, one per line with the correct answer first',
-                    'Explanation',
-                  ][i]
-                }
+            {isLang(lab) && (
+              <label>
+                Code
                 <textarea
-                  rows={k === 'title' ? 1 : 3}
+                  aria-label="Code"
+                  className="studio-code"
+                  rows={10}
                   required
-                  value={draft[k]}
-                  onChange={(e) => change({ ...draft, [k]: e.target.value })}
+                  spellCheck={false}
+                  autoCapitalize="off"
+                  value={code}
+                  onChange={(e) => change({ ...draft, code: e.target.value })}
                 />
               </label>
-            ))}
-            <button
-              className="pill"
-              disabled={answers.length < 2 || new Set(answers).size !== answers.length}
-            >
-              Save and play
-            </button>
+            )}
+            {field('why', 'What does it show? (optional)', false)}
+            <button className="pill">Save and open</button>
           </form>
         </>
       )}
-      <h2>My lessons</h2>
+      <h2>My pages</h2>
       {list.map((d, i) => (
         <button className="listitem" key={i} onClick={() => open(d, i, true)}>
           {d.title}
         </button>
       ))}
       <button className="maplink" onClick={() => open(blank, -1, false)}>
-        New lesson
+        New page
       </button>
     </section>
   )

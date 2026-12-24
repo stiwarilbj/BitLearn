@@ -84,15 +84,6 @@ print(shared, "or", list(reversed(shared)))`,
       ),
     ],
     [],
-    [
-      '',
-      'Which of these would change for *all* threads if one of them changed it? Leave out whatever describes a single thread’s position.',
-    ],
-    [
-      'Threads share everything in the process except what describes their own progress.',
-      'A register belongs to whoever is running. The memory behind it belongs to everyone.',
-    ],
-    'Everyone in the house can see them.|A file opened by one is open for all.|New objects are created there, for everybody.|Notes about one’s own function calls.|Each one is reading a different line.',
   ),
   lesson(
     [
@@ -164,14 +155,6 @@ print("really used:", round(threads * touched_kb / 1024**2, 2), "GB")`,
         ),
       ),
     ],
-    [
-      'Two people can be in the middle of different tasks. What would happen if they put their notes on the same pile?',
-      'A already has three frames. Count how many of the ten are left once the space for A is gone.',
-    ],
-    [
-      'Each thread is somewhere else in the code, so each needs its own trail back.',
-      'Every nested call takes up space, and the space for it is limited.',
-    ],
   ),
   lesson(
     [
@@ -230,14 +213,6 @@ Three conditions have to come together: the data is *shared*, somebody *writes*,
           'Everyone only reads=Safe. Nobody can be surprised by a change.|Everyone writes to their own place=Safe. There’s nothing to collide with.|One writes, others read=Dangerous. A reader may catch a half-finished change.',
         ),
       ),
-    ],
-    [
-      'The line counter += 1 looks like one step. The machine sees three: load, add, store. Somebody else can get in between them.',
-      'If the second thread reads before the first has written, it can’t know about the change. Look for such an order.',
-    ],
-    [
-      'Both threads work with the same old value, so one of the two changes disappears.',
-      'The order of the small steps decides, and nobody has promised you an order.',
     ],
   ),
   lesson(
@@ -303,14 +278,6 @@ There are tools that look for races in another way. They watch every access and 
       ),
     ],
     [],
-    [
-      'Follow each thread separately. Each one has its own copy of the number 4, and neither knows what the other has.',
-      'Six steps in total: two reads, two additions, two writes. The first write comes only after all the thinking is done.',
-    ],
-    [
-      'Two correct additions with the same starting number give one result, not two.',
-      'The error happened long before it became visible, namely at the second read.',
-    ],
   ),
   lesson(
     [
@@ -367,15 +334,6 @@ All three have the same gap. And all three have the same cure: let somebody do b
         steps('Is it free?|The gap|Take it'),
       ),
     ],
-    [
-      'Check first, then act. In between, the world can change. Look for the moment when somebody else has the processor.',
-      'A gap between looking and taking is all a second customer needs. Which plan leaves no gap?',
-    ],
-    [
-      'What was true during the check may be false by the time you act.',
-      'The lock has to cover the check and the action together, or it protects nothing.',
-    ],
-    'Still correct at this moment.|What you know is starting to age.|Here the world may change.|By now, it may be too late.|The mistake is passed on.',
   ),
   lesson(
     [
@@ -426,15 +384,6 @@ print("everything is there after", done_at, "s")`,
       ),
     ],
     [],
-    [
-      '',
-      'The result has to be written before the worker ends. And the main thread may look only after the wait is over.',
-    ],
-    [
-      'Waiting for an event is better than guessing a time.',
-      'After a join you can rely on it: everything that the worker did has happened.',
-    ],
-    'It’s only a guess about the time.|It’s correct, but it wastes a core.|You’re woken up at the right moment.',
   ),
   lesson(
     [
@@ -484,14 +433,6 @@ Nobody. All the cooks are standing there, waiting for a cook. Programs really do
       ),
     ],
     [],
-    [
-      'What happens to a kitchen if you hire another cook for each order that comes in?',
-      'Each worker needs 2 MiB for its stack. How many of them fit into the space?',
-    ],
-    [
-      'A pool sets a limit on how much runs at once, whatever comes in.',
-      'The memory decides how many can work. The rest of the jobs simply wait.',
-    ],
   ),
   lesson(
     [
@@ -542,14 +483,6 @@ For this, you need tools that work even if two threads arrive at exactly the sam
           'Can everyone work alone?=Then let them, and combine in the end.|Does everyone only read?=Then share it freely.|Must several people change it?=Then you need a **lock** or something like it.',
         ),
       ),
-    ],
-    [
-      'Eight people want to count something together. Do they all have to write on the same piece of paper every time?',
-      'The sum can only be formed once all four parts are there. And nobody may see the result before it’s complete.',
-    ],
-    [
-      'If everyone counts for themselves, there’s nothing to fight over until the very end.',
-      'The join sits between counting and adding, because a part that isn’t finished would be wrong.',
     ],
   ),
 ]

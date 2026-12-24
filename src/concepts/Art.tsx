@@ -13,11 +13,10 @@ import {
   Globe,
   Server,
   User,
-  MessagesSquare,
   CheckCheck,
   ListFilter,
 } from 'lucide-react'
-import { conceptLabByUnit, conceptLabs, type ConceptLesson } from './course'
+import { conceptLabByUnit, conceptLabs } from './course'
 import type { scene, grid } from './tools'
 import './concepts.css'
 
@@ -115,19 +114,5 @@ export function ConceptLink({ unit }: { unit: number }) {
       {title}
       <ArrowRight />
     </a>
-  )
-}
-export function Followup({ lesson }: { lesson: ConceptLesson }) {
-  return (
-    <section className="cs-follow">
-      <strong>
-        <MessagesSquare size={20} /> Interview follow-up
-      </strong>
-      <div>{lesson.followup}</div>
-      <details>
-        <summary>Show sample answer</summary>
-        {lesson.sample}
-      </details>
-    </section>
   )
 }

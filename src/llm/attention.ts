@@ -23,8 +23,6 @@ export const attention = [
   p(
     'A Question at Each Position',
     'In “The fox ran because it …”, which vector at it is used to look for relevant earlier tokens?',
-    'Query|Value|Output vocabulary row',
-    'Which vector starts the comparison?',
     'A head projects each hidden state into a query, key and value. Queries match keys. The resulting weights mix values. A head can focus on a noun without explicitly representing a grammatical rule.',
     swap('Uniform|Noun focus|Verb focus', 1, (x) =>
       fan(
@@ -40,8 +38,6 @@ export const attention = [
   p(
     'Three Projections, One Input',
     'Why can a token advertise one feature while transmitting another?',
-    'Its key and value use separate projections|The tokenizer chooses the attention weights|A query stores all other tokens',
-    'Distinguish matching from content.',
     'A key controls how well a position matches a query. A value provides content to the weighted sum. Their matrices can learn different combinations of the same hidden state.',
     pick(
       'Query|Key|Value',
@@ -63,8 +59,6 @@ export const attention = [
   p(
     'Build a Score Row',
     'A query [1, 2] compares with keys [1, 0] and [0, 1]. Which raw score is larger?',
-    'The second, 2|The first, 1|They tie',
-    'A basis vector selects one coordinate.',
     'For row-oriented inputs, QKᵀ compares every query with every key. A single row contains all scores used by one receiving position before scaling, masking and normalization.',
     tune('First query coordinate', 5, 3, (x) =>
       bars('Key [1,0]|Key [0,1]|Key [1,1]', [x, 2, x + 2], 'Query · [' + x + ', 2]', '', 7),
@@ -75,8 +69,6 @@ export const attention = [
   p(
     'Why Divide by √d?',
     'If independent unit-variance products are added across 64 coordinates, what is the standard deviation of their sum?',
-    '8|64|1',
-    'Variances add under independence.',
     'Variance grows with key width d under these assumptions. Dividing a raw dot product by √d keeps the score scale more stable. Large score gaps can push softmax into a nearly one-hot regime.',
     swap('No scaling|Divide by 8|Divide by 64', 1, (i) => {
       const s = [16, 8, 0].map((x) => x / [1, 8, 64][i])
@@ -88,8 +80,6 @@ export const attention = [
   p(
     'Close the Future Leak',
     'An earlier query assigns a huge score to the next input token during training. Which operation removes that shortcut?',
-    'Mask its score before softmax|Set its score to zero|Double its value',
-    'Exponentiating zero still gives one.',
     'The causal mask conceptually assigns negative infinity to forbidden logits, giving them zero exponential weight. Multiplying already normalized weights by a mask alone would lose probability mass.',
     swap('Open|Zero logits|Causal mask', 2, (x) => {
       const s = [
@@ -105,8 +95,6 @@ export const attention = [
   p(
     'Softmax Without Overflow',
     'What happens to softmax if every score increases by 100?',
-    'Probabilities stay the same|The highest probability doubles|All weights become equal',
-    'Every exponential gains the same factor.',
     'Subtracting the largest score before exponentiation cancels a common factor. The largest exponential becomes one, preventing overflow for large finite scores.',
     tune('Common subtraction', 12, 10, (x) =>
       probs('A|B|C', softmax([8 - x, 10 - x, 9 - x]), 'Scores · ' + [8 - x, 10 - x, 9 - x].join(' / ')),
@@ -117,8 +105,6 @@ export const attention = [
   p(
     'From Weights to Values',
     'Two source values are 2 and 10. With attention weights 0.75 and 0.25, what is the output?',
-    '4|6|8',
-    'Multiply each value by its own weight.',
     'Attention takes a weighted sum of value vectors. With nonnegative weights summing to one, the result lies in their convex hull. The output projection can change that range afterward.',
     tune('Weight on 10 · eighths', 8, 5, (x) => {
       const w = x / 8
@@ -134,10 +120,8 @@ export const attention = [
     'Five eighths on 10 contributes 6.25. Three eighths on 2 contributes 0.75. A larger value can matter even with modest attention.',
   ),
   p(
-    'Challenge · One Attention Head',
+    'Put it together · One Attention Head',
     'For T positions and head width d, what is the shape of the score matrix QKᵀ?',
-    'T × T|T × d|d × d',
-    'Each position scores all positions.',
     'Each of T queries takes a dot product with T keys. Scale, mask and normalize row by row, then multiply by V to return to one value vector per position.',
     order(
       'Mix V|Apply causal mask|Project Q, K, V|Row softmax|Scaled QKᵀ',
@@ -161,8 +145,6 @@ export const blocks = [
   p(
     'Parallel Attention Heads',
     'Two heads read the same sequence. Why can their attention maps differ?',
-    'They use different learned projections|They require different vocabularies|They must work in separate layers',
-    'Inspect the score pattern for each head.',
     'Separate projections let heads compute distinct patterns in parallel. The same receiving position can collect local and distant information. Heads need not specialize neatly.',
     swap('Head A|Head B|Head C', 1, (x) =>
       fan(
@@ -178,8 +160,6 @@ export const blocks = [
   p(
     'Join and Project',
     'Four heads return three coordinates each. How wide is their concatenation?',
-    '12|7|3',
-    'Put the outputs side by side.',
     'Concatenation keeps every head coordinate. A learned output matrix Wₒ mixes those coordinates and maps them back to the width required by the residual connection.',
     tune(
       'Heads',
@@ -194,8 +174,6 @@ export const blocks = [
   p(
     'A Residual Highway',
     'If an attention update is exactly zero, what remains after adding it to x?',
-    'x|A zero vector|The attention weights',
-    'Trace the skip connection.',
     'A residual update adds a learned change to an existing representation. The identity path lets features and gradients travel through many blocks. Later operations can still overwrite information.',
     tune('Update strength', 5, 3, (x) =>
       plane(
@@ -213,13 +191,13 @@ export const blocks = [
   p(
     'Normalize a Token',
     'Layer normalization in this decoder computes statistics over which axis?',
-    'Features of one token|All conversations in a batch|The vocabulary IDs',
-    'A token has several feature coordinates.',
     'LayerNorm centers coordinates and divides by their standard deviation with a small stabilizer, then applies learned scale and bias. RMSNorm rescales using root mean square without subtracting the mean.',
     swap('Raw|LayerNorm|RMSNorm', 1, (i) =>
       bars(
         'x|y|z',
-        [[1, 2, 3], [-Math.sqrt(1.5), 0, Math.sqrt(1.5)], [1, 2, 3].map((v) => v / Math.sqrt(14 / 3))][i],
+        [[1, 2, 3], [-Math.sqrt(1.5), 0, Math.sqrt(1.5)], [1, 2, 3].map((v) => v / Math.sqrt(14 / 3))][
+          i
+        ],
         'No learned affine terms · ε omitted here',
         '',
         3,
@@ -231,8 +209,6 @@ export const blocks = [
   p(
     'A Network at Each Position',
     'Which standard sublayer can modify a token without directly reading other positions?',
-    'Position-wise feed-forward network|Full self-attention|Cross-attention',
-    'Look for the same operation applied row by row.',
     'A feed-forward network expands features, applies a nonlinearity and projects back. Parameters are shared across positions, while activations depend on the local hidden state.',
     tune('Activation threshold', 5, 2, (t) =>
       bars(
@@ -249,8 +225,6 @@ export const blocks = [
   p(
     'Gated Features',
     'What happens to a feature multiplied by a gate of zero?',
-    'The contribution vanishes|It doubles|It becomes one',
-    'Multiply the two branches.',
     'A gated MLP multiplies an activated projection by a second feature projection. In SwiGLU the activation is SiLU(x) = x × sigmoid(x). Its output can be negative or exceed one.',
     tune('Gate input plus 3', 6, 3, (i) => {
       const x = i - 3,
@@ -263,8 +237,6 @@ export const blocks = [
   p(
     'Pre-Norm or Post-Norm?',
     'In a pre-norm attention sublayer, where is normalization applied?',
-    'Before attention on the update branch|Only after the sum|Across all attention heads after sampling',
-    'Keep an untouched skip path.',
     'A common pre-norm design computes x + Attention(Norm(x)). A post-norm variant uses Norm(x + Attention(x)). These operations generally produce different values and gradient paths.',
     order(
       'Add original x|Project and attend|Normalize x',
@@ -275,10 +247,8 @@ export const blocks = [
     'Normalization prepares the attention input. The attention output then joins the original, unnormalized residual stream. A second residual branch often wraps the MLP.',
   ),
   p(
-    'Challenge · Read the Block',
+    'Put it together · Read the Block',
     'In a decoder with 12 separately parameterized blocks, what is typically preserved from one block boundary to the next?',
-    'Sequence length and model width|All hidden values|The same attention matrix',
-    'The next block needs a compatible input shape.',
     'Each block takes T × d states and returns T × d updated states. Attention exchanges information across positions and the position-wise network transforms features. Final normalization and an output head turn states into scores.',
     order(
       'MLP residual|Token embeddings|Vocabulary projection|Attention residual|Final norm',

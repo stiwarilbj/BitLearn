@@ -74,15 +74,6 @@ Somebody has to split up the work: you, a library or the system that runs severa
       ),
     ],
     [],
-    [
-      '',
-      'By time four, every tick of both jobs has to be done. How many cores must work from the very first moment?',
-    ],
-    [
-      'Taking turns doesn’t make anything finish sooner. Only a second worker does.',
-      'A second core helps only from the moment when it gets something to do.',
-    ],
-    'Four and then another four.|The same eight ticks, just shuffled.|Both can start at once.',
   ),
   lesson(
     [
@@ -145,14 +136,6 @@ Somewhere there’s a number of cores that’s best. You find it by measuring an
         ),
       ),
     ],
-    [
-      '',
-      'Four ticks can’t be shared. So look at the rest: how many workers bring twelve ticks down to three?',
-    ],
-    [
-      'The curve flattens because the part that can’t be shared stays the same size.',
-      'The serial ticks are always added in full, however many cores you have.',
-    ],
   ),
   lesson(
     [
@@ -202,14 +185,6 @@ A core on another chip has nothing in common with the old one. That’s the diff
       ),
     ],
     [],
-    [
-      'The thread ran on that core only a moment ago. What might still be lying around there?',
-      'Add up for each plan what happens before the useful work starts: waiting in the queue plus fetching the data again.',
-    ],
-    [
-      'The old core may still have the thread’s data close at hand.',
-      'The best core is the one with the smallest total delay, not always the old one.',
-    ],
   ),
   lesson(
     [
@@ -279,14 +254,6 @@ Real schedulers therefore check only now and then, and tolerate small difference
         balance('Even queues', 'Moves and cold caches', 0),
       ),
     ],
-    [
-      '',
-      'Both queues should run empty at the same time. If one is still working while the other has stopped, move another job.',
-    ],
-    [
-      'The work is done when the slower core is done. Equal shares end soonest.',
-      'The longest queue decides, so every job on the wrong side delays the end.',
-    ],
   ),
   lesson(
     [
@@ -345,14 +312,6 @@ If you split a big list among eight threads, let each of them fill its own part.
       ),
     ],
     [],
-    [
-      'All memory in such a computer is ordinary memory. The difference is the way that a request has to travel.',
-      'Start with ten nearby accesses at 80 ns. Then see how much every faraway one adds, and how much is left.',
-    ],
-    [
-      'Memory isn’t slower because it’s different, but because it’s connected to the other processor.',
-      'A few faraway accesses are bearable. Many of them ruin the total.',
-    ],
   ),
   lesson(
     [
@@ -407,15 +366,6 @@ Nothing about the machine has changed, only the order. That’s why you can save
       ),
     ],
     [],
-    [
-      'Earliest deadline first does what it says: run whichever job is due soonest. How long a job has been waiting doesn’t matter.',
-      'All three run for the same time. So only one number is left that can decide about the order.',
-    ],
-    [
-      'If the most urgent job goes first, no other order could do better on a single core.',
-      'Neither the letter nor the arrival matters. Only the moment when it’s due counts.',
-    ],
-    'It has the least time.|Still some room, but less than the rest.|It can wait for two others.|Plenty of time.',
   ),
   lesson(
     [
@@ -464,15 +414,6 @@ You can deal with an early *no*. You can try another machine, lower the quality 
       ),
     ],
     [],
-    [
-      'Before you accept another regular job, check whether there’s still room for it. Turn each job into a percentage first.',
-      'Of every ten ticks, six are taken. A promise to someone new can only use what’s left.',
-    ],
-    [
-      'The shares of all jobs may add up to 100%, and not to a bit more.',
-      'Someone who checks before promising never has to break a promise.',
-    ],
-    'Ticks in every five, so 40%.|A quarter, which doesn’t fit with the others.|That’s 60%, exactly what is missing.|Only 10%, too little to fill the core.',
   ),
   lesson(
     [
@@ -528,13 +469,5 @@ Is there enough time in total? Can every single job start early enough? And only
       ),
     ],
     [],
-    [
-      'Forget the order for a moment. Just add up how much work has to be done by time four, and compare it with the time that’s there.',
-      'A core can be free and still come too late. When must B start at the latest if it needs three ticks?',
-    ],
-    [
-      'No order can squeeze six ticks of work into four ticks of time.',
-      'Help that comes after the last possible start is no help anymore.',
-    ],
   ),
 ]

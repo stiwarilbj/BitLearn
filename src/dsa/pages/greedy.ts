@@ -89,15 +89,6 @@ print("second smallest:", sorted(heap)[1])`,
         ),
       ),
     ],
-    [
-      '',
-      'Compare the large number with both children and swap it with the smaller one. Continue until neither child is smaller.',
-    ],
-    [
-      'The smaller child has to move up, because it’s the only one that can sit above the other.',
-      'A number that’s too large sinks along a single path, and the rest of the heap stays untouched.',
-    ],
-    'If the 5 went up, it would sit above the 4.|The smaller of the two may sit above both.',
   ),
   lesson(
     [
@@ -152,15 +143,6 @@ The last line does two things at once: it puts the newcomer in and takes the sma
         ),
       ),
     ],
-    [
-      '',
-      'Go through the numbers one by one with only three places. A newcomer gets in only by pushing out the weakest.',
-    ],
-    [
-      'Only the weakest of the current winners decides whether a newcomer gets in.',
-      'At the end, the three places hold the three largest numbers, whatever order they came in.',
-    ],
-    'It beats the weakest, the 3.|It beats the 3 as well, and even the rest.|Smaller than the weakest.|It has no chance either.',
   ),
   lesson(
     [
@@ -221,14 +203,6 @@ else:
           'number 1 is 7',
         ),
       ),
-    ],
-    [
-      'The two nines share the value, but do they share a rank? Count along the list the way the question defines it.',
-      'Write the numbers from largest to smallest, and write repeated ones as often as they occur. Then count to four.',
-    ],
-    [
-      'With every copy counted, two equal values take up two ranks.',
-      'Whether you count copies or distinct values can change the answer, so the rule must be clear.',
     ],
   ),
   lesson(
@@ -324,14 +298,6 @@ except TypeError as problem:
         ),
       ),
     ],
-    [
-      'When a value leaves, only its own line moves forward. Who was standing behind the 1?',
-      'At any moment, the next value is the smallest of the three fronts. After taking it, look at who moves up.',
-    ],
-    [
-      'The next smallest value is always at the front of one of the lines.',
-      'Because each line is sorted, looking at the fronts is enough to merge all of them.',
-    ],
   ),
   lesson(
     [
@@ -410,14 +376,6 @@ else:
         ),
       ),
     ],
-    [
-      '',
-      'Follow the first block and keep its end in mind. A range that starts before or exactly at that end still belongs to it.',
-    ],
-    [
-      'After sorting by start, you only need to compare each range with the current block.',
-      'Ranges can be connected through others, even if they don’t touch each other directly.',
-    ],
   ),
   lesson(
     [
@@ -484,14 +442,6 @@ If the earliest one is free by now, use it. If not, open another room. This vers
           'Reuse the earliest free room',
         ),
       ),
-    ],
-    [
-      '',
-      'For each meeting, check whether it started at 5 or earlier and ends later than 5. The one that ends at 5 is already gone.',
-    ],
-    [
-      'The number of rooms you need is the highest number of meetings running at once.',
-      'If an ending meeting leaves first, its room is free for the one that starts at the same time.',
     ],
   ),
   lesson(
@@ -566,15 +516,6 @@ print("better:", "two short ones" if both > joy["headliner"]
         ),
       ),
     ],
-    [
-      '',
-      'Sort by the end. Take the first talk, and then always the next one that starts after you’re free again.',
-    ],
-    [
-      'The talk that ends first leaves the most time for everything after it.',
-      'Repeating that choice gives you the largest possible number of talks.',
-    ],
-    'It’s over at 4, and the rest of the day is free.|It lets you go at 6.|You’re stuck until 7.|It blocks the entire day.',
   ),
   lesson(
     [
@@ -647,14 +588,6 @@ print("you get to stone", min(border, last))`,
 When you leave the current wave, you need another jump. It’s the same border, plus a counter.`,
         strip('3|1|0|2|1', [1, 2, 3], 'start|1 jump|1 jump|1 jump|2 jumps'),
       ),
-    ],
-    [
-      'Every stone tells you how far you *may* jump, not how far you must. Compare what the two possible landings offer you.',
-      'Go from left to right and keep the farthest point you could reach so far. A stone beyond that point is useless, however strong it is.',
-    ],
-    [
-      'A longer jump isn’t automatically better, because what counts is where you can go from there.',
-      'As long as the farthest reachable point moves on, everything before it can be reached.',
     ],
   ),
 ]

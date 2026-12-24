@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
-import { bars, budget, curve, fmt, heat, ribbon, swap, tune } from '../model.ts'
-import { fill, match, place, sketch, sort, spot } from '../../play/model.ts'
+import { bars, budget, curve, fmt, heat, ribbon, tune } from '../model.ts'
 import {
   balance,
   box,
@@ -10,6 +9,7 @@ import {
   formula,
   labels,
   lengths,
+  lesson,
   lines,
   machine,
   page,
@@ -18,14 +18,13 @@ import {
   steps,
   story,
   strip,
-  teach,
   venn,
   versus,
   waffle,
 } from '../../read/model.ts'
 
 export const scale = [
-  teach(
+  lesson(
     [
       page(
         'You are what you read',
@@ -84,19 +83,8 @@ It makes sense if you think of a student. A hundred good textbooks will take you
         ),
       ),
     ],
-    [
-      'What goes into the mix, and what is left out, is decided long before the first training step.',
-      'Raising one source’s share lowers another’s, because the total number of tokens is fixed.',
-    ],
-    sort(
-      'You are preparing training text. What would you do with each of these?',
-      'Keep|Keep one copy|Leave out',
-      'A well-edited encyclopedia>0|Forum answers with good explanations>0|A press release found on 400 websites>1|Menus and cookie banners>2|The questions from your final test>2',
-      'Think about what the model should imitate, and about how you will test it later.',
-      'Good writing stays. Repeats waste training, menus teach nothing, and including the test questions would make your results meaningless.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The page that is everywhere',
@@ -158,20 +146,8 @@ So some teams don't remove all copies. They tone them down: a page that appears 
         ),
       ),
     ],
-    [
-      'Without cleaning, a document’s influence grows with the number of its copies.',
-      'Matching fingerprints reveal exact copies without comparing the full texts.',
-    ],
-    place(
-      'A small collection has ten documents. Nine are copies of the same page. If training picks documents at random, how often does it read that page?',
-      [0, 100, 90],
-      '%',
-      'Count how many of the ten are that page.',
-      'Nine times out of ten. After removing the copies it would be one of two documents, or 50%.',
-      5,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Empty seats on the bus',
@@ -263,20 +239,8 @@ It's the kind of detail that never causes an error. The program runs, the loss g
         strip('cat|sat|END|once|upon|a|time', [3], '1|2|3|1|2|3|4'),
       ),
     ],
-    [
-      'Padding costs as much computing as real text but teaches the model nothing.',
-      'Packing needs a mask with borders. The ordinary causal mask would let one text read another.',
-    ],
-    spot(
-      'Three texts are padded to the same length. Tap every slot that costs work but teaches nothing.',
-      'The|cat|sat|Hi|there|blank|Go|blank|blank',
-      '578',
-      3,
-      'Real words teach something. What about the rest?',
-      'Three of nine slots are blanks, so a third of this batch is wasted. With longer and more uneven texts it can easily be worse.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Many hands',
@@ -341,20 +305,8 @@ That's why people who run large clusters are so interested in boring things like
         ),
       ),
     ],
-    [
-      'The size of an update is the product of chips, texts, length and rounds.',
-      'Extra rounds enlarge the update without adding chips or needing much more memory.',
-    ],
-    place(
-      'Four chips each process 2 texts of 128 tokens before updating. How many tokens shape that update?',
-      [0, 4096, 1024],
-      '',
-      'Work out one chip first.',
-      'Each chip handles 256 tokens, and four of them handle 1,024. All of it is averaged into a single step.',
-      256,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A ball, not a feather',
@@ -427,12 +379,8 @@ The common setting of 0.9 means that the last ten hints or so shape each step. I
         ]),
       ),
     ],
-    [
-      'An optimizer with momentum follows a running average, so a single odd batch cannot turn it around.',
-      'The history weight sets how strongly the past counts, and some value makes past and present cancel exactly.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'What does it cost?',
@@ -497,18 +445,8 @@ The curve predicts *loss*. It doesn't tell you which skills will show up along t
         ),
       ),
     ],
-    [
-      'Cost is a product, so doubling both weights and text makes training four times as expensive.',
-      'With the budget and the text fixed, the largest affordable model follows directly.',
-    ],
-    match(
-      'The cost is 6 × weights × tokens. Match each change with what it does to the bill.',
-      'Twice the weights=2×|Twice the weights and twice the text=4×|Half the text=½×|Twice the weights, three times the text=6×',
-      'Multiply the changes together.',
-      'Weights and tokens are multiplied, so their changes multiply as well. Growing both at once gets expensive in a hurry.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Learning or memorizing?',
@@ -571,21 +509,8 @@ The strictness is the hard part. The third pile is always tempting. As soon as y
         ),
       ),
     ],
-    [
-      'Validation loss turns upward when a model starts to memorize, even though training loss still looks great.',
-      'The best checkpoint is the one with the lowest validation loss, which may not be the last.',
-    ],
-    sketch(
-      'Training loss falls the whole way. Sketch the validation loss of a model that is at its best at checkpoint 3 and then overfits, ending up about two thirds as high as it began.',
-      '0|1|2|3|4|5',
-      '964346',
-      ['Checkpoint', 'Validation loss'],
-      'It falls at first, reaches its lowest point at 3, then turns around.',
-      'The U shape is the signature of overfitting. The right place to stop is the bottom, and training loss alone would never show it to you.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Something will break',
@@ -641,16 +566,5 @@ What comes out is a [[base model]]. It has read an enormous amount and can conti
         ),
       ),
     ],
-    [
-      'Weights are only part of a run’s state. Direction, data position and randomness count too.',
-      'To continue as if nothing had happened, you must restore everything that influences the next step.',
-    ],
-    fill(
-      'Complete the notes on resuming a training run.',
-      'The weights say where the model [is]. The optimizer’s averages say which way it was [heading]. The data position says what it has already [read].',
-      'forgotten|costing',
-      'Think of the paused runner.',
-      'All three affect the next step. Restore only the weights and you are putting the runner back on the track, standing still, with no idea how far they had come.',
-    ),
   ),
 ]

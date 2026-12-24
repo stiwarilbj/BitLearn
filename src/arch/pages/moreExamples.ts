@@ -1,5 +1,5 @@
-import { c, js, python } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { c, python } from '../../run/model.ts'
+import { before, between, type Examples } from '../../run/lessons.ts'
 
 // Lessons 625 to 704. The first half of the course is in examples.ts.
 export const more: Examples = {
@@ -26,38 +26,7 @@ print("right:", round(100 * right / rounds), "%")`,
       ),
     ),
   ],
-  628: [
-    first(
-      'Give the predictor a bit more patience, so that one exception doesn’t change its mind.',
-      'The counter goes up for a jump and down for no jump. With one bit, a single surprise flips the guess, and that costs two mistakes per loop. A larger counter needs two surprises in a row.',
-      python(
-        `
-bits = 1  # try 2
 
-highest = 2 ** bits - 1
-counter = highest
-loop = "JJJJn"          # jump four times, then leave
-history = loop * 6
-
-wrong = 0
-for really in history:
-    guess = "J" if counter > highest / 2 else "n"
-    wrong += guess != really
-    if really == "J":
-        counter = min(highest, counter + 1)
-    else:
-        counter = max(0, counter - 1)
-
-print("wrong:", wrong, "of", len(history))
-print("one per loop" if wrong == 6 else "two per loop")`,
-        'Use `2` bits.',
-        'bits = 1  ~> bits = 2  ',
-        'wrong: 6 of 30',
-      ),
-      'After one “n”, the counter drops from 3 to 2 and still says jump. So only the end of each loop is wrong.',
-      'Two bits are patient. One exception doesn’t erase what the branch has shown all along.',
-    ),
-  ],
   629: [
     between(
       'Look for a pattern, not a habit',
@@ -172,37 +141,7 @@ print("hits:", hits, "of 10")`,
       ),
     ),
   ],
-  642: [
-    first(
-      'Fetch larger blocks, so that at most 1 of 8 reads has to wait for the memory.',
-      'The program reads 64 numbers in order. On a miss, the cache fetches the number and its neighbors from the same block. The larger the block, the more neighbors are already there.',
-      c(
-        `
-#include <stdio.h>
 
-int main() {
-  int block_size = 2; // try 8
-
-  int cached_block = -1; // the cache holds one block
-  int misses = 0;
-  for (int address = 0; address < 64; address++) {
-    int block = address / block_size;
-    if (block != cached_block) {
-      misses++;
-      cached_block = block;
-    }
-  }
-  printf("misses: %d of 64\\n", misses);
-  return 0;
-}`,
-        'With `8` numbers per block, one trip is enough for eight reads.',
-        'block_size = 2; // try 8 ~> block_size = 8;',
-        'misses: 8 of 64',
-      ),
-      'The first number of each block is a miss, and the next seven are free.',
-      'Fetching neighbors pays off when a program reads in order. If it jumped around, the extra numbers would be useless.',
-    ),
-  ],
   645: [
     between(
       'Split an address like a cache does',
@@ -573,39 +512,7 @@ print("messages:", messages)`,
       ),
     ),
   ],
-  678: [
-    first(
-      'Two cores fight over one cache line, although they use different counters. Separate them.',
-      'Each core only adds to its own counter. But a cache moves whole lines of 64 bytes, and both counters are in the same one. So every write takes the line away from the other core.',
-      c(
-        `
-#include <stdio.h>
 
-int main() {
-  int distance = 4; // bytes between the counters, try 64
-
-  int line_1 = 0 / 64;        // line of the first counter
-  int line_2 = distance / 64; // line of the second one
-  int owner[2] = {-1, -1};
-  int moves = 0;
-
-  for (int i = 0; i < 1000; i++) {
-    int core = i % 2; // they take turns
-    int line = core == 0 ? line_1 : line_2;
-    if (owner[line] != core) moves++;
-    owner[line] = core;
-  }
-  printf("the line moved %d times\\n", moves);
-  return 0;
-}`,
-        'Put `64` bytes between them.',
-        'distance = 4; // bytes between the counters, try 64 ~> distance = 64;',
-        'the line moved 2 times',
-      ),
-      'Now each counter has a line of its own. Each core fetches its line once and keeps it.',
-      'Cores share lines, not variables. A bit of empty space between busy counters can make a program many times faster.',
-    ),
-  ],
   682: [
     between(
       'Shuffle two decks of cards',

@@ -1,5 +1,5 @@
-import { c, js, python, shell } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { c, js, python } from '../../run/model.ts'
+import { between, type Examples } from '../../run/lessons.ts'
 import { more } from './moreExamples.ts'
 
 export const examples: Examples = {
@@ -87,35 +87,7 @@ print("useful threads:", round(threads))`,
       ),
     ),
   ],
-  713: [
-    first(
-      'Two workers add 1 at the same time, and one gets lost. Repair it.',
-      'Each worker reads the number, thinks for a moment and writes the result. During that pause, the other one reads the old number. `await` marks the place where someone else can get in between.',
-      js(
-        `
-let count = 0
-const pause = () => new Promise((done) => setTimeout(done, 10))
 
-async function addOne(name) {
-  const seen = count
-  await pause() // someone else can run now
-  count = seen + 1
-  console.log(name, 'read', seen, 'and wrote', count)
-}
-
-const one = addOne('Ann')
-// await one
-const two = addOne('Bo')
-await two
-console.log('count:', count)`,
-        'Let Bo start only after Ann is done: remove the `//` in front of `await one`.',
-        '// await one ~> await one',
-        'count: 2',
-      ),
-      'Now Bo reads the number after Ann has written it. Reading and writing belong together.',
-      'A lost update needs only one gap between reading and writing. A lock closes that gap by letting one in at a time.',
-    ),
-  ],
   716: [
     between(
       'A garage with two spaces',
@@ -147,35 +119,7 @@ console.log('at the same time:', most)`,
       ),
     ),
   ],
-  718: [
-    first(
-      'The bell should ring after 50 ms. Get the heavy work out of its way.',
-      'JavaScript has a single waiter. While it carves the roast, nobody else gets served, not even a timer that’s long due. Breaks give the others a chance.',
-      js(
-        `
-const takeBreaks = false // try true
-const start = Date.now()
-const breathe = () => new Promise((go) => setTimeout(go))
 
-setTimeout(() => {
-  const late = Date.now() - start - 50
-  console.log(late < 40 ? '🔔 on time' : '🔔 far too late')
-}, 50)
-
-for (let slice = 0; slice < 30; slice++) {
-  const until = Date.now() + 10 // 10 ms of heavy work
-  while (Date.now() < until);
-  if (takeBreaks) await breathe()
-}
-console.log('the roast is carved')`,
-        'Turn on `takeBreaks`, so that the work is cut into slices.',
-        'takeBreaks = false // try true ~> takeBreaks = true',
-        '🔔 on time',
-      ),
-      'After every slice, the waiter looks around and sees that the bell is due.',
-      'The event loop can only do one thing at a time. Long calculations block everyone, so split them or move them elsewhere.',
-    ),
-  ],
   721: [
     between(
       'What happens when the input doubles?',
@@ -314,26 +258,6 @@ print("allowed:", allowed, "of", len(requests))`,
     ),
   ],
   729: [
-    first(
-      'Ann’s cart changes although nobody touched it. Give Bo a separate cart.',
-      'Assigning a list doesn’t copy it. It only gives the same list a second name. Whatever you do through one name shows up under the other as well.',
-      python(
-        `
-ann = ["bread", "milk"]
-
-bo = ann  # try list(ann)
-bo.append("cake")
-
-print("Ann:", ann)
-print("Bo: ", bo)
-print("same list?", ann is bo)`,
-        'Make a copy with `list(ann)`.',
-        'bo = ann  # try list(ann) ~> bo = list(ann)',
-        "Ann: ['bread', 'milk']",
-      ),
-      '`list(ann)` creates a new list with the same content. From then on, both live their own lives.',
-      'A variable is a name, not a box. Two names can stand for the same object, and `is` tells you whether they do.',
-    ),
     between(
       'Watch the default list grow',
       `The empty list in the first line is created only once, when Python reads the function. Every call without a list gets the same one. It's a classic interview question.`,
@@ -617,36 +541,7 @@ print("ten times the bandwidth:", round(gain, 2), "times faster")`,
       ),
     ),
   ],
-  746: [
-    first(
-      'The customer clicked once, but the answer got lost and the app sent it again. Charge them only once.',
-      'The server can’t know whether a request is new or repeated, unless it carries a number. With the same number, the second attempt should return the first result instead of doing the work again.',
-      js(
-        `
-const useKey = false // try true
-let charged = 0
-const done = new Map()
 
-function pay(amount, key) {
-  if (useKey && done.has(key)) return done.get(key)
-  charged += amount
-  const answer = 'paid ' + amount
-  done.set(key, answer)
-  return answer
-}
-
-// the first answer never arrives, so the app tries again
-pay(30, 'order-7')
-console.log('answer:', pay(30, 'order-7'))
-console.log('charged in total:', charged)`,
-        'Turn on `useKey`.',
-        'useKey = false // try true ~> useKey = true',
-        'charged in total: 30',
-      ),
-      'The server recognizes `order-7` and repeats its old answer. The customer notices nothing.',
-      'A request that’s safe to repeat is called idempotent. A unique key turns even a payment into one.',
-    ),
-  ],
   747: [
     between(
       'Retry only what’s worth it',

@@ -1,17 +1,17 @@
-import { valid } from './agents/missions.ts'
-import { valid as validDb } from './db/missions.ts'
-import { isDatabase, isAgent, allLessons as lessons, isInterview, isVisual } from './courses.ts'
+import { allLessons as lessons } from './courses.ts'
 export type Attempt = {
   at: number
+  // Which half of the lesson the reader is in
   step: number
+  finished?: number
+  // Days until the lesson comes back for a refresher
+  interval?: number
+  // The open page
+  page?: number
+  passed?: boolean
+  // Older versions of the app had questions, and other devices may still save their answers.
   answer?: string
   help?: boolean
-  passed?: boolean
-  finished?: number
-  interval?: number
-  // The open screen in a lesson with explanation pages, and an unfinished answer to a
-  // question format from src/play. Older versions of the app ignore both.
-  page?: number
   draft?: string
 }
 export type Progress = {
@@ -36,33 +36,7 @@ export function validate(data: unknown): Progress {
     if (!validId(id) || key !== String(id) || !record(w) || ![0, 1].includes(w.step) || !timestamp(w.at))
       invalid()
     const { at, step, answer, help, passed, finished, interval, page, draft } = w
-    const lesson = lessons[id - 1]
-    if (
-      answer !== undefined &&
-      (typeof answer !== 'string' ||
-        (isDatabase(lesson) || isAgent(lesson) || isInterview(lesson) || isVisual(lesson)
-          ? !/^\d{0,10}$/.test(answer)
-          : !/^\d{0,5}$/.test(answer) || Number(answer) > 9999))
-    )
-      invalid()
-    if (isDatabase(lesson) && step === 1 && answer && !validDb(id - 945, answer)) invalid()
-    if (isAgent(lesson) && step === 1 && answer && !valid(id - 881, answer)) invalid()
-    if (isVisual(lesson) && answer) {
-      const { max, items } = lesson.demo
-      if (step === 0 || max > 0) {
-        const last = step === 0 ? lesson.choices.length - 1 : max
-        if (
-          (step === 1 && +answer < (lesson.demo.min ?? 0)) ||
-          +answer > last ||
-          String(+answer) !== answer
-        )
-          invalid()
-      } else if (
-        new Set(answer).size !== answer.length ||
-        Array.from(answer, Number).some((i) => i >= items.length)
-      )
-        invalid()
-    }
+    if (answer !== undefined && (typeof answer !== 'string' || !/^\d{0,10}$/.test(answer))) invalid()
     if (finished !== undefined && !timestamp(finished)) invalid()
     if (interval !== undefined && (!Number.isInteger(interval) || interval < 1 || interval > 30))
       invalid()

@@ -74,15 +74,6 @@ Twice the width means four times as many comparisons. That’s why the step from
       ),
     ],
     [],
-    [
-      'A processor can start several instructions at once, as long as they don’t depend on each other. Does the second one need something from the first?',
-      'Eleven instructions in four cycles. With two per cycle, only eight get through. So how many have to start at the same time?',
-    ],
-    [
-      'Two lanes help only those who don’t have to drive one behind the other.',
-      'The width says how many *could* start. It’s an upper limit, not a promise.',
-    ],
-    'They don’t share a single name.|Both just get a number.|The second one needs a.|It has to wait for the load.',
   ),
   lesson(
     [
@@ -129,15 +120,6 @@ You know why: with rounding, (a + b) + c isn’t always the same as a + (b + c).
       ),
     ],
     [],
-    [
-      'A chain of steps that depend on each other can’t be hurried by adding workers. Which of these additions have to wait for another one?',
-      'Four additions, 2 cycles each. The longest chain may take only four cycles. How long may it be, and how many chains does that make?',
-    ],
-    [
-      'The longest chain sets the time, however many adders there are.',
-      'If you break the chain into pieces, they can run side by side.',
-    ],
-    'None waits for another.|The second needs the first.|Each one needs the one before.',
   ),
   lesson(
     [
@@ -178,11 +160,6 @@ Only when nobody can ask for it any more. That’s the case once the instruction
       ),
     ],
     [],
-    ['', 'Someone may still need the old value in P2. So where should the new one go?'],
-    [
-      'Only the name was shared. The values had nothing to do with each other.',
-      'As long as nobody’s place is overwritten, nobody has to wait.',
-    ],
   ),
   lesson(
     [
@@ -240,14 +217,6 @@ Usually the *oldest* one. Why? The older an instruction is, the more others are 
       ),
     ],
     [],
-    [
-      'The multiplication has everything except P8. It’s asleep in the waiting room, so what is it listening for?',
-      'It needs *both* values. One is there in cycle 1. When does the other one arrive?',
-    ],
-    [
-      'It’s not a certain time it’s waiting for, but a certain name.',
-      'The last missing part decides when it can start.',
-    ],
   ),
   lesson(
     [
@@ -302,15 +271,6 @@ That’s so that a slow load doesn’t stop everything. While it takes 200 cycle
       ),
     ],
     [],
-    [
-      'Instructions may finish in any order. But they become official in the order in which the program listed them. Start at the top and stop at the first one that isn’t done.',
-      'The add finished early. But who’s in front of it, and when are they done?',
-    ],
-    [
-      'Being done isn’t enough. Everyone in front of you has to be done, too.',
-      'The oldest one holds up all the others, even if they’ve been ready for a long time.',
-    ],
-    'It’s the oldest, and it’s done.|All before it are done.|This one holds everything up.|Done, but it has to wait.|Done, but it has to wait, too.',
   ),
   lesson(
     [
@@ -360,14 +320,6 @@ Most chips can’t put that together. They wait until the buffer is empty, which
       ),
     ],
     [],
-    [
-      'The store is waiting to write a 7 to address 12. Now someone wants to read address 12. What would be right, seen from the program?',
-      'The value 6 isn’t in memory yet. For which address is a store with this value waiting?',
-    ],
-    [
-      'Whoever reads has to see what was written last, even if it’s still on its way.',
-      'Look among the waiting ones first, and only then in memory.',
-    ],
   ),
   lesson(
     [
@@ -417,14 +369,6 @@ With fast computers, people had to live with that for a while. Today, it’d be 
       ),
     ],
     [],
-    [
-      'In the program, there’s an order. What would be done and what wouldn’t if the instructions had run one after another?',
-      'The third one fails, and nothing after it may count. Which instructions come before it in the program?',
-    ],
-    [
-      'Everything before the error counts, and nothing after it does, no matter what’s already been calculated.',
-      'Being finished gives nobody the right to stay. Only the place in line counts.',
-    ],
   ),
   lesson(
     [
@@ -476,14 +420,6 @@ So the next big question isn’t how to calculate faster. It’s how to keep the
           'Superscalar=Starts **several** per cycle.|Renaming=Gets rid of **false** dependencies.|Out of order=Whoever’s **ready** goes first.|Reorder buffer=Makes it look as if everything had gone **in order**.',
         ),
       ),
-    ],
-    [
-      'Two could leave per cycle. A is done. Who’s next in line, and what are they doing?',
-      'In the first cycle, only one can go. After that, B gets done. From then on, two at a time.',
-    ],
-    [
-      'One that isn’t done is enough to hold up everyone behind it.',
-      'As soon as the obstacle is gone, the others follow quickly.',
     ],
   ),
 ]

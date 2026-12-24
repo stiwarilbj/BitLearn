@@ -33,10 +33,10 @@ test('64 agent lessons, 192 information, 128 mixed and 128 exploration screens',
   }
   assert.deepEqual([info, mixed, active], [192, 128, 128])
   assert.deepEqual(JSON.parse(JSON.stringify(validate(p))), p)
-  p.work[944].answer = '9999'
+  p.work[944].answer = 'none'
   assert.throws(() => validate(p))
 })
-test('every graded and optional goal starts open, is reachable, and accepts valid settings only', () => {
+test('every goal starts open, is reachable, and accepts valid settings only', () => {
   assert.equal(missions.length, 96)
   assert.equal(new Set(missions.map((m) => m[1])).size, 96)
   const states = engines.map((e) =>

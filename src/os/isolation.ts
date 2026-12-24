@@ -19,8 +19,6 @@ export const isolation = [
   p(
     'Credentials and Access',
     'An ordinary file is readable only by its owner. Which process attribute normally helps identify that owner for access checks?',
-    'Effective user identity|Time since boot|CPU number',
-    'Compare the caller with the file metadata.',
     'In this simplified Unix permission model, owner, group and other permission sets are selected by the caller’s credentials. Extra access rules can apply on real systems.',
     pick(
       'Owner reads|Owner writes|Group writes|Other reads|Group reads',
@@ -42,8 +40,6 @@ export const isolation = [
   p(
     'Search a Directory',
     'Which ordinary directory permission lets a process traverse a known name?',
-    'Execute or search|Write alone|Read alone',
-    'Distinguish listing from traversal.',
     'Directory search permission permits lookup of a known component. Listing names requires read permission. Opening the target also depends on its own access checks.',
     swap('List only|Search only|Both', 1, (x) =>
       ribbon('Directory', ['Read', 'Search'], 'Known file is readable', [[0], [1], [0, 1]][x]),
@@ -54,8 +50,6 @@ export const isolation = [
   p(
     'Give Only Needed Access',
     'A worker only consumes an existing input stream. Which handle most closely matches its role?',
-    'Read-only input|Writable directory|All device controls',
-    'Minimize what the worker can change.',
     'Passing a restricted descriptor grants access to a specific open object. It can avoid granting broad authority to look up unrelated paths.',
     pick(
       'Input read end|Output write end|Writable configuration|Device control',
@@ -68,8 +62,6 @@ export const isolation = [
   p(
     'Two Views of a Process',
     'How can a process be PID 1 inside a Linux container and PID 713 outside it?',
-    'Nested PID namespaces|Two physical CPUs|A duplicate executable',
-    'Consider who is observing it.',
     'Namespaces provide distinct views of particular kernel resources. One task can have different identifiers at different levels of the PID namespace hierarchy.',
     swap('Host|Container A|Container B', 1, (x) =>
       ribbon(
@@ -84,8 +76,6 @@ export const isolation = [
   p(
     'A CPU Budget',
     'A Linux control group has 20 ms of CPU time per 100 ms period. What sustained fraction of one core is that?',
-    '20%|5%|80%',
-    'Divide quota by period.',
     'CPU quotas account for aggregate execution across tasks. Parallel threads can exhaust a period’s allowance before the period ends.',
     tune('Elapsed ms', 10, 6, (x) =>
       budget(
@@ -101,8 +91,6 @@ export const isolation = [
   p(
     'Memory Pressure Inside a Group',
     'Can a memory-limited group experience reclaim while the host still has free RAM?',
-    'Yes|Never|Only when the disk fails',
-    'A group has its own accounting boundary.',
     'A memory controller accounts charged pages. Under a limit the kernel can try local reclaim and may invoke group-scoped out-of-memory handling if reclaim fails.',
     tune('Cache reclaimed', 8, 4, (x) =>
       budget('Active|Cache|New', [10, 8 - x, 2], 16, 'Group limit · 16 MiB'),
@@ -113,8 +101,6 @@ export const isolation = [
   p(
     'Guests and Hosts',
     'What usually distinguishes an OS-level container from a full virtual machine?',
-    'Containers share a host kernel|Containers require a physical CPU each|Guests have no address spaces',
-    'Locate the kernel layer.',
     'A VM runs a guest kernel against virtual hardware. A container uses host-kernel isolation and resource controls. These mechanisms can be combined.',
     order(
       'Host physical frame|Guest virtual address|Guest physical frame',
@@ -125,10 +111,8 @@ export const isolation = [
     'Guest page tables identify a guest physical address. A second translation maps that address to host physical memory. Caches can accelerate both stages.',
   ),
   p(
-    'Challenge · Fit Two Services',
+    'Put it together · Fit Two Services',
     'A process namespace isolates names. Which mechanism can also bound a group’s aggregate CPU demand?',
-    'A CPU quota|A new hostname|A new working directory',
-    'Choose a resource controller.',
     'Resource isolation and visibility solve complementary problems. A deployment can combine namespaces with controls that limit CPU and memory.',
     swap('Plan A|Plan B|Plan C', 1, (x) =>
       heat(
@@ -151,8 +135,6 @@ export const isolation = [
   p(
     'A Slow Keystroke',
     'A keypress wakes the editor at time 2, but it first runs at 11. Which interval explains the nine-tick delay?',
-    'Ready queue wait|Disk transfer after dispatch|Firmware startup',
-    'Separate wakeup from execution.',
     'An event can be delivered promptly while the task it wakes remains ready for a long time. Compare wake and switch timestamps before blaming the device.',
     tune(
       'Dispatch tick',
@@ -174,8 +156,6 @@ export const isolation = [
   p(
     'A Busy Idle Lock',
     'CPU use stays high, but almost no requests finish. A trace shows most cycles in lock retries. What is the leading explanation?',
-    'Spin contention|Too many free frames|A directory lookup failure',
-    'Classify useful versus waiting cycles.',
     'A busy core may spend its time repeatedly testing shared state. Measure lock hold times and contention before concluding that more workers will help.',
     compare(
       'Two workers|Four workers|Eight workers',
@@ -194,8 +174,6 @@ export const isolation = [
   p(
     'A Sudden Fault Storm',
     'Throughput collapses as major faults and storage reads surge. What memory measurement would help test for thrashing?',
-    'Active working set versus RAM|CPU clock alone|Directory depth',
-    'Check whether hot pages fit.',
     'Correlated counters suggest a hypothesis. Reducing concurrent hot sets while keeping the access pattern fixed can help distinguish memory pressure from intrinsically slow storage.',
     tune(
       'Active tenants',
@@ -210,8 +188,6 @@ export const isolation = [
   p(
     'Which Memory Is Growing?',
     'A server reserves a large mapping while resident memory stays flat. Is this alone proof of a physical memory leak?',
-    'No|Yes, always|Only if file-backed',
-    'A reservation need not fault in frames.',
     'Compare virtual size, resident pages and retained live objects over equivalent workload cycles. An allocator can also keep freed memory for reuse.',
     swap('Reserve only|Growing live set|Reusable pool', 1, (x) =>
       curve(
@@ -231,8 +207,6 @@ export const isolation = [
   p(
     'The Pipe That Never Ends',
     'A reader waits on an empty pipe after both worker processes exited. What should you inspect first?',
-    'Remaining write descriptors|The CPU cache size|The boot order',
-    'A supervisor may retain a duplicate.',
     'A process tree can pass descriptors through fork. Looking only at the original writer overlooks surviving duplicates in supervisors or helpers.',
     pick(
       'Supervisor write|Consumer read|Helper write|Log file',
@@ -249,8 +223,6 @@ export const isolation = [
   p(
     'A Misleading Write Benchmark',
     'A benchmark times buffered writes and stops before sync. What may the result primarily measure?',
-    'Page cache absorption|Durable media throughput|CPU scheduling fairness',
-    'Where is data when the timer stops?',
     'A burst can be acknowledged while pages remain dirty. Define a durability boundary and include synchronization time when comparing persistent throughput.',
     path(
       'Stop timer',
@@ -264,8 +236,6 @@ export const isolation = [
   p(
     'A Queue Across Layers',
     'A trace spends 2 ms executing, 8 ms runnable and 10 ms waiting for disk, with no overlap. What is total latency?',
-    '20 ms|12 ms|10 ms',
-    'Count each state once.',
     'A wall-clock trace can separate CPU service, queueing and blocked time. Optimizing one component leaves a lower bound set by the others.',
     compare(
       'Double CPU speed|Cut queue in half|Cut disk time in half',
@@ -282,10 +252,8 @@ export const isolation = [
     'The three totals are 19, 16 and 15 ms. Only the disk improvement meets the target with the other delays unchanged.',
   ),
   p(
-    'Challenge · From Keystroke to Disk',
+    'Put it together · From Keystroke to Disk',
     'An editor must confirm that changes to an existing file reached stable storage. Which event is enough under a reliable filesystem and device contract?',
-    'Successful file synchronization|A keypress interrupt|A buffered write return',
-    'Distinguish accepting input from persisting output.',
     'A keystroke can cause an interrupt, a wakeup and a CPU dispatch. Editing occurs in user space. A write can dirty cached pages before the filesystem and driver arrange durable storage.',
     order(
       'Dirty cached page|Wake editor|Confirm success|Dispatch editor|Deliver interrupt|Complete file sync|Edit buffer',

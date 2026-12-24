@@ -144,20 +144,18 @@ try {
     await loc('.sd-summary [data-over=true]').waitFor()
     await page.getByRole('slider').nth(1).fill('100')
     await loc('.sd-summary [data-over=false]').waitFor()
-    await page.getByLabel('Practice answer').fill('test reasoning')
     await loc('.sd-code summary').click()
     await run(programs[unit].expected)
     await page.getByLabel('Python code').fill(programs[unit].code + '\nprint("simulation", 7*6)')
     await run('simulation 42')
-    await loc('.sd-pitch summary').click()
     await page.getByText(r.pitch, { exact: true }).waitFor()
     await checkWidth()
     await click('Reset lab')
-    assert.equal(await page.getByLabel('Practice answer').inputValue(), '')
+    await page.getByRole('button', { name: 'Fail one node', exact: true }).waitFor()
   }
   assert.deepEqual(errors, [])
   console.log(
-    'PASS every page offline, 72 original and edited Python programs, 24 interview questions, 18 request paths, 8 incidents and load drills, bookmarks, saved progress and practice',
+    'PASS every page offline, 72 original and edited Python programs, 24 briefing answers, 18 request paths, 8 incidents and load models, bookmarks, saved progress and practice',
   )
 } finally {
   await browser.close()

@@ -88,15 +88,6 @@ But *within* a program, things are still of different sizes: a text with 20 lett
         ),
       ),
     ],
-    [
-      'Free memory in many small pieces isn’t the same as one big piece. Look for the largest hole, not for the sum.',
-      'Look for the longest unbroken run of free cells. The total number of free cells doesn’t help you here.',
-    ],
-    [
-      'It’s the largest hole that decides, not the sum of all the holes.',
-      'Cells that aren’t next to each other can’t be used together.',
-    ],
-    'It fits into every hole.|It fits exactly into the middle one.|No single hole is that large.|Even further away.',
   ),
   lesson(
     [
@@ -156,15 +147,6 @@ That’s clever. The list costs no additional memory, since it’s made of the f
       ),
     ],
     [],
-    [
-      'Several holes are big enough. Which one should you use? Each strategy has its own idea, and its name says what it is.',
-      'One plan leaves the smallest scrap and doesn’t touch the large hole. Calculate the remainder for each hole.',
-    ],
-    [
-      'The same request goes to different holes, depending on what you’d like to save.',
-      'The tightest hole keeps the large ones free for later.',
-    ],
-    'The first one is large enough, so you stop searching.|5 is just one more than you need.|The largest hole.',
   ),
   lesson(
     [
@@ -210,14 +192,6 @@ If you’ve merged everything in the meantime, you now have to cut it up again. 
       ),
     ],
     [],
-    [
-      'Two free pieces lie side by side, with nothing in between. Is there a reason to keep treating them as two?',
-      'Try each block: what’s free to its left and to its right, and how large is it itself?',
-    ],
-    [
-      'Neighboring gaps can be merged without moving a single byte.',
-      'If a block between two gaps is freed, three pieces turn into one.',
-    ],
   ),
   lesson(
     [
@@ -280,15 +254,6 @@ On average, about a quarter is lost. For the kernel, that’s acceptable, becaus
       ),
     ],
     [],
-    [
-      '',
-      'Eight still fits into a block of eight. What’s the first number that doesn’t fit in there anymore?',
-    ],
-    [
-      'Each request is rounded up to the next power of two.',
-      'Just above a power of two, almost half of the block is wasted.',
-    ],
-    'The next power of two is 4.|It fits exactly.|More than 4, so it takes 8.|It fits exactly.|One too many for 8, so it takes 16.',
   ),
   lesson(
     [
@@ -335,14 +300,6 @@ It’s the same effect. The disk is divided into blocks as well, and the smalles
       ),
     ],
     [],
-    [
-      'If memory comes in fixed portions, the last portion is rarely full. Count the pages first, then compare with what you need.',
-      'Four pages are 16 KiB. How much do you use if 3 KiB are left over?',
-    ],
-    [
-      'The last page is rarely full, and the rest of it belongs to nobody else.',
-      'Only the last page can have leftovers. All the others are completely full.',
-    ],
   ),
   lesson(
     [
@@ -393,14 +350,6 @@ Nearly all allocators today work with such *size classes*. Most requests are sma
       ),
     ],
     [],
-    [
-      'If all the objects have the same size, what do you never have to do again when one is returned?',
-      'There are twelve slots, and four of them should always stay free. What’s left for the live objects?',
-    ],
-    [
-      'With equal slots, any free slot fits. There’s nothing to search and nothing to merge.',
-      'A small reserve makes sure that the next request can be served at once.',
-    ],
   ),
   lesson(
     [
@@ -454,12 +403,6 @@ Watch the *resident* number over several rounds of the same work. If it levels o
       ),
     ],
     [],
-    ['', 'A frame of 4 KiB is needed for each page you touch. How many of them make 12 KiB?'],
-    [
-      'A promise costs nothing. You only pay for the pages you really touch.',
-      'Resident memory grows with the pages touched, not with the size of the reservation.',
-    ],
-    'What was asked for, in full.|Three pages, 4 KiB each.|All the other pages of the gigabyte.',
   ),
   lesson(
     [
@@ -523,14 +466,6 @@ print("cleaned up" if second is None else "still needed: " + str(second))`,
           'still needed',
         ),
       ),
-    ],
-    [
-      'Forget the slots for a moment. How much do the three objects need by themselves, without anything around them?',
-      'Three objects, each in its own slot. Which slot size gives a total of at most twenty?',
-    ],
-    [
-      'The payload is what the program asked for. Everything else is packaging.',
-      'If the slot fits the object exactly, nothing is wasted.',
     ],
   ),
 ]

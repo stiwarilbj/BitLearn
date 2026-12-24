@@ -7,7 +7,6 @@ import {
   cloud,
   compare,
   dial,
-  guess,
   lengths,
   lesson,
   lines,
@@ -101,15 +100,6 @@ So trees are great with sharp rules and clumsy with slopes. A diagonal border tu
         ),
       ),
     ],
-    [
-      '',
-      'A tree with one question has one number to choose. Find the smallest whole number that sends the two shapes to different sides.',
-    ],
-    [
-      'Each example takes one path through the questions and ends at one answer.',
-      'Even a single question can separate two groups if it’s asked at the right place.',
-    ],
-    'Yes at the first question, so its weight never comes up.|6 is not below 6, and it’s light.|Not below 6, and it’s heavy.',
   ),
   lesson(
     [
@@ -159,15 +149,6 @@ You’re trading a perfect score on the training rows for answers that hold up l
       ),
     ],
     [],
-    [
-      'A leaf is pure when everything that landed there has the same label. How many examples it holds plays no part in that.',
-      'Pure means that only one kind is in there. How many examples there are is a different question.',
-    ],
-    [
-      'A leaf is pure if it holds one class only, whatever its size.',
-      'A pure leaf with a single example is still pure, just not very convincing.',
-    ],
-    'All four are circles.|One triangle got in.|Both are triangles.|Two kinds in one leaf.|One circle, nothing else.|Two kinds in here as well.',
   ),
   lesson(
     [
@@ -229,14 +210,6 @@ The two agree nearly all the time. Pick whichever your library uses by default, 
           '',
         ),
       ),
-    ],
-    [
-      '',
-      'Work out how mixed a 0.2 share is, then look for its mirror image. Two sides of the same mix count the same.',
-    ],
-    [
-      'Impurity is highest when two classes are evenly mixed and zero when only one is left.',
-      'Impurity doesn’t care which class is the larger one, so p and 1 − p give the same value.',
     ],
   ),
   lesson(
@@ -301,14 +274,6 @@ print("always right" if right == 4 else "no better than a coin")`,
       ),
     ],
     [],
-    [
-      'A child with nine rows matters more than a child with one. Weigh each impurity by its size before you compare.',
-      'Slide the cut to where each side holds only one shape. That brings the impurity to zero on both sides.',
-    ],
-    [
-      'A split is judged by the average impurity of its children, weighted by their size.',
-      'The best possible split leaves two pure children.',
-    ],
   ),
   lesson(
     [
@@ -367,14 +332,6 @@ That kind of feedback is worth a lot, and you’ll never get it from a tree with
         branch('Fever?{yes~Cough?{yes~Flu;no~Rest};no~Healthy}'),
       ),
     ],
-    [
-      'Compare the errors on held-out data. More depth is only worth it as long as that number goes down.',
-      'Another tree, another curve. Look for the depth where validation error is lowest and stop there.',
-    ],
-    [
-      'The right depth is the one with the fewest errors on data the tree hasn’t seen.',
-      'Every extra level helps until the tree starts asking about accidents.',
-    ],
   ),
   lesson(
     [
@@ -429,14 +386,6 @@ It feels wrong to hide your best column. For a single tree, it is. For the group
 So you can test every row using only the trees that never saw it. You get a validation score for free, without setting anything aside. It’s a lovely trick, and it’s built into most libraries.`,
         waffle('Seen by this tree:63|Never seen:37'),
       ),
-    ],
-    [
-      '',
-      'A crowd is only wise if its members don’t all make the same mistake. Pick what makes the trees different.',
-    ],
-    [
-      'A majority vote is right even when some of the voters are wrong.',
-      'Trees that see different rows and different columns make different mistakes.',
     ],
   ),
   lesson(
@@ -495,14 +444,6 @@ If somebody asks you to predict which customers will leave, start there. You may
           'Typical time to train on a table with 100,000 rows. Your numbers will differ.',
         ),
       ),
-    ],
-    [
-      '',
-      'The estimate is at 7 and should be at 10. See where each update lands and measure how far off it is then.',
-    ],
-    [
-      'In boosting, each new model learns what the previous ones still get wrong.',
-      'A correction helps only if it lands closer to the target than before, so size matters.',
     ],
   ),
   lesson(
@@ -573,14 +514,6 @@ print("the model", "needs it" if right < 6 else "doesn't use it")`,
 Going in this order, you always know what the extra effort has bought you.`,
         steps('One small tree|A forest|Boosting'),
       ),
-    ],
-    [
-      'Look at what each tree needs before it can begin. One kind has to wait for the others.',
-      'Think of the sculptor. The trees come one after another, and each correction is made on purpose a bit smaller than it could be.',
-    ],
-    [
-      'Bagged trees don’t need each other, so they can be trained at the same time.',
-      'Boosting adds corrections one after another, each scaled by a learning rate.',
     ],
   ),
 ]

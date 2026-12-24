@@ -1,5 +1,5 @@
 import { js, python, sql } from '../../run/model.ts'
-import { after, before, between, first, type Examples } from '../../run/lessons.ts'
+import { after, between, type Examples } from '../../run/lessons.ts'
 
 export const examples: Examples = {
   185: [
@@ -52,33 +52,7 @@ chart([n * (n - 1) // 2 for n in range(guests + 1)],
       ),
     ),
   ],
-  188: [
-    first(
-      'Make the phone book a thousand times longer and compare how many steps each search needs.',
-      'One search reads name after name. The other opens the book in the middle and throws half of it away. Both look for the last name, which is the worst case for the first one.',
-      python(
-        `
-names = 1000  # try 1000000
 
-one_by_one = names  # it reads every name
-
-halving = 0
-left = names
-while left > 1:
-    left = (left + 1) // 2
-    halving += 1
-
-print(names, "names")
-print("one by one:", one_by_one, "steps")
-print("halving:   ", halving, "steps")`,
-        'Use a million names: `1000000`.',
-        'names = 1000  ~> names = 1000000  ',
-        'halving:    20 steps',
-      ),
-      'The slow search got a thousand times slower. The other one needed only ten more steps.',
-      'Big O is about growth. If the work halves every time, even a huge input costs just a few extra steps.',
-    ),
-  ],
   190: [
     between(
       'Count the looks, not the seconds',
@@ -179,36 +153,7 @@ LIMIT 1;  -- try LIMIT 2`,
       ),
     ),
   ],
-  194: [
-    first(
-      'Find a word in which no letter is unique, so that the program answers “none”.',
-      'The first walk counts every letter. The second walk goes through the word again, in order, and stops at the first letter with a count of 1.',
-      js(
-        `
-const word = 'stress' // change me
 
-const count = {}
-for (const letter of word) {
-  count[letter] = (count[letter] ?? 0) + 1
-}
-console.log(count)
-
-let answer = 'none'
-for (const letter of word) {
-  if (count[letter] === 1) {
-    answer = letter
-    break
-  }
-}
-console.log('first unique letter:', answer)`,
-        'Every letter has to appear at least twice, as in `noon`.',
-        "'stress' // change me ~> 'noon'",
-        'first unique letter: none',
-      ),
-      'In “noon” both letters appear twice. The second walk reaches the end without finding a 1.',
-      'Counting and choosing are two different jobs. Two short walks are still faster than comparing all pairs.',
-    ),
-  ],
   196: [
     between(
       'Any distance with one subtraction',
@@ -310,36 +255,7 @@ else console.log(text[left], 'does not match', text[right])`,
       ),
     ),
   ],
-  204: [
-    first(
-      'Fix the program so that the numbers keep their order.',
-      'All zeros should move to the back. This version swaps each zero with the last item, which is quick but shuffles the rest. The other rule only ever writes to the next free place at the front.',
-      python(
-        `
-numbers = [4, 0, 7, 0, 2, 9]
-keep_order = False  # try True
 
-if keep_order:
-    free = 0                       # next free place
-    for i in range(len(numbers)):
-        if numbers[i] != 0:
-            numbers[free], numbers[i] = numbers[i], numbers[free]
-            free += 1
-else:
-    end = len(numbers) - 1
-    for i in range(len(numbers)):
-        if numbers[i] == 0 and i < end:
-            numbers[i], numbers[end] = numbers[end], numbers[i]
-            end -= 1
-print(numbers)`,
-        'Set `keep_order` to `True`.',
-        'keep_order = False  # try True ~> keep_order = True',
-        '[4, 7, 2, 9, 0, 0]',
-      ),
-      'The slow finger marks the next free place, and the fast one brings the numbers in their old order.',
-      'Two fingers that walk in the same direction can tidy a list in place without mixing it up.',
-    ),
-  ],
   205: [
     between(
       'Add one, drop one',
@@ -560,32 +476,7 @@ console.log(problem || 'all brackets match')`,
       ),
     ),
   ],
-  218: [
-    first(
-      'Press undo often enough that only the letter “c” is left.',
-      'The keyboard puts every letter on a pile. Undo takes the top one off again, so the last letter you typed is always the first to disappear.',
-      js(
-        `
-const keys = ['c', 'a', 't', 's', 'undo'] // add more 'undo'
 
-const pile = []
-for (const key of keys) {
-  if (key === 'undo') {
-    if (pile.length > 0) pile.pop() // nothing left? do nothing
-  } else {
-    pile.push(key)
-  }
-  console.log(key.padEnd(5), '→', pile.join('') || '(empty)')
-}
-console.log('text: "' + pile.join('') + '"')`,
-        'Three letters have to go. One undo is there, so add two more.',
-        "'undo'] // add ~> 'undo', 'undo', 'undo'] // add",
-        'text: "c"',
-      ),
-      'Each undo removes the newest letter: first s, then t, then a. The c was typed first, so it goes last.',
-      'A stack gives back things in reverse order. That’s exactly what undo needs.',
-    ),
-  ],
   219: [
     between(
       'Cold days wait on a pile',
@@ -777,32 +668,7 @@ print("height:", height(tree))`,
       ),
     ),
   ],
-  234: [
-    first(
-      'Keep the five best scores instead of the three best.',
-      'The podium is a small heap with the weakest winner on top. A new score only has to beat that one. If it does, the weakest leaves, and nobody else has to move.',
-      python(
-        `
-import heapq
-scores = [50, 80, 20, 95, 60, 70, 99, 40, 85]
-places = 3  # try 5
 
-podium = []
-for score in scores:
-    heapq.heappush(podium, score)
-    if len(podium) > places:
-        out = heapq.heappop(podium)  # the weakest leaves
-        print(score, "comes in,", out, "goes out")
-
-print("best:", sorted(podium, reverse=True))`,
-        'Change `places` to `5`.',
-        'places = 3  ~> places = 5  ',
-        'best: [99, 95, 85, 80, 70]',
-      ),
-      'The heap never holds more than six scores, however long the list is.',
-      'To find the k largest, keep a heap of size k with the smallest on top. You never have to sort everything.',
-    ),
-  ],
   237: [
     between(
       'Sort once, then compare with the last block',
@@ -882,37 +748,7 @@ print(len(seen), "shows:", seen)`,
       ),
     ),
   ],
-  241: [
-    first(
-      'Give Ann a new friend, so that Eve is only two steps away.',
-      'The search spreads like a ripple. First come all friends of Ann, then their friends, and so on. The first time it reaches someone, it has found the shortest way.',
-      python(
-        `
-friends = {
-    "Ann": ["Bo"],  # add "Di"
-    "Bo": ["Ann", "Cy"],
-    "Cy": ["Bo", "Di"],
-    "Di": ["Cy", "Eve"],
-    "Eve": ["Di"],
-}
 
-steps = {"Ann": 0}
-line = ["Ann"]
-while line:
-    person = line.pop(0)  # the one who waited longest
-    for friend in friends[person]:
-        if friend not in steps:
-            steps[friend] = steps[person] + 1
-            line.append(friend)
-print(steps)`,
-        'Di knows Eve. Introduce Ann to Di.',
-        '"Ann": ["Bo"],  # add "Di" ~> "Ann": ["Bo", "Di"],',
-        "'Eve': 2",
-      ),
-      'Ann reaches Di in one step and Eve in two. The ripple finds the short way before the long one.',
-      'Breadth-first search finds the fewest hops, because it finishes one distance before it starts the next.',
-    ),
-  ],
   242: [
     between(
       'One small change turns a ripple into a dive',
@@ -939,36 +775,7 @@ for number, place in enumerate(order):
       ),
     ),
   ],
-  245: [
-    first(
-      'Two steps wait for each other, so the cake never gets done. Remove the rule that makes no sense.',
-      'Each step waits for others. Whoever waits for nothing may start, and finishing a step can free the next one. If steps are left over and none is free, the plan has a circle.',
-      python(
-        `
-waits_for = {
-    "mix":   [],
-    "bake":  ["mix", "eat"],  # eat first?
-    "frost": ["bake"],
-    "eat":   ["frost"],
-}
 
-done = []
-while len(done) < len(waits_for):
-    free = [s for s in waits_for if s not in done
-            and all(w in done for w in waits_for[s])]
-    if not free:
-        print("stuck! nothing is free")
-        break
-    done.append(free[0])
-print("order:", done)`,
-        'You don’t have to eat the cake before you bake it. Remove `eat` from that line.',
-        '["mix", "eat"],  # eat first? ~> ["mix"],',
-        "order: ['mix', 'bake', 'frost', 'eat']",
-      ),
-      'Without the circle, there’s always at least one step that waits for nothing.',
-      'A plan with prerequisites works exactly when it has no circle. Taking the free steps one by one finds an order, or proves there’s none.',
-    ),
-  ],
   246: [
     between(
       'Ask who speaks for you',

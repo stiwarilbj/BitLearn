@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, curve, fan, fmt, heat, probs, softmax, swap, tune } from '../model.ts'
-import { build, fill, match, place, rank, sketch, sort } from '../../play/model.ts'
 import {
   arcs,
   choose,
@@ -9,6 +8,7 @@ import {
   dial,
   formula,
   lengths,
+  lesson,
   lines,
   live,
   page,
@@ -18,14 +18,13 @@ import {
   story,
   strip,
   talk,
-  teach,
   tiles,
   versus,
   waffle,
 } from '../../read/model.ts'
 
 export const attention = [
-  teach(
+  lesson(
     [
       page(
         'What does “it” mean?',
@@ -85,18 +84,8 @@ Still, "ask" and "answer" are only words so far. A computer needs numbers for th
         stack('Project|Score|Share out|Mix', 0),
       ),
     ],
-    [
-      'Looking for something, advertising something and handing something over are three separate jobs.',
-      'A better-matched query puts most of its attention on the word that helps.',
-    ],
-    match(
-      'You walk into a library to find out how volcanoes work. Match each part of the visit with what it does in the search.',
-      'Your question=Says what you need|The titles on the spines=Say what each book offers|The text inside the books=Is what you take away',
-      'Think about what you compare first, and what you get at the end.',
-      'You compare your question with titles, not with whole books. Only after choosing do you read the contents. Attention calls these parts the query, the keys and the values.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One vector, three outfits',
@@ -157,19 +146,8 @@ A mix-up here is easy to make in code, because all three have similar shapes and
         formula('query:the word looking|·|key:the word looked at|=|score:how well they fit'),
       ),
     ],
-    [
-      'The query and key settle how much. The value settles what.',
-      'Scores come from queries and keys alone. Values join later.',
-    ],
-    fill(
-      'Complete the description of one attention step.',
-      'The [query] is compared with every [key]. The result decides how much of each [value] to take.',
-      'mask|token ID',
-      'Question first, then the titles, then the contents.',
-      'Two of the three are used for matching. The third is what actually gets passed on.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Score every candidate',
@@ -216,19 +194,8 @@ For that you need numbers that are all positive and add up to 1. You already kno
       ),
     ],
     [],
-    [
-      'A score depends on the pair, so the same query ranks different keys differently.',
-      'Raising one part of the query lifts every key that uses that part.',
-    ],
-    rank(
-      'The query is [1, 2]. Rank these keys by their score, highest first.',
-      '[0, 3]|[2, 1]|[1, 0]|[0, −1]',
-      ['Best match', 'Worst match'],
-      'Multiply first by first and second by second, then add. The query cares twice as much about the second number.',
-      'The scores are 6, 4, 1 and −2. The second number of a key counts double here, because the query has a 2 in that place.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Scores that shout',
@@ -283,21 +250,8 @@ You'll meet this pattern again. A design works on a small scale, gets wider, and
         ),
       ),
     ],
-    [
-      'Random contributions partly cancel, so the typical score grows with the square root of the width.',
-      'Dividing by √d keeps a ranking visible without letting the winner take everything.',
-    ],
-    sketch(
-      'Sketch how large a typical dot product gets as keys get wider, when each term is as likely to be positive as negative.',
-      '1|64|128|192|256',
-      '15689',
-      ['Key width', 'Typical size'],
-      'Ups and downs cancel more and more. Does the line keep its slope?',
-      'The sizes go roughly 1, 8, 11, 14 and 16. The curve bends over because the ups and downs partly cancel, and it follows a square root.',
-      1,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Hiding a word properly',
@@ -358,12 +312,8 @@ The recipe never changes. Put minus infinity where the score would be, do it bef
         ]),
       ),
     ],
-    [
-      'The mask has to act on scores before softmax, so that the allowed words still share 100%.',
-      'A score of zero is not the same as no share. Only minus infinity removes a word completely.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Only the gaps count',
@@ -421,21 +371,8 @@ It's still worth knowing. Custom code creeps in sooner or later, and "divide the
         ),
       ),
     ],
-    [
-      'Adding the same amount to every score leaves the shares exactly where they were.',
-      'Moving the top score to zero makes the sum safe without changing its answer.',
-    ],
-    place(
-      'Scores of 3, 1 and 0 give the first word 84%. Someone adds 100 to all three scores. What share does the first word get now?',
-      [0, 100, 84],
-      '%',
-      'Have the gaps between the scores changed?',
-      'Still 84%. The first word is ahead by 2 and 3, just as before, and those gaps are all softmax looks at.',
-      1,
-      2,
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Take a bit of each',
@@ -513,20 +450,8 @@ What the word walks away with is new. It isn't its old vector and it isn't any n
         ),
       ),
     ],
-    [
-      'The output is a weighted sum, so each word contributes its share times its value.',
-      'Moving the weights slides the output anywhere between the values, and nowhere else.',
-    ],
-    build(
-      'One word offers the value 2 and another offers 10. Choose the contributions that give an output of 4.',
-      '75% of 2:1.5|25% of 2:0.5|75% of 10:7.5|25% of 10:2.5',
-      4,
-      '',
-      'The two shares also have to add up to 100%.',
-      '1.5 + 2.5 = 4. Three quarters of the attention went to the smaller value, so the result stays closer to 2 than to 10.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'The whole head on one page',
@@ -583,16 +508,5 @@ That feels cramped, and there's an easy cure. Use more heads.`,
         waffle('The noun:55|The verb:45'),
       ),
     ],
-    [
-      'Scores compare words with words, so they form a square. Everything else has one row per word.',
-      'Each step uses the result of the one before, from projections to the final mix.',
-    ],
-    sort(
-      'A head reads T words, and its vectors have d numbers. Which shape does each block have?',
-      'T × T|T × d',
-      'Scores>0|The causal mask>0|Shares after softmax>0|Queries>1|Values>1|The mixed output>1',
-      'Is it about pairs of words, or about one word at a time?',
-      'Anything that relates words to other words is a square table. Anything that describes single words has one row of d numbers for each.',
-    ),
   ),
 ]

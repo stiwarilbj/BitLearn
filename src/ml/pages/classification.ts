@@ -80,15 +80,6 @@ One is written in Python and says \`>=\`. The other lives in the app and says \`
         ),
       ),
     ],
-    [
-      '',
-      'The scores are fixed, and only the cutoff is yours. Find the lowest whole number that keeps the two groups on different sides.',
-    ],
-    [
-      'A threshold turns a smooth score into a hard yes or no.',
-      'The model supplies the score, and a separate choice decides where yes begins.',
-    ],
-    'Far below the line.|Exactly at the line, and that counts.|A hair too low.|Clearly above the line.|Nowhere near the line.|Above the line, so it rings.',
   ),
   lesson(
     [
@@ -154,14 +145,6 @@ You know a way out already. Give the model a new column, such as *distance from 
         ruler('5:Discount|40:Full price|80:Discount', 'years'),
       ),
     ],
-    [
-      'Set the score to zero and see where that happens. Everything on one side of that point counts as positive.',
-      'The boundary is now given in the units of the input. Slide it until no shape is on the wrong side.',
-    ],
-    [
-      'A linear score changes its sign at one place, and that place is the boundary.',
-      'You can describe the same boundary by a score of zero or by a value of the input.',
-    ],
   ),
   lesson(
     [
@@ -216,11 +199,6 @@ Look at how slowly it closes the gap. Every extra 2.3 points cut the remaining d
 Where the line is clipped, it’s flat. No slope means that gradient descent has nothing to follow, so the worst mistakes would never get fixed. The sigmoid always has a bit of slope, even far out.`,
         lines('Sigmoid:2 5 12 27 50 73 88 95 98|Clipped line:0 0 0 25 50 75 100 100 100', 'Score', '%'),
       ),
-    ],
-    ['', 'Zero is the point of balance. Ask on which side of it each score lies.'],
-    [
-      'The sigmoid turns any score into a value between 0 and 1, with zero mapped to one half.',
-      'A higher score always gives a higher probability, and above zero it’s more than one half.',
     ],
   ),
   lesson(
@@ -289,15 +267,6 @@ In that case you ask separate yes-or-no questions, with one sigmoid for each. *I
         ),
       ),
     ],
-    [
-      '',
-      'Two things have to be true of a probability distribution. No value may be negative, and together they have to make 1.',
-    ],
-    [
-      'The most likely class wins, even if it’s only just ahead.',
-      'Probabilities for classes that exclude each other have to add up to exactly 1.',
-    ],
-    'Nearly everything is on cat.|One point ahead means very little.|The top two are almost level.',
   ),
   lesson(
     [
@@ -355,12 +324,6 @@ Log loss reacts to *every* small change in the probability. From 0.51 to 0.52 th
         ),
       ),
     ],
-    ['', 'It’s a no this time. A good forecast for a no is one that puts little on yes.'],
-    [
-      'Log loss punishes confident mistakes far more than hesitant ones.',
-      'For a case that is really negative, lowering the predicted probability lowers the loss.',
-    ],
-    'Confident and right.|Leaning the right way.|Leaning the wrong way.|Nearly ruled out what then happened.',
   ),
   lesson(
     [
@@ -433,15 +396,6 @@ You’ll meet two of those curves in the unit on evaluation. They let you compar
         lines('Fires caught:100 100 98 92 80 58 30|False alarms:90 62 38 20 9 3 1', 'Threshold', '%'),
       ),
     ],
-    [
-      'Moving the threshold trades one kind of mistake for the other. Picture the bar going up, and ask who can still get over it.',
-      'Every real positive has to stay on the yes side. See how far up you can push the cutoff before you lose the first one.',
-    ],
-    [
-      'Raising the threshold trades false alarms for missed cases.',
-      'The lowest-scoring positive decides how high the cutoff can go without missing any.',
-    ],
-    'Fewer cases reach a higher bar.|Some of them drop out too.|Real cases can drop out as well.|What isn’t caught is missed.',
   ),
   lesson(
     [
@@ -491,14 +445,6 @@ The best spot jumps to the right, although the model and the cases are the same.
       ),
     ],
     [],
-    [
-      '',
-      'Work out the total bill for each option. The number of mistakes doesn’t tell you who is cheapest.',
-    ],
-    [
-      'A price on each kind of mistake turns “which model is better?” into simple arithmetic.',
-      'The option with the fewest mistakes isn’t always the cheapest one.',
-    ],
   ),
   lesson(
     [
@@ -555,14 +501,6 @@ If it says 0.2 where the truth is five in ten, your careful calculation gives a 
 When a decision goes wrong, look at which of the three failed. Retraining the model won’t help if the prices were never right.`,
         steps('Add up the evidence|Turn it into a probability|Weigh the costs|Decide'),
       ),
-    ],
-    [
-      'Compare what each action costs on average. A score of 0.3 means three real cases among ten that look like this.',
-      'False alarms are now what you can’t accept. Find the lowest cutoff that leaves none, and notice what gets lost on the way.',
-    ],
-    [
-      'If a miss is expensive, it can pay to flag a case that is probably harmless.',
-      'A cutoff above the highest negative removes all false alarms and may drop real cases too.',
     ],
   ),
 ]

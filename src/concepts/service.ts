@@ -3,8 +3,7 @@ export const service = [
   question(
     'When a cache pays off',
     'A cache takes 2 ms to check. A miss adds 20 ms. What determines whether it helps on average?',
-    'The hit rate and the costs of both paths|Only the time for a cache hit|Only the number of stored entries',
-    'Every request pays for lookup.',
+    'The hit rate and the costs of both paths',
     'Average latency is lookup cost plus the miss probability times the extra miss cost. A low hit rate can make caching slower.',
     tune('Hit rate in tenths', 10, 8, (x) =>
       bars(
@@ -23,8 +22,7 @@ export const service = [
   question(
     'A cache miss',
     'On a cache-aside read, who fetches a missing value?',
-    'The application|The cache transparently fetches every miss itself|The database pushes the value before any read',
-    'The cache is consulted explicitly.',
+    'The application',
     'The application looks up a key, falls back to the source on a miss and can populate the cache for subsequent reads.',
     order(
       'Store copy|Ask cache|Reply|Read source',
@@ -39,8 +37,7 @@ export const service = [
   question(
     'How stale is too stale?',
     'A price is cached for 60 seconds and changes one second later. With no invalidation, how long might the old price still be served?',
-    'Up to 59 more seconds|Up to 60 more seconds after each hit|Exactly one second',
-    'The expiry clock started at the fill.',
+    'Up to 59 more seconds',
     'A fixed TTL limits age since insertion. A source change just after insertion can leave most of that interval stale.',
     tune(
       'TTL in seconds',
@@ -64,8 +61,7 @@ export const service = [
   question(
     'Invalidate too early',
     'A writer deletes a cached value before the database commit. How can stale data reappear?',
-    'A reader refills from the old committed row|Deleting the cache forces pending writes to commit|The TTL automatically tracks the database version',
-    'Insert a read between the two actions.',
+    'A reader refills from the old committed row',
     'An early delete opens a gap for old data to return. Committing before invalidating avoids that particular gap.',
     order(
       'Read and refill old row|Commit new row|Later hit sees old data|Delete cached value',
@@ -80,8 +76,7 @@ export const service = [
   question(
     'One hot key expires',
     'A popular object expires and 500 requests arrive at once. What can reduce identical origin reads?',
-    'Coalesce concurrent loads for that key|Give every reader an independent refresh|Expire every key together',
-    'All readers want the same value.',
+    'Coalesce concurrent loads for that key',
     'A single in-flight load can serve waiting requests for an identical key. Its scope matters across processes.',
     positive('Independent servers', 10, 5, (x) =>
       bars(
@@ -98,8 +93,7 @@ export const service = [
   question(
     'Validate a saved copy',
     'A browser has stale content and a matching ETag. How can it avoid downloading unchanged bytes?',
-    'Send If-None-Match with the saved tag|Discard the validator|Assume every stale entry is still valid',
-    'Ask the server to compare versions.',
+    'Send If-None-Match with the saved tag',
     'A conditional GET lets the origin answer 304 when the saved representation matches. The browser can reuse its stored body.',
     swap('No validator|Tag v5|Tag v4', 1, (x) =>
       scene(
@@ -116,8 +110,7 @@ export const service = [
   question(
     'The eviction victim',
     'A full cache receives D after A, B, C, A. Why can FIFO and LRU evict different keys?',
-    'A hit changes recency but not arrival order|A hit changes insertion order in FIFO|LRU evicts the least frequent key',
-    'The last A is a hit.',
+    'A hit changes recency but not arrival order',
     'FIFO preserves insertion order. LRU promotes A on access, leaving B least recently used.',
     swap('FIFO|LRU', 1, (x) =>
       ribbon('Oldest → newest', x ? 'C|A|D' : 'B|C|D', 'Capacity three. Process A, B, C, A, D.', [2]),
@@ -128,10 +121,9 @@ export const service = [
     'A scan of many one-use keys can evict a small hot set. I would consider a policy that also tracks frequency or restricts admission.',
   ),
   question(
-    'Challenge · Whose response is this?',
+    'Put it together · Whose response is this?',
     'A shared cache keys account pages only by path. Why is that dangerous?',
-    'Different viewers may receive another person’s page|A private account is isolated by the path alone|Different cookies always imply separate cache entries',
-    'Which context changes the output?',
+    'Different viewers may receive another person’s page',
     'When results depend on identity, reusing a public path entry across viewers can disclose private data. Keep sensitive responses out of shared storage.',
     pick(
       'Check access on each request|Reuse one public entry|Mark sensitive response no-store|Trust the page title',
@@ -150,8 +142,7 @@ export const service = [
   question(
     'What does timeout mean?',
     'A client’s deadline expires after sending a write. Which conclusion is justified?',
-    'The outcome is unknown to the client|The write definitely failed|The server definitely crashed',
-    'The response path may fail independently.',
+    'The outcome is unknown to the client',
     'A timeout describes what the caller observed. It cannot distinguish a lost request, slow operation or lost acknowledgment.',
     pick(
       'Request lost|Commit then reply lost|Still queued|Caller already received success on time',
@@ -170,8 +161,7 @@ export const service = [
   question(
     'Read your own write',
     'A user saves a profile then refreshes and sees the old name. Replication is asynchronous. What might explain it?',
-    'The read reached a lagging replica|A write acknowledgment means every replica applied it|The session automatically pins all reads to the writer',
-    'Which node served the refresh?',
+    'The read reached a lagging replica',
     'A successful primary commit can precede replica application. Session guarantees can require reads at least as new as a client’s last acknowledged write.',
     tune('Replica version', 10, 7, (x) =>
       scene(
@@ -189,8 +179,7 @@ export const service = [
   question(
     'Quorum overlap',
     'In a fixed set of five replicas, a write reaches three. How many replies guarantee a read set intersects it?',
-    'Three|Two|One',
-    'At most two replicas missed the write.',
+    'Three',
     'Read size plus write size must exceed the replica count to force overlap. Intersection alone does not specify which version wins.',
     positive('Read replies', 7, 4, (x) =>
       bars(
@@ -207,8 +196,7 @@ export const service = [
   question(
     'A network split',
     'Two disconnected regions each approve a sale against the same last seat. Which guarantee is broken?',
-    'One globally consistent inventory|A stable ordering of requests within each region|The ability to look up local seat data',
-    'Neither can observe the other sale.',
+    'One globally consistent inventory',
     'If both sides must independently succeed for the same exclusive resource, they can disagree with any valid single-copy history. A consistent authority can instead refuse some operations.',
     swap('Both accept|Majority only|Both reject', 1, (x) =>
       grid(
@@ -225,8 +213,7 @@ export const service = [
   question(
     'Duplicate deliveries',
     'A consumer updates its database and crashes before acknowledging a message. What may happen after restart?',
-    'The broker can deliver the same message again|The broker undoes the database transaction|Acknowledgment is guaranteed by the update',
-    'Identify the two separate systems.',
+    'The broker can deliver the same message again',
     'At-least-once delivery can replay work whose acknowledgment is missing. Store a processed ID with the local effect to make repeated handling safe.',
     order(
       'Acknowledge broker|Apply balance change|Begin local transaction|Commit both records|Claim message ID',
@@ -241,8 +228,7 @@ export const service = [
   question(
     'Shards and replicas',
     'A dataset no longer fits on one machine. Which change directly partitions the data?',
-    'Shard by a distribution key|Add another full replica|Create a second local index',
-    'Compare distinct bytes per node.',
+    'Shard by a distribution key',
     'Sharding divides ownership of different records. Replication stores additional copies for availability or read scaling. They can be combined.',
     positive('Equal shards', 8, 4, (x) =>
       bars(
@@ -261,8 +247,7 @@ export const service = [
   question(
     'Clocks disagree',
     'Service B logs a receive time earlier than A’s send time. What still establishes the dependency?',
-    'The matching send and receive of that message|The host with the smaller timestamp always ran first|The order in which the logs reached a collector',
-    'A message cannot arrive before it was sent.',
+    'The matching send and receive of that message',
     'Clock skew can invert timestamp order across hosts. Message edges and local program order establish a causal partial order.',
     tune('Receiver clock before event', 8, 6, (x) =>
       bars(
@@ -277,10 +262,9 @@ export const service = [
     'No. Causality implies increasing timestamps, but concurrent events can also have different clock values.',
   ),
   question(
-    'Challenge · An expired lease',
+    'Put it together · An expired lease',
     'A worker pauses, its lease expires and a successor starts. How can the store reject a late write from the old worker?',
-    'Check monotonically increasing fencing tokens|Trust lease expiry to stop the old process|Renew the old lease after sending the write',
-    'Who can reject the actual mutation?',
+    'Check monotonically increasing fencing tokens',
     'A lease alone cannot stop paused code from resuming. The resource can enforce fencing by atomically rejecting tokens below the highest accepted generation.',
     pick(
       'Token 8|Token 10|Token 9|Token 7',

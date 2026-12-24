@@ -16,8 +16,7 @@ export const network = [
   question(
     'An address changes',
     'A site moved but some users still reach its old IP. Why?',
-    'Resolvers can reuse an unexpired DNS answer|DNS uses the original address for the life of a domain|All resolvers update only at midnight',
-    'Check the answer’s remaining lifetime.',
+    'Resolvers can reuse an unexpired DNS answer',
     'A resolver can cache a record for its TTL. Updating the authority cannot instantly replace copies already cached.',
     tune('Minute', 10, 6, (x) =>
       scene(
@@ -35,8 +34,7 @@ export const network = [
   question(
     'Who answers DNS?',
     'Your laptop asks one resolver for a name it has never seen. Who usually follows referrals on its behalf?',
-    'Recursive resolver|The authoritative server for the destination|The local default gateway acting only as a router',
-    'Separate the client from its resolver.',
+    'Recursive resolver',
     'On a cold lookup the recursive resolver can ask a root server for a delegation, follow it to a top-level domain and then ask the zone authority.',
     order(
       'Zone answer|Ask resolver|Top-level referral|Root referral|Return IP',
@@ -57,8 +55,7 @@ export const network = [
   question(
     'Picking a route',
     'A router has two matching prefixes of lengths 8 and 24. What ordinarily wins?',
-    'The more specific matching prefix|The numerically smaller next hop|The route covering more addresses',
-    'More matching bits narrow the network.',
+    'The more specific matching prefix',
     'Within one forwarding table, longest-prefix matching selects the most specific applicable route.',
     swap('10.2.8.1|10.2.7.9|8.8.8.8', 1, (x) =>
       grid('Prefix|Exit', ['0.0.0.0/0|A', '10.0.0.0/8|B', '10.2.7.0/24|C'], 'Highlighted route wins.', [
@@ -73,8 +70,7 @@ export const network = [
   question(
     'One listening port',
     'How does one server port support simultaneous TCP clients?',
-    'Connections have distinct endpoint tuples|Each accepted socket gets a new server port|The server multiplexes clients on one TCP byte stream',
-    'Include both ends of the flow.',
+    'Connections have distinct endpoint tuples',
     'Within TCP, the local and remote IP addresses and ports distinguish established connections. A listener can accept many such sockets.',
     pick(
       'A:4201|A:4200|B:4200|B:4201',
@@ -93,8 +89,7 @@ export const network = [
   question(
     'Opening a connection',
     'What does the TCP three-way handshake establish?',
-    'Initial sequence state in both directions|An encrypted channel on its own|An application login',
-    'Each end advertises a starting sequence.',
+    'Initial sequence state in both directions',
     'Both endpoints send a SYN and get an acknowledgment. A SYN consumes one sequence number even without payload.',
     tune('Acknowledgment', 10, 8, (x) =>
       grid(
@@ -112,8 +107,7 @@ export const network = [
   question(
     'Packets out of order',
     'Bytes 1–3 and 7–9 arrive. Why can a TCP reader still be waiting for byte 7?',
-    'A gap blocks in-order delivery|The receiver exposes only complete application messages|It must wait for the sender to close',
-    'Find the earliest missing byte.',
+    'A gap blocks in-order delivery',
     'TCP exposes an ordered byte stream. A receiver may buffer later bytes while waiting for the missing range.',
     tune('Gap bytes recovered', 3, 2, (x) =>
       line(
@@ -130,8 +124,7 @@ export const network = [
   question(
     'Late is useless',
     'A live game sends frequent position snapshots. Why might it use UDP?',
-    'The application can discard obsolete updates|UDP automatically retransmits only the newest update|UDP guarantees lower delay on every path',
-    'A new snapshot supersedes an old one.',
+    'The application can discard obsolete updates',
     'UDP preserves datagram boundaries without guaranteeing delivery or order. The application can prioritize timeliness while managing traffic responsibly.',
     swap('Take last arrival|Take newest sequence|Wait for every update', 1, (x) =>
       scene(
@@ -146,10 +139,9 @@ export const network = [
     'I need a durable acknowledged outcome for a purchase. I would use reliable delivery plus an application request ID to resolve retries.',
   ),
   question(
-    'Challenge · A fast link feels slow',
+    'Put it together · A fast link feels slow',
     'A tiny response takes 240 ms across a high-bandwidth link. Which cost can dominate?',
-    'Several sequential network round trips|The time to transmit a few response bytes alone|A higher bandwidth always reduces round-trip time',
-    'Trace dependencies before comparing bandwidth.',
+    'Several sequential network round trips',
     'Latency is the wait for each dependent exchange. Bandwidth limits bytes per second once enough data is in flight.',
     compare(
       'Cold|DNS cached|Connection open',
@@ -170,8 +162,7 @@ export const network = [
   question(
     'Reading without changing',
     'Why should an email link avoid deleting a record with GET?',
-    'A previewer may fetch a safe link automatically|GET prevents the server from changing state|Every GET requires a confirmation dialog',
-    'Consider prefetching.',
+    'A previewer may fetch a safe link automatically',
     'HTTP defines safe methods in terms of requested effects. A GET can be automated by browsers and crawlers. Destructive actions need deliberate authorized requests.',
     pick(
       'Read invoice|Cancel order|Load thumbnail|Transfer funds',
@@ -186,8 +177,7 @@ export const network = [
   question(
     'Repeat the request',
     'A client repeats PUT with an identical full replacement. What does idempotence mean?',
-    'Repeating has the same intended effect as doing it once|The response bytes must match|Every call succeeds',
-    'Think about final resource state.',
+    'Repeating has the same intended effect as doing it once',
     'Setting a value to an absolute target can be repeated. Adding a delta changes state again if repeated without deduplication.',
     tune('Attempts', 4, 3, (x) =>
       bars(
@@ -206,8 +196,7 @@ export const network = [
   question(
     'Created or accepted?',
     'A video export is queued for later rendering. Which HTTP status specifically indicates acceptance for later processing?',
-    '202 Accepted|204 No Content|200 OK with a completed result',
-    'The result may still fail.',
+    '202 Accepted',
     'A 202 response indicates that processing was accepted. A job resource lets clients inspect progress and final errors.',
     order(
       'Poll status|Create job request|Download result|Receive job URL|Observe success',
@@ -226,8 +215,7 @@ export const network = [
   question(
     'The browser boundary',
     'A page can reach a second origin but its script cannot read the response. What might explain that?',
-    'The response lacks the required CORS permission|A successful HTTP status guarantees script access|CORS blocks every request before the server sees it',
-    'Sending and reading differ.',
+    'The response lacks the required CORS permission',
     'Browser origin rules limit script access to responses. A permitted simple request can reach a server even if the browser withholds its result.',
     pick(
       'https://app.test/a|https://app.test:443/b|http://app.test/a|https://api.test/a',
@@ -242,8 +230,7 @@ export const network = [
   question(
     'Multiplexed streams',
     'Why can HTTP/2 deliver a small response while a larger response is still in progress?',
-    'Frames from different streams can interleave|Each stream always owns a separate TCP connection|Streams deliver only in request order',
-    'Follow stream IDs.',
+    'Frames from different streams can interleave',
     'HTTP/2 can share a TCP connection across multiple streams. Interleaving lets a short response finish without waiting for an entire large body.',
     swap('Sequential|Interleave', 1, (x) =>
       line(
@@ -261,8 +248,7 @@ export const network = [
   question(
     'A moving page boundary',
     'An item is inserted at the front between requests for pages one and two. Why might an offset repeat a result?',
-    'The previous last item shifted right|Offsets bind to the previous final ID|Sorting by ID freezes a snapshot',
-    'Recompute positions after insertion.',
+    'The previous last item shifted right',
     'Offsets count positions in the current result. A cursor can instead request keys beyond the last stable sort key.',
     swap('Offset 2|IDs below 8|Offset 1', 1, (x) =>
       grid(
@@ -279,8 +265,7 @@ export const network = [
   question(
     'Evolving a contract',
     'Old clients ignore unknown fields but require a string name. Which change preserves that contract?',
-    'Add an optional nickname|Rename name to displayName|Return name as an object',
-    'Consider a deployed reader.',
+    'Add an optional nickname',
     'An additive field is compatible with these tolerant readers. Removing a required key or changing its type invalidates assumptions.',
     pick(
       'Keep name as text|Remove name|Add optional color|Allow name to be null',
@@ -297,10 +282,9 @@ export const network = [
     'I would serve both fields during migration, test old and new readers and retire the old contract only after supported clients migrate.',
   ),
   question(
-    'Challenge · From URL to pixels',
+    'Put it together · From URL to pixels',
     'A waterfall shows a fast HTML response but the first visible content appears late. What should you inspect next?',
-    'Render-blocking resources and main-thread work|Repeat the DNS lookup measurement alone|Only compare HTML response sizes',
-    'A response is not a painted page.',
+    'Render-blocking resources and main-thread work',
     'The browser parses HTML, resolves styles, computes layout and paints. A blocking stylesheet or a long task can delay visible output.',
     tune('CSS wait in ms', 80, 35, (x) =>
       budget(

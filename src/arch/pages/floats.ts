@@ -3,7 +3,6 @@ import { bars } from '../../llm/model.ts'
 import {
   balance,
   choose,
-  cloud,
   code,
   compare,
   dial,
@@ -23,16 +22,6 @@ import {
   walk,
 } from '../../read/model.ts'
 
-// The first numbers of the tiny format, from zero to a little past the smallest normal one.
-const steps16 = (all: boolean) =>
-  cloud(
-    Array.from({ length: 21 }, (_, i) => i)
-      .filter((i) => all || !i || i > 15)
-      .map((i) => i * 0.48 + ' 5 ' + (i > 15 ? 0 : 1))
-      .join('|'),
-    [],
-    'From 0 to a little past 0.25',
-  )
 export const floats = [
   lesson(
     [
@@ -92,14 +81,6 @@ It’s harmless most of the time. But in 1991, a missile defense system counted 
       ),
     ],
     [],
-    [
-      '',
-      'Five eighths, and the switches count sixteenths. How many sixteenths is that? Then build the number as before.',
-    ],
-    [
-      'Behind the point, the weights keep halving: one half, one quarter, one eighth.',
-      'The bits are the same as always. Only the point has moved, and with it what they’re worth.',
-    ],
   ),
   lesson(
     [
@@ -160,15 +141,6 @@ Then the *IEEE 754* standard arrived, and nearly everybody has stuck to it since
         versus('Before 1985: Each machine rounds its own way', 'Today: The same bits everywhere'),
       ),
     ],
-    [
-      'The aim is always the same: one digit in front of the point. How far does the point have to move, and in which direction?',
-      '1.101 is 1.625. How often do you have to double it to get to 13?',
-    ],
-    [
-      'The digits stay the same. Only the power of two changes.',
-      'One more in the exponent doubles the number and leaves its digits alone.',
-    ],
-    'The point moves two places left.|It moves one place left.|It moves one place right.',
   ),
   lesson(
     [
@@ -228,14 +200,6 @@ Take the number 1. Its exponent is 0, so 127 is stored. In hexadecimal, a float 
       ),
     ],
     [],
-    [
-      'The stored number is 5, but 3 of that is only the bias. What’s the real exponent?',
-      'To get from 1.5 to 0.75, you need to halve it. Which power of two is that? Then add the bias.',
-    ],
-    [
-      'What’s stored is always three more than what’s meant.',
-      'A number below the bias stands for a negative exponent, so it makes things smaller.',
-    ],
   ),
   lesson(
     [
@@ -283,14 +247,6 @@ The position is a float. Close to the start, it’s accurate to a hair’s bread
       ),
     ],
     [],
-    [
-      'Floating-point numbers are dense near zero and get sparser as you go up. What happens to the gap at each power of two?',
-      'With four bits after the point, the gap is a sixteenth of the scale. At which scale is a sixteenth just one quarter?',
-    ],
-    [
-      'At each power of two, the gap doubles.',
-      'The larger the number, the coarser the grid it sits on.',
-    ],
   ),
   lesson(
     [
@@ -342,15 +298,6 @@ Otherwise a loop that counts from 0 to 1 in steps of 0.1 may never stop, because
         ),
       ),
     ],
-    [
-      '',
-      'Around 4, the numbers on the grid are 4, 4.25 and 4.5. Which of the three sums is closer to 4.25 than to 4?',
-    ],
-    [
-      'Less than half a gap, and you end up back where you started.',
-      'The exact sum exists only for a moment. What’s stored is the nearest number on the grid.',
-    ],
-    'It’s far less than half the gap.|Still less than half the gap.|More than half, so it’s rounded up.|Exactly one step to the next number.',
   ),
   lesson(
     [
@@ -403,14 +350,6 @@ Audio programs know the problem: when a sound fades out, the numbers get smaller
       ),
     ],
     [],
-    [
-      'The exponent can’t get any smaller. So what else could be changed to get closer to zero?',
-      'You’re looking for the last code before the normal numbers begin. What does the fraction look like there?',
-    ],
-    [
-      'Without the hidden 1 in front, the numbers can keep shrinking until they reach zero.',
-      'The largest tiny number and the smallest normal one are exactly one step apart. There’s no hole.',
-    ],
   ),
   lesson(
     [
@@ -458,15 +397,6 @@ The two count as equal. Still, there’s a difference: 1 ÷ +0 is plus infinity,
       ),
     ],
     [],
-    [
-      'A few patterns are set aside for special results, such as infinity and “not a number”. Imagine dividing by something smaller and smaller. Where does it lead?',
-      'Infinity has all ones in the exponent and all zeros after it. Which pattern also has a minus sign?',
-    ],
-    [
-      'These results aren’t errors. The calculation goes on with them.',
-      'The first bit is the sign, even for infinity.',
-    ],
-    'It grows beyond every limit.|No answer makes sense here.|It’s the same, on the other side.|Shared by endlessly many, nothing’s left.',
   ),
   lesson(
     [
@@ -532,14 +462,6 @@ Now the processor can calculate. But who tells it *what* to calculate? In the ne
           '0.1=Can’t be stored exactly. It’s always **slightly off**.|Large + tiny=The tiny one may **disappear**.|Are they equal?=Better ask whether they’re **close enough**.|Not a number=Something went wrong **earlier**.',
         ),
       ),
-    ],
-    [
-      'The sign has a bit of its own. What does the rest of the number have to do with it?',
-      '−3 is −1.5 × 2. So: the sign, then the exponent 1 plus the bias, then what’s after the point in 1.1.',
-    ],
-    [
-      'One single bit turns plus into minus. Everything else stays as it is.',
-      'You can take any number apart into three pieces and put each piece in its place.',
     ],
   ),
 ]

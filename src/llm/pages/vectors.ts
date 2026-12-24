@@ -1,6 +1,5 @@
 import { python } from '../../run/model.ts'
 import { bars, dot, fmt, heat, plane, swap, tune } from '../model.ts'
-import { build, fill, match, place, rank, sort } from '../../play/model.ts'
 import {
   arcs,
   compare,
@@ -8,6 +7,7 @@ import {
   formula,
   labels,
   lengths,
+  lesson,
   lines,
   machine,
   map,
@@ -15,12 +15,11 @@ import {
   sim,
   stack,
   story,
-  teach,
   versus,
 } from '../../read/model.ts'
 
 export const vectors = [
-  teach(
+  lesson(
     [
       page(
         'A coat check for words',
@@ -69,19 +68,8 @@ The model behaves exactly as before. Every lookup still finds the right numbers,
         ),
       ),
     ],
-    [
-      'An ID only says where to look. Similarity lives in the row it points to.',
-      'Asking for a row by its ID returns the learned vector stored there.',
-    ],
-    sort(
-      'What does each fact tell you about how similar two words are?',
-      'Tells you something|Tells you nothing',
-      'Their rows hold nearly equal numbers>0|Their rows point in the same direction>0|Their IDs are next to each other>1|One ID is double the other>1',
-      'Imagine giving every word a new ID and moving its row to match. What would change?',
-      'You could shuffle all the IDs, move the rows along with them, and the model would behave exactly as before. Only the rows carry meaning.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One switch turned on',
@@ -147,19 +135,8 @@ Such rows stay close to their random start. Now and then people find entries lik
         bars('the|cat|blorptastic', [100, 24, 1], 'How often each row is corrected. Example figures.'),
       ),
     ],
-    [
-      'Multiplying by zeros and a single one is just a way of selecting a row.',
-      'The position of the 1 decides which word you get, and nothing else about the vector matters.',
-    ],
-    place(
-      'A vocabulary has 1,000 words. How many zeros are in the one-hot vector for one of them?',
-      [990, 1010, 999],
-      '',
-      'Every word has a switch, and exactly one is on.',
-      'There are 1,000 switches with one turned on, which leaves 999 zeros. A dense embedding might describe the same word with a few hundred useful numbers.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Do these two agree?',
@@ -219,20 +196,8 @@ Graphics cards were built for this kind of job, to color millions of pixels at o
         ),
       ),
     ],
-    [
-      'A dot product is a sum of small agreements and disagreements, one for each coordinate.',
-      'Moving one coordinate changes the score by an amount set by its partner in the other vector.',
-    ],
-    build(
-      'Each card is the product of one pair of coordinates. Pick the pairs that give a dot product of 5.',
-      '2 × 3:6|1 × −1:-1|2 × 2:4|1 × 2:2',
-      5,
-      '',
-      'One of the products is negative. It can bring a total down.',
-      'You can get there with 6 and −1. The negative product is one place where the two vectors disagree, and it takes a little off the total.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'Loud or well aimed?',
@@ -294,19 +259,8 @@ Throw length away and that hint goes with it. Keep it and it may distort your ra
       ),
     ],
     [],
-    [
-      'Changing the length of a vector moves the dot product but leaves the cosine where it was.',
-      'You can raise a dot product to any target just by scaling, without improving the direction at all.',
-    ],
-    sort(
-      'Take two vectors at a fixed angle and make one of them twice as long. What happens to each measurement?',
-      'Stays the same|Changes',
-      'The angle between them>0|Cosine similarity>0|The dot product>1|The length of that vector>1',
-      'Cosine divides the lengths away.',
-      'Stretching a vector does not turn it. Anything that depends only on direction stays put, and anything that includes length moves.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'A map of meaning',
@@ -392,19 +346,8 @@ The full vectors are the evidence. The picture is a sketch of it.`,
         ),
       ),
     ],
-    [
-      'Closeness in the space stands in for similarity of use, so neighbors can be ranked by distance.',
-      'Distance depends on where you start, so changing the anchor changes every number.',
-    ],
-    rank(
-      'On this model’s map, cat sits at [1, 0]. Order these words from nearest to furthest.',
-      'kitten at [0.8, 0.2]|dog at [0.5, 0.4]|wrench at [0, 0.6]|engine at [−0.6, 0.7]',
-      ['Nearest to cat', 'Furthest from cat'],
-      'Look at how much each coordinate differs from [1, 0].',
-      'The gaps are about 0.28, 0.64, 1.17 and 1.75. The order also happens to match common sense, which is what a well-trained map gives you.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'New numbers from old ones',
@@ -467,19 +410,8 @@ A large model holds thousands of these cards, and some have millions of entries.
         ),
       ),
     ],
-    [
-      'Each output of a matrix is its own weighted blend of the inputs.',
-      'A blend can cancel out completely, which is how a projection can ignore whatever two inputs share.',
-    ],
-    fill(
-      'Send [2, 1] through the matrix that returns [x + y, x − y].',
-      'x + y = [3] and x − y = [1]',
-      '2|−1',
-      'Work out the sum first, then the difference.',
-      '2 + 1 is 3 and 2 − 1 is 1. The two old numbers were blended into two new ones that say something different.',
-    ),
   ),
-  teach(
+  lesson(
     [
       page(
         'One row, two meanings',
@@ -547,12 +479,8 @@ Search tools use the second kind, usually boiled down to one vector for a whole 
         ),
       ),
     ],
-    [
-      'The lookup gives every “bank” the same vector. Only the layers that follow can tell them apart.',
-      'A word before “bank” can push its vector toward one meaning.',
-    ],
   ),
-  teach(
+  lesson(
     [
       page(
         'Shapes are the plot summary',
@@ -628,15 +556,5 @@ One thing is still missing. Every token has been treated on its own, with no ide
         stack('Token|ID|Row of numbers|Mixed features', 3),
       ),
     ],
-    [
-      'Tokens stay in their rows. A projection changes how many numbers describe each one.',
-      'The size of the output is the number of tokens times the new width, so either one can use up a budget.',
-    ],
-    match(
-      'Match each step with the shape that comes out. The input is four tokens and the table has width three.',
-      'Token IDs=4|Embedding lookup=4 × 3|Projection to width 5=4 × 5|Scores for 50 tokens=4 × 50',
-      'The number of tokens never changes. Follow the second number.',
-      'Every step keeps the four rows. The width goes from nothing to 3, then 5, then one score for each of the 50 tokens in the vocabulary.',
-    ),
   ),
 ]

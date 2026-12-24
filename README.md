@@ -1,16 +1,17 @@
 <!-- Original file: README.md -->
 <!-- Original Markdown link targets, in order: docs/README.md, public/third-party-notices.txt -->
+
 # BitLearn
 
 [Project overview](#bitlearn--parts-110) · [Planning documents](PLANS.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md) · [Screenshots on GitHub](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots)
 
 [Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Start System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Start AI Agents and Agentic Systems](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Start Databases & Management](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons, **CS Concepts for Technical Interviews** in 112 lessons, **System Design Interviews** in 64 lessons, **AI Agents and Agentic Systems** in 64 lessons and **Databases & Management** in 80 lessons. Together these ten courses contain 1,024 lessons. Machine Learning (456 pages), Distributed Systems (474 pages), DSA to Pass Interviews (464 pages), Large Language Models (677 pages), Operating Systems (674 pages), Computer Architecture (734 pages), CS Concepts for Technical Interviews (518 pages), System Design Interviews (320 pages), AI Agents and Agentic Systems (320 pages) and Databases & Management (400 pages) teach with short explanations. In every course, 40–50% of the screens are text with a picture, about 30% have something to run or change between the paragraphs, and the other 20–30% are hands-on. Each question demonstrates something you just read. The other 40 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons, **CS Concepts for Technical Interviews** in 112 lessons, **System Design Interviews** in 64 lessons, **AI Agents and Agentic Systems** in 64 lessons and **Databases & Management** in 80 lessons. Together these ten courses contain 1,024 lessons on 7,085 pages. **There are no quizzes.** 40–50% of the pages explain something with text and a picture, about 30% have something to run or change between the paragraphs, and the other 20–30% are mostly hands-on. The other 40 courses in the catalog are proposals for future parts.
 
-Each unit contains seven lessons and a challenge. Start anywhere, bookmark an exercise, or resume from Learn. Practice brings completed lessons back after one day when you needed help and three days on the first unaided pass. Further unaided reviews increase the interval up to 30 days.
+Each unit has eight lessons, and the last one puts the others together. Start anywhere, bookmark a lesson, or resume from Learn. Nothing is locked or graded, so you can always move on. A lesson counts as complete after its second hands-on page. Practice then brings its programs and models back after three days, and the wait grows with each visit up to 30 days.
 
-**You can run and change code in every course.** 565 short programs in Python, JavaScript, SQL, HTML, C and shell sit inside the lessons. Edit any line, press Run and see the real output or the real error, all on your own device and offline. [Open the code playground](https://stiwarilbj.github.io/BitLearn/#labs/7) to try your own code in all six languages.
+**You can run and change code in every course.** 2,252 short programs in Python, JavaScript, SQL, HTML, C and shell sit inside the lessons. Edit any line, press Run and see the real output or the real error, all on your own device and offline. [Open the code playground](https://stiwarilbj.github.io/BitLearn/#labs/7) to try your own code in all six languages.
 
 Many pages hold a simulator: add layers to a neural network, step through Python in both directions, crash a server, decide which thread runs next, wire up logic gates or run a SQL query one stage at a time. [Open all 61 simulators](https://stiwarilbj.github.io/BitLearn/#labs/simulators) to try them without a lesson.
 
@@ -18,9 +19,9 @@ The [lesson guide](docs/lesson-guide.md) explains how lessons are written, and t
 
 ## Databases & Management
 
-[Start Part 10](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [First lesson](https://stiwarilbj.github.io/BitLearn/#lesson/945) · [Interview room and SQL lab](https://stiwarilbj.github.io/BitLearn/#labs/db-0) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/databases-and-management) · [Practice](https://stiwarilbj.github.io/BitLearn/#practice/databases-and-management)
+[Start Part 10](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [First lesson](https://stiwarilbj.github.io/BitLearn/#lesson/945) · [SQL lab and interview guide](https://stiwarilbj.github.io/BitLearn/#labs/db-0) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/databases-and-management) · [Practice](https://stiwarilbj.github.io/BitLearn/#practice/databases-and-management)
 
-Six receipts come from three known buyers and a guest. Why do three reasonable counts of those sales give three different answers? Follow the same records from a logical table through a query plan, into memory and back from an interrupted transaction. Each of the ten units ends with an interview you can revisit independently.
+Six receipts come from three known buyers and a guest. Why do three reasonable counts of those sales give three different answers? Follow the same records from a logical table through a query plan, into memory and back from an interrupted transaction. Each of the ten units ends with a case from an interview, which you can also open on its own.
 
 | Lessons | Start a unit | Rehearse the interview | Experiment |
 | --- | --- | --- | --- |
@@ -45,15 +46,15 @@ Every lesson offers an editable example. **Run SQL** or **⌘/Ctrl + Enter** exe
 
 For filtering, joins and reports, select **Show matching SQL**. Run the generated query and compare the result with the last step of the trace. Changing the controls preserves your edited SQL until you select **Replace SQL with current settings**. Closing the editor discards that snapshot.
 
-**Pin to compare** keeps the current measurements while you change the inputs. Open **Inspect the trace** and move backward to find the first point where the result differs from your prediction. The visual models make assumptions explicit, including read costs, commit rules and replication delays. They are teaching examples. SQLite executes the SQL independently. The two views can illustrate different implementations of the same idea.
+**Pin to compare** keeps the current measurements while you change the inputs. Open **Inspect the trace** and move backward to find the first point where the result surprises you. The visual models make assumptions explicit, including read costs, commit rules and replication delays. They are teaching examples. SQLite executes the SQL independently. The two views can illustrate different implementations of the same idea.
 
-The course includes 80 lessons, each with three illustrated information screens, two mixed screens and two hands-on challenges. Across 560 screens that gives 240 information (42.9%), 160 mixed (28.6%) and 160 exploration (28.6%). Running SQL and the ten extra experiments is optional. Graded answers, bookmarks and review dates use the existing progress system. Your editor contents, comparison snapshots and interview drafts stay temporary.
+The course has 80 lessons, each with three illustrated pages, two pages that mix text with something to use, and two hands-on pages. Across 560 pages that gives 240 with text (42.9%), 160 mixed (28.6%) and 160 hands-on (28.6%). Bookmarks and review dates use the existing progress system. Your code and comparison snapshots stay temporary.
 
 ## AI Agents and Agentic Systems
 
-[Open Part 9](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Start lesson 881](https://stiwarilbj.github.io/BitLearn/#lesson/881) · [Interview room](https://stiwarilbj.github.io/BitLearn/#labs/agent-0) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/ai-agents-and-agentic-systems)
+[Open Part 9](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Start lesson 881](https://stiwarilbj.github.io/BitLearn/#lesson/881) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/agent-0) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/ai-agents-and-agentic-systems)
 
-An order tracker asks for an ID, gets a live scan and decides when to stop. Follow that loop into planning, memory, delegation and production decisions. Each of the **64 lessons** starts with a concrete problem, introduces a mechanism, asks for a prediction, traces a run and gives you a new goal. Finish by defending the design against an interview follow-up.
+An order tracker asks for an ID, gets a live scan and decides when to stop. Follow that loop into planning, memory, delegation and production decisions. Each of the **64 lessons** starts with a concrete problem, introduces a mechanism, traces a run and gives you a program and a model to change. The guide shows how you could explain each design in an interview.
 
 | Lessons | Start the unit | Interview scenario | Gallery |
 | --- | --- | --- | --- |
@@ -66,17 +67,17 @@ An order tracker asks for an ID, gets a live scan and decides when to stop. Foll
 | 929–936 | [Multi-agent coordination](https://stiwarilbj.github.io/BitLearn/#lesson/929) | [Separate three reviewers from the number of independent sources](https://stiwarilbj.github.io/BitLearn/#labs/agent-6) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-council) |
 | 937–944 | [Evaluation and rollout](https://stiwarilbj.github.io/BitLearn/#lesson/937) | [Measure false closures and review load under distribution shift](https://stiwarilbj.github.io/BitLearn/#labs/agent-7) | [Experiment](https://stiwarilbj.github.io/BitLearn/#labs/sim-evaluator) |
 
-**Try an experiment.** Open [payment recovery](https://stiwarilbj.github.io/BitLearn/#labs/agent-5). Choose a failure after the write, two attempts and one lost reply. Turn off the stable key and pin the result. Turn the key on. The charge drops from $40 to $20 while both runs return a receipt. Explain why a success message alone misses the fault.
+**Try an experiment.** Open [payment recovery](https://stiwarilbj.github.io/BitLearn/#labs/agent-5). Choose a failure after the write, two attempts and one lost reply. Turn off the stable key and pin the result. Turn the key on. The charge drops from $40 to $20 while both runs return a receipt. A success message alone would have missed the fault.
 
 The eight environments run deterministic examples on your device. Their model decisions, tools, credentials, ticket scores and charges are simulated. No model account or paid API is needed. All 32 editable Python examples execute in the local MicroPython sandbox, and each one suggests a change to try. Run an edit, inspect the result or exception, and use Reset to recover the example. Programming is optional.
 
-The graded challenges save the selected controls, accept any settings that satisfy the goal and support normal bookmarks, practice and progress sync. Optional experiments, pinned comparisons, code edits and interview notes stay out of progress. Leaving an interview clears its scratchpad. See the [rehearsal plan](PLANS.md#part-9--ai-agents-and-agentic-systems) and [visual review](DESIGN-AND-REFERENCES.md#ai-agents-and-agentic-systems-review).
+Every model has a goal to aim for and accepts any settings that reach it. Nothing is graded, and changes to code and models stay out of your saved progress. See the [rehearsal plan](PLANS.md#part-9--ai-agents-and-agentic-systems) and [visual review](DESIGN-AND-REFERENCES.md#ai-agents-and-agentic-systems-review).
 
 ## System Design Interviews
 
-[Open Part 8](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Start lesson 817](https://stiwarilbj.github.io/BitLearn/#lesson/817) · [Browse the concept map](https://stiwarilbj.github.io/BitLearn/#map/system-design-interviews) · [Review completed challenges](https://stiwarilbj.github.io/BitLearn/#practice/system-design-interviews)
+[Open Part 8](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Start lesson 817](https://stiwarilbj.github.io/BitLearn/#lesson/817) · [Browse the concept map](https://stiwarilbj.github.io/BitLearn/#map/system-design-interviews) · [Revisit completed lessons](https://stiwarilbj.github.io/BitLearn/#practice/system-design-interviews)
 
-Practice eight fictional interviews in 64 lessons. Each interview starts with a product decision, follows the data through a working model and ends with a failure or changed requirement. The lessons take about seven to ten minutes each. The studios are optional and open directly from Labs.
+Work through eight fictional interviews in 64 lessons. Each interview starts with a product decision, follows the data through a working model and ends with a failure or changed requirement. The lessons take about seven to ten minutes each. The studios are optional and open directly from Labs.
 
 | Lessons | Start the interview | Try the studio |
 | --- | --- | --- |
@@ -89,13 +90,13 @@ Practice eight fictional interviews in 64 lessons. Each interview starts with a 
 | 865–872 | [Hail · Ride dispatch](https://stiwarilbj.github.io/BitLearn/#lesson/865) | [Reject an expired offer](https://stiwarilbj.github.io/BitLearn/#labs/ride-dispatch) without disturbing the current assignment. |
 | 873–880 | [Pulse · A metrics pipeline](https://stiwarilbj.github.io/BitLearn/#lesson/873) | [Limit a noisy tenant](https://stiwarilbj.github.io/BitLearn/#labs/metrics-pipeline) while keeping health reports visible. |
 
-### How to practice a round
+### How to use a studio
 
-1. Open a studio and state what must always hold. Use **Ask the interviewer** to reveal product constraints, traffic and failure behavior.
+1. Open a studio and start with **Ask the interviewer**. It holds the product constraints, the traffic and what may fail.
 2. Select a request path. Follow **Next hop** to inspect the active component, the API call or record it handles and why the step matters. Compare a success with a retry, a cold read or a delayed update.
-3. Run the incident, undo one decision and try another. In the capacity drill double demand, fail one node, then change how much work reaches the constrained component. Explain where any excess goes.
+3. Run the incident, undo one decision and try another. Under **Capacity**, double demand, fail one node, then change how much work reaches the constrained component and watch where the excess goes.
 4. Edit a short Python example and run it. **Reset** restores the example. Programming is optional. The 64 lesson calculators and eight longer studio programs run in the local MicroPython sandbox. Example inputs are illustrative and do not measure a production service.
-5. Say or type a response to the follow-up before revealing a sample. Compare guarantees, costs, failure recovery and how you would verify the result. Studio notes, event histories and Python edits in this course are temporary. Lesson progress and bookmarks use the regular save and sync flow.
+5. Read how the design answers a change in the requirements, with its guarantees, costs and way back from a failure. Event histories and Python edits in this course are temporary. Lesson progress and bookmarks use the regular save and sync flow.
 
 ### References for further study
 
@@ -103,11 +104,11 @@ The HTTP examples use the [HTTP caching specification](https://www.rfc-editor.or
 
 ## CS Concepts for Technical Interviews
 
-[Start the first lesson](https://stiwarilbj.github.io/BitLearn/#lesson/705) · [Open the concept map](https://stiwarilbj.github.io/BitLearn/#map/cs-concepts-for-technical-interviews) · [Review saved questions](https://stiwarilbj.github.io/BitLearn/#practice/cs-concepts-for-technical-interviews)
+[Start the first lesson](https://stiwarilbj.github.io/BitLearn/#lesson/705) · [Open the concept map](https://stiwarilbj.github.io/BitLearn/#map/cs-concepts-for-technical-interviews) · [Bookmarks and completed lessons](https://stiwarilbj.github.io/BitLearn/#practice/cs-concepts-for-technical-interviews)
 
-Practice the short conceptual questions that come up alongside coding interviews. Each lesson alternates short pages of text with two questions, and ends with an optional interviewer follow-up. The pages explain the idea and how to put it into words. Answer the two questions to save lesson credit. Try answering the follow-up aloud before you reveal the sample response. The 14 units each end in a challenge.
+Learn the ideas behind the short conceptual questions that come up alongside coding interviews. The pages explain each idea and how to put it into words, and two hands-on pages per lesson let you run it. The interview guide lists all 112 questions with an answer you could give.
 
-| Unit | Start here | What you practice |
+| Unit | Start here | What it covers |
 | --- | --- | --- |
 | 1 | [Processes and Memory](https://stiwarilbj.github.io/BitLearn/#lesson/705) | Trace a shared mapping, a page fault and a plugin failure |
 | 2 | [Threads and Concurrency](https://stiwarilbj.github.io/BitLearn/#lesson/713) | Repair a lost update and a deadlock, then defend a seat reservation |
@@ -124,16 +125,16 @@ Practice the short conceptual questions that come up alongside coding interviews
 | 13 | [Testing and Debugging](https://stiwarilbj.github.io/BitLearn/#lesson/801) | Design focused tests, narrow down a regression and interpret a trace |
 | 14 | [Mixed Interview Rounds](https://stiwarilbj.github.io/BitLearn/#lesson/809) | Defend decisions across eight scenarios, from a vanishing cart to a contested ticket |
 
-### Six ways to rehearse
+### Six labs
 
-- [Mock interview room](https://stiwarilbj.github.io/BitLearn/#labs/mock-interview) · Practice out loud or type a response. Sketch your reasoning, compare with a sample answer and revisit anything you want to practice again.
+- [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/mock-interview) · All 112 questions of the course, each with an answer you could give and what to say when somebody wants to know more. There’s room to draw along.
 - [The last seat](https://stiwarilbj.github.io/BitLearn/#labs/last-seat) · Two customers want one seat. Choose how their operations interleave, then change the reservation rule and replay the same order.
 - [Where did the time go?](https://stiwarilbj.github.io/BitLearn/#labs/request-path) · Trace a browser request. Change the round trip, connection state and server work to see which change saves the most time.
 - [Build an index](https://stiwarilbj.github.io/BitLearn/#labs/query-plan) · Choose an access path for an order history query. Compare the entries examined and the rows returned across different customers and dates.
 - [Stale price detective](https://stiwarilbj.github.io/BitLearn/#labs/freshness) · Read a price through a cache, change the source and see exactly when a reader discovers the update.
 - [Queue under pressure](https://stiwarilbj.github.io/BitLearn/#labs/backlog) · Send a burst through a worker pool. Change the worker count and waiting room size to compare throughput, backlog and dropped work.
 
-The mock interview draws five or eight different questions from one unit or the whole course. It runs without a timer, microphone or remote evaluator. Self-assess each response and retry marked questions from the recap. Notes, drawings and the current practice round stay in memory and disappear when you move on. Lab exercises never change lesson credit. Simulations use small, explicit assumptions such as equal round trips, instantaneous cache invalidation and index entry counts after a seek.
+Drawings stay in memory and disappear when you move on. Nothing you do in a lab changes your lesson progress. Simulations use small, explicit assumptions such as equal round trips, instantaneous cache invalidation and index entry counts after a seek.
 
 ### Further reading
 
@@ -143,7 +144,7 @@ The mock interview draws five or eight different questions from one unit or the 
 
 ## Computer Architecture
 
-[Flip your first bits](https://stiwarilbj.github.io/BitLearn/#lesson/545), [follow the concept map](https://stiwarilbj.github.io/BitLearn/#map/computer-architecture) or [review the challenges](https://stiwarilbj.github.io/BitLearn/#practice/computer-architecture). Each lesson alternates short pages of text with two questions. You light up gates, follow a carry through an adder, fill a pipeline, throw a block out of a cache and watch two cores disagree. In the questions, you can play the diagram, reset it or open the linked lab without losing your place.
+[Flip your first bits](https://stiwarilbj.github.io/BitLearn/#lesson/545), [follow the concept map](https://stiwarilbj.github.io/BitLearn/#map/computer-architecture) or [revisit a lesson](https://stiwarilbj.github.io/BitLearn/#practice/computer-architecture). Each lesson alternates short pages of text with programs and models to use. You light up gates, follow a carry through an adder, fill a pipeline, throw a block out of a cache and watch two cores disagree. You can play a diagram, reset it or open the linked lab without losing your place.
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -170,7 +171,7 @@ The mock interview draws five or eight different questions from one unit or the 
 
 ### Eleven interactive labs
 
-These simulations use deliberately small teaching models and run in the browser. For a connected experiment, [run a tiny CPU](https://stiwarilbj.github.io/BitLearn/#labs/cpu) with A = 200 and B = 100. At microstep 8 the adder holds 300. Advance once to see the eight-bit accumulator retain 44. Advance to step 12 to write that byte to address 10. Then try [the final challenge](https://stiwarilbj.github.io/BitLearn/#lesson/704) without the trace.
+These simulations use deliberately small teaching models and run in the browser. For a connected experiment, [run a tiny CPU](https://stiwarilbj.github.io/BitLearn/#labs/cpu) with A = 200 and B = 100. At microstep 8 the adder holds 300. Advance once to see the eight-bit accumulator retain 44. Advance to step 12 to write that byte to address 10. Then follow [a whole program](https://stiwarilbj.github.io/BitLearn/#lesson/704) through the machine.
 
 - [Logic gate workbench](https://stiwarilbj.github.io/BitLearn/#labs/gates) · Toggle two switches. Compare six gates and see how XOR and AND together add two bits.
 - [Clock and register](https://stiwarilbj.github.io/BitLearn/#labs/clock) · Draw a data signal and decide which clock edges can write. Compare a latch with a flip-flop.
@@ -190,7 +191,7 @@ The course uses a custom instruction set, a five-stage in-order pipeline, an eig
 
 ## Operating Systems
 
-[Start with two applications sharing a CPU](https://stiwarilbj.github.io/BitLearn/#lesson/401) or [browse the concept map](https://stiwarilbj.github.io/BitLearn/#map/operating-systems). Each lesson alternates short pages of text with two questions. You take turns on one core, catch two threads writing over each other, follow an address to its frame and pull the plug in the middle of a save. Each of 18 units ends with an interactive challenge. The [last challenge](https://stiwarilbj.github.io/BitLearn/#lesson/544) connects a keyboard interrupt to a file synchronization acknowledgment.
+[Start with two applications sharing a CPU](https://stiwarilbj.github.io/BitLearn/#lesson/401) or [browse the concept map](https://stiwarilbj.github.io/BitLearn/#map/operating-systems). Each lesson alternates short pages of text with programs and models to use. You take turns on one core, catch two threads writing over each other, follow an address to its frame and pull the plug in the middle of a save. The [last lesson](https://stiwarilbj.github.io/BitLearn/#lesson/544) connects a keyboard interrupt to a file synchronization acknowledgment.
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -230,7 +231,7 @@ The material uses simplified Unix-like examples. [Operating Systems: Three Easy 
 
 ## Large Language Models
 
-[Make a first prediction](https://stiwarilbj.github.io/BitLearn/#lesson/273) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/large-language-models). Each lesson alternates short pages of text with two questions, and about 70% of its screens explain something. Tap an underlined term for a definition, change the numbers inside a sentence, make a guess before you read on, and use the back arrow to reread. Reviews in Practice go straight to the questions and keep the explanation one tap away. The course ends with [Trace the Whole Answer](https://stiwarilbj.github.io/BitLearn/#lesson/400).
+[Predict a first word](https://stiwarilbj.github.io/BitLearn/#lesson/273) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/large-language-models). Each lesson alternates short pages of text with programs and models to use. Tap an underlined term for a definition, change the numbers inside a sentence, and use the back arrow to reread. Reviews in Practice go straight to the hands-on pages and keep the explanation one tap away. The course ends with [Trace the Whole Answer](https://stiwarilbj.github.io/BitLearn/#lesson/400).
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -272,7 +273,7 @@ Lessons use small worked examples and illustrative data. The labs require no mod
 
 ## DSA to Pass Interviews
 
-[Start with a pair of equal values](https://stiwarilbj.github.io/BitLearn/#lesson/185) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/dsa-to-pass-interviews). Each lesson alternates short pages of text with two questions. You follow an algorithm step by step, find out why it works, then select nodes, trace a route, mark a range or adjust a budget. Each unit ends with an interview challenge.
+[Start with a pair of equal values](https://stiwarilbj.github.io/BitLearn/#lesson/185) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/dsa-to-pass-interviews). Each lesson alternates short pages of text with programs and models to use. You follow an algorithm step by step, find out why it works, then change a working program and see what happens. Each unit ends with a task from an interview, solved step by step.
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -290,11 +291,11 @@ Lessons use small worked examples and illustrative data. The labs require no mod
 
 Open **Explore Python** in any lesson or choose one of 88 examples in the [interview playground](https://stiwarilbj.github.io/BitLearn/#labs/interviews). Each example includes a suggested change and a complexity estimate for the original algorithm, excluding visualization overhead. **Run Python** uses the current arguments. Step, play or scrub through the values recorded by `trace(values, indices, note)`. Traces show at most 48 frames and the first 20 cells per frame. **Run tests** checks your edited function against three fixed inputs, including boundary cases. **Reset** restores the original function and arguments.
 
-The editor uses the local MicroPython runtime with a five-second limit. Try small inputs that meet the stated assumptions. Large recursive examples can run out of stack or memory. Edits stay in this browser and are excluded from backups and Drive sync. The editor only runs code when you request a run or test. Lesson credit depends on the two interactive answers.
+The editor uses the local MicroPython runtime with a five-second limit. Try small inputs that meet the stated assumptions. Large recursive examples can run out of stack or memory. Edits stay in this browser and are excluded from backups and Drive sync. The editor only runs code when you request a run or test.
 
 ## Distributed Systems
 
-[Start with a missing reply](https://stiwarilbj.github.io/BitLearn/#lesson/89) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/distributed-systems). Each lesson alternates short pages of text with two questions. You lose a reply on purpose, stretch a timeout, count votes on both sides of a broken cable and decide which server may still answer. All twelve units work offline without a code editor.
+[Start with a missing reply](https://stiwarilbj.github.io/BitLearn/#lesson/89) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/distributed-systems). Each lesson alternates short pages of text with programs and models to use. You lose a reply on purpose, stretch a timeout, count votes on both sides of a broken cable and decide which server may still answer. All twelve units work offline without a code editor.
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -309,15 +310,15 @@ The editor uses the local MicroPython runtime with a five-second limit. Try smal
 | 9 | [Messaging and Streams](https://stiwarilbj.github.io/BitLearn/#lesson/153) | Delivery semantics, partition order, replay and backpressure |
 | 10 | [Concurrent Updates](https://stiwarilbj.github.io/BitLearn/#lesson/161) | Conflict detection, version vectors, mergeable sets and counters |
 | 11 | [Operating a Distributed Service](https://stiwarilbj.github.io/BitLearn/#lesson/169) | Tail latency, retry storms, load shedding and tracing |
-| 12 | [Final Design Challenge](https://stiwarilbj.github.io/BitLearn/#lesson/177) | Keep a ticket service correct through a lost receipt, a regional split and recovery |
+| 12 | [Designing a Whole System](https://stiwarilbj.github.io/BitLearn/#lesson/177) | Keep a ticket service correct through a lost receipt, a regional split and recovery |
 
-Try [Retry a deposit](https://stiwarilbj.github.io/BitLearn/#labs/delivery), [Replica routing](https://stiwarilbj.github.io/BitLearn/#labs/replicas) and [Split a cluster](https://stiwarilbj.github.io/BitLearn/#labs/quorums) for open-ended practice. These simulations run locally and leave your recorded answers alone.
+Try [Retry a deposit](https://stiwarilbj.github.io/BitLearn/#labs/delivery), [Replica routing](https://stiwarilbj.github.io/BitLearn/#labs/replicas) and [Split a cluster](https://stiwarilbj.github.io/BitLearn/#labs/quorums) to experiment freely. These simulations run on your own device.
 
 The course uses simplified models. Replica routing assumes one ordered version history per record. The quorum exercise counts replies in a fixed membership. The Raft lessons assume crash failures and fixed membership. For the protocol details, see the original papers on [Raft](https://raft.github.io/raft.pdf) and [Dynamo](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf).
 
 ## Machine Learning
 
-[Start with fruit on a scale](https://stiwarilbj.github.io/BitLearn/#lesson/1) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/learn). Each lesson alternates short pages of text with two questions. You turn a line until it fits, walk downhill on a loss curve, ask your neighbors for a vote and work out what a score of 99% is really worth. The course ends with one project from the first question to launch.
+[Start with fruit on a scale](https://stiwarilbj.github.io/BitLearn/#lesson/1) or [explore the concept map](https://stiwarilbj.github.io/BitLearn/#map/learn). Each lesson alternates short pages of text with programs and models to use. You turn a line until it fits, walk downhill on a loss curve, ask your neighbors for a vote and work out what a score of 99% is really worth. The course ends with one project from the first question to launch.
 
 | Unit | First lesson | What you will explore |
 | --- | --- | --- |
@@ -335,11 +336,11 @@ The course uses simplified models. Replica routing assumes one ordered version h
 
 ## Local use and privacy
 
-* Visit once online and allow the service worker to install. The production build caches all ten courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
-* Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and Lesson Studio drafts stay on each device.
-* Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional code playground. Programs run in a sandbox without network access, and you can stop them at any time. Python is MicroPython, which supports a subset of the language. SQL is SQLite, JavaScript and HTML use your browser, and C and the shell are small versions made for the lessons. Use your own code and keep private data out of examples.
-* Hints and worked explanations are built into every lesson. If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong and never grades your work.
-* No analytics or hosted application database. Google is optional. A configured site loads Google's sign-in script when you open the account dialog. Only choosing to authorize Google allows BitLearn to sync progress.
+- Visit once online and allow the service worker to install. The production build caches all ten courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+- Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and the pages you make yourself stay on each device.
+- Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional code playground. Programs run in a sandbox without network access, and you can stop them at any time. Python is MicroPython, which supports a subset of the language. SQL is SQLite, JavaScript and HTML use your browser, and C and the shell are small versions made for the lessons. Use your own code and keep private data out of examples.
+- If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong.
+- No analytics or hosted application database. Google is optional. A configured site loads Google's sign-in script when you open the account dialog. Only choosing to authorize Google allows BitLearn to sync progress.
 
 ## Google sync
 
@@ -362,19 +363,19 @@ The app uses [Google Identity Services](https://developers.google.com/identity/o
 
 Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `npm test` for curriculum, numerical experiments, backup validation and simulated Drive tests. Run `npm run build` followed by `npm run preview` to serve a production build on port 4173. With the preview server running and Chrome installed, use a second terminal for browser checks. To use another Chromium build, set `BITLEARN_CHROMIUM` to its path.
 
-* `npm run test:browser` reads every explanation page and completes all 88 Machine Learning lessons, runs the labs and transfers an offline backup.
-* `npm run test:systems` reads every explanation page and completes all 96 Distributed Systems lessons offline and checks both course boundaries, practice, saved attempts and all three systems labs.
-* `npm run test:interviews` reads every explanation page and completes 88 DSA lessons offline, plays every trace, runs 264 Python cases and checks edits, reset, search, review, the concept map and the playground.
-* `npm run test:language` reads every explanation page, completes all 128 language lessons offline, reloads in the middle of an explanation and checks seven labs, bookmarks, practice, progress and the concept map.
-* `npm run test:os` reads every explanation page and walks all 144 Operating Systems lessons offline, including retry, undo, partial resume, review, concept links and eight interactive labs.
-* `npm run test:arch` reads every explanation page and completes all 160 Computer Architecture lessons offline, checks the pixel preview, resumes a partial eight-step challenge, then exercises all eleven labs and the course map.
-* `npm run test:concepts` reads every explanation page, completes 112 lessons and checks every follow-up offline, all six labs, the sketchpad, mock interview retries, practice, bookmarks, concept links and a partial final answer after reload.
-* `npm run test:sims` opens all 262 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
-* `npm run test:runner` types in the code editor, runs programs, stops an endless loop, checks error lines, and makes sure that a program can’t reach the site or the network.
-* `npm run test:db` completes 560 screens offline, runs each of the 80 SQL examples before and after an edit, exercises errors, stop and timeout, and checks interviews, gallery, practice and saved answers.
-* `npm run test:agents` completes all 448 screens offline, edits and runs 32 Python examples, solves 64 challenges, and checks the interview room, simulator gallery, saved answers and practice.
-* `npm run test:design` completes all 448 screens offline and checks 18 request paths, eight incident simulators, the load controls, 72 original and edited Python programs, bookmarks, practice, reloads and the concept map.
-* `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all ten courses, an explanation continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+- `npm run test:browser` reads every page of all 88 Machine Learning lessons, runs each program and uses each model, then checks the labs, the page maker and an offline backup.
+- `npm run test:systems` reads every page of all 96 Distributed Systems lessons offline, runs the programs and checks both course boundaries, practice, saved places and all three systems labs.
+- `npm run test:interviews` reads every page of 88 DSA lessons offline, plays every trace, runs 264 Python cases and checks edits, reset, search, review, the concept map and the playground.
+- `npm run test:language` reads every page of all 128 language lessons offline, runs the programs, reloads in the middle of an explanation and checks seven labs, bookmarks, practice, progress and the concept map.
+- `npm run test:os` reads every page of all 144 Operating Systems lessons offline, runs the programs and uses the models, then checks review, concept links and eight labs.
+- `npm run test:arch` reads every page of all 160 Computer Architecture lessons offline, runs the programs and uses the models, then checks all eleven labs and the course map.
+- `npm run test:concepts` reads every page of 112 lessons offline, runs the programs and uses the models, then checks all six labs, every answer in the interview guide, the sketchpad, practice, bookmarks and concept links.
+- `npm run test:sims` opens all 262 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
+- `npm run test:runner` types in the code editor, runs programs, stops an endless loop, checks error lines, and makes sure that a program can’t reach the site or the network.
+- `npm run test:db` reads all 560 pages offline, runs each of the 80 SQL examples before and after an edit, exercises errors, stop and timeout, and checks the interview guide, gallery and practice.
+- `npm run test:agents` reads all 448 pages offline, edits and runs 32 Python examples, reaches the goal of 64 models, and checks the interview guide, simulator gallery and practice.
+- `npm run test:design` reads all 448 pages offline and checks 18 request paths, eight incident simulators, the load controls, 72 original and edited Python programs, bookmarks, practice, reloads and the concept map.
+- `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all ten courses, a lesson continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 
@@ -382,27 +383,27 @@ Pushes to main run tests, build the static website and deploy the dist directory
 
 See [third-party notices](DESIGN-AND-REFERENCES.md#third-party-notices) for bundled software and font licenses.
 
-
 ---
 
 <!-- Original file: docs/05-BitLearn.md -->
 <!-- Original Markdown link targets, in order: ../README.md, ../README.md#distributed-systems, ../README.md#dsa-to-pass-interviews, ../README.md#large-language-models, ../README.md#operating-systems, ../README.md#computer-architecture, ../README.md#cs-concepts-for-technical-interviews, 02-Course-menu.md, 04-Decisions.md -->
+
 # BitLearn · Parts 1–10
 
 [Open the website](https://stiwarilbj.github.io/BitLearn/) · [Source and Google setup](https://github.com/stiwarilbj/BitLearn) · [Browse the catalog](https://stiwarilbj.github.io/BitLearn/#courses)
 
-BitLearn is a desktop website for short, visual computer science lessons. Each part adds one complete course. A course has units, each unit ends with a challenge, and every lesson asks you to make a prediction and then apply it to a different situation. The illustrations and problems are original to BitLearn.
+BitLearn is a desktop website for short, visual computer science lessons. Each part adds one complete course. A course has units of eight lessons, and every lesson mixes explanations with programs to run and models to use. The illustrations and examples are original to BitLearn.
 
 ## Part 1 · Machine Learning
 
-Start by drawing a boundary between two groups. Continue from choosing a prediction target to deciding when a deployed model needs attention. There are 11 units with 8 lessons each, including the final challenge. The [course guide](README.md) links to the first lesson in each unit.
+Start by drawing a boundary between two groups. Continue from choosing a prediction target to deciding when a deployed model needs attention. There are 11 units with 8 lessons each. The [course guide](README.md) links to the first lesson in each unit.
 
-- [Learn](https://stiwarilbj.github.io/BitLearn/#learn) resumes a saved problem. Lesson checks, hints and progress work locally.
-- [Practice](https://stiwarilbj.github.io/BitLearn/#practice) collects bookmarks, completed lessons, challenges and scheduled reviews.
+- [Learn](https://stiwarilbj.github.io/BitLearn/#learn) resumes where you left off. Lessons and progress work locally.
+- [Practice](https://stiwarilbj.github.io/BitLearn/#practice) collects bookmarks, completed lessons and scheduled reviews.
 - [Labs](https://stiwarilbj.github.io/BitLearn/#labs) includes six experiments with replay, a tiny trainable neural network and a code playground for six languages.
 - [Concept map](https://stiwarilbj.github.io/BitLearn/#map) connects each unit to its prerequisites and follow-ups.
-- [Lesson Studio](https://stiwarilbj.github.io/BitLearn/#studio) lets you assemble a local practice question around a visual experiment.
-- Sign in is optional. You can transfer progress and bookmarks with a JSON backup without connecting Google. A live Drive authorization uses a private file for each browser. Lesson Studio drafts remain local.
+- [Make your own page](https://stiwarilbj.github.io/BitLearn/#studio) lets you put your own text next to a program or a visual model.
+- Sign in is optional. You can transfer progress and bookmarks with a JSON backup without connecting Google. A live Drive authorization uses a private file for each browser. The pages you make yourself remain local.
 
 ## Part 2 · Distributed Systems
 
@@ -414,13 +415,13 @@ Google sign-in is configured for the owner's test account. Progress and bookmark
 
 ## Part 3 · DSA to Pass Interviews
 
-[Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) for 11 units with 88 short lessons. Test an assumption, work with a diagram and defend the result. The last eight rounds combine patterns without naming the algorithm in advance.
+[Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) for 11 units with 88 short lessons. Work with a diagram, change a program and see why the idea holds. The last eight rounds combine patterns without naming the algorithm in advance.
 
 Every lesson includes a worked Python solution with an experiment and three test cases. In the [interview playground](https://stiwarilbj.github.io/BitLearn/#labs/interviews), change the arguments, run a trace and step through the algorithm. Local drafts stay on this device. The [course guide](#dsa-to-pass-interviews) links to each unit.
 
 ## Part 4 · Large Language Models
 
-[Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) to follow a token through a transformer. The 16 units contain 128 short lessons and include a challenge in each unit. Topics progress from subword tokenization and vector geometry through attention, model training, inference, retrieval and evaluation. The [course guide](#large-language-models) links to each unit, all seven experiments and the original papers.
+[Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) to follow a token through a transformer. The 16 units contain 128 short lessons. Topics progress from subword tokenization and vector geometry through attention, model training, inference, retrieval and evaluation. The [course guide](#large-language-models) links to each unit, all seven experiments and the original papers.
 
 Inspect [a tiny decoder](https://stiwarilbj.github.io/BitLearn/#labs/decoder), try [training an attention head](https://stiwarilbj.github.io/BitLearn/#labs/copy) or [check a KV cache budget](https://stiwarilbj.github.io/BitLearn/#labs/memory). The labs compute locally with small teaching models.
 
@@ -436,15 +437,15 @@ Try [CPU scheduling studio](https://stiwarilbj.github.io/BitLearn/#labs/schedule
 
 ## Part 7 · CS Concepts for Technical Interviews
 
-[CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) adds 112 lessons across 14 units. Make a prediction, change the diagram or assemble a sequence, and answer a follow-up out loud before revealing the sample response. Try the [mock interview room](https://stiwarilbj.github.io/BitLearn/#labs/mock-interview) for five or eight questions, a scratchpad and a personal review list. The [course guide](#cs-concepts-for-technical-interviews) links to every unit and all six labs.
+[CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) adds 112 lessons across 14 units. Read what happens behind a question, then run it yourself. The [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/mock-interview) lists all 112 questions with an answer you could give. The [course guide](#cs-concepts-for-technical-interviews) links to every unit and all six labs.
 
 ## Part 8 · System Design Interviews
 
-[Open System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) to practice eight design rounds from short links to telemetry. The [interview guide](#system-design-interviews) links each case to its incident simulator, and the [rehearsal plan](PLANS.md#part-8--system-design-interviews) gives a format for a 45-minute mock interview.
+[Open System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) to work through eight designs from short links to telemetry. The [interview guide](#system-design-interviews) links each case to its incident simulator, and the [rehearsal plan](PLANS.md#part-8--system-design-interviews) gives a format for a 45-minute mock interview.
 
 ## Part 9 · AI Agents and Agentic Systems
 
-[Open the agent course](#ai-agents-and-agentic-systems) for eight units and their rehearsal cases. The historical proposal below is retained for reference.
+[Open the agent course](#ai-agents-and-agentic-systems) for eight units and their interview cases. The historical proposal below is retained for reference.
 
 ## Part 10 · Databases & Management
 
@@ -481,11 +482,11 @@ The [earlier course menu](PLANS.md#the-cs-curriculum) describes the original 33 
 
 The [initial feature notes](PLANS.md#decisions-and-the-0-technology-plan) remain a design reference. This update replaces their proposed working name, multi-course pilot, phone target and shared editing plan. Personal progress across computers takes priority. SQL and network timelines belong with their future courses.
 
-
 ---
 
 <!-- Original file: docs/README.md -->
 <!-- Original Markdown link targets, in order: ../README.md, 05-BitLearn.md, ../README.md#local-use-and-privacy, ../README.md#google-sync, ../README.md#development, ../.github/workflows/pages.yml, ../public/third-party-notices.txt, spec.md, distributed-spec.md, 05-BitLearn.md, 01-Platform-plan.md, archive/first-draft/01-Platform-plan.md, 02-Course-menu.md, archive/first-draft/02-Course-menu.md, 03-Opening-collection.md, archive/first-draft/03-Opening-collection.md, 04-Decisions.md, archive/first-draft/04-Decisions.md -->
+
 # BitLearn project documentation
 
 The [BitLearn guide](README.md) covers the live courses and how to run, test, and deploy a copy of the app.
@@ -494,7 +495,7 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 | --- | --- |
 | Where each course stands and what is left | [Progress](docs/Progress.md) |
 | What changed, and why | [Change log](docs/changes/README.md) |
-| How to write explanations and questions | [Lesson guide](docs/lesson-guide.md) |
+| How to write explanations and hands-on pages | [Lesson guide](docs/lesson-guide.md) |
 | BitLearn overview and the ten released courses | [Project overview](#bitlearn--parts-110) |
 | Offline study, progress export and import | [Local use and privacy](#local-use-and-privacy) |
 | Sign-in, progress sync, and Google OAuth configuration | [Google sync](#google-sync) |
@@ -518,11 +519,11 @@ These files record earlier proposals. For the courses and features available tod
 | Sample lessons and pilot scope | [Opening collection](PLANS.md#the-first-24-lessons) | [First opening collection](PLANS.md#one-concert-three-mysteries) |
 | Features, technologies, and open decisions | [Decisions](PLANS.md#decisions-and-the-0-technology-plan) | [First decisions draft](PLANS.md#design-the-platform-together) |
 
-
 ---
 
 <!-- Original file: START-HERE.md -->
 <!-- Original Markdown link targets, in order: docs/README.md, visual-reviews, screenshots, https://github.com/stiwarilbj/BitLearn/tree/main/docs, .github/workflows/pages.yml, public/third-party-notices.txt -->
+
 # BitLearn documentation export
 
 - [BitLearn guide](README.md) covers all ten released courses, labs, offline use, Google sync, local development, and deployment.

@@ -8,7 +8,6 @@ import {
   dial,
   fit,
   formula,
-  guess,
   labels,
   lesson,
   lines,
@@ -73,15 +72,6 @@ Nothing was memorized, and still the test is used up. It has become one more thi
       ),
     ],
     [],
-    [
-      '',
-      'The final test is a one-time event. Ask which of these jobs would change the model, because those have to be finished first.',
-    ],
-    [
-      'Only cases the model has never seen can tell you how it will do on new ones.',
-      'The test comes last, after every decision that could change the model.',
-    ],
-    'These are the rows it has memorized.|These rows are new to it, like the ones it will meet later.|Half useful, half flattering, and no longer about anything.',
   ),
   lesson(
     [
@@ -149,14 +139,6 @@ So expect the final test to come in slightly lower. That’s normal, and it isn�
         bars('Validation|Test', [87.4, 85.9], 'The winner of twenty versions. Example values.', '%'),
       ),
     ],
-    [
-      '',
-      'You may look at some of the data as often as you like, and at one part only once. Which parts help you choose?',
-    ],
-    [
-      'Validation error falls while a model learns the pattern and rises once it starts learning the noise.',
-      'Choices are made with training and validation data. The test only confirms them.',
-    ],
   ),
   lesson(
     [
@@ -207,12 +189,6 @@ A model that’s right 71% of the time with information you really have is worth
         ),
       ),
     ],
-    ['', 'You’re standing in today and predicting tomorrow. Take only what is already on the table.'],
-    [
-      'A column that is filled in after the outcome gives the outcome away.',
-      'A safe feature is one that is known at the moment you make the forecast.',
-    ],
-    'Known at the checkout.|Also known at the checkout.|There is only a date if a refund has already happened.|The calendar never leaks.|A reason exists only after a return.|Known from the delivery address.',
   ),
   lesson(
     [
@@ -260,14 +236,6 @@ So the split should copy real use. Ask who or what will be new on the first day,
       ),
     ],
     [],
-    [
-      'Look at who appears on each side of the split. A model could do well on this test in a way that has nothing to do with faces in general.',
-      'The rule is about people and not about pictures. If somebody is on one side, all of their photos stay there.',
-    ],
-    [
-      'If the same person is in training and test, the test measures recognition of that person.',
-      'Rows that belong together have to stay on the same side of the split.',
-    ],
   ),
   lesson(
     [
@@ -327,14 +295,6 @@ More history isn’t always better. Try training on the last year only and on al
         lines('All ten years:9 7.8 7.1 6.9 6.8|Last year only:9 6.6 6 5.8 5.8', 'Rows used', 'Error'),
       ),
     ],
-    [
-      'In real use, the model will stand at the end of a month and look ahead. Your test should put it in the same position.',
-      'To forecast June, you’d be sitting at the end of May. What could you have in your hands?',
-    ],
-    [
-      'A forecast should be tested on a period that comes after everything it was trained on.',
-      'Only months that are already over can be used to train a forecast.',
-    ],
   ),
   lesson(
     [
@@ -389,14 +349,6 @@ The number is telling you that the model has no experience with such a case. Cli
         ruler('-2:Usual low|2:Usual high|7:This one', ''),
       ),
     ],
-    [
-      '',
-      'The number you subtract was fixed during training. Use that one, and leave the average of the new batch alone.',
-    ],
-    [
-      'Whatever you measure to prepare the data has to be measured on the training rows.',
-      'New data goes through the same preparation, with the same numbers, as the training data did.',
-    ],
   ),
   lesson(
     [
@@ -439,11 +391,6 @@ So look at the most common value in every column before you begin. A suspicious 
       ),
     ],
     [],
-    ['', 'Filling a gap is easy to do and easy to do wrong. Pick the steps that keep it honest.'],
-    [
-      'The median is a safe stand-in, because a few extreme values can’t drag it away.',
-      'How you fill a gap has to be learned from training rows, and the gap itself may mean something.',
-    ],
   ),
   lesson(
     [
@@ -492,13 +439,5 @@ Say that clearly when you report it. *The earlier number counted cases the model
       ),
     ],
     [],
-    [
-      'The new device and the new day are both part of the job. A fair test has to be new in both ways.',
-      'Two moments matter here: the time of the prediction, and the time when each value gets written down.',
-    ],
-    [
-      'A good test copies real use: new devices and a later time.',
-      'Anything recorded after the prediction has to stay out of the inputs.',
-    ],
   ),
 ]

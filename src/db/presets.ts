@@ -1,4 +1,4 @@
-// Unsolved start and one verified solution per challenge. Each digit selects a control option.
+// Where each model starts, and one verified way to its goal. Each digit selects a control option.
 export const presets: [string, string][] = [
   ['2001', '2100'],
   ['2101', '1100'],

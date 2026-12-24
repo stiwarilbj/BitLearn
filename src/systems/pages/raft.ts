@@ -20,16 +20,6 @@ import {
   walk,
 } from '../../read/model.ts'
 
-const grow =
-  (who: string, s: string, more = 1) =>
-  (i: number) =>
-    lanes(
-      who,
-      s
-        .split('|')
-        .slice(0, i + more)
-        .join('|'),
-    )
 export const raft = [
   lesson(
     [
@@ -87,15 +77,6 @@ From every role there's a way back to follower. All it takes is a message with a
         ),
       ),
     ],
-    [
-      '',
-      'The follower needs a reason to start, then a new term, then votes. A leader’s first act is to tell everyone about it.',
-    ],
-    [
-      'An election starts with a missing heartbeat and always opens a new term.',
-      'A candidate leads only after a majority has voted for it.',
-    ],
-    'Silence is what sets it off.|A new election needs a new number.|Its own vote is the first one.|One vote isn’t a majority of the cluster.',
   ),
   lesson(
     [
@@ -138,15 +119,6 @@ Follow a server that was away for a while and comes back with old ideas.`,
       ),
     ],
     [],
-    [
-      '',
-      'A vote goes to B if the voter hasn’t given its term 9 vote to somebody else and isn’t already in a later term.',
-    ],
-    [
-      'A vote is final for its term, even after a restart.',
-      'A server may repeat its vote or move up to a new term, but it never votes twice.',
-    ],
-    'The same vote again changes nothing.|That vote is already taken.|Term 3 is over.|A new term means a new vote.',
   ),
   lesson(
     [
@@ -201,15 +173,6 @@ for name, log in candidates.items():
       ),
     ],
     [],
-    [
-      '',
-      'Compare each log’s last entry with (6, 8): first the term, and only if that’s equal, the length.',
-    ],
-    [
-      'The term of the last entry counts first, and length matters only in a tie.',
-      'A log is good enough if it ends in a later term, or in the same term and at least as far along.',
-    ],
-    'The latest term at the end wins.|Same term as the next one, but longer.|Same term, two entries shorter.|Very long, and from a term long ago.',
   ),
   lesson(
     [
@@ -266,14 +229,6 @@ For the clients, it looks like one slow request now and then. If they retry with
           'One slow moment in return for never having two leaders.',
         ),
       ),
-    ],
-    [
-      'Count the votes and compare them with what’s needed for a majority of four. If nobody has enough, the term simply ends without a leader.',
-      'More than half of seven are needed, and the candidate’s own vote counts as one of them.',
-    ],
-    [
-      'If nobody gets a majority, a new election with a new term sorts it out.',
-      'A majority is more than half, and any two majorities share a member.',
     ],
   ),
   lesson(
@@ -340,14 +295,6 @@ Agree on the log, and everything else follows by itself.`,
         machine('x = 3|y = x + 1|x = 9', 'Same program', 'x is 9|y is 4'),
       ),
     ],
-    [
-      'The leader names the entry that should come just before the new one. Compare it with what the follower really has there.',
-      'The leader goes back one step at a time until both logs agree. From there on, everything is replaced and then extended.',
-    ],
-    [
-      'A follower accepts new entries only if the one before them matches.',
-      'The leader finds the last matching point and overwrites everything after it.',
-    ],
   ),
   lesson(
     [
@@ -405,14 +352,6 @@ Each change waits a little longer, and the system can handle a lot more of them.
         ),
       ),
     ],
-    [
-      '',
-      'Look for the machines that have reached entry 12 or gone past it. The leader’s own copy counts as well.',
-    ],
-    [
-      'Once a majority has stored an entry of the current term, it’s final.',
-      'A server that is at 12 or beyond has entry 12, because logs have no gaps.',
-    ],
   ),
   lesson(
     [
@@ -465,14 +404,6 @@ print("with it:    known after", empty_entry_takes, "s")`,
       ),
     ],
     [],
-    [
-      'This entry comes from an earlier term. A majority has it, and still there’s a rule about which entries a leader may count.',
-      'The new leader first writes something of its own, waits for a majority, and only then treats everything before it as final.',
-    ],
-    [
-      'A leader may count copies only for entries from its own term, and older ones become final along with them.',
-      'A new leader commits an empty entry of its own to make the older ones final.',
-    ],
   ),
   lesson(
     [
@@ -526,14 +457,5 @@ They all sell the same thing: *a small, reliable list that everyone agrees on.* 
         stack('Your application|Locks, config, who leads|The agreed log|Raft', 3),
       ),
     ],
-    [
-      '',
-      'The isolated side has two machines out of five. Go through each statement and ask whether it needs three.',
-    ],
-    [
-      'Only what a majority has stored survives a split.',
-      'A leader without a majority can still write to its own log, but it can’t make anything final.',
-    ],
-    'A majority has it, so it stays.|Three of five is a majority.|Two of five never made it final.',
   ),
 ]
