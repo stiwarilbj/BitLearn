@@ -9,11 +9,11 @@ test('independent courses, stable IDs, twelve complete systems units and distinc
   assert.equal(systems.lessons.length, 96)
   assert.deepEqual(
     allLessons.map((l) => l.id),
-    Array.from({ length: 1056 }, (_, i) => i + 1),
+    Array.from({ length: 1152 }, (_, i) => i + 1),
   )
   assert.deepEqual(
     allLessons.filter((l) => isLast(l.id)).map((l) => l.id),
-    [88, 184, 272, 400, 544, 704, 816, 880, 1024, 1056],
+    [88, 184, 272, 400, 544, 704, 816, 880, 1024, 1056, 1152],
   )
   assert.equal(courseOf(88), machine)
   for (const key of ['title', 'prompt', 'why', 'display'])

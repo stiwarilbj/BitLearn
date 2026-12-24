@@ -2,6 +2,44 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 11 · Artificial Intelligence
+
+[Start the course](README.md#artificial-intelligence) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/ai-0). A unit takes about 70 minutes. Its last lesson takes a brief like the ones in the guide apart, so you can read that first and rehearse the case afterward.
+
+### Which method, and when does it fail?
+
+Most interview questions about AI come down to choosing. Say what kind of world it is before you name a method.
+
+| What the world is like | A good start | When it fails |
+| --- | --- | --- |
+| You know every move, and only the way counts | Search, with a guess that never exaggerates | The map changes while you plan, or it doesn’t fit in memory |
+| Only the result counts, and there are too many | Start anywhere and improve | It gets stuck on a small hill, and you can’t prove it’s the best |
+| Somebody plays against you | Look ahead, and skip what can’t matter | The other side isn’t playing to win, or luck decides |
+| Everything has to fit at once | Fill the tightest spot first | No plan exists, and nobody has said which rule may bend |
+| The rules are known and need reasons | Rules and logic | Exceptions pile up, or a fact is only probable |
+| You see clues, not causes | Chances, updated with each clue | Two clues say the same thing and are counted twice |
+| Actions slip, and prices are known | Work out what each place is worth | Nobody knows the prices |
+| You can try things out safely | Learn from rewards | The reward isn’t what you want |
+| You can’t write down the rule, but have examples | Learn from examples | Tomorrow doesn’t look like yesterday |
+
+### A 45-minute rehearsal
+
+Do it with a partner who has the guide open, or alone and out loud. The parts match the timeline at the top of each case.
+
+| Minutes | What to do | What should be on the board |
+| --- | --- | --- |
+| 0–5 | Ask what the program can see, what it may do and what must never happen. | The kind of world, in one line. |
+| 5–10 | Calculate how many states, stops or cases there are. | One number that rules a method out. |
+| 10–25 | Draw. Start simple and add one part at a time. | Which part decides, and which one checks it. |
+| 25–35 | Trouble. Let your partner pick one of the three changes. | The case in which your choice fails, and what takes over then. |
+| 35–45 | Last questions. Sum up in a minute, then answer the rest. | What you’d build first, and how you’d notice that it no longer works. |
+
+### Page balance and scope
+
+The 96 lessons have **672 pages**: 288 with text and a graphic (42.9%), 192 that mix text with something to try (28.6%) and 192 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal below listed Artificial Intelligence as number 22 with 36 lessons and ended with this challenge: choose a strategy for a changing environment and explain a case in which it fails. The last lesson and the last interview case do exactly that. Neural networks get one unit here, because the courses on machine learning and language models go deeper.
+
 ## Part 10 · Databases & Management
 
 [Start the course](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [Unit links and SQL instructions](README.md#databases--management) · [Rehearse an interview](https://stiwarilbj.github.io/BitLearn/#labs/db-0)
@@ -110,7 +148,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -255,7 +293,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -477,7 +515,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -655,7 +693,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-110) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-111) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

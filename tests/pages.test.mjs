@@ -143,7 +143,9 @@ test('pages are short, titled and use defined terms', () => {
         for (const [, shown, term = shown] of p.text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g))
           assert(terms[term.toLowerCase()], at + ' has no definition for ' + term)
         assert(!/[—"]/.test(p.text + p.title), at + ' punctuation')
-        assert.equal((p.text.replaceAll('**', '').match(/\*/g) ?? []).length % 2, 0, at + ' emphasis')
+        // The star in "A*" is part of a name. All others come in pairs.
+        const rest = p.text.replaceAll('**', '').replace(/\bA\*|\*[^*]+\*/g, '')
+        assert(!rest.includes('*'), at + ' emphasis')
       }
   }
 })

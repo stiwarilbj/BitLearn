@@ -20,6 +20,7 @@ import {
   concepts,
   design,
   agents,
+  intelligence,
   databases,
   type Course,
 } from './courses'
@@ -31,11 +32,14 @@ import { Neural } from './Neural'
 import { Gallery, isSim } from './sims/Gallery'
 import './read/read.css'
 import { agentLinks } from './agents/course'
+import { aiLinks } from './ai/course'
+import { AiIcon } from './ai/Art'
 import { AgentIcon } from './agents/Art'
 import { databaseLinks } from './db/course'
 import { DbIcon } from './db/Art'
 const DatabaseStudio = lazy(() => import('./db/Studio'))
 const AgentStudio = lazy(() => import('./agents/Studio'))
+const AiStudio = lazy(() => import('./ai/Studio'))
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
 const ArchitectureLabs = lazy(() => import('./arch/Labs'))
@@ -109,6 +113,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^ai-(\d|1[01])$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <AiStudio key={slug} unit={Number(slug.slice(3))} />
       </Suspense>
     )
   if (unit >= 0)
@@ -231,6 +241,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{intelligence.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/ai-0')}>
+        <AiIcon unit={0} /> AI interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + intelligence.path)}>
+        <Network /> AI concept map <ArrowRight />
       </button>
       <h2>{agents.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/agent-0')}>
@@ -393,6 +410,8 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
+      : course === intelligence
+        ? aiLinks
       : course === agents
         ? agentLinks
         : course === design

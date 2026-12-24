@@ -1,9 +1,70 @@
 import { useId } from 'react'
+import {
+  ArrowUpDown,
+  Bot,
+  CalendarClock,
+  CircleDot,
+  Disc3,
+  FileText,
+  Fingerprint,
+  FlaskConical,
+  Grid3x3,
+  HardHat,
+  ListChecks,
+  MessageSquareQuote,
+  Moon,
+  Puzzle,
+  Radar,
+  Receipt,
+  Route,
+  SlidersHorizontal,
+  Split,
+  Star,
+  Timer,
+  TrendingUp,
+  Truck,
+  Users,
+  Waypoints,
+  Zap,
+  ClipboardList,
+  type LucideIcon,
+} from 'lucide-react'
 import { icons } from './icons'
 import { ink, paint, wrap } from './Art'
 import type { Arrow, Node, Zone } from './model'
 
 const [w, h, stepX, stepY, pad] = [142, 64, 206, 118, 14]
+// Names that say nothing to the list of words in icons.ts
+const own: Record<string, LucideIcon> = {
+  Application: FileText,
+  Board: Grid3x3,
+  Buttons: CircleDot,
+  Cars: ArrowUpDown,
+  Clashes: Zap,
+  'Common trips': Star,
+  Control: SlidersHorizontal,
+  Drivers: Truck,
+  'Driving times': Timer,
+  Engineers: HardHat,
+  Facts: ListChecks,
+  Forecasts: TrendingUp,
+  Overnight: Moon,
+  Paths: Route,
+  'Possible moves': Split,
+  Reasons: MessageSquareQuote,
+  Registrations: ClipboardList,
+  'Reserved squares': Grid3x3,
+  Robots: Bot,
+  Sales: Receipt,
+  Sensors: Radar,
+  Simulation: FlaskConical,
+  Solver: Puzzle,
+  Suspects: Fingerprint,
+  Timetable: CalendarClock,
+  Untangle: Waypoints,
+  Wheels: Disc3,
+  'Who does what': Users,
+}
 // Parts of a system on a grid. The arrows carry numbers, and the list below explains them, so
 // nothing has to be squeezed onto a line.
 export function Wire({
@@ -25,7 +86,7 @@ export function Wire({
   const mid = (n: Node) => [pad + n.x * stepX + w / 2, top + pad + n.y * stepY + h / 2]
   const wide = pad * 2 + Math.max(...nodes.map((n) => n.x)) * stepX + w,
     high = pad * 2 + top + Math.max(...nodes.map((n) => n.y)) * stepY + h
-  const faces = icons(nodes.map((n) => [n.name, '']))
+  const faces = icons(nodes.map((n) => [n.name, ''])).map((face, i) => own[nodes[i].name] ?? face)
   return (
     <div className="rd-wire">
       <div>

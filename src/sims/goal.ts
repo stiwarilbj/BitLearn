@@ -31,5 +31,7 @@ export function dice(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
+// The seed for the next step, when every step draws its own numbers
+export const reseed = (seed: number) => (Math.imul(seed, 1103515245) + 12345) >>> 0
 export const bell = (roll: () => number) =>
   Math.sqrt(-2 * Math.log(1 - roll())) * Math.cos(2 * Math.PI * roll())

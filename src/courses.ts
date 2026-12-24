@@ -120,6 +120,20 @@ export const databases = {
 export function isDatabase(l: Lesson): l is DatabaseLesson {
   return 'database' in l
 }
+import { aiLessons, aiUnits, type AiLesson } from './ai/course.ts'
+export const intelligence = {
+  path: 'artificial-intelligence',
+  title: 'Artificial Intelligence',
+  lessons: aiLessons,
+  units: aiUnits,
+  art: './ai.webp',
+  alt: 'A violet chess knight on a board with a glowing path through a maze',
+  intro:
+    'Find ways, win games, fit timetables, weigh clues and learn from rewards. Build each method, then find out where it fails.',
+}
+export function isAi(l: Lesson): l is AiLesson {
+  return 'ai' in l
+}
 export const courses = [
   machine,
   systems,
@@ -131,6 +145,7 @@ export const courses = [
   design,
   agents,
   databases,
+  intelligence,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -144,6 +159,7 @@ export const allLessons = [
   ...designLessons,
   ...agentLessons,
   ...databaseLessons,
+  ...aiLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -167,6 +183,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isAi(lesson)) return intelligence
   if (isDatabase(lesson)) return databases
   if (isAgent(lesson)) return agents
   return isDesign(lesson)

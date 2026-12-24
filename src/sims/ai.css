@@ -1,0 +1,340 @@
+/* Parts of the simulators for Artificial Intelligence */
+.as-ink {
+  fill: none;
+  stroke: #15171b;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dark .as-ink {
+  stroke: #d5d8de;
+}
+.as-robot .as-ink,
+.dark .as-robot .as-ink {
+  stroke: #15171b;
+}
+.as-ink.thick {
+  stroke-width: 4;
+}
+.as-edge {
+  stroke: #15171b;
+  stroke-width: 2.4;
+}
+.as-edge.thin {
+  stroke-width: 1.4;
+}
+.as-robot {
+  transition: transform 0.16s;
+}
+.as-robot path:first-child {
+  stroke: var(--ink);
+}
+.as-water {
+  transition:
+    y 0.25s,
+    height 0.25s;
+}
+.as-tile,
+.as-chip {
+  transition: transform 0.25s;
+}
+.sim-stage text.as-big {
+  font-size: 30px;
+  font-weight: 800;
+}
+.sim-stage text.as-quiet {
+  fill: var(--soft);
+}
+.as-road {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.as-road.used {
+  stroke: #ffcf4a;
+  stroke-width: 9;
+}
+.as-jam {
+  stroke: #e4572e;
+  stroke-width: 4;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+.as-hill {
+  fill: color-mix(in srgb, #7fe5b4 45%, var(--bg));
+}
+.as-hill.fog {
+  fill: none;
+}
+.as-ridge {
+  fill: none;
+  stroke: #1f8f5f;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.as-known {
+  fill: #1f8f5f;
+}
+.as-flag {
+  fill: #ffa593;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.as-tour {
+  fill: none;
+  stroke: #e4572e;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+.as-tour.best {
+  stroke: #1f9d68;
+}
+.as-walk {
+  fill: none;
+  stroke: #7d95c9;
+  stroke-width: 1.4;
+  opacity: 0.45;
+  stroke-linejoin: round;
+}
+.as-walk.best {
+  stroke: #e4572e;
+  stroke-width: 4;
+  opacity: 1;
+  stroke-linecap: round;
+}
+.as-twig {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+.as-twig.best {
+  stroke: #1f9d68;
+  stroke-width: 5;
+}
+.as-twig.cut {
+  stroke-dasharray: 3 6;
+  opacity: 0.55;
+}
+.as-coin {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.as-coin.last {
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.as-coin.line {
+  stroke: #1f9d68;
+  stroke-width: 5;
+}
+.as-border {
+  stroke: #15171b;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.dark .as-border {
+  stroke: #8d95a3;
+}
+.as-new {
+  stroke-width: 3.4;
+}
+.as-pair {
+  display: grid;
+  gap: 0.7em;
+}
+.as-write {
+  display: grid;
+  gap: 0.3em;
+  color: var(--soft);
+  font-size: 0.94em;
+}
+.as-write textarea,
+.as-write input {
+  width: 100%;
+  resize: vertical;
+  font:
+    600 0.95em/1.5 'JetBrains Mono Variable',
+    ui-monospace,
+    monospace;
+}
+.as-write input {
+  padding: 0.4em 0.7em;
+  border: 2px solid var(--ink);
+  border-radius: 0.55em;
+  background: var(--bg);
+  color: var(--ink);
+}
+.as-write small {
+  font-size: 0.9em;
+}
+.as-scroll {
+  overflow-x: auto;
+}
+.as-worlds {
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.94em;
+}
+.as-worlds th {
+  padding: 0.2em 0.6em;
+  color: #15171b;
+  font-weight: 750;
+}
+.as-worlds td {
+  min-width: 3.4em;
+  padding: 0.22em 0.6em;
+  border-radius: 0.4em;
+  background: var(--shade);
+  text-align: center;
+}
+.as-worlds .in td[data-yes='true'] {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.as-worlds .in td[data-yes='false'] {
+  background: #ffc2b3;
+  color: #15171b;
+}
+.as-worlds .out td {
+  color: var(--soft);
+  opacity: 0.62;
+}
+.as-worlds .out td:not(:nth-last-child(-n + 1)) {
+  text-decoration: line-through;
+}
+.as-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45em;
+}
+.as-chain {
+  display: grid;
+  gap: 0.35em;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.as-chain li {
+  padding: 0.3em 0.8em;
+  border-radius: 0.5em;
+  background: color-mix(in srgb, #7fe5b4 30%, var(--bg));
+  text-align: center;
+}
+.as-num {
+  font-weight: 850;
+}
+.sim-stage text.as-num {
+  font-size: 21px;
+  font-weight: 850;
+}
+.sim-stage text.n1 {
+  fill: #2f6fd0;
+}
+.sim-stage text.n2 {
+  fill: #1f8f5f;
+}
+.sim-stage text.n3,
+.sim-stage text.n4 {
+  fill: #cf4a24;
+}
+.dark .sim-stage text.n1 {
+  fill: #9fc3ff;
+}
+.dark .sim-stage text.n2 {
+  fill: #7fe5b4;
+}
+.dark .sim-stage text.n3,
+.dark .sim-stage text.n4 {
+  fill: #ffa593;
+}
+.as-wire {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2.4;
+}
+.as-fence {
+  stroke: #e4572e;
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+.as-true {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 6;
+  opacity: 0.4;
+  stroke-linejoin: round;
+}
+.as-cell {
+  stroke: #15171b;
+  stroke-width: 1;
+}
+.dark .as-cell {
+  stroke: #0d0e11;
+}
+.as-kernel {
+  display: grid;
+  grid-template-columns: repeat(3, 3.4em);
+  justify-content: center;
+  gap: 0.3em;
+}
+.as-kernel input {
+  width: 100%;
+  min-height: 2.3em;
+  border: 2px solid var(--ink);
+  border-radius: 0.45em;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: center;
+}
+.as-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.9em;
+}
+.as-key i {
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+}
+.sim-stage text.as-mid {
+  font-size: 18px;
+  font-weight: 800;
+}
+.as-path {
+  stroke: #e0a400;
+  stroke-width: 4;
+}
+.as-look {
+  fill: none;
+  stroke: #e4572e;
+  stroke-width: 2.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .as-robot,
+  .as-water,
+  .as-tile,
+  .as-chip {
+    transition: none;
+  }
+}
+
+.as-write textarea {
+  overflow-x: auto;
+  field-sizing: content;
+  /* Long rules scroll, so that an arrow is never split in two. */
+  white-space: pre;
+}
+.as-worlds td svg {
+  display: inline-block;
+}
+.as-kernel input {
+  appearance: textfield;
+}
+.as-kernel input::-webkit-inner-spin-button {
+  display: none;
+}

@@ -21,6 +21,7 @@ import {
   architecture,
   design,
   agents,
+  intelligence,
   databases,
   concepts,
 } from './courses'
@@ -63,6 +64,8 @@ function App() {
           ? databases
           : page === 'labs' && /^agent-(\d|1[01])$/.test(slug)
             ? agents
+            : page === 'labs' && /^ai-(\d|1[01])$/.test(slug)
+              ? intelligence
             : page === 'labs' && labIndex(slug) >= 0
               ? design
               : page === 'labs' && isSim(slug)

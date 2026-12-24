@@ -126,6 +126,56 @@ export type Sims = {
   }
   // With `k`, it shows tries in a row. Without it, two versions are compared.
   trials: { rates?: [number, number]; n?: number; k?: number; rate?: number; spread?: boolean }
+  rooms: { mind?: 'reflex' | 'memory' | 'camera'; cat?: boolean }
+  jugs: { a?: number; b?: number; goal?: number; map?: boolean }
+  slide: { steps?: number; hint?: 'none' | 'wrong' | 'far' }
+  atlas: { from?: number; to?: number; way?: 0 | 1; factor?: number; jams?: number[] }
+  peaks: {
+    land?: 'one' | 'two' | 'many' | 'bumpy' | 'flat'
+    way?: 'climb' | 'restart' | 'cool'
+    at?: number
+    heat?: number
+    cooling?: number
+    reach?: number
+    fog?: boolean
+  }
+  tour: { cities?: number; seed?: number; start?: 'list' | 'near' }
+  evolve: { crowd?: number; mix?: boolean; change?: number }
+  branches: {
+    leaves: number[]
+    wide?: number
+    deep?: number
+    second?: 'you' | 'them' | 'chance'
+    cut?: boolean
+  }
+  four: { mind?: 'ahead' | 'random'; depth?: number; plays?: number; show?: boolean }
+  regions: {
+    map?: number
+    colors?: number
+    news?: 'none' | 'next' | 'chain'
+    few?: boolean
+    hand?: boolean
+  }
+  exams: { slots?: number; wish?: boolean; spread?: boolean }
+  truth: { known: string; ask?: string }
+  rules: { kit?: 'bike' | 'animal' | 'benefit'; way?: 'forward' | 'back'; goal?: string }
+  mines: { seed?: number; odds?: boolean }
+  blocks: { puzzle?: 'swap' | 'trap' | 'tower' | 'sort'; hint?: boolean }
+  screen: { rare?: number; catches?: number; alarms?: number; tests?: number; only?: boolean }
+  belief: { net?: 'lawn' | 'alarm' | 'car'; seen?: string; samples?: number; tool?: true }
+  locate: { good?: number; slip?: number; at?: number; show?: boolean }
+  swarm: { dots?: number; lights?: number; shake?: number; fresh?: boolean }
+  track: { noise?: number; trust?: number; auto?: boolean; tunnel?: boolean }
+  worth: { plot?: 'cliff' | 'rooms'; slip?: number; later?: number; price?: number }
+  learner: { plot?: 'cliff' | 'rooms' | 'coin'; explore?: number; rate?: number; coin?: boolean }
+  slots: { style?: 'hand' | 'favorite' | 'some' | 'curious'; seed?: number; truth?: true }
+  stencil: {
+    picture?: 'house' | 'letter' | 'stripes'
+    window?: 'same' | 'blur' | 'upright' | 'flat' | 'outline'
+    tool?: true
+  }
+  fool: { digit?: string; aim?: string; by?: number; kind?: 'random' | 'aimed' }
+  fair: { bars?: number[] }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -601,6 +651,163 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Compare two versions, or ask for the same result many times.',
     course: 'AI Agents and Agentic Systems',
     numbers: 'tests n sure wrong rate k all',
+  },
+  rooms: {
+    name: 'Cleaning robot',
+    about: 'Three robots clean the same office. They differ in what they know about it.',
+    course: 'Artificial Intelligence',
+    numbers: 'dirty steps cleaned points stopped clean',
+  },
+  jugs: {
+    name: 'Two jugs',
+    about: 'Pour water until one jug holds the right amount, with a map of all states.',
+    course: 'Artificial Intelligence',
+    numbers: 'moves goal best states never',
+  },
+  slide: {
+    name: 'Sliding puzzle',
+    about: 'Solve it yourself, or compare how far three searches have to look.',
+    course: 'Artificial Intelligence',
+    numbers: 'moves solved opened length tried guess',
+  },
+  atlas: {
+    name: 'Route finder',
+    about: 'Search a map town by town, with and without a guess, and add traffic jams.',
+    course: 'Artificial Intelligence',
+    numbers: 'opened cost best extra factor way jams found',
+  },
+  peaks: {
+    name: 'Hill climbing',
+    about: 'Climb in the fog: only upward, with new starts, or with steps down on purpose.',
+    course: 'Artificial Intelligence',
+    numbers: 'height top steps tries stuck rate reach',
+  },
+  tour: {
+    name: 'Round trip',
+    about: 'Untangle a trip through a dozen cities and compare it with the shortest one.',
+    course: 'Artificial Intelligence',
+    numbers: 'length over crossings cities moves best',
+  },
+  evolve: {
+    name: 'Evolving walkers',
+    about: 'Breed walkers that find their way around walls without ever seeing them.',
+    course: 'Artificial Intelligence',
+    numbers: 'generation left solved variety change',
+  },
+  branches: {
+    name: 'Game tree',
+    about: 'Change the ends of a small game and see which move is best, and what can be skipped.',
+    course: 'Artificial Intelligence',
+    numbers: 'value best seen skipped edited',
+  },
+  four: {
+    name: 'Four in a row',
+    about: 'Play against a computer that looks ahead or plays random games in its head.',
+    course: 'Artificial Intelligence',
+    numbers: 'won lost moves depth plays looked tries',
+  },
+  regions: {
+    name: 'Color a map',
+    about: 'Give neighbors different colors, by hand or with a search that thinks ahead.',
+    course: 'Artificial Intelligence',
+    numbers: 'colored clashes tries backs colors done impossible',
+  },
+  exams: {
+    name: 'Exam timetable',
+    about: 'Move exams until nobody has two at the same time.',
+    course: 'Artificial Intelligence',
+    numbers: 'clashes slots moves wishes free',
+  },
+  truth: {
+    name: 'Table of worlds',
+    about: 'Write down what you know and see which worlds are left.',
+    course: 'Artificial Intelligence',
+    numbers: 'rows left follows clash sentences',
+  },
+  rules: {
+    name: 'Rule engine',
+    about: 'Change the rules, and reason from facts to conclusions or back.',
+    course: 'Artificial Intelligence',
+    numbers: 'known fired asked goal reached rules',
+  },
+  mines: {
+    name: 'Minefield',
+    about: 'Open squares that are safe for certain, and find the best bet when nothing is.',
+    course: 'Artificial Intelligence',
+    numbers: 'opened boom certain left odds won least',
+  },
+  blocks: {
+    name: 'Blocks and plans',
+    about: 'Stack blocks in the right order, or let a planner do it.',
+    course: 'Artificial Intelligence',
+    numbers: 'moves best done opened',
+  },
+  screen: {
+    name: 'A test for something rare',
+    about: 'Follow a thousand people through a test that’s wrong now and then.',
+    course: 'Artificial Intelligence',
+    numbers: 'rare chance flagged missed tests alarms catches',
+  },
+  belief: {
+    name: 'Causes and clues',
+    about: 'Say what you saw and watch the chances of all causes change.',
+    course: 'Artificial Intelligence',
+    numbers:
+      'cloudy sprinkler rain wet burglar quake alarm call news battery fuel dark dead gauge seen forced samples kept off',
+  },
+  locate: {
+    name: 'Lost in a hallway',
+    about: 'A robot works out where it is from doors and walls.',
+    course: 'Artificial Intelligence',
+    numbers: 'sure right looks steps slip good found',
+  },
+  swarm: {
+    name: 'A swarm of guesses',
+    about: 'Hundreds of guesses follow a robot through a room.',
+    course: 'Artificial Intelligence',
+    numbers: 'off share steps dots lights moved found',
+  },
+  track: {
+    name: 'Follow the car',
+    about: 'Weigh a shaky sensor against a prediction, and drive through a tunnel.',
+    course: 'Artificial Intelligence',
+    numbers: 'error raw gain trust auto tunnel noise',
+  },
+  worth: {
+    name: 'What every place is worth',
+    about: 'Let the value of gold and pits spread over a small world.',
+    course: 'Artificial Intelligence',
+    numbers: 'rounds settled start steps home pits slip later price',
+  },
+  learner: {
+    name: 'Learning by trying',
+    about: 'A robot finds the gold through trial and error, or something else that pays.',
+    course: 'Artificial Intelligence',
+    numbers: 'rounds home best steps points loops explore',
+  },
+  slots: {
+    name: 'Four slot machines',
+    about: 'Stay with the favorite or try another? Four ways to choose.',
+    course: 'Artificial Intelligence',
+    numbers: 'pulls won lost best tested',
+  },
+  stencil: {
+    name: 'A window on a picture',
+    about: 'Change nine numbers and see which lines they find.',
+    course: 'Artificial Intelligence',
+    numbers: 'sum lit strong empty ink edited',
+  },
+  fool: {
+    name: 'Fool a network',
+    about: 'Change every pixel a little, by chance or on purpose.',
+    course: 'Artificial Intelligence',
+    numbers: 'says sure wrong strength random',
+  },
+  fair: {
+    name: 'Fair to whom?',
+    about: 'Set the bar for loans in two groups and compare what fair could mean.',
+    course: 'Artificial Intelligence',
+    numbers: 'gap miss profit same a b',
   },
 }
 export type Sim<K extends SimName = SimName> = {

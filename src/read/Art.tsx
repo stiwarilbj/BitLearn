@@ -255,19 +255,32 @@ function Plot({ dots, arrows }: { dots: string[][]; arrows: string[][] }) {
     const d = dots.find((p) => p[0] === i)!
     return [60 + +d[1] * 44, 236 - +d[2] * 21]
   }
-  // A name goes above its dot, unless an arrow leaves that way.
-  const name = (i: string): [number, number, 'middle' | 'start'] => {
-    const [x, y] = at(i)
-    const leaves = (way: number) =>
-      arrows
-        .filter((a) => a.includes(i))
-        .map((a) => at(a[0] === i ? a[1] : a[0]))
-        .some(([u, v]) => (v - y) * way > Math.abs(u - x) * 0.8)
-    return !leaves(-1)
-      ? [x, y - 19, 'middle']
-      : !leaves(1)
-        ? [x, y + 33, 'middle']
-        : [x + 20, y + 6, 'start']
+  // A name goes above its dot, or to the first other side where no arrow or dot is in its way.
+  const name = (i: string): [number, number, 'middle' | 'start' | 'end'] => {
+    const [x, y] = at(i),
+      long = i.length * 10
+    const taken = [
+      ...dots.filter((d) => d[0] !== i).map((d) => at(d[0])),
+      ...arrows.flatMap(([a, b]) => {
+        const [p, q] = [at(a), at(b)]
+        return Array.from({ length: 41 }, (_, k) => p.map((v, n) => v + ((q[n] - v) * k) / 40))
+      }),
+    ]
+    const sides = [
+      [x, y - 19, 'middle', x - long / 2],
+      [x, y + 33, 'middle', x - long / 2],
+      [x + 20, y + 6, 'start', x + 20],
+      [x - 20, y + 6, 'end', x - 20 - long],
+      [x - 10, y - 17, 'end', x - 10 - long],
+      [x + 10, y + 30, 'start', x + 10],
+    ] as const
+    const inTheWay = sides.map(
+      ([, v, , left]) =>
+        taken.filter(([a, b]) => a > left - 4 && a < left + long + 4 && b > v - 19 && b < v + 7).length +
+        (left < 24 || left + long > 536 || v > 246 ? 99 : 0),
+    )
+    const best = sides[inTheWay.indexOf(Math.min(...inTheWay))]
+    return [best[0], best[1], best[2]]
   }
   return (
     <Drawing box="0 0 560 262" label={'A map of ' + dots.map((d) => d[0]).join(', ')}>

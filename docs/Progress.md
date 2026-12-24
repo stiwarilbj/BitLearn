@@ -18,8 +18,9 @@ Where the project stands and what changed, updated with every change. For the de
 | System Design Interviews             | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
 | AI Agents and Agentic Systems        | 96      | 673   | 43%                 | 29%   | 29%      | 174             | 107                    |
 | Databases & Management               | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
+| Artificial Intelligence              | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
 
-All ten courses are complete: 1,056 lessons, 7,310 pages, 2,330 programs you can change and run, and 77 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All eleven courses are complete: 1,152 lessons, 7,982 pages, 2,451 programs you can change and run, and 103 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -32,6 +33,7 @@ Newest first.
 
 ### 2026-12-24
 
+- **Artificial Intelligence, a new course.** Part 11 has 96 lessons on searching, games, timetables, logic, planning, doubt, rewards and learning. It comes with 26 new simulators, 121 programs to change and run, and an interview guide with twelve cases that follow 45 minutes from the first question to the last. Names on small maps no longer sit on top of arrows, in all courses. [Details](changes/2026-12-24-artificial-intelligence-course.md)
 - **AI Agents and Agentic Systems, rebuilt.** The course grew from 64 to 96 lessons. All of its pages are new, with everyday examples, 174 programs to change and run, 16 new simulators and pictures of whole systems. Four units came in: reasoning patterns, prompt injection and sandboxes, agents that code and browse, and cost, speed and tracing. The interview guide now has twelve cases that follow 45 minutes from the first question to the last. [Details](changes/2026-12-24-agents-course.md)
 - **No more quizzes.** Every question, answer check and guess in all ten courses gives way to a program you can change and run, or to a model you can use. The mock interview became a guide you can read, the interview rooms show their answers openly, and Lesson Studio now makes pages with your own programs. The old quiz code is deleted. [Details](changes/2026-12-23-no-quizzes.md)
 

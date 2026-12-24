@@ -84,7 +84,7 @@ function Walk({ a }: { a: Of<'walk'> }) {
         ))}
       </ol>
       <p className="rd-reply" aria-live="polite">
-        <strong>{a.stops[at][0]}.</strong> <Inline text={a.stops[at][1]} />
+        <strong>{a.stops[at][0].replace(/[^?!.:]$/, '$&.')}</strong> <Inline text={a.stops[at][1]} />
       </p>
       <div className="rd-moves">
         <button disabled={!at} onClick={() => go(at - 1)}>

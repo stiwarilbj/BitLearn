@@ -3,7 +3,8 @@ import { exerciseSim } from './sim-play.mjs'
 import assert from 'node:assert/strict'
 import { agents as course } from '../src/courses.ts'
 import { agentUnits, keys } from '../src/agents/course.ts'
-import { cases, phases } from '../src/agents/cases.ts'
+import { cases } from '../src/agents/cases.ts'
+import { phases } from '../src/interview/model.ts'
 import { missions } from '../src/agents/missions.ts'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await launch()
@@ -69,7 +70,12 @@ async function interviews(part) {
   const small = part % 2 === 1
   const page = watch(await (await browser.newContext({ viewport: small ? phone : wide })).newPage())
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
-  const see = (text) => page.getByText(text, { exact: true }).first().waitFor()
+  // *Emphasis* is shown without its stars.
+  const see = (text) =>
+    page
+      .getByText(text.replace(/\*([^*]+)\*/g, '$1'), { exact: true })
+      .first()
+      .waitFor()
   await page.goto(url + '#labs')
   await page.locator('.listitem').getByText('Agent interview guide', { exact: true }).click()
   await page.waitForURL(url + '#labs/agent-0')

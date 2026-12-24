@@ -711,7 +711,7 @@ export function Columns({ bars, unit, say }: { bars: string[][]; unit: string; s
     wide = Math.min(92, gap * 0.62)
   const amount = (v: number) => {
     const n = v.toLocaleString('en-US')
-    return unit === '$' ? '$' + n : /^[%¢k]$/.test(unit) ? n + unit : unit ? `${n} ${unit}` : n
+    return unit === '$' ? '$' + n : /^[%¢k×]$/.test(unit) ? n + unit : unit ? `${n} ${unit}` : n
   }
   return (
     <>

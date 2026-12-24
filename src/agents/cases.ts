@@ -1,39 +1,7 @@
-import { cheat, curly, sim, wire, type Touch } from '../read/model.ts'
+import { money, n0, nice, per, type Case } from '../interview/model.ts'
+import { cheat, sim, wire } from '../read/model.ts'
 
-// Twelve interviews about agents, one for each unit. Each runs for 45 minutes: ask, calculate, draw,
-// deal with trouble, answer the last questions. Nothing in here is marked.
-export type Dial = { name: string; min: number; max: number; step: number; start: number; unit?: string }
-export type Case = {
-  title: string
-  // What the interviewer says, and what they want to find out with it
-  brief: string
-  aim: string
-  asks: [question: string, reply: string, effect: string][]
-  dials: Dial[]
-  math: (v: number[]) => [name: string, value: string][]
-  say: (v: number[]) => string
-  // The finished design. Each step shows a few more of its parts and arrows.
-  plan: ReturnType<typeof wire>
-  steps: [name: string, text: string, parts: number, arrows: number][]
-  // Something changes halfway through. `at` are the parts of the design that it hits.
-  twists: { name: string; ask: string; weak: string; strong: string; at: number[] }[]
-  more: [question: string, reply: string][]
-  sheet: ReturnType<typeof cheat>
-  model: Touch
-}
-export const phases = [
-  ['Ask', 0, 5],
-  ['Calculate', 5, 10],
-  ['Draw', 10, 25],
-  ['Trouble', 25, 35],
-  ['Last questions', 35, 45],
-] as const
-
-const n0 = (n: number) => Math.round(n).toLocaleString('en-US')
-const money = (n: number) => '$' + (n < 10 ? n.toFixed(2) : n0(n))
-const per = (n: number) =>
-  (n > 0 && n < 1 ? n.toFixed(1) : n > 99 && n < 100 ? n.toFixed(1) : n0(n)) + '%'
-
+// Twelve interviews about agents, one for each unit.
 const all: Case[] = [
   {
     title: 'Where’s my parcel?',
@@ -451,7 +419,7 @@ const all: Case[] = [
         : `The ${fly >= stay ? 'flights' : 'hotels'} decide how long it takes. Making the other search faster wouldn’t change anything.`
     },
     plan: wire(
-      'User:0:0|Planner:1:0|Flights:2:0|Hotels:2:1|Weather:2:2|Compare:1:1|Cache:1:2|Screen:0:1',
+      'User:0:0|Planner:0:1|Flights:1:0|Hotels:1:1|Weather:1:2|Compare:2:1|Cache:2:2|Screen:2:0',
       '0>1 Wish and budget|1>2 At the same time|1>3 At the same time|1>4 At the same time|2>5 At most five|3>5 At most five|4>5 Forecast|6>5 Copies from the last hour|5>7 Two suggestions',
       [5],
     ),
@@ -1553,13 +1521,4 @@ const all: Case[] = [
     ),
   },
 ]
-// Straight quotes become curly ones, as on the pages of the lessons.
-const nice = <T>(x: T): T =>
-  (typeof x === 'string'
-    ? curly(x)
-    : Array.isArray(x)
-      ? x.map(nice)
-      : x && typeof x === 'object'
-        ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, nice(v)]))
-        : x) as T
 export const cases = all.map(nice)

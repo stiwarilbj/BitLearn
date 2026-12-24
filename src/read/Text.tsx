@@ -4,13 +4,15 @@ import { createContext, use, useState, type ReactNode } from 'react'
 export const Terms = createContext<Record<string, string>>({})
 
 // Inline marks: [[term]] or [[shown text|term]], **strong**, *emphasis* and `code`.
-const marks = /(\[\[.+?\]\]|\*\*.+?\*\*|`.+?`|\*.+?\*)/
+// The star in the name of the search A* doesn't start an emphasis.
+const marks = /(\bA\*|\[\[.+?\]\]|\*\*.+?\*\*|`.+?`|\*.+?\*)/
 // Punctuation right after a button stays on the same line as the button.
 export const stop = (s: string) => s.match(/^[.,:;?!’”)]+/)?.[0] ?? ''
 function render(text: string, term: (shown: string, key: string, i: number) => ReactNode) {
   const parts = text.split(marks)
   return parts.map((s, i) => {
     if (i % 2 === 0) return parts[i - 1]?.startsWith('[[') ? s.slice(stop(s).length) : s
+    if (s === 'A*') return s
     if (s.startsWith('**')) return <strong key={i}>{s.slice(2, -2)}</strong>
     if (s.startsWith('*')) return <em key={i}>{s.slice(1, -1)}</em>
     if (s.startsWith('`')) return <code key={i}>{s.slice(1, -1)}</code>

@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Artificial Intelligence review](#artificial-intelligence-review)
 - [Databases & Management review](#databases--management-review)
 - [AI Agents and Agentic Systems review](#ai-agents-and-agentic-systems-review)
 - [System Design Interviews review](#system-design-interviews-review)
@@ -36,6 +37,31 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Artificial Intelligence review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-course.png) shows a violet chess knight on a board. A glowing path leads through a small maze to a flag, so games, search and planning are all in one picture. The little network on its chest stands for learning.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A search with a guess](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-search.png) | The numbers show the order in which towns were opened. Yellow is the way it found, and white towns were never needed. |
+| [A network you can build](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-network.png) | Each small picture is the line that one neuron draws. The large one shows how they fence in the blue dots together. |
+| [A swarm of guesses](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-swarm.png) | Every dot is a guess about where the robot is. The dashed circles are the distances it has measured. |
+| [A program to run](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-python.png) | The line to change is highlighted, and the output comes from running your own edit. |
+| [A design that grows](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-interview.png) | An interview case in the drawing phase. Parts that come later are faint. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Intel-dark.png) | The last case when something goes wrong. The yellow part is the one that the change hits. |
+
+### Sources for history and studies
+
+- **Search and planning:** [contraction hierarchies](https://ae.iti.kit.edu/1640.php) and a [survey of route planning](https://arxiv.org/pdf/1504.05140), and NASA on the [Remote Agent](https://www.jpl.nasa.gov/news/remote-agent-experiment-meets-all-objectives/) aboard Deep Space 1
+- **Improving bit by bit:** the [antenna that a program evolved](https://ntrs.nasa.gov/citations/20060024675), and [min-conflicts for the Hubble schedule](https://ntrs.nasa.gov/citations/19900012983)
+- **Games:** [Deep Blue](https://www.ibm.com/history/deep-blue), [checkers solved](https://spectrum.ieee.org/checkers-solved), [Connect Four](https://en.wikipedia.org/wiki/Connect_Four), [AlphaGo’s move 37](https://blog.google/topics/machine-learning/what-we-learned-in-seoul-with-alphago/) and [AlphaZero’s speed](https://en.chessbase.com/post/the-future-is-here-alphazero-learns-chess)
+- **Rules:** [XCON](https://en.wikipedia.org/wiki/Xcon), [MYCIN](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-31.pdf), and the proof that [no sudoku with 16 clues](https://arxiv.org/abs/1201.0749) has a unique solution
+- **Doubt:** [storks and births](https://www.gwern.net/doc/statistics/causality/2000-matthews.pdf), the [pneumonia model that learned a harmful rule](https://people.dbmi.columbia.edu/noemie/papers/15kdd.pdf), and NASA on the [Kalman filter for Apollo](https://www.nasa.gov/aeronautics/math-invented-for-moon-landing-helps-your-flight-arrive-on-time/)
+- **Rewards:** the [boat that never finished its race](https://openai.com/index/faulty-reward-functions/), and [elevators that learn](https://proceedings.neurips.cc/paper_files/paper/1995/file/390e982518a50e280d8e2b535462ec1f-Paper.pdf)
+- **Learning and its limits:** [huskies, wolves and snow](https://arxiv.org/abs/1602.04938), the [panda that became a gibbon](https://arxiv.org/abs/1412.6572), and why [kinds of fairness exclude each other](https://arxiv.org/pdf/1610.07524)
+
+The numbers in the simulators aren’t copied from these sources. They come from the small models in `src/sims/`, and `tests/ai-models.test.mjs` compares those with a full search, exact probabilities or a calculation by hand.
 
 ## Databases & Management review
 
