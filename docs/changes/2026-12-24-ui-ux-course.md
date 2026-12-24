@@ -32,6 +32,8 @@ BitLearn taught how to build systems, but not how to make them easy to use. Desi
 - A page that is still loading now gives way to a newer one. Without that, a quick change could leave the old result on the screen.
 - In drawn conversations, each speaker keeps one color.
 - Bar pictures write percentages without a space.
+- The lottery program in lesson 423 draws 10,000 tickets instead of 1,000. Before, chance could keep it from reaching its goal about once in 120 runs.
+- The program about comments that run as code (lesson 797) no longer asks for an image that doesn’t exist.
 
 ## Where it is
 

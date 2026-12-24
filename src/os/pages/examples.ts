@@ -196,7 +196,7 @@ print("all done at:", clock)`,
         `
 import random
 tickets = {"video call": 3, "backup": 1}  # try 9 for the call
-turns = 1000
+turns = 10000
 
 pot = []
 for name, count in tickets.items():

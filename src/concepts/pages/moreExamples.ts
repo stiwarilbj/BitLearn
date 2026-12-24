@@ -598,7 +598,7 @@ print("down per month:", round(down, 1), "minutes")`,
 
 <script>
   let hacked = false
-  const comment = 'Nice! <img src="x" onerror="hacked = true">'
+  const comment = 'Nice! <img src="" onerror="hacked = true">'
 
   box.innerHTML = comment // try box.textContent
 
