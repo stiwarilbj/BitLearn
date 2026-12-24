@@ -569,6 +569,21 @@ export const moves = {
     'Start eight words > Green > Red > Blue > Red > Blue > Yellow > Red > Blue > Say another color > Start eight words > Red > Blue > Green > Blue > Yellow > Blue > Green > Red',
   '1223 One night, eight patients': 'Ring below=88 > And only if it lasts=15',
   '1224 Give back the day': 'Boss/At a break > Team chat/At a break > Offers/Evening',
+  '1225 Measure your own desk':
+    'Show a code > wait 2700 > Type the code=67260 > In groups of three > Show a code > wait 2700 > Type the code=92518 > Show a code > wait 3100 > Type the code=321915',
+  '1226 Ten words, two ways out':
+    'Show me the words > wait 9000 > A word you saw=candle > Write down > A word you saw=tiger > Write down > That’s all I remember > candle > river > tiger > Compare the two ways',
+  '1227 Four reviews in two months':
+    'Day=5 > Review on day 5 > Day=14 > Review on day 14 > Day=30 > Review on day 30 > Day=60 > Review on day 60',
+  '1228 Teach your hand the way':
+    'Start twelve taps > Anchor > Key > Camera > Key > Camera > Bike > Camera > Coffee > Bike > Scissors > Key > Scissors > Trade places after each tap > Start twelve taps > Anchor > Key > Camera > Key > Camera > Bike > Camera > Coffee > Bike > Scissors > Key > Scissors',
+  '1229 Six people and your rules':
+    'Three months later > At least=14 > Only after a leak > Capital, digit and symbol > Refuse common ones > A password manager for everyone',
+  '1230 Improve a visit by making it longer': 'Add a minute > Add a minute > Add a minute',
+  '1231 The same game, twice':
+    'Take 5 > Take 8 > Take 6 > Take 4 > On a board > Take 5 > Take 8 > Take 6 > Take 4',
+  '1232 Still working in month ten':
+    'Month ten > After brushing the teeth > Ask again/More > Show whether today’s is taken > The box counts, not a tap on “Done”',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

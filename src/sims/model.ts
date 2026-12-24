@@ -9,6 +9,7 @@ import type { Machine } from './machines.ts'
 import type { Join, Look, Mishap } from './shells.ts'
 import type { Loud, Odd, Repair, Rest } from './senses.ts'
 import type { Job, Rule, Sender } from './mind.ts'
+import type { Reminder, Secrets } from './recall.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -270,6 +271,14 @@ export type Sims = {
   stroop: { clash?: boolean }
   ward: { limit?: number; delay?: number }
   notify: { rules?: Record<Sender, Rule> }
+  digits: { size?: number }
+  recall: object
+  spaced: { reviews?: number[] }
+  places: { still?: boolean }
+  policy: { rules?: Partial<Secrets> }
+  moments: { visit?: number[] }
+  fifteen: { board?: boolean }
+  reminder: { rules?: Partial<Reminder>; late?: boolean }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1286,6 +1295,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Decide who may interrupt, and count the hours that are left.',
     course: 'Human–Computer Interaction',
     numbers: 'focus late rings',
+  },
+  digits: {
+    name: 'How much fits?',
+    about: 'A code shows for a moment, and you type it from memory. Then try it in groups.',
+    course: 'Human–Computer Interaction',
+    numbers: 'plain grouped',
+  },
+  recall: {
+    name: 'From the head or from the list',
+    about: 'Ten words go by. Write down what you remember, and then pick them from a list.',
+    course: 'Human–Computer Interaction',
+    numbers: 'ends wrote picked',
+  },
+  spaced: {
+    name: 'The right day to review',
+    about: 'Place reviews on a forgetting curve and see what’s left after 90 days.',
+    course: 'Human–Computer Interaction',
+    numbers: 'left reviews',
+  },
+  places: {
+    name: 'Fingers that know the way',
+    about: 'Find icons that stay in place, and icons that keep moving. Watch your own learning curve.',
+    course: 'Human–Computer Interaction',
+    numbers: 'still moving',
+  },
+  policy: {
+    name: 'Password rules for a company',
+    about: 'Change the rules and see what six people really do with them.',
+    course: 'Human–Computer Interaction',
+    numbers: 'guessed notes calls',
+  },
+  moments: {
+    name: 'The worst and the last minute',
+    about: 'Change a visit to the dentist minute by minute, and see how it will be remembered.',
+    course: 'Human–Computer Interaction',
+    numbers: 'more better peak',
+  },
+  fifteen: {
+    name: 'Three numbers make 15',
+    about: 'The same game twice: once in your head, once on a board.',
+    course: 'Human–Computer Interaction',
+    numbers: 'row board won',
+  },
+  reminder: {
+    name: 'Thirty evenings, one pill',
+    about: 'Set up a reminder, and look at it again in month ten.',
+    course: 'Human–Computer Interaction',
+    numbers: 'missed doubled buzzes late',
   },
 }
 export type Sim<K extends SimName = SimName> = {

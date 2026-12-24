@@ -24,4 +24,18 @@ export const terms: Record<string, string> = {
   'alarm fatigue': 'People stop reacting to alarms after too many of them have been false.',
   'signal detection theory':
     'A way to describe decisions about uncertain signals: hits, misses, false alarms, and where the line is drawn.',
+  chunk: 'A group of things that memory treats as one, because you already know the whole, like NASA.',
+  recall: 'Producing something from memory without help, such as a name or a command.',
+  recognition:
+    'Knowing that you’ve met something before when you see it, such as a face or a menu item.',
+  'forgetting curve':
+    'How much of what you’ve learned is left over time: a steep drop first, and then a long tail.',
+  'power law of practice':
+    'The pattern that practice follows: big gains in the first tries, smaller and smaller ones later.',
+  reconstruction:
+    'Memory puts a past event together again each time, and fills the gaps with what seems likely.',
+  'distributed cognition':
+    'The idea that thinking happens in people together with their tools, notes and colleagues, not only in heads.',
+  'prospective memory':
+    'Remembering to do something later, at a certain time or when something happens.',
 }

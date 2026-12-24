@@ -173,6 +173,14 @@ const views: { [K in SimName]: View<K> } = {
   stroop: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.StroopSim }))),
   ward: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.WardSim }))),
   notify: lazy(() => import('./Mind.tsx').then((m) => ({ default: m.NotifySim }))),
+  digits: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.DigitsSim }))),
+  recall: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.RecallSim }))),
+  spaced: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.SpacedSim }))),
+  places: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.PlacesSim }))),
+  policy: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.PolicySim }))),
+  moments: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.MomentsSim }))),
+  fifteen: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.FifteenSim }))),
+  reminder: lazy(() => import('./Recall.tsx').then((m) => ({ default: m.ReminderSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
