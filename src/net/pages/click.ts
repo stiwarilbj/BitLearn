@@ -239,7 +239,7 @@ Before you upgrade anything, find out which of the two is holding you up. A slow
 
 The first cable across the Atlantic carried telegraph messages in 1858. It worked for three weeks.`,
         atlas(
-          'New York>London:56 ms|São Paulo>Lisbon:79 ms|Lagos>Lisbon|Marseille>Mumbai|Mumbai>Singapore|Singapore>Tokyo|Singapore>Sydney',
+          'New York>London:56 ms|São Paulo>New York:77 ms|Lagos>London|Marseille>Mumbai|Mumbai>Singapore|Singapore>Tokyo|Singapore>Sydney',
         ),
       ),
       page(
@@ -407,7 +407,7 @@ Most people begin in the middle, with the page, because that's what they see. Th
 
 What holds them together is a set of agreements about how to pass on each other's packets. Your message to a friend may cross five companies that have never heard of you.`,
         wire(
-          'You:0:1|Your provider:1:1|A big carrier:2:0|An exchange:2:2|Friend’s provider:3:1|Friend:4:1',
+          'You:0:2|Your provider:0:1|A big carrier:1:0|An exchange:1:1|Friend’s provider:2:1|Friend:2:2',
           '0<>1 Contract|1<>2 Pays|1<>3 Meets|2<>4 Pays|3<>4 Meets|4<>5 Contract',
           [1, 4],
         ),

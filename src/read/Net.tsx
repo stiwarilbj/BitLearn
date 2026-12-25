@@ -41,7 +41,11 @@ export function Atlas({ a }: Of<'atlas'>) {
         ))}
       </svg>
       {a.dots.map((c) => (
-        <span key={c} style={put(at(c))} className={at(c)[0] > 540 ? 'left' : undefined}>
+        <span
+          key={c}
+          style={put(at(c))}
+          className={at(c)[0] > 540 ? 'left' : c === 'London' ? 'over' : undefined}
+        >
           {c}
         </span>
       ))}
@@ -127,11 +131,11 @@ export function Cascade({ a }: Of<'cascade'>) {
           <div className="marks">
             <span />
             <div>
-              {a.marks.map(([name, ms]) => (
+              {a.marks.map(([name, ms], k) => (
                 <u
                   key={name}
                   style={{ left: share(+ms) }}
-                  className={+ms > end * 0.6 ? 'back' : undefined}
+                  className={(+ms > end * 0.6 ? 'back' : '') + (k ? ' next' : '')}
                 >
                   <em>
                     {name} <b>{(+ms).toLocaleString('en-US')} ms</b>

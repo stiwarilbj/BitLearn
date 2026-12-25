@@ -345,7 +345,7 @@ Because your browser puts a fence around each site. A script may only read what 
       ),
       page(
         'Same or stranger?',
-        `The comparison is strict, and it ignores everything that comes after the port. Compare a few addresses with \`https://shop.example\`.`,
+        `The comparison is strict: everything up to the port has to be equal, and whatever comes after it doesn’t matter. Compare a few addresses with \`https://shop.example\`.`,
         choose(
           'https://shop.example/help|http://shop.example|https://api.shop.example|https://shop.example:8443',
           [

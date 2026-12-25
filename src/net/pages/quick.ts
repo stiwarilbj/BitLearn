@@ -112,7 +112,7 @@ But who decides whether yesterday's copy is still good? Your browser can't know.
         'Has it changed?',
         `Every version of a file can carry a short mark, an [[ETag]]. With it, the browser can ask a very small question.`,
         walk(
-          'Day one=The logo comes with a mark, a41f. It’s good for a day.|An hour later=Still good. The browser takes its own copy and asks nobody.|Day three=Too old. The browser asks: “I have a41f. Is that still right?”|Unchanged=“304, not modified.” No picture, only a few words. The copy is good for another day.|Changed=“200, here’s c97e.” Now the new one is loaded.',
+          'Day one=The logo comes with a mark, a41f. It’s good for a day.|An hour later=Still good. The browser takes its own copy and asks nobody.|Day three=Too old. The browser asks: “I have a41f. Is that still right?”|No change=“304, not modified.” No picture, only a few words. The copy is good for another day.|Changed=“200, here’s c97e.” Now the new one is loaded.',
           (i) =>
             lanes(
               'Browser|Shop',

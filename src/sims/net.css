@@ -774,6 +774,7 @@
 @media (max-width: 640px) {
   .nt-routes p {
     grid-template-columns: 1fr 104px;
+    row-gap: 0;
   }
   .nt-routes .bits > span {
     display: none;
@@ -782,6 +783,7 @@
     grid-row: 2;
     grid-column: 1 / -1;
     justify-content: space-between;
+    margin: 5px 0 3px;
     font-size: 13px;
   }
 }
@@ -2431,4 +2433,43 @@
 
 .nt-both .calm {
   background: #e6e9f0;
+}
+/* Addresses in a simulator stand on their own ground, so they need no frame. */
+.sim .nt-browser > header code,
+.sim .nt-routes code,
+.sim .nt-pieces code,
+.sim .nt-watch code,
+.sim .nt-hears code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+@media (max-width: 640px) {
+  .nt-zone label {
+    grid-template-columns: minmax(0, 1.25fr) 58px minmax(0, 1.3fr);
+    gap: 7px;
+    font-size: 13.5px;
+    letter-spacing: -0.02em;
+  }
+  .nt-zone span {
+    overflow-wrap: anywhere;
+  }
+  .nt-zone b {
+    font-size: 12.5px;
+  }
+  .nt-zone select {
+    padding: 0 3px;
+  }
+  .nt-origins div {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .nt-origins span {
+    width: 62px;
+  }
+  .nt-origins b {
+    padding: 4px 7px;
+    font-size: 13.5px;
+  }
 }

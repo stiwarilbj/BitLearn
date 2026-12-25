@@ -912,6 +912,10 @@
   color: #15171b;
   font-weight: 680;
 }
+.rd-parts button code {
+  border-color: #15171b2b;
+  background: #ffffff5c;
+}
 .rd-parts [aria-pressed='true'] {
   box-shadow:
     0 0 0 3px var(--bg),
