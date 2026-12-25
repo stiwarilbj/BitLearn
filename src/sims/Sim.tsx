@@ -332,6 +332,14 @@ const views: { [K in SimName]: View<K> } = {
   match: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.MatchSim }))),
   incast: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.IncastSim }))),
   lift: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.LiftSim }))),
+  capture: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.CaptureSim }))),
+  halving: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.HalvingSim }))),
+  speedtest: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.SpeedtestSim }))),
+  bursts: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.BurstsSim }))),
+  change: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.ChangeSim }))),
+  spare: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.SpareSim }))),
+  flooded: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.FloodedSim }))),
+  night: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.NightSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

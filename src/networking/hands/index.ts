@@ -7,6 +7,7 @@ import queues from './queues.ts'
 import reliable from './reliable.ts'
 import sockets from './sockets.ts'
 import cloud from './cloud.ts'
+import faults from './faults.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...wire,
@@ -17,4 +18,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...reliable,
   ...sockets,
   ...cloud,
+  ...faults,
 }

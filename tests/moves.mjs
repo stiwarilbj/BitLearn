@@ -795,6 +795,19 @@ export const moves = {
   '1383 Rescue forty answers': 'In groups of eight',
   '1384 Move the shop':
     'Web servers=6 > Spread over two buildings > A twin for the database > One front door for all > Port 22 open to the world',
+  '1385 Find the five lost seconds': 'Whose packets?/Ana > 53 (names)',
+  '1386 Three questions for eight places': 'Test Provider > Test Balancer > Test Firewall',
+  '1387 Get to the real number':
+    'Over Wi-Fi > Server on another continent > Someone’s watching a film > More: Connections*7 > More: Seconds*7',
+  '1388 Zoom in on a second': 'One bar for every=5 > The senders spread their data out',
+  '1389 Work on a router far away':
+    'Read the new rules once more > Undo by itself in 10 minutes > Switch to the new rules > Am I still in? > Keep it',
+  '1390 Build a line that lasts':
+    'More: Lines > All in the same trench > All on the same socket > Switches over by itself',
+  '1391 Keep the shop open':
+    'Each address may ask=1 > Write down only those who answer > The provider filters it far away',
+  '1392 Your phone is ringing':
+    'Tell everybody > Look up who changed what > Use the side entrance > Undo the last change',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

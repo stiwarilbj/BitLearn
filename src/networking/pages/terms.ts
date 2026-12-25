@@ -67,4 +67,11 @@ export const terms: Record<string, string> = {
   'software-defined networking':
     'One program decides for the whole network, and the switches only carry out what it wrote into their tables.',
   incast: 'Many computers answer one at the same moment and flood the last cable.',
+  microbursts:
+    'Spikes in the traffic that last for thousandths or millionths of a second. An average doesn’t show them.',
+  percentile:
+    'A place in the sorted line. The 99th percentile is the value that 99 out of 100 stay below.',
+  'shared risk': 'Something that two seemingly separate parts depend on, so that they fail together.',
+  'denial of service': 'Flooding a service with so many requests that real visitors can’t get through.',
+  'syn cookies': 'A way to greet guests without writing anything down until they’ve answered.',
 }

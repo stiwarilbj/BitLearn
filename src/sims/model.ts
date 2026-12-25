@@ -441,6 +441,14 @@ export type Sims = {
   match: object
   incast: object
   lift: object
+  capture: object
+  halving: object
+  speedtest: object
+  bursts: object
+  change: object
+  spare: object
+  flooded: object
+  night: object
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2417,6 +2425,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Spread a shop over two buildings, set one of them on fire, and watch the bill.',
     course: 'Networking',
     numbers: 'passed cost',
+  },
+  capture: {
+    name: 'Read what really happened',
+    about: 'Filter 2,400 recorded packets until the five that matter are left.',
+    course: 'Networking',
+    numbers: 'shown gap found',
+  },
+  halving: {
+    name: 'Cut the problem in half',
+    about: 'Eight links could be broken. Find the right one with as few tests as possible.',
+    course: 'Networking',
+    numbers: 'found tests',
+  },
+  speedtest: {
+    name: 'How fast is it really?',
+    about: 'Run a speed test and find out what it has really measured.',
+    course: 'Networking',
+    numbers: 'shown line',
+  },
+  bursts: {
+    name: 'An average hides the spike',
+    about: 'Look at the same second in finer and finer steps until the spikes show up.',
+    course: 'Networking',
+    numbers: 'seen lost',
+  },
+  change: {
+    name: 'Change it without fear',
+    about: 'Change the rules of a router 120 km away without locking yourself out.',
+    course: 'Networking',
+    numbers: 'done drives down',
+  },
+  spare: {
+    name: 'Two of everything?',
+    about: 'Add spare lines, and find out what makes them fail together.',
+    course: 'Networking',
+    numbers: 'hours count up',
+  },
+  flooded: {
+    name: 'Too many guests at the door',
+    about: 'Protect a shop from three kinds of floods and keep the real customers.',
+    course: 'Networking',
+    numbers: 'worst served',
+  },
+  night: {
+    name: 'Ten past three',
+    about: 'The network is down at night. Decide what to do first, and watch the clock.',
+    course: 'Networking',
+    numbers: 'fixed minutes told',
   },
 }
 export type Sim<K extends SimName = SimName> = {

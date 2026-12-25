@@ -1908,3 +1908,167 @@
 .nw-burn .nw-ink {
   fill: #15171b;
 }
+/* Unit 9 */
+.nw-tape {
+  overflow-x: auto;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #1c2027;
+  color: #e8eaf0;
+  font:
+    560 13px/1.45 ui-monospace,
+    monospace;
+}
+.nw-tape table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.nw-tape caption {
+  padding-bottom: 5px;
+  color: #ffcf4a;
+  font-weight: 720;
+  text-align: left;
+}
+.nw-tape table th {
+  background: none;
+  color: #a7adba;
+  font-weight: 560;
+  text-align: left;
+}
+.nw-tape table td,
+.nw-tape table th {
+  padding: 2px 11px 2px 0;
+  border: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.nw-tape td b {
+  display: inline-block;
+  min-width: 46px;
+  color: #9ec1ff;
+}
+.nw-tape .again b {
+  color: #ffcf4a;
+}
+.nw-tape .reset b {
+  color: #ff9478;
+}
+.nw-tape table .late td {
+  border-top: 3px solid #ff9478;
+}
+.nw-tape p {
+  margin: 4px 0 0;
+  color: #a7adba;
+}
+.nw-pipe {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.dark .nw-pipe {
+  stroke: #cfd3da;
+}
+.nw-gauge {
+  text-align: center;
+}
+.nw-gauge b {
+  font-size: 32px;
+  font-weight: 780;
+}
+.nw-gauge span {
+  color: var(--soft);
+}
+.nw-screen {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 9px 13px;
+  border-radius: 11px;
+  background: #1c2027;
+  color: #e8eaf0;
+  font:
+    560 13.5px/1.5 ui-monospace,
+    monospace;
+}
+.nw-screen p {
+  margin: 0;
+}
+.nw-screen b {
+  color: #ffcf4a;
+  font-weight: 700;
+}
+.nw-screen.dead {
+  color: #7a8190;
+  outline: 3px solid #e4572e;
+}
+.nw-screen.dead b {
+  color: #7a8190;
+}
+.nw-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+}
+.nw-doors > div {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  align-content: start;
+  padding: 9px 6px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+.nw-doors small,
+.nw-doors span {
+  color: var(--soft);
+  font-size: 12.5px;
+}
+.nw-doors p {
+  display: flex;
+  align-items: end;
+  width: 46px;
+  height: 58px;
+  margin: 5px 0;
+  overflow: hidden;
+  border: 2px solid #8a90a0;
+  border-radius: 8px;
+}
+.nw-doors i {
+  display: block;
+  width: 100%;
+  background: #7fe5b4;
+}
+.nw-doors .bad {
+  border-color: #e4572e;
+}
+.nw-doors .bad i,
+.nw-doors .worse i {
+  background: #f0714b;
+}
+.nw-doors .end {
+  border-style: dashed;
+}
+.nw-doors strong {
+  margin: 13px 0 2px;
+  font-size: 27px;
+  font-weight: 780;
+}
+.nw-log {
+  display: grid;
+  gap: 5px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.nw-log li {
+  padding: 6px 10px;
+  border-left: 4px solid #3f7de8;
+  border-radius: 6px;
+  background: var(--card, transparent);
+}
+.nw-log time {
+  margin-right: 6px;
+  font-weight: 760;
+}

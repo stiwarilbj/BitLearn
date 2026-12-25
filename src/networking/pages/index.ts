@@ -8,9 +8,10 @@ import queues from './queues.ts'
 import reliable from './reliable.ts'
 import sockets from './sockets.ts'
 import cloud from './cloud.ts'
+import faults from './faults.ts'
 export { terms } from './terms.ts'
 
 export const taught = withHands(
-  { ...wire, ...lan, ...blocks, ...paths, ...queues, ...reliable, ...sockets, ...cloud },
+  { ...wire, ...lan, ...blocks, ...paths, ...queues, ...reliable, ...sockets, ...cloud, ...faults },
   tries,
 )
