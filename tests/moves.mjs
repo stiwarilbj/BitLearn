@@ -662,6 +662,14 @@ export const moves = {
   '1287 Who does this name belong to?': 'With a tail',
   '1288 Four shops, four reasons':
     'dig +short lamp.example > whois lamp.example > Pay for another year > book.example > Correct the www record > tea.example > Let the old answer expire > bike.example > whois bike.example > Get a new certificate',
+  '1289 Close the right doors': 'Who may use door 443=all > Who may use door 22=office > Who may use door 5432=office > Old printer service is running > Test page is off > Test page is running > Who may use door 8080=none',
+  '1290 Count the round trips': 'Round trip to the server=150 > TLS 1.3, been here before',
+  '1291 Lose a packet on purpose': 'Packet 3 > Packet 8',
+  '1292 Fill the line': 'May be on the way=4',
+  '1293 Four downloads, one line': 'The router keeps one queue',
+  '1294 Race over a bad line': 'skip it, like UDP',
+  '1295 One gap, three files': 'QUIC > Leave the house halfway',
+  '1296 Keep the concert running': 'Choose the quality anew > Seconds in reserve=10',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

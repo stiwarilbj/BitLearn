@@ -1,3 +1,4 @@
+import type { Doors, Greeting, Habit, Mend } from './delivery.ts'
 import type { Fault, Guide, Zone } from './names.ts'
 import type { Fake, Reply } from './routes.ts'
 import type { Band, Deal, Helper, Load, Mess, Pair } from './signals.ts'
@@ -341,6 +342,14 @@ export type Sims = {
   answers: { policy?: Guide; down?: string[]; checks?: boolean }
   lookalike: { start?: string }
   vanished: { shop?: Fault }
+  doors: { doors?: Partial<Doors> }
+  shake: { kind?: Greeting; rtt?: number }
+  resend: { lost?: number[] }
+  convoy: { window?: number; rtt?: number }
+  crowd: { senders?: number; habit?: Habit; fair?: boolean }
+  late: { way?: Mend; loss?: number }
+  quic: { road?: 'tcp' | 'quic'; lost?: number[]; move?: boolean }
+  live: { wise?: boolean; level?: number; ahead?: number }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1735,6 +1744,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find out with real commands why four websites are gone, and bring them back.',
     course: 'Internet Fundamentals',
     numbers: 'open runs',
+  },
+  doors: {
+    name: 'Doors with numbers',
+    about: 'Decide which programs run and who may knock at them.',
+    course: 'Internet Fundamentals',
+    numbers: 'shop login leaks base seen',
+  },
+  shake: {
+    name: 'Hello before the page',
+    about: 'Count the round trips before the first word of a page arrives.',
+    course: 'Internet Fundamentals',
+    numbers: 'rtt first lost',
+  },
+  resend: {
+    name: 'Lose a packet',
+    about: 'Lose any of eight packets and see how the gap is noticed and closed.',
+    course: 'Internet Fundamentals',
+    numbers: 'lost late done',
+  },
+  convoy: {
+    name: 'Filling a long line',
+    about: 'Send more before the first receipt is back, until the line is full.',
+    course: 'Internet Fundamentals',
+    numbers: 'rtt fill window rate',
+  },
+  crowd: {
+    name: 'Sharing by backing off',
+    about: 'Put up to four downloads on one line, and make one of them greedy.',
+    course: 'Internet Fundamentals',
+    numbers: 'fair greedy senders loss used',
+  },
+  late: {
+    name: 'Wait or skip',
+    about: 'Drive a race over a bad line and choose what happens to lost positions.',
+    course: 'Internet Fundamentals',
+    numbers: 'worst loss mean skip',
+  },
+  quic: {
+    name: 'Three files, one connection',
+    about: 'Lose a packet and see which files have to wait for it.',
+    course: 'Internet Fundamentals',
+    numbers: 'lost blocked waits move total',
+  },
+  live: {
+    name: 'A concert over a shaky line',
+    about: 'Choose quality and reserve so that the picture never freezes.',
+    course: 'Internet Fundamentals',
+    numbers: 'stalls behind quality wise',
   },
 }
 export type Sim<K extends SimName = SimName> = {

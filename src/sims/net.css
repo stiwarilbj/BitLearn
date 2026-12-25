@@ -1194,3 +1194,222 @@
   grid-template-columns: minmax(0, 1fr);
   width: 100%;
 }
+
+.nt-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.nt-doors > div {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 9px 9px 11px;
+  border: 2px solid #15171b;
+  border-radius: 13px 13px 4px 4px;
+  background: #bdf0d8;
+  color: #15171b;
+  text-align: center;
+  font-size: 14.5px;
+}
+.nt-doors .refused {
+  background: #ffe39a;
+}
+.nt-doors .silent {
+  background: #d9dde6;
+}
+.nt-doors header {
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nt-doors header b {
+  font-size: 21px;
+}
+.nt-doors svg {
+  width: 21px;
+  height: 21px;
+}
+.nt-doors strong {
+  line-height: 1.2;
+}
+.nt-doors em {
+  font-style: normal;
+}
+.nt-doors button,
+.nt-doors select {
+  width: 100%;
+  min-height: 34px;
+  border: 1.5px solid #15171b;
+  border-radius: 8px;
+  background: #fff;
+  color: #15171b;
+  font: inherit;
+  cursor: pointer;
+}
+.nt-doors button[aria-pressed='false'] {
+  background: #aeb6c6;
+}
+.nt-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.nt-boxes button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  background: #9fc3ff;
+  color: #15171b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dark .nt-boxes button {
+  border-color: #6a7180;
+}
+.nt-boxes button[aria-pressed='true'] {
+  background: #e4572e !important;
+  color: #fff;
+}
+.nt-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+}
+.nt-tray div {
+  display: flex;
+  gap: 4px;
+}
+.nt-tray i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px dashed var(--soft);
+  border-radius: 7px;
+  font-style: normal;
+  font-weight: 700;
+}
+.nt-tray .read,
+.nt-tray .held {
+  border: 1.5px solid #15171b;
+  background: #7fe5b4;
+  color: #15171b;
+}
+.nt-tray .held {
+  background: #ffcf4a;
+}
+.nt-pipe {
+  fill: color-mix(in srgb, var(--soft) 15%, transparent);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.nt-pipe.thin {
+  stroke-width: 1.5;
+}
+.nt-gauge {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 36px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #15171b;
+  border-radius: 10px;
+  background: #eef1f6;
+  color: #15171b;
+}
+.nt-gauge i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #7fe5b4;
+  transition: width 0.2s;
+}
+.nt-gauge b {
+  position: relative;
+  display: block;
+  line-height: 32px;
+  text-align: center;
+}
+.nt-limit {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 5;
+}
+.nt-rate {
+  fill: none;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.nt-shares {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+}
+.nt-shares i {
+  min-width: 0;
+  height: 30px;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+}
+.nt-road {
+  fill: none;
+  stroke: #8a92a3;
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nt-road.line {
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-dasharray: 9 9;
+}
+.nt-ghost {
+  fill: none;
+  stroke: #15171b;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+.nt-car {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 2.5;
+}
+.nt-held {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 1.2;
+}
+.nt-key .stripes {
+  background: #ffcf4a;
+}
+.nt-end {
+  stroke: #23a56f;
+  stroke-width: 3;
+}
+.nt-stall {
+  stroke: #e4572e;
+  stroke-width: 4;
+}
+
+.nt-boxes svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}

@@ -236,6 +236,14 @@ const views: { [K in SimName]: View<K> } = {
   answers: lazy(() => import('./Names.tsx').then((m) => ({ default: m.AnswersSim }))),
   lookalike: lazy(() => import('./Names.tsx').then((m) => ({ default: m.LookalikeSim }))),
   vanished: lazy(() => import('./Names.tsx').then((m) => ({ default: m.VanishedSim }))),
+  doors: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.DoorsSim }))),
+  shake: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.ShakeSim }))),
+  resend: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.ResendSim }))),
+  convoy: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.ConvoySim }))),
+  crowd: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.CrowdSim }))),
+  late: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.LateSim }))),
+  quic: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.QuicSim }))),
+  live: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.LiveSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

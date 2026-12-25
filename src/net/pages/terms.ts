@@ -39,4 +39,17 @@ export const terms: Record<string, string> = {
     'A small question that’s asked every few seconds to find out whether a machine still works.',
   anycast:
     'Several places that announce the same address, so that routers lead everybody to the closest one.',
+  firewall: 'A guard that compares every packet with a list of rules and lets it pass or drops it.',
+  handshake:
+    'A short exchange before the real talk, in which two machines make sure they hear each other.',
+  tcp: 'Rules for delivery with greeting, numbers and receipts. Everything arrives, and in the right order.',
+  udp: 'A way to send single packets without greeting, receipts or order. Quick, and nothing is promised.',
+  'round trip': 'The time for a question to arrive and for its answer to come back.',
+  receipt:
+    'A note from the receiver that says up to which byte everything has arrived. Also called an ACK.',
+  window: 'The amount of data that may be on the way before the first receipt is back.',
+  'congestion control':
+    'The habit of sending less when packets get lost, so that everybody on a shared line gets through.',
+  'head-of-line blocking': 'Finished pieces have to wait because one piece in front of them is missing.',
+  quic: 'A newer way of delivery on top of UDP, with the lock built in and a separate row for each file.',
 }
