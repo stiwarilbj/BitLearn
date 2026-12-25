@@ -44,10 +44,8 @@ async function reading() {
   assert.equal(await loc('vite-error-overlay,[data-nextjs-dialog-overlay]').count(), 0)
   assert.equal(await loc('.unit').count(), 15)
   // Three sections, each with a heading and its own five units
-  for (const [name, , brief] of scaleParts) {
-    await page.getByRole('heading', { name, exact: true }).waitFor()
-    await page.getByText(brief, { exact: true }).waitFor()
-  }
+  for (const [name, , brief] of scaleParts)
+    await page.getByRole('heading', { name: `${name} ${brief}`, exact: true }).waitFor()
   await click('Start course')
   await click('Bookmark lesson')
   // One lesson of each unit is read on a small screen.

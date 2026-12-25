@@ -563,12 +563,28 @@ mark.note {
   text-align: center;
 }
 @media (max-width: 640px) {
+  .rg-grid table {
+    font-size: 14px;
+  }
+  .rg-grid table th,
+  .rg-grid table td {
+    padding: 6px 4px;
+  }
   .rg-matrix table {
     font-size: 11.5px;
   }
+  .rg-matrix table thead th {
+    font-size: 10.5px;
+  }
+  .rg-matrix table tbody th {
+    padding-right: 4px;
+  }
   .rg-matrix button {
     min-width: 34px;
-    padding: 0;
+    height: auto;
+    min-height: 34px;
+    padding: 2px 0;
+    line-height: 1.1;
   }
   .rg-matrix table th,
   .rg-matrix table td {

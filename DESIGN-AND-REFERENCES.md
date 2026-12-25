@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Scalability, Security and Reliability review](#scalability-security-and-reliability-review)
 - [Networking review](#networking-review)
 - [Internet Fundamentals review](#internet-fundamentals-review)
 - [Human–Computer Interaction review](#humancomputer-interaction-review)
@@ -42,6 +43,97 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Scalability, Security and Reliability review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-course.png) shows servers, a shield and a life buoy, one for each section. The sections also have headings of their own on the course page, so you can see where Security or Reliability begins.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A crowd that grows](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-ceiling.png) | The curve stays flat for a long time and then shoots up. The dot shows where you are now. |
+| [Eight lines at the door](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-dealer.png) | Each column is a server with its waiting jobs. The third one is slow. |
+| [Five walls](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-moat.png) | Each line is an attempt. It ends at the wall that stops it, or gets through. |
+| [A key that won’t hide](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-penguin.png) | The same picture, scrambled in two ways. One of them still shows it. |
+| [A trace](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-spanline.png) | Bars show when each step starts and how long it takes. A staircase means that steps wait for each other. |
+| [A fuse](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-fuse.png) | Each column is a second with five requests. Colors tell waiting, answers and quick refusals apart. |
+| [A building burns](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-zones.png) | Servers and copies in each building, and what’s left without one of them. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-interview.png) | The plan with its numbered ways, and a sketch that belongs to this step. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Scalability-dark.png) | Colored parts keep dark text, and white cards stay readable. |
+
+### What the simulators can and can’t say
+
+The simulators calculate with textbook rules: a queue with several workers, Amdahl’s and Little’s laws, walls whose holes multiply, budgets for downtime. The six-digit codes are the real method from RFC 6238 and match its published test values. `tests/scale-models.test.mjs` compares all 15 models with calculations by hand, published numbers, or every possible order of the steps. How often a thief succeeds, what a gap is worth, and how much each measure helps are plausible assumptions. They show which way things move, not what you’d measure at your company.
+
+### Security stays on paper
+
+The lessons explain how attacks work so that you can notice and stop them. Everything is pretend: the login page, the messenger that’s sent to the wrong address, the robots and the stolen lists exist only inside the page. No page or program contacts another site, and none contains a working attack tool. Fingerprints and keys in the drawings are toys, and the lessons say which finished tools to use instead.
+
+### Sources for numbers and cases
+
+**Scalability**
+
+- **Six people on the first day:** notes on HealthCare.gov, released by the [House Oversight Committee](https://oversight.house.gov/release/102-healthcare-gov-meeting-notes-6-enrollments-occurred-far/) and reported by [ABC News](https://abcnews.go.com/blogs/politics/2013/10/memo-reveals-only-6-people-signed-up-for-obamacare-on-first-day). The government called the figures unofficial.
+- **People inside:** [John Little’s proof of 1961](https://en.wikipedia.org/wiki/Little%27s_law)
+- **What can’t be shared:** [Gene Amdahl, 1967](https://en.wikipedia.org/wiki/Amdahl%27s_law), and [Neil Gunther’s addition for talking to each other](https://arxiv.org/pdf/0808.1431)
+- **One slow answer in a hundred:** Dean and Barroso, [The Tail at Scale, 2013](https://doi.org/10.1145/2408776.2408794)
+- **Two random choices:** [Michael Mitzenmacher’s thesis, 1996](https://www.eecs.harvard.edu/~michaelm/abstracts/mythesis.html)
+- **3.5 billion requests for one tour:** [Ticketmaster on November 15, 2022](https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained)
+- **The best cache can see the future:** [László Bélády’s rule, 1966](https://en.wikipedia.org/wiki/Cache_replacement_policies)
+- **A cache that asked too much:** [Facebook on September 23, 2010](https://engineering.fb.com/2010/09/23/uncategorized/more-details-on-today-s-outage/), and tickets against old prices in [Scaling Memcache at Facebook, 2013](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala)
+- **How many connections?** [HikariCP on pool sizes](https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing)
+- **480 small pieces:** [Notion, 2021](https://www.notion.com/blog/sharding-postgres-at-notion)
+- **Rooms in one house:** [Shopify’s large program](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity). For Prime Video’s step back to one program in 2023, only summaries by others could be read.
+
+**Security**
+
+- **In through the air conditioning:** [Brian Krebs on Target](https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/)
+- **As few rights as possible:** [Saltzer and Schroeder, 1975](https://en.wikipedia.org/wiki/Principle_of_least_privilege)
+- **Slices of cheese:** [James Reason’s model](https://en.wikipedia.org/wiki/Swiss_cheese_model)
+- **Six ways to go wrong:** [STRIDE, Microsoft 1999](https://en.wikipedia.org/wiki/STRIDE_model)
+- **Long passwords without rules:** [NIST SP 800-63B, 2025](https://pages.nist.gov/800-63-4/sp800-63b/passwords)
+- **Asking about a leak without telling:** [Troy Hunt on the first five characters](https://www.troyhunt.com/understanding-have-i-been-pwneds-use-of-sha-1-and-k-anonymity/)
+- **Codes that change every 30 seconds:** [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html)
+- **“Please confirm, this is IT”:** [TechCrunch on Uber, September 2022](https://techcrunch.com/2022/09/19/how-to-fix-another-uber-breach)
+- **85,000 keys at Google:** [Brian Krebs, 2018](https://krebsonsecurity.com/2018/07/google-security-keys-neutralized-employee-phishing/)
+- **Ten minutes on the phone:** [the cost of the break-in at MGM, 2023](https://www.theregister.com/2023/10/06/mgm_resorts_cyberattack_cost/). The call to the help desk is known only from reports by others.
+- **One digit further:** [Brian Krebs on First American, 2019](https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/)
+- **A helper with too many keys:** [Norm Hardy, 1988](https://en.wikipedia.org/wiki/Confused_deputy_problem), and [the fine for Capital One](https://www.scworld.com/news/regulators-levy-80-million-fine-hammer-capital-one-for-massive-breach)
+- **An old gap in new software:** [MOVEit, 2023](https://www.techtarget.com/cybersecurity/news/366553304/Clop-MoveIt-Transfer-attacks-affect-over-2000-organizations)
+- **130 million scrambled passwords:** [an analysis of Adobe’s list](https://filippo.io/analyzing-the-adobe-leaked-passwords)
+- **Keys in public code:** [GitGuardian’s report, 2025](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2025/), and [how fast robots find them](https://unit42.paloaltonetworks.com/malicious-operations-of-exposed-iam-keys-cryptojacking/)
+- **Eleven lines:** [left-pad, March 22, 2016](https://en.wikipedia.org/wiki/Npm_left-pad_incident)
+- **A gap in a program that writes logs:** [Log4Shell, December 2021](https://en.wikipedia.org/wiki/Log4Shell)
+- **Half a second too long:** [the backdoor in xz, March 2024](https://en.wikipedia.org/wiki/XZ_Utils_backdoor)
+- **A genuine seal on a bad update:** [SolarWinds, 2020](https://en.wikipedia.org/wiki/SolarWinds)
+- **Two months are a long time:** [a timeline of Equifax](https://www.csoonline.com/article/567833/)
+- **Six in a hundred gaps are ever used:** [Tenable on data from Cyentia and FIRST](https://www.tenable.com/analyst-research/a-visual-exploration-of-exploitation-in-the-wild)
+- **Three harmless facts:** [Latanya Sweeney, 2000](https://dataprivacylab.org/projects/identifiability/), and [Philippe Golle’s check, 2006](https://crypto.stanford.edu/~pgolle/papers/census.html)
+- **Please try to break in:** [Netscape, October 1995](https://en.wikipedia.org/wiki/Bug_bounty_program)
+- **Eleven days unnoticed:** [Mandiant’s report, 2025](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2025/)
+
+**Reliability**
+
+- **Budgets for mistakes, and too much reliability:** Google’s book on [accepting risk](https://sre.google/sre-book/embracing-risk/) and on [targets](https://sre.google/sre-book/service-level-objectives/)
+- **When should the phone ring?** [Google’s workbook on alerts](https://sre.google/workbook/alerting-on-slos/)
+- **A promise with money attached:** [Amazon S3, 2007](https://www.datacenterknowledge.com/data-storage/amazon-offers-sla-for-s3-storage)
+- **Four numbers on the wall:** [the golden signals](https://sre.google/sre-book/monitoring-distributed-systems/)
+- **Follow one request:** [Dapper, 2010](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/)
+- **Four pictures with the same average:** [Francis Anscombe, 1973](https://en.wikipedia.org/wiki/Anscombe%27s_quartet)
+- **A page that couldn’t turn red:** [Amazon on February 28, 2017](https://aws.amazon.com/message/41926/)
+- **Retries that add up, and saying no early:** Google on [failures that spread](https://sre.google/sre-book/addressing-cascading-failures/) and on [overload](https://sre.google/sre-book/handling-overload/)
+- **The fuse:** [Martin Fowler on Michael Nygard’s idea](https://martinfowler.com/bliki/CircuitBreaker.html)
+- **Rooms that weren’t tall enough:** the [British inquiry into the Titanic](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSubdiv.php)
+- **$460 million in 45 minutes:** [the SEC on Knight Capital](https://www.sec.gov/news/press-release/2013-222)
+- **78 minutes in July:** [CrowdStrike’s own report](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
+- **One line, half the internet:** [Cloudflare on July 2, 2019](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/), and [Facebook on October 4, 2021](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
+- **A fire in Strasbourg:** [the data center, March 10, 2021](https://www.theregister.com/2022/03/22/ovhcloud_fire_datacenter_report/)
+- **43 seconds, then a day:** [GitHub, October 2018](https://github.blog/2018-10-30-oct21-post-incident-analysis/)
+- **Eleven at night, two windows:** [GitLab, January 31, 2017](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/)
+- **Breaking things on purpose:** [Netflix and its monkeys](https://netflixtechblog.com/the-netflix-simian-army-16e57fbab116)
+- **What firefighters learned in 1970:** [California’s history of FIRESCOPE](https://news.caloes.ca.gov/the-history-of-firescope-in-california/)
+- **Nobody’s fault:** [Etsy, 2012](https://www.etsy.com/codeascraft/blameless-postmortems)
+
+Three claims rest on common knowledge and weren’t traced to a primary source: the more than one hundred alarms at Three Mile Island, the reports of near misses in aviation, and Google’s figure that about 70 percent of outages come from changes. The interview cases are made up. Their math comes from the functions in `src/scale/cases.ts`.
 
 ## Networking review
 

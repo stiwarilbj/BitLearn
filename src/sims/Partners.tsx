@@ -62,7 +62,7 @@ export function DeadlineSim({ set: _ }: { set: Sims['deadline'] }) {
               strokeWidth={2.6}
             />
           ))}
-        <path d={`M${x(limit)} 6V98`} stroke="#15171b" strokeWidth={2.6} strokeDasharray="5 4" />
+        <path d={`M${x(limit)} 6V98`} stroke="var(--ink)" strokeWidth={2.6} strokeDasharray="5 4" />
         <path className="rg-axis" d="M14 100H388" />
         {[0.1, 1, 10, 100].map((t) => (
           <text key={t} className="rg-ink soft" x={Math.min(372, Math.max(24, x(t)))} y={118}>
@@ -214,7 +214,7 @@ export function FuseSim({ set: _ }: { set: Sims['fuse'] }) {
         label={`${now.waited} calls waited for nothing, ${now.blocked} good ones were blocked.`}
       >
         <rect x={14 + 10 * 6.2} y={4} width={30 * 6.2} height={14} rx={3} fill="#ff8f77" />
-        <text className="rg-ink" x={14 + 25 * 6.2} y={15}>
+        <text className="rg-ink dark" x={14 + 25 * 6.2} y={15}>
           partner gone
         </text>
         {now.line.map((s, t) => (
@@ -235,7 +235,9 @@ export function FuseSim({ set: _ }: { set: Sims['fuse'] }) {
               y={73}
               width={6.3}
               height={9}
-              fill={!on || s.state === 'closed' ? '#1f9d63' : s.state === 'half' ? '#ffcf4a' : '#15171b'}
+              fill={
+                !on || s.state === 'closed' ? '#1f9d63' : s.state === 'half' ? '#ffcf4a' : 'var(--ink)'
+              }
             />
           </g>
         ))}
@@ -322,12 +324,16 @@ export function BulkheadSim({ set: _ }: { set: Sims['bulkhead'] }) {
               {walls && i > 0 && <path d={`M${at} 24V111`} stroke="#15171b" strokeWidth={3} />}
               {i < 2 || !walls ? (
                 <>
-                  <text className="rg-ink" x={at + wide / 2} y={40}>
-                    {['Buying', 'Searching', 'Also like', 'Reports'][i]}
-                  </text>
-                  <text className="rg-ink soft" x={at + wide / 2} y={90}>
-                    {Math.round(r.served)}%
-                  </text>
+                  {wide > 54 && (
+                    <text className="rg-ink dark" x={at + wide / 2} y={40}>
+                      {['Buying', 'Searching', 'Also like', 'Reports'][i]}
+                    </text>
+                  )}
+                  {wide > 30 && (
+                    <text className="rg-ink dark" x={at + wide / 2} y={90}>
+                      {Math.round(r.served)}%
+                    </text>
+                  )}
                 </>
               ) : (
                 <text
@@ -481,16 +487,16 @@ export function GracefullySim({ set: _ }: { set: Sims['gracefully'] }) {
         />
         {gone ? (
           <>
-            <text className="rg-ink big" x={200} y={80}>
+            <text className="rg-ink big dark" x={200} y={80}>
               Oops!
             </text>
-            <text className="rg-ink soft" x={200} y={102}>
+            <text className="rg-ink dark" x={200} y={102}>
               Something went wrong.
             </text>
           </>
         ) : (
           <>
-            <text className="rg-ink start" x={164} y={32}>
+            <text className="rg-ink start dark" x={164} y={32}>
               Hamlet
             </text>
             {show(
@@ -502,7 +508,7 @@ export function GracefullySim({ set: _ }: { set: Sims['gracefully'] }) {
             )}
             {show(
               4,
-              <text className="rg-ink start" x={164} y={50}>
+              <text className="rg-ink start dark" x={164} y={50}>
                 ★★★★☆ 214 reviews
               </text>,
               '',
@@ -511,7 +517,7 @@ export function GracefullySim({ set: _ }: { set: Sims['gracefully'] }) {
             )}
             {show(
               1,
-              <text className="rg-ink start" x={164} y={68}>
+              <text className="rg-ink start dark" x={164} y={68}>
                 $40
               </text>,
               'price on request',
@@ -648,7 +654,7 @@ export function OutboxSim({ set: _ }: { set: Sims['outbox'] }) {
               stroke="#15171b"
               strokeWidth={2}
             />
-            <text className="rg-ink soft" x={110 + i * 180} y={39}>
+            <text className="rg-ink dark" x={110 + i * 180} y={39}>
               {s}
             </text>
           </g>

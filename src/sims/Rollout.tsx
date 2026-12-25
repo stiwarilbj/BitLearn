@@ -222,7 +222,11 @@ export function BluegreenSim({ set: _ }: { set: Sims['bluegreen'] }) {
           <>
             {range(10).map((i) => server(48 + i * 33, 14, '#9dc1ff', step < 4, 'a' + i))}
             {range(10).map((i) => step > 0 && server(48 + i * 33, 92, '#7fe3ae', step === 4, 'b' + i))}
-            <path d={step === 4 ? 'M20 66L40 100' : 'M20 66L40 32'} stroke="#15171b" strokeWidth={4} />
+            <path
+              d={step === 4 ? 'M20 66L40 100' : 'M20 66L40 32'}
+              stroke="var(--ink)"
+              strokeWidth={4}
+            />
             <circle cx={20} cy={66} r={8} fill="#ffcf4a" stroke="#15171b" strokeWidth={2.4} />
             <text className="rg-ink soft" x={210} y={70}>
               {

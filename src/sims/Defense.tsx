@@ -515,7 +515,7 @@ export function BreakinSim({ set: _ }: { set: Sims['breakin'] }) {
         </text>
         {range(4).map((d) => (
           <text key={d} className="rg-ink soft" x={x(22 + d * 24)} y={78}>
-            {['Sunday', 'Monday', 'Tuesday', 'Wednesday'][d]}
+            {['Sun', 'Mon', 'Tue', 'Wed'][d]}
           </text>
         ))}
         {range(4).map((d) => (

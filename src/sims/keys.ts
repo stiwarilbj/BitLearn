@@ -47,7 +47,7 @@ export const bits = (p: Picture) => pictures[p].flatMap((r) => [...r].map((c) =>
 // Each square is a small block of the picture. The key turns it into one of 256 shades.
 export const scramble = (p: Picture, how: Scramble, start: number): number[] =>
   bits(p).map((b, i) =>
-    how === 'same' ? mix('key', b) & 255 : (mix('key', start, i) & 255) ^ (b ? 255 : 0),
+    how === 'same' ? mix('k6', b) & 255 : (mix('key', start, i) & 255) ^ (b ? 255 : 0),
   )
 export function looks(shades: number[]) {
   return shades.length - new Set(shades).size > shades.length * 0.9

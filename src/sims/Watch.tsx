@@ -162,7 +162,7 @@ export function SpanlineSim({ set: _ }: { set: Sims['spanline'] }) {
         ))}
         {list.map((s, i) => (
           <g key={s.name}>
-            <text className="rg-ink soft start" x={8 + s.deep * 8} y={18 + i * 17}>
+            <text className="rg-ink soft start" x={2 + s.deep * 6} y={18 + i * 17}>
               {s.name}
             </text>
             <rect
@@ -173,7 +173,7 @@ export function SpanlineSim({ set: _ }: { set: Sims['spanline'] }) {
               rx={3}
               fill={
                 !i
-                  ? '#15171b'
+                  ? 'var(--ink)'
                   : s.long > 250
                     ? '#ff8f77'
                     : s.name.startsWith('Seat')

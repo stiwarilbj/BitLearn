@@ -243,7 +243,7 @@ export function RelocateSim({ set: _ }: { set: Sims['relocate'] }) {
     reading: boolean,
     writing: boolean,
   ) => (
-    <g opacity={on ? 1 : 0.35}>
+    <g>
       <path
         className={'rg-shape ' + (on ? (reading ? 'good' : 'cool') : 'dim')}
         d={`M${x} 60l65 -36l65 36v62h-130z`}

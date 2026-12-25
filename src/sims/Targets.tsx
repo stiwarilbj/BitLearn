@@ -196,11 +196,11 @@ export function ChainsSim({ set: _ }: { set: Sims['chains'] }) {
       <Goal now={{ up: now.up, cost: now.cost }} />
       <Head>To buy a ticket, everything in this row has to work.</Head>
       <Stage h={168} label={`The whole chain works ${now.up.toFixed(2)} percent of the time.`}>
-        <path d="M14 62H386" stroke="#15171b" strokeWidth={2.5} />
+        <path d="M14 62H386" stroke="var(--ink)" strokeWidth={2.5} />
         {now.list.map((l, i) => {
           const x = 14 + i * 76
           return (
-            <g key={l.key} opacity={l.counts ? 1 : 0.45}>
+            <g key={l.key}>
               {(l.two ? [34, 72] : [52]).map((y, k) => (
                 <g key={k}>
                   <rect
@@ -209,11 +209,19 @@ export function ChainsSim({ set: _ }: { set: Sims['chains'] }) {
                     width={66}
                     height={30}
                     rx={7}
-                    fill={l.own > 0.9999 ? '#7fe3ae' : l.own > 0.998 ? '#ffcf4a' : '#ff8f77'}
+                    fill={
+                      !l.counts
+                        ? '#c9ced8'
+                        : l.own > 0.9999
+                          ? '#7fe3ae'
+                          : l.own > 0.998
+                            ? '#ffcf4a'
+                            : '#ff8f77'
+                    }
                     stroke="#15171b"
                     strokeWidth={2}
                   />
-                  <text className="rg-ink" x={x + 33} y={y + 19}>
+                  <text className="rg-ink dark" x={x + 33} y={y + 19}>
                     {(l.up * 100).toFixed(l.up > 0.9995 ? 2 : 1)}%
                   </text>
                 </g>

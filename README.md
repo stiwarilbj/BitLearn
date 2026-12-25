@@ -3,19 +3,71 @@
 
 # BitLearn
 
-[Project overview](#bitlearn--parts-116) · [Planning documents](PLANS.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md) · [Screenshots on GitHub](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots)
+[Project overview](#bitlearn--parts-117) · [Planning documents](PLANS.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md) · [Screenshots on GitHub](https://github.com/stiwarilbj/BitLearn/tree/main/screenshots)
 
-[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Start System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Start AI Agents and Agentic Systems](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Start Databases & Management](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [Start Artificial Intelligence](https://stiwarilbj.github.io/BitLearn/#artificial-intelligence) · [Start UI/UX Principles](https://stiwarilbj.github.io/BitLearn/#ui-ux-principles) · [Start Terminal Commands](https://stiwarilbj.github.io/BitLearn/#terminal-commands) · [Start Human–Computer Interaction](https://stiwarilbj.github.io/BitLearn/#human-computer-interaction) · [Start Internet Fundamentals](https://stiwarilbj.github.io/BitLearn/#internet-fundamentals) · [Start Networking](https://stiwarilbj.github.io/BitLearn/#networking) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
+[Open BitLearn](https://stiwarilbj.github.io/BitLearn/) · [Start Machine Learning](https://stiwarilbj.github.io/BitLearn/#lesson/1) · [Start Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) · [Start DSA to Pass Interviews](https://stiwarilbj.github.io/BitLearn/#dsa-to-pass-interviews) · [Start Large Language Models](https://stiwarilbj.github.io/BitLearn/#large-language-models) · [Start Operating Systems](https://stiwarilbj.github.io/BitLearn/#operating-systems) · [Start Computer Architecture](https://stiwarilbj.github.io/BitLearn/#computer-architecture) · [Start CS Concepts for Technical Interviews](https://stiwarilbj.github.io/BitLearn/#cs-concepts-for-technical-interviews) · [Start System Design Interviews](https://stiwarilbj.github.io/BitLearn/#system-design-interviews) · [Start AI Agents and Agentic Systems](https://stiwarilbj.github.io/BitLearn/#ai-agents-and-agentic-systems) · [Start Databases & Management](https://stiwarilbj.github.io/BitLearn/#databases-and-management) · [Start Artificial Intelligence](https://stiwarilbj.github.io/BitLearn/#artificial-intelligence) · [Start UI/UX Principles](https://stiwarilbj.github.io/BitLearn/#ui-ux-principles) · [Start Terminal Commands](https://stiwarilbj.github.io/BitLearn/#terminal-commands) · [Start Human–Computer Interaction](https://stiwarilbj.github.io/BitLearn/#human-computer-interaction) · [Start Internet Fundamentals](https://stiwarilbj.github.io/BitLearn/#internet-fundamentals) · [Start Networking](https://stiwarilbj.github.io/BitLearn/#networking) · [Start Scalability, Security and Reliability](https://stiwarilbj.github.io/BitLearn/#scalability-security-and-reliability) · [Explore Labs](https://stiwarilbj.github.io/BitLearn/#labs)
 
-A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons, **CS Concepts for Technical Interviews** in 112 lessons, **System Design Interviews** in 64 lessons, **AI Agents and Agentic Systems** in 96 lessons, **Databases & Management** in 80 lessons, **Artificial Intelligence** in 96 lessons, **UI/UX Principles** in 40 lessons, **Terminal Commands** in 16 lessons, **Human–Computer Interaction** in 56 lessons, **Internet Fundamentals** in 56 lessons and **Networking** in 72 lessons. Together these sixteen courses contain 1,392 lessons on 9,662 pages. **There are no quizzes.** 40–50% of the pages explain something with text and a picture, about 30% have something to run or change between the paragraphs, and the other 20–30% are mostly hands-on. The other 34 courses in the catalog are proposals for future parts.
+A desktop learning website for computer science. Study **Machine Learning** in 88 lessons, **Distributed Systems** in 96 lessons, **DSA to Pass Interviews** in 88 lessons, **Large Language Models** in 128 lessons, **Operating Systems** in 144 lessons, **Computer Architecture** in 160 lessons, **CS Concepts for Technical Interviews** in 112 lessons, **System Design Interviews** in 64 lessons, **AI Agents and Agentic Systems** in 96 lessons, **Databases & Management** in 80 lessons, **Artificial Intelligence** in 96 lessons, **UI/UX Principles** in 40 lessons, **Terminal Commands** in 16 lessons, **Human–Computer Interaction** in 56 lessons, **Internet Fundamentals** in 56 lessons, **Networking** in 72 lessons and **Scalability, Security and Reliability** in 117 lessons. Together these seventeen courses contain 1,509 lessons on 10,481 pages. **There are no quizzes.** 40–50% of the pages explain something with text and a picture, about 30% have something to run or change between the paragraphs, and the other 20–30% are mostly hands-on. The other 33 courses in the catalog are proposals for future parts.
 
 Each unit has eight lessons, and the last one puts the others together. Start anywhere, bookmark a lesson, or resume from Learn. Nothing is locked or graded, so you can always move on. A lesson counts as complete after its second hands-on page. Practice then brings its programs and models back after three days, and the wait grows with each visit up to 30 days.
 
-**You can run and change code in every course.** 2,700 short programs in Python, JavaScript, SQL, HTML, C and shell sit inside the lessons. Edit any line, press Run and see the real output or the real error, all on your own device and offline. [Open the code playground](https://stiwarilbj.github.io/BitLearn/#labs/7) to try your own code in all six languages.
+**You can run and change code in every course.** 2,817 short programs in Python, JavaScript, SQL, HTML, C and shell sit inside the lessons. Edit any line, press Run and see the real output or the real error, all on your own device and offline. [Open the code playground](https://stiwarilbj.github.io/BitLearn/#labs/7) to try your own code in all six languages.
 
-Many pages hold a simulator: add layers to a neural network, step through Python in both directions, crash a server, decide which thread runs next, wire up logic gates, type into a Linux terminal, time your own reactions or run a SQL query one stage at a time. [Open all 334 simulators](https://stiwarilbj.github.io/BitLearn/#labs/simulators) to try them without a lesson.
+Many pages hold a simulator: add layers to a neural network, step through Python in both directions, crash a server, decide which thread runs next, wire up logic gates, type into a Linux terminal, time your own reactions or run a SQL query one stage at a time. [Open all 451 simulators](https://stiwarilbj.github.io/BitLearn/#labs/simulators) to try them without a lesson.
 
 The [lesson guide](docs/lesson-guide.md) explains how lessons are written, and the [change log](docs/changes/README.md) records every change. [Project documentation](#bitlearn-project-documentation) includes the roadmap, design specifications, and planning drafts.
+
+## Scalability, Security and Reliability
+
+[Open Part 17](https://stiwarilbj.github.io/BitLearn/#scalability-security-and-reliability) · [Start lesson 1393](https://stiwarilbj.github.io/BitLearn/#lesson/1393) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/scale-0) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/scalability-security-and-reliability)
+
+A small company named Curtain sells theater tickets. Then a band announces its comeback, a robot wants all the good seats, and a building burns down. This course follows Curtain through all of it. The **117 lessons in 15 units have 819 pages**, in three sections of 39 lessons each. You can start with any of the three.
+
+### Scalability
+
+Stay fast when ten times as many people come.
+
+| Lessons | Start the unit | Interview case | Simulators to try |
+| --- | --- | --- | --- |
+| 1393–1400 | [How much is too much?](https://stiwarilbj.github.io/BitLearn/#lesson/1393) | [One ferry, one summer](https://stiwarilbj.github.io/BitLearn/#labs/scale-0) | [Turn up the crowd](https://stiwarilbj.github.io/BitLearn/#labs/sim-ceiling), [Plan the sale](https://stiwarilbj.github.io/BitLearn/#labs/sim-saleplan) |
+| 1401–1408 | [Sharing the work](https://stiwarilbj.github.io/BitLearn/#lesson/1401) | [Two minutes on television](https://stiwarilbj.github.io/BitLearn/#labs/scale-1) | [Stand at the door](https://stiwarilbj.github.io/BitLearn/#labs/sim-dealer), [Live through the first 20 minutes](https://stiwarilbj.github.io/BitLearn/#labs/sim-saleday) |
+| 1409–1416 | [Remembering the answer](https://stiwarilbj.github.io/BitLearn/#lesson/1409) | [Everybody looks at the sky](https://stiwarilbj.github.io/BitLearn/#labs/scale-2) | [Find the one bad order](https://stiwarilbj.github.io/BitLearn/#labs/sim-writers), [Bring it back to life](https://stiwarilbj.github.io/BitLearn/#labs/sim-coldcache) |
+| 1417–1424 | [When the data won’t fit](https://stiwarilbj.github.io/BitLearn/#lesson/1417) | [The chat that forgets nothing](https://stiwarilbj.github.io/BitLearn/#labs/scale-3) | [Choose the cut](https://stiwarilbj.github.io/BitLearn/#labs/sim-shards), [You’re the mover](https://stiwarilbj.github.io/BitLearn/#labs/sim-relocate) |
+| 1425–1431 | [Growing without going broke](https://stiwarilbj.github.io/BitLearn/#lesson/1425) | [January second, 6 am](https://stiwarilbj.github.io/BitLearn/#labs/scale-4) | [Throw a party](https://stiwarilbj.github.io/BitLearn/#labs/sim-neighbors), [Build a stadium](https://stiwarilbj.github.io/BitLearn/#labs/sim-garage) |
+
+### Security
+
+Keep out the ones who shouldn’t get in.
+
+| Lessons | Start the unit | Interview case | Simulators to try |
+| --- | --- | --- | --- |
+| 1432–1439 | [Think like a burglar](https://stiwarilbj.github.io/BitLearn/#lesson/1432) | [A visit without a waiting room](https://stiwarilbj.github.io/BitLearn/#labs/scale-5) | [Stack the cheese](https://stiwarilbj.github.io/BitLearn/#labs/sim-moat), [Go through the drawing](https://stiwarilbj.github.io/BitLearn/#labs/sim-stride) |
+| 1440–1447 | [Who are you?](https://stiwarilbj.github.io/BitLearn/#lesson/1440) | [City hall, without the line](https://stiwarilbj.github.io/BitLearn/#labs/scale-6) | [Set the clock wrong](https://stiwarilbj.github.io/BitLearn/#labs/sim-onetime), [Fall for it, three times](https://stiwarilbj.github.io/BitLearn/#labs/sim-bound) |
+| 1448–1455 | [What may you do?](https://stiwarilbj.github.io/BitLearn/#lesson/1448) | [The C that became an A](https://stiwarilbj.github.io/BitLearn/#labs/scale-7) | [Search for O’Neill](https://stiwarilbj.github.io/BitLearn/#labs/sim-inject), [Cover your tracks](https://stiwarilbj.github.io/BitLearn/#labs/sim-diary) |
+| 1456–1463 | [Keys, seals and strangers](https://stiwarilbj.github.io/BitLearn/#lesson/1456) | [The camera above the crib](https://stiwarilbj.github.io/BitLearn/#labs/scale-8) | [Hide the picture](https://stiwarilbj.github.io/BitLearn/#labs/sim-penguin), [Put the evening in order](https://stiwarilbj.github.io/BitLearn/#labs/sim-leaknight) |
+| 1464–1470 | [Catching the thief](https://stiwarilbj.github.io/BitLearn/#lesson/1464) | [Twelve digits on a gift card](https://stiwarilbj.github.io/BitLearn/#labs/scale-9) | [Make the alarm believable](https://stiwarilbj.github.io/BitLearn/#labs/sim-intruder), [Server 3, 3:20 am](https://stiwarilbj.github.io/BitLearn/#labs/sim-contain) |
+
+### Reliability
+
+Keep working when something breaks.
+
+| Lessons | Start the unit | Interview case | Simulators to try |
+| --- | --- | --- | --- |
+| 1471–1478 | [How good is good enough?](https://stiwarilbj.github.io/BitLearn/#lesson/1471) | [The call that has to get through](https://stiwarilbj.github.io/BitLearn/#labs/scale-10) | [Spend your 43 minutes](https://stiwarilbj.github.io/BitLearn/#labs/sim-mistakes), [Let Dev sleep](https://stiwarilbj.github.io/BitLearn/#labs/sim-burnrate) |
+| 1479–1486 | [Seeing inside](https://stiwarilbj.github.io/BitLearn/#lesson/1479) | [Friday, seven, and no pizza](https://stiwarilbj.github.io/BitLearn/#labs/scale-11) | [Shorten a purchase](https://stiwarilbj.github.io/BitLearn/#labs/sim-spanline), [Find the Tuesday change](https://stiwarilbj.github.io/BitLearn/#labs/sim-tuesday) |
+| 1487–1494 | [When others fail you](https://stiwarilbj.github.io/BitLearn/#lesson/1487) | [The gate stays down](https://stiwarilbj.github.io/BitLearn/#labs/scale-12) | [Tune the fuse](https://stiwarilbj.github.io/BitLearn/#labs/sim-fuse), [Cut the power halfway](https://stiwarilbj.github.io/BitLearn/#labs/sim-outbox) |
+| 1495–1502 | [Change without breaking](https://stiwarilbj.github.io/BitLearn/#lesson/1495) | [Four thousand cash machines](https://stiwarilbj.github.io/BitLearn/#labs/scale-13) | [Watch the bird](https://stiwarilbj.github.io/BitLearn/#labs/sim-canary), [Rename a column, live](https://stiwarilbj.github.io/BitLearn/#labs/sim-expand) |
+| 1503–1509 | [The worst day](https://stiwarilbj.github.io/BitLearn/#lesson/1503) | [The station that mustn’t go quiet](https://stiwarilbj.github.io/BitLearn/#labs/scale-14) | [Any one of them may burn](https://stiwarilbj.github.io/BitLearn/#labs/sim-zones), [Pull five plugs](https://stiwarilbj.github.io/BitLearn/#labs/sim-chaos) |
+
+**The 117 new simulators let you make the mistakes that would be expensive elsewhere.** Turn up the crowd until the line gets out of hand, and find out how early that happens. Trick your own login page, then swap the password for a key and try again. Move a database while people are using it. Every page has something to aim for, and nothing is marked.
+
+**Another 117 pages have a program to change and run:** 62 in Python, 24 in JavaScript, 24 in SQL and seven in a shell. Each builds a small piece of the real thing, such as a cache that forgets, a seal on a message or a fuse that trips. A line of the task tells you what to change, and the output shows what it did.
+
+**The interview guide has 15 cases**, one for each unit. A ferry sells 9,000 car places in one morning, a student turns a C into an A, and a radio station has to stay on the air during a flood. Each one follows 45 minutes, with questions, math that moves with its sliders, a plan that grows next to a sketch, three surprises, and a simulator at the end.
+
+**Try an experiment.** Open [Stack the cheese](https://stiwarilbj.github.io/BitLearn/#labs/sim-moat) and put five walls behind one another. Hardly anyone gets through. Now let all five hang on the same password, and you’re back to the single best wall.
+
+Curtain and the people in the examples are made up. Outages and break-ins with a date really happened, and the [design notes](DESIGN-AND-REFERENCES.md#scalability-security-and-reliability-review) list the sources. The [rehearsal plan](PLANS.md#part-17--scalability-security-and-reliability) shows how to practice with a partner.
 
 ## Networking
 
@@ -492,7 +544,7 @@ The course uses simplified models. Replica routing assumes one ordered version h
 
 ## Local use and privacy
 
-- Visit once online and allow the service worker to install. The production build caches all sixteen courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
+- Visit once online and allow the service worker to install. The production build caches all seventeen courses, artwork, fonts and labs on this browser. Reopen the same URL to study offline. Close all open BitLearn tabs and reopen online to pick up a new version. Clearing site data can remove both the cached site and your local work.
 - Progress, review dates and bookmarks are saved locally. Use **Sign in → Export** for a JSON backup. **Import** merges it into another browser. Keep a copy before clearing storage. The theme and the pages you make yourself stay on each device.
 - Machine Learning labs include six model experiments with replay, a tiny neural network trained in the browser and an optional code playground. Programs run in a sandbox without network access, and you can stop them at any time. Python is MicroPython, which supports a subset of the language. SQL is SQLite, JavaScript and HTML use your browser, and C and the shell are small versions made for the lessons. Use your own code and keep private data out of examples.
 - If your browser exposes the [on-device Prompt API](https://developer.chrome.com/docs/ai/prompt-api), an optional second explanation uses your local model. The browser may need an initial model download. Generated text can be wrong.
@@ -504,7 +556,7 @@ The personal GitHub Pages deployment is configured for the owner’s Google test
 
 On each computer, use **Sign in → Continue with Google** with the same authorized account. **Sync now** checks for changes before you change devices. Keep the page open until sync succeeds. BitLearn also syncs after a short pause in activity, on reconnect and when you return to the tab during a session. Google may ask you to sign in again after a reload or when a token expires.
 
-All sixteen courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. CS Concepts for Technical Interviews uses 705–816. System Design Interviews uses 817–880. AI Agents and Agentic Systems uses 881–944 and 1025–1056. Databases & Management uses 945–1024. Artificial Intelligence uses 1057–1152. UI/UX Principles uses 1153–1192. Terminal Commands uses 1193–1208. Human–Computer Interaction uses 1209–1264. Internet Fundamentals uses 1265–1320. Networking uses 1321–1392. The local storage key and Drive filename prefix retain their original names for compatibility.
+All seventeen courses share the existing progress file format. Original Machine Learning lessons keep IDs 1–88. Distributed Systems uses 89–184. DSA uses 185–272. Large Language Models uses 273–400. Operating Systems uses 401–544. Computer Architecture uses 545–704. CS Concepts for Technical Interviews uses 705–816. System Design Interviews uses 817–880. AI Agents and Agentic Systems uses 881–944 and 1025–1056. Databases & Management uses 945–1024. Artificial Intelligence uses 1057–1152. UI/UX Principles uses 1153–1192. Terminal Commands uses 1193–1208. Human–Computer Interaction uses 1209–1264. Internet Fundamentals uses 1265–1320. Networking uses 1321–1392. Scalability, Security and Reliability uses 1393–1509. The local storage key and Drive filename prefix retain their original names for compatibility.
 
 The app uses [Google Identity Services](https://developers.google.com/identity/oauth2/web/guides/use-token-model) and only the [Drive app data folder](https://developers.google.com/workspace/drive/api/guides/appdata) scope. It stores a separate progress file per browser. The most recently updated attempt and bookmark decisions win. Previously earned completions are retained. The access token lives in memory. Signing out ends sync for this tab and keeps local work. Use a separate browser profile for each person. Remove the connection in your Google account settings to revoke access.
 
@@ -526,9 +578,10 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 - `npm run test:os` reads every page of all 144 Operating Systems lessons offline, runs the programs and uses the models, then checks review, concept links and eight labs.
 - `npm run test:arch` reads every page of all 160 Computer Architecture lessons offline, runs the programs and uses the models, then checks all eleven labs and the course map.
 - `npm run test:concepts` reads every page of 112 lessons offline, runs the programs and uses the models, then checks all six labs, every answer in the interview guide, the sketchpad, practice, bookmarks and concept links.
-- `npm run test:sims` opens all 623 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
+- `npm run test:sims` opens all 740 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
 - `npm run test:runner` types in the code editor, runs programs, stops an endless loop, checks error lines, and makes sure that a program can’t reach the site or the network.
 - `npm run test:db` reads all 560 pages offline, runs each of the 80 SQL examples before and after an edit, exercises errors, stop and timeout, and checks the interview guide, gallery and practice.
+- `npm run test:scale` reads all 819 pages offline, runs the programs, uses every model, reaches the goal of three of them with the keyboard alone, plays all 15 interview cases, and checks the three sections, practice and the concept map.
 - `npm run test:networking` reads all 504 pages offline, runs the programs, uses every model, reaches the goal of three of them with the keyboard alone, plays all nine interview cases, and checks practice and the concept map.
 - `npm run test:net` reads all 392 pages offline, runs the programs and the live web page, uses every model, reaches the goal of two of them with the keyboard alone, plays all seven interview cases, and checks practice and the concept map.
 - `npm run test:hci` reads all 392 pages offline, runs the programs and live web pages, reaches the goal of every model, uses three simulators with the keyboard alone, plays all seven interview cases, and checks practice and the concept map.
@@ -537,7 +590,7 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 - `npm run test:ai` reads all 672 pages offline, runs the programs, reaches the goal of every model, plays all twelve interview cases from the first question to their simulator, and checks practice and the concept map.
 - `npm run test:agents` reads all 673 pages offline, runs the programs, reaches the goal of every model, plays all twelve interview cases from the first question to their simulator, and checks the gallery, practice and the concept map.
 - `npm run test:design` reads all 448 pages offline and checks 18 request paths, eight incident simulators, the load controls, 72 original and edited Python programs, bookmarks, practice, reloads and the concept map.
-- `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all sixteen courses, a lesson continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
+- `npm run test:sync` uses simulated Google Identity and Drive responses in isolated profiles. It checks all seventeen courses, a lesson continued on a second device, automatic saves, manual sync, sign-out and import on a third browser. It never writes test progress to a Google account.
 
 Append `-- https://stiwarilbj.github.io/BitLearn/` to any browser check to exercise the deployed build.
 
@@ -550,7 +603,7 @@ See [third-party notices](DESIGN-AND-REFERENCES.md#third-party-notices) for bund
 <!-- Original file: docs/05-BitLearn.md -->
 <!-- Original Markdown link targets, in order: ../README.md, ../README.md#distributed-systems, ../README.md#dsa-to-pass-interviews, ../README.md#large-language-models, ../README.md#operating-systems, ../README.md#computer-architecture, ../README.md#cs-concepts-for-technical-interviews, 02-Course-menu.md, 04-Decisions.md -->
 
-# BitLearn · Parts 1–16
+# BitLearn · Parts 1–17
 
 [Open the website](https://stiwarilbj.github.io/BitLearn/) · [Source and Google setup](https://github.com/stiwarilbj/BitLearn) · [Browse the catalog](https://stiwarilbj.github.io/BitLearn/#courses)
 
@@ -573,7 +626,7 @@ Start by drawing a boundary between two groups. Continue from choosing a predict
 
 Try losing a receipt in [Retry a deposit](https://stiwarilbj.github.io/BitLearn/#labs/delivery), moving a read between servers in [Replica routing](https://stiwarilbj.github.io/BitLearn/#labs/replicas) or changing the quorum in [Split a cluster](https://stiwarilbj.github.io/BitLearn/#labs/quorums). Each experiment works offline. The [practice page](https://stiwarilbj.github.io/BitLearn/#practice/distributed-systems) keeps the course’s bookmarks and review schedule separate.
 
-Google sign-in is configured for the owner's test account. Progress and bookmarks for all sixteen courses can sync through the same private Drive folder.
+Google sign-in is configured for the owner's test account. Progress and bookmarks for all seventeen courses can sync through the same private Drive folder.
 
 ## Part 3 · DSA to Pass Interviews
 
@@ -637,13 +690,17 @@ Try [CPU scheduling studio](https://stiwarilbj.github.io/BitLearn/#labs/schedule
 
 [Start the course on networks](#networking) for nine units on signals, local networks, address plans, routing, queues, TCP, sockets, data centers and finding faults, with nine interview cases. See the [rehearsal plan](PLANS.md#part-16--networking) for a 45-minute format.
 
+## Part 17 · Scalability, Security and Reliability
+
+[Start the course](#scalability-security-and-reliability) for 15 units in three sections: staying fast, keeping thieves out, and going on when something breaks. It has 15 interview cases. See the [rehearsal plan](PLANS.md#part-17--scalability-security-and-reliability) for a 45-minute format.
+
 ## Course order
 
 The remaining order is open. Each new course should be fully playable before it is marked ready. Programming stays optional except where an interview skill requires it.
 
 ## Expanded course proposals
 
-The [earlier course menu](PLANS.md#the-cs-curriculum) describes the original 33 subjects. Terminal Commands takes the place of Terminal Use. The 17 additional courses bring the total to 50. The following examples preserve the original proposals. AI Agents and Agentic Systems shipped in Part 9, Terminal Commands in Part 13, Human–Computer Interaction in Part 14, Internet Fundamentals in Part 15, and Networking in Part 16.
+The [earlier course menu](PLANS.md#the-cs-curriculum) describes the original 33 subjects. Terminal Commands takes the place of Terminal Use. The 17 additional courses bring the total to 50. The following examples preserve the original proposals. AI Agents and Agentic Systems shipped in Part 9, Terminal Commands in Part 13, Human–Computer Interaction in Part 14, Internet Fundamentals in Part 15, Networking in Part 16, and Scalability, Security and Reliability in Part 17.
 
 | Course | Topics in order | First hands-on problem |
 | --- | --- | --- |
@@ -682,7 +739,7 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 | Where each course stands and what is left | [Progress](docs/Progress.md) |
 | What changed, and why | [Change log](docs/changes/README.md) |
 | How to write explanations and hands-on pages | [Lesson guide](docs/lesson-guide.md) |
-| BitLearn overview and the sixteen released courses | [Project overview](#bitlearn--parts-116) |
+| BitLearn overview and the seventeen released courses | [Project overview](#bitlearn--parts-117) |
 | Offline study, progress export and import | [Local use and privacy](#local-use-and-privacy) |
 | Sign-in, progress sync, and Google OAuth configuration | [Google sync](#google-sync) |
 | Local development and browser tests | [Development](#development) |
@@ -696,7 +753,7 @@ The [BitLearn guide](README.md) covers the live courses and how to run, test, an
 
 ## Planning history
 
-These files record earlier proposals. For the courses and features available today, use the [project overview](#bitlearn--parts-116).
+These files record earlier proposals. For the courses and features available today, use the [project overview](#bitlearn--parts-117).
 
 | Draft | Revised plan | First draft |
 | --- | --- | --- |

@@ -2,30 +2,31 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-25
 
 ## Courses
 
-| Course                               | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
-| ------------------------------------ | ------- | ----- | ------------------- | ----- | -------- | --------------- | ---------------------- |
-| Machine Learning                     | 88      | 632   | 41%                 | 31%   | 28%      | 209             | 75                     |
-| Distributed Systems                  | 96      | 666   | 41%                 | 30%   | 29%      | 232             | 57                     |
-| DSA to Pass Interviews               | 88      | 640   | 42%                 | 31%   | 28%      | 262             | 45                     |
-| Large Language Models                | 128     | 933   | 43%                 | 30%   | 27%      | 233             | 121                    |
-| Operating Systems                    | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
-| Computer Architecture                | 160     | 1054  | 41%                 | 28%   | 30%      | 330             | 180                    |
-| CS Concepts for Technical Interviews | 112     | 742   | 42%                 | 28%   | 30%      | 273             | 99                     |
-| System Design Interviews             | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
-| AI Agents and Agentic Systems        | 96      | 673   | 43%                 | 29%   | 29%      | 174             | 107                    |
-| Databases & Management               | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
-| Artificial Intelligence              | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
-| UI/UX Principles                     | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
-| Terminal Commands                    | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
-| Human–Computer Interaction           | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
-| Internet Fundamentals                | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
-| Networking                           | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
+| Course                                | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
+| ------------------------------------- | ------- | ----- | ------------------- | ----- | -------- | --------------- | ---------------------- |
+| Machine Learning                      | 88      | 632   | 41%                 | 31%   | 28%      | 209             | 75                     |
+| Distributed Systems                   | 96      | 666   | 41%                 | 30%   | 29%      | 232             | 57                     |
+| DSA to Pass Interviews                | 88      | 640   | 42%                 | 31%   | 28%      | 262             | 45                     |
+| Large Language Models                 | 128     | 933   | 43%                 | 30%   | 27%      | 233             | 121                    |
+| Operating Systems                     | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
+| Computer Architecture                 | 160     | 1054  | 41%                 | 28%   | 30%      | 330             | 180                    |
+| CS Concepts for Technical Interviews  | 112     | 742   | 42%                 | 28%   | 30%      | 273             | 99                     |
+| System Design Interviews              | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
+| AI Agents and Agentic Systems         | 96      | 673   | 43%                 | 29%   | 29%      | 174             | 107                    |
+| Databases & Management                | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
+| Artificial Intelligence               | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
+| UI/UX Principles                      | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
+| Terminal Commands                     | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
+| Human–Computer Interaction            | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| Internet Fundamentals                 | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| Networking                            | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
+| Scalability, Security and Reliability | 117     | 819   | 43%                 | 29%   | 29%      | 117             | 117                    |
 
-All sixteen courses are complete: 1,392 lessons, 9,662 pages, 2,700 programs you can change and run, and 334 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All seventeen courses are complete: 1,509 lessons, 10,481 pages, 2,817 programs you can change and run, and 451 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -38,6 +39,7 @@ Newest first.
 
 ### 2026-12-25
 
+- **Scalability, Security and Reliability, a new course.** Part 17 has 117 lessons in three sections of 39: staying fast when a crowd comes, keeping thieves out, and going on when something breaks. It comes with 117 new simulators, 117 programs and 15 interview cases. A small ticket shop runs through the whole course. [Details](changes/2026-12-25-scalability-security-reliability-course.md)
 - **Networking, a new course.** Part 16 has 72 lessons that open the boxes between two computers: signals, switches, address plans, routing, queues, TCP, sockets, data centers and finding faults. It comes with 72 new simulators, 72 programs and nine interview cases with sketches that grow. [Details](changes/2026-12-25-networking-course.md)
 - **Internet Fundamentals, a new course.** Part 15 has 56 lessons that follow one tap through packets, addresses, names, delivery, HTTP, trust and speed. It comes with 56 new simulators of small networks that you can break and repair, 56 programs, many with an invented internet, and seven interview cases. Code on colored buttons is now readable in the dark theme, in all courses. [Details](changes/2026-12-25-internet-fundamentals-course.md)
 - **Human–Computer Interaction, a new course.** Part 14 has 56 lessons on seeing and hearing, attention, memory, movement and time, errors, new ways to interact, and studies you can trust. It comes with 55 new simulators, and in many of them you test yourself. There are 56 programs to change and run, and seven interview cases with sketches. Wide plans in interviews are no longer cut off next to a sketch, in all courses. [Details](changes/2026-12-25-human-computer-interaction-course.md)

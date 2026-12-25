@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-25 | [Scalability, Security and Reliability, a new course](2026-12-25-scalability-security-reliability-course.md) | Part 17 with 117 lessons on 819 pages in three sections, 117 new simulators, 117 programs, and 15 interview cases |
 | 2026-12-25 | [Networking, a new course](2026-12-25-networking-course.md) | Part 16 with 72 lessons on 504 pages, 72 new simulators, 72 programs, and nine interview cases |
 | 2026-12-25 | [Internet Fundamentals, a new course](2026-12-25-internet-fundamentals-course.md) | Part 15 with 56 lessons on 392 pages, 56 new simulators, programs with an invented internet, and seven interview cases |
 | 2026-12-25 | [Human–Computer Interaction, a new course](2026-12-25-human-computer-interaction-course.md) | Part 14 with 56 lessons on 392 pages, 55 new simulators that often test the reader, and seven interview cases |

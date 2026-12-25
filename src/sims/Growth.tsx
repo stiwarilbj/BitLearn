@@ -345,7 +345,7 @@ export function CloserSim({ set: _ }: { set: Sims['closer'] }) {
                 strokeWidth={1.6}
               />
             )}
-            <text className="rg-ink" x={px(i)} y={py(i) + 21 + c.people / 4}>
+            <text className="rg-ink" x={Math.min(344, px(i))} y={py(i) + 21 + c.people / 4}>
               {c.name} {n0(now.read[i])} ms
             </text>
           </g>

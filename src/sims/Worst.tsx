@@ -70,7 +70,7 @@ export function ZonesSim({ set: _ }: { set: Sims['zones'] }) {
                 y={30}
                 width={wide}
                 height={98}
-                fill={gone ? '#3b2b2b' : '#fff'}
+                fill={gone ? '#6b4a45' : '#fff'}
                 stroke="#15171b"
                 strokeWidth={2.6}
               />
@@ -215,7 +215,7 @@ export function LosingSim({ set: _ }: { set: Sims['losing'] }) {
           midnight
         </text>
         {now.last > 100 && (
-          <text className="rg-ink" x={(x(at - now.last) + x(at)) / 2} y={48}>
+          <text className="rg-ink dark" x={(x(at - now.last) + x(at)) / 2} y={48}>
             lost
           </text>
         )}
