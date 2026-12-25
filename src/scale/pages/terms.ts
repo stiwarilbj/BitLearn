@@ -104,4 +104,10 @@ export const terms: Record<string, string> = {
   'error budget':
     'What may go wrong before you miss your target. At 99.9 percent, that’s 43 minutes a month.',
   'burn rate': 'How fast the budget for mistakes is being used up, compared with the plan.',
+  'golden signals':
+    'The four numbers that show how a service is doing: traffic, errors, waiting time and how full it is.',
+  trace: 'The path of a single request through all parts of a system, with the time each one took.',
+  cardinality:
+    'How many different values something can have. A yes-or-no label has two, a customer number has millions.',
+  runbook: 'A page that says what to try first when a certain alarm goes off.',
 }

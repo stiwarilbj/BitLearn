@@ -426,6 +426,14 @@ const views: { [K in SimName]: View<K> } = {
   perfect: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.PerfectSim }))),
   promises: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.PromisesSim }))),
   agree: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.AgreeSim }))),
+  golden: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.GoldenSim }))),
+  logbook: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.LogbookSim }))),
+  spanline: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.SpanlineSim }))),
+  cardinal: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.CardinalSim }))),
+  zoomout: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.ZoomoutSim }))),
+  wolf: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.WolfSim }))),
+  outside: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.OutsideSim }))),
+  tuesday: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.TuesdaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

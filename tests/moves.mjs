@@ -926,6 +926,19 @@ export const moves = {
   '1476 Three who can’t have the same': 'Your target=3 > A blog about theater > Your target=2',
   '1477 Sign the contract': '99.9% > 25% of the month',
   '1478 Spend 20 weeks': '99.9% · 4 weeks > 99.9% · 6 weeks > 99% · 0 weeks',
+  '1479 Hang up four curves':
+    'Processor of server 2 > Room temperature > Accounts so far > Lines of code > Requests a second > Share of errors > How long the slowest wait > How full the tightest spot is',
+  '1480 Write a line for 3 am':
+    'Each step, even if all is well > When > Which order > Which customer, as a number > What went wrong, exactly > How long it took',
+  '1481 Shorten a purchase':
+    'Ask for all seats at once > Keep the show in the cache > Send the mail afterward',
+  '1482 Pay for labels': '1: country > 2: country > 2: Went well or not',
+  '1483 Make the peak disappear': 'One point stands for=2 > The longest',
+  '1484 Clean up the alarms':
+    'Processor above 80 percent > Disk above 70 percent > A server has restarted > The certificate runs out in 60 days',
+  '1485 Look from somewhere else':
+    'Look from the office > Send the partner > Next trouble > Ask robots > Next trouble > Send the partner > Next trouble > Look from the office > Ask robots',
+  '1486 Find the Tuesday change': 'Page > Orders so far > Undo: “My orders”',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

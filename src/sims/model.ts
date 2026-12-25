@@ -535,6 +535,14 @@ export type Sims = {
   perfect: {}
   promises: {}
   agree: {}
+  golden: {}
+  logbook: {}
+  spanline: {}
+  cardinal: {}
+  zoomout: {}
+  wolf: {}
+  outside: {}
+  tuesday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3075,6 +3083,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Spend 20 weeks of work on four journeys',
     course: 'Scalability, Security and Reliability',
     numbers: 'lost, weeks',
+  },
+  golden: {
+    name: 'Four numbers on the wall',
+    about: 'Choose four gauges, then live through five very different mornings',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'seen, screens',
+  },
+  logbook: {
+    name: 'A diary worth reading',
+    about: 'Decide what each log line holds, and what it can answer at 3 am',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'answered, cost, secret',
+  },
+  spanline: {
+    name: 'Follow one request',
+    about: 'See where 1.5 seconds go, step by step, and take them out',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'total, changes',
+  },
+  cardinal: {
+    name: 'Count without going broke',
+    about: 'Put labels on two counters and watch the bill multiply',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'answered, cost',
+  },
+  zoomout: {
+    name: 'A picture that lies',
+    about: 'Zoom out until a six-second peak disappears',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'points, top',
+  },
+  wolf: {
+    name: 'The alarm that cried wolf',
+    about: 'Decide what may wake someone, and how long they’ll still get up',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'caught, rings',
+  },
+  outside: {
+    name: 'Is it me or them?',
+    about: 'Look from different places until only one cause still fits',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'solved, looks',
+  },
+  tuesday: {
+    name: 'Slow since Tuesday',
+    about: 'Slice an average until the guilty change shows itself',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'wait, undone',
   },
 }
 export type Sim<K extends SimName = SimName> = {

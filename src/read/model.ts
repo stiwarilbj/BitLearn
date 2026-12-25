@@ -30,7 +30,8 @@ export type Art =
   | { art: 'strip'; cells: string[]; hot: number[]; under: string[] }
   | { art: 'venn'; left: string; both: string; right: string; lit: string }
   | { art: 'trio'; names: string[]; both: string }
-  | { art: 'columns'; bars: string[][]; unit: string; say: string }
+  // A single column needs a `top`, or it would be full height whatever its number is
+  | { art: 'columns'; bars: string[][]; unit: string; say: string; top?: number }
   | { art: 'cloud'; dots: string[][]; lines: number[][]; x: string; y: string }
   | { art: 'runs'; rows: { name: string; cells: string[] }[]; hot: number[]; steps: boolean }
   | { art: 'links'; sides: string[][]; joins: number[][]; heads: string[]; hot: number[] }
@@ -538,7 +539,7 @@ export const cascade = (s: string, marks = ''): Art => ({
     const [name, at, long] = r.split(':')
     return { name, at: +at, long: parseFloat(long), hot: long.endsWith('!') }
   }),
-  marks: list(curly(marks)).map((m) => m.split(':')),
+  marks: marks ? list(curly(marks)).map((m) => m.split(':')) : [],
 })
 // An address as 32 bits, cut after the first `front` of them
 export const bits = (address: string, front: number, names = 'the network|the machine'): Art => ({

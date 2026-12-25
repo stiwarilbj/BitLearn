@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { ArrowLeft, ArrowRight, Flag, Minus, Plus, RotateCcw } from 'lucide-react'
-import type { Setting, Touch } from './model'
+import type { Setting, Show, Touch } from './model'
 import { LabPart } from './Lab'
 import { Runner } from '../run/Runner'
 import { SimView } from '../sims/Sim'
@@ -17,7 +17,14 @@ function Sentence({ a }: { a: Setting }) {
   const word = a.touch === 'choose'
   return (
     <>
-      {a.view && <Picture show={a.view(i)} />}
+      {a.view && (
+        <Picture
+          show={even(
+            a.values.map((_, k) => a.view!(k)),
+            i,
+          )}
+        />
+      )}
       <p className="rd-sentence" aria-live="polite">
         <Inline text={head} />
         {word ? (
@@ -65,12 +72,30 @@ function Sentence({ a }: { a: Setting }) {
   )
 }
 
+// A single column grows and shrinks compared with its own largest value
+const even = (shows: Show[], i: number) => {
+  const now = shows[i]
+  const lone = shows.flatMap((s) =>
+    'art' in s && s.art === 'columns' && s.bars.length === 1 ? [+s.bars[0][1]] : [],
+  )
+  return 'art' in now && now.art === 'columns' && now.bars.length === 1
+    ? { ...now, top: Math.max(...lone) }
+    : now
+}
+
 function Walk({ a }: { a: Of<'walk'> }) {
   const [at, go] = useState(0)
   const last = a.stops.length - 1
   return (
     <>
-      {a.view && <Picture show={a.view(at)} />}
+      {a.view && (
+        <Picture
+          show={even(
+            a.stops.map((_, k) => a.view!(k)),
+            at,
+          )}
+        />
+      )}
       <ol className="rd-track">
         {a.stops.map(([name], i) => (
           <li key={i} className={i === at ? 'here' : i < at ? 'past' : ''} style={paint(i)}>
@@ -127,7 +152,8 @@ function Parts({ a }: { a: Of<'parts'> }) {
 
 function Flip({ a }: { a: Of<'flip'> }) {
   const [i, set] = useState(0)
-  const { say, show } = a.sides[i]
+  const { say, show } = a.sides[i],
+    both = a.sides.flatMap((s) => (s.show ? [s.show] : []))
   return (
     <>
       <div className="rd-tabs">
@@ -137,7 +163,7 @@ function Flip({ a }: { a: Of<'flip'> }) {
           </button>
         ))}
       </div>
-      {show && <Picture key={i} show={show} />}
+      {show && <Picture key={i} show={both.length === 2 ? even(both, i) : show} />}
       <p className="rd-reply" aria-live="polite">
         <Inline text={say} />
       </p>
