@@ -256,7 +256,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all thirteen courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all fourteen courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {
