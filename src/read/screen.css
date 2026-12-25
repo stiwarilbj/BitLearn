@@ -384,6 +384,12 @@
 .sc-tip svg {
   margin-top: 0.08em;
 }
+/* These keep their light paper on a dark screen, so they need dark ink. */
+.sc-dark .sc-alert,
+.sc-dark .sc-ok,
+.sc-dark .sc-tip {
+  color: #1b1f27;
+}
 .sc-toast {
   display: flex;
   justify-content: space-between;

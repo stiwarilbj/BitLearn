@@ -1044,4 +1044,27 @@ export const interviews = {
   'Three floors of servers': 'More: Switches below > More: Switches above*2',
   'The change that locked us out':
     'Undo by itself in 10 minutes > Switch to the new rules > Wait 5 minutes*2 > Read the new rules once more > Switch to the new rules',
+  // Scalability, Security and Reliability
+  'One ferry, one summer': 'People let in per minute=800 > Minutes to pay=2 > Servers=8',
+  'Two minutes on television': '15 minutes > Add servers above=80',
+  'Everybody looks at the sky':
+    'Clear the edge > Browser=0 > Edge server=60 > Shop’s memory=30 > Shared cache=60',
+  'The chat that forgets nothing': 'Keep on fast disks=6 > A drawer',
+  'January second, 6 am': 'The loud one=1500 > Limit for each=510',
+  'A visit without a waiting room':
+    'Pretend > Block > Program > Change > Database > Read along > Mail > Pretend > Admin page > Deny > Climb',
+  'City hall, without the line': 'Call back on the known number > Spare codes on paper',
+  'The C that became an A':
+    'Box office: Payroll > Box office: Prices > Box office: Mail > Support: Sell > Support: Payroll > Support: Prices > Finance: Sell > Finance: Refund > Finance: Mail > Marketing: Sell > Marketing: Payroll > Each job',
+  'The camera above the crib':
+    'In a vault that never hands it out > A million small keys, one per customer > Data=100',
+  'Twelve digits on a gift card':
+    'Clicks very fast > Never been here before > Ask for an account with a phone number',
+  'The call that has to get through':
+    'Second web server > Second database > Second payment partner > Send the mail later',
+  'Friday, seven, and no pizza':
+    'Processor of server 2 > Room temperature > Accounts so far > Lines of code > Requests a second > Share of errors > How long the slowest wait',
+  'The gate stays down': 'Give up after=5 > Tonight, the partner',
+  'Four thousand cash machines': 'It goes first to=1 > Then wait for=25 > Compare it with > Version 214',
+  'The station that mustn’t go quiet': 'A copy every hour',
 }

@@ -391,7 +391,7 @@ It's like choosing a train. You could take one that's never late. It would have 
         'Three letters with money attached',
         `A chain of theaters wants to sell all its tickets through Curtain. "How reliable are you?" they ask. "Very," says Cleo. "Can we have that in writing?"
 
-Until now, the target was a matter between Kim and Lou. Now it's a promise to others, and if you break it, you pay. That's called an [[SLA|sla]], a service level agreement. Three abbreviations, three questions. How good *are* we? How good do we *want* to be? And what have we *promised*? Many people mix them up. The third one is the only one with a lawyer.`,
+Until now, the target was a matter between Kim and Lou. Now it's a promise to others, and if you break it, you pay. That's called an [[SLA|sla]], a service level agreement. Three abbreviations, three questions. How good *are* we? That's the SLI. How good do we *want* to be? The [[SLO|slo]]. And what have we *promised*? The SLA. Many people mix them up. The third one is the only one with a lawyer.`,
         labels(
           'stack',
           'SLI=what we measure: 99.93 percent in March|SLO=what we aim for: 99.9 percent|SLA=what we’ve promised: 99.5 percent, or money back',
