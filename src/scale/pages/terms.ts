@@ -98,4 +98,10 @@ export const terms: Record<string, string> = {
     'How common something is in the first place. If it’s rare, even a good test is mostly wrong.',
   canary: 'A decoy that nobody has any business touching. If someone does, an alarm goes off.',
   'bug bounty': 'A reward for people who find a gap in a system and report it.',
+  sli: 'Service level indicator: the share of visits that went well, as you’ve defined “well”.',
+  slo: 'Service level objective: the target you set for yourself, such as 99.9 percent.',
+  sla: 'Service level agreement: a promise to customers, with something they get if you break it.',
+  'error budget':
+    'What may go wrong before you miss your target. At 99.9 percent, that’s 43 minutes a month.',
+  'burn rate': 'How fast the budget for mistakes is being used up, compared with the plan.',
 }

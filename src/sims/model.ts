@@ -527,6 +527,14 @@ export type Sims = {
   forget: {}
   bounty: {}
   breakin: {}
+  isup: {}
+  nines: {}
+  chains: {}
+  mistakes: {}
+  burnrate: {}
+  perfect: {}
+  promises: {}
+  agree: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3019,6 +3027,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Prepare on a quiet day for a break-in on Saturday at 2 am',
     course: 'Scalability, Security and Reliability',
     numbers: 'affected, told, hours',
+  },
+  isup: {
+    name: 'What does “up” mean?',
+    about: 'Choose what your robot checks, and compare it with what customers got',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'gap',
+  },
+  nines: {
+    name: 'How many nines?',
+    about: 'Close last year’s holes until the year fits your target',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'level, over, days',
+  },
+  chains: {
+    name: 'Chains and spares',
+    about: 'Add spares to a chain of five parts, and take out a link',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'up, cost',
+  },
+  mistakes: {
+    name: 'A budget for mistakes',
+    about: 'Plan a month of updates with 43 minutes of downtime to spend',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'done, left',
+  },
+  burnrate: {
+    name: 'When should the phone ring?',
+    about: 'Tune an alarm for a hiccup, an outage and a slow leak',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'missed, noise, after',
+  },
+  perfect: {
+    name: 'The price of perfect',
+    about: 'Set a target for a blog, a shop and an emergency number',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'sum',
+  },
+  promises: {
+    name: 'A promise with a price',
+    about: 'Write a contract, and see how a real year turns out',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'year, broken',
+  },
+  agree: {
+    name: 'A target for the ticket shop',
+    about: 'Spend 20 weeks of work on four journeys',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'lost, weeks',
   },
 }
 export type Sim<K extends SimName = SimName> = {

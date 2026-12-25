@@ -418,6 +418,14 @@ const views: { [K in SimName]: View<K> } = {
   forget: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.ForgetSim }))),
   bounty: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.BountySim }))),
   breakin: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.BreakinSim }))),
+  isup: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.IsupSim }))),
+  nines: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.NinesSim }))),
+  chains: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.ChainsSim }))),
+  mistakes: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.MistakesSim }))),
+  burnrate: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.BurnrateSim }))),
+  perfect: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.PerfectSim }))),
+  promises: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.PromisesSim }))),
+  agree: lazy(() => import('./Targets.tsx').then((m) => ({ default: m.AgreeSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

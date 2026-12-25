@@ -916,6 +916,16 @@ export const moves = {
   '1469 Set the price': 'For each gap, you pay=1000 > You reply within=5 > Everywhere we have a door',
   '1470 Prepare for Saturday':
     'Who may decide on a weekend? > Logs in a place the thief can’t reach > Alarm for > Practice pulling the cable',
+  '1471 What does your robot see?': 'Can it buy a ticket? > Good visits',
+  '1472 Close last year’s holes':
+    'A spare disk that takes over > Renew it automatically > Move it while it’s running',
+  '1473 Repair the chain':
+    'Second web server > Second database > Second payment partner > Send the mail later > Put the spares in another building',
+  '1474 Spend your 43 minutes': '2 > 10 min',
+  '1475 Let Dev sleep': '6 hours > 6 times too fast > And only if',
+  '1476 Three who can’t have the same': 'Your target=3 > A blog about theater > Your target=2',
+  '1477 Sign the contract': '99.9% > 25% of the month',
+  '1478 Spend 20 weeks': '99.9% · 4 weeks > 99.9% · 6 weeks > 99% · 0 weeks',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
