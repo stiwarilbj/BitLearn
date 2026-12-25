@@ -56,4 +56,9 @@ export const terms: Record<string, string> = {
   'fan-out':
     'One event is written to many places at once, such as a new post to the feed of every follower.',
   partitions: 'Parts of one large table that are stored separately, for example one for each month.',
+  monolith: 'A program in which all parts live together and call each other directly.',
+  'hedged request':
+    'If an answer takes unusually long, ask a second helper and use whichever answer comes first.',
+  'noisy neighbor': 'A customer who uses so much of a shared system that it gets slow for the others.',
+  cdn: 'Content delivery network. Servers near many cities that keep copies of pictures, videos and code.',
 }

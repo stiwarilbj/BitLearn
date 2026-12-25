@@ -258,3 +258,9 @@ export function Grid(p: {
     </div>
   )
 }
+// A line above a row of buttons
+export const Head = ({ children }: { children: string }) => (
+  <div className="sim-pick">
+    <span>{children}</span>
+  </div>
+)

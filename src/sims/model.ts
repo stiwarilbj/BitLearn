@@ -481,6 +481,13 @@ export type Sims = {
   feed: {}
   attic: {}
   reviews: {}
+  services: {}
+  hedge: {}
+  neighbors: {}
+  closer: {}
+  bill: {}
+  diet: {}
+  garage: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2697,6 +2704,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Grow from a thousand to a billion reviews, and build only what’s needed',
     course: 'Scalability, Security and Reliability',
     numbers: 'era, ok, extra, days',
+  },
+  services: {
+    name: 'One program or thirty?',
+    about: 'Cut a program into services, and count how often they have to call each other',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'people, across, crowd, lonely',
+  },
+  hedge: {
+    name: 'Don’t wait for everyone',
+    about: 'Ask many helpers at once, and keep the slowest one from deciding',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'helpers, enough, slow, extra',
+  },
+  neighbors: {
+    name: 'A thousand customers, one house',
+    about: 'Let one customer throw a party, and help the neighbors sleep',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'party, sleepless, used',
+  },
+  closer: {
+    name: 'Closer to the people',
+    about: 'Place servers on a map, and see how long light takes to get to people',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'mean, worst, cost',
+  },
+  bill: {
+    name: 'What does a click cost?',
+    about: 'Follow the money of a million clicks, and fix what matters',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'clicks, month, fixes',
+  },
+  diet: {
+    name: 'Less is faster',
+    about: 'Take weight off a page until it opens in a second',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'seconds, mbit, fixes',
+  },
+  garage: {
+    name: 'From a garage to a stadium',
+    about: 'Grow from 100 to 10 million users, and build each thing just in time',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'stage, downs, wasted',
   },
 }
 export type Sim<K extends SimName = SimName> = {

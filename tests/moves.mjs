@@ -846,6 +846,14 @@ export const moves = {
     'Looks per hour=20000 > Sales per hour=20000 > Every few minutes > Every=1',
   '1423 What may go upstairs?': 'Keep on fast disks=10 > A drawer',
   '1424 Build only what’s needed': 'A hundred million > An index > A cache > Read copies',
+  '1425 Cut the program into pieces': 'Seats > Cart > Payment > Tickets > Mail > Mail',
+  '1426 Outsmart the slowest one': 'Helpers you ask=40 > Ask a second one=50',
+  '1427 Throw a party': 'The loud one=2000 > Limit for each=520',
+  '1428 Put servers on the map': 'Frankfurt > Tokyo',
+  '1429 Follow the money': 'Smaller pictures > Keep 1 of 20',
+  '1430 Pack a lighter page': 'Posters > Program > Data > Trackers',
+  '1431 Build a stadium':
+    'Backups > Grow > Database on > Grow > A cache > Grow > Read copies > Grow > A few services > Data in pieces > Grow',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

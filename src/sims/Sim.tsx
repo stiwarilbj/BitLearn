@@ -372,6 +372,13 @@ const views: { [K in SimName]: View<K> } = {
   feed: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.FeedSim }))),
   attic: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.AtticSim }))),
   reviews: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.ReviewsSim }))),
+  services: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.ServicesSim }))),
+  hedge: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.HedgeSim }))),
+  neighbors: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.NeighborsSim }))),
+  closer: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.CloserSim }))),
+  bill: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.BillSim }))),
+  diet: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.DietSim }))),
+  garage: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.GarageSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
