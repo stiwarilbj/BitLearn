@@ -775,6 +775,7 @@ export function TwiceSim({ set }: { set: Sims['twice'] }) {
           knows: +r.knows,
           answer: +(fault === 'answer'),
           slow: +(fault === 'slow'),
+          tries,
         }}
       />
       <Ladder

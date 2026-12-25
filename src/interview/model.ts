@@ -44,7 +44,7 @@ export const nice = <T>(x: T): T =>
     : Array.isArray(x)
       ? x.map(nice)
       : x && typeof x === 'object'
-        ? 'art' in x && ['term', 'code', 'belt', 'folders'].includes(x.art as string)
+        ? 'art' in x && ['term', 'code', 'belt', 'folders', 'letter'].includes(x.art as string)
           ? x
           : Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'set' ? v : nice(v)]))
         : x) as T

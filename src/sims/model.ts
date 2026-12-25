@@ -1866,7 +1866,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'One lamp or two?',
     about: 'Break an order in four ways and see how often the card is charged.',
     course: 'Internet Fundamentals',
-    numbers: 'charged knows answer slow',
+    numbers: 'charged knows answer slow tries',
   },
   cafe: {
     name: 'Eyes on the line',

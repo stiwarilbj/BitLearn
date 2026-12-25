@@ -685,22 +685,36 @@ export const moves = {
   '1303 Run a tea shop by letter':
     'Send > Method=PUT > Body={"price": 5} > Send > Show my key > Send > Start over > Method=PATCH > Body={"price": 5} > Show my key > Send',
   '1304 Order a lamp in a tunnel': 'More: The phone tries at most > one key for the order',
-  '1305 Sit at the next table': 'the site itself > Lock the page > Go through a VPN > the VPN > Go through a VPN > the next table > Lock the questions > Lock the first hello',
+  '1305 Sit at the next table':
+    'the site itself > Lock the page > Go through a VPN > the VPN > Go through a VPN > the next table > Lock the questions > Lock the first hello',
   '1306 Stir a secret in public': 'Ana’s secret=9 > Length of the numbers=4 > Length of the numbers=3',
-  '1307 Make out a certificate': 'a known authority > Good for=90 > www.shop.example > shop.example > *.shop.example > eu.pay.shop.example',
+  '1307 Make out a certificate':
+    'a known authority > Good for=90 > www.shop.example > shop.example > *.shop.example > eu.pay.shop.example',
   '1308 Walk into the trap': 'password and code > a password manager > You’re in a hurry > a passkey',
-  '1309 Write the rules on a slip': 'for 30 days > only with a click > Only through a lock > Hidden from scripts > For all machines',
-  '1310 Open the fence a little': 'everybody > whoever asks > show a picture > send a form > read with a script > only the shop',
-  '1311 Post something nasty': 'A script > Bold letters > A heart > delete the word script > A split script > A broken picture > The page forbids > disguise the signs',
-  '1312 Protect computer 4': 'Ask for a new password > Ask for a new password > Log out after 5 minutes > Log in with a passkey > Hide the cookie',
-  '1313 Rearrange the waiting': 'runs when the page > stands in the page > as large as the screen > is marked as important > Lower pictures wait > The chat window > Look at=70',
-  '1314 Keep the right things': 'The page, 30 KB/good for a day > The style file, 400 KB/good for a year > The page, 30 KB/keep it, but ask > Each version',
-  '1315 Open branches around the world': 'Put a copy in Tokyo > Everybody gets > Everybody gets > Take away the copy in Tokyo > Put a copy in New York > Put a copy in São Paulo > Put a copy in Singapore',
-  '1316 Find the repeats': 'A finished photo > Prices > It may look back=10 > It may look back=200 > Look at note=2 > Your text=tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea',
-  '1317 Fill two walls': 'Load both > wait 900 > Pause > Pictures=60 > Round trip=300 > Pictures=1 > Size of each=200 > Step > Step',
-  '1318 Hear the news': 'Ask every=2 > ask and wait > a line for both > The line breaks > Say what > leave the answer open',
-  '1319 Order in the dark': 'Order a book > Drive > wait 5200 > Pause > Start over > The app keeps itself > Orders wait in a tray > Every order has a number > Step*11 > Order a book > Step*6 > Order a book > Close and reopen > Step*30',
-  '1320 From Sydney to Frankfurt': 'London > HTTP > Sydney > HTTP > A copy nearby > Keep files > Pictures that fit',
+  '1309 Write the rules on a slip':
+    'for 30 days > only with a click > Only through a lock > Hidden from scripts > For all machines',
+  '1310 Open the fence a little':
+    'everybody > whoever asks > show a picture > send a form > read with a script > only the shop',
+  '1311 Post something nasty':
+    'A script > Bold letters > A heart > delete the word script > A split script > A broken picture > The page forbids > disguise the signs',
+  '1312 Protect computer 4':
+    'Ask for a new password > Ask for a new password > Log out after 5 minutes > Log in with a passkey > Hide the cookie',
+  '1313 Rearrange the waiting':
+    'runs when the page > stands in the page > as large as the screen > is marked as important > Lower pictures wait > The chat window > Look at=70',
+  '1314 Keep the right things':
+    'The page, 30 KB/good for a day > The style file, 400 KB/good for a year > The page, 30 KB/keep it, but ask > Each version',
+  '1315 Open branches around the world':
+    'Put a copy in Tokyo > Everybody gets > Everybody gets > Take away the copy in Tokyo > Put a copy in New York > Put a copy in São Paulo > Put a copy in Singapore',
+  '1316 Find the repeats':
+    'A finished photo > Prices > It may look back=10 > It may look back=200 > Look at note=2 > Your text=tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea',
+  '1317 Fill two walls':
+    'Load both > wait 900 > Pause > Pictures=60 > Round trip=300 > Pictures=1 > Size of each=200 > Step > Step',
+  '1318 Hear the news':
+    'Ask every=2 > ask and wait > a line for both > The line breaks > Say what > leave the answer open',
+  '1319 Order in the dark':
+    'Order a book > Drive > wait 5200 > Pause > Start over > The app keeps itself > Orders wait in a tray > Every order has a number > Step*11 > Order a book > Step*6 > Order a book > Close and reopen > Step*30',
+  '1320 From Sydney to Frankfurt':
+    'London > HTTP > Sydney > HTTP > A copy nearby > Keep files > Pictures that fit',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
@@ -750,4 +764,13 @@ export const interviews = {
   'The wrong Maria': 'No double shifts > Better training > Better checklist > Better alarm',
   'Hands that may not touch': 'Watch someone > wait 700 > Resting, then > Rest for=0.6',
   'Twenty minutes more sleep': 'People in each group=120 > Run 20 more',
+  'The village behind the ridge': 'Everyone sends packets > Homes=25 > How often each one is busy=20',
+  'Three hundred guests, no addresses': 'An address is lent=0 > Visitors=200',
+  'The shop moves on Thursday': 'Cut the keeping time=12 > Leave the old server on=12',
+  'Where’s my bus?': 'skip it > Packets that get lost=15',
+  'Charged twice on Friday': 'the bank is slow > More: The phone tries*2 > one key for the order',
+  'Computer 4 in the library':
+    'until you close > only with a click > Only through a lock > Hidden from scripts',
+  'Eight in the evening':
+    'runs when the page > is marked as important > as large as the screen > Lower pictures wait > The chat window',
 }
