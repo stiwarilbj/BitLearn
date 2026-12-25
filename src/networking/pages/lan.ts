@@ -311,10 +311,10 @@ The solution was ready so quickly that there was time left in the week for a poe
     ],
     [
       page(
-        'Four days on paper',
-        `In November 2002, the network of a large hospital in Boston collapsed. It had grown for years, and its tree had become too deep. A researcher moved a huge amount of data, the switches stopped hearing the root in time, opened their reserves, and the circles were back.
+        'Days on paper',
+        `In November 2002, the network of a large hospital in Boston collapsed. It had grown for years, and some switches were about ten hops away from the root. The tree is only built for seven. Then a new program sent so much data that the switches lost track of each other, and the circles were back.
 
-It took about four days to get everything running again. In the meantime, the staff ran the hospital with paper forms and runners, like in the 1970s.`,
+Removing the program didn't help, because the tree was too deep to settle again. For days, the network came and went. In the meantime, the staff wrote on paper, and runners carried lab results from place to place.`,
         cheat(
           'Lessons from the circle',
           'Loops: Wanted as a reserve, deadly without a tree|Edges: Sockets for desks should refuse other switches|Limits: Let a switch cap the frames that go to everybody|Size: Keep local networks small, and put routers in between',

@@ -112,6 +112,11 @@ Use a picture where an interactive part would only hide text.
 | `belt` | A pipe: every command with the text it hands on | `belt('ls photos\n  cat.jpg\n  sea.jpg\nwc -l\n  2')` |
 | `anatomy` | One command, taken apart | `anatomy('ls:the program\|-l:how\|photos:to what')` |
 | `keys` | The nine permissions of a file or folder | `keys('rwxr-x---')` |
+| `pulse` | A signal on a wire, as voltages. More noise shakes it | `pulse('0 1 1 0', 0.2)` |
+| `header` | The fields of a packet, as wide as their bytes | `header('To:6!\|From:6!\|Type:2\|Contents:1500')` |
+| `topo` | A plan of a network. `*` marks a cable, `~` puts it in reserve, `x` cuts it | `topo('laptop Ana:0:0\|router R1:1:0*', 'Ana-R1:5 ms')` |
+| `ladder` | Messages that take time, so their arrows lean. `x` loses one | `ladder('Sender\|Receiver', '0>1:0:40:Packet 1\|1>0x:40:80:Receipt')` |
+| `buffer` | Packets that wait. A dash is an empty place | `buffer('Router:AABA--:full in 2 s', 'A:Backup\|B:Voice')` |
 | `atlas` | Cables on a map of the world. `!` at the end shows a broken one | `atlas('New York>London:56 ms\|Lagos>Lisbon:cut!')` |
 | `letter` | Requests and answers as they’re sent. An empty line ends the headers | `letter('You ask', 'GET /tea HTTP/1.1\nHost: tea.example')` |
 | `nest` | Envelopes in envelopes, from the outside in | `nest('Wi-Fi:to the router\|IP:to the machine\|TCP:to the program', 1)` |
@@ -134,7 +139,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 262 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 334 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -180,7 +185,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction and the internet have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet and networking have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

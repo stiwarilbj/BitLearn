@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Networking review](#networking-review)
 - [Internet Fundamentals review](#internet-fundamentals-review)
 - [Human–Computer Interaction review](#humancomputer-interaction-review)
 - [Terminal Commands review](#terminal-commands-review)
@@ -41,6 +42,82 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Networking review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-course.png) shows a rack with switches, a few cables and a small antenna. The same boxes come back in the drawings of every unit, always with the same symbols.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A shaky wire](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-noise.png) | Each dot is one look at the voltage. Those on the wrong side of the dashed line are read incorrectly. |
+| [Five switches after a cut](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-spanning.png) | Thick lines belong to the tree, dashed ones wait in reserve, and the cut one is crossed out. |
+| [A buffer that’s too kind](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-bloat.png) | The curve is the ping during an upload. Above the dashed line, a call gets annoying. |
+| [Ten gigabits to Sydney](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-longfat.png) | One bar for each limit. The red one decides, and raising any other changes nothing. |
+| [A ghost in a game](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-lag.png) | Yellow is what the player saw, and blue is where the server has the other one at that moment. |
+| [A data center](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-fabric.png) | Each switch at the bottom is connected to each one at the top, so a broken one takes only its share. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-interview.png) | The plan with its numbered ways, and a sketch that belongs to this step. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-dark.png) | Colored parts keep dark text, and cables and labels stay readable. |
+
+### What the simulators can and can’t say
+
+Nothing here measures or touches a real network. The simulators calculate with textbook rules: the bell curve for noise, random gaps for queues, Dijkstra’s way through a map, and TCP’s windows round by round. `tests/networking-models.test.mjs` compares them with results from elsewhere, such as Shannon’s limit, the formula for a line that’s nearly full, or a second way of finding the shortest path. Real equipment adds many details of its own, and prices in the data center are rough.
+
+The lessons on floods, false answers and filters explain how to notice and stop them. No page or program sends anything to a network, and the traffic in the recordings is invented.
+
+### Sources for numbers and cases
+
+**Signals and local networks**
+
+- **A whole day to Voyager 1:** [NASA, November 2026](https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth)
+- **Codes that repair themselves:** Claude Shannon (1948) and Richard Hamming (1950), with a [short history of Hamming’s code](https://en.wikipedia.org/wiki/Hamming_code)
+- **Talking without asking, by radio:** [ALOHAnet, 1971](https://en.wikipedia.org/wiki/ALOHAnet)
+- **A new address for each Wi-Fi network:** [Apple on iOS 14](https://support.apple.com/guide/security/secb9cb3140c), and a [comparison with other systems](https://github.com/ietf-wg-madinas/draft-ietf-madinas-mac-address-randomization/blob/main/OS-current-practices.md)
+- **Radia Perlman’s tree:** [her work on the protocol](https://en.wikipedia.org/wiki/Radia_Perlman)
+- **Days on paper in a Boston hospital:** the [account of its technology chief](https://geekdoctor.blogspot.com/2008/03/caregroup-network-outage.html) and a [message from the time](https://diswww.mit.edu/charon/nanog/53823) about the program and the limit of seven hops. Only search summaries of these two pages could be read for the review.
+
+**Addresses and routes**
+
+- **The day the list got too long:** [August 12, 2014](https://www.theregister.co.uk/2014/08/13/512k_invited_us_out_to_play)
+- **A map of the way from dying packets:** [traceroute, 1987](https://en.wikipedia.org/wiki/Traceroute)
+- **A café terrace in Amsterdam:** [Dijkstra’s algorithm, 1956](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
+- **Two hours through a small company:** [Cloudflare on June 24, 2019](https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/)
+
+**Queues**
+
+- **Telephones in Copenhagen:** [Erlang’s life and his paper of 1909](https://mathshistory.st-andrews.ac.uk/Biographies/Erlang/)
+- **A line that became unusable at home:** [Jim Gettys on bufferbloat](https://queue.acm.org/detail.cfm?id=2076798)
+- **Watching the time instead of the size:** [CoDel, RFC 8289](https://www.rfc-editor.org/rfc/rfc8289.html)
+- **Two bits that say “slow down”:** [RFC 3168, 2001](https://www.rfc-editor.org/rfc/rfc3168.html)
+- **Over ten million homes with L4S:** the [report of the provider, January 2026](https://www.ietf.org/archive/id/draft-livingood-low-latency-deployment-10.html)
+
+**TCP and sockets**
+
+- **From 32,000 to 40 bits per second:** [Jacobson and Karels, 1988](https://www.cs.princeton.edu/courses/archive/fall17/cos561/papers/TCP88.pdf)
+- **How long to wait for a receipt:** [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298.html)
+- **A driver for long, fast lines:** [CUBIC, RFC 9438](https://www.rfc-editor.org/rfc/rfc9438.html)
+- **One letter in 41 bytes:** [John Nagle, RFC 896](https://www.rfc-editor.org/info/rfc896)
+- **Ten thousand guests:** [Dan Kegel’s question of 1999](https://en.wikipedia.org/wiki/C10k_problem), and [two million connections at WhatsApp, 2012](https://blog.whatsapp.com/1-million-is-so-2011)
+- **Retries with a bit of chance:** [Amazon’s experiment](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)
+- **Big and little ends:** [Danny Cohen, 1980](https://en.wikipedia.org/wiki/Endianness)
+- **Turning back time in a game:** [Valve on lag compensation](https://developer.valvesoftware.com/wiki/Lag_Compensation)
+
+**Data centers and clouds**
+
+- **Many small switches:** [Charles Clos, 1953](https://en.wikipedia.org/wiki/Clos_network), and [Google’s data centers today](https://cloud.google.com/blog/products/networking/speed-scale-reliability-25-years-of-data-center-networking)
+- **16 million networks on top of one:** [VXLAN in Linux](https://docs.kernel.org/networking/vxlan.html)
+- **A small VPN:** [WireGuard in Linux 5.6, March 2020](https://lists.zx2c4.com/pipermail/wireguard/2020-March/005206.html)
+- **Lines that are almost full:** [Google’s B4, 2013](https://research.google/pubs/pub41761/)
+- **Everybody answers at once:** [Carnegie Mellon, 2009](https://www.pdl.cmu.edu/ftp/Storage/sigcomm147-vasudevan.pdf)
+
+**Faults**
+
+- **Bursts that an average hides:** [Facebook’s switches, 2017](https://research.fb.com/publications/high-resolution-measurement-of-data-center-microbursts)
+- **A fire that cut several providers:** the [Howard Street Tunnel, 2001](https://en.wikipedia.org/wiki/Howard_Street_Tunnel_fire)
+- **Step six of seven:** [Rogers on July 8, 2022](https://en.wikipedia.org/wiki/2022_Rogers_Communications_outage)
+- **A change that undoes itself:** [Juniper on confirming within ten minutes](https://juniper.net/documentation/en_US/junos12.3/topics/task/configuration/junos-cli-configuration-activating-after-confirming.html)
+- **31.4 terabits per second:** [Cloudflare’s report on the end of 2025](https://blog.cloudflare.com/ddos-threat-report-2025-q4/)
+
+The interview cases are made up. Their math comes from the functions in `src/networking/cases.ts`.
 
 ## Internet Fundamentals review
 

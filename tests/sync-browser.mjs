@@ -182,6 +182,7 @@ try {
     [1208, 'terminal-commands'],
     [1264, 'human-computer-interaction'],
     [1320, 'internet-fundamentals'],
+    [1392, 'networking'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)
@@ -257,7 +258,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all fifteen courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all sixteen courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {
