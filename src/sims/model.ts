@@ -433,6 +433,14 @@ export type Sims = {
   discover: object
   balancer: object
   lag: { ping?: number }
+  fabric: object
+  overlay: object
+  vpn: object
+  vpc: object
+  rulebook: object
+  match: object
+  incast: object
+  lift: object
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2360,6 +2368,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Aim at a runner over a slow line, and let the server turn back time.',
     course: 'Networking',
     numbers: 'hit ping unfair',
+  },
+  fabric: {
+    name: 'Many small switches',
+    about: 'Wire a data center from ordinary switches, then break one and see what’s left.',
+    course: 'Networking',
+    numbers: 'servers ratio cost',
+  },
+  overlay: {
+    name: 'A network on top of a network',
+    about:
+      'Two companies use the same addresses on the same hosts. Move machines and keep them reachable.',
+    course: 'Networking',
+    numbers: 'arrived moved wrapped fresh',
+  },
+  vpn: {
+    name: 'A private line through public land',
+    about: 'Write the list of what goes through a tunnel, and don’t lose your printer.',
+    course: 'Networking',
+    numbers: 'offices printer video',
+  },
+  vpc: {
+    name: 'Your corner of the cloud',
+    about: 'Give three subnets their way out, so that customers get in and strangers don’t.',
+    course: 'Networking',
+    numbers: 'passed',
+  },
+  rulebook: {
+    name: 'Rules are read from the top',
+    about: 'Put five firewall rules in an order that treats six packets correctly.',
+    course: 'Networking',
+    numbers: 'right',
+  },
+  match: {
+    name: 'Match, then act',
+    about: 'Fill the table of a switch, by conversation, by destination or by kind.',
+    course: 'Networking',
+    numbers: 'asked video blocked talks',
+  },
+  incast: {
+    name: 'Everybody answers at once',
+    about: 'Up to sixty servers answer in the same instant. Give the switch a chance.',
+    course: 'Networking',
+    numbers: 'time servers buffer',
+  },
+  lift: {
+    name: 'The shop moves to the cloud',
+    about: 'Spread a shop over two buildings, set one of them on fire, and watch the bill.',
+    course: 'Networking',
+    numbers: 'passed cost',
   },
 }
 export type Sim<K extends SimName = SimName> = {

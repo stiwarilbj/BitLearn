@@ -20,9 +20,6 @@ import type { Sims } from './model'
 import { reseed } from './goal'
 import * as s from './sockets'
 
-const poly = (points: (readonly [number, number])[]) =>
-  'M' + points.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L')
-
 // ——— A file that answers
 export function SocketSim({ set: _ }: { set: Sims['socket'] }) {
   const [now, go] = useState(s.shop),
@@ -421,8 +418,8 @@ export function EndianSim({ set: _ }: { set: Sims['endian'] }) {
           <Pick
             label="Ben’s computer reads"
             options={[
-              ['little', 'the small end first '],
-              ['big', 'the big end first '],
+              ['little', 'the small end first'],
+              ['big', 'the big end first'],
             ]}
             value={yours}
             set={equip}

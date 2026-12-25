@@ -324,6 +324,14 @@ const views: { [K in SimName]: View<K> } = {
   discover: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.DiscoverSim }))),
   balancer: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.BalancerSim }))),
   lag: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.LagSim }))),
+  fabric: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.FabricSim }))),
+  overlay: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.OverlaySim }))),
+  vpn: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.VpnSim }))),
+  vpc: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.VpcSim }))),
+  rulebook: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.RulebookSim }))),
+  match: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.MatchSim }))),
+  incast: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.IncastSim }))),
+  lift: lazy(() => import('./Cloud.tsx').then((m) => ({ default: m.LiftSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

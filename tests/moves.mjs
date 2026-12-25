@@ -783,6 +783,18 @@ export const moves = {
     'Only those who joined the group > The router passes on questions to the group > Is there a printer here?',
   '1375 Share out the guests': 'The least busy one > Ask each server regularly if it’s well',
   '1376 Aim at a ghost': 'Your ping=200 > Updates per second=2 > The server turns back time',
+  '1377 Wire a data center': 'More: Switches below*3 > More: Switches above*2',
+  '1378 Two companies, one address': 'the right host > Update the list > Send',
+  '1379 Write the list for the tunnel': '10.20 > 10.30 > everything',
+  '1380 Give each floor its way out':
+    'Web: where does everything else go?/Internet > App: where does everything else go?/NAT > Database: where does everything else go?/stays inside > The NAT stands in a subnet',
+  '1381 Put the rules in order':
+    'Move up: 198.51 > Move down: anyone → anywhere*2 > Remember who was let in',
+  '1382 Fill the table wisely':
+    'Written in advance, per kind > Conversations=4 > Shut out the loud laptop 1',
+  '1383 Rescue forty answers': 'In groups of eight',
+  '1384 Move the shop':
+    'Web servers=6 > Spread over two buildings > A twin for the database > One front door for all > Port 22 open to the world',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

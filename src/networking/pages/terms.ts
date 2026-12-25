@@ -54,4 +54,17 @@ export const terms: Record<string, string> = {
   'network byte order': 'The order of bytes on the Internet: the largest part of a number goes first.',
   multicast: 'Sending something to a group. Only devices that joined the group receive it.',
   'load balancer': 'A machine that shares out requests for one address among several servers.',
+  'leaf-spine network':
+    'A network from two layers of switches. Each lower one (leaf) has a cable to each upper one (spine).',
+  oversubscription: 'How much more the servers could send than the cables upward can carry.',
+  'virtual machines':
+    'Computers that only exist as programs. Many of them run on one real computer, the host.',
+  vxlan:
+    'A way to wrap local networks into ordinary packets, with room for 16 million separate networks.',
+  overlay: 'A network that exists only as a second envelope on top of another network.',
+  vpn: 'Virtual private network: an encrypted tunnel that connects places over the open Internet.',
+  'stateful firewall': 'A firewall that remembers allowed conversations and lets the answers through.',
+  'software-defined networking':
+    'One program decides for the whole network, and the switches only carry out what it wrote into their tables.',
+  incast: 'Many computers answer one at the same moment and flood the last cable.',
 }
