@@ -2,5 +2,6 @@ import type { Page } from '../../read/model.ts'
 import wire from './wire.ts'
 import lan from './lan.ts'
 import blocks from './blocks.ts'
+import paths from './paths.ts'
 
-export const tries: Record<number, [Page, Page]> = { ...wire, ...lan, ...blocks }
+export const tries: Record<number, [Page, Page]> = { ...wire, ...lan, ...blocks, ...paths }

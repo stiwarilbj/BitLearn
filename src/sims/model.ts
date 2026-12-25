@@ -401,6 +401,14 @@ export type Sims = {
   probe: object
   slaac: object
   merger: object
+  signposts: object
+  gossip: object
+  infinity: object
+  flood: object
+  weights: object
+  flows: object
+  deals: object
+  ringroad: { every?: number }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2133,6 +2141,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Two companies used the same addresses. Move the offices until everybody can be reached.',
     course: 'Networking',
     numbers: 'clash lines',
+  },
+  signposts: {
+    name: 'Signposts by hand',
+    about: 'Turn the signs of five routers until a packet arrives and its answer finds the way back.',
+    course: 'Networking',
+    numbers: 'there back cut',
+  },
+  gossip: {
+    name: 'Only talking to the neighbors',
+    about:
+      'Six routers learn all distances from what their neighbors say. Close a road and let the news travel.',
+    course: 'Networking',
+    numbers: 'right cut rounds known',
+  },
+  infinity: {
+    name: 'The rumor that won’t end',
+    about: 'A cable is cut, and three routers keep convincing each other that there’s a way.',
+    course: 'Networking',
+    numbers: 'gone rounds',
+  },
+  flood: {
+    name: 'Everybody gets the map',
+    about: 'Pass on the news until all six routers have the same map, then find the shortest ways.',
+    course: 'Networking',
+    numbers: 'maps tree sent',
+  },
+  weights: {
+    name: 'The price of a road',
+    about: 'Give roads a cost and steer the traffic, so that no road is overloaded.',
+    course: 'Networking',
+    numbers: 'peak changed',
+  },
+  flows: {
+    name: 'Sharing several roads',
+    about: 'Spread connections over equal roads, and see what a single huge one does to the plan.',
+    course: 'Networking',
+    numbers: 'uneven mixed roads calls',
+  },
+  deals: {
+    name: 'Who pays whom?',
+    about: 'Decide which routes your network passes on to customers, friends and providers.',
+    course: 'Networking',
+    numbers: 'reach leak money',
+  },
+  ringroad: {
+    name: 'A ring that heals itself',
+    about: 'Tune how fast a ring notices a failure, without letting it panic.',
+    course: 'Networking',
+    numbers: 'worst alarms cut',
   },
 }
 export type Sim<K extends SimName = SimName> = {

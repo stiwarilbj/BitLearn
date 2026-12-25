@@ -292,6 +292,14 @@ const views: { [K in SimName]: View<K> } = {
   probe: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.ProbeSim }))),
   slaac: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.SlaacSim }))),
   merger: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.MergerSim }))),
+  signposts: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.SignpostsSim }))),
+  gossip: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.GossipSim }))),
+  infinity: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.InfinitySim }))),
+  flood: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.FloodSim }))),
+  weights: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.WeightsSim }))),
+  flows: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.FlowsSim }))),
+  deals: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.DealsSim }))),
+  ringroad: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.RingroadSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

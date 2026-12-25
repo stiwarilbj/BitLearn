@@ -25,4 +25,11 @@ export const terms: Record<string, string> = {
   'longest match': 'The rule that a router uses if several lines fit: the one with the most bits wins.',
   mtu: 'Maximum transmission unit: the largest packet that a link accepts. On most links, that’s 1,500 bytes.',
   ttl: 'Time to live: a number in every IP packet. Each router takes one off, and at zero the packet is thrown away.',
+  'distance vector':
+    'A way to find routes: each router only knows distances, and it learns them from its neighbors.',
+  'link state':
+    'A way to find routes: every router reports its own links to all others, so that each one has the full map.',
+  bgp: 'Border Gateway Protocol: how independent networks tell each other what can be reached through them.',
+  'route leak':
+    'When a network passes on routes that it should have kept to itself, and attracts traffic it can’t carry.',
 }

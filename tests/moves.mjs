@@ -747,6 +747,15 @@ export const moves = {
     'Random for each place > Open a website > Café > Open a website > Office > Open a website',
   '1344 Bring the two together':
     '10.8: free > Move which office of the second company?/Lyon > 10.9: free > Move which office of the second company?/Porto > 10.10: free > Move which office of the second company?/Split > 10.11: free',
+  '1345 Turn the signs': 'Street B to D > Sign at A > Sign at C*3 > Back to Ana > Sign at E > Sign at C',
+  '1346 Six towns, no map': 'Everybody tells*3 > Road Rome to Nice > Everybody tells*4',
+  '1347 Watch a rumor grow': 'Don’t tell me > Cut the cable > One round*2',
+  '1348 Hand out the map': 'Pass on what’s new*3 > Next nearest place*6',
+  '1349 Steer without a steering wheel': 'Road Ulm to Bern',
+  '1350 Deal out the connections': 'Connections=300',
+  '1351 Decide who hears what':
+    'Tell Big A about Friend > Tell Big B about Friend > Tell Friend about Big A > Tell Big B about Big A > Tell Friend about Big B > Tell Big A about Big B',
+  '1352 Keep the call alive': 'Say hello every=30 > Work out the detour in advance',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
