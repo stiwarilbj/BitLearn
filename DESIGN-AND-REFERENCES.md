@@ -45,12 +45,12 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 
 ## Networking review
 
-The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-course.png) shows a rack with switches, a few cables and a small antenna. The same boxes come back in the drawings of every unit, always with the same symbols.
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-course.png) shows two switches and a handful of loose cables. Switches, routers and cables come back in the drawings of every unit, always with the same symbols.
 
 | Visual | What to inspect |
 | --- | --- |
 | [A shaky wire](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-noise.png) | Each dot is one look at the voltage. Those on the wrong side of the dashed line are read incorrectly. |
-| [Five switches after a cut](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-spanning.png) | Thick lines belong to the tree, dashed ones wait in reserve, and the cut one is crossed out. |
+| [Five switches after a cut](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-spanning.png) | Green lines belong to the tree, the gray dashed one waits in reserve, and the red dotted one was cut. |
 | [A buffer that’s too kind](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-bloat.png) | The curve is the ping during an upload. Above the dashed line, a call gets annoying. |
 | [Ten gigabits to Sydney](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-longfat.png) | One bar for each limit. The red one decides, and raising any other changes nothing. |
 | [A ghost in a game](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Networking-lag.png) | Yellow is what the player saw, and blue is where the server has the other one at that moment. |

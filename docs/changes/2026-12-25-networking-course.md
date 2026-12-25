@@ -38,7 +38,7 @@ Internet Fundamentals shows what happens between a tap and a page. It leaves out
 | Interview cases | `src/networking/cases.ts` |
 | Models of the simulators | `wire.ts`, `lan.ts`, `blocks.ts`, `paths.ts`, `queues.ts`, `reliable.ts`, `sockets.ts`, `cloud.ts` and `faults.ts` in `src/sims/` |
 | The simulators themselves | The files with the same names and `.tsx`, and `src/sims/networking.css` |
-| New pictures | `src/read/Wire.tsx`, `src/read/Topo.tsx`, `src/read/topo.css` |
+| New pictures | `src/read/Topo.tsx`, `src/read/topo.css` |
 | Course picture | `public/networking.webp` |
 
 The lessons have the numbers 1321–1392. No existing number, answer or storage key changed, so saved progress stays valid.
