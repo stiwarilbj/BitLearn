@@ -403,6 +403,14 @@ const views: { [K in SimName]: View<K> } = {
   uploads: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.UploadsSim }))),
   diary: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.DiarySim }))),
   portal: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.PortalSim }))),
+  penguin: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.PenguinSim }))),
+  sealed: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.SealedSim }))),
+  vault: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.VaultSim }))),
+  leaked: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.LeakedSim }))),
+  supply: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.SupplySim }))),
+  factory: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.FactorySim }))),
+  patchday: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.PatchdaySim }))),
+  leaknight: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.LeaknightSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

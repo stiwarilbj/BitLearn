@@ -8,9 +8,10 @@ import growth from './growth.ts'
 import threats from './threats.ts'
 import identity from './identity.ts'
 import rights from './rights.ts'
+import keys from './keys.ts'
 export { terms } from './terms.ts'
 
 export const taught = withHands(
-  { ...load, ...sharing, ...caching, ...stores, ...growth, ...threats, ...identity, ...rights },
+  { ...load, ...sharing, ...caching, ...stores, ...growth, ...threats, ...identity, ...rights, ...keys },
   tries,
 )

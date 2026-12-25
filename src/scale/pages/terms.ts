@@ -85,4 +85,10 @@ export const terms: Record<string, string> = {
   ssrf: 'Server-side request forgery: getting a server to fetch something that only the server can reach.',
   'audit log': 'A record of who did what and when, kept so that nobody can change it later.',
   'hash chain': 'A list in which each entry is sealed together with the seal of the one before.',
+  nonce:
+    'A number used once. It makes sure that the same text never turns into the same scramble twice.',
+  mac: 'Message authentication code: a seal made from a message and a shared key.',
+  'envelope encryption':
+    'Locking data with small keys, and the small keys with one big key that never leaves its vault.',
+  sbom: 'Software bill of materials: a complete list of all parts in a program.',
 }

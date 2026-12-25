@@ -891,6 +891,21 @@ export const moves = {
     'Seal each line together with the one before > Send the last seal to someone else, daily > Change line 3 > Seal everything again',
   '1455 Set up the portal':
     'Child: Whole class > Parent: Whole class > Teacher: Home address > Teacher: Child’s day > Office: Own grades > Office: Whole class > Office: Child’s day > Relative without contact: Whole class > Relative without contact: Home address > Relative without contact: Child’s day > Only for their own child or class > Write down who looked at what',
+  '1456 Hide the picture':
+    'With a counter > Send a second picture with the same key > The second one starts counting at=4',
+  '1457 Be Kim':
+    'Seal it > Put a number inside > Kim changes the first digit into=9 > Kim sends it a second time',
+  '1458 Find a place for the key':
+    'In a vault that never hands it out > A million small keys, one per customer',
+  '1459 Take it back': 'Public for=12 > Make the key worthless',
+  '1460 Thin out the strangers':
+    'Padding a number: Yourself > Colored text: Yourself > Date picker: Yourself > Charts: Yourself > New versions only when you say so',
+  '1461 Guard the factory':
+    'A second person reads each change > Seal the finished file, and check the seal > Build it twice, on different machines',
+  '1462 Choose ten out of 400':
+    'How bad does it sound? > Is anyone using it for attacks already? > Can it be reached from the internet?',
+  '1463 Put the evening in order':
+    'Earlier: Make a second key*4 > Earlier: Cancel the leaked key*3 > Earlier: Remove what the thief*2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -512,6 +512,14 @@ export type Sims = {
   uploads: {}
   diary: {}
   portal: {}
+  penguin: {}
+  sealed: {}
+  vault: {}
+  leaked: {}
+  supply: {}
+  factory: {}
+  patchday: {}
+  leaknight: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2914,6 +2922,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Decide who sees what about a child, and mind the one who mustn’t',
     course: 'Scalability, Security and Reliability',
     numbers: 'missing, leaks, danger, log',
+  },
+  penguin: {
+    name: 'Scramble it properly',
+    about: 'Scramble a picture block by block, and see if you can still recognize it',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'two, seen',
+  },
+  sealed: {
+    name: 'A seal, not a box',
+    about: 'Change a scrambled payment order without being able to read it',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'edited, twice, paid, boxed',
+  },
+  vault: {
+    name: 'Where do the keys live?',
+    about: 'Choose a place for a key, and see what each theft gives away',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'open, hours, tb',
+  },
+  leaked: {
+    name: 'A password in the code',
+    about: 'A key was saved with the program six versions ago. Find out what still helps',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'works, robot, minutes',
+  },
+  supply: {
+    name: 'Parts from strangers',
+    about: 'Decide which parts to take from others, and count the strangers',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'people, days, risky, pin',
+  },
+  factory: {
+    name: 'Who built this?',
+    about: 'Send four intruders through a software factory, and place the guards',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'caught, used',
+  },
+  patchday: {
+    name: 'Patch day',
+    about: 'Four hundred warnings, time for ten, and six that matter',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'missed, room',
+  },
+  leaknight: {
+    name: 'A key on the internet',
+    about: 'Put six tasks in order while the clock is running',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'bill, down, data',
   },
 }
 export type Sim<K extends SimName = SimName> = {
