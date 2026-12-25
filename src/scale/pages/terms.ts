@@ -122,4 +122,6 @@ export const terms: Record<string, string> = {
   'blue-green deployment':
     'Two sets of servers side by side, one old and one new. A switch in front decides which one people get.',
   'feature flag': 'A switch in the code. It decides who sees a new feature, without a new release.',
+  rpo: 'Recovery point objective: how much data may be missing after a disaster, measured in time.',
+  rto: 'Recovery time objective: how long it may take after a disaster until everything runs again.',
 }

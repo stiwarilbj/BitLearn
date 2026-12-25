@@ -13,6 +13,7 @@ import targets from './targets.ts'
 import watch from './watch.ts'
 import partners from './partners.ts'
 import rollout from './rollout.ts'
+import worst from './worst.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...load,
@@ -29,4 +30,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...watch,
   ...partners,
   ...rollout,
+  ...worst,
 }

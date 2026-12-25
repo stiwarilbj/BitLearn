@@ -450,6 +450,13 @@ const views: { [K in SimName]: View<K> } = {
   wayback: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.WaybackSim }))),
   settings: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.SettingsSim }))),
   friday: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.FridaySim }))),
+  zones: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.ZonesSim }))),
+  losing: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.LosingSim }))),
+  restoring: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.RestoringSim }))),
+  chaos: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.ChaosSim }))),
+  command: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.CommandSim }))),
+  nofault: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.NofaultSim }))),
+  finale: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.FinaleSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

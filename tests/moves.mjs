@@ -963,6 +963,16 @@ export const moves = {
     'A program checks the form > A program checks the sense > A second person > One server first',
   '1502 Your Friday, your buttons':
     'On Monday at 10 > A fix: some people > Now, to one percent > Remove an old column > On Monday at 10 > A fix: strangers > Now, to one percent > One click takes you back',
+  '1503 Any one of them may burn': 'Buildings=3 > Servers in each=6 > In three, and two > Building B',
+  '1504 Three kinds of data, three nets': 'Every change goes',
+  '1505 Rehearse it until it works':
+    'Try to bring > Ring if > Try to bring > Keep the key > Try to bring > Keep the latest > Note the version > Try to bring > Count the rows > Try to bring',
+  '1506 Pull five plugs':
+    '1 percent > At 2 in > Stop on its own > Pull it > Empty the cache > Pull it > Slow down > Pull it > Turn off the main > Pull it > Turn off sugg > Pull it',
+  '1507 Calm down the call': 'One leads > One talks > One writes',
+  '1508 A hundred tired evenings': 'Give Lou > Make the real > Have people type',
+  '1509 Keep the doors open':
+    'A waiting room > The start page > Four tickets > Three buildings > Practice > A number for',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

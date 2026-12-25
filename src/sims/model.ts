@@ -559,6 +559,13 @@ export type Sims = {
   wayback: {}
   settings: {}
   friday: {}
+  zones: {}
+  losing: {}
+  restoring: {}
+  chaos: {}
+  command: {}
+  nofault: {}
+  finale: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3243,6 +3250,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Four things are ready, and the weekend is close',
     course: 'Scalability, Security and Reliability',
     numbers: 'sum',
+  },
+  zones: {
+    name: 'One building burns',
+    about: 'Spread servers and the database so that any building may burn down',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'share, wait, servers',
+  },
+  losing: {
+    name: 'How much may you lose?',
+    about: 'Choose a safety net for three kinds of data, and let the fire break out at any time',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'gap, back, cost',
+  },
+  restoring: {
+    name: 'The backup nobody tried',
+    about: 'Rehearse until the backup really brings the shop back',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'works, hours',
+  },
+  chaos: {
+    name: 'Break it on purpose',
+    about: 'Pull five plugs without hurting many people',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'found, hurt, tried',
+  },
+  command: {
+    name: 'Who does what?',
+    about: 'Twelve people in one call. Give them roles and watch the lines',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'minutes, people',
+  },
+  nofault: {
+    name: 'Nobody’s fault',
+    about: 'A tired evening, repeated a hundred times. What really helps?',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'gone, told, days',
+  },
+  finale: {
+    name: 'The concert of the year',
+    about: 'A wave of fans, an army of robots and a fire, all within an hour',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'fans, down, twice, days',
   },
 }
 export type Sim<K extends SimName = SimName> = {
