@@ -467,12 +467,6 @@ export function CubicSim({ set }: { set: Sims['cubic'] }) {
         <path className="nw-grid" d="M36 24V184H392" />
         <path className="nw-rule" d={`M36 ${y(1)}H392`} />
         <path className="nw-rule bad" d={`M36 ${y(2)}H392`} />
-        <text className="nw-ink soft right" x="388" y={y(1) - 6}>
-          line full
-        </text>
-        <text className="nw-ink soft right" x="388" y={y(2) - 6}>
-          buffer full
-        </text>
         {all.map((m, i) => (
           <path
             key={i}
@@ -481,6 +475,12 @@ export function CubicSim({ set }: { set: Sims['cubic'] }) {
             d={poly(m.line.map((p) => [x(p.t), y(p.size)] as const))}
           />
         ))}
+        <text className="nw-ink soft back right" x="388" y={y(1) + 34}>
+          line full
+        </text>
+        <text className="nw-ink soft back right" x="388" y={y(2) - 6}>
+          buffer full
+        </text>
         <text className="nw-ink soft" x="212" y="204">
           one minute →
         </text>

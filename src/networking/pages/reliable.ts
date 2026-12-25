@@ -53,7 +53,7 @@ The receiver answers with one number, too: “I have everything up to 3,000.” 
         `Ten pieces are on their way, and the third one gets lost. Pieces four to ten arrive perfectly. What should happen to them? The simplest receivers throw them away, because they're out of order. Then the sender has to go back and send everything from the third one again.
 
 That sounds wasteful, and it is. But the receiver needs no memory for loose pieces, and in 1981, memory was expensive.`,
-        strip('1|2|3|4|5|6|7|8', [2], 'ok|ok|lost|again|again|again|again|again'),
+        strip('1|2|3|4|5|6|7|8|9|10', [2], 'ok|ok|lost|again|again|again|again|again|again|again'),
       ),
       page(
         'Say exactly what’s missing',
@@ -209,7 +209,7 @@ So it feels its way. If all goes well, it sends a little more. If something gets
       ),
       page(
         'Slowly up, quickly down',
-        `Why add a little, but cut in half? Couldn't it be the other way around? Try the four rules in your head, or let the table do it.`,
+        `Why add a little, but cut in half? Couldn't it be the other way around? It could, and people have tried. Here's what became of three such rules.`,
         choose('add a little, cut in half|add a little, take off a little|double, cut in half', [
           'Rule: {}. Two connections get closer to each other with every tooth. It’s fair, and it’s calm.',
           'Rule: {}. The one who was ahead stays ahead forever, since both always change by the same amount.',
@@ -223,9 +223,7 @@ So it feels its way. If all goes well, it sends a little more. If something gets
         `It's worth following this once with numbers. Ana sends 80, and Ben sends 20. The line is full, so both cut in half: 40 and 10. The gap has shrunk from 60 to 30. Now both add the same amount until it's full again: 65 and 35. Next loss: 32 and 18.
 
 Each cut halves the gap, and adding doesn't widen it. After a few teeth, both have about the same. No one is in charge, nobody knows about the other one, and still it's fair. That's one of the most beautiful ideas in this whole field.`,
-        table(
-          'Moment,Ana,Ben,Gap/Full,80,20,60/Cut in half,40,10,30/Full again,65,35,30/Cut in half,32,18,15',
-        ),
+        lines('Ana:80 40 65 32 57 28 54|Ben:20 10 35 18 43 21 46', 'Full, cut, full, cut …', 'Packets'),
       ),
       page(
         'The start is an exception',
