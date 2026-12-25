@@ -38,4 +38,11 @@ export const terms: Record<string, string> = {
     'Controlled Delay: a router watches how long packets wait and drops one if the wait doesn’t go away.',
   ecn: 'Explicit Congestion Notification: a router marks a packet to say that it’s getting full, instead of dropping it.',
   jitter: 'How much the delay changes from packet to packet.',
+  sack: 'Selective acknowledgment: the receiver lists which pieces have arrived beyond the first gap.',
+  'receive window':
+    'How much more the receiver has room for. It’s in every receipt, and the sender must not exceed it.',
+  'slow start':
+    'The first phase of a TCP connection: the sender doubles the amount each round until something gets lost.',
+  'bandwidth-delay product':
+    'Speed times the time there and back: how much has to be on its way to keep a line full.',
 }

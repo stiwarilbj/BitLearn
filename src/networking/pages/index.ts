@@ -5,6 +5,7 @@ import lan from './lan.ts'
 import blocks from './blocks.ts'
 import paths from './paths.ts'
 import queues from './queues.ts'
+import reliable from './reliable.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...wire, ...lan, ...blocks, ...paths, ...queues }, tries)
+export const taught = withHands({ ...wire, ...lan, ...blocks, ...paths, ...queues, ...reliable }, tries)

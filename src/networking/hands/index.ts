@@ -4,5 +4,13 @@ import lan from './lan.ts'
 import blocks from './blocks.ts'
 import paths from './paths.ts'
 import queues from './queues.ts'
+import reliable from './reliable.ts'
 
-export const tries: Record<number, [Page, Page]> = { ...wire, ...lan, ...blocks, ...paths, ...queues }
+export const tries: Record<number, [Page, Page]> = {
+  ...wire,
+  ...lan,
+  ...blocks,
+  ...paths,
+  ...queues,
+  ...reliable,
+}

@@ -764,6 +764,16 @@ export const moves = {
   '1358 Twelve senders, one line': 'Mark one early > Begin when it’s=5',
   '1359 Rescue a phone call': 'Hold everything back for=100',
   '1360 Plan the day': 'Backup starts at=19 > The backup lets everybody else',
+  '1361 Repair a transfer': 'Send only what’s missing > Pieces on their way at once=8',
+  '1362 Set the right limit': 'Average plus wobble',
+  '1363 Fill the desk':
+    'The sender listens > Pieces read per step=0 > Step*5 > Pieces read per step=4 > Step*14',
+  '1364 Make them share': 'Both give up the same share > After a loss, keep=70',
+  '1365 Change the driver': 'BBR',
+  '1366 Find the 40 milliseconds': 'The program writes head and body separately',
+  '1367 Begin and end a connection':
+    'Ana calls > Say something > Ana hangs up > The server hangs up > Time passes',
+  '1368 Free the ten gigabits': 'Window=6 > A driver that measures > Disks=1500',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

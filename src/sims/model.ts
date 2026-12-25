@@ -417,6 +417,14 @@ export type Sims = {
   early: object
   smooth: { shake?: number }
   rushhour: object
+  repeat: object
+  rto: object
+  brim: object
+  sawtooth: object
+  cubic: { trip?: number; bad?: number }
+  nagle: object
+  states: object
+  longfat: { trip?: number }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2248,6 +2256,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Two meetings, one big backup and a line that’s too small for both at once.',
     course: 'Networking',
     numbers: 'clear late start',
+  },
+  repeat: {
+    name: 'One missing piece',
+    about: 'Lose some of twelve pieces and compare three ways to repair it.',
+    course: 'Networking',
+    numbers: 'rounds extra lost',
+  },
+  rto: {
+    name: 'How long is too long?',
+    about: 'A sender has to decide when an answer counts as lost, while the road keeps changing.',
+    course: 'Networking',
+    numbers: 'early idle learned',
+  },
+  brim: {
+    name: 'The receiver says stop',
+    about: 'A slow reader, a small table and a sender that should notice when it’s full.',
+    course: 'Networking',
+    numbers: 'stops read lost',
+  },
+  sawtooth: {
+    name: 'A fair saw',
+    about: 'Two connections follow the same rule. See which rules make them share a line fairly.',
+    course: 'Networking',
+    numbers: 'use fair',
+  },
+  cubic: {
+    name: 'Loss or delay?',
+    about: 'Let three drivers send over a long line for a minute, with a few accidental losses.',
+    course: 'Networking',
+    numbers: 'use wait trip bad',
+  },
+  nagle: {
+    name: 'Tiny packets',
+    about: 'Find out why a small request sometimes takes 40 milliseconds too long.',
+    course: 'Networking',
+    numbers: 'time packets collect',
+  },
+  states: {
+    name: 'Hello, goodbye and silence',
+    about: 'Open a connection, end it, or cut the cable and see who still believes in it.',
+    course: 'Networking',
+    numbers: 'clean over ghost',
+  },
+  longfat: {
+    name: 'Long and fat',
+    about: 'Find out what holds back a transfer over a fast line around the world.',
+    course: 'Networking',
+    numbers: 'speed many trip',
   },
 }
 export type Sim<K extends SimName = SimName> = {

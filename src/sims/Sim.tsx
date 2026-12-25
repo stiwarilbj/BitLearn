@@ -308,6 +308,14 @@ const views: { [K in SimName]: View<K> } = {
   early: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.EarlySim }))),
   smooth: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.SmoothSim }))),
   rushhour: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.RushhourSim }))),
+  repeat: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.RepeatSim }))),
+  rto: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.RtoSim }))),
+  brim: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.BrimSim }))),
+  sawtooth: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.SawtoothSim }))),
+  cubic: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.CubicSim }))),
+  nagle: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.NagleSim }))),
+  states: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.StatesSim }))),
+  longfat: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.LongfatSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
