@@ -116,7 +116,7 @@ function Bars({ a }: { a: Of<'bars'> }) {
             <b>
               {(+value).toLocaleString('en-US')}
               {a.unit[0] === '%' ? '' : ' '}
-              {+value === 1 ? a.unit.replace(/s$/, '') : a.unit}
+              {+value === 1 ? a.unit.replace(/(\w{3})s$/, '$1') : a.unit}
               {times >= 1.5 && (
                 <small>
                   {(times < 10 ? times : Math.round(times)).toLocaleString('en-US')} times as {long}

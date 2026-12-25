@@ -46,4 +46,14 @@ export const terms: Record<string, string> = {
   'hot key': 'A single entry that’s asked for so often that the server it lives on can’t keep up.',
   'metastable failure':
     'A failure that keeps itself alive, even after its cause is gone. It ends when somebody takes off load.',
+  'n+1 problem':
+    'A page asks for a list, and then once more for each line in it. 50 lines mean 51 questions.',
+  'read replica':
+    'A copy of a database that only answers questions. All changes go to the main one first.',
+  'replication lag': 'The time by which a copy is behind the main database.',
+  shard: 'One of the pieces that a large set of data was cut into. Each piece lives on one machine.',
+  'connection pool': 'A few open lines to a database that are lent out again and again.',
+  'fan-out':
+    'One event is written to many places at once, such as a new post to the feed of every follower.',
+  partitions: 'Parts of one large table that are stored separately, for example one for each month.',
 }

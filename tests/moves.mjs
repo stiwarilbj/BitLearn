@@ -836,6 +836,16 @@ export const moves = {
   '1415 Send in the fans': 'Requests for the star=60 > More: Copies*4',
   '1416 Bring it back to life':
     'Load the 500 > Let in at first=24 > More every minute=8 > Restart the cache > wait 4300',
+  '1417 Count the trips': 'Everything in one > One trip takes=20',
+  '1418 Add a few copies': 'Reads per second=12000 > More: Copies*4 > Copies, but right',
+  '1419 Choose the cut': 'By customer > Write the machine',
+  '1420 You’re the mover':
+    'Write to both > Copy the old > Compare both > Read from the new > Stop writing > Delete the old',
+  '1421 Open or close the door': 'Open connections=16',
+  '1422 When do you do the math?':
+    'Looks per hour=20000 > Sales per hour=20000 > Every few minutes > Every=1',
+  '1423 What may go upstairs?': 'Keep on fast disks=10 > A drawer',
+  '1424 Build only what’s needed': 'A hundred million > An index > A cache > Read copies',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

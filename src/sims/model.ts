@@ -473,6 +473,14 @@ export type Sims = {
   onion: {}
   celebrity: {}
   coldcache: {}
+  trips: {}
+  replicas: {}
+  shards: {}
+  relocate: {}
+  counter: {}
+  feed: {}
+  attic: {}
+  reviews: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2641,6 +2649,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Restart a cache and let people back in without drowning the database',
     course: 'Scalability, Security and Reliability',
     numbers: 'full, peak, ran',
+  },
+  trips: {
+    name: 'Ask once, not a hundred times',
+    about: 'See how a page spends its time on the road to the database',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'rows, way, ms',
+  },
+  replicas: {
+    name: 'Copies for the readers',
+    about: 'Add copies of a database, and find out who misses their own comment',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'reads, top, missing, copies',
+  },
+  shards: {
+    name: 'Cut it into pieces',
+    about: 'Choose what to cut the orders by, and see who has to ask everybody',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'top, mean',
+  },
+  relocate: {
+    name: 'Moving with the lights on',
+    about: 'Move a table while people keep ordering, in an order of your choice',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'done, harm',
+  },
+  counter: {
+    name: 'A line at the counter',
+    about: 'Find the number of connections with which a database is fastest',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'total, n',
+  },
+  feed: {
+    name: 'Do the work before they ask',
+    about: 'Decide when to add up the sales: at each look, at each sale, or by the clock',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'cost, old, looks, changes',
+  },
+  attic: {
+    name: 'Off to the attic',
+    about: 'Move old months to cheap storage, and see who notices',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'cost, quick, search',
+  },
+  reviews: {
+    name: 'Reviews for the whole world',
+    about: 'Grow from a thousand to a billion reviews, and build only what’s needed',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'era, ok, extra, days',
   },
 }
 export type Sim<K extends SimName = SimName> = {

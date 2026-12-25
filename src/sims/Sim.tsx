@@ -364,6 +364,14 @@ const views: { [K in SimName]: View<K> } = {
   onion: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.OnionSim }))),
   celebrity: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.CelebritySim }))),
   coldcache: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.ColdcacheSim }))),
+  trips: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.TripsSim }))),
+  replicas: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.ReplicasSim }))),
+  shards: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.ShardsSim }))),
+  relocate: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.RelocateSim }))),
+  counter: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.CounterSim }))),
+  feed: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.FeedSim }))),
+  attic: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.AtticSim }))),
+  reviews: lazy(() => import('./Stores.tsx').then((m) => ({ default: m.ReviewsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
