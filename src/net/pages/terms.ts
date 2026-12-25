@@ -62,4 +62,22 @@ export const terms: Record<string, string> = {
   json: 'A simple way to write down data as names and values, in curly brackets. Nearly every language reads it.',
   'idempotency key':
     'A random number that stays the same for every try of one wish, so that it’s only carried out once.',
+  tls: 'The lock on a connection. It keeps others from reading or changing what passes, and it checks the name.',
+  vpn: 'A tunnel to another machine that sends your traffic on from there. The café sees nothing, and the owner of that machine sees more.',
+  'forward secrecy':
+    'Each connection gets a key of its own that’s thrown away. A key stolen later opens nothing that was recorded.',
+  certificate:
+    'A small file that ties a name to a key for a limited time, signed by an authority your computer trusts.',
+  passkey:
+    'A login with a pair of keys. The secret half stays on your device and only answers to the right site.',
+  cookie:
+    'A short note that a site gives your browser. The browser shows it with every later request to that site.',
+  csrf: 'A strange page makes your browser send a request to a site where you’re logged in.',
+  origin:
+    'Scheme, host and port of an address. Two pages belong together only if all three are the same.',
+  cors: 'Notes in an answer that say which other origins may read it. The browser enforces them.',
+  xss: 'A stranger’s text runs as a script in your page, because the page didn’t treat it as text.',
+  'content security policy':
+    'A header in which a page says which scripts may run. Everything else is ignored.',
+  'threat model': 'A list of what could go wrong, how likely it is and how bad it would be.',
 }

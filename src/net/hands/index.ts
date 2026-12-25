@@ -3,6 +3,7 @@ import routes from './routes.ts'
 import names from './names.ts'
 import delivery from './delivery.ts'
 import letters from './letters.ts'
+import trust from './trust.ts'
 import type { Page } from '../../read/model.ts'
 
 export const tries: Record<number, [Page, Page]> = {
@@ -11,4 +12,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...names,
   ...delivery,
   ...letters,
+  ...trust,
 }

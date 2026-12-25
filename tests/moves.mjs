@@ -685,6 +685,14 @@ export const moves = {
   '1303 Run a tea shop by letter':
     'Send > Method=PUT > Body={"price": 5} > Send > Show my key > Send > Start over > Method=PATCH > Body={"price": 5} > Show my key > Send',
   '1304 Order a lamp in a tunnel': 'More: The phone tries at most > one key for the order',
+  '1305 Sit at the next table': 'the site itself > Lock the page > Go through a VPN > the VPN > Go through a VPN > the next table > Lock the questions > Lock the first hello',
+  '1306 Stir a secret in public': 'Ana’s secret=9 > Length of the numbers=4 > Length of the numbers=3',
+  '1307 Make out a certificate': 'a known authority > Good for=90 > www.shop.example > shop.example > *.shop.example > eu.pay.shop.example',
+  '1308 Walk into the trap': 'password and code > a password manager > You’re in a hurry > a passkey',
+  '1309 Write the rules on a slip': 'for 30 days > only with a click > Only through a lock > Hidden from scripts > For all machines',
+  '1310 Open the fence a little': 'everybody > whoever asks > show a picture > send a form > read with a script > only the shop',
+  '1311 Post something nasty': 'A script > Bold letters > A heart > delete the word script > A split script > A broken picture > The page forbids > disguise the signs',
+  '1312 Protect computer 4': 'Ask for a new password > Ask for a new password > Log out after 5 minutes > Log in with a passkey > Hide the cookie',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

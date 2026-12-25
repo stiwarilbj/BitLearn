@@ -5,6 +5,10 @@ import routes from './routes.ts'
 import names from './names.ts'
 import delivery from './delivery.ts'
 import letters from './letters.ts'
+import trust from './trust.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...click, ...routes, ...names, ...delivery, ...letters }, tries)
+export const taught = withHands(
+  { ...click, ...routes, ...names, ...delivery, ...letters, ...trust },
+  tries,
+)

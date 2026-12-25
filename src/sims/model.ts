@@ -1,3 +1,4 @@
+import type { Asker, Care, Cookie, Cover, Gate, Paper, Shield, Trap } from './trust.ts'
 import type { Ask, Form, Key, Scene, Signs, Snag, Verb, Wish, Wrap } from './letters.ts'
 import type { Doors, Greeting, Habit, Mend } from './delivery.ts'
 import type { Fault, Guide, Zone } from './names.ts'
@@ -359,6 +360,14 @@ export type Sims = {
   parcel: { form?: Partial<Form>; how?: Wrap }
   api: { ask?: Partial<Ask> }
   twice: { fault?: Snag; tries?: number; key?: Key }
+  cafe: { cover?: Partial<Cover> }
+  mixing: { size?: number }
+  cert: { paper?: Partial<Paper> }
+  passkey: { trap?: Partial<Trap> }
+  cookies: { cookie?: Partial<Cookie> }
+  origin: { from?: Asker; gate?: Gate; login?: boolean }
+  guestbook: { care?: Care; list?: string[] }
+  fort: { on?: Shield[] }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1849,6 +1858,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Break an order in four ways and see how often the card is charged.',
     course: 'Internet Fundamentals',
     numbers: 'charged knows answer slow',
+  },
+  cafe: {
+    name: 'Eyes on the line',
+    about: 'Look at your own traffic as the café, the provider and the site see it.',
+    course: 'Internet Fundamentals',
+    numbers: 'name vpn words lock',
+  },
+  mixing: {
+    name: 'A secret made in public',
+    about: 'Mix two secrets in front of everybody and see who can follow.',
+    course: 'Internet Fundamentals',
+    numbers: 'years same size',
+  },
+  cert: {
+    name: 'Papers, please',
+    about: 'Make out a certificate that four addresses accept.',
+    course: 'Internet Fundamentals',
+    numbers: 'good names known life',
+  },
+  passkey: {
+    name: 'At the thief’s door',
+    about: 'Try to log in on a copy of your bank, with four kinds of keys.',
+    course: 'Internet Fundamentals',
+    numbers: 'fake hurry thief inside',
+  },
+  cookies: {
+    name: 'Who gets the cookie?',
+    about: 'Set five rules for a cookie and see on which trips it goes along.',
+    course: 'Internet Fundamentals',
+    numbers: 'next restart link embed open pay script',
+  },
+  origin: {
+    name: 'Fences between tabs',
+    about: 'Let one site read another, and keep the rest outside.',
+    course: 'Internet Fundamentals',
+    numbers: 'shop game login',
+  },
+  guestbook: {
+    name: 'A guestbook that runs code',
+    about: 'Post comments, some of them nasty, and choose how the page treats them.',
+    course: 'Internet Fundamentals',
+    numbers: 'stolen code exact runs posts',
+  },
+  fort: {
+    name: 'Six attacks on one login',
+    about: 'Pick protections that stop everything and still don’t annoy anybody.',
+    course: 'Internet Fundamentals',
+    numbers: 'stopped bother',
   },
 }
 export type Sim<K extends SimName = SimName> = {

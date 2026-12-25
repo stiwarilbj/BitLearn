@@ -252,6 +252,14 @@ const views: { [K in SimName]: View<K> } = {
   parcel: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.ParcelSim }))),
   api: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.ApiSim }))),
   twice: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.TwiceSim }))),
+  cafe: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.CafeSim }))),
+  mixing: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.MixingSim }))),
+  cert: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.CertSim }))),
+  passkey: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.PasskeySim }))),
+  cookies: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.CookiesSim }))),
+  origin: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.OriginSim }))),
+  guestbook: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.GuestbookSim }))),
+  fort: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.FortSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
