@@ -21,6 +21,8 @@ export function Plot(p: {
   to?: string
   unit?: string
   h?: number
+  // Without numbers at the side
+  bare?: boolean
 }) {
   const h = p.h ?? 176,
     [l, r, t, b] = [40, 392, 22, h - 22],
@@ -35,7 +37,7 @@ export function Plot(p: {
             `${i ? 'L' : 'M'}${x(at.length > 1 ? i / (at.length - 1) : 0).toFixed(1)} ${y(n).toFixed(1)}`,
         )
         .join('')
-  const ticks = [nice(top), nice(top) / 2]
+  const ticks = p.bare ? [] : [nice(top), nice(top) / 2]
   return (
     <figure className="rg-plot">
       <Stage h={h} label={p.label}>

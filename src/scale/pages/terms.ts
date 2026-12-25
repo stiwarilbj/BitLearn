@@ -70,4 +70,13 @@ export const terms: Record<string, string> = {
   'defense in depth': 'Several different protections behind each other, so that one hole isn’t enough.',
   stride:
     'Six questions for finding gaps: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.',
+  hash: 'A fingerprint of some data: easy to calculate, and impossible to turn back.',
+  salt: 'A few random characters, different for everyone, mixed in before the fingerprint is taken.',
+  'credential stuffing': 'Trying names and passwords stolen from one site on many others.',
+  totp: 'Time-based one-time password: six digits that two devices calculate from a shared secret and the time.',
+  passkey:
+    'A key pair for signing in. The secret half stays on your device, and only answers to the right address.',
+  session:
+    'What a site remembers about you after you’ve signed in, so that it doesn’t have to ask with each click.',
+  scope: 'What an app may do with the access it has been given, such as reading your name.',
 }

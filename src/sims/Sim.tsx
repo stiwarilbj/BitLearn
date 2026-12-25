@@ -387,6 +387,14 @@ const views: { [K in SimName]: View<K> } = {
   failsafe: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.FailsafeSim }))),
   stride: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.StrideSim }))),
   dentist: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.DentistSim }))),
+  cracking: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.CrackingSim }))),
+  salted: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.SaltedSim }))),
+  stuffing: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.StuffingSim }))),
+  onetime: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.OnetimeSim }))),
+  bound: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.BoundSim }))),
+  signedin: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.SignedinSim }))),
+  consent: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.ConsentSim }))),
+  recovery: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.RecoverySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

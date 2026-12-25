@@ -6,9 +6,10 @@ import caching from './caching.ts'
 import stores from './stores.ts'
 import growth from './growth.ts'
 import threats from './threats.ts'
+import identity from './identity.ts'
 export { terms } from './terms.ts'
 
 export const taught = withHands(
-  { ...load, ...sharing, ...caching, ...stores, ...growth, ...threats },
+  { ...load, ...sharing, ...caching, ...stores, ...growth, ...threats, ...identity },
   tries,
 )

@@ -866,6 +866,18 @@ export const moves = {
     'Pretend > Block > Program > Change > Database > Read along > Admin page > Deny',
   '1439 Protect the practice':
     'Encrypt the > Second factor > Backup that > Automatic > Rent finished > Reception',
+  '1440 Race three thieves': 'a–z > Length=16',
+  '1441 Look at the stolen list': 'With salt, and slowly > Work per password=12',
+  '1442 Defend the sign-in page':
+    'The thief’s computers=4 > Refuse passwords that have leaked > A second factor on new devices',
+  '1443 Set the clock wrong': 'Your phone’s clock is off by=42 > Codes before and after also count=1',
+  '1444 Fall for it, three times': 'Passkey > You followed a link in a mail > Go on*3',
+  '1445 Lose your phone':
+    'A ticket for 15 minutes, and a number > Ask again before anything costs money',
+  '1446 Walk the seven steps':
+    'All your contacts > Send mail for you > Somebody reads the code on its way > The code only works with Curtain’s own secret > Next step*7',
+  '1447 Write the rules for the help desk':
+    'Ask for the birthday > Call back on the known number > A second employee decides > Spare codes on paper',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

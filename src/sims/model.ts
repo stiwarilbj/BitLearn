@@ -496,6 +496,14 @@ export type Sims = {
   failsafe: {}
   stride: {}
   dentist: {}
+  cracking: {}
+  salted: {}
+  stuffing: {}
+  onetime: {}
+  bound: {}
+  signedin: {}
+  consent: {}
+  recovery: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2802,6 +2810,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Protect a small practice with a small budget',
     course: 'Scalability, Security and Reliability',
     numbers: 'left, price',
+  },
+  cracking: {
+    name: 'How long does guessing take?',
+    about: 'Change the length and the characters of a password, and race three thieves',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'years, symbols, length',
+  },
+  salted: {
+    name: 'Never write it down',
+    about: 'Choose how a shop stores passwords, and look at the stolen list',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'years, signIn, twins',
+  },
+  stuffing: {
+    name: 'The same key everywhere',
+    about: 'Defend a shop against a million passwords that leaked somewhere else',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'robots, opened, annoyed, reuse',
+  },
+  onetime: {
+    name: 'Six digits that expire',
+    about: 'Let a phone and a server calculate the same code, and set the clock wrong',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'off, wide, ok, steps',
+  },
+  bound: {
+    name: 'A key nobody can phish',
+    about: 'Follow a link to a fake sign-in page with a password, with a code and with a key',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'fake, done, stolen, into',
+  },
+  signedin: {
+    name: 'Still you?',
+    about: 'Decide how long a sign-in is good for, and then lose the phone',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'signIns, thief, money, lookups',
+  },
+  consent: {
+    name: 'Sign in with somebody else',
+    about: 'Walk through the seven steps, and let somebody read along',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'done, spy, stolen, extra',
+  },
+  recovery: {
+    name: 'I lost my phone',
+    about: 'Make rules for a help desk that let people in, but not thieves',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'fakes, mean',
   },
 }
 export type Sim<K extends SimName = SimName> = {
