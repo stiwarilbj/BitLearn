@@ -80,4 +80,14 @@ export const terms: Record<string, string> = {
   'content security policy':
     'A header in which a page says which scripts may run. Everything else is ignored.',
   'threat model': 'A list of what could go wrong, how likely it is and how bad it would be.',
+  'largest contentful paint':
+    'The moment when the largest picture or block of text on the first screen is there. LCP for short.',
+  cache: 'A store of copies close to where they’re needed, so that nobody has to fetch them again.',
+  etag: 'A short mark for one version of a file. With it, a browser can ask whether its copy is still right.',
+  cdn: 'A network of machines around the world that keep copies of a site and answer people nearby.',
+  'hit ratio': 'Out of all requests, the part that a cache can answer by itself.',
+  polling:
+    'Asking again and again whether there’s something new, because the server can’t start talking.',
+  'service worker':
+    'A small program that a site leaves in your browser. It answers requests from its own store, even without a line.',
 }

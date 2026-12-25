@@ -2157,3 +2157,278 @@
   gap: 6px;
   width: 100%;
 }
+
+.nt-film {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.nt-film figure {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+}
+.nt-film figure > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  height: 92px;
+  padding: 7px;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  background: #fff;
+}
+.nt-film b,
+.nt-film i,
+.nt-film span {
+  display: block;
+  border-radius: 3px;
+  visibility: hidden;
+}
+.nt-film b {
+  height: 8px;
+  background: #15171b;
+}
+.nt-film i {
+  height: 38px;
+  border: 1.5px dashed #aab2c5;
+}
+.nt-film span {
+  height: 5px;
+  background: #8a92a3;
+}
+.nt-film span:last-child {
+  width: 70%;
+}
+.nt-film .s1 :is(b, i, span),
+.nt-film .s2 :is(b, i, span) {
+  visibility: visible;
+}
+.nt-film .s2 i {
+  border: 0;
+  background: linear-gradient(160deg, #9fc3ff 55%, #7fe5b4 56%);
+}
+.nt-wait {
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+.nt-load {
+  stroke: #15171b;
+  stroke-width: 1.4;
+}
+.nt-load.of-page {
+  fill: #ffcf4a;
+}
+.nt-load.of-style {
+  fill: #cbb5ff;
+}
+.nt-load.of-script {
+  fill: #ffa593;
+}
+.nt-load.of-photo {
+  fill: #7fe5b4;
+}
+.nt-load.of-late {
+  fill: #d5dae4;
+}
+.nt-mark {
+  stroke: #2457d6;
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
+}
+.nt-mark.big {
+  stroke: #1c8a5b;
+}
+.nt-mark.now {
+  stroke: var(--ink);
+  stroke-dasharray: none;
+  stroke-width: 1.6;
+}
+.nt-tile {
+  stroke: #15171b;
+  stroke-width: 1.8;
+}
+.nt-tile.blank {
+  fill: #e6e9f0;
+  stroke: #aab2c5;
+  stroke-width: 1.2;
+}
+.nt-plus {
+  stroke: #15171b;
+  stroke-width: 2.4;
+}
+.nt-city.empty {
+  stroke-dasharray: 3 2;
+}
+.nt-sea.thin {
+  stroke: #8a92a3;
+  stroke-dasharray: 5 5;
+}
+.nt-text {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  resize: vertical;
+}
+.nt-packed {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  font:
+    16px/2 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.nt-packed .in {
+  padding: 3px 0;
+  color: #15171b;
+}
+.nt-packed .go {
+  border-left: 2px solid #15171b;
+}
+.nt-packed .from {
+  text-decoration: underline 3px #e4572e;
+  text-underline-offset: 4px;
+}
+.nt-packed .now {
+  font-weight: 700;
+}
+.nt-hole {
+  fill: color-mix(in srgb, #e4572e 20%, transparent);
+}
+.nt-lane {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.nt-face {
+  color: var(--ink);
+}
+.nt-held {
+  fill: #cfe0ff;
+}
+.nt-held.socket {
+  fill: #c9f4de;
+}
+.nt-shot {
+  stroke: var(--soft);
+  stroke-width: 2.4;
+}
+.nt-shot.ask {
+  stroke: #2457d6;
+}
+.nt-shot.data {
+  stroke: #1c8a5b;
+  stroke-width: 3.4;
+}
+.nt-shot.lost {
+  stroke: #e4572e;
+}
+.nt-dead {
+  color: #e4572e;
+  stroke-width: 4;
+}
+.nt-news {
+  stroke: #15171b;
+  stroke-width: 1.6;
+}
+.nt-hill {
+  fill: #b9d9a5;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.nt-rail {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.nt-hollow {
+  fill: #3a4152;
+}
+.nt-train {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.nt-bar {
+  fill: #1c8a5b;
+}
+.nt-bar.off {
+  fill: var(--line);
+}
+.nt-phone {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  max-width: 330px;
+  min-height: 74px;
+  margin: 0 auto;
+  padding: 11px 14px;
+  align-content: start;
+  border: 2.5px solid #15171b;
+  border-radius: 14px;
+  background: #fff;
+  color: #15171b;
+}
+.nt-phone p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  text-align: left;
+}
+.nt-phone svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.nt-phone .dead {
+  color: #a5310d;
+}
+.nt-legs {
+  display: grid;
+  gap: 11px;
+  width: 100%;
+}
+.nt-legs p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+.nt-legs p b {
+  margin-left: auto;
+}
+.nt-legs svg {
+  width: 19px;
+  height: 19px;
+}
+.nt-legs div > div {
+  display: flex;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--shade);
+  overflow: hidden;
+}
+.nt-legs i {
+  border-right: 1.5px solid #15171b;
+  transition: width 0.3s;
+}
+
+.nt-both .calm {
+  background: #e6e9f0;
+}

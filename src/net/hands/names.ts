@@ -156,10 +156,10 @@ asked = [random.uniform(0, ttl_hours) for r in range(resolvers)]
 for hours_later in [0, 1, 6, 12, 24]:
     # An answer is good for ttl_hours after it was given.
     still_old = sum(a + hours_later < ttl_hours for a in asked)
-    print(f"{hours_later:2} hours later: {still_old} go to the old server")`,
+    print(f"{hours_later:2} hours later: {still_old} go to the old one")`,
         'See what a keeping time of a single hour does.',
         'ttl_hours = 24 ~> ttl_hours = 1',
-        ' 1 hours later: 0 go to the old server',
+        ' 1 hours later: 0 go to the old one',
       ),
     ),
   ],
@@ -248,20 +248,24 @@ for name in visits:
         `server('tea.example', 40, () => 'Tea from nine countries')
 server('book.example', 40, () => ({ status: 500, body: 'Oops' }))`,
         `const shops = ["tea.example", "book.example", "lamp.example"]
+let trouble = 0
 
 for (const shop of shops) {
   try {
     const answer = await fetch("https://" + shop)
     // ok is only true for codes from 200 to 299.
     console.log(shop, answer.ok ? "fine" : "says " + answer.status)
+    if (!answer.ok) trouble++
   } catch (error) {
     // No answer at all: look at the name first.
     console.log(shop, "is silent:", error.message)
+    trouble++
   }
-}`,
+}
+console.log(trouble, "need a look")`,
         'Let it watch only `tea.example` and see what a quiet morning looks like.',
         '["tea.example", "book.example", "lamp.example"] ~> ["tea.example"]',
-        '/^tea\\.example fine\\n?$/',
+        '0 need a look',
       ),
     ),
   ],

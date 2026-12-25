@@ -693,6 +693,14 @@ export const moves = {
   '1310 Open the fence a little': 'everybody > whoever asks > show a picture > send a form > read with a script > only the shop',
   '1311 Post something nasty': 'A script > Bold letters > A heart > delete the word script > A split script > A broken picture > The page forbids > disguise the signs',
   '1312 Protect computer 4': 'Ask for a new password > Ask for a new password > Log out after 5 minutes > Log in with a passkey > Hide the cookie',
+  '1313 Rearrange the waiting': 'runs when the page > stands in the page > as large as the screen > is marked as important > Lower pictures wait > The chat window > Look at=70',
+  '1314 Keep the right things': 'The page, 30 KB/good for a day > The style file, 400 KB/good for a year > The page, 30 KB/keep it, but ask > Each version',
+  '1315 Open branches around the world': 'Put a copy in Tokyo > Everybody gets > Everybody gets > Take away the copy in Tokyo > Put a copy in New York > Put a copy in São Paulo > Put a copy in Singapore',
+  '1316 Find the repeats': 'A finished photo > Prices > It may look back=10 > It may look back=200 > Look at note=2 > Your text=tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea tea',
+  '1317 Fill two walls': 'Load both > wait 900 > Pause > Pictures=60 > Round trip=300 > Pictures=1 > Size of each=200 > Step > Step',
+  '1318 Hear the news': 'Ask every=2 > ask and wait > a line for both > The line breaks > Say what > leave the answer open',
+  '1319 Order in the dark': 'Order a book > Drive > wait 5200 > Pause > Start over > The app keeps itself > Orders wait in a tray > Every order has a number > Step*11 > Order a book > Step*6 > Order a book > Close and reopen > Step*30',
+  '1320 From Sydney to Frankfurt': 'London > HTTP > Sydney > HTTP > A copy nearby > Keep files > Pictures that fit',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

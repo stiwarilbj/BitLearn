@@ -260,6 +260,14 @@ const views: { [K in SimName]: View<K> } = {
   origin: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.OriginSim }))),
   guestbook: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.GuestbookSim }))),
   fort: lazy(() => import('./Trust.tsx').then((m) => ({ default: m.FortSim }))),
+  waterfall: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.WaterfallSim }))),
+  cached: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.CachedSim }))),
+  edges: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.EdgesSim }))),
+  squeeze: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.SqueezeSim }))),
+  multiplex: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.MultiplexSim }))),
+  doorbell: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.DoorbellSim }))),
+  offline: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.OfflineSim }))),
+  journey: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.JourneySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

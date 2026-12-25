@@ -1,3 +1,4 @@
+import type { Bell, Keep, Kit, Pack, Page } from './quick.ts'
 import type { Asker, Care, Cookie, Cover, Gate, Paper, Shield, Trap } from './trust.ts'
 import type { Ask, Form, Key, Scene, Signs, Snag, Verb, Wish, Wrap } from './letters.ts'
 import type { Doors, Greeting, Habit, Mend } from './delivery.ts'
@@ -368,6 +369,14 @@ export type Sims = {
   origin: { from?: Asker; gate?: Gate; login?: boolean }
   guestbook: { care?: Care; list?: string[] }
   fort: { on?: Shield[] }
+  waterfall: { page?: Partial<Page>; line?: number }
+  cached: { page?: Keep; style?: Keep }
+  edges: { copies?: string[] }
+  squeeze: { text?: string }
+  multiplex: { pack?: Partial<Pack> }
+  doorbell: { bell?: Bell; drop?: boolean }
+  offline: { kit?: Partial<Kit> }
+  journey: { city?: string }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1906,6 +1915,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Pick protections that stop everything and still don’t annoy anybody.',
     course: 'Internet Fundamentals',
     numbers: 'stopped bother',
+  },
+  waterfall: {
+    name: 'What the page waits for',
+    about: 'Rearrange how a page loads and see when its words and its picture appear.',
+    course: 'Internet Fundamentals',
+    numbers: 'picture words line kb',
+  },
+  cached: {
+    name: 'A week of visits',
+    about: 'Choose how long a browser may keep each file, and watch out for old ones.',
+    course: 'Internet Fundamentals',
+    numbers: 'old big asks kb',
+  },
+  edges: {
+    name: 'A copy around the corner',
+    about: 'Put copies of a shop around the world and see who waits less.',
+    course: 'Internet Fundamentals',
+    numbers: 'slowest copies mean mine',
+  },
+  squeeze: {
+    name: 'Squeeze a text',
+    about: 'Type anything and see which parts become a short note.',
+    course: 'Internet Fundamentals',
+    numbers: 'before left notes',
+  },
+  multiplex: {
+    name: 'One by one, or all at once',
+    about: 'Load a wall of pictures in the old and in the new way, side by side.',
+    course: 'Internet Fundamentals',
+    numbers: 'gain files slow fast',
+  },
+  doorbell: {
+    name: 'Hear the news',
+    about: 'Compare four ways to learn of news, and break the line in the middle.',
+    course: 'Internet Fundamentals',
+    numbers: 'missed asks wait drop talks',
+  },
+  offline: {
+    name: 'An app in a tunnel',
+    about: 'Order books on a train and see what a tunnel does to them.',
+    course: 'Internet Fundamentals',
+    numbers: 'x inside mouth lost twice woke',
+  },
+  journey: {
+    name: 'From click to thank you',
+    about: 'Speed up a first visit, an order and a second visit from far away.',
+    course: 'Internet Fundamentals',
+    numbers: 'first form again count far',
   },
 }
 export type Sim<K extends SimName = SimName> = {
