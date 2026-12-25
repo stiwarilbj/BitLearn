@@ -52,6 +52,12 @@ export type Art =
       marks: string[][]
     }
   | { art: 'bits'; address: number[]; front: number; names: string[] }
+  | { art: 'pulse'; levels: number[]; top: number; noise: number; soft: number; cut: boolean }
+  | { art: 'header'; fields: { name: string; size: number; hot: boolean }[]; per: number }
+  | { art: 'topo'; spots: Spot[]; ways: Way[]; wide: number; high: number }
+  | { art: 'ladder'; names: string[]; mails: Slant[]; marks: string[][]; end: number }
+  | { art: 'buffer'; rows: { name: string; cells: string; say: string }[]; key: string[][] }
+  | { art: 'panel'; name: string; ports: string[][]; key: string[] }
   | { art: 'glimpse'; letters: string }
   | { art: 'react'; parts: string[][] }
   | { art: 'slices'; names: string[]; stop: number }
@@ -85,6 +91,24 @@ export type Leaf = {
 // A message between two lanes. Without a destination it is work done in place.
 export type Send = { from: number; to?: number; lost: boolean; text: string }
 // Parts of a system on a grid. Arrows are numbered, and the list below says what each one carries.
+// A device on a plan, a line between two of them, and a message that takes its time
+export type Spot = { kind: string; name: string; under: string; x: number; y: number; lit: boolean }
+export type Way = {
+  from: number
+  to: number
+  say: string
+  how: '' | 'hot' | 'cut' | 'idle'
+  arrow: boolean
+}
+export type Slant = {
+  from: number
+  to: number
+  at: number
+  till: number
+  text: string
+  lost: boolean
+  hot: boolean
+}
 export type Node = { name: string; x: number; y: number }
 export type Arrow = { from: number; to: number; both: boolean; shut: boolean; text: string }
 export type Zone = { x: number; y: number; x2: number; y2: number; name: string }
@@ -523,6 +547,98 @@ export const bits = (address: string, front: number, names = 'the network|the ma
   front,
   names: list(names),
 })
+// A signal on a wire: pulse('0 1 1 0', 0.2). Higher numbers use more levels, `noise` shakes the line,
+// `soft` rounds its corners, and `cut` draws the line between high and low.
+export const pulse = (s: string, noise = 0, soft = 0.2, cut = true): Art => {
+  const levels = s.split(' ').map(Number)
+  return { art: 'pulse', levels, top: Math.max(1, ...levels), noise, soft, cut }
+}
+// The fields of a packet: header('To:6|From:6|Type:2|Data:46!'). With `per`, the fields fill rows of
+// that size, as in the drawings of the standards.
+export const header = (s: string, per = 0): Art => ({
+  art: 'header',
+  fields: list(curly(s)).map((f) => {
+    const [name, size] = f.split(':')
+    return { name, size: parseFloat(size), hot: size.endsWith('!') }
+  }),
+  per,
+})
+// A plan of a network: topo('laptop Ana:0:0|router R1/10.0.0.1:1:0*', 'Ana-R1:5 ms|R1>R2*|R2-R3x').
+// Lines are hot with *, broken with x, and unused with ~. An arrow instead of a dash has a direction.
+export function topo(s: string, ways = ''): Art {
+  const spots = list(curly(s)).map((d) => {
+    const [who, x, y] = d.split(':'),
+      cut = who.indexOf(' '),
+      kind = cut < 0 ? who : who.slice(0, cut),
+      [name, under = ''] = (cut < 0 ? '' : who.slice(cut + 1)).split('/')
+    return { kind, name, under, x: +x, y: parseFloat(y), lit: y.endsWith('*') }
+  })
+  const find = (n: string) => {
+    const i = spots.findIndex((p) => p.name === n || (!p.name && p.kind === n))
+    if (i < 0) throw Error('No device called ' + n)
+    return i
+  }
+  return {
+    art: 'topo',
+    spots,
+    ways: list(curly(ways)).map((w) => {
+      const [, from, sign, to, say = '', mark = ''] = w.match(
+        /^([^->]+)([->])([^:]+?)(?::(.*?))?([*x~]?)$/,
+      )!
+      return {
+        from: find(from),
+        to: find(to),
+        say,
+        how: mark === '*' ? 'hot' : mark === 'x' ? 'cut' : mark === '~' ? 'idle' : '',
+        arrow: sign === '>',
+      }
+    }),
+    wide: Math.max(...spots.map((p) => p.x)),
+    high: Math.max(...spots.map((p) => p.y)),
+  }
+}
+// Messages that take time, so they lean: ladder('Sender|Receiver', '0>1:0:40:Packet 1|1>0x:40:80:Receipt').
+// The last part marks moments: '0:120:the alarm rings'.
+export function ladder(names: string, s: string, marks = ''): Art {
+  const mails = list(curly(s)).map((m) => {
+    const [way, at, till, text = ''] = m.split(':'),
+      [from, to] = way.split('>')
+    return {
+      from: +from,
+      to: parseInt(to),
+      at: +at,
+      till: +till,
+      text: text.replace(/!$/, ''),
+      lost: to.endsWith('x'),
+      hot: text.endsWith('!'),
+    }
+  })
+  const notes = list(curly(marks)).map((m) => m.split(':'))
+  return {
+    art: 'ladder',
+    names: list(curly(names)),
+    mails,
+    marks: notes,
+    end: Math.max(...mails.map((m) => m.till), ...notes.map((n) => +n[1])),
+  }
+}
+// Packets that wait: buffer('Router:AABA--:full in 2 s', 'A:Backup|B:Voice'). A dash is an empty place.
+export const buffer = (s: string, key = ''): Art => ({
+  art: 'buffer',
+  rows: list(curly(s)).map((r) => {
+    const [name, cells, say = ''] = r.split(':')
+    return { name, cells, say }
+  }),
+  key: list(curly(key)).map((k) => k.split(':')),
+})
+// The front of a switch: panel('Floor 2', 'Ana:0|Ben:0|Till:1|-|Uplink:*', 'Office|Shop'). Numbers name
+// the group of a port, a star stands for all of them, and a dash is a free port.
+export const panel = (name: string, ports: string, key = ''): Art => ({
+  art: 'panel',
+  name: curly(name),
+  ports: list(curly(ports)).map((p) => p.split(':')),
+  key: list(curly(key)),
+})
 // Letters that grow with their distance from the center, so that all of them can be read at once
 export const glimpse = (letters: string): Art => ({ art: 'glimpse', letters })
 // The parts of a reaction: react('See:100:the eye|Decide:70:the mind'). Times are in milliseconds.
@@ -567,7 +683,11 @@ export const table = (s: string): Show => ({ table: s })
 export const fit = (s: string): Show => ({ fit: s })
 
 // A page where the reader does the work: a sentence or two, and then something to run or operate.
-export const hands = (...args: Parameters<typeof page>): Page => ({ ...page(...args), hands: true })
+// A sentence behind the program or simulator stands below it and says what it means.
+export const hands = (title: string, text: string, act?: Show | Touch | Still, after = ''): Page => ({
+  ...page(title, after ? text + '\n\n' + after : text, act),
+  hands: true,
+})
 // The lesson's own model with something to aim for. `done` says what the reader sees at that point.
 export const lab = (goal: string, done = ''): Touch => ({
   touch: 'lab',

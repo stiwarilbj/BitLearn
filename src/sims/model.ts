@@ -377,6 +377,14 @@ export type Sims = {
   doorbell: { bell?: Bell; drop?: boolean }
   offline: { kit?: Partial<Kit> }
   journey: { city?: string }
+  noise: { swing?: number; line?: number }
+  drift: { off?: number }
+  stars: { far?: number }
+  framing: { bits?: string }
+  crc: object
+  hamming: object
+  budget: { kind?: 'copper' | 'near' | 'far' | 'air' }
+  valley: object
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1963,6 +1971,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Speed up a first visit, an order and a second visit from far away.',
     course: 'Internet Fundamentals',
     numbers: 'first form again count far',
+  },
+  noise: {
+    name: 'A voltage and a line',
+    about: 'Shake a signal and see how far apart high and low have to be.',
+    course: 'Networking',
+    numbers: 'safe swing noise',
+  },
+  drift: {
+    name: 'Two clocks',
+    about: 'Let the receiver’s clock run slow, and give it something to hold on to.',
+    course: 'Networking',
+    numbers: 'wrong off extra quiet',
+  },
+  stars: {
+    name: 'Dots on a map',
+    about: 'Pack more bits into each signal until the dots run into each other.',
+    course: 'Networking',
+    numbers: 'rate far best',
+  },
+  framing: {
+    name: 'A mark in the stream',
+    about: 'Hide the start mark inside a message, and keep it in one piece.',
+    course: 'Networking',
+    numbers: 'inside pieces same',
+  },
+  crc: {
+    name: 'Three watchmen',
+    about: 'Damage a message and see which check notices.',
+    course: 'Networking',
+    numbers: 'flips parity sum crc',
+  },
+  hamming: {
+    name: 'Three circles',
+    about: 'Break a bit, and three circles find out which one it was.',
+    course: 'Networking',
+    numbers: 'broken right',
+  },
+  budget: {
+    name: 'A budget of decibels',
+    about: 'Send a signal through copper, glass or air and see what’s left.',
+    course: 'Networking',
+    numbers: 'margin km amps fiber',
+  },
+  valley: {
+    name: 'A link across the valley',
+    about: 'Choose a radio, a dish and a mast, and then let it rain.',
+    course: 'Networking',
+    numbers: 'rate cost rain',
   },
 }
 export type Sim<K extends SimName = SimName> = {

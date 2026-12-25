@@ -190,6 +190,20 @@ export const internet = {
 export function isNet(l: Lesson): l is NetLesson {
   return 'net' in l
 }
+import { networkLessons, networkUnits, type NetworkLesson } from './networking/course.ts'
+export const networks = {
+  path: 'networking',
+  title: 'Networking',
+  lessons: networkLessons,
+  units: networkUnits,
+  art: './networking.webp',
+  alt: 'Two network switches with colorful cables, and small parcels traveling along them',
+  intro:
+    'Look inside the network: signals, switches, routes, queues and data centers. Build each one, break it, and find the fault.',
+}
+export function isNetwork(l: Lesson): l is NetworkLesson {
+  return 'network' in l
+}
 export const courses = [
   machine,
   systems,
@@ -206,6 +220,7 @@ export const courses = [
   commands,
   people,
   internet,
+  networks,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -224,6 +239,7 @@ export const allLessons = [
   ...terminalLessons,
   ...hciLessons,
   ...netLessons,
+  ...networkLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -247,6 +263,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isNetwork(lesson)) return networks
   if (isNet(lesson)) return internet
   if (isHci(lesson)) return people
   if (isTerminal(lesson)) return commands

@@ -715,6 +715,14 @@ export const moves = {
     'Order a book > Drive > wait 5200 > Pause > Start over > The app keeps itself > Orders wait in a tray > Every order has a number > Step*11 > Order a book > Step*6 > Order a book > Close and reopen > Step*30',
   '1320 From Sydney to Frankfurt':
     'London > HTTP > Sydney > HTTP > A copy nearby > Keep files > Pictures that fit',
+  '1321 Shake the wire': 'Volts for a one=6 > Where the line is=50',
+  '1322 Let the clock run slow': 'Five bits for four',
+  '1323 Walk away from the router': 'Distance to the router=20 > 16',
+  '1324 Hide the mark': 'With a mark inside > Push in a zero after five ones',
+  '1325 Damage a message': 'Swap the first two letters',
+  '1326 Three circles find the culprit': 'Message bit 1: 1 > Message bit 2: 0',
+  '1327 Spend your decibels': 'Fiber, 1,550 nm > Distance=11',
+  '1328 Build it, then let it rain': '5 GHz radio > Height of the masts=11 > Rain=100',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

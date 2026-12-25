@@ -1,0 +1,441 @@
+/* Parts of the simulators for Networking */
+.nw-device circle,
+.nw-device rect {
+  fill: #cfe0ff;
+  stroke: #15171b;
+  stroke-width: 2.4;
+}
+.nw-device.switch rect {
+  fill: #c9f1df;
+}
+.nw-device.server rect,
+.nw-device.database rect {
+  fill: #e6dcff;
+}
+.nw-device.firewall rect {
+  fill: #ffc6b8;
+}
+.nw-device.laptop circle,
+.nw-device.phone circle,
+.nw-device.person circle,
+.nw-device.screen circle,
+.nw-device.home circle {
+  fill: #fff;
+}
+.nw-device.hot circle,
+.nw-device.hot rect,
+.nw-device.lit circle,
+.nw-device.lit rect {
+  fill: #ffcf4a;
+}
+.nw-device.good circle,
+.nw-device.good rect {
+  fill: #7fe5b4;
+}
+.nw-device.bad circle,
+.nw-device.bad rect {
+  fill: #ffa593;
+}
+.nw-device.idle circle,
+.nw-device.idle rect,
+.nw-device.off circle,
+.nw-device.off rect {
+  fill: #c9ced8;
+}
+.nw-device.off {
+  opacity: 0.55;
+}
+.nw-device svg {
+  color: #15171b;
+  stroke-width: 2.1;
+}
+.nw-device text {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 640;
+  text-anchor: middle;
+}
+.nw-device .under {
+  fill: var(--soft);
+  font:
+    500 11.5px ui-monospace,
+    monospace;
+}
+.nw-cable path {
+  fill: none;
+  stroke: #8a93a3;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.nw-cable.hot path {
+  stroke: #3f7de8;
+  stroke-width: 6;
+}
+.nw-cable.good path {
+  stroke: #1fa86c;
+  stroke-width: 6;
+}
+.nw-cable.lit path {
+  stroke: #e8a200;
+  stroke-width: 6;
+}
+.nw-cable.bad path {
+  stroke: #e4572e;
+  stroke-dasharray: 2 9;
+}
+.nw-cable.idle path {
+  stroke-dasharray: 7 8;
+  opacity: 0.55;
+}
+.nw-cable rect {
+  fill: var(--shade);
+  stroke: #8a93a3;
+  stroke-width: 1.4;
+}
+.nw-cable.hot rect {
+  stroke: #3f7de8;
+}
+.nw-cable text {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 640;
+  text-anchor: middle;
+}
+.nw-parcel rect {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 1.8;
+}
+.nw-parcel[data-tone='1'] rect {
+  fill: #7fb0ff;
+}
+.nw-parcel[data-tone='2'] rect,
+.nw-parcel[data-tone='good'] rect {
+  fill: #7fe5b4;
+}
+.nw-parcel[data-tone='3'] rect,
+.nw-parcel[data-tone='bad'] rect {
+  fill: #ffa593;
+}
+.nw-parcel[data-tone='4'] rect {
+  fill: #cbb5ff;
+}
+.nw-parcel text {
+  fill: #15171b;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.nw-memory {
+  width: 100%;
+  overflow-x: auto;
+}
+.nw-memory table {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.nw-memory caption {
+  padding-bottom: 5px;
+  font-weight: 680;
+}
+.nw-memory th,
+.nw-memory td {
+  padding: 5px 9px;
+  border-bottom: 1.5px solid var(--line);
+  text-align: left;
+}
+.nw-memory th {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.nw-memory code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 13.5px;
+}
+.nw-memory .new td,
+.nw-memory .hot td {
+  background: #ffe9a8;
+  color: #15171b;
+}
+.nw-memory .bad td {
+  background: #ffd3c8;
+  color: #15171b;
+}
+.nw-memory .dim td {
+  color: var(--soft);
+}
+/* Unit 1 */
+.nw-wave {
+  fill: none;
+  stroke: #3f7de8;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+.nw-rule {
+  stroke: #c98a00;
+  stroke-width: 2.2;
+  stroke-dasharray: 8 6;
+}
+.nw-tick {
+  stroke: var(--line);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 5;
+}
+.nw-dot {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 1.8;
+}
+.nw-dot.wrong {
+  fill: #e4572e;
+}
+.nw-ink {
+  fill: var(--ink);
+  font-size: 13px;
+  text-anchor: middle;
+}
+.nw-ink.mono {
+  font:
+    700 14px ui-monospace,
+    monospace;
+}
+.nw-ink.left {
+  text-anchor: start;
+}
+.nw-ink.right {
+  text-anchor: end;
+}
+.nw-ink.soft {
+  fill: var(--soft);
+}
+.nw-ink.wrong {
+  fill: #d8421a;
+}
+.dark .nw-ink.wrong {
+  fill: #ff9a7d;
+}
+.nw-star {
+  opacity: 0.72;
+}
+.nw-star.ok {
+  fill: #3f7de8;
+}
+.nw-star.off {
+  fill: #e4572e;
+}
+.nw-grid {
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+.nw-spot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.nw-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+.nw-bits > * {
+  min-width: 25px;
+  padding: 4px 0;
+  border: 2px solid #15171b;
+  border-radius: 7px;
+  background: #fff;
+  color: #15171b;
+  font:
+    700 15px ui-monospace,
+    monospace;
+  text-align: center;
+}
+.dark .nw-bits > * {
+  border-color: #6a7180;
+}
+.nw-bits button {
+  cursor: pointer;
+}
+.nw-bits .mark {
+  background: #ffcf4a;
+}
+.nw-bits .stuff {
+  background: #7fe5b4;
+}
+.nw-bits .bad {
+  background: #ffa593;
+}
+.nw-bits .one {
+  background: #cfe0ff;
+}
+.nw-bytes {
+  display: grid;
+  gap: 7px;
+  justify-content: center;
+}
+.nw-bytes > div {
+  display: grid;
+  grid-template-columns: 34px auto;
+  gap: 8px;
+  align-items: center;
+}
+.nw-bytes > div > b {
+  font:
+    700 21px ui-monospace,
+    monospace;
+  text-align: center;
+}
+.nw-verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+}
+.nw-verdicts > div {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+}
+.nw-verdicts .yes {
+  border-color: #1fa86c;
+}
+.nw-verdicts .no {
+  border-color: #e4572e;
+}
+.nw-verdicts span {
+  font-size: 14px;
+}
+.nw-circle {
+  fill-opacity: 0.32;
+  stroke-width: 3;
+}
+.nw-circle.bad {
+  stroke: #e4572e;
+  stroke-width: 6;
+}
+.nw-ground {
+  fill: #b9dfb0;
+}
+.dark .nw-ground {
+  fill: #35583a;
+}
+.nw-beam {
+  fill: #ffcf4a;
+  opacity: 0.4;
+}
+.nw-tree {
+  fill: #2f8a55;
+}
+.nw-rain {
+  stroke: #3f7de8;
+  stroke-width: 1.6;
+  opacity: 0.65;
+}
+.nw-level {
+  fill: none;
+  stroke: #1fa86c;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.nw-level.bad {
+  stroke: #e4572e;
+}
+.nw-tried {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.nw-tried p {
+  display: grid;
+  grid-template-columns: 48px 1fr 92px;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+  text-align: right;
+}
+.nw-tried i {
+  height: 13px;
+  border-radius: 7px;
+  background: var(--line);
+  overflow: hidden;
+}
+.nw-tried u {
+  display: block;
+  height: 100%;
+  background: #7fb0ff;
+}
+.nw-tried .now {
+  font-weight: 700;
+}
+.nw-tried .now u {
+  background: #ffb400;
+}
+.nw-cap {
+  margin: 4px 0 -4px;
+  color: var(--soft);
+  font-size: 14.5px;
+  text-align: center;
+}
+.nw-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.nw-pieces code {
+  padding: 5px 11px;
+  border: 2px solid #1fa86c;
+  border-radius: 9px;
+  background: none;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.nw-pieces .no {
+  border-color: #e4572e;
+}
+.nw-bit {
+  fill: #fff;
+  stroke: #15171b;
+  stroke-width: 2.6;
+}
+.nw-bit.helper {
+  fill: #e6dcff;
+}
+.nw-bit.broken {
+  fill: #ffa593;
+}
+.nw-aim {
+  fill: none;
+  stroke: #15171b;
+  stroke-width: 3;
+  stroke-dasharray: 5 5;
+}
+.dark .nw-aim {
+  stroke: #fff;
+}
+.nw-ink.dark {
+  fill: #15171b;
+}
+.dark .nw-ground ~ text.nw-ink.dark {
+  fill: #fff;
+}
+.nw-mast {
+  stroke: #6a7180;
+  stroke-width: 5;
+}
+.nw-dish {
+  fill: #fff;
+  stroke: #15171b;
+  stroke-width: 2.5;
+}

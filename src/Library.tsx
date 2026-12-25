@@ -4,6 +4,7 @@ import { AiIcon } from './ai/Art'
 import { UxIcon } from './ux/Art'
 import { HciIcon } from './hci/Art'
 import { NetIcon } from './net/Art'
+import { NetworkIcon } from './networking/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -44,6 +45,8 @@ import {
   isUx,
   isHci,
   isNet,
+  isNetwork,
+  networks,
   isTerminal,
   people,
   internet,
@@ -86,7 +89,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isNet(l) && l.id % 8 !== 0 ? (
+      {isNetwork(l) && l.id % 8 !== 0 ? (
+        <NetworkIcon unit={l.unit} step={(l.id - 1) % 8} />
+      ) : isNet(l) && l.id % 8 !== 0 ? (
         <NetIcon unit={l.unit} step={(l.id - 1) % 8} />
       ) : isHci(l) && l.id % 8 !== 0 ? (
         <HciIcon unit={l.unit} step={(l.id - 1) % 8} />
@@ -159,6 +164,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             commands,
             people,
             internet,
+            networks,
           ].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
@@ -202,6 +208,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === interfaces && (
           <a className="mock-start" href="#labs/ux-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === networks && (
+          <a className="mock-start" href="#labs/networking-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -432,6 +443,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === interfaces && (
         <a className="mock-start" href="#labs/ux-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === networks && (
+        <a className="mock-start" href="#labs/networking-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}

@@ -268,6 +268,14 @@ const views: { [K in SimName]: View<K> } = {
   doorbell: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.DoorbellSim }))),
   offline: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.OfflineSim }))),
   journey: lazy(() => import('./Quick.tsx').then((m) => ({ default: m.JourneySim }))),
+  noise: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.NoiseSim }))),
+  drift: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.DriftSim }))),
+  stars: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.StarsSim }))),
+  framing: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.FramingSim }))),
+  crc: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.CrcSim }))),
+  hamming: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.HammingSim }))),
+  budget: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.BudgetSim }))),
+  valley: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.ValleySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
