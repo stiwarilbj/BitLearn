@@ -854,6 +854,18 @@ export const moves = {
   '1430 Pack a lighter page': 'Posters > Program > Data > Trackers',
   '1431 Build a stadium':
     'Backups > Grow > Database on > Grow > A cache > Grow > Read copies > Grow > A few services > Data in pieces > Grow',
+  '1432 Be the burglar': 'Lock the backup > Security keys > Updates every',
+  '1433 Walk around the house':
+    'Old partner*2 > Test page*2 > Database > Admin page > Backup storage > Office camera*2',
+  '1434 Write your own message':
+    'Skip the form > Tickets=-3 > Price in the message=1 > Look up the price > Allow only 1',
+  '1435 Clean up the key ring': 'Used within=400 > Take away all',
+  '1436 Stack the cheese': 'All of them hang > Updates > Sign-in',
+  '1437 Pull the plug': 'Vault > Sign-in > Orders without=250 > Pull the plug',
+  '1438 Go through the drawing':
+    'Pretend > Block > Program > Change > Database > Read along > Admin page > Deny',
+  '1439 Protect the practice':
+    'Encrypt the > Second factor > Backup that > Automatic > Rent finished > Reception',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

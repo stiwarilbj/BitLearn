@@ -708,7 +708,7 @@ export function Venn({
 }
 
 export function Columns({ bars, unit, say }: { bars: string[][]; unit: string; say: string }) {
-  const top = Math.max(...bars.map((b) => +b[1])),
+  const top = Math.max(...bars.map((b) => +b[1])) || 1,
     gap = 500 / bars.length,
     wide = Math.min(92, gap * 0.62)
   const amount = (v: number) => {

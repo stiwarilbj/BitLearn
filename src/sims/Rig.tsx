@@ -264,3 +264,51 @@ export const Head = ({ children }: { children: string }) => (
     <span>{children}</span>
   </div>
 )
+// A table of switches: who (left) and what (top)
+export function Matrix(p: {
+  label: string
+  rows: readonly string[]
+  cols: readonly string[]
+  cell: (i: number, j: number) => { on: boolean; hue?: Hue; say?: string }
+  tap?: (i: number, j: number) => void
+}) {
+  return (
+    <div className="rg-matrix">
+      <table aria-label={p.label}>
+        <thead>
+          <tr>
+            <td />
+            {p.cols.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {p.rows.map((r, i) => (
+            <tr key={r}>
+              <th scope="row">{r}</th>
+              {p.cols.map((c, j) => {
+                const x = p.cell(i, j)
+                return (
+                  <td key={c}>
+                    <button
+                      className={x.on ? (x.hue ?? 'cool') : ''}
+                      aria-pressed={x.on}
+                      aria-label={`${r}: ${c}`}
+                      disabled={!p.tap}
+                      onClick={() => p.tap?.(i, j)}
+                    >
+                      {x.say ?? ''}
+                    </button>
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

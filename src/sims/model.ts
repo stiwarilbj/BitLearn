@@ -488,6 +488,14 @@ export type Sims = {
   bill: {}
   diet: {}
   garage: {}
+  burglar: {}
+  openings: {}
+  border: {}
+  keyring: {}
+  moat: {}
+  failsafe: {}
+  stride: {}
+  dentist: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2746,6 +2754,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Grow from 100 to 10 million users, and build each thing just in time',
     course: 'Scalability, Security and Reliability',
     numbers: 'stage, downs, wasted',
+  },
+  burglar: {
+    name: 'What’s worth stealing?',
+    about: 'See which way in is the cheapest, and make it more expensive',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'loot, comes, spent',
+  },
+  openings: {
+    name: 'Every door you open',
+    about: 'Walk around a company and close the doors that nobody needs',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'year, broken',
+  },
+  border: {
+    name: 'Where trust ends',
+    about: 'Order tickets with a message written by hand, and see what the server believes',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'hand, amount, price, wrong, code',
+  },
+  keyring: {
+    name: 'As little as possible',
+    about: 'Take away keys that nobody uses, and see what a lost one can do',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'mean, blocked',
+  },
+  moat: {
+    name: 'Walls behind walls',
+    about: 'Put walls with holes behind each other, and watch who gets through',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'through, walls',
+  },
+  failsafe: {
+    name: 'Which way does it fall?',
+    about: 'Decide what stays open when the power goes out, then pull the plug',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'danger, cost, cut',
+  },
+  stride: {
+    name: 'Six ways to go wrong',
+    about: 'Ask six questions about each part of a drawing, and find the gaps',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'gaps, asked',
+  },
+  dentist: {
+    name: 'The app for the dentist',
+    about: 'Protect a small practice with a small budget',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'left, price',
   },
 }
 export type Sim<K extends SimName = SimName> = {

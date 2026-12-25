@@ -379,6 +379,14 @@ const views: { [K in SimName]: View<K> } = {
   bill: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.BillSim }))),
   diet: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.DietSim }))),
   garage: lazy(() => import('./Growth.tsx').then((m) => ({ default: m.GarageSim }))),
+  burglar: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.BurglarSim }))),
+  openings: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.OpeningsSim }))),
+  border: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.BorderSim }))),
+  keyring: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.KeyringSim }))),
+  moat: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.MoatSim }))),
+  failsafe: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.FailsafeSim }))),
+  stride: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.StrideSim }))),
+  dentist: lazy(() => import('./Threats.tsx').then((m) => ({ default: m.DentistSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

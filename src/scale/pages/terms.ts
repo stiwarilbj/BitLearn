@@ -61,4 +61,13 @@ export const terms: Record<string, string> = {
     'If an answer takes unusually long, ask a second helper and use whichever answer comes first.',
   'noisy neighbor': 'A customer who uses so much of a shared system that it gets slow for the others.',
   cdn: 'Content delivery network. Servers near many cities that keep copies of pictures, videos and code.',
+  'attack tree': 'A drawing with a thief’s goal at the top, and below it every way to get there.',
+  'attack surface':
+    'Everything through which somebody could try to get in: addresses, accounts, programs and people.',
+  'trust boundary':
+    'The line around everything that only you can change. Whatever crosses it gets checked.',
+  'least privilege': 'Everybody gets only the rights they need for their work, and no others.',
+  'defense in depth': 'Several different protections behind each other, so that one hole isn’t enough.',
+  stride:
+    'Six questions for finding gaps: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.',
 }

@@ -4,6 +4,7 @@ import sharing from './sharing.ts'
 import caching from './caching.ts'
 import stores from './stores.ts'
 import growth from './growth.ts'
+import threats from './threats.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...load,
@@ -11,4 +12,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...caching,
   ...stores,
   ...growth,
+  ...threats,
 }
