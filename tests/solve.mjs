@@ -10,7 +10,8 @@ export const launch = () => chromium.launch(path ? { executablePath: path } : { 
 // Run a program with the suggested change and wait until it prints what the task asks for.
 export async function reach(root) {
   await root.getByRole('button', { name: 'Change it for me' }).evaluate((e) => e.click())
-  await root.locator('.run[data-won]').waitFor()
+  // Some programs need a few seconds, and much longer on a busy computer
+  await root.locator('.run[data-won]').waitFor({ timeout: 30000 })
 }
 // Use the interactive part of a page once and make sure that it reacts. The goals of the
 // simulators are reached in sims-browser.mjs.

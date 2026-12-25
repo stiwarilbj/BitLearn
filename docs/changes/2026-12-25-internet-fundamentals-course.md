@@ -54,6 +54,7 @@ The lessons have the numbers 1265–1320. No existing number, answer or storage 
 - `npm run test:net` reads all 56 lessons offline, one of each unit at phone width, repairs the live web page, uses three simulators without a mouse, and plays all seven interviews: every question, slider, step, surprise and simulator.
 - `npm run test:sims` solves the task on all 551 pages with a simulator.
 - All other browser suites, since shared code changed: the fourteen other courses, the code editor, and sync across three browsers.
+- One long Python program in the AI course ran out of time once, while the computer was busy with several suites. It takes about 2.5 seconds, so the tests now wait up to 30.
 - All pages and simulators were looked at in a wide window and on a narrow dark one, and all interview steps in a wide window.
 - Numbers and outages with a date were checked against the sources in the [design notes](../../DESIGN-AND-REFERENCES.md#internet-fundamentals-review).
 
