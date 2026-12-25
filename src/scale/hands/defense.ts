@@ -43,7 +43,7 @@ for now in [0, 0, 0, 0, 0, 1, 1, 1]:
   ],
   1465: [
     hands(
-      'Stand at the door',
+      'Watch over the gate',
       'Four kinds of honest visitors, two kinds of robots. Choose what you look at, and what happens then.',
       sim(
         'robots',

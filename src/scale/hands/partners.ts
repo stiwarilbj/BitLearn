@@ -233,7 +233,7 @@ for (const [name, load] of Object.entries(services)) {
   ],
   1493: [
     hands(
-      'Pull the plug',
+      'Cut the power halfway',
       'Order and ticket have to match. Choose how the shop does it, and let the power fail at every possible moment.',
       sim(
         'outbox',

@@ -907,7 +907,7 @@ export const moves = {
   '1463 Put the evening in order':
     'Earlier: Make a second key*4 > Earlier: Cancel the leaked key*3 > Earlier: Remove what the thief*2',
   '1464 Three partners, one limit': 'A bucket of tokens > Allowed in 30 seconds=60 > The bucket holds=5',
-  '1465 Stand at the door': 'Never been here before > Ask for an account with a phone number',
+  '1465 Watch over the gate': 'Never been here before > Ask for an account with a phone number',
   '1466 Make the alarm believable': 'Only look at new devices > A second, different check on each alarm',
   '1467 Server 3, 3:20 am':
     'Pull the network cable > Copy the memory and the disk > Save the logs somewhere else > Change all passwords and keys > Build a new server from scratch',
@@ -947,7 +947,7 @@ export const moves = {
   '1491 Three times too many': 'Full means buyers first > The line may hold=100',
   '1492 Five nights, five broken things':
     'Leave it out > Free seats > Leave it out > Price > Show the last known > Pictures > Show the last known > Reviews > Show the last known',
-  '1493 Pull the plug':
+  '1493 Cut the power halfway':
     'Save the order with a note > The mail service remembers > After sending, before',
   '1494 Save Friday evening':
     'Give up after 3 seconds > A room of its own > Hold the seat > A number for each payment',
