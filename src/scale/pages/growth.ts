@@ -381,7 +381,7 @@ So look at your page the way they do. Every browser has a switch for it in its d
       ),
       page(
         'Not just pages',
-        `The same question works everywhere: does anybody need this? Look at three other places where work can simply disappear.`,
+        `The same question works everywhere: does anybody really need this? Look at three more places where work can simply disappear.`,
         choose(
           'A message|A calculation|A feature',
           [

@@ -82,7 +82,7 @@ It feels like caution, and it does the opposite. If something hurts, do it more 
         'Small needs a machine',
         `If a release takes an afternoon and three people, you won't do 60 of them. So small steps need something that makes them cheap: a program that builds, tests and delivers, always in the same way, without a checklist and without anyone typing at midnight.
 
-Start with the most boring part. What do you do by hand each time? Write it down, then let the machine do that one thing. After a few months, a release is a button, and after a year, nobody talks about it any more. That's the goal. Releases should be as exciting as doing the dishes.`,
+Start with the most boring part. What do you do by hand each time? Write it down, then let the machine do that one thing. After a few months, a release is a button, and after a year, nobody talks about it anymore. That's the goal. Releases should be as exciting as doing the dishes.`,
         cheat(
           'Most trouble is homemade',
           'Where from: About 70 percent comes from changes|Large bundles: Many suspects, and mistakes hide each other|Small steps: It was the last thing you did|If it hurts: Do it more often, and smaller|What it takes: A machine that tests and delivers|The goal: A release that nobody talks about',
@@ -191,7 +191,7 @@ So let them bake a few loaves first: send them copies of real requests, load the
         `Servers are easy to double. Tap the other things that both sets use together. This is where the mishaps are.`,
         parts(
           'grid',
-          'The database=There’s only one. Old and new have to get along with the same tables.|Files and pictures=If green changes the format, blue can’t read it any more.|Scheduled jobs=If both send the daily report, the boss gets it twice.|Open connections=Whoever’s in the middle of paying should be allowed to finish on blue. Give them a few minutes.',
+          'The database=There’s only one. Old and new have to get along with the same tables.|Files and pictures=If green changes the format, blue can’t read it anymore.|Scheduled jobs=If both send the daily report, the boss gets it twice.|Open connections=Whoever’s in the middle of paying should be allowed to finish on blue. Give them a few minutes.',
         ),
       ),
     ],
@@ -281,7 +281,7 @@ Databases are like that. Curtain wants to rename the column "name" to "guest", b
         'Expand, move, tidy up',
         `So you do it in small steps. After each one, old *and* new code work, and you could stop for a week. Step through it.`,
         walk(
-          'Expand=Add the column “guest”. It’s empty, and nobody uses it.|Write both=New code writes each name into both columns. From now on, nothing gets lost.|Copy=The old rows are copied over, 1,000 at a time, with a break in between.|Switch=The code now reads “guest”. If something’s wrong, it goes back to “name”.|Tidy up=A week later, nobody asks for “name” any more. Now it can go.',
+          'Expand=Add the column “guest”. It’s empty, and nobody uses it.|Write both=New code writes each name into both columns. From now on, nothing gets lost.|Copy=The old rows are copied over, 1,000 at a time, with a break in between.|Switch=The code now reads “guest”. If something’s wrong, it goes back to “name”.|Tidy up=A week later, nobody asks for “name” anymore. Now it can go.',
           (i) =>
             table(
               [
@@ -319,10 +319,10 @@ So take small bites. 1,000 rows, a short break, the next 1,000. That's 3,000 bit
         'Old and new at the same table',
         `There's a rule behind all this: at any moment, *two versions* are running. During a release, after a step back, or on a phone that hasn't been updated for a year. So whatever you change has to work for both: the version before and the one after.
 
-That goes for tables, for messages between services, and for files. Adding is harmless. Removing is only allowed once nobody asks any more. And nobody ever knows that by heart, so count: how often was the old column read this week? If it's zero, take it away. If it's three, go and find the three.`,
+That goes for tables, for messages between services, and for files. Adding is harmless. Removing is only allowed once nobody asks anymore. And nobody ever knows that by heart, so count: how often was the old column read this week? If it's zero, take it away. If it's three, go and find the three.`,
         cheat(
           'Change while people eat',
-          'Expand: Add the new one, touch nothing old|Write both: From then on, nothing gets lost|Copy: Old rows, in small bites|Switch: Read the new one, with a way back|Tidy up: Only once nobody asks any more|The rule: Two versions are always running',
+          'Expand: Add the new one, touch nothing old|Write both: From then on, nothing gets lost|Copy: Old rows, in small bites|Switch: Read the new one, with a way back|Tidy up: Only once nobody asks anymore|The rule: Two versions are always running',
         ),
       ),
     ],
@@ -352,7 +352,7 @@ After a bad release, it should be the same. But developers love puzzles. "I've a
 
 So do it in *two* releases. The first one can read both formats, but still writes the old one. After a week, it's everywhere. Only then does the second one start to write the new format. If that goes wrong, you go back to a version that can read everything. It's the same idea as with the tablecloth: first the ability, then the use.`,
         story(
-          'Week 1=The code can read both, and writes the old format|Week 2=The code writes the new format|If it breaks=You go back to week 1, and it can read everything|Week 6=Nobody has old dates any more. The old reader can go',
+          'Week 1=The code can read both, and writes the old format|Week 2=The code writes the new format|If it breaks=You go back to week 1, and it can read everything|Week 6=Nobody has old dates anymore. The old reader can go',
         ),
       ),
       page(

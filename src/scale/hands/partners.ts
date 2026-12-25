@@ -181,7 +181,7 @@ for second in range(30):
         if waited <= 3:
             happy += 1
         else:
-            wasted += 1              # nobody's there any more
+            wasted += 1              # nobody's there anymore
 
 print("served in time:", happy)
 print("worked for nothing:", wasted)`,
@@ -202,7 +202,7 @@ print("worked for nothing:", wasted)`,
         'Sell at least 80 percent on average, without selling a single seat twice.',
         'sold>=80 wrong<=0',
       ),
-      'Four of the five nights hardly cost anything any more. The fifth is where your attention belongs.',
+      'Four of the five nights hardly cost anything anymore. The fifth is where your attention belongs.',
     ),
     hands(
       'Leave out what’s missing',

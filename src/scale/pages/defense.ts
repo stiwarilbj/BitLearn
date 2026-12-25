@@ -157,7 +157,7 @@ Was the brochure lying? No. There are a million sign-ins a day, and just a hundr
           '100|10000|100000',
           (n) =>
             ({
-              100: 'With {}, 1 out of 100 alarms is real. Nobody reads them any more.',
+              100: 'With {}, 1 out of 100 alarms is real. Nobody reads them anymore.',
               10000: 'With {}, half of all alarms are real. The very same detector is useful now.',
               100000: 'With {}, 92 out of 100 are real. By now, you’d have noticed on your own.',
             })[n]!,
@@ -259,7 +259,7 @@ Why not change the passwords first? Because the thief is still listening. You ty
 It's worth gold later. For the police, for the insurance, for the letter to the customers. And above all, for you: half the odd traces you find the next day are your own. Without notes, you spend a whole day chasing Sam.`,
         cheat(
           'A thief on the server',
-          'First: Cut the line, but don’t switch it off|Then: Copy memory, disk and logs|Only then: Change passwords and keys|The server: Build a new one, don’t repair the old one|One person: Writes down everything, with the time|Afterwards: How did they get in? Close that first',
+          'First: Cut the line, but don’t switch it off|Then: Copy memory, disk and logs|Only then: Change passwords and keys|The server: Build a new one, don’t repair the old one|One person: Writes down everything, with the time|Afterward: How did they get in? Close that first',
         ),
       ),
     ],

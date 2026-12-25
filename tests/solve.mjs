@@ -98,7 +98,7 @@ export async function cross(page, url, course, extra = async (page, l) => walk(p
         try {
           await own.waitForURL(url + '#lesson/' + l.id)
           await extra(own, l)
-          if (i % 8 === 7) console.log('PASS', units[l.unit])
+          if (list[i + 1]?.unit !== l.unit) console.log('PASS', units[l.unit])
         } catch (e) {
           const text = (await own.locator('body').innerText()).slice(-600)
           console.log('FAIL', l.id, l.title, own.url(), text, wrong.slice(-2))

@@ -12,7 +12,7 @@ export default {
         'Bring the total down to 25 minutes or less, with no outage longer than 10 minutes.',
         'down<=25 longest<=10',
       ),
-      'You haven’t written better code. The three mistakes are still in there. They just can’t hide any more.',
+      'You haven’t written better code. The three mistakes are still in there. They just can’t hide anymore.',
     ),
     hands(
       'Find the bad one by halving',
@@ -207,7 +207,7 @@ for date in orders:
         # d, m, y ~>         d, m, y`,
         '/^12\\/24\\n12\\/24\\n12\\/25/',
       ),
-      'Release this one first, and wait for a week. After that, writing the new format can’t trap you any more.',
+      'Release this one first, and wait for a week. After that, writing the new format can’t trap you anymore.',
     ),
   ],
   1501: [

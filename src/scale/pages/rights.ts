@@ -48,7 +48,7 @@ It's easy to mix the two up, because they come right after one another. But a lo
           'Employees',
           '6|32|400',
           (n) =>
-            `With {} people and five rights, that’s ${(n * 5).toLocaleString('en-US')} boxes. ${n === 6 ? 'You know each one by heart.' : n === 32 ? 'Nobody checks them any more. “Just give Kim the same as Sam.”' : 'If you go by jobs, there are still only about 20 boxes, plus one job per person.'}`,
+            `With {} people and five rights, that’s ${(n * 5).toLocaleString('en-US')} boxes. ${n === 6 ? 'You know each one by heart.' : n === 32 ? 'Nobody checks them anymore. “Just give Kim the same as Sam.”' : 'If you go by jobs, there are still only about 20 boxes, plus one job per person.'}`,
           (n) => columns(`Boxes per person:${n * 5}|Boxes per job:20`),
         ),
       ),
@@ -176,10 +176,10 @@ Nobody had made a wild mistake. Somebody wanted people to be able to open their 
       ),
       page(
         'Is a random name enough?',
-        `Instead of 1043, you could call the order \`f81d4fae7dec\`. Nobody guesses that, and nobody counts up any more. Is the problem solved?`,
+        `Instead of 1043, you could call the order \`f81d4fae7dec\`. Nobody guesses that, and nobody counts up anymore. Is the problem solved?`,
         flip(
           'Random name only=Counting up is over. But links get forwarded, end up in histories, in screenshots, in search engines. Whoever has it is in.',
-          'And a check=The server asks: is this Ana’s? It doesn’t matter any more what the number looks like, or who knows it.',
+          'And a check=The server asks: is this Ana’s? It doesn’t matter anymore what the number looks like, or who knows it.',
           box('GET /order/f81d4fae7dec|→ 200, whoever you are'),
           box('GET /order/1043|signed in: ana|owner: ben|→ 404'),
         ),
@@ -426,7 +426,7 @@ Maybe nobody had thought of writing down refunds. Or maybe somebody did it, and 
         'Seal each line',
         `Take the fingerprint of the first line, and write it next to it. For the second line, take the fingerprint of the text *and of the first seal*. And so on. Each seal now depends on everything that came before it.
 
-If somebody changes line 3, its seal doesn't fit any more. If they redo that one, line 4 doesn't fit. They have to redo all of them, to the end. Old account books worked in a similar way: bound, with numbered pages, and no erasers. It's called a [[hash chain]].`,
+If somebody changes line 3, its seal doesn't fit anymore. If they redo that one, line 4 doesn't fit. They have to redo all of them, to the end. Old account books worked in a similar way: bound, with numbered pages, and no erasers. It's called a [[hash chain]].`,
         strip('Sam opens|Kim $40|Lou $900|Sam price', [2], '246eb7|ef4d1c|87d7a4|92b077'),
       ),
       page(
@@ -465,7 +465,7 @@ And don't write down too much. Passwords, card numbers and whole messages have n
         'Twelve hundred children',
         `A school wants a portal: grades, timetable, sick notes, addresses. Children, parents, teachers and the office will use it. That's four roles, and it seems to be a small job.
 
-Then the principal, Alex Moreno, mentions something in passing. There's a child who had to be moved away from a relative. A judge has decided that this relative may see the grades, but mustn't find out where the child lives. Suddenly, this isn't about grades any more. A mistake here can't be fixed with an apology.`,
+Then the principal, Alex Moreno, mentions something in passing. There's a child who had to be moved away from a relative. A judge has decided that this relative may see the grades, but mustn't find out where the child lives. Suddenly, this isn't about grades anymore. A mistake here can't be fixed with an apology.`,
         table(
           'Who,Grades,Whole class,Address/Child,own,no,own/Parent,own child,no,own child/Teacher,own class,own class,no/Office,no,no,all',
         ),

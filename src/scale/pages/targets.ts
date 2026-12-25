@@ -248,7 +248,7 @@ An unspent budget can't be saved up. It's gone. That's the unusual part of the i
     [
       page(
         'What it takes',
-        `An error budget only works if everyone sticks to it on the day it's empty. That's the hard part. There's always a reason to release *just this one* thing. So write down beforehand what happens, while everyone's relaxed: only repairs, until the account has recovered. And who may make an exception? One person, by name, who has to explain it afterwards.
+        `An error budget only works if everyone sticks to it on the day it's empty. That's the hard part. There's always a reason to release *just this one* thing. So write down beforehand what happens, while everyone's relaxed: only repairs, until the account has recovered. And who may make an exception? One person, by name, who has to explain it afterward.
 
 Then something pleasant happens. The argument between Lou and Sam stops being about character. Nobody's a coward, nobody's reckless. They look at a number, and it's either above zero or not.`,
         cheat(
@@ -469,7 +469,7 @@ The shop isn't one thing. People look at shows, buy tickets, show them at the do
     [
       page(
         'At the door, without a net',
-        `Why are four nines at the door so cheap? Because you can *cheat*. If the ticket's already on the phone, it doesn't need a server any more. The scanner at the door has downloaded tonight's list in the afternoon, and checks it without any connection at all.
+        `Why are four nines at the door so cheap? Because you can *cheat*. If the ticket's already on the phone, it doesn't need a server anymore. The scanner at the door has downloaded tonight's list in the afternoon, and checks it without any connection at all.
 
 That's the nicest kind of reliability: not a server that never fails, but a moment in which you don't need one. For buying, there's no such trick, because somebody has to know which seats are still free. So you don't only choose targets. While you're at it, you find out where a clever idea is worth more than another server.`,
         wire(

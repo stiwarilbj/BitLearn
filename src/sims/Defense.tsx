@@ -304,7 +304,7 @@ export function ContainSim({ set: _ }: { set: Sims['contain'] }) {
                 ? now.traces === 3
                   ? 'The thief is out, you know what happened, and the shop runs on a clean server.'
                   : 'The shop runs again. But how did the thief get in? You’ve thrown away the answer.'
-                : 'The line is cut. Now nobody has to hurry any more.'}
+                : 'The line is cut. Now nobody has to hurry anymore.'}
         </b>
       </Say>
     </>

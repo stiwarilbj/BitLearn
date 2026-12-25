@@ -417,7 +417,7 @@ export function SupplySim({ set: _ }: { set: Sims['supply'] }) {
               : 'You’ve thrown out what you could have written in an afternoon, or didn’t need.'}
         </b>{' '}
         {pin
-          ? 'And nothing changes overnight any more.'
+          ? 'And nothing changes overnight anymore.'
           : 'And any of them can change your program tonight, while you’re asleep.'}
       </Say>
     </>

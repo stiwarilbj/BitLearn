@@ -494,7 +494,7 @@ If you do it for real, tell people beforehand. Mark your pretend orders so that 
 Then a band that hasn't played together for twenty years picks Curtain for its comeback. There are 5,000 tickets. The sale starts tomorrow at ten, and by the sound of it, 40,000 people will be there at 9:59. You've got one evening and a sheet of paper.`,
         note(
           'Tomorrow, 10:00',
-          'People: 40,000|Tickets: 5,000|Servers today: 6|A server takes: 300 clicks per second|Payment partner: 600 payments per minute',
+          'People: 40,000|Tickets: 5,000|Servers today: 6|A server takes: 300 clicks a second|Payment partner: 600 a minute',
         ),
       ),
       page(

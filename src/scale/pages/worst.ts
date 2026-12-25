@@ -128,7 +128,7 @@ For a company, it's the same, just with more at stake. How much data may be miss
       ),
       page(
         'A copy isn’t a backup',
-        `"We have a copy that's always up to date. So we don't need a backup any more." Compare what happens on two different bad days.`,
+        `"We have a copy that's always up to date. So we don't need a backup anymore." Compare what happens on two different bad days.`,
         flip(
           'The server burns down=The copy takes over. Nothing’s missing, and nobody notices. It was exactly the right thing.',
           'Somebody deletes the orders=The copy does what it’s told, and deletes them as well. It took 0.2 seconds. Only last night’s backup still has them.',
@@ -210,7 +210,7 @@ And one more thing, because of the burglars from the security part. Whoever brea
         'The monkey in the data center',
         `Around 2010, Netflix moved to rented servers. Those can disappear at any time. The engineers knew that. But knowing it wasn't enough, since it happened rarely, and always at a bad moment. So they wrote a little program and let it loose in their own systems: it picks a server at random and turns it off. On purpose, in the middle of a business day.
 
-They called it *Chaos Monkey*. It sounds crazy, and it's quite sensible. If something is going to fail anyway, then please at two in the afternoon, when everybody's awake. After a few weeks, nobody was building anything any more that couldn't survive the loss of a server.`,
+They called it *Chaos Monkey*. It sounds crazy, and it's quite sensible. If something is going to fail anyway, then please at two in the afternoon, when everybody's awake. After a few weeks, nobody was building anything anymore that couldn't survive the loss of a server.`,
         columns('Fails at 3 am:62|Fails at 2 pm:6', ' min', 'Until it’s running again'),
       ),
       page(
@@ -299,7 +299,7 @@ So they came up with a system: one person in command, clear roles, the same word
         'The one who does nothing',
         `The first one to notice the outage says a sentence out loud: "I'm leading this until somebody takes over." That's all it takes. And then comes the hard part: from now on, this person *doesn't touch the keyboard*. They ask, decide and hand out tasks: "Lou, check the releases. Dev, turn off suggestions. In five minutes, we'll compare notes."
 
-It feels like laziness. But whoever's deep inside a log file can't see the whole picture any more. It doesn't have to be the most experienced person, either. It'd even be a pity, since you need those hands. And a lead gets tired. After two hours, hand over, out loud, by name.`,
+It feels like laziness. But whoever's deep inside a log file can't see the whole picture anymore. It doesn't have to be the most experienced person, either. It'd even be a pity, since you need those hands. And a lead gets tired. After two hours, hand over, out loud, by name.`,
         talk(
           'Kim: I’m leading this. Lou, you’ve got the database.|Lou: I’ve got the database.|Kim: Dev, please write to the customers.|Dev: I’m writing to the customers.',
         ),

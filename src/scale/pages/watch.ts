@@ -41,7 +41,7 @@ A car could show you the pressure in each cylinder. It doesn't. It shows how fas
         `One number alone can be misleading. Tap each of the four to see what it notices, and what it misses.`,
         parts(
           'grid',
-          'Traffic=Notices when nobody’s coming any more. That’s often the worst outage of all, and it produces no errors.|Errors=Notices when something fails. Doesn’t notice when it fails politely, with a page that says “Sorry”.|Waiting time=Notices slow pages. Look at the slowest, not at the average.|Fullness=The only one that looks ahead: the disk will be full in four hours.',
+          'Traffic=Notices when nobody’s coming anymore. That’s often the worst outage of all, and it produces no errors.|Errors=Notices when something fails. Doesn’t notice when it fails politely, with a page that says “Sorry”.|Waiting time=Notices slow pages. Look at the slowest, not at the average.|Fullness=The only one that looks ahead: the disk will be full in four hours.',
         ),
       ),
     ],
@@ -111,7 +111,7 @@ A log is a diary that you write for somebody who's under pressure, and doesn't k
 So decide what goes *in*, not what gets crossed out. A customer number instead of a name. The last four digits instead of the card. If you ever need more, the number leads you to the database, and there, somebody watches the door.`,
         strip(
           'order|customer number|what|how long|name|card|password',
-          [4, 5, 6],
+          [],
           'yes|yes|yes|yes|no|no|never',
         ),
       ),
@@ -381,7 +381,7 @@ The commission that investigated it noted that there was no way to suppress the 
         `"I can't get onto the site!" writes a customer from Los Angeles. Kim tries it: works fine. "Must be on your end," Kim writes back. Ten minutes later, there are 200 mails from Los Angeles.
 
 If you check your own shop from your own office, you're going through your own network, with your own name server, a few feet from the server. You're testing whether the door opens from the *inside*. To find out what customers see, you have to stand where customers are. That can be bought for a few dollars a month: small robots in many cities that go shopping every minute.`,
-        atlas('Los Angeles>New York:fails!|London>New York:fine|São Paulo>New York:fine'),
+        atlas('Los Angeles>New York:fails!|London>New York:fine'),
       ),
       page(
         'Which cities say no?',

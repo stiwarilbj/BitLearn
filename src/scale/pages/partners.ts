@@ -57,9 +57,9 @@ Set the limit a little above that: three seconds. If you're stricter, you hang u
         'Who’s waiting for whom?',
         `The app waits for the shop, the shop for the payment code, and that one for the partner. Each has its own limit. Which of the two orders is better?`,
         choose(
-          'Everyone waits 10 seconds|Outside the longest, inside the shortest',
+          'Everyone waits 10 seconds|Less and less inside',
           [
-            '{}: the app gives up just when the shop does. Nobody can say anything helpful any more, and the payment might still go through.',
+            '{}: the app gives up just when the shop does. Nobody can say anything helpful anymore, and the payment might still go through.',
             '{}: the payment code gives up after 3, and tells the shop. The shop has time to tell Ana, “your seats are safe, please try again.”',
           ],
           (i) =>
@@ -77,7 +77,7 @@ Set the limit a little above that: three seconds. If you're stricter, you hang u
         'Take the clock with you',
         `Ana's patience is about five seconds in total, not five seconds per stop. If the sign-in has already used two, there are three left for everything else.
 
-Careful teams pass the remaining time along with the request, like a parking meter: "you've got 2.8 seconds left." If the last one in the chain sees that there's only 0.1 left, it doesn't even start. Why work on something that nobody's waiting for any more? That's the most underrated effect of a limit. It doesn't only protect you while you wait. It saves everyone else work that'd be thrown away.`,
+Careful teams pass the remaining time along with the request, like a parking meter: "you've got 2.8 seconds left." If the last one in the chain sees that there's only 0.1 left, it doesn't even start. Why work on something that nobody's waiting for anymore? That's the most underrated effect of a limit. It doesn't only protect you while you wait. It saves everyone else work that'd be thrown away.`,
         cheat(
           'How long do you wait?',
           'Never: Without a limit|How long: A bit more than 99 of 100 good answers take|Check: What’s the default of your library?|In a chain: Outside the longest, inside the shortest|Better still: Pass on the time that’s left|Silence: Is worse than a no',

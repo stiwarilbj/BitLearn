@@ -142,7 +142,7 @@ ORDER BY name;`,
         'Stop all four tricks, let real posters through, and use no more than two measures.',
         'good=1 leaks<=0 used<=2',
       ),
-      'Two careful checks work, and so does one empty room. The room needs no attention afterwards.',
+      'Two careful checks work, and so does one empty room. The room needs no attention afterward.',
     ),
     hands(
       'Look up the number first',

@@ -115,7 +115,7 @@ For that, there's the *signature*, with a pair of keys. Only you have the half t
       ),
       page(
         'Genuine, but twice',
-        `Kim can't change anything any more. But Kim can wait until the message comes by, copy it, and send it again tomorrow.`,
+        `Kim can't change anything anymore. But Kim can wait until the message comes by, copy it, and send it again tomorrow.`,
         walk(
           'Monday=“Pay $40 to Kim.” The seal is genuine. The bank pays.|Tuesday=The same message again, to the last bit. The seal is still genuine. The bank pays again.|A number inside=So write a number into the message, before you seal it: “no. 1042”.|Seen before=On Tuesday, the bank looks at its list: 1042 is done. It throws the copy away.',
           (i) => columns(`Kim has, in dollars:${[40, 80, 40, 40][i]}|You meant:40`),
@@ -142,7 +142,7 @@ Quite often, you don't need the first one at all. A software update isn't a secr
         `"All customer data is encrypted." You hear that in every report. Then ask a follow-up question: *and where's the key?* Often, there's a long pause.
 
 Very often, it's right next to the data, on the same server, in a file next door. That's like a safe with the combination on a sticky note. Encryption doesn't get rid of your secret. It makes it smaller. Forty terabytes that you'd have to protect have turned into 32 characters that you have to protect. That's a very good trade, but only if you look after the 32 characters.`,
-        lengths('What you had to protect:40000000000000|What you have to protect now:32', ' bytes'),
+        lengths('Before:40000000000000|Now:32', ' bytes'),
       ),
       page(
         'What’s stolen, and what does it help?',
@@ -163,7 +163,7 @@ Very often, it's right next to the data, on the same server, in a file next door
         'A key for the keys',
         `Curtain has a million customers. Give each of them a small key of their own, and lock the small keys with a big one. The locked small keys may lie right next to the data. They're worthless on their own.
 
-The big one is in a vault: a special service that never hands it out. You send it a locked small key, and it sends back the open one. Each time, it writes down who asked. That's called [[envelope encryption]]. A thief on the server doesn't get "everything" any more, only what's open at that moment. And if somebody suddenly wants 100,000 keys an hour, the vault can sound the alarm.`,
+The big one is in a vault: a special service that never hands it out. You send it a locked small key, and it sends back the open one. Each time, it writes down who asked. That's called [[envelope encryption]]. A thief on the server doesn't get "everything" anymore, only what's open at that moment. And if somebody suddenly wants 100,000 keys an hour, the vault can sound the alarm.`,
         wire(
           'Shop:0:0|Vault:1:0|Data:0:1',
           '0>1 Locked small key|1>0 Open small key|0>2 Reads one customer',
@@ -219,7 +219,7 @@ Now the key is in the code. The code is on a platform for everyone to see, becau
         'Deleting it doesn’t help',
         `The first reflex is to delete the line and save again. But a project remembers everything. The old version is still there, one click away. That's what the history is *for*.
 
-So you rewrite the history as well. That works, for your copy. What about the ones that others have made? And the robot's list? You can't get a secret back. It's like shouting something across a restaurant and then saying, "Please forget that." Only one thing helps: make sure that what you shouted isn't true any more. *Get a new key, and cancel the old one.*`,
+So you rewrite the history as well. That works, for your copy. What about the ones that others have made? And the robot's list? You can't get a secret back. It's like shouting something across a restaurant and then saying, "Please forget that." Only one thing helps: make sure that what you shouted isn't true anymore. *Get a new key, and cancel the old one.*`,
         strip('v1|v2: key|v3|v4|v5: deleted', [1, 2, 3], '|still there|still there|still there|'),
       ),
       page(
@@ -253,7 +253,7 @@ It gets even better if there's nothing to leak. On most clouds, a server can sim
     [
       page(
         'Eleven lines',
-        `On March 22, 2016, programs all over the world suddenly couldn't be built any more, at large companies, too. After a dispute, a developer had taken a number of small packages off the internet. One of them was \`left-pad\`. It adds spaces to the left of a word until it's long enough. Eleven lines.
+        `On March 22, 2016, programs all over the world suddenly couldn't be built anymore, at large companies, too. After a dispute, a developer had taken a number of small packages off the internet. One of them was \`left-pad\`. It adds spaces to the left of a word until it's long enough. Eleven lines.
 
 Hardly anyone had ever chosen it. It was a part of a part of a part. That's how software is made today: you write 2,000 lines, and they stand on 200,000 that strangers have written. Mostly, that's a blessing. You just ought to know about it.`,
         lengths('Your lines:2000|Lines from others:200000', ' lines'),
@@ -430,14 +430,14 @@ Everyone in the room has an idea. Delete the line! Shut the servers down! Tell t
         `Tap the five things that are on everyone's mind. For each one, ask: does something get worse while I'm not doing this?`,
         parts(
           'grid',
-          'The key works=Every minute, the thief can do more. This is the tap that’s open.|The 40 servers=They cost money. But as long as the key works, new ones come back.|The line in the code=It’s embarrassing. But it changes nothing any more. The robot has it.|What was read=You have to know, by law, too. But it won’t change in the next ten minutes.|The boss=Should hear it from you, and soon. After the tap is off.',
+          'The key works=Every minute, the thief can do more. This is the tap that’s open.|The 40 servers=They cost money. But as long as the key works, new ones come back.|The line in the code=It’s embarrassing. But it changes nothing anymore. The robot has it.|What was read=You have to know, by law, too. But it won’t change in the next ten minutes.|The boss=Should hear it from you, and soon. After the tap is off.',
         ),
       ),
     ],
     [
       page(
         'Don’t lock yourself out',
-        `So, cancel the key. Now! Wait: your own shop uses it, too. Cancel it, and nobody can pay any more.
+        `So, cancel the key. Now! Wait: your own shop uses it, too. Cancel it, and nobody can pay anymore.
 
 It takes four minutes to make a second key and give it to the shop. After that, you can cancel the old one, and only the thief notices. Are four minutes too long? That depends on what the key can do. If it opens all customer data, take the four minutes of downtime instead. If it only rents servers, make the second one first. You should think about that on a quiet day, and write it down next to the key.`,
         strip(

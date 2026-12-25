@@ -194,7 +194,7 @@ console.log(signed === expected ? 'welcome' : 'refused')`,
     ),
     hands(
       'End all the others',
-      'Ana changes the password after a break-in. Look at who’s still signed in afterwards.',
+      'Ana changes the password after a break-in. Look at who’s still signed in afterward.',
       sql(
         `UPDATE users SET password = 'new' WHERE name = 'ana';
 
