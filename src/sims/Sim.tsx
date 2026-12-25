@@ -356,6 +356,14 @@ const views: { [K in SimName]: View<K> } = {
   backlog: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.BacklogSim }))),
   bus: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.BusSim }))),
   saleday: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.SaledaySim }))),
+  hitrate: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.HitrateSim }))),
+  evict: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.EvictSim }))),
+  oldnews: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.OldnewsSim }))),
+  stampede: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.StampedeSim }))),
+  writers: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.WritersSim }))),
+  onion: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.OnionSim }))),
+  celebrity: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.CelebritySim }))),
+  coldcache: lazy(() => import('./Caching.tsx').then((m) => ({ default: m.ColdcacheSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

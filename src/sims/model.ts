@@ -465,6 +465,14 @@ export type Sims = {
   backlog: {}
   bus: {}
   saleday: {}
+  hitrate: {}
+  evict: {}
+  oldnews: {}
+  stampede: {}
+  writers: {}
+  onion: {}
+  celebrity: {}
+  coldcache: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2585,6 +2593,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Prepare a ticket sale with five measures, and live through its first 20 minutes',
     course: 'Scalability, Security and Reliability',
     numbers: 'lost, end, cost, ran',
+  },
+  hitrate: {
+    name: 'The second time is free',
+    about: 'Make the shelf for finished answers bigger, and see how few it takes',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'trips, places',
+  },
+  evict: {
+    name: 'What stays, what goes?',
+    about: 'Watch a small shelf fill up under four rules, and let a robot loose on it',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'hits, robot, steps',
+  },
+  oldnews: {
+    name: 'Old news',
+    about: 'Decide how long a copy may live while the real price keeps changing',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'old, asks, worst',
+  },
+  stampede: {
+    name: 'Everyone at once',
+    about: 'Let a popular answer expire, and stop a thousand people from fetching it',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'fans, peak, wait',
+  },
+  writers: {
+    name: 'Who writes first?',
+    about: 'Run two programs step by step, and find the order that leaves an old price behind',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'bad, first, done, safe',
+  },
+  onion: {
+    name: 'Layer upon layer',
+    about: 'Set how long four layers keep a copy, and see how old it can get',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'oldest, base',
+  },
+  celebrity: {
+    name: 'The celebrity',
+    about: 'Send all fans to one server, and then spread them out',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'fans, top, writes',
+  },
+  coldcache: {
+    name: 'The cache is empty',
+    about: 'Restart a cache and let people back in without drowning the database',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'full, peak, ran',
   },
 }
 export type Sim<K extends SimName = SimName> = {

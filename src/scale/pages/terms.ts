@@ -35,4 +35,15 @@ export const terms: Record<string, string> = {
     'The time before a sleeping program can answer, because it has to be fetched and started first.',
   queue: 'A list of jobs that wait to be done. One program adds to it, and another works through it.',
   batching: 'Doing many small things in one trip, because the trip costs more than the things.',
+  cache:
+    'A place close by for answers that were already fetched or calculated, so the next one gets them faster.',
+  'hit rate': 'How many of 100 questions find their answer in the cache.',
+  lru: 'Least recently used. When the cache is full, whatever wasn’t asked for the longest time has to go.',
+  ttl: 'Time to live. After this time, a copy is thrown away and fetched again.',
+  'cache stampede':
+    'A popular copy expires, and everybody asks the database for the same answer at once.',
+  lease: 'A ticket for fetching something. It loses its value if the data changes in the meantime.',
+  'hot key': 'A single entry that’s asked for so often that the server it lives on can’t keep up.',
+  'metastable failure':
+    'A failure that keeps itself alive, even after its cause is gone. It ends when somebody takes off load.',
 }

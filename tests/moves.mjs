@@ -826,6 +826,16 @@ export const moves = {
   '1407 Fill the bus': 'Seats on the bus=10 > It leaves after at most=50',
   '1408 Live through the first 20 minutes':
     'A waiting room > Start 12 > Send the mails > Baskets in > 10:00, go! > wait 4900',
+  '1409 How big does the shelf have to be?': 'Mostly the hits > Places on the shelf=200',
+  '1410 Make room': 'New ones before > A search robot > Play > wait 10400',
+  '1411 How long may a copy live?': 'The database tells > Keep the copy for=60',
+  '1412 Let it expire': 'Visitors per second=1000 > Only one may > Show the old one',
+  '1413 Find the one bad order': 'Reader: > Reader: > Boss: > Boss: > Reader:',
+  '1414 Set four time limits':
+    'Clear the edge > Browser=30 > Edge server=300 > Shop’s memory=10 > Shared cache=300',
+  '1415 Send in the fans': 'Requests for the star=60 > More: Copies*4',
+  '1416 Bring it back to life':
+    'Load the 500 > Let in at first=24 > More every minute=8 > Restart the cache > wait 4300',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
