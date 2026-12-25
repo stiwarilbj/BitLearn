@@ -4,6 +4,7 @@ import click from './click.ts'
 import routes from './routes.ts'
 import names from './names.ts'
 import delivery from './delivery.ts'
+import letters from './letters.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...click, ...routes, ...names, ...delivery }, tries)
+export const taught = withHands({ ...click, ...routes, ...names, ...delivery, ...letters }, tries)

@@ -662,7 +662,8 @@ export const moves = {
   '1287 Who does this name belong to?': 'With a tail',
   '1288 Four shops, four reasons':
     'dig +short lamp.example > whois lamp.example > Pay for another year > book.example > Correct the www record > tea.example > Let the old answer expire > bike.example > whois bike.example > Get a new certificate',
-  '1289 Close the right doors': 'Who may use door 443=all > Who may use door 22=office > Who may use door 5432=office > Old printer service is running > Test page is off > Test page is running > Who may use door 8080=none',
+  '1289 Close the right doors':
+    'Who may use door 443=all > Who may use door 22=office > Who may use door 5432=office > Old printer service is running > Test page is off > Test page is running > Who may use door 8080=none',
   '1290 Count the round trips': 'Round trip to the server=150 > TLS 1.3, been here before',
   '1291 Lose a packet on purpose': 'Packet 3 > Packet 8',
   '1292 Fill the line': 'May be on the way=4',
@@ -670,6 +671,20 @@ export const moves = {
   '1294 Race over a bad line': 'skip it, like UDP',
   '1295 One gap, three files': 'QUIC > Leave the house halfway',
   '1296 Keep the concert running': 'Choose the quality anew > Seconds in reserve=10',
+  '1297 Write to a server by hand':
+    'Send > Host: tea.example > Accept-Language: es > an empty line > Send',
+  '1298 Let a search engine visit':
+    'A search engine visits > PUT > DELETE > Like the album > No answer came > Delete a photo > A search engine visits',
+  '1299 Collect the codes':
+    'You have a copy > You ask 100 times a second > You ask 100 times a second > an old link > a mistyped link > your orders > the staff room > You’re logged in > overrun',
+  '1300 Settle the details': 'web page > Spanish > Brotli > AVIF',
+  '1301 Straighten the signposts':
+    'What http://shop.example does=4 > What http://www.shop.example does=4 > What https://shop.example/old does=4',
+  '1302 Pack a form':
+    'Message=🌙🌙🌙 é & è > Add a photo > separate parts > JSON > Add a photo > one long line',
+  '1303 Run a tea shop by letter':
+    'Send > Method=PUT > Body={"price": 5} > Send > Show my key > Send > Start over > Method=PATCH > Body={"price": 5} > Show my key > Send',
+  '1304 Order a lamp in a tunnel': 'More: The phone tries at most > one key for the order',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

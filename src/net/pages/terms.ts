@@ -52,4 +52,14 @@ export const terms: Record<string, string> = {
     'The habit of sending less when packets get lost, so that everybody on a shared line gets through.',
   'head-of-line blocking': 'Finished pieces have to wait because one piece in front of them is missing.',
   quic: 'A newer way of delivery on top of UDP, with the lock built in and a separate row for each file.',
+  http: 'The rules for requests and answers on the web. A first line, some notes, an empty line, then the contents.',
+  safe: 'A request that changes nothing on the server, such as reading a page. Anybody may send it at any time.',
+  idempotent: 'Doing it twice has the same effect as doing it once, such as setting an address.',
+  header: 'One of the notes in a request or an answer: a name, a colon and a value.',
+  redirect:
+    'An answer that says “it’s over there” and gives the new address. The browser goes there by itself.',
+  api: 'An entrance for programs. You send requests and get back plain data instead of a page.',
+  json: 'A simple way to write down data as names and values, in curly brackets. Nearly every language reads it.',
+  'idempotency key':
+    'A random number that stays the same for every try of one wish, so that it’s only carried out once.',
 }

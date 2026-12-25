@@ -1,3 +1,4 @@
+import type { Ask, Form, Key, Scene, Signs, Snag, Verb, Wish, Wrap } from './letters.ts'
 import type { Doors, Greeting, Habit, Mend } from './delivery.ts'
 import type { Fault, Guide, Zone } from './names.ts'
 import type { Fake, Reply } from './routes.ts'
@@ -350,6 +351,14 @@ export type Sims = {
   late: { way?: Mend; loss?: number }
   quic: { road?: 'tcp' | 'quic'; lost?: number[]; move?: boolean }
   live: { wise?: boolean; level?: number; ahead?: number }
+  letter: { text?: string }
+  verbs: { like?: Verb; drop?: Verb }
+  status: { scene?: Partial<Scene> }
+  headers: { wish?: Partial<Wish> }
+  redirect: { rules?: Signs }
+  parcel: { form?: Partial<Form>; how?: Wrap }
+  api: { ask?: Partial<Ask> }
+  twice: { fault?: Snag; tries?: number; key?: Key }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1792,6 +1801,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose quality and reserve so that the picture never freezes.',
     course: 'Internet Fundamentals',
     numbers: 'stalls behind quality wise',
+  },
+  letter: {
+    name: 'Write a request by hand',
+    about: 'Type a letter to a web server, line by line, and read its answer.',
+    course: 'Internet Fundamentals',
+    numbers: 'status tea spanish',
+  },
+  verbs: {
+    name: 'Links that change things',
+    about: 'Choose the verbs of an album. Then let a search engine visit it.',
+    course: 'Internet Fundamentals',
+    numbers: 'lost extra crawls repeats liked',
+  },
+  status: {
+    name: 'Whose move is it?',
+    about: 'Change the situation and see which three digits come back.',
+    course: 'Internet Fundamentals',
+    numbers: 'found status',
+  },
+  headers: {
+    name: 'The small print',
+    about: 'Let a browser and a shop agree on language, size and label.',
+    course: 'Internet Fundamentals',
+    numbers: 'kb spanish shown',
+  },
+  redirect: {
+    name: 'Signposts',
+    about: 'Send four old addresses to the right one, without detours or circles.',
+    course: 'Internet Fundamentals',
+    numbers: 'worst lost',
+  },
+  parcel: {
+    name: 'How a form is packed',
+    about: 'Type into a form and see what really travels in three kinds of packaging.',
+    course: 'Internet Fundamentals',
+    numbers: 'url ratio photo whole',
+  },
+  api: {
+    name: 'Talk to a tea shop’s API',
+    about: 'Read, filter and change the list of teas with requests of your own.',
+    course: 'Internet Fundamentals',
+    numbers: 'price whole status',
+  },
+  twice: {
+    name: 'One lamp or two?',
+    about: 'Break an order in four ways and see how often the card is charged.',
+    course: 'Internet Fundamentals',
+    numbers: 'charged knows answer slow',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -627,6 +627,8 @@ export function Links({
                 y={Y(s, i) + 29}
                 textAnchor="middle"
                 className={used ? '' : 'plain'}
+                textLength={name.length > 22 ? 208 : undefined}
+                lengthAdjust="spacingAndGlyphs"
               >
                 {name}
               </text>

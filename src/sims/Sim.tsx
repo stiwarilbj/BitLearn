@@ -244,6 +244,14 @@ const views: { [K in SimName]: View<K> } = {
   late: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.LateSim }))),
   quic: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.QuicSim }))),
   live: lazy(() => import('./Delivery.tsx').then((m) => ({ default: m.LiveSim }))),
+  letter: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.LetterSim }))),
+  verbs: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.VerbsSim }))),
+  status: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.StatusSim }))),
+  headers: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.HeadersSim }))),
+  redirect: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.RedirectSim }))),
+  parcel: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.ParcelSim }))),
+  api: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.ApiSim }))),
+  twice: lazy(() => import('./Letters.tsx').then((m) => ({ default: m.TwiceSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
