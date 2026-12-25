@@ -3,6 +3,8 @@ import attention from './attention.ts'
 import memory from './memory.ts'
 import models from './models.ts'
 import safety from './safety.ts'
+import beyond from './beyond.ts'
+import studies from './studies.ts'
 import type { Page } from '../../read/model.ts'
 
 export const tries: Record<number, [Page, Page]> = {
@@ -11,4 +13,6 @@ export const tries: Record<number, [Page, Page]> = {
   ...memory,
   ...models,
   ...safety,
+  ...beyond,
+  ...studies,
 }

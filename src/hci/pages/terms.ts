@@ -62,4 +62,30 @@ export const terms: Record<string, string> = {
     'Forgetting a last small step because the goal has already been reached, like leaving the card in the machine.',
   'forcing function':
     'A design that makes the wrong order impossible, such as a microwave that stops when its door opens.',
+  'direct manipulation':
+    'Working with things on the screen as if they were real: they move with the hand, at once, and every step can be taken back.',
+  'dwell time': 'How long a gaze has to rest on something until the computer takes it as a click.',
+  reprojection:
+    'Shifting a finished picture right before it’s shown, so that it fits where the head is now.',
+  crdt: 'Data that several people can change at once. Whatever order the changes arrive in, everybody ends up with the same result.',
+  awareness:
+    'Knowing who else is there and what they’re working on, for example from colored cursors with names.',
+  'Wizard of Oz':
+    'A test in which a hidden person plays the machine, so that an idea can be tried before it’s built.',
+  confound:
+    'Something that changes together with what you’re testing, so that nobody can say which of the two made the difference.',
+  preregistration:
+    'Writing down the question, the method and the number of people before the data comes in.',
+  'latin square':
+    'A plan in which each design appears once in every row and once in every column, so that the order helps nobody.',
+  'confidence interval':
+    'The range of values that fit the data well. The more people you ask, the narrower it gets.',
+  'p-value':
+    'How often luck alone would give a result at least as large as yours, if there were really no difference.',
+  lostness:
+    'A measure of detours on a website: 0 is the straight way, and above 0.5 people usually feel lost.',
+  'speed–accuracy trade-off':
+    'People can be faster by making more mistakes, or more careful by taking longer.',
+  'informed consent':
+    'Saying yes after understanding what will happen, with a real chance to say no and to stop.',
 }

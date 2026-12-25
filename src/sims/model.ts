@@ -12,6 +12,8 @@ import type { Job, Rule, Sender } from './mind.ts'
 import type { Filter, Letters, Tunnel } from './move.ts'
 import type { Reminder, Secrets } from './recall.ts'
 import type { Bank, Driver, Night, Pump } from './safety.ts'
+import type { Coarse, Cure, Plan, SetName } from './studies.ts'
+import type { Extras, Follow, Gaze, Help, Lag, Steps, Talk } from './beyond.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -296,6 +298,22 @@ export type Sims = {
   cashpoint: { order?: Bank[] }
   habit: { calm?: boolean }
   pump: { on?: number[] }
+  pinch: { how?: Follow }
+  gestures: { steps?: Partial<Steps> }
+  speech: { talk?: Partial<Talk> }
+  dwell: { way?: Gaze; dwell?: number }
+  headset: { lag?: Partial<Lag> }
+  assist: { help?: Partial<Help> }
+  cowrite: { rule?: 'merge' | 'last' | 'lock' }
+  kitchen: { how?: number[]; extras?: Partial<Extras> }
+  confound: { fixes?: Cure[] }
+  orders: { plan?: Plan; learn?: number }
+  dance: { n?: number }
+  shuffle: { data?: SetName }
+  footprints: { fixed?: boolean }
+  careful: Record<string, never>
+  anon: { coarse?: Partial<Coarse> }
+  followup: { on?: number[] }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1450,6 +1468,102 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Rate what can go wrong with a pump, and choose the changes that help the most.',
     course: 'Human–Computer Interaction',
     numbers: 'worst controls',
+  },
+  pinch: {
+    name: 'Two fingers on a photo',
+    about: 'Move, turn and stretch a photo so that it stays under your fingers.',
+    course: 'Human–Computer Interaction',
+    numbers: 'fit slip scale',
+  },
+  gestures: {
+    name: 'Teach a gesture',
+    about: 'Draw a shape, watch how it gets cleaned up and compared, and teach new ones.',
+    course: 'Human–Computer Interaction',
+    numbers: 'known taught',
+  },
+  speech: {
+    name: 'Speak, type, listen or look',
+    about: 'Four ways to ask a machine something. Find out when each one is the fastest.',
+    course: 'Human–Computer Interaction',
+    numbers: 'ways words results',
+  },
+  dwell: {
+    name: 'Click with your eyes',
+    about: 'Pictures open when a gaze rests on them. Look around without opening anything.',
+    course: 'Human–Computer Interaction',
+    numbers: 'wrong each hands',
+  },
+  headset: {
+    name: 'A picture that comes late',
+    about: 'Turn your head in a headset and calm down a swimming room.',
+    course: 'Human–Computer Interaction',
+    numbers: 'swim late quick',
+  },
+  assist: {
+    name: 'Act, ask or leave it',
+    about: 'Tell a calendar helper how sure it has to be before it acts.',
+    course: 'Human–Computer Interaction',
+    numbers: 'cost wrong acts',
+  },
+  cowrite: {
+    name: 'Two people, one text',
+    about: 'Cut the line between two editors, type in both, and see what survives.',
+    course: 'Human–Computer Interaction',
+    numbers: 'both lost',
+  },
+  kitchen: {
+    name: 'Six moments in a kitchen',
+    about: 'Decide for each moment whether to speak, touch or wave.',
+    course: 'Human–Computer Interaction',
+    numbers: 'low evening kinds',
+  },
+  confound: {
+    name: 'An unfair comparison',
+    about: 'Two equally fast designs, and a study that says otherwise. Make it fair.',
+    course: 'Human–Computer Interaction',
+    numbers: 'gap left',
+  },
+  orders: {
+    name: 'Who gets what first',
+    about: 'Twelve people try four designs. Change the order, and see which one wins.',
+    course: 'Human–Computer Interaction',
+    numbers: 'learn off right',
+  },
+  dance: {
+    name: 'Twenty studies in a row',
+    about: 'Run the same study again and again, and see how much the results jump.',
+    course: 'Human–Computer Interaction',
+    numbers: 'n power runs',
+  },
+  shuffle: {
+    name: 'Could it be luck?',
+    about: 'Shuffle the labels a thousand times and see how often luck does as well.',
+    course: 'Human–Computer Interaction',
+    numbers: 'sets shuffles',
+  },
+  footprints: {
+    name: 'Your clicks, written down',
+    about: 'Look for something on a small website and read your own log.',
+    course: 'Human–Computer Interaction',
+    numbers: 'sites steps',
+  },
+  careful: {
+    name: 'Quick or careful',
+    about: 'Play the same game with two instructions, and compare time, mistakes and effort.',
+    course: 'Human–Computer Interaction',
+    numbers: 'fast careful',
+  },
+  anon: {
+    name: 'Find your neighbor',
+    about: 'A survey without names. Hide enough that nobody stands alone.',
+    course: 'Human–Computer Interaction',
+    numbers: 'least use',
+  },
+  followup: {
+    name: 'Four questions, thirteen days',
+    about: 'Choose studies until you know enough to decide.',
+    course: 'Human–Computer Interaction',
+    numbers: 'doubt days',
   },
 }
 export type Sim<K extends SimName = SimName> = {

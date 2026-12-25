@@ -463,7 +463,7 @@ So a good filter changes with your speed: heavy smoothing while you're slow, har
         `The filter has only two settings, and the authors tell you how to find good values for them. Follow the steps.`,
         walk(
           'Start calm=Set the second knob to zero. Hold your hand still, and turn the first one down until the trembling is gone.|Now move=Swing your hand from side to side. It lags badly. That’s expected.|Add agility=Turn the second knob up, bit by bit, until the lag is gone.|Check again=Hold still once more. If it trembles, you’ve turned too far.',
-          (i) => balance('Calm', 'Quick', [-9, -9, 0, -1][i]),
+          (i) => balance('Calm', 'Quick', [-6, -6, 0, -1][i]),
         ),
       ),
     ],

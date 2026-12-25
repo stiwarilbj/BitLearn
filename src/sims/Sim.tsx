@@ -196,6 +196,22 @@ const views: { [K in SimName]: View<K> } = {
   cashpoint: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.CashpointSim }))),
   habit: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.HabitSim }))),
   pump: lazy(() => import('./Safety.tsx').then((m) => ({ default: m.PumpSim }))),
+  pinch: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.PinchSim }))),
+  gestures: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.GesturesSim }))),
+  speech: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.SpeechSim }))),
+  dwell: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.DwellSim }))),
+  headset: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.HeadsetSim }))),
+  assist: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.AssistSim }))),
+  cowrite: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.CowriteSim }))),
+  kitchen: lazy(() => import('./Beyond.tsx').then((m) => ({ default: m.KitchenSim }))),
+  confound: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.ConfoundSim }))),
+  orders: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.OrdersSim }))),
+  dance: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.DanceSim }))),
+  shuffle: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.ShuffleSim }))),
+  footprints: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.FootprintsSim }))),
+  careful: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.CarefulSim }))),
+  anon: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.AnonSim }))),
+  followup: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.FollowupSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

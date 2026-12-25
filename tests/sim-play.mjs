@@ -24,6 +24,34 @@ export async function exerciseSim(p, id, title, a) {
         stage.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, ...at }))
         return ''
       }
+      // A finger draws a line: trace 0.2,0.5 0.4,0.8 0.7,0.2.
+      if (step.startsWith('trace ')) {
+        const stage = box.querySelector('.hc-sheet svg'),
+          r = stage.getBoundingClientRect(),
+          spots = step
+            .slice(6)
+            .split(' ')
+            .map((s) => s.split(',').map(Number)),
+          path = [spots[0]]
+        for (let i = 1; i < spots.length; i++)
+          for (let k = 1; k <= 8; k++)
+            path.push([0, 1].map((d) => spots[i - 1][d] + ((spots[i][d] - spots[i - 1][d]) * k) / 8))
+        const at = ([x, y]) => ({ clientX: r.left + r.width * x, clientY: r.top + r.height * y })
+        const send = (type, spot) =>
+          stage.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, ...at(spot) }))
+        return new Promise(async (done) => {
+          const frame = () => new Promise(requestAnimationFrame)
+          send('pointerdown', path[0])
+          for (const spot of path.slice(1)) {
+            await frame()
+            send('pointermove', spot)
+          }
+          await frame()
+          send('pointerup', path.at(-1))
+          await frame()
+          done('')
+        })
+      }
       const plain = (s) => (s ?? '').replace(/\s+/g, ' ').trim()
       const names = (e) => [e.getAttribute('aria-label'), e.textContent].map(plain)
       const pick = (all, name) =>

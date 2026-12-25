@@ -267,7 +267,7 @@ Move the item, and the learning starts over. Users had to read the menu every si
             'For something people do {}, a button in a fixed place is enough. The hand will learn it in a month or two.',
             'For something people do {}, a shortcut pays for itself within the first day, even if learning it is annoying.',
           ],
-          (i) => balance('Easy to start', 'Fast forever', [-9, -2, 9][i]),
+          (i) => balance('Easy to start', 'Fast forever', [-6, -2, 6][i]),
         ),
       ),
     ],

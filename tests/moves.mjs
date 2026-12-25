@@ -611,6 +611,29 @@ export const moves = {
   '1247 Eight photos, eight questions':
     'Photo 1 > Open > Photo 2 > Open > Photo 3 > Open > Photo 4 > Open > Photo 5 > Open > Photo 6 > Open > Photo 7 > Open > Photo 8 > Open > Only when > Photo 1 > Photo 2 > Photo 3 > Photo 4 > Photo 5 > Photo 6 > Photo 7 > Delete it > Photo 8',
   '1248 Three changes for the next model': '“That’s four days > Scan the bag > A silenced alarm',
+  '1249 Lay the photo into the frame': 'trace 0.4125,0.604 0.32,0.533 > trace 0.5875,0.4125 0.565,0.433',
+  '1250 Draw something':
+    'trace 0.32,0.52 0.42,0.75 0.69,0.23 > trace 0.5,0.18 0.31,0.77 0.69,0.77 0.5,0.18',
+  '1251 Four ways to ask':
+    'Note the fastest > Words it mishears=42 > Words you have to say=2 > Note the fastest > Words it mishears=2 > Results it has=1 > Your eyes and hands > Note the fastest > Hear the answer',
+  '1252 Look, but don’t open': 'Watch someone > wait 700 > Resting, then > Rest for=0.4',
+  '1253 Calm the room': 'Quickly > Turn the head > Guess where > Move the picture',
+  '1254 Tune a calendar helper': 'Ask from=55 > Act from=80',
+  '1255 Two people in a tunnel':
+    'Merge every letter > Cut the connection > Ana=Bring fresh bread and cheese. > Ben=Bring bread, wine and cheese. > Connect again',
+  '1256 Six moments, four ways':
+    'It repeats numbers > Next step > Wave > Something is burning > By itself > Browse > Touch it > Quiet the alarm > Wave',
+  '1257 Rescue an unfair study':
+    'The computer/Same for both > The people/Let a coin > The time of day/Let a coin > The hints/Same for both > The tasks/Same for both',
+  '1258 Four designs, twelve people': 'People get faster=15 > Everybody shuffled > A Latin square',
+  '1259 The same study, again and again': 'Run a study*3 > People in each group=72 > Run 20 more',
+  '1260 Shuffle a thousand times': 'Shuffle once > 1,000 times > One person fell asleep > 1,000 times',
+  '1261 Read your own log':
+    'Books and media > Lending rules > Back > Back > My account > Current transactions > Extend loan > With people’s own words > Renew a book',
+  '1262 Twice the same game':
+    'As fast as > Q > F > N > G > Y > R > Q > F > 2 > Without a single > Q > F > N > G > Y > R > Q > F > 4',
+  '1263 Find Kim in the data': 'Age/10 years > Zip code/3 > Keep how they live',
+  '1264 Three weeks, four questions': 'Watch 6 people > Lab test with 40 > Two weeks > Invite people',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

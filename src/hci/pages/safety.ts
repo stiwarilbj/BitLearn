@@ -109,7 +109,7 @@ The plane hit a mountain, and 87 people died. It was never proven beyond doubt. 
             'With {}, you see it on the screen all the time: “Video”. That works.',
             'With {}, the cursor changes its shape between adding and overwriting. It’s easy to miss, but it’s where you look.',
           ],
-          (i) => balance('Hidden', 'In sight', [-6, -9, 9, 3][i]),
+          (i) => balance('Hidden', 'In sight', [-4, -6, 6, 2][i]),
         ),
       ),
     ],
@@ -266,7 +266,7 @@ So don't only check whether a number is allowed. Turn it into something people c
 
 So the person gets the two tasks people are worst at: staying alert while nothing happens, and doing something difficult without practice. And the better the machine works, the worse both of them get.`,
         loop(
-          'The machine gets better|People step in less often|They lose practice and stop watching|The emergency finds them unprepared',
+          'The machine gets better|People step in less often|They lose practice and stop watching|An emergency surprises them',
         ),
       ),
       page(
@@ -302,7 +302,7 @@ If you design for the one in the middle, half of the drivers are too late. The p
           '0|2|*3|4',
           (l) =>
             `At level {}, ${l === 0 ? 'the person drives, and the car warns at most. Clear for both.' : l === 2 ? 'the car steers and brakes, and the person has to watch *all the time*. That’s exactly what people can’t do for long.' : l === 3 ? 'the person may look away but has to be back within seconds when asked. This is where the handover problem lives.' : 'the car handles its area alone. If it gets stuck, it stops at the side and waits. Clear for both again.'}`,
-          (l) => balance('Person', 'Car', { 0: -9, 2: 2, 3: 5, 4: 9 }[l]!),
+          (l) => balance('Person', 'Car', { 0: -6, 2: 2, 3: 4, 4: 6 }[l]!),
         ),
       ),
     ],
