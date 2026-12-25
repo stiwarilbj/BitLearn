@@ -543,6 +543,14 @@ export type Sims = {
   wolf: {}
   outside: {}
   tuesday: {}
+  deadline: {}
+  tryagain: {}
+  fuse: {}
+  bulkhead: {}
+  shed: {}
+  gracefully: {}
+  outbox: {}
+  partner: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3131,6 +3139,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Slice an average until the guilty change shows itself',
     course: 'Scalability, Security and Reliability',
     numbers: 'wait, undone',
+  },
+  deadline: {
+    name: 'How long do you wait?',
+    about: 'Choose when to hang up, on a good day and on a bad one',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'cut, busy',
+  },
+  tryagain: {
+    name: 'Three times three times three',
+    about: 'Set how often three layers try again, and watch the wave come back',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'works, load, peak',
+  },
+  fuse: {
+    name: 'The fuse',
+    about: 'Tune a fuse so that few wait in vain and nobody is blocked for nothing',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'waited, blocked, wrong, on',
+  },
+  bulkhead: {
+    name: 'Watertight rooms',
+    about: 'Build walls in a ship before the least important room floods',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'others, normal',
+  },
+  shed: {
+    name: 'Say no early',
+    about: 'Three times too many people want in. Decide who gets an answer',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'pay, useful',
+  },
+  gracefully: {
+    name: 'A little worse is fine',
+    about: 'Decide for five pieces of a page what happens when one is missing',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'sold, wrong',
+  },
+  outbox: {
+    name: 'Saved, but not sent',
+    about: 'Pull the plug at any moment and see whether order and ticket still match',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'bad',
+  },
+  partner: {
+    name: 'The payment partner is slow',
+    about: 'Prepare for a Friday on which nobody answers',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'sold, look, twice, days',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -434,6 +434,14 @@ const views: { [K in SimName]: View<K> } = {
   wolf: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.WolfSim }))),
   outside: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.OutsideSim }))),
   tuesday: lazy(() => import('./Watch.tsx').then((m) => ({ default: m.TuesdaySim }))),
+  deadline: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.DeadlineSim }))),
+  tryagain: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.TryagainSim }))),
+  fuse: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.FuseSim }))),
+  bulkhead: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.BulkheadSim }))),
+  shed: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.ShedSim }))),
+  gracefully: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.GracefullySim }))),
+  outbox: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.OutboxSim }))),
+  partner: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.PartnerSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -939,6 +939,18 @@ export const moves = {
   '1485 Look from somewhere else':
     'Look from the office > Send the partner > Next trouble > Ask robots > Next trouble > Send the partner > Next trouble > Look from the office > Ask robots',
   '1486 Find the Tuesday change': 'Page > Orders so far > Undo: “My orders”',
+  '1487 When do you hang up?': 'Give up after=5 > Tonight, the partner',
+  '1488 Let the herd come back slowly':
+    'The app tries=1 > The payment code tries=1 > Wait longer each time > Add a random wait > At most one retry',
+  '1489 Tune the fuse': 'Put in a fuse > It blows after=4 > Then it rests for=5',
+  '1490 Build the walls': 'Build walls > Buying=30 > Searching=16 > “You may also like”=6 > Reports=4',
+  '1491 Three times too many': 'Full means buyers first > The line may hold=100',
+  '1492 Five nights, five broken things':
+    'Leave it out > Free seats > Leave it out > Price > Show the last known > Pictures > Show the last known > Reviews > Show the last known',
+  '1493 Pull the plug':
+    'Save the order with a note > The mail service remembers > After sending, before',
+  '1494 Save Friday evening':
+    'Give up after 3 seconds > A room of its own > Hold the seat > A number for each payment',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

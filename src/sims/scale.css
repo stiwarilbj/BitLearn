@@ -392,6 +392,9 @@
   fill: var(--soft);
   font-weight: 500;
 }
+.rg-ink.end {
+  text-anchor: end;
+}
 .rg-ink.start {
   text-anchor: start;
 }

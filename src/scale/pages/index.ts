@@ -12,6 +12,7 @@ import keys from './keys.ts'
 import defense from './defense.ts'
 import targets from './targets.ts'
 import watch from './watch.ts'
+import partners from './partners.ts'
 export { terms } from './terms.ts'
 
 export const taught = withHands(
@@ -28,6 +29,7 @@ export const taught = withHands(
     ...defense,
     ...targets,
     ...watch,
+    ...partners,
   },
   tries,
 )

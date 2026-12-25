@@ -11,6 +11,7 @@ import keys from './keys.ts'
 import defense from './defense.ts'
 import targets from './targets.ts'
 import watch from './watch.ts'
+import partners from './partners.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...load,
@@ -25,4 +26,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...defense,
   ...targets,
   ...watch,
+  ...partners,
 }

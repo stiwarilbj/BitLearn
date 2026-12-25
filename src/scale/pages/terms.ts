@@ -110,4 +110,11 @@ export const terms: Record<string, string> = {
   cardinality:
     'How many different values something can have. A yes-or-no label has two, a customer number has millions.',
   runbook: 'A page that says what to try first when a certain alarm goes off.',
+  timeout: 'A limit for how long you wait for an answer. After that, you give up and do something else.',
+  jitter: 'A bit of chance added to a waiting time, so that not everyone comes back at the same moment.',
+  'circuit breaker': 'A fuse for calls to others. After several failures, it stops asking for a while.',
+  'graceful degradation':
+    'If something small breaks, the page gets a little worse, but it keeps working.',
+  outbox:
+    'A table with messages that still have to be sent. It’s saved together with the order, so nothing gets lost.',
 }
