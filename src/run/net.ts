@@ -219,7 +219,9 @@ export function wires(now: () => number) {
     const { list, known } = ask(name, kind, !!server && server !== '192.168.1.1')
     if (plus.includes('+short') || has('--short'))
       return { out: list.map(([, a]) => a.value + '\n').join(''), err: '', code: 0 }
-    out.push(`;; status: ${known ? 'NOERROR' : 'NXDOMAIN'}, answers: ${list.length}`)
+    // A nickname for a name that doesn't exist leads nowhere.
+    const lost = kind !== 'CNAME' && list.at(-1)?.[1].type === 'CNAME'
+    out.push(`;; status: ${known && !lost ? 'NOERROR' : 'NXDOMAIN'}, answers: ${list.length}`)
     const wide = Math.max(...list.map(([n]) => n.length + 1), 0)
     if (list.length) out.push('', ';; ANSWER SECTION:', ...list.map(([n, a]) => row(n, a, wide)))
     out.push('', `;; SERVER: ${server ?? '192.168.1.1'}`)

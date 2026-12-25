@@ -17,4 +17,26 @@ export const terms: Record<string, string> = {
     'How uneven the travel times of packets are. Calls suffer from it more than from a steady delay.',
   bufferbloat:
     'Long delays caused by queues that are too large. Often a single upload fills the queue of a home router.',
+  'ip address':
+    'The number that says where a machine is. The older kind has 32 bits, the newer one 128.',
+  prefix: 'The front part of an address, which names the network. Its length is written after a slash.',
+  subnet: 'A part of a network with a block of addresses of its own, often separated by a router.',
+  'default gateway': 'The router that gets every packet for an address outside your own network.',
+  dhcp: 'The way a device asks for an address when it joins a network, and gets one on loan.',
+  lease: 'The time for which a device may keep its address. It’s usually renewed at half time.',
+  nat: 'Network address translation: a router swaps private addresses for its own public one and back.',
+  port: 'A number that tells which program or connection on a machine a packet is meant for.',
+  'routing table': 'A router’s list of address blocks, with the neighbor to use for each of them.',
+  'longest prefix match':
+    'If several rows of a routing table fit an address, the one with the most matching bits is used.',
+  bgp: 'The language in which networks tell each other which addresses can be reached through them.',
+  dns: 'The system that turns names such as shop.example into numbers. No single machine knows all of them.',
+  resolver: 'The machine that finds the number for a name on your behalf and remembers it for a while.',
+  ttl: 'Time to live: the number of seconds for which an answer may be used again without asking.',
+  cname: 'A record that makes one name a nickname for another one.',
+  mx: 'A record that names the machine which takes the mail for a name.',
+  'health check':
+    'A small question that’s asked every few seconds to find out whether a machine still works.',
+  anycast:
+    'Several places that announce the same address, so that routers lead everybody to the closest one.',
 }

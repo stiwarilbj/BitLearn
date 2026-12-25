@@ -1,3 +1,5 @@
+import type { Fault, Guide, Zone } from './names.ts'
+import type { Fake, Reply } from './routes.ts'
 import type { Band, Deal, Helper, Load, Mess, Pair } from './signals.ts'
 import type { Act, Cloud } from './net.ts'
 import type { Fix, Grip, Tongue, Way as Layout } from './access.ts'
@@ -323,6 +325,22 @@ export type Sims = {
   envelope: { bytes?: number }
   peers: { deal?: Partial<Deal> }
   choppy: { mess?: Partial<Mess> }
+  octets: { start?: string }
+  subnets: { guests?: number }
+  lease: { minutes?: number; visitors?: number }
+  nat: { open?: boolean }
+  eyeballs: { broken?: boolean; both?: boolean }
+  forward: { to?: string }
+  hijack: { fake?: Fake; reply?: Reply; checks?: boolean }
+  cables: { cut?: string[]; spare?: string }
+  url: { start?: string }
+  resolve: { name?: string }
+  stale: { ttl?: number }
+  records: { zone?: Partial<Zone> }
+  moving: { lead?: number; keep?: number }
+  answers: { policy?: Guide; down?: string[]; checks?: boolean }
+  lookalike: { start?: string }
+  vanished: { shop?: Fault }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1621,6 +1639,102 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Start a microwave and an upload, then find the trouble with three rows of pings.',
     course: 'Internet Fundamentals',
     numbers: 'quality upload oven evening cures',
+  },
+  octets: {
+    name: 'Thirty-two switches',
+    about: 'Flip the bits of an address and see who it belongs to.',
+    course: 'Internet Fundamentals',
+    numbers: 'flips own last number',
+  },
+  subnets: {
+    name: 'Cutting up a street',
+    about: 'Halve a block of 256 addresses until every group has its own part.',
+    course: 'Internet Fundamentals',
+    numbers: 'served blocks guests idle',
+  },
+  lease: {
+    name: 'Addresses on loan',
+    about: 'Run a day in a café and choose how long an address is lent.',
+    course: 'Internet Fundamentals',
+    numbers: 'away visitors asked minutes',
+  },
+  nat: {
+    name: 'The router’s notebook',
+    about: 'Send packets out and in, and watch the router swap the addresses.',
+    course: 'Internet Fundamentals',
+    numbers: 'guest lost back twins rows open',
+  },
+  eyeballs: {
+    name: 'IPv6 against IPv4',
+    about: 'Let two kinds of addresses race for the same page.',
+    course: 'Internet Fundamentals',
+    numbers: 'total broken both six',
+  },
+  forward: {
+    name: 'Which way out?',
+    about: 'Test packets against a routing table, and add a row of your own.',
+    course: 'Internet Fundamentals',
+    numbers: 'moved extra rows',
+  },
+  hijack: {
+    name: 'A false route',
+    about: 'Let an impostor claim somebody else’s addresses, and win them back.',
+    course: 'Internet Fundamentals',
+    numbers: 'wrong fake checks',
+  },
+  cables: {
+    name: 'Cables of the world',
+    about: 'Cut a cable, find out who is offline, and lay a spare one.',
+    course: 'Internet Fundamentals',
+    numbers: 'cuts offline full ping far',
+  },
+  url: {
+    name: 'Parts of an address',
+    about: 'Edit a web address and see who gets to read which part.',
+    course: 'Internet Fundamentals',
+    numbers: 'blue reviews shop found',
+  },
+  resolve: {
+    name: 'Who knows this name?',
+    about: 'Ask for a name and watch the question travel from the root to the shop.',
+    course: 'Internet Fundamentals',
+    numbers: 'out lookups ms name',
+  },
+  stale: {
+    name: 'Answers that expire',
+    about: 'Change a number and see how long the old one lives on in eight places.',
+    course: 'Internet Fundamentals',
+    numbers: 'last asks ttl right',
+  },
+  records: {
+    name: 'A zone to repair',
+    about: 'Correct the records of a shop until its website and its mail work.',
+    course: 'Internet Fundamentals',
+    numbers: 'works',
+  },
+  moving: {
+    name: 'Moving a website',
+    about: 'Plan a move so that nobody finds a closed door.',
+    course: 'Internet Fundamentals',
+    numbers: 'lost keep lead',
+  },
+  answers: {
+    name: 'The nearest answer',
+    about: 'Send nine cities to three data centers, and switch one of them off.',
+    course: 'Internet Fundamentals',
+    numbers: 'failed ping down checks',
+  },
+  lookalike: {
+    name: 'Who owns this name?',
+    about: 'Build a name that looks like a bank and find out who it belongs to.',
+    course: 'Internet Fundamentals',
+    numbers: 'front foreign odd real',
+  },
+  vanished: {
+    name: 'Four closed shops',
+    about: 'Find out with real commands why four websites are gone, and bring them back.',
+    course: 'Internet Fundamentals',
+    numbers: 'open runs',
   },
 }
 export type Sim<K extends SimName = SimName> = {

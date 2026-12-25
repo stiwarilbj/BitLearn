@@ -642,6 +642,26 @@ export const moves = {
   '1270 Wrap a message': 'Size of the message=1430',
   '1271 Run a small provider': 'Join the exchange, $700 > Host a video shelf, $150',
   '1272 Break a call, then repair it': 'Plug in a cable > Let calls go first in the router',
+  '1273 Flip the switches': 'Part 1, switch worth 16',
+  '1274 Give every group a street':
+    'Cut it in half > Block 128 > Cut it in half > Block 192 > Cut it in half',
+  '1275 Run the café for a day': 'An address is lent for=1',
+  '1276 Look over the router’s shoulder':
+    'The laptop asks a shop > The phone asks a shop > The shop answers > A friend knocks > Door 25565 always > A friend knocks',
+  '1277 Two ways race for a page': 'Open the page > wait 2500 > Race both ways',
+  '1278 Read the table like a router': 'A row for the new building > Bits that must match=26',
+  '1279 Win the visitors back': 'two even smaller halves > wait 4500',
+  '1280 Repair the map': 'Lagos–Fortaleza',
+  '1281 Take an address apart': 'Address=https://shop.example/lamps?color=blue#reviews',
+  '1282 Send the resolver around': 'Ask > wait 3200 > mail.shop.example > Ask > wait 1500',
+  '1283 Change the number and wait': 'Keep an answer for=2',
+  '1284 Repair a zone':
+    'A record of shop.example=203.0.113.10 > CNAME record of www.shop.example=shop.example > MX record of shop.example=mail.shop.example > A record of mail.shop.example=203.0.113.25 > TXT record of shop.example=v=spf1 a:mail.shop.example -all',
+  '1285 Plan the move': 'Cut the keeping time=30 > Leave the old server on for=1',
+  '1286 Send nine cities home': 'Stop Frankfurt > the nearest one > Check every 10 seconds',
+  '1287 Who does this name belong to?': 'With a tail',
+  '1288 Four shops, four reasons':
+    'dig +short lamp.example > whois lamp.example > Pay for another year > book.example > Correct the www record > tea.example > Let the old answer expire > bike.example > whois bike.example > Get a new certificate',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

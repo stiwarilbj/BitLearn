@@ -220,6 +220,22 @@ const views: { [K in SimName]: View<K> } = {
   envelope: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.EnvelopeSim }))),
   peers: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.PeersSim }))),
   choppy: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.ChoppySim }))),
+  octets: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.OctetsSim }))),
+  subnets: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.SubnetsSim }))),
+  lease: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.LeaseSim }))),
+  nat: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.NatSim }))),
+  eyeballs: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.EyeballsSim }))),
+  forward: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.ForwardSim }))),
+  hijack: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.HijackSim }))),
+  cables: lazy(() => import('./Routes.tsx').then((m) => ({ default: m.CablesSim }))),
+  url: lazy(() => import('./Names.tsx').then((m) => ({ default: m.UrlSim }))),
+  resolve: lazy(() => import('./Names.tsx').then((m) => ({ default: m.ResolveSim }))),
+  stale: lazy(() => import('./Names.tsx').then((m) => ({ default: m.StaleSim }))),
+  records: lazy(() => import('./Names.tsx').then((m) => ({ default: m.RecordsSim }))),
+  moving: lazy(() => import('./Names.tsx').then((m) => ({ default: m.MovingSim }))),
+  answers: lazy(() => import('./Names.tsx').then((m) => ({ default: m.AnswersSim }))),
+  lookalike: lazy(() => import('./Names.tsx').then((m) => ({ default: m.LookalikeSim }))),
+  vanished: lazy(() => import('./Names.tsx').then((m) => ({ default: m.VanishedSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
