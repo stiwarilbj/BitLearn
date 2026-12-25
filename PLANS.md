@@ -2,6 +2,42 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 14 · Human–Computer Interaction
+
+[Start the course](README.md#humancomputer-interaction) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/hci-0). A unit takes about 70 minutes, and its last lesson puts the other seven together. It’s good preparation for the interview case with the same number.
+
+### Seven questions to have ready
+
+Interviews about people and machines often begin with a story in which somebody made a mistake. Resist the wish to add a warning. Go through these questions first, since each one leads to a different kind of repair.
+
+| Ask yourself | It’s about | What usually helps |
+| --- | --- | --- |
+| Can they see or hear it at that moment? | Senses | Two channels, and a change that stands out |
+| What else are they doing? | Attention | Wait for a break, or use a sense that’s free |
+| What do they have to remember? | Memory | Put it on the screen, at the place where it’s needed |
+| How many steps is it, and which ones wait for each other? | Time | Remove a step from the longest chain |
+| Was it a slip, a lapse or a mistake? | Errors | Space and undo, a reminder, or a better picture of what’s going on |
+| What does a wrong guess of the machine cost? | Smart systems | Ask when it’s expensive, act when it can be undone |
+| How would I notice that I’m wrong? | Studies | A claim with a number, and enough people to test it |
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask who’s there, what they’re doing, and what went wrong last time. | One person at one moment, and not “the user”. |
+| 5–10 | Calculate: seconds, distances, errors per day or people per study. | A number that rules out at least one idea. |
+| 10–25 | Draw the plan and the screen, one part at a time. | Which human limit each part is for. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What still works, before what you’d change. |
+| 35–45 | Last questions. Say how you’d test it, and with whom. | A result that would make you give up the idea. |
+
+### Page balance and scope
+
+The 56 lessons have **392 pages**: 168 with text and a graphic (42.9%), 112 that mix text with something to try (28.6%) and 112 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal below listed the course as number 29 with 24 lessons and ended with this challenge: compare two interfaces using observed behavior and choose an informative follow-up test. That’s now lesson 1264, where you have 13 days for studies of two ticket machines. The units on safety and on new ways to interact are new. Visual design, forms and accessible web pages stay in [UI/UX Principles](README.md#uiux-principles), so the two courses hardly overlap.
+
 ## Part 13 · Terminal Commands
 
 [Start the course](README.md#terminal-commands) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/terminal-0). A unit takes about 70 minutes. Its last lesson is a small emergency, which is good practice before the two interview cases that belong to it.
@@ -74,7 +110,7 @@ Do it with a partner who has the guide open, or alone with a sheet of paper. The
 
 The 40 lessons have **280 pages**: 120 with text and a graphic (42.9%), 80 that mix text with something to try (28.6%) and 80 mostly hands-on (28.6%). There are no questions to answer.
 
-The original proposal below listed UI/UX Principles as number 30 with 24 lessons and ended with this challenge: repair a confusing interface and test it using a keyboard, a narrow screen and enlarged text. Each unit ends with a whole screen to repair, and unit four does all three tests. The fifth unit on research and testing is new. Theory about memory and attention stays with the proposed course on human-computer interaction.
+The original proposal below listed UI/UX Principles as number 30 with 24 lessons and ended with this challenge: repair a confusing interface and test it using a keyboard, a narrow screen and enlarged text. Each unit ends with a whole screen to repair, and unit four does all three tests. The fifth unit on research and testing is new. Theory about memory and attention has its own course, [Human–Computer Interaction](#part-14--humancomputer-interaction).
 
 ## Part 11 · Artificial Intelligence
 
@@ -222,7 +258,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -367,7 +403,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -589,7 +625,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -767,7 +803,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-113) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

@@ -169,7 +169,7 @@ A useful rule: whenever the system knows that something is different, and the di
         `Walking and talking work fine together. Reading and talking don't. The difference isn't how hard the tasks are. It's *what they need*. A person has one pair of eyes, one pair of hands, one voice and one inner voice for words, and each of them can only be busy with one demanding thing.
 
 Christopher Wickens turned this into a simple idea: people have several small tanks, not one big one. Trouble starts when two tasks drink from the same tank.`,
-        venn('Cooking', '', 'Podcast', 'lr'),
+        venn('Cooking', 'Mind', 'Podcast', 'lr'),
       ),
       page(
         'Which tank runs dry?',

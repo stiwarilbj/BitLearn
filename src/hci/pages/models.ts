@@ -250,7 +250,7 @@ Bonnie John, Wayne Gray and Michael Atwood calculated it first. Their model said
 Save a second somewhere else, and nothing changes. The gap next to it just gets wider. The new desk had saved keystrokes where the caller was talking anyway, and it had moved one of them to the end, where everything was waiting for it.`,
         links(
           'Fewer keys early|One more key late',
-          'Hidden behind the caller|On the longest chain',
+          'Behind the caller|On the longest chain',
           '0>0|1>1',
           'What changed|Where it is',
           [1],

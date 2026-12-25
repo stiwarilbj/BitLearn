@@ -32,7 +32,7 @@ test('backup validation strips unknown data and rejects malformed entries', () =
     {},
     { ...one, v: 2 },
     { ...one, stars: [] },
-    { ...one, last: { id: 1209, at: 5 } },
+    { ...one, last: { id: 1265, at: 5 } },
     { ...one, stars: { 2: '9' } },
     ...[{ step: 0, at: 1, answer: 'NaN' }, { at: 1, step: 3 }, { step: 0, at: -1 }, null].map((w) => ({
       ...one,

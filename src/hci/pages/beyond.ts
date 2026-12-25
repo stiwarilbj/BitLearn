@@ -39,7 +39,7 @@ On a screen, somebody has to make that happen. If the spots stay under the finge
         compare(
           'A remote control=Press “+” and look what happened.',
           'A thing=It moves with your hand, at once.',
-          mock('card', 'cells − | 100% | +*'),
+          mock('card', 'cells − | 100% | *+'),
           strip('finger|=|tree', [0, 2]),
         ),
       ),

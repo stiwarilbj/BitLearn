@@ -176,11 +176,7 @@ What he found has been confirmed many times. Forgetting is steep at the start an
         `Henry Roediger and Jeffrey Karpicke let students learn a text. One group read it a second time. The other closed it and wrote down what they remembered. After five minutes, the readers were ahead. After a week, it had turned around: 61% for those who had tested themselves, and 40% for the readers.
 
 Reading twice feels smooth, and we mistake smooth for learned. Getting something out of your own head feels hard, and that's exactly what strengthens it.`,
-        lines(
-          'Read twice:81 40|Wrote it down:75 61',
-          '5 minutes later, 1 week later',
-          'percent remembered',
-        ),
+        lines('Read twice:81 40|Wrote it:75 61', '5 minutes later, 1 week later', 'percent remembered'),
       ),
       page(
         'Everything at once, or bit by bit?',

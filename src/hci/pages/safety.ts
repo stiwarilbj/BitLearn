@@ -37,9 +37,7 @@ export default {
         `A nurse pumps in the wrong dose, a pilot sets the wrong number, an accountant pays a bill twice. The report says “human error”, somebody gets a talk, and the same thing happens again next year to someone else.
 
 People make mistakes all the time, and mostly the same ones. So an error is a clue about the design. The useful question isn't “who?” but “what made this easy to get wrong?”`,
-        loop(
-          'Something goes wrong|“Human error”|Somebody is sent to a training|Nothing about the machine changes',
-        ),
+        loop('Something goes wrong|“Human error”|A talk about being careful|The machine stays as it is'),
       ),
       page(
         'Three kinds, three moments',
@@ -266,7 +264,7 @@ So don't only check whether a number is allowed. Turn it into something people c
 
 So the person gets the two tasks people are worst at: staying alert while nothing happens, and doing something difficult without practice. And the better the machine works, the worse both of them get.`,
         loop(
-          'The machine gets better|People step in less often|They lose practice and stop watching|An emergency surprises them',
+          'The machine gets better|People step in less often|They lose their practice|An emergency surprises them',
         ),
       ),
       page(

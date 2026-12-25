@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Human–Computer Interaction review](#humancomputer-interaction-review)
 - [Terminal Commands review](#terminal-commands-review)
 - [UI/UX Principles review](#uiux-principles-review)
 - [Artificial Intelligence review](#artificial-intelligence-review)
@@ -39,6 +40,86 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Human–Computer Interaction review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-course.png) shows a head in profile with an eye, a hand on a button, and the loop between them. That loop opens the first lesson, and every unit looks at one stretch of it.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A departure board, as the eye gets it](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-fovea.png) | Only the spot you point at is sharp. The rest is as blurry as it is at the edge of your own view. |
+| [Sixty dangers and four layers](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-layers.png) | Every line is a danger, and most of them end at a layer. On a bad night, all four layers get weaker at once. |
+| [A gesture, cleaned up](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-gesture.png) | Four small pictures show how your line gets even points, a common angle and a common size. The bars below say how close it comes to each known shape. |
+| [Shuffled a thousand times](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-shuffle.png) | The hill is luck. The dashed line shows the real result, and the orange part beyond it is the p-value. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-interview.png) | The plan on the left and a sketch of the screen on the right. Both change with the step. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/HCI-dark.png) | Drawn screens stay light, as screens do. Lines, labels and dots keep their contrast. |
+
+### What the simulators can and can’t say
+
+Timings come from the reader’s own browser, so a slow screen adds some milliseconds, and one try isn’t an experiment. The text says so where it matters. Simulated people, such as the hundred drivers and the twelve testers, follow simple rules with numbers from the studies below. Each run has a fixed seed, and `tests/hci-models.test.mjs` checks that the results land where the text says they do.
+
+### Sources for numbers and cases
+
+**Seeing and attention**
+
+- **The gorilla:** [Simons and Chabris, 1999](https://journals.sagepub.com/doi/pdf/10.1068/i0386), about half miss it. For [radiologists](https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612), it was 20 of 24.
+- **The stranger behind the door:** [Simons and Levin, 1998](https://gwern.net/doc/psychology/cognitive-bias/illusion-of-depth/1998-simons.pdf)
+- **Phone calls while driving:** [Strayer and Johnston, 2001](https://www.psychologicalscience.org/journals/psychological-science/1467-9280.00386/)
+- **23 minutes and 15 seconds:** Gloria Mark in an [interview with Gallup](https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx)
+- **Interrupted nurses:** [Westbrook and others, 2010](https://pubmed.ncbi.nlm.nih.gov/20421552/)
+- **Alarms in hospitals:** [Joint Commission, 2013](https://digitalassets.jointcommission.org/api/public/content/f65e5c9df2b94000a99445e0a7877007)
+- **Watching for hours:** the [Mackworth clock](https://en.wikipedia.org/wiki/Mackworth_Clock)
+
+**Memory**
+
+- **Testing beats rereading:** [Roediger and Karpicke, 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/), with the [five-minute result](https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/)
+- **Smashed or hit:** [Loftus and Palmer, 1974](https://www.gwern.net/doc/psychology/cognitive-bias/1974-loftus.pdf)
+- **Half a million people and their passwords:** [Florêncio and Herley, 2007](https://www.microsoft.com/en-us/research/?p=154466). The advice on rules follows NIST SP 800-63B.
+- **Cold water:** the [peak–end rule](https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule)
+- **Half of all pills:** [World Health Organization, 2003](https://apps.who.int/iris/handle/10665/42682)
+- Forgetting curves, 10,000 photos and the cigar makers go back to Ebbinghaus (1885), Standing (1973) and Crossman (1959).
+
+**Movement and time**
+
+- **Bits per second:** [MacKenzie on Fitts’s law](https://www.yorku.ca/mack/hhci2018.html). The values for four devices are rounded, and studies differ.
+- **Tunnels:** Accot and Zhai, 1997
+- **Keystroke-level model:** Card, Moran and Newell, with the [usual operator times](https://en.wikipedia.org/wiki/Keystroke-level_model)
+- **The better desk that lost:** [Gray, John and Atwood, 1993](https://www.lri.fr/~mbl/FundHCI/papers/Gray-HCI93.pdf)
+- **Typing:** [136 million keystrokes](https://userinterfaces.aalto.fi/136Mkeystrokes/) on keyboards, and [37,000 people](https://userinterfaces.aalto.fi/typing37k) on phones
+- **Steady pointers:** the [1€ filter](https://gery.casiez.net/1euro/), 2012
+
+**Errors and safety**
+
+- **3.3 degrees or 3,300 feet:** [Air Inter flight 148](https://www.faa.gov/lessons_learned/transport_airplane/accidents/F-GGED). A mix-up of modes is the likely cause, and it was never proven.
+- **Four days of medicine in four hours:** [ISMP Canada, 2007](https://www.ismp-canada.org/download/reports/FluorouracilIncidentMay2007.pdf)
+- **Refusing odd numbers:** [Thimbleby and Cairns, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2935596)
+- **Taking over from a car:** [Eriksson and Stanton, 2017](https://eprints.soton.ac.uk/403717/)
+- **Checklists:** eight hospitals in 2009, and [101 in Ontario](https://pubmed.ncbi.nlm.nih.gov/24620866/), where deaths hardly changed
+- **The alert in Hawaii:** [report of the FCC](https://docs.fcc.gov/public/attachments/DOC-348923A2.pdf)
+- **App permissions:** [Felt and others, 2012](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2012/EECS-2012-26.html)
+- **Warnings that change their look:** [Anderson and others, 2015](https://scholarsarchive.byu.edu/facpub/9306)
+- **Irony of automation:** Lisanne Bainbridge, 1983
+
+**New ways to interact**
+
+- **The $1 recognizer:** [Wobbrock, Wilson and Li, 2007](https://depts.washington.edu/acelab/proj/dollar/index.html)
+- **Gaps between speakers:** [ten languages compared, 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/)
+- **A narrower view against sickness:** [Fernandes and Feiner, 2016](https://www.eurekalert.org/news-releases/825213)
+- The Midas touch comes from Robert Jacob (1990), and the three choices of a helper from Eric Horvitz (1999).
+
+**Studies**
+
+- **Twelve people:** [Caine, 2016](https://open.clemson.edu/computing_pubs/28), on the sample sizes at one conference
+- **87% or 63%:** [Golle, 2006](https://crypto.stanford.edu/~pgolle/papers/census.html), checking Latanya Sweeney’s number
+- **689,003 people who weren’t asked:** the [journal’s note of concern, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4115552)
+- Lostness comes from Pauline Smith (1996), the question about effort from NASA’s Task Load Index, and the three measures from ISO 9241-11.
+
+**Interview cases**
+
+- **The wrong Maria:** a [randomized trial](https://psnet.ahrq.gov/issue/understanding-and-preventing-wrong-patient-electronic-orders-randomized-controlled-trial), published in 2013. Typing initials, sex and age once more cut wrong orders by about 40%, and a box to click by about 16%. Clearer names for newborns [helped in another study](https://pubmed.ncbi.nlm.nih.gov/26169429/).
+- **The box on the wall:** the chance of survival falls by about [7 to 10% with every minute](https://lifenetems.org/scareport/) without a shock.
+
+Everything else in the cases is made up. The math comes from the functions in `src/hci/cases.ts`.
 
 ## Terminal Commands review
 

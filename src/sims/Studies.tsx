@@ -314,7 +314,8 @@ export function ShuffleSim({ set }: { set: Sims['shuffle'] }) {
       d
     for (let i = 0; i < times; i++) {
       d = deal(all, s.old.length, roll.current)
-      const slot = Math.round(d.gap)
+      // One of the bars starts exactly at the real result, so the colors tell the truth.
+      const slot = Math.floor(d.gap - real + 1e-9)
       next[slot] = (next[slot] ?? 0) + 1
       if (d.gap >= real - 1e-9) more++
     }
@@ -371,11 +372,11 @@ export function ShuffleSim({ set }: { set: Sims['shuffle'] }) {
           return (
             <rect
               key={g}
-              x={x(+g) - w / 2 + 1}
+              x={x(real + +g) + 1}
               y={150 - h}
               width={w - 2}
               height={h}
-              fill={+g >= Math.floor(real) ? '#ffb08a' : '#9fc3ff'}
+              fill={+g >= 0 ? '#ffb08a' : '#9fc3ff'}
             />
           )
         })}

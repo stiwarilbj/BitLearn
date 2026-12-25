@@ -530,7 +530,7 @@
 .iv-board .rd-code {
   font-size: 0.84em;
 }
-@media (min-width: 990px) {
+@media (min-width: 996px) {
   .iv-board {
     grid-template-columns: 1fr 292px;
   }

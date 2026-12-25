@@ -180,6 +180,7 @@ try {
     [1152, 'artificial-intelligence'],
     [1192, 'ui-ux-principles'],
     [1208, 'terminal-commands'],
+    [1264, 'human-computer-interaction'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)

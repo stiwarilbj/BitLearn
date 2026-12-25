@@ -111,23 +111,32 @@ Use a picture where an interactive part would only hide text.
 | `belt` | A pipe: every command with the text it hands on | `belt('ls photos\n  cat.jpg\n  sea.jpg\nwc -l\n  2')` |
 | `anatomy` | One command, taken apart | `anatomy('ls:the program\|-l:how\|photos:to what')` |
 | `keys` | The nine permissions of a file or folder | `keys('rwxr-x---')` |
+| `glimpse` | Letters that grow toward the edge, so all of them can be read at once | `glimpse('HKTNRESAZDUVLMGCOB')` |
+| `react` | The parts of a reaction, in milliseconds | `react('See:100:eye\|Decide:70:mind\|Move:70:hand')` |
+| `beats` | Tasks as keystrokes: K for a key, B for a click, P for pointing, H for changing hands, M for thinking | `beats('With the mouse:H P B\|With a shortcut:M K K')` |
+| `slices` | Layers of protection with holes. The arrow goes through, or stops at a layer | `slices('Label\|Pharmacy\|Alarm', 1)` |
+| `hills` | Two bell curves and a line between them, on a scale from 0 to 10 | `hills('Fine:3:1.1\|Trouble:7:1.1', 'low\|high', 5)` |
+| `strokes` | Drawn gestures, with or without points along the line | `strokes('circle:A circle\|check:A check', 16)` |
 | `trio` | Three things that only matter together | `trio('Private data\|Strangers\|A way out', 'Danger')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 Commands go into backticks, in the text and in labels. Whatever stands between backticks keeps its straight quotes and stars, so `rm "my notes.txt"` can be copied as it is.
 
+`mock('card.dark', …)` draws a dark screen, and `mock('phone.blur', …)` shows what’s left of one when you squint.
+
 Icons come from the words in the title. If one doesn’t fit, change the title or add a rule in `src/read/icons.ts`.
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 151 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 206 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
 - Repair tasks work well: a program with a wrong line, a circuit without its last gate, a query that counts twice.
 - The task shouldn’t be done when the page opens, and the text around it has to stay true if the reader skips it.
 - Show only the controls the task needs. The others wait under “More to try”.
-- Record a solution in `tests/moves.mjs` under `'<lesson> <page title>'`. The steps are the labels a reader would press, for example `'More: Neurons*2 > Train'`.
+- Record a solution in `tests/moves.mjs` under `'<lesson> <page title>'`. The steps are the labels a reader would press, for example `'More: Neurons*2 > Train'`. Four words help with simulators that need time or a hand: `wait 2` pauses, `glide` follows a tunnel, `trace` draws a shape, and `Label=value` sets a slider or a field.
+- **Let readers test themselves.** Reaction times, typing speed or a code from memory are the most convincing numbers there are. Draw their result next to the one from research, and never call it good or bad.
 - **`terminal` is a whole machine.** Pick one from `src/sims/machines.ts` or write a new one, and let `check` be a line of shell that succeeds when the task is done, such as `test -d trip`.
 - If no simulator fits, build one from the parts in `src/sims/kit.tsx`. The model goes into a `.ts` file without any drawing, so that Node can test it.
 
@@ -165,7 +174,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX and the terminal have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal and human–computer interaction have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

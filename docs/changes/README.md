@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-25 | [Human–Computer Interaction, a new course](2026-12-25-human-computer-interaction-course.md) | Part 14 with 56 lessons on 392 pages, 55 new simulators that often test the reader, and seven interview cases |
 | 2026-12-24 | [Terminal Commands, a new course](2026-12-24-terminal-course.md) | Part 13 with 16 lessons on 112 pages, a live Linux terminal, 18 new simulators and four interview cases |
 | 2026-12-24 | [UI/UX Principles, a new course](2026-12-24-ui-ux-course.md) | Part 12 with 40 lessons on 280 pages, 30 new simulators, web pages that change while you type, and five interview cases with sketches |
 | 2026-12-24 | [Artificial Intelligence, a new course](2026-12-24-artificial-intelligence-course.md) | Part 11 with 96 lessons on 672 pages, 26 new simulators, 121 programs and twelve interview cases |
