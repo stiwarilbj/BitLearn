@@ -603,7 +603,8 @@ export function topo(s: string, ways = ''): Art {
 // The last part marks moments: '0:120:the alarm rings'.
 export function ladder(names: string, s: string, marks = ''): Art {
   const mails = list(curly(s)).map((m) => {
-    const [way, at, till, text = ''] = m.split(':'),
+    const [way, at, till, ...rest] = m.split(':'),
+      text = rest.join(':'),
       [from, to] = way.split('>')
     return {
       from: +from,

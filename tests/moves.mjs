@@ -735,6 +735,18 @@ export const moves = {
   '1335 Two laptops, one router': 'Each one’s distance to the router=8 > Ask before talking',
   '1336 The cupboard with the switch':
     'Socket 4 > New cable > The next morning > Socket 6 > Unplug 6 > The next morning > Socket 5 > Other network',
+  '1337 Two addresses, one border': 'Bits for the network=19',
+  '1338 Four teams, 256 addresses':
+    'Guests: larger block > Guests: place earlier > Office: place earlier*2',
+  '1339 Two settings are wrong': 'Ana’s network=24 > Ana’s way out/10.0.0.1',
+  '1340 Make the list short': 'Size of the block=21 > Add a line for network 5',
+  '1341 Get the file through the tunnel':
+    'A firewall drops all error messages > Largest packet=1420 > Send the file',
+  '1342 Draw the map with dying packets': 'One life more*7',
+  '1343 Can the website recognize you?':
+    'Random for each place > Open a website > Café > Open a website > Office > Open a website',
+  '1344 Bring the two together':
+    '10.8: free > Move which office of the second company?/Lyon > 10.9: free > Move which office of the second company?/Porto > 10.10: free > Move which office of the second company?/Split > 10.11: free',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

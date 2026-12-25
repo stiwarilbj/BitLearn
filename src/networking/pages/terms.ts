@@ -22,4 +22,7 @@ export const terms: Record<string, string> = {
   vlan: 'A virtual local network: a group of sockets that behave as if they had a switch of their own.',
   trunk:
     'A cable between two switches that carries several networks. Each frame has a tag with its network.',
+  'longest match': 'The rule that a router uses if several lines fit: the one with the most bits wins.',
+  mtu: 'Maximum transmission unit: the largest packet that a link accepts. On most links, that’s 1,500 bytes.',
+  ttl: 'Time to live: a number in every IP packet. Each router takes one off, and at zero the packet is thrown away.',
 }

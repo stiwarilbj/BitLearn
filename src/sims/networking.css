@@ -603,3 +603,262 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Unit 3 */
+.nw-stencil {
+  display: grid;
+  gap: 12px;
+}
+.nw-stencil label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 640;
+}
+.nw-stencil input {
+  width: 150px;
+  padding: 5px 9px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper, var(--bg));
+  color: var(--ink);
+  font:
+    600 15px ui-monospace,
+    monospace;
+}
+.nw-stencil p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 0;
+  margin: 6px 0 0;
+}
+.nw-stencil p i {
+  width: 17px;
+  padding: 3px 0;
+  border: 1.5px solid #15171b;
+  margin-right: -1.5px;
+  background: #fff;
+  color: #15171b;
+  font:
+    700 13.5px ui-monospace,
+    monospace;
+  text-align: center;
+}
+.nw-stencil p .gap {
+  margin-right: 9px;
+}
+.nw-stencil p .net {
+  background: #9fc3ff;
+}
+.nw-stencil p .odd {
+  box-shadow: inset 0 -4px #1fa86c;
+}
+.nw-stencil p .odd.net {
+  background: #ffcf4a;
+}
+.nw-strip {
+  fill: var(--paper, var(--bg));
+  stroke: #8a93a3;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+.nw-allot {
+  display: grid;
+  gap: 7px;
+}
+.nw-allot > div {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1.2fr) auto minmax(0, 1.2fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  border-radius: 11px;
+}
+.nw-allot .ok {
+  border-color: #1fa86c;
+}
+.nw-allot .no {
+  border-color: #e4572e;
+}
+.nw-allot i {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #15171b;
+  border-radius: 5px;
+}
+.nw-allot b {
+  line-height: 1.2;
+  text-align: left;
+}
+.nw-allot small {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.nw-allot span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.nw-allot code {
+  min-width: 34px;
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+.nw-allot em {
+  color: var(--soft);
+  font-size: 13.5px;
+  font-style: normal;
+  text-align: left;
+}
+.nw-allot button {
+  display: grid;
+  place-content: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper, var(--bg));
+  color: var(--ink);
+  cursor: pointer;
+}
+.nw-allot button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nw-allot button svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 520px) {
+  .nw-allot > div {
+    grid-template-columns: 16px minmax(0, 1fr) auto auto;
+  }
+  .nw-allot em {
+    grid-column: 2 / -1;
+    order: 9;
+  }
+}
+.nw-zone {
+  fill: #ffcf4a;
+  fill-opacity: 0.16;
+  stroke: #c98a00;
+  stroke-width: 1.8;
+  stroke-dasharray: 6 6;
+}
+.nw-nets {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+}
+.nw-nets button {
+  padding: 9px 0;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  background: #cfe0ff;
+  color: #15171b;
+  font:
+    700 16px ui-monospace,
+    monospace;
+  cursor: pointer;
+}
+.nw-nets .north {
+  background: #ffe08a;
+}
+.nw-nets .sent {
+  box-shadow: 0 0 0 3.5px #1fa86c;
+}
+.nw-nets .wrong {
+  box-shadow: 0 0 0 3.5px #e4572e;
+}
+.nw-nets button[aria-pressed='true'] {
+  text-decoration: underline 3px;
+  text-underline-offset: 4px;
+}
+.nw-six {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.nw-six span {
+  display: grid;
+  gap: 3px;
+  padding: 9px 13px;
+  border: 2.5px solid #15171b;
+  border-radius: 11px;
+  background: #9fc3ff;
+  color: #15171b;
+}
+.nw-six span + span {
+  background: #ffcf4a;
+}
+.nw-six code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+.nw-six small {
+  font-size: 13px;
+}
+.nw-who {
+  display: inline-grid;
+  place-content: center;
+  width: 25px;
+  height: 25px;
+  border: 1.8px solid #15171b;
+  border-radius: 50%;
+  color: #15171b;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nw-land {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.nw-land button {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  min-height: 66px;
+  padding: 5px 7px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper, var(--bg));
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.nw-land small {
+  color: var(--soft);
+  font:
+    600 12px ui-monospace,
+    monospace;
+}
+.nw-land .north,
+.nw-land .south,
+.nw-land .clash {
+  border-color: #15171b;
+  color: #15171b;
+}
+.nw-land .north small,
+.nw-land .south small,
+.nw-land .clash small {
+  color: #4a505c;
+}
+.nw-land .north {
+  background: #ffe08a;
+}
+.nw-land .south {
+  background: #9fc3ff;
+}
+.nw-land .clash {
+  background: #ffb3a0;
+}

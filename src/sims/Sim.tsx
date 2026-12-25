@@ -284,6 +284,14 @@ const views: { [K in SimName]: View<K> } = {
   vlan: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.VlanSim }))),
   hidden: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.HiddenSim }))),
   silent: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.SilentSim }))),
+  mask: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.MaskSim }))),
+  allot: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.AllotSim }))),
+  gateway: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.GatewaySim }))),
+  summary: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.SummarySim }))),
+  mtu: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.MtuSim }))),
+  probe: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.ProbeSim }))),
+  slaac: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.SlaacSim }))),
+  merger: lazy(() => import('./Blocks.tsx').then((m) => ({ default: m.MergerSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

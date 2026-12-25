@@ -393,6 +393,14 @@ export type Sims = {
   vlan: object
   hidden: { gap?: number }
   silent: { round?: number }
+  mask: { front?: number }
+  allot: object
+  gateway: { front?: number; door?: '10.0.0.1' | '10.0.1.1' | 'none' }
+  summary: { front?: number }
+  mtu: { size?: number; mute?: boolean }
+  probe: object
+  slaac: object
+  merger: object
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2076,6 +2084,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Read the counters of a switch, find the cause, and change as little as possible.',
     course: 'Networking',
     numbers: 'fixed pulls',
+  },
+  mask: {
+    name: 'A stencil for addresses',
+    about: 'Move the border between network and device, and see which two addresses belong together.',
+    course: 'Networking',
+    numbers: 'same front',
+  },
+  allot: {
+    name: 'Dividing up a block',
+    about: 'Give four teams a block each. The sizes and the order decide whether everybody fits.',
+    course: 'Networking',
+    numbers: 'good waste',
+  },
+  gateway: {
+    name: 'Next door or out?',
+    about: 'Set a laptop’s network and its way out, and find out which places it can reach.',
+    course: 'Networking',
+    numbers: 'printer server world',
+  },
+  summary: {
+    name: 'One line for many',
+    about: 'Replace a list of networks with one short block, without catching a stranger’s.',
+    course: 'Networking',
+    numbers: 'wrong missed lines',
+  },
+  mtu: {
+    name: 'Too big for the tunnel',
+    about:
+      'Send a file through a narrow tunnel, with and without the message that says how narrow it is.',
+    course: 'Networking',
+    numbers: 'mute done packets',
+  },
+  probe: {
+    name: 'Packets with few lives',
+    about: 'Send packets that die on the way, and collect the notes to draw a map of the route.',
+    course: 'Networking',
+    numbers: 'found end',
+  },
+  slaac: {
+    name: 'An address you make yourself',
+    about: 'Build IPv6 addresses in three ways, and see whether a website can recognize you.',
+    course: 'Networking',
+    numbers: 'visits people places',
+  },
+  merger: {
+    name: 'Two companies, one plan',
+    about: 'Two companies used the same addresses. Move the offices until everybody can be reached.',
+    course: 'Networking',
+    numbers: 'clash lines',
   },
 }
 export type Sim<K extends SimName = SimName> = {
