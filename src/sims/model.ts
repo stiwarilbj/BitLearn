@@ -449,6 +449,14 @@ export type Sims = {
   spare: object
   flooded: object
   night: object
+  ceiling: {}
+  narrow: {}
+  inside: {}
+  tails: {}
+  helpers: {}
+  bigger: {}
+  rehearsal: {}
+  saleplan: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2473,6 +2481,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'The network is down at night. Decide what to do first, and watch the clock.',
     course: 'Networking',
     numbers: 'fixed minutes told',
+  },
+  ceiling: {
+    name: 'The ceiling',
+    about: 'Add visitors to a kitchen and watch the waiting time shoot up near its limit',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'load, takes, workers',
+  },
+  narrow: {
+    name: 'The narrowest place',
+    about: 'Widen a pipe with four parts, one by one, and see which one decides',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'through, cost',
+  },
+  inside: {
+    name: 'How many are inside',
+    about: 'Open the doors of a café and see how full it gets, and why it stops',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'come, most, ran',
+  },
+  tails: {
+    name: 'The slowest one percent',
+    about: 'Look at 1,000 answers in three ways, and at pages that need many of them',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'parts, pages, slow',
+  },
+  helpers: {
+    name: 'Ten cooks, one oven',
+    about: 'Add cooks until they stop helping, and then until they get in the way',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'faster, helpers, chat',
+  },
+  bigger: {
+    name: 'Bigger or more',
+    about: 'Build the same strength from one giant or many small machines, and break one',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'worst, cost, broken',
+  },
+  rehearsal: {
+    name: 'A dress rehearsal',
+    about: 'Put together a load test, and see how far its promise is from the truth',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'gap, hours',
+  },
+  saleplan: {
+    name: 'The night before the sale',
+    about: 'Plan a ticket sale with three sliders, and find what gives in first',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'busy, pay, minutes, servers',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -1306,3 +1306,19 @@ dialog .actions {
 .recap p {
   margin-top: 1em;
 }
+.unit .section {
+  margin: calc(34 * var(--s)) 0 0;
+  padding-bottom: calc(14 * var(--s));
+  font-size: calc(30 * var(--s));
+  font-weight: 835;
+}
+.unit:first-child .section {
+  margin-top: 0;
+}
+.unit .section small {
+  display: block;
+  margin-top: 0.2em;
+  color: var(--soft);
+  font-size: 0.68em;
+  font-weight: 530;
+}

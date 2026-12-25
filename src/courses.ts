@@ -204,6 +204,21 @@ export const networks = {
 export function isNetwork(l: Lesson): l is NetworkLesson {
   return 'network' in l
 }
+import { scaleLessons, scaleParts, scaleUnits, type ScaleLesson } from './scale/course.ts'
+export const scale = {
+  path: 'scalability-security-and-reliability',
+  title: 'Scalability, Security and Reliability',
+  lessons: scaleLessons,
+  units: scaleUnits,
+  parts: scaleParts,
+  art: './scale.webp',
+  alt: 'Three growing towers of servers, a purple shield with a keyhole and an orange life ring',
+  intro:
+    'Stay fast in a crowd, keep burglars out, and keep going when something breaks. Three skills that every running service needs.',
+}
+export function isScale(l: Lesson): l is ScaleLesson {
+  return 'scale' in l
+}
 export const courses = [
   machine,
   systems,
@@ -221,6 +236,7 @@ export const courses = [
   people,
   internet,
   networks,
+  scale,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -240,6 +256,7 @@ export const allLessons = [
   ...hciLessons,
   ...netLessons,
   ...networkLessons,
+  ...scaleLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -263,6 +280,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks
   if (isNet(lesson)) return internet
   if (isHci(lesson)) return people

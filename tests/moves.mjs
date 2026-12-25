@@ -808,6 +808,15 @@ export const moves = {
     'Each address may ask=1 > Write down only those who answer > The provider filters it far away',
   '1392 Your phone is ringing':
     'Tell everybody > Look up who changed what > Use the side entrance > Undo the last change',
+  // Scalability, Security and Reliability
+  '1393 Turn up the crowd': 'Visitors per second=300 > More: Cooks in the kitchen*4',
+  '1394 Widen the pipe': 'Widen Shop logic*4 > Widen Payment > Remember half > Widen Web page',
+  '1395 Open the doors': 'Come in per minute=12 > Minutes they stay=4 > Open the doors > wait 5600',
+  '1396 Three ways to look at it': 'The 99th of 100 > Servers that one page asks=40 > Slow answers=0.2',
+  '1397 Hire more cooks': 'Cooks=24 > Work that only one can do=6',
+  '1398 Build the same strength twice': 'Small > More: How many of them*8 > Machine 3',
+  '1399 Put together an honest test': 'Pretend visitors > They open different > A full database',
+  '1400 Plan the sale': 'People let in per minute=1000 > Minutes to pay=3 > Servers=12',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

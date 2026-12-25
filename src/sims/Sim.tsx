@@ -340,6 +340,14 @@ const views: { [K in SimName]: View<K> } = {
   spare: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.SpareSim }))),
   flooded: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.FloodedSim }))),
   night: lazy(() => import('./Faults.tsx').then((m) => ({ default: m.NightSim }))),
+  ceiling: lazy(() => import('./Load.tsx').then((m) => ({ default: m.CeilingSim }))),
+  narrow: lazy(() => import('./Load.tsx').then((m) => ({ default: m.NarrowSim }))),
+  inside: lazy(() => import('./Load.tsx').then((m) => ({ default: m.InsideSim }))),
+  tails: lazy(() => import('./Load.tsx').then((m) => ({ default: m.TailsSim }))),
+  helpers: lazy(() => import('./Load.tsx').then((m) => ({ default: m.HelpersSim }))),
+  bigger: lazy(() => import('./Load.tsx').then((m) => ({ default: m.BiggerSim }))),
+  rehearsal: lazy(() => import('./Load.tsx').then((m) => ({ default: m.RehearsalSim }))),
+  saleplan: lazy(() => import('./Load.tsx').then((m) => ({ default: m.SaleplanSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

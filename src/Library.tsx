@@ -5,6 +5,7 @@ import { UxIcon } from './ux/Art'
 import { HciIcon } from './hci/Art'
 import { NetIcon } from './net/Art'
 import { NetworkIcon } from './networking/Art'
+import { ScaleIcon } from './scale/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -46,7 +47,9 @@ import {
   isHci,
   isNet,
   isNetwork,
+  isScale,
   networks,
+  scale,
   isTerminal,
   people,
   internet,
@@ -89,7 +92,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isNetwork(l) && l.id % 8 !== 0 ? (
+      {isScale(l) && !l.last ? (
+        <ScaleIcon unit={l.unit} step={l.step} />
+      ) : isNetwork(l) && l.id % 8 !== 0 ? (
         <NetworkIcon unit={l.unit} step={(l.id - 1) % 8} />
       ) : isNet(l) && l.id % 8 !== 0 ? (
         <NetIcon unit={l.unit} step={(l.id - 1) % 8} />
@@ -122,7 +127,7 @@ export function Row({
       ) : (
         <Art
           i={
-            l.id % 8 === 0
+            isScale(l) || l.id % 8 === 0
               ? 7
               : l.unit === 0
                 ? l.id - 1
@@ -165,6 +170,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             people,
             internet,
             networks,
+            scale,
           ].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
@@ -211,6 +217,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
+        {course === scale && (
+          <a className="mock-start" href="#labs/scale-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
         {course === networks && (
           <a className="mock-start" href="#labs/networking-0">
             Open the interview guide <ArrowRight size={18} />
@@ -249,10 +260,16 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
       </section>
       <section className="units">
         {units.map((name, i) => {
-          const group = lessons.slice(8 * i, 8 * i + 8),
+          const group = lessons.filter((l) => l.unit === i),
             show = visible.includes(i)
+          const part = course === scale ? scale.parts.find((p) => p[1] === i) : undefined
           return (
-            <section className="unit" key={name}>
+            <section className={part ? 'unit part' : 'unit'} key={name}>
+              {part && (
+                <h2 className="section">
+                  {part[0]} <small>{part[2]}</small>
+                </h2>
+              )}
               <button
                 className="disclose"
                 aria-expanded={show}
@@ -262,7 +279,9 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
                   <small>Unit {i + 1}</small>
                   <b>{name}</b>
                 </span>
-                <span className="count">{group.filter((l) => p.work[l.id]?.finished).length} / 8</span>
+                <span className="count">
+                  {group.filter((l) => p.work[l.id]?.finished).length} / {group.length}
+                </span>
                 <ChevronDown />
               </button>
               {show && (
@@ -446,6 +465,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}
+      {course === scale && (
+        <a className="mock-start" href="#labs/scale-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
       {course === networks && (
         <a className="mock-start" href="#labs/networking-0">
           Open the interview guide <ArrowRight size={18} />
@@ -483,7 +507,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       <h2>The last lesson of each unit</h2>
       {units.map((u, i) => (
-        <button key={u} className="listitem" onClick={() => begin(lessons[i * 8 + 7].id, true)}>
+        <button
+          key={u}
+          className="listitem"
+          onClick={() => begin(lessons.findLast((l) => l.unit === i)!.id, true)}
+        >
           <Art i={7} />
           {u}
           <ChevronRight />
