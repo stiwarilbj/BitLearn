@@ -774,6 +774,15 @@ export const moves = {
   '1367 Begin and end a connection':
     'Ana calls > Say something > Ana hangs up > The server hangs up > Time passes',
   '1368 Free the ten gigabits': 'Window=6 > A driver that measures > Disks=1500',
+  '1369 Run three programs at once': 'Ana’s next line*2 > Next line*3 > Ana’s next line*2 > Next line*4',
+  '1370 Cut the stream': 'The length comes first > The second message contains a line break',
+  '1371 Hire the right staff': 'The same, plus cooks > Guests at the same time=6',
+  '1372 Bring a server back': 'The same, times a dice roll',
+  '1373 Send 300, get 738,263,040?': 'Ana writes in network order > Ben reads in network order',
+  '1374 Find the printer':
+    'Only those who joined the group > The router passes on questions to the group > Is there a printer here?',
+  '1375 Share out the guests': 'The least busy one > Ask each server regularly if it’s well',
+  '1376 Aim at a ghost': 'Your ping=200 > Updates per second=2 > The server turns back time',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

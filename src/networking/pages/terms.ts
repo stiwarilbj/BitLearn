@@ -45,4 +45,13 @@ export const terms: Record<string, string> = {
     'The first phase of a TCP connection: the sender doubles the amount each round until something gets lost.',
   'bandwidth-delay product':
     'Speed times the time there and back: how much has to be on its way to keep a line full.',
+  socket: 'A connection as a program sees it: something you can read from and write to, like a file.',
+  'event loop':
+    'A program that sleeps until one of its connections has something new, handles that, and sleeps again.',
+  'thundering herd':
+    'Many programs that wait for the same thing and all start moving at the same moment.',
+  'random jitter': 'A pause that’s partly rolled with dice, so that many programs don’t act in step.',
+  'network byte order': 'The order of bytes on the Internet: the largest part of a number goes first.',
+  multicast: 'Sending something to a group. Only devices that joined the group receive it.',
+  'load balancer': 'A machine that shares out requests for one address among several servers.',
 }

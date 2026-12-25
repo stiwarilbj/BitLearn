@@ -316,6 +316,14 @@ const views: { [K in SimName]: View<K> } = {
   nagle: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.NagleSim }))),
   states: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.StatesSim }))),
   longfat: lazy(() => import('./Reliable.tsx').then((m) => ({ default: m.LongfatSim }))),
+  socket: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.SocketSim }))),
+  chunks: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.ChunksSim }))),
+  waiter: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.WaiterSim }))),
+  backoff: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.BackoffSim }))),
+  endian: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.EndianSim }))),
+  discover: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.DiscoverSim }))),
+  balancer: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.BalancerSim }))),
+  lag: lazy(() => import('./Sockets.tsx').then((m) => ({ default: m.LagSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

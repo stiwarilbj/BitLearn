@@ -425,6 +425,14 @@ export type Sims = {
   nagle: object
   states: object
   longfat: { trip?: number }
+  socket: object
+  chunks: object
+  waiter: object
+  backoff: object
+  endian: object
+  discover: object
+  balancer: object
+  lag: { ping?: number }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2304,6 +2312,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find out what holds back a transfer over a fast line around the world.',
     course: 'Networking',
     numbers: 'speed many trip',
+  },
+  socket: {
+    name: 'A file that answers',
+    about: 'Run a server and two guests line by line, and see who has to wait for whom.',
+    course: 'Networking',
+    numbers: 'served refused',
+  },
+  chunks: {
+    name: 'A stream has no messages',
+    about: 'Three messages go into a stream. Decide how the receiver finds them again.',
+    course: 'Networking',
+    numbers: 'right tricky cuts',
+  },
+  waiter: {
+    name: 'Ten thousand guests, one waiter',
+    about: 'Compare four ways to serve many guests at the same time.',
+    course: 'Networking',
+    numbers: 'guests memory wait feast',
+  },
+  backoff: {
+    name: 'The server is back',
+    about: 'Two hundred phones want their server back. Choose when each one tries again.',
+    course: 'Networking',
+    numbers: 'last peak',
+  },
+  endian: {
+    name: 'Which end first?',
+    about: 'Send a number between two computers that store their bytes in a different order.',
+    course: 'Networking',
+    numbers: 'right always amount',
+  },
+  discover: {
+    name: 'Is there a printer here?',
+    about: 'Look for a printer among 24 devices, and don’t wake the lamps.',
+    course: 'Networking',
+    numbers: 'found woken away list',
+  },
+  balancer: {
+    name: 'One address, many machines',
+    about: 'Spread guests over four servers, even if one is slow or broken.',
+    course: 'Networking',
+    numbers: 'failed wait',
+  },
+  lag: {
+    name: 'Did the ball hit?',
+    about: 'Aim at a runner over a slow line, and let the server turn back time.',
+    course: 'Networking',
+    numbers: 'hit ping unfair',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -19,6 +19,11 @@ import {
   Building2,
   ArrowLeftRight,
   Scale,
+  Lamp,
+  Speaker,
+  Tablet,
+  Tv,
+  Watch,
   type LucideIcon,
 } from 'lucide-react'
 import type { Art } from './model'
@@ -48,6 +53,11 @@ export const gear: Record<string, LucideIcon> = {
   tree: TreePine,
   firewall: ShieldHalf,
   balancer: Scale,
+  lamp: Lamp,
+  speaker: Speaker,
+  tablet: Tablet,
+  tv: Tv,
+  watch: Watch,
 }
 
 // Noise that looks random and is the same every time
