@@ -906,6 +906,16 @@ export const moves = {
     'How bad does it sound? > Is anyone using it for attacks already? > Can it be reached from the internet?',
   '1463 Put the evening in order':
     'Earlier: Make a second key*4 > Earlier: Cancel the leaked key*3 > Earlier: Remove what the thief*2',
+  '1464 Three partners, one limit': 'A bucket of tokens > Allowed in 30 seconds=60 > The bucket holds=5',
+  '1465 Stand at the door': 'Never been here before > Ask for an account with a phone number',
+  '1466 Make the alarm believable': 'Only look at new devices > A second, different check on each alarm',
+  '1467 Server 3, 3:20 am':
+    'Pull the network cable > Copy the memory and the disk > Save the logs somewhere else > Change all passwords and keys > Build a new server from scratch',
+  '1468 Make it not worth stealing':
+    'Full name > Date of birth > ZIP code > Gender > Card number > Kept for=12',
+  '1469 Set the price': 'For each gap, you pay=1000 > You reply within=5 > Everywhere we have a door',
+  '1470 Prepare for Saturday':
+    'Who may decide on a weekend? > Logs in a place the thief can’t reach > Alarm for > Practice pulling the cable',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -520,6 +520,13 @@ export type Sims = {
   factory: {}
   patchday: {}
   leaknight: {}
+  limits: {}
+  robots: {}
+  intruder: {}
+  contain: {}
+  forget: {}
+  bounty: {}
+  breakin: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2970,6 +2977,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Put six tasks in order while the clock is running',
     course: 'Scalability, Security and Reliability',
     numbers: 'bill, down, data',
+  },
+  limits: {
+    name: 'Not so fast',
+    about: 'Count requests in two ways, and let three partners test your limit',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'steady, worst',
+  },
+  robots: {
+    name: 'Customers or robots?',
+    about: 'Six kinds of visitors come at 10 am. Decide what makes one suspicious',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'lost, robots',
+  },
+  intruder: {
+    name: 'Something isn’t right',
+    about: 'Tune an alarm that’s right 99 percent of the time and still nearly always wrong',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'right, missed, total',
+  },
+  contain: {
+    name: 'Lock it, but keep the traces',
+    about: 'A thief is on server 3. Choose what to do, step by step',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'lost, traces, clean, steps',
+  },
+  forget: {
+    name: 'What you don’t have',
+    about: 'Decide what a shop needs to know about people, and for how long',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'works, harm, crowd',
+  },
+  bounty: {
+    name: 'Pay someone to break in',
+    about: 'Set a reward for honest burglars, and find the cheapest year',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'total, found',
+  },
+  breakin: {
+    name: 'The weekend break-in',
+    about: 'Prepare on a quiet day for a break-in on Saturday at 2 am',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'affected, told, hours',
   },
 }
 export type Sim<K extends SimName = SimName> = {

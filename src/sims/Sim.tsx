@@ -411,6 +411,13 @@ const views: { [K in SimName]: View<K> } = {
   factory: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.FactorySim }))),
   patchday: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.PatchdaySim }))),
   leaknight: lazy(() => import('./Keys.tsx').then((m) => ({ default: m.LeaknightSim }))),
+  limits: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.LimitsSim }))),
+  robots: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.RobotsSim }))),
+  intruder: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.IntruderSim }))),
+  contain: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.ContainSim }))),
+  forget: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.ForgetSim }))),
+  bounty: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.BountySim }))),
+  breakin: lazy(() => import('./Defense.tsx').then((m) => ({ default: m.BreakinSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

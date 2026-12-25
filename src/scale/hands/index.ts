@@ -8,6 +8,7 @@ import threats from './threats.ts'
 import identity from './identity.ts'
 import rights from './rights.ts'
 import keys from './keys.ts'
+import defense from './defense.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...load,
@@ -19,4 +20,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...identity,
   ...rights,
   ...keys,
+  ...defense,
 }

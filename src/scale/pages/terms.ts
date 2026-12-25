@@ -91,4 +91,11 @@ export const terms: Record<string, string> = {
   'envelope encryption':
     'Locking data with small keys, and the small keys with one big key that never leaves its vault.',
   sbom: 'Software bill of materials: a complete list of all parts in a program.',
+  'rate limit': 'How often someone may ask in a certain time, so that something’s left for the others.',
+  'token bucket':
+    'A limit in which tokens drip into a bucket. Each request takes one, and a full bucket allows a short burst.',
+  'base rate':
+    'How common something is in the first place. If it’s rare, even a good test is mostly wrong.',
+  canary: 'A decoy that nobody has any business touching. If someone does, an alarm goes off.',
+  'bug bounty': 'A reward for people who find a gap in a system and report it.',
 }

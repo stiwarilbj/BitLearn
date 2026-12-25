@@ -9,9 +9,21 @@ import threats from './threats.ts'
 import identity from './identity.ts'
 import rights from './rights.ts'
 import keys from './keys.ts'
+import defense from './defense.ts'
 export { terms } from './terms.ts'
 
 export const taught = withHands(
-  { ...load, ...sharing, ...caching, ...stores, ...growth, ...threats, ...identity, ...rights, ...keys },
+  {
+    ...load,
+    ...sharing,
+    ...caching,
+    ...stores,
+    ...growth,
+    ...threats,
+    ...identity,
+    ...rights,
+    ...keys,
+    ...defense,
+  },
   tries,
 )
