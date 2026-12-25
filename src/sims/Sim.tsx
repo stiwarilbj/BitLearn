@@ -442,6 +442,14 @@ const views: { [K in SimName]: View<K> } = {
   gracefully: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.GracefullySim }))),
   outbox: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.OutboxSim }))),
   partner: lazy(() => import('./Partners.tsx').then((m) => ({ default: m.PartnerSim }))),
+  batches: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.BatchesSim }))),
+  canary: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.CanarySim }))),
+  bluegreen: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.BluegreenSim }))),
+  flags: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.FlagsSim }))),
+  expand: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.ExpandSim }))),
+  wayback: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.WaybackSim }))),
+  settings: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.SettingsSim }))),
+  friday: lazy(() => import('./Rollout.tsx').then((m) => ({ default: m.FridaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

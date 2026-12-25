@@ -12,6 +12,7 @@ import defense from './defense.ts'
 import targets from './targets.ts'
 import watch from './watch.ts'
 import partners from './partners.ts'
+import rollout from './rollout.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...load,
@@ -27,4 +28,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...targets,
   ...watch,
   ...partners,
+  ...rollout,
 }

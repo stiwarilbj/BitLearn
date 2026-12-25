@@ -951,6 +951,18 @@ export const moves = {
     'Save the order with a note > The mail service remembers > After sending, before',
   '1494 Save Friday evening':
     'Give up after 3 seconds > A room of its own > Hold the seat > A number for each payment',
+  '1495 Sixty changes, three mistakes': 'Changes in one release=0',
+  '1496 Watch the bird': 'It goes first to=1 > Then wait for=25 > Compare it with > Version 214',
+  '1497 Turn the sign': 'Build a second set > Warm up > Step=4',
+  '1498 Who gets to see it?':
+    'Main switch > Our own team > Volunteers > Not on old phones > Everyone else=10',
+  '1499 Rename a column, live':
+    'Add the new column > Write into both > Copy the old rows > Read from the new > Stop writing > Remove the old',
+  '1500 Five releases, five mistakes': 'Teach the old version > Send the first 100 > Only hide',
+  '1501 Five slips are waiting':
+    'A program checks the form > A program checks the sense > A second person > One server first',
+  '1502 Your Friday, your buttons':
+    'On Monday at 10 > A fix: some people > Now, to one percent > Remove an old column > On Monday at 10 > A fix: strangers > Now, to one percent > One click takes you back',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

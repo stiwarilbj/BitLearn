@@ -551,6 +551,14 @@ export type Sims = {
   gracefully: {}
   outbox: {}
   partner: {}
+  batches: {}
+  canary: {}
+  bluegreen: {}
+  flags: {}
+  expand: {}
+  wayback: {}
+  settings: {}
+  friday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3187,6 +3195,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Prepare for a Friday on which nobody answers',
     course: 'Scalability, Security and Reliability',
     numbers: 'sold, look, twice, days',
+  },
+  batches: {
+    name: 'Sixty changes',
+    about: 'Bring the same sixty changes out in large or small bundles',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'down, longest',
+  },
+  canary: {
+    name: 'One canary first',
+    about: 'Choose how many people get a new version first, and how long you watch',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'hurt, seen',
+  },
+  bluegreen: {
+    name: 'Two of everything for a minute',
+    about: 'Swap ten servers in three ways, with a broken version',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'trouble',
+  },
+  flags: {
+    name: 'A switch for every feature',
+    about: 'Decide who sees a new feature, without a new release',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'count, team, angry, on',
+  },
+  expand: {
+    name: 'Change the table while people eat',
+    about: 'Rename a column in six moves without a failed order',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'done, slips',
+  },
+  wayback: {
+    name: 'The way back',
+    about: 'Five releases that turn out to be mistakes. Which of them can be undone?',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'worst, lost',
+  },
+  settings: {
+    name: 'Settings are code, too',
+    about: 'Five small slips are waiting. Choose what stops them',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'minutes, slow',
+  },
+  friday: {
+    name: 'Friday, 4 pm',
+    about: 'Four things are ready, and the weekend is close',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'sum',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -117,4 +117,9 @@ export const terms: Record<string, string> = {
     'If something small breaks, the page gets a little worse, but it keeps working.',
   outbox:
     'A table with messages that still have to be sent. It’s saved together with the order, so nothing gets lost.',
+  'canary release':
+    'Giving a new version to a few people first, and to everyone else only if nothing breaks.',
+  'blue-green deployment':
+    'Two sets of servers side by side, one old and one new. A switch in front decides which one people get.',
+  'feature flag': 'A switch in the code. It decides who sees a new feature, without a new release.',
 }
