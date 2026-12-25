@@ -19,4 +19,20 @@ export const terms: Record<string, string> = {
   'load test': 'Pretend visitors that a program sends to a system, to see how much it can take.',
   'waiting room':
     'A simple page in front of a busy site. It shows people their place in line and lets them in a few at a time.',
+  stateless:
+    'Remembering nothing between two requests. Whatever has to be kept lives in a shared place, so any server can take over.',
+  'load balancer': 'A program in front of several servers that decides who gets the next request.',
+  'the power of two choices':
+    'Pick two servers by chance and take the emptier one. That avoids most of the long lines, with only two questions.',
+  affinity:
+    'Sending the same visitor to the same server, because it still has their data in memory. Also called a sticky session.',
+  'rendezvous hashing':
+    'A rule that finds a server for a name. Every server makes a bid calculated from both names, and the highest one wins. Also called highest random weight.',
+  autoscaling: 'A rule that adds servers when it gets busy and removes them when it’s quiet.',
+  serverless:
+    'You hand over a piece of a program, and the provider starts it when somebody needs it. You pay for the time it works.',
+  'cold start':
+    'The time before a sleeping program can answer, because it has to be fetched and started first.',
+  queue: 'A list of jobs that wait to be done. One program adds to it, and another works through it.',
+  batching: 'Doing many small things in one trip, because the trip costs more than the things.',
 }

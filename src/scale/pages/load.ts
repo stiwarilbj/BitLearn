@@ -22,7 +22,6 @@ import {
   table,
   wire,
   labels,
-  ruler,
 } from '../../read/model.ts'
 import { wait } from '../../sims/load.ts'
 
@@ -31,7 +30,7 @@ export default {
     [
       page(
         'Fine, fine, fine, broken',
-        `October 1, 2013. The United States opens a website where people can sign up for health insurance. Millions come on the first day. By that evening, six of them have managed to sign up.
+        `October 1, 2013. The United States opens a website where people can sign up for health insurance. Millions of people come. On the first day, six of them manage to sign up.
 
 The strange part is how *suddenly* such things happen. A site doesn't get a little slower with each new visitor. It stays quick for a long time, and then, within a few minutes, nothing works anymore. This lesson shows you why, and how to know in advance where that point is.`,
         lines(
@@ -244,10 +243,9 @@ That's why people who run big sites hardly look at averages. They sort all answe
             '{} is number 999. It took 1.5 seconds. That’s where the phone networks, the full disks and the biggest customers are.',
           ],
           (i) =>
-            ruler(
+            columns(
               ['p50:48', 'p50:48|p95:95', 'p50:48|p95:95|p99:98', 'p50:48|p95:95|p99:98|p99.9:1500'][i],
               ' ms',
-              true,
             ),
         ),
       ),
@@ -334,7 +332,7 @@ With four servers, you won't even notice. With forty, all of them are standing i
           'People in the team',
           '2|5|10|20',
           (n) =>
-            `With {} people, there are ${(n * (n - 1)) / 2} pairs who may have to agree on something. ${n < 6 ? 'That’s a chat over lunch.' : n < 15 ? 'That’s a weekly meeting.' : 'That’s a job of its own. At some point, one more person makes everybody slower.'}`,
+            `With {} people, there ${n < 3 ? 'is one pair' : `are ${(n * (n - 1)) / 2} pairs`} who may have to agree on something. ${n < 6 ? 'That’s a chat over lunch.' : n < 15 ? 'That’s a weekly meeting.' : 'That’s a job of its own. At some point, one more person makes everybody slower.'}`,
           (n) => columns(`People:${n}|Pairs:${(n * (n - 1)) / 2}`),
         ),
       ),
@@ -412,7 +410,7 @@ The same goes for repairs. With ten, you take one out, update it, put it back, a
 
 That's a perfectly good plan. Stack Overflow, one of the most visited sites for programmers, was known for running on a small handful of web servers for years, with a big database behind them. When you do have to split the database, unit 4 is waiting for you.`,
         table(
-          '|Bigger|More\nYour program|Stays as it is|Must not remember anything\nThe end|The largest machine you can buy|Far away\nOne breaks|All gone|A bit slower\nUpdates|At night, with a pause|One by one, in daylight\nGood for|The database|Everything in front of it',
+          'What,Bigger,More/The end,The largest you can buy,Far away/One breaks,All gone,A bit slower/Updates,At night with a pause,One by one in daylight/Good for,The database,What stands in front of it',
         ),
       ),
     ],
@@ -507,7 +505,7 @@ Then a band that hasn't played together for twenty years picks Curtain for its c
           (i) =>
             columns(
               [
-                'Now:40000|Inside:40000',
+                'Tickets:5000|People:40000',
                 'Clicks:20000|You can do:1800',
                 'Needed:95|You have:6',
                 'Want to pay:2500|Allowed:600',

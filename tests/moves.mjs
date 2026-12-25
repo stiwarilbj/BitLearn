@@ -817,6 +817,15 @@ export const moves = {
   '1398 Build the same strength twice': 'Small > More: How many of them*8 > Machine 3',
   '1399 Put together an honest test': 'Pretend visitors > They open different > A full database',
   '1400 Plan the sale': 'People let in per minute=1000 > Minutes to pay=3 > Servers=12',
+  '1401 Where did my book go?': 'In a shared store > Add*4 > Server A > Add',
+  '1402 Stand at the door': 'Ask two > Server 3 is three > Play > wait 7200',
+  '1403 Add a server, count the arrows': 'The highest bid > Add a server',
+  '1404 Write the rule for a day': '15 minutes > Add servers above=70',
+  '1405 Eighteen visits in an hour': 'More: Always awake > Keep a sleeping program=2',
+  '1406 Put it on the list': 'From a list > Workers at the list=8',
+  '1407 Fill the bus': 'Seats on the bus=10 > It leaves after at most=50',
+  '1408 Live through the first 20 minutes':
+    'A waiting room > Start 12 > Send the mails > Baskets in > 10:00, go! > wait 4900',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

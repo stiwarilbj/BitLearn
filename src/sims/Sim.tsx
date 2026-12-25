@@ -348,6 +348,14 @@ const views: { [K in SimName]: View<K> } = {
   bigger: lazy(() => import('./Load.tsx').then((m) => ({ default: m.BiggerSim }))),
   rehearsal: lazy(() => import('./Load.tsx').then((m) => ({ default: m.RehearsalSim }))),
   saleplan: lazy(() => import('./Load.tsx').then((m) => ({ default: m.SaleplanSim }))),
+  basket: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.BasketSim }))),
+  dealer: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.DealerSim }))),
+  sticky: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.StickySim }))),
+  staffing: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.StaffingSim }))),
+  coldstart: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.ColdstartSim }))),
+  backlog: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.BacklogSim }))),
+  bus: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.BusSim }))),
+  saleday: lazy(() => import('./Sharing.tsx').then((m) => ({ default: m.SaledaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -457,6 +457,14 @@ export type Sims = {
   bigger: {}
   rehearsal: {}
   saleplan: {}
+  basket: {}
+  dealer: {}
+  sticky: {}
+  staffing: {}
+  coldstart: {}
+  backlog: {}
+  bus: {}
+  saleday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2529,6 +2537,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Plan a ticket sale with three sliders, and find what gives in first',
     course: 'Scalability, Security and Reliability',
     numbers: 'busy, pay, minutes, servers',
+  },
+  basket: {
+    name: 'Any server will do',
+    about: 'Fill a basket while three servers take turns, and then break one of them',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'seen, put, lost, killed, used',
+  },
+  dealer: {
+    name: 'Who gets the next one?',
+    about: 'Hand out jobs to eight servers in four ways, and watch the lines grow',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'worst, steps, lame, asks',
+  },
+  sticky: {
+    name: 'Same guest, same table',
+    about: 'Add a server and see how many guests have to change their table',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'moved, tables, before',
+  },
+  staffing: {
+    name: 'More staff by the hour',
+    about: 'Set the rule that adds servers over a day, and see when it comes too late',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'late, hours',
+  },
+  coldstart: {
+    name: 'The first one waits',
+    about: 'Decide how long sleeping programs stay in memory, and who has to wake them',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'cold, minutes, waits',
+  },
+  backlog: {
+    name: 'Do it later',
+    about: 'Move slow work onto a list and see how long the list gets',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'answer, empty, workers, aside',
+  },
+  bus: {
+    name: 'Wait for the bus',
+    about: 'Fill a bus before it leaves, and trade trips against waiting',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'trips, wait, load',
+  },
+  saleday: {
+    name: 'The sale opens at ten',
+    about: 'Prepare a ticket sale with five measures, and live through its first 20 minutes',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'lost, end, cost, ran',
   },
 }
 export type Sim<K extends SimName = SimName> = {
