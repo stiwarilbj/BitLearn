@@ -866,4 +866,17 @@ export const interviews = {
     'until you close > only with a click > Only through a lock > Hidden from scripts',
   'Eight in the evening':
     'runs when the page > is marked as important > as large as the screen > Lower pictures wait > The chat window',
+  'A camera on the far barn': '5 GHz radio > Height of the masts=9 > Rain=50',
+  'The school with one big network':
+    'Agree on a tree > Cable between 1 and 2 > Cable between 4 and 5 > Shout once > One hop further*4',
+  'Forty branches, one plan':
+    '10.8: free > Move which office of the second company?/Lyon > 10.9: free > Move which office of the second company?/Porto > 10.10: free > Move which office of the second company?/Split > 10.11: free',
+  'A detour for the hospital':
+    'More: Lines > Each line works=0 > All in the same trench > All on the same socket > Switches over by itself',
+  'The backup eats the phone calls': 'The backup lets everybody else',
+  'Why is the copy so slow?': 'Window=6 > Connections at once=32',
+  'A server for 100 players': 'Your ping=100 > Updates per second=2 > The server turns back time',
+  'Three floors of servers': 'More: Switches below > More: Switches above*2',
+  'The change that locked us out':
+    'Undo by itself in 10 minutes > Switch to the new rules > Wait 5 minutes*2 > Read the new rules once more > Switch to the new rules',
 }
