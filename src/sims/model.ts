@@ -409,6 +409,14 @@ export type Sims = {
   flows: object
   deals: object
   ringroad: { every?: number }
+  delays: object
+  jam: { load?: number }
+  bloat: object
+  serve: object
+  bucket: object
+  early: object
+  smooth: { shake?: number }
+  rushhour: object
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2190,6 +2198,56 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Tune how fast a ring notices a failure, without letting it panic.',
     course: 'Networking',
     numbers: 'worst alarms cut',
+  },
+  delays: {
+    name: 'Where the time goes',
+    about:
+      'Stretch the cables, speed up the line and see which part of a packet’s journey takes the longest.',
+    course: 'Networking',
+    numbers: 'far km line all',
+  },
+  jam: {
+    name: 'Nearly full is too full',
+    about: 'Raise the load on a router and watch the line of waiting packets get out of hand.',
+    course: 'Networking',
+    numbers: 'wait load steady',
+  },
+  bloat: {
+    name: 'The kind buffer',
+    about: 'Upload a video and watch your ping. Then change how much the router keeps in store.',
+    course: 'Networking',
+    numbers: 'ping use',
+  },
+  serve: {
+    name: 'Who goes first?',
+    about: 'A call, a video and a download share a line. Choose the rule that decides who’s next.',
+    course: 'Networking',
+    numbers: 'call video share cheat',
+  },
+  bucket: {
+    name: 'A bucket of tokens',
+    about:
+      'Set the refill and the size of a bucket, so that short bursts pass and constant use is limited.',
+    course: 'Networking',
+    numbers: 'photo broken hog',
+  },
+  early: {
+    name: 'Say it early',
+    about: 'Twelve senders share a line. Choose how they find out that it’s getting full.',
+    course: 'Networking',
+    numbers: 'lost wait use',
+  },
+  smooth: {
+    name: 'Smooth it out',
+    about: 'Hold back the words of a call for a moment, so that late ones still make it.',
+    course: 'Networking',
+    numbers: 'late total shake',
+  },
+  rushhour: {
+    name: 'A day on the office line',
+    about: 'Two meetings, one big backup and a line that’s too small for both at once.',
+    course: 'Networking',
+    numbers: 'clear late start',
   },
 }
 export type Sim<K extends SimName = SimName> = {

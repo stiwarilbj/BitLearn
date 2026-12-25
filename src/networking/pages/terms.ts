@@ -32,4 +32,10 @@ export const terms: Record<string, string> = {
   bgp: 'Border Gateway Protocol: how independent networks tell each other what can be reached through them.',
   'route leak':
     'When a network passes on routes that it should have kept to itself, and attracts traffic it can’t carry.',
+  bandwidth: 'How many bits fit through a line per second.',
+  latency: 'How long it takes until something arrives at the other end.',
+  codel:
+    'Controlled Delay: a router watches how long packets wait and drops one if the wait doesn’t go away.',
+  ecn: 'Explicit Congestion Notification: a router marks a packet to say that it’s getting full, instead of dropping it.',
+  jitter: 'How much the delay changes from packet to packet.',
 }

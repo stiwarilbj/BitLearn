@@ -756,6 +756,14 @@ export const moves = {
   '1351 Decide who hears what':
     'Tell Big A about Friend > Tell Big B about Friend > Tell Friend about Big A > Tell Big B about Big A > Tell Friend about Big B > Tell Big A about Big B',
   '1352 Keep the call alive': 'Say hello every=30 > Work out the detour in advance',
+  '1353 Stretch and squeeze a packet': 'Line speed=3',
+  '1354 Watch a line get out of hand': 'Load=80',
+  '1355 Upload and call at the same time': 'Drop one when the wait gets long > Buffer in the router=5',
+  '1356 Three flows, one line': 'Everybody in turn',
+  '1357 Fill the bucket': 'Size of the bucket=16 > Somebody who never stops',
+  '1358 Twelve senders, one line': 'Mark one early > Begin when it’s=5',
+  '1359 Rescue a phone call': 'Hold everything back for=100',
+  '1360 Plan the day': 'Backup starts at=19 > The backup lets everybody else',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

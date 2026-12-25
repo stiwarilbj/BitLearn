@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { gear } from '../read/Topo'
+import { paint } from './kit'
 import './net.css'
 import './networking.css'
 
@@ -127,6 +128,31 @@ export function Memory(p: {
           )}
         </tbody>
       </table>
+    </div>
+  )
+}
+// A bar whose pieces show where the time goes, with a legend below
+export function Share(p: {
+  label: string
+  parts: (readonly [string, number])[]
+  say: (n: number) => string
+}) {
+  return (
+    <div className="nw-outage" role="img" aria-label={p.label}>
+      <p>
+        {p.parts.map(
+          ([name, n], i) =>
+            n > 0 && <i key={name} style={{ flexGrow: n, background: paint(i) }} title={name} />,
+        )}
+      </p>
+      <ul>
+        {p.parts.map(([name, n], i) => (
+          <li key={name}>
+            <i style={{ background: paint(i) }} />
+            {name} <b>{p.say(n)}</b>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

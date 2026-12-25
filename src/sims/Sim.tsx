@@ -300,6 +300,14 @@ const views: { [K in SimName]: View<K> } = {
   flows: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.FlowsSim }))),
   deals: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.DealsSim }))),
   ringroad: lazy(() => import('./Paths.tsx').then((m) => ({ default: m.RingroadSim }))),
+  delays: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.DelaysSim }))),
+  jam: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.JamSim }))),
+  bloat: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.BloatSim }))),
+  serve: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.ServeSim }))),
+  bucket: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.BucketSim }))),
+  early: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.EarlySim }))),
+  smooth: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.SmoothSim }))),
+  rushhour: lazy(() => import('./Queues.tsx').then((m) => ({ default: m.RushhourSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

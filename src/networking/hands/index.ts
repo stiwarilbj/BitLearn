@@ -3,5 +3,6 @@ import wire from './wire.ts'
 import lan from './lan.ts'
 import blocks from './blocks.ts'
 import paths from './paths.ts'
+import queues from './queues.ts'
 
-export const tries: Record<number, [Page, Page]> = { ...wire, ...lan, ...blocks, ...paths }
+export const tries: Record<number, [Page, Page]> = { ...wire, ...lan, ...blocks, ...paths, ...queues }

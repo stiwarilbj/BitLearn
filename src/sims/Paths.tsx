@@ -17,7 +17,7 @@ import {
   Stats,
   Toggle,
 } from './kit'
-import { Cable, Cross, Device, Memory, n0, Under, type Point, type Tone } from './Gear'
+import { Cable, Cross, Device, Memory, n0, Share, Under, type Point, type Tone } from './Gear'
 import type { Sims } from './model'
 import { reseed } from './goal'
 import * as p from './paths'
@@ -816,22 +816,11 @@ export function RingroadSim({ set }: { set: Sims['ringroad'] }) {
           />
         ))}
       </Stage>
-      <div className="nw-outage" role="img" aria-label={`${n0(now.all)} milliseconds of silence`}>
-        <p>
-          {times.map(
-            (t, i) =>
-              t > 0 && <i key={i} style={{ flexGrow: t, background: paint(i) }} title={parts[i]} />,
-          )}
-        </p>
-        <ul>
-          {times.map((t, i) => (
-            <li key={i}>
-              <i style={{ background: paint(i) }} />
-              {parts[i]} <b>{n0(t)} ms</b>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Share
+        label={`${n0(now.all)} milliseconds of silence`}
+        parts={parts.map((name, i) => [name, times[i]] as const)}
+        say={(t) => n0(t) + ' ms'}
+      />
       <Say>
         <b>{n0(now.all)} ms of silence.</b>{' '}
         {now.all <= 100

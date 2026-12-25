@@ -4,6 +4,7 @@ import wire from './wire.ts'
 import lan from './lan.ts'
 import blocks from './blocks.ts'
 import paths from './paths.ts'
+import queues from './queues.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...wire, ...lan, ...blocks, ...paths }, tries)
+export const taught = withHands({ ...wire, ...lan, ...blocks, ...paths, ...queues }, tries)
