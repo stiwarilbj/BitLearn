@@ -474,7 +474,7 @@ So a careful API gives out pages: twenty entries and a note where to continue. T
     ],
     [
       page(
-        'You can’t call it back',
+        'Strangers rely on it',
         `As soon as somebody uses your API, you've made a promise. If you rename \`price\` to \`cost\`, your own page still works, and an app you've never heard of breaks at a stranger's place.
 
 Adding a new field is nearly always fine. Removing or renaming one isn't. If it has to be, offer the new form next to the old one, tell people, and give them a year. A good API is boring in the best sense: it does tomorrow what it did today.`,

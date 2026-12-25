@@ -92,7 +92,7 @@ It sounds far-fetched, and researchers have done it many times, with health site
         'You’re always trusting somebody',
         `So the question is never “Am I invisible?” It's “Who can see it now, and do I trust them more?” In a hotel abroad, a VPN run by your employer is a good trade. A free one from an unknown company may be a bad one, since they have to earn their money somehow.
 
-For most people on most days, the lock is what counts. It makes the café irrelevant. That's a quiet triumph: in 2014, fewer than a third of all pages were loaded this way, and today nearly all of them are.`,
+For most people on most days, the lock is what counts. It makes the café irrelevant. That's a quiet triumph: in 2013, barely more than a quarter of all pages were loaded this way, and today nearly all of them are.`,
         cheat(
           'On a strange network',
           'The padlock: Enough for the page and your words|Site names: Lock the questions in the browser’s settings|VPN: Moves the trust, doesn’t remove it|A warning: Never click it away here',

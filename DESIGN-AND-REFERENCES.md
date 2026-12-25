@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Internet Fundamentals review](#internet-fundamentals-review)
 - [Human–Computer Interaction review](#humancomputer-interaction-review)
 - [Terminal Commands review](#terminal-commands-review)
 - [UI/UX Principles review](#uiux-principles-review)
@@ -40,6 +41,69 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Internet Fundamentals review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-course.png) shows a globe with a few places joined by lines, the small router that connects a home to it, and a letter on its way. Those three come back in every unit.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A flat from above](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-wifi.png) | The color of a square is the signal there. Thick lines are concrete, and they cost more than distance. |
+| [A false rumor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-hijack.png) | Red networks believe the impostor. The smaller block wins, however far away it is. |
+| [A letter to a server](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-letter.png) | The yellow sheet can be edited freely, and the answer below follows the rules of HTTP, mistakes included. |
+| [A secret made in public](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-mixing.png) | Both sides end up with the same color. The listener in the middle sees both mixtures and can’t get there. |
+| [What a page waits for](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-waterfall.png) | Bars show when each file is found and loaded, and the small screens show what people see at that moment. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-interview.png) | The plan with its numbered ways, and a sketch that belongs to this step. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Internet-dark.png) | Colored parts keep dark text, and lines and labels stay readable. |
+
+### What the simulators can and can’t say
+
+Nothing here measures the reader’s own connection, and nothing is sent anywhere. The simulators calculate: light covers 200 kilometers per millisecond in glass, cables are a bit longer than the straight line, and a lost packet comes back after three repeated receipts or a long silence. They leave out a lot, such as faster recovery in newer versions of TCP. `tests/net-models.test.mjs` checks that they agree with the text and with each other, and that the same input always gives the same result.
+
+Pages about attacks explain how a forged page or a nasty comment works, so that people can protect themselves. The comments in the guestbook are only drawn. No text that’s typed there is ever run.
+
+### Sources for numbers and cases
+
+**Cables, air and satellites**
+
+- **99% of the traffic between countries, and 150 to 200 broken cables a year:** [ITU on submarine cables](https://www.itu.int/en/mediacentre/backgrounders/Pages/submarine-cable-resilience.aspx) and the [Internet Society, 2025](https://www.internetsociety.org/resources/policybriefs/2025/enhancing-the-resilience-of-submarine-internet-infrastructure/)
+- **Satellites close to the Earth:** [measurements by Starlink](https://starlink.com/updates/network-update), so by the provider itself. The simulator only calculates the distance.
+
+**Addresses and routes**
+
+- **Half of Google’s visitors over IPv6 on one Saturday:** [APNIC, 2026](https://blog.apnic.net/2026/04/28/google-hits-50-ipv6)
+- **The day a country took down YouTube:** the [case study by RIPE NCC](https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/), with the times in the lesson
+- **When a loan is renewed:** [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131)
+
+**Names**
+
+- **13 names, 12 operators and about 2,000 machines:** [root-servers.org](https://root-servers.org/faq/)
+- **The outage that took itself out:** [Facebook on October 4, 2021](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/), and [what it looked like from outside](https://blog.cloudflare.com/october-2021-facebook-outage)
+
+**Delivery**
+
+- **The day the net choked:** [Jacobson and Karels, 1988](https://www.cs.princeton.edu/courses/archive/fall17/cos561/papers/TCP88.pdf). The drop from 32,000 to 40 bits per second is in the first paragraph.
+- **Listening for the queue:** [Google on BBR, 2017](https://cloud.google.com/blog/products/networking/tcp-bbr-congestion-control-comes-to-gcp-your-internet-just-got-faster)
+- **A fifth of all requests over HTTP/3:** [a summary of Cloudflare’s numbers](https://technologychecker.io/blog/http-protocol-adoption), 2026
+
+**Trust**
+
+- **27% of all pages in 2013:** the [EFF on ten years of encrypting the web](https://www.eff.org/deeplinks/2023/08/celebrating-ten-years-encrypting-web-lets-encrypt)
+- **Shorter lives for certificates:** 398 days, 200 since March 2026, 47 from March 2029, [explained by DigiCert](https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days)
+- **32 million phones without data:** the expired certificate at Ericsson, [reported in December 2018](https://www.theregister.com/2018/12/06/ericsson_o2_telefonica_uk_outage/)
+- **Half of all phishing sites with a padlock:** [Krebs on Security, 2018](https://krebsonsecurity.com/2018/11/half-of-all-phishing-sites-now-have-the-padlock/)
+- **New puzzles against quantum computers:** [NIST, August 2024](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards)
+- **Cookies that stay at home:** [Chromium on SameSite, 2020](https://blog.chromium.org/2020/02/samesite-cookie-changes-in-february.html)
+- The trick for making a secret in public comes from Whitfield Diffie and Martin Hellman (1976).
+
+**Speed**
+
+- **2.5 seconds for three out of four visits:** [web.dev on Largest Contentful Paint](https://web.dev/articles/lcp)
+- **About 2.5 megabytes and 70 requests for a page:** [Web Almanac, 2025](https://almanac.httparchive.org/en/2025/page-weight)
+- **A valid setting and 85% errors:** [Fastly on June 8, 2021](https://www.fastly.com/blog/summary-of-june-8-outage)
+- **Somebody else’s account from a shared copy:** [Valve on Steam at Christmas 2015](https://store.steampowered.com/oldnews/19852)
+
+The interview cases are made up. Their math comes from the functions in `src/net/cases.ts`.
 
 ## Human–Computer Interaction review
 

@@ -22,8 +22,9 @@ Where the project stands and what changed, updated with every change. For the de
 | UI/UX Principles                     | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
 | Terminal Commands                    | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
 | Human–Computer Interaction           | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| Internet Fundamentals                | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 
-All fourteen courses are complete: 1,264 lessons, 8,766 pages, 2,572 programs you can change and run, and 206 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All fifteen courses are complete: 1,320 lessons, 9,158 pages, 2,628 programs you can change and run, and 262 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -36,6 +37,7 @@ Newest first.
 
 ### 2026-12-25
 
+- **Internet Fundamentals, a new course.** Part 15 has 56 lessons that follow one tap through packets, addresses, names, delivery, HTTP, trust and speed. It comes with 56 new simulators of small networks that you can break and repair, 56 programs, many with an invented internet, and seven interview cases. Code on colored buttons is now readable in the dark theme, in all courses. [Details](changes/2026-12-25-internet-fundamentals-course.md)
 - **Human–Computer Interaction, a new course.** Part 14 has 56 lessons on seeing and hearing, attention, memory, movement and time, errors, new ways to interact, and studies you can trust. It comes with 55 new simulators, and in many of them you test yourself. There are 56 programs to change and run, and seven interview cases with sketches. Wide plans in interviews are no longer cut off next to a sketch, in all courses. [Details](changes/2026-12-25-human-computer-interaction-course.md)
 
 ### 2026-12-24

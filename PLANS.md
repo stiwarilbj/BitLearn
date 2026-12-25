@@ -2,6 +2,42 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 15 · Internet Fundamentals
+
+[Start the course](README.md#internet-fundamentals) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/net-0). A unit takes about 70 minutes, and its last lesson puts the other seven together. It’s good preparation for the interview case with the same number.
+
+### Seven questions to have ready
+
+“What happens when you open a web page?” is probably the most common opening question there is. A list of protocols answers it badly. A better answer follows one request and says at each stop what could go wrong there. The same seven questions also find most faults.
+
+| Ask yourself | It’s about | A quick way to check |
+| --- | --- | --- |
+| Does anything leave the house? | Wi-Fi and the first router | `ping` the router, then something outside |
+| Do I have an address, and does the way there exist? | Addresses and routes | Look for 169.254, then `traceroute` |
+| Does the name lead to the right number? | DNS and old answers | `dig`, then ask the source directly |
+| Does the door open, and does everything arrive? | Ports, TCP and UDP | Refused quickly, or silent for a long time? |
+| What exactly was asked, and whose move is it now? | HTTP | The verb and the first digit of the answer |
+| Who can read it, and who says that’s them? | Locks, certificates and cookies | Read the certificate before you click on |
+| What is everybody waiting for? | Speed, copies and dead zones | The longest chain in the network panel |
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what people see when it fails, and since when. | A question whose answer rules out half of the causes. |
+| 5–10 | Calculate: round trips, packets a second, addresses or copies. | A rough number, and what it means for the plan. |
+| 10–25 | Draw the way of one request, one part at a time. | What each part remembers, and for how long. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | How you’d go back, before how you’d go on. |
+| 35–45 | Last questions. Say how you’d notice the next outage first. | A check that runs without you. |
+
+### Page balance and scope
+
+The 56 lessons have **392 pages**: 168 with text and a graphic (42.9%), 112 that mix text with something to try (28.6%) and 112 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal below listed the course as number 14 with 24 lessons and ended with this challenge: rebuild the sequence behind a page load, a form submission and a cached reload. That’s now lesson 1320, where a visitor from Sydney does all three with a shop in Frankfurt. Sea cables, Wi-Fi, routes between networks, forged pages, copies around the world and pages that work offline are new. How machines agree with each other stays in [Distributed Systems](README.md#distributed-systems).
+
 ## Part 14 · Human–Computer Interaction
 
 [Start the course](README.md#humancomputer-interaction) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/hci-0). A unit takes about 70 minutes, and its last lesson puts the other seven together. It’s good preparation for the interview case with the same number.
@@ -258,7 +294,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-115) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -403,7 +439,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-115) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -625,7 +661,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-115) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -803,7 +839,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-114) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-115) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

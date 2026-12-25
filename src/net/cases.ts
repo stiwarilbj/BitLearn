@@ -679,9 +679,9 @@ const all: Case[] = [
     looks: [
       letter(
         'The second try',
-        'POST /orders HTTP/1.1\nHost: movies.example\nIdempotency-Key: 7f3a\n\n{ "film": 12, "seat": "F7" }',
+        'POST /orders HTTP/1.1\nHost: movies.example\nIdempotency-Key: 7f3a\n\n{"film":12,"seat":"F7"}',
         'The same answer again',
-        'HTTP/1.1 201 Created\nLocation: /orders/881\n\n{ "order": 881, "paid": true }',
+        'HTTP/1.1 201 Created\nLocation: /orders/881\n\n{"order":881,"paid":true}',
       ),
       mock(
         'phone Your order',
@@ -726,7 +726,7 @@ const all: Case[] = [
         at: [1, 2],
         look: letter(
           'The phone',
-          'POST /orders HTTP/1.1\nIdempotency-Key: 7f3a\n\n{ "film": 30, "seat": "B2" }',
+          'POST /orders HTTP/1.1\nIdempotency-Key: 7f3a\n\n{"film":30,"seat":"B2"}',
           'The shop',
           'HTTP/1.1 422 Unprocessable Content\n\nThis number belongs to another order',
         ),

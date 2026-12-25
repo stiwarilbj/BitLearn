@@ -88,6 +88,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **The task is a small change with a visible result.** The goal can’t be met by the unchanged program, and the output has to differ.
 - Pick the language people use for the topic: SQL for joins, C for pointers, shell for processes, JavaScript for the event loop. Otherwise use Python.
 - Random programs need a goal that holds for every seed.
+- **The internet in a program is invented.** `online(servers, code, …)` in `src/net/web.ts` gives JavaScript a `fetch`, and each server is a small function: `server('tea.example', 40, (ask) => 'Hello')`. The clock jumps to whatever is due next, so `now()` is exact and two requests that start together end together. For the shell, lines such as `@name shop.example A 203.0.113.10 300` and `@web https://shop.example/ 200 Lamps` describe what `dig`, `ping`, `traceroute`, `whois` and `curl` find. All kinds are listed in `src/run/net.ts`. Addresses always come from the ranges reserved for examples.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -111,6 +112,11 @@ Use a picture where an interactive part would only hide text.
 | `belt` | A pipe: every command with the text it hands on | `belt('ls photos\n  cat.jpg\n  sea.jpg\nwc -l\n  2')` |
 | `anatomy` | One command, taken apart | `anatomy('ls:the program\|-l:how\|photos:to what')` |
 | `keys` | The nine permissions of a file or folder | `keys('rwxr-x---')` |
+| `atlas` | Cables on a map of the world. `!` at the end shows a broken one | `atlas('New York>London:56 ms\|Lagos>Lisbon:cut!')` |
+| `letter` | Requests and answers as they’re sent. An empty line ends the headers | `letter('You ask', 'GET /tea HTTP/1.1\nHost: tea.example')` |
+| `nest` | Envelopes in envelopes, from the outside in | `nest('Wi-Fi:to the router\|IP:to the machine\|TCP:to the program', 1)` |
+| `cascade` | What loads when, in milliseconds, with marks below | `cascade('page:0:300\|script:300:900!', 'picture:1200')` |
+| `bits` | An address as 32 bits, cut after the first few | `bits('192.168.1.23', 24, 'the street\|the house')` |
 | `glimpse` | Letters that grow toward the edge, so all of them can be read at once | `glimpse('HKTNRESAZDUVLMGCOB')` |
 | `react` | The parts of a reaction, in milliseconds | `react('See:100:eye\|Decide:70:mind\|Move:70:hand')` |
 | `beats` | Tasks as keystrokes: K for a key, B for a click, P for pointing, H for changing hands, M for thinking | `beats('With the mouse:H P B\|With a shortcut:M K K')` |
@@ -128,7 +134,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 206 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 262 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -174,7 +180,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal and human–computer interaction have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction and the internet have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.
