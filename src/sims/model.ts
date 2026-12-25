@@ -504,6 +504,14 @@ export type Sims = {
   signedin: {}
   consent: {}
   recovery: {}
+  roles: {}
+  depends: {}
+  receipts: {}
+  inject: {}
+  fetcher: {}
+  uploads: {}
+  diary: {}
+  portal: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2858,6 +2866,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Make rules for a help desk that let people in, but not thieves',
     course: 'Scalability, Security and Reliability',
     numbers: 'fakes, mean',
+  },
+  roles: {
+    name: 'Rooms and keycards',
+    about: 'Give rights to people or to jobs, and take away what nobody needs',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'missing, extra, work',
+  },
+  depends: {
+    name: 'It depends',
+    about: 'Write a rule for a patient’s file that lets the right people in at the right time',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'wrong, stuck',
+  },
+  receipts: {
+    name: 'Change the number in the address',
+    about: 'Read other people’s orders by counting up, and then close the gap',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'seen, mine, asks',
+  },
+  inject: {
+    name: 'When a name becomes a command',
+    about: 'Type into a search box, and watch where the database stops reading text',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'neill, evil, leaked',
+  },
+  fetcher: {
+    name: 'A messenger with too many keys',
+    about: 'Give a server addresses to fetch, and keep it away from your own cellar',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'good, leaks, used',
+  },
+  uploads: {
+    name: 'Files from strangers',
+    about: 'Seven files arrive, and four of them mean trouble',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'harm, refused, used',
+  },
+  diary: {
+    name: 'A diary nobody can rewrite',
+    about: 'Change a line in a log, seal it again, and see if anyone notices',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'changed, redone, found',
+  },
+  portal: {
+    name: 'The school portal',
+    about: 'Decide who sees what about a child, and mind the one who mustn’t',
+    course: 'Scalability, Security and Reliability',
+    numbers: 'missing, leaks, danger, log',
   },
 }
 export type Sim<K extends SimName = SimName> = {

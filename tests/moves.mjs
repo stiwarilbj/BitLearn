@@ -878,6 +878,19 @@ export const moves = {
     'All your contacts > Send mail for you > Somebody reads the code on its way > The code only works with Curtain’s own secret > Next step*7',
   '1447 Write the rules for the help desk':
     'Ask for the birthday > Call back on the known number > A second employee decides > Spare codes on paper',
+  '1448 Take the rights apart':
+    'Box office: Payroll > Box office: Prices > Box office: Mail > Support: Sell > Support: Payroll > Support: Prices > Finance: Sell > Finance: Refund > Finance: Mail > Marketing: Sell > Marketing: Refund > Marketing: Payroll > Each job',
+  '1449 Guard the singer’s file':
+    'Works on this ward > Is on duty now > Nurses count, too > In an emergency, break the glass',
+  '1450 Count up': 'Is it your order?',
+  '1451 Search for O’Neill': 'Handed over separately',
+  '1452 Send the server on an errand': 'Fetch from a room without inner doors',
+  '1453 Open the mail':
+    'Give it a new, random name > Look inside, not at the ending > No more than 20 MB',
+  '1454 Cover your tracks':
+    'Seal each line together with the one before > Send the last seal to someone else, daily > Change line 3 > Seal everything again',
+  '1455 Set up the portal':
+    'Child: Whole class > Parent: Whole class > Teacher: Home address > Teacher: Child’s day > Office: Own grades > Office: Whole class > Office: Child’s day > Relative without contact: Whole class > Relative without contact: Home address > Relative without contact: Child’s day > Only for their own child or class > Write down who looked at what',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

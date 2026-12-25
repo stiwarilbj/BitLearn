@@ -498,6 +498,67 @@
 .rg-matrix button.dim {
   background: #c9ced8;
 }
+.rg-field {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 340px);
+  margin: 0 auto 10px;
+  font-size: 12.5px;
+  color: var(--soft);
+  text-align: center;
+}
+.rg-field input {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    600 16px ui-monospace,
+    monospace;
+}
+.rg-field input:focus-visible {
+  outline: 3px solid #9fc3ff;
+  outline-offset: 2px;
+}
+.rg-sql {
+  width: min(100%, 460px);
+  margin: 10px auto 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #1f232b;
+  color: #f1f3f7;
+  font:
+    13px/1.75 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rg-sql mark,
+.rg-keys mark {
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #15171b;
+  font-weight: 700;
+}
+.rg-sql .slot {
+  color: #ffcf4a;
+}
+mark.data {
+  background: #7fe5b4;
+}
+mark.command {
+  background: #ff8f77;
+}
+mark.note {
+  background: #c9ced8;
+}
+.rg-keys {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  text-align: center;
+}
 @media (max-width: 640px) {
   .rg-matrix table {
     font-size: 11.5px;

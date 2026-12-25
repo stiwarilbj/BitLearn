@@ -79,4 +79,10 @@ export const terms: Record<string, string> = {
   session:
     'What a site remembers about you after you’ve signed in, so that it doesn’t have to ask with each click.',
   scope: 'What an app may do with the access it has been given, such as reading your name.',
+  rbac: 'Role-based access control: rights belong to a job, and people get the job.',
+  abac: 'Attribute-based access control: a rule that asks for facts, such as the ward, the time or the owner.',
+  injection: 'Text from a visitor that ends up in a command, and is obeyed as one.',
+  ssrf: 'Server-side request forgery: getting a server to fetch something that only the server can reach.',
+  'audit log': 'A record of who did what and when, kept so that nobody can change it later.',
+  'hash chain': 'A list in which each entry is sealed together with the seal of the one before.',
 }

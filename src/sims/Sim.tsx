@@ -395,6 +395,14 @@ const views: { [K in SimName]: View<K> } = {
   signedin: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.SignedinSim }))),
   consent: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.ConsentSim }))),
   recovery: lazy(() => import('./Identity.tsx').then((m) => ({ default: m.RecoverySim }))),
+  roles: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.RolesSim }))),
+  depends: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.DependsSim }))),
+  receipts: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.ReceiptsSim }))),
+  inject: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.InjectSim }))),
+  fetcher: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.FetcherSim }))),
+  uploads: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.UploadsSim }))),
+  diary: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.DiarySim }))),
+  portal: lazy(() => import('./Rights.tsx').then((m) => ({ default: m.PortalSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
