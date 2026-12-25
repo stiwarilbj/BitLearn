@@ -115,7 +115,7 @@ It was there the whole time. You just couldn't find the way to it. Producing som
               [
                 'cells $ cp plan.txt old/',
                 'row Cut\nrow *Copy\nrow Paste',
-                'tiles :list: | :copy: | :file:',
+                'chips :trash: | *:copy: | :print:',
                 'field co\nrow *Copy\nrow Compare\nrow Collapse',
               ][i],
             ),

@@ -141,7 +141,7 @@ export function Wire({
       <div>
         <svg
           viewBox={`0 0 ${wide} ${high}`}
-          style={{ minWidth: wide > 640 ? 560 : undefined, maxWidth: wide * 1.05 }}
+          style={{ minWidth: wide > 640 ? 540 : undefined, maxWidth: wide * 1.05 }}
           role="img"
           aria-label={'Parts: ' + nodes.map((n) => n.name).join(', ')}
         >

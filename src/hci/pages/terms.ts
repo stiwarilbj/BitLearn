@@ -70,7 +70,7 @@ export const terms: Record<string, string> = {
   crdt: 'Data that several people can change at once. Whatever order the changes arrive in, everybody ends up with the same result.',
   awareness:
     'Knowing who else is there and what they’re working on, for example from colored cursors with names.',
-  'Wizard of Oz':
+  'wizard of oz':
     'A test in which a hidden person plays the machine, so that an idea can be tried before it’s built.',
   confound:
     'Something that changes together with what you’re testing, so that nobody can say which of the two made the difference.',

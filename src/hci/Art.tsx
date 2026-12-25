@@ -1,4 +1,11 @@
 import {
+  BedDouble,
+  Bike,
+  Bone,
+  CircleDot,
+  HeartPulse,
+  IdCard,
+  TrainFront,
   Ambulance,
   AlarmClock,
   Rotate3d,
@@ -66,7 +73,7 @@ const icons: LucideIcon[][] = [
   [Move, Signature, Mic, MousePointer2, Rotate3d, Handshake, MessagesSquare],
   [FlaskConical, Shuffle, UsersRound, Dices, Footprints, AlarmClock, Fingerprint],
 ]
-const lead: LucideIcon[] = [Ambulance, BellRing, Pill, ShoppingBasket, Syringe, Hand, ClipboardList]
+const lead: LucideIcon[] = [TrainFront, Bike, HeartPulse, CircleDot, IdCard, Bone, BedDouble]
 const tones = ['#9fe3d6', '#ffc6a8', '#cdb5ff', '#ffdc77', '#9fc3ff', '#f7b6dc']
 export function HciIcon({ unit, step = 0, job }: { unit: number; step?: number; job?: boolean }) {
   const Icon = (job ? lead[unit] : icons[unit]?.[step]) ?? Trophy

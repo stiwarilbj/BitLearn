@@ -177,10 +177,7 @@ So the result of a study is never *the* number. It's one card from a large deck.
           (n) =>
             `With {} people, the average is good to within about **${(12 / Math.sqrt(n)).toFixed(n > 100 ? 2 : 1).replace('.75', '.8')} seconds**. ${n === 4 ? 'You could just as well roll dice.' : n === 16 ? 'Enough for a large difference.' : n === 64 ? 'Four times the people for half the blur.' : 'And again four times as many. It gets expensive.'}`,
           (n) =>
-            hills(
-              `Average:5:${(4.4 / Math.sqrt(n) + 0.25).toFixed(2)}|One person:5:2.4`,
-              'faster|slower',
-            ),
+            columns('4:6|16:3|64:1.5|256:0.75', '', `Give or take this many seconds. Now: ${n} people`),
         ),
       ),
     ],

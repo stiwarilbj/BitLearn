@@ -674,4 +674,13 @@ export const interviews = {
     'Ben, from the team may change it > A visitor may read it > A visitor may change it',
   'Many visitors, no customers': "cut -d' ' -f2 > sort > uniq -c > sort -rn > head -1",
   'A backup that nobody watches': 'Schedule=17 3 * * *',
+  'The doors are closing':
+    'Saved > Note 1, height 5 > Note 2, height 3 > Note 3, height 1 > Alarm > Note 1, height 6 > Note 2, height 6 > Note 3, height 6 > Note 4, height 6 > Play',
+  'An order at 15 miles an hour': 'Busy city > Have the message read aloud',
+  'The box on the wall':
+    'Show me the words > wait 9000 > A word you saw=candle > Write down > That’s all I remember > candle > river > tiger > Compare the two ways',
+  'A voice with one button': 'Frequent ones first > Suggest words > Next > Pick*4',
+  'The wrong Maria': 'No double shifts > Better training > Better checklist > Better alarm',
+  'Hands that may not touch': 'Watch someone > wait 700 > Resting, then > Rest for=0.6',
+  'Twenty minutes more sleep': 'People in each group=120 > Run 20 more',
 }

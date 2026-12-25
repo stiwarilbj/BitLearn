@@ -405,7 +405,7 @@ Doing it at the same time is much nicer, and much harder. The network needs a te
         ),
       ),
       page(
-        'Three ways out',
+        'Lock, replace or merge',
         `Everyone who builds something for several people at once has to choose one of these three. Each is the right one somewhere.`,
         walk(
           'Lock it=Only one may write. Simple and safe, until that person goes to lunch.|The last one wins=The newer version replaces the older one. Fine for a light switch. For a text, somebody’s work is gone without a trace.|Merge=Both changes go in. It’s the nicest for people, and the most work for programmers.',

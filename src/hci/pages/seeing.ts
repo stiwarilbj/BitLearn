@@ -165,7 +165,7 @@ A car dashboard shows the idea at its best. What the driver needs often sits clo
         'It jumps right at you',
         `One red dot among fifty gray ones doesn't have to be looked for. It's simply there. Before you decide where to look, your visual system has already checked the entire scene for a handful of simple features, all at the same time and in about a fifth of a second.
 
-Color is one of them. Size, tilt, brightness and movement are others. Researchers call them [[preattentive|preattentive feature]], because they do their work before attention gets involved.`,
+Color is one of them. Size, tilt, brightness and movement are others. Researchers call them [[preattentive features|preattentive feature]], because they do their work before attention gets involved.`,
         compare(
           'Color=The red one is found at once, whether there are ten others or a thousand.',
           ':letters: Shape of a letter=Finding one T among many Ls takes a search, one letter after the other.',
