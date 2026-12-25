@@ -24,6 +24,7 @@ import {
   interfaces,
   commands,
   people,
+  internet,
   databases,
   type Course,
 } from './courses'
@@ -40,6 +41,8 @@ import { AiIcon } from './ai/Art'
 import { uxLinks } from './ux/course'
 import { hciLinks } from './hci/course'
 import { HciIcon } from './hci/Art'
+import { netLinks } from './net/course'
+import { NetIcon } from './net/Art'
 import { terminalLinks } from './terminal/course'
 import { TerminalIcon } from './terminal/Art'
 import { UxIcon } from './ux/Art'
@@ -51,6 +54,7 @@ const AgentStudio = lazy(() => import('./agents/Studio'))
 const AiStudio = lazy(() => import('./ai/Studio'))
 const UxStudio = lazy(() => import('./ux/Studio'))
 const HciStudio = lazy(() => import('./hci/Studio'))
+const NetStudio = lazy(() => import('./net/Studio'))
 const TerminalStudio = lazy(() => import('./terminal/Studio'))
 const Studio = lazy(() => import('./design/Studio'))
 const ConceptLabs = lazy(() => import('./concepts/Labs'))
@@ -125,6 +129,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^net-[0-6]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <NetStudio key={slug} unit={Number(slug.slice(4))} />
       </Suspense>
     )
   if (slug && /^hci-[0-6]$/.test(slug))
@@ -271,6 +281,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{internet.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/net-0')}>
+        <NetIcon unit={0} job /> Internet interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + internet.path)}>
+        <Network /> Internet concept map <ArrowRight />
       </button>
       <h2>{people.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/hci-0')}>
@@ -461,31 +478,33 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
-      : course === people
-        ? hciLinks
-        : course === commands
-          ? terminalLinks
-          : course === interfaces
-            ? uxLinks
-            : course === intelligence
-              ? aiLinks
-              : course === agents
-                ? agentLinks
-                : course === design
-                  ? designLinks
-                  : course === concepts
-                    ? conceptLinks
-                    : course === architecture
-                      ? archLinks
-                      : course === operating
-                        ? osLinks
-                        : course === language
-                          ? languageLinks
-                          : course === dsa
-                            ? interviewLinks
-                            : course === systems
-                              ? systemsLinks
-                              : machineLinks
+      : course === internet
+        ? netLinks
+        : course === people
+          ? hciLinks
+          : course === commands
+            ? terminalLinks
+            : course === interfaces
+              ? uxLinks
+              : course === intelligence
+                ? aiLinks
+                : course === agents
+                  ? agentLinks
+                  : course === design
+                    ? designLinks
+                    : course === concepts
+                      ? conceptLinks
+                      : course === architecture
+                        ? archLinks
+                        : course === operating
+                          ? osLinks
+                          : course === language
+                            ? languageLinks
+                            : course === dsa
+                              ? interviewLinks
+                              : course === systems
+                                ? systemsLinks
+                                : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

@@ -3,6 +3,7 @@ import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
 import type { Run } from '../run/model.ts'
 import type { Sim, SimName, Sims } from '../sims/model.ts'
+import type { City } from './world.ts'
 
 // Illustrations are plain data, so lesson text stays readable and tests can load it in Node.
 export type Art =
@@ -42,6 +43,15 @@ export type Art =
   | { art: 'folders'; rows: Leaf[] }
   | { art: 'belt'; stops: { command: string; rows: string[] }[]; hot: number[] }
   | { art: 'anatomy'; parts: string[][] }
+  | { art: 'atlas'; dots: City[]; lines: { from: City; to: City; say: string; cut: boolean }[] }
+  | { art: 'letter'; sheets: { name: string; lines: string[][] }[] }
+  | { art: 'nest'; layers: string[][]; hot: number }
+  | {
+      art: 'cascade'
+      rows: { name: string; at: number; long: number; hot: boolean }[]
+      marks: string[][]
+    }
+  | { art: 'bits'; address: number[]; front: number; names: string[] }
   | { art: 'glimpse'; letters: string }
   | { art: 'react'; parts: string[][] }
   | { art: 'slices'; names: string[]; stop: number }
@@ -459,6 +469,59 @@ export const anatomy = (s: string): Art => ({
     const i = p.lastIndexOf(':')
     return [p.slice(0, i), curly(p.slice(i + 1))]
   }),
+})
+// Cables on a map of the world: atlas('London>New York:56 ms|London>Lagos:cut!|Tokyo'). An exclamation
+// mark at the end shows a line that is broken.
+export function atlas(s: string): Art {
+  const dots = new Set<City>()
+  const lines = list(curly(s)).flatMap((l) => {
+    const [way, say = ''] = l.split(':'),
+      [from, to] = way.split('>') as City[]
+    dots.add(from)
+    if (!to) return []
+    dots.add(to)
+    return [{ from, to, say: say.replace(/!$/, ''), cut: say.endsWith('!') }]
+  })
+  return { art: 'atlas', dots: [...dots], lines }
+}
+// Requests and answers as they are sent: letter('You ask', 'GET /tea HTTP/1.1\nHost: tea.example').
+// An empty line ends the headers, and what follows is the body.
+export function letter(...sheets: string[]): Art {
+  const read = (text: string) => {
+    let body = false
+    return text.split('\n').map((l, i) => {
+      if (!l && !body) return (body = true) && ['gap', '']
+      return [body ? 'body' : i ? 'head' : 'start', l]
+    })
+  }
+  return {
+    art: 'letter',
+    sheets: sheets.flatMap((name, i) =>
+      i % 2 ? [] : [{ name: curly(name), lines: read(sheets[i + 1]) }],
+    ),
+  }
+}
+// Envelopes in envelopes, from the outside in: nest('Wi-Fi:to the router|IP:to 203.0.113.7|TCP:to port 443')
+export const nest = (s: string, hot = -1): Art => ({
+  art: 'nest',
+  layers: list(curly(s)).map((l) => l.split(':')),
+  hot,
+})
+// What loads when: cascade('page:0:120|style.css:120:90!|photo.jpg:120:300', 'First words:210')
+export const cascade = (s: string, marks = ''): Art => ({
+  art: 'cascade',
+  rows: list(curly(s)).map((r) => {
+    const [name, at, long] = r.split(':')
+    return { name, at: +at, long: parseFloat(long), hot: long.endsWith('!') }
+  }),
+  marks: list(curly(marks)).map((m) => m.split(':')),
+})
+// An address as 32 bits, cut after the first `front` of them
+export const bits = (address: string, front: number, names = 'the network|the machine'): Art => ({
+  art: 'bits',
+  address: address.split('.').map(Number),
+  front,
+  names: list(names),
 })
 // Letters that grow with their distance from the center, so that all of them can be read at once
 export const glimpse = (letters: string): Art => ({ art: 'glimpse', letters })

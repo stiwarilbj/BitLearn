@@ -1,5 +1,6 @@
 import { awk } from './awk.ts'
 import type { Event } from './model.ts'
+import { wires } from './net.ts'
 
 // A small Linux shell with files in memory. Pipes, redirects, links and permissions follow the real
 // rules, and the tests compare its output with bash.
@@ -104,7 +105,7 @@ const inside = new Set(
   ),
 )
 const absent = new Set(
-  'vim vi nano emacs git docker apt brew python python3 node npm ssh scp rsync make gcc journalctl htop watch wget su passwd ping zip unzip'.split(
+  'vim vi nano emacs git docker apt brew python python3 node npm ssh scp rsync make gcc journalctl htop watch wget su passwd zip unzip'.split(
     ' ',
   ),
 )
@@ -197,6 +198,10 @@ const tools: Record<string, string> = {
   netstat: 'list the ports that programs listen on',
   comm: 'compare two sorted files line by line',
   readlink: 'print where a signpost points',
+  ping: 'send small packets and time the answers',
+  dig: 'ask for the address behind a name',
+  traceroute: 'list the routers on the way',
+  whois: 'look up who owns a name',
   realpath: 'print the full path of a file',
   top: 'show the busiest programs',
   uname: 'print the kind of system',
@@ -246,6 +251,8 @@ export function session(before: string) {
     typed: string[] = [],
     track: Stage[] | undefined
   const pages = new Map<string, string>()
+  // Names, routes and servers of a pretend internet, for machines that have one
+  const web = wires(() => clock)
   let procs: Proc[] = [],
     ports: { port: number; pid: number; text: string }[] = [],
     // Deleted files that a program still has open. Their space isn't free yet.
@@ -1208,7 +1215,8 @@ export function session(before: string) {
   function program([name, ...args]: string[], env: Env, stdin: string): Result {
     const flags = new Set<string>(),
       rest: string[] = [],
-      value: Record<string, string> = {}
+      value: Record<string, string> = {},
+      headers: string[] = []
     const takes: Record<string, string> = {
       head: 'n',
       tail: 'n',
@@ -1221,7 +1229,9 @@ export function session(before: string) {
       du: 'd',
       touch: 'd',
       truncate: 's',
-      curl: 'owXHd',
+      curl: 'owXHdbm',
+      ping: 'ciW',
+      traceroute: 'mqw',
       tar: 'fC',
       read: 'p',
       lsof: 'i',
@@ -1259,6 +1269,7 @@ export function session(before: string) {
           for (let j = 1; j < a.length; j++) {
             if (takes[name]?.includes(a[j])) {
               value[a[j]] = a.slice(j + 1) || args[++i] || ''
+              if (name === 'curl' && a[j] === 'H') headers.push(value.H)
               break
             }
             flags.add(a[j])
@@ -2221,7 +2232,25 @@ export function session(before: string) {
           ])
         break
       }
+      case 'ping':
+      case 'traceroute':
+      case 'dig':
+      case 'whois': {
+        const r = web.on() && web.run(name, { rest, has, value, headers })
+        if (r) return r
+        return { out, err: `${name}: this practice terminal has no network\n`, code: 127 }
+      }
       case 'curl': {
+        if (web.on()) {
+          const r = web.run(name, { rest, has, value, headers })!
+          let text = value.o === undefined ? r.out : ''
+          if (value.o && value.o !== '/dev/null') write(value.o, env.cwd, r.out)
+          if (value.w)
+            text += value.w
+              .replace('%{http_code}', String(r.status).padStart(3, '0'))
+              .replace(/\\n/g, '\n')
+          return { ...r, out: text }
+        }
         const at = (rest[0] ?? '').replace(/^https?:\/\//, ''),
           host = at.split('/')[0],
           port = +(host.split(':')[1] ?? 80),
@@ -2769,6 +2798,7 @@ export function session(before: string) {
   // with @ describe the machine: large files, owners, running programs, ports and the disk.
   function setup(l: string) {
     const [what, ...rest] = l.split(' ')
+    if (web.setup(what, rest)) return
     if (what === '$') return void list(parse(l.slice(2)), copy(env), '')
     boss = true
     if (what === '@file') {
@@ -2868,8 +2898,11 @@ export function session(before: string) {
         const [top, ...more] = s.source.split('\n')
         const shown = '$ ' + short(top) + (s.back ? ' &' : '') + (more.length ? ' …' : '')
         if (several) events.push({ out: shown, tone: 'note' })
+        // What curl -v tells about a conversation comes before the page, and it isn't a problem.
+        const chat = r.err && !r.code && /\bcurl\b[^|]* -\w*v/.test(s.source)
+        if (chat) events.push({ out: r.err.replace(/\n$/, '') })
         if (r.out) events.push({ out: r.out.replace(/\n$/, '').slice(0, 6000) })
-        if (r.err) events.push({ out: r.err.replace(/\n$/, ''), tone: 'bad' })
+        if (r.err && !chat) events.push({ out: r.err.replace(/\n$/, ''), tone: 'bad' })
       })
     } catch (e) {
       events.push(failed(e))

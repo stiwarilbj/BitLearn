@@ -19,6 +19,7 @@ import {
 } from './Draw'
 import { Screen } from './Screen'
 import { Anatomy, Belt, Folders, Keys, Term } from './Term'
+import { Atlas, Bits, Cascade, Letter, Nest } from './Net'
 import { Beats, Glimpse, Hills, React, Slices, Strokes } from './People'
 import { Wire } from './Wire'
 import type { Art } from './model'
@@ -592,6 +593,16 @@ export function Illustration({ a }: { a: Art }) {
       return <Folders a={a} />
     case 'belt':
       return <Belt a={a} />
+    case 'atlas':
+      return <Atlas a={a} />
+    case 'letter':
+      return <Letter a={a} />
+    case 'nest':
+      return <Nest a={a} />
+    case 'cascade':
+      return <Cascade a={a} />
+    case 'bits':
+      return <Bits a={a} />
     case 'glimpse':
       return <Glimpse a={a} />
     case 'react':

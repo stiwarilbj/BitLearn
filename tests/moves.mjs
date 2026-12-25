@@ -634,6 +634,14 @@ export const moves = {
     'As fast as > Q > F > N > G > Y > R > Q > F > 2 > Without a single > Q > F > N > G > Y > R > Q > F > 4',
   '1263 Find Kim in the data': 'Age/10 years > Zip code/3 > Keep how they live',
   '1264 Three weeks, four questions': 'Watch 6 people > Lab test with 40 > Two weeks > Invite people',
+  '1265 Send a click and pull a plug': 'Picture server > Click the link > wait 6000',
+  '1266 Ten parts, or one shared line': 'Everyone sends packets > Homes=36',
+  '1267 Four ways to a friend': 'a film archive',
+  '1268 Raise the satellite': 'Height of the satellite=50',
+  '1269 Move the router': 'Put it at column 5, row 7',
+  '1270 Wrap a message': 'Size of the message=1430',
+  '1271 Run a small provider': 'Join the exchange, $700 > Host a video shelf, $150',
+  '1272 Break a call, then repair it': 'Plug in a cable > Let calls go first in the router',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

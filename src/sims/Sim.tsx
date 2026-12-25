@@ -212,6 +212,14 @@ const views: { [K in SimName]: View<K> } = {
   careful: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.CarefulSim }))),
   anon: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.AnonSim }))),
   followup: lazy(() => import('./Studies.tsx').then((m) => ({ default: m.FollowupSim }))),
+  click: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.ClickSim }))),
+  share: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.ShareSim }))),
+  haul: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.HaulSim }))),
+  orbit: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.OrbitSim }))),
+  wifi: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.WifiSim }))),
+  envelope: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.EnvelopeSim }))),
+  peers: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.PeersSim }))),
+  choppy: lazy(() => import('./Signals.tsx').then((m) => ({ default: m.ChoppySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

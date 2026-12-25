@@ -1,3 +1,4 @@
+import type { Band, Deal, Helper, Load, Mess, Pair } from './signals.ts'
 import type { Act, Cloud } from './net.ts'
 import type { Fix, Grip, Tongue, Way as Layout } from './access.ts'
 import type { Answer, Guard, Hold, Knobs, Order, Push } from './acts.ts'
@@ -314,6 +315,14 @@ export type Sims = {
   careful: Record<string, never>
   anon: { coarse?: Partial<Coarse> }
   followup: { on?: number[] }
+  click: { broken?: Helper[] }
+  share: { homes?: number; busy?: number; mode?: 'own' | 'shared' }
+  haul: { load?: Load; trips?: number }
+  orbit: { pair?: Pair; height?: number }
+  wifi: { boxes?: number[][]; band?: Band }
+  envelope: { bytes?: number }
+  peers: { deal?: Partial<Deal> }
+  choppy: { mess?: Partial<Mess> }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -1564,6 +1573,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose studies until you know enough to decide.',
     course: 'Human–Computer Interaction',
     numbers: 'doubt days',
+  },
+  click: {
+    name: 'One click',
+    about: 'Follow a click through five helpers, and pull a plug on any of them.',
+    course: 'Internet Fundamentals',
+    numbers: 'words pictures ms broken',
+  },
+  share: {
+    name: 'Sharing one line',
+    about: 'Give every home a reserved part, or let them all send packets.',
+    course: 'Internet Fundamentals',
+    numbers: 'homes busy shared trouble',
+  },
+  haul: {
+    name: 'Fiber against a van',
+    about: 'Send a message, a movie or a whole archive in four ways.',
+    course: 'Internet Fundamentals',
+    numbers: 'van trips ratio fiber',
+  },
+  orbit: {
+    name: 'Cable or satellite',
+    about: 'Raise a satellite and race it against the cable under the sea.',
+    course: 'Internet Fundamentals',
+    numbers: 'height sky cable gap',
+  },
+  wifi: {
+    name: 'A router in a flat',
+    about: 'Move the router around and watch the signal pass through walls.',
+    course: 'Internet Fundamentals',
+    numbers: 'good boxes fast slowest',
+  },
+  envelope: {
+    name: 'What a packet weighs',
+    about: 'Wrap a message in four labels and see who reads which.',
+    course: 'Internet Fundamentals',
+    numbers: 'bytes share packets',
+  },
+  peers: {
+    name: 'A provider’s bill',
+    about: 'Connect a small network to the big ones without going broke.',
+    course: 'Internet Fundamentals',
+    numbers: 'cost ms paid',
+  },
+  choppy: {
+    name: 'A choppy call',
+    about: 'Start a microwave and an upload, then find the trouble with three rows of pings.',
+    course: 'Internet Fundamentals',
+    numbers: 'quality upload oven evening cures',
   },
 }
 export type Sim<K extends SimName = SimName> = {

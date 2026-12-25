@@ -176,6 +176,20 @@ export const people = {
 export function isHci(l: Lesson): l is HciLesson {
   return 'hci' in l
 }
+import { netLessons, netUnits, type NetLesson } from './net/course.ts'
+export const internet = {
+  path: 'internet-fundamentals',
+  title: 'Internet Fundamentals',
+  lessons: netLessons,
+  units: netUnits,
+  art: './internet.webp',
+  alt: 'A globe with glowing cables between cities, a small router, and an envelope on its way',
+  intro:
+    'Follow one click through cables, addresses, names and locks, talk to servers by hand, and make a page that opens in a tunnel.',
+}
+export function isNet(l: Lesson): l is NetLesson {
+  return 'net' in l
+}
 export const courses = [
   machine,
   systems,
@@ -191,6 +205,7 @@ export const courses = [
   interfaces,
   commands,
   people,
+  internet,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -208,6 +223,7 @@ export const allLessons = [
   ...uxLessons,
   ...terminalLessons,
   ...hciLessons,
+  ...netLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -231,6 +247,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isNet(lesson)) return internet
   if (isHci(lesson)) return people
   if (isTerminal(lesson)) return commands
   if (isUx(lesson)) return interfaces

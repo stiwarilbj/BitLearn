@@ -1,0 +1,507 @@
+/* Parts of the simulators for Internet Fundamentals */
+.nt-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+}
+.nt-browser {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #15171b;
+  border-radius: 14px;
+  background: #fff;
+  color: #15171b;
+  text-align: left;
+}
+.dark .nt-browser {
+  border-color: #6a7180;
+}
+.nt-browser > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 11px;
+  border-bottom: 2px solid #15171b;
+  background: #e8ecf4;
+}
+.nt-browser > header > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #6a7180;
+}
+.nt-browser > header span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #fff;
+}
+.nt-browser > header span svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.nt-browser > header .broken {
+  color: #c23c1c;
+}
+.nt-browser > header code {
+  overflow: hidden;
+  background: none;
+  color: inherit;
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nt-browser > div {
+  min-height: 128px;
+  padding: 12px 14px;
+}
+.nt-browser.busy > header {
+  animation: nt-busy 0.8s linear infinite alternate;
+}
+@keyframes nt-busy {
+  to {
+    background: #cfe0ff;
+  }
+}
+.nt-blank {
+  margin: 38px 0 0;
+  color: #6a7180;
+  text-align: center;
+}
+.nt-trouble {
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  margin: 18px 0 0;
+  text-align: center;
+}
+.nt-trouble > svg {
+  width: 30px;
+  height: 30px;
+  color: #c23c1c;
+}
+.nt-trouble span {
+  font-size: 14.5px;
+}
+.nt-shop > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+.nt-shop i {
+  height: 34px;
+  border: 1.5px solid #15171b;
+  border-radius: 7px;
+  background: linear-gradient(160deg, #ffdc77 45%, #ffb400);
+}
+.nt-shop .p1,
+.nt-shop .p4 {
+  background: linear-gradient(160deg, #9fc3ff 45%, #3f7de8);
+}
+.nt-shop .p2,
+.nt-shop .p3 {
+  background: linear-gradient(160deg, #9fe3c4 45%, #23a56f);
+}
+.nt-shop i.none {
+  border-style: dashed;
+  border-color: #8a93a3;
+  background: #f1f3f7;
+}
+.nt-line {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 3;
+}
+.nt-node {
+  fill: #cfe0ff;
+  stroke: #15171b;
+  stroke-width: 2.5;
+}
+.nt-node.lit {
+  fill: #ffcf4a;
+}
+.nt-off .nt-node {
+  fill: #c9ced8;
+}
+.nt-x {
+  stroke: #c23c1c;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.nt-ball {
+  fill: #e4572e;
+  stroke: #15171b;
+  stroke-width: 2;
+  animation: nt-pop 0.35s ease;
+}
+.nt-ball.bad {
+  fill: #15171b;
+}
+@keyframes nt-pop {
+  from {
+    opacity: 0;
+    r: 2px;
+  }
+}
+.nt-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+}
+.nt-steps span {
+  flex-basis: 0;
+  min-width: 96px;
+  padding: 6px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  color: var(--soft);
+  font-size: 13.5px;
+  text-align: left;
+}
+.nt-steps b {
+  display: block;
+  font-size: 13.5px;
+}
+.nt-steps .on {
+  border-color: #15171b;
+  background: #ffe39a;
+  color: #15171b;
+}
+.nt-steps .bad {
+  background: #ffc2b2;
+}
+.nt-head {
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+.nt-home {
+  color: var(--ink);
+}
+.nt-home.cut {
+  color: var(--soft);
+  opacity: 0.55;
+}
+.nt-home circle[fill^='#'] ~ svg {
+  color: #15171b;
+}
+.nt-home.cut:has(circle[fill^='#']) {
+  opacity: 1;
+}
+.nt-slot {
+  stroke: #15171b;
+  stroke-width: 1.5;
+}
+.dark .nt-slot {
+  stroke: #aeb6c6;
+}
+.dark .nt-slot[fill^='#'] {
+  stroke: #15171b;
+}
+.nt-track {
+  fill: var(--soft);
+  opacity: 0.4;
+}
+.nt-load {
+  stroke: #15171b;
+  stroke-width: 1.5;
+}
+.nt-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.nt-key i {
+  display: inline-block;
+  width: 14px;
+  height: 11px;
+  margin-right: 5px;
+  border-radius: 3px;
+}
+.nt-inline {
+  width: 21px;
+  height: 21px;
+  vertical-align: -4px;
+}
+.nt-earth {
+  fill: #3a6cc4;
+  stroke: #15171b;
+  stroke-width: 3;
+}
+.nt-cable {
+  fill: none;
+  stroke: #ffcf4a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.nt-beam {
+  fill: none;
+  stroke: #9fc3ff;
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+:root:not(.dark) .nt-beam {
+  stroke: #5b8be0;
+}
+.nt-wing {
+  fill: #3f7de8;
+  stroke: #15171b;
+  stroke-width: 1.5;
+}
+.nt-sat {
+  fill: #fff;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.sim-stage text.nt-white {
+  fill: #fff;
+}
+.nt-bars {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.nt-bars p {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 5px 0;
+  text-align: left;
+}
+.nt-bars p {
+  display: flex;
+}
+.nt-bars span {
+  flex: 0 0 104px;
+}
+.nt-bars i {
+  height: 20px;
+  border: 1.5px solid #15171b;
+  border-radius: 5px;
+}
+.nt-bars b {
+  white-space: nowrap;
+}
+.nt-wall {
+  stroke: #5d6675;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.nt-wall.thick {
+  stroke: #15171b;
+  stroke-width: 7;
+}
+.nt-outer {
+  fill: none;
+  stroke: #15171b;
+  stroke-width: 6;
+}
+.dark .nt-outer {
+  stroke: #aeb6c6;
+}
+.nt-devices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.nt-devices span {
+  padding: 5px 11px;
+  border: 1.5px solid #15171b;
+  border-radius: 9px;
+  color: #15171b;
+  font-size: 14px;
+}
+.nt-devices b {
+  margin-right: 6px;
+}
+.nt-nest {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.nt-nest div {
+  padding: 7px 11px 11px;
+  border: 2px solid #15171b;
+  border-radius: 13px;
+  color: #15171b;
+  text-align: left;
+}
+.nt-nest div.core {
+  padding: 12px;
+  background: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+.nt-nest p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 0 0 6px;
+}
+.nt-nest .lit {
+  outline: 4px solid #e4572e;
+  outline-offset: -3px;
+}
+.nt-way {
+  fill: none;
+  opacity: 0.8;
+  stroke-linecap: round;
+}
+.nt-box {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.nt-faint {
+  opacity: 0.35;
+}
+.nt-card {
+  fill: #fff;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.nt-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.nt-call > div {
+  display: grid;
+  place-items: end center;
+  width: 148px;
+  height: 100px;
+  overflow: hidden;
+  border: 2px solid #15171b;
+  border-radius: 14px;
+  background: linear-gradient(#9fc3ff, #dfe9ff);
+}
+.nt-call > div > svg.lucide {
+  width: 92px;
+  height: 92px;
+  margin-bottom: -16px;
+  fill: #ffc6a8;
+  color: #15171b;
+  stroke-width: 1.4;
+}
+.nt-call p {
+  display: grid;
+  max-width: 130px;
+  margin: 0;
+  text-align: left;
+}
+.nt-call b {
+  font-size: 34px;
+  line-height: 1;
+}
+.nt-call span {
+  color: var(--soft);
+  font-size: 14px;
+}
+.nt-pings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.nt-pings > div {
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+}
+.nt-pings svg {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+}
+.nt-pings .lost {
+  stroke: #e4572e;
+  stroke-width: 3;
+}
+.nt-pings em {
+  color: #c23c1c;
+  font-style: normal;
+  font-weight: 700;
+}
+.dark .nt-pings em {
+  color: #ff9f88;
+}
+.nt-land circle {
+  fill: var(--soft);
+  opacity: 0.34;
+}
+.nt-world {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.nt-world svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.nt-life {
+  stroke: var(--soft);
+  stroke-width: 2.5;
+}
+.nt-mail path {
+  fill: none;
+  stroke: #3f7de8;
+  stroke-width: 2.6;
+}
+.nt-mail circle {
+  fill: #3f7de8;
+}
+.nt-mail.back path {
+  stroke: #23a56f;
+}
+.nt-mail.back circle {
+  fill: #23a56f;
+}
+.nt-mail.data path {
+  stroke: #d99400;
+}
+.nt-mail.data circle {
+  fill: #d99400;
+}
+.nt-mail.lost path {
+  stroke: #e4572e;
+  stroke-dasharray: 4 4;
+}
+.nt-mail.lost .x {
+  stroke-dasharray: none;
+  stroke-width: 3.4;
+}
+.nt-mail.late path {
+  stroke: #8a5cf5;
+}
+.nt-mail.late circle {
+  fill: #8a5cf5;
+}
+.nt-mark path {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt-ball,
+  .nt-browser.busy > header {
+    animation: none;
+  }
+}

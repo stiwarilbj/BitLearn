@@ -1,0 +1,298 @@
+.nw-land circle {
+  fill: var(--soft);
+  opacity: 0.34;
+}
+.rd-atlas {
+  width: 100%;
+  position: relative;
+  max-width: 660px;
+  margin: 0 auto;
+}
+.rd-atlas svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.rd-atlas .cable {
+  fill: none;
+  stroke: #3f7de8;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.rd-atlas .cable.cut {
+  stroke: #e4572e;
+  stroke-dasharray: 2 9;
+}
+.rd-atlas .city {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 2.5;
+}
+.rd-atlas span,
+.rd-atlas b {
+  position: absolute;
+  font-size: 13.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.rd-atlas span {
+  transform: translate(8px, 3px);
+  text-shadow:
+    0 0 3px var(--paper, var(--bg)),
+    0 0 3px var(--paper, var(--bg)),
+    0 0 5px var(--paper, var(--bg));
+}
+.rd-atlas span.left {
+  transform: translate(calc(-100% - 8px), 3px);
+}
+.rd-atlas b {
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #3f7de8;
+  color: #fff;
+}
+.rd-atlas b.cut {
+  background: #c23c1c;
+}
+.rd-letter {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 18px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.rd-letter figure {
+  margin: 0;
+  min-width: 0;
+}
+.rd-letter figcaption {
+  margin: 0 0 6px 4px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.rd-letter figure > div {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 2px solid #15171b;
+  border-radius: 6px 22px 6px 6px;
+  background: #fffaf0;
+  color: #15171b;
+  box-shadow: 0 5px 0 #15171b;
+  text-align: left;
+}
+.dark .rd-letter figure > div {
+  box-shadow: 0 5px 0 #6a7180;
+}
+.rd-letter code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 14.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.rd-letter .start {
+  background: #ffdc77;
+  font-weight: 700;
+}
+.rd-letter .head b {
+  color: #2458b8;
+  font-weight: 600;
+}
+.rd-letter .gap {
+  border: 1px dashed #b9b09c;
+  color: #6d6656;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.rd-letter .gap i {
+  font-style: normal;
+}
+.rd-letter .body {
+  background: #d6f3e4;
+}
+.rd-nest {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.rd-nest div {
+  padding: 10px 14px 14px;
+  border: 2px solid #15171b;
+  border-radius: 16px;
+  background: #cfe0ff;
+  color: #15171b;
+}
+.rd-nest div[data-tone='1'] {
+  background: #ffe39a;
+}
+.rd-nest div[data-tone='2'] {
+  background: #bdf0d8;
+}
+.rd-nest div[data-tone='3'] {
+  background: #ffd0c4;
+}
+.rd-nest div[data-tone='4'] {
+  background: #fff;
+}
+.rd-nest div.hot {
+  outline: 4px solid #e4572e;
+  outline-offset: -4px;
+}
+.rd-nest p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 14px;
+  margin: 0;
+  font-size: 16px;
+}
+.rd-nest p:not(:last-child) {
+  margin-bottom: 9px;
+}
+.rd-nest div:last-child > p:last-child {
+  margin: 0;
+}
+.rd-cascade {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.rd-cascade .rows {
+  display: grid;
+  gap: 7px;
+  position: relative;
+}
+.rd-cascade .rows > div {
+  display: grid;
+  grid-template-columns: minmax(84px, 24%) 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.rd-cascade span {
+  text-align: right;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.rd-cascade .rows > div > div {
+  position: relative;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--soft) 13%, transparent);
+}
+.rd-cascade i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 5px;
+  border: 2px solid #15171b;
+  border-radius: 6px;
+  background: #9fc3ff;
+}
+.rd-cascade i.hot {
+  background: #ffa593;
+}
+.rd-cascade .rows .marks > div {
+  height: 30px;
+  background: none;
+}
+.rd-cascade u {
+  position: absolute;
+  top: 0;
+  text-decoration: none;
+}
+.rd-cascade u::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 26px;
+  height: calc(100% + 190px);
+  max-height: 220px;
+  border-left: 2px dashed #23a56f;
+}
+.rd-cascade .rows {
+  overflow: hidden;
+}
+.rd-cascade em {
+  display: block;
+  padding: 5px 0 0 6px;
+  border-left: 2px dashed #23a56f;
+  font-style: normal;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.rd-cascade .back em {
+  position: absolute;
+  right: 0;
+  padding: 5px 6px 0 0;
+  border-left: 0;
+  border-right: 2px dashed #23a56f;
+}
+.rd-bits {
+  width: 100%;
+}
+.rd-bits > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+}
+.rd-bits figure {
+  margin: 0;
+  text-align: center;
+}
+.rd-bits figure p {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+}
+.rd-bits i {
+  width: 16px;
+  padding: 5px 0;
+  border: 1.5px solid #15171b;
+  border-radius: 4px;
+  color: #15171b;
+  font:
+    600 14px/1.2 ui-monospace,
+    monospace;
+}
+.rd-bits .front {
+  background: #9fc3ff;
+}
+.rd-bits .back {
+  background: #ffdc77;
+}
+.rd-bits figcaption {
+  margin-top: 5px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.rd-bits .who {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.rd-bits .who span {
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: #15171b;
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .rd-atlas span,
+  .rd-atlas b {
+    font-size: 11.5px;
+  }
+  .rd-atlas .city {
+    r: 8px;
+  }
+  .rd-atlas .cable {
+    stroke-width: 5;
+  }
+}
