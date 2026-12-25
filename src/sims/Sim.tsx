@@ -276,6 +276,14 @@ const views: { [K in SimName]: View<K> } = {
   hamming: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.HammingSim }))),
   budget: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.BudgetSim }))),
   valley: lazy(() => import('./Wire.tsx').then((m) => ({ default: m.ValleySim }))),
+  ether: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.EtherSim }))),
+  dissect: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.DissectSim }))),
+  bridge: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.BridgeSim }))),
+  arp: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.ArpSim }))),
+  spanning: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.SpanningSim }))),
+  vlan: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.VlanSim }))),
+  hidden: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.HiddenSim }))),
+  silent: lazy(() => import('./Lan.tsx').then((m) => ({ default: m.SilentSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

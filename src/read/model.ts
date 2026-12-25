@@ -547,6 +547,8 @@ export const bits = (address: string, front: number, names = 'the network|the ma
   front,
   names: list(names),
 })
+// Like list, but an empty text gives an empty list
+const some = (s: string) => list(s).filter(Boolean)
 // A signal on a wire: pulse('0 1 1 0', 0.2). Higher numbers use more levels, `noise` shakes the line,
 // `soft` rounds its corners, and `cut` draws the line between high and low.
 export const pulse = (s: string, noise = 0, soft = 0.2, cut = true): Art => {
@@ -581,7 +583,7 @@ export function topo(s: string, ways = ''): Art {
   return {
     art: 'topo',
     spots,
-    ways: list(curly(ways)).map((w) => {
+    ways: some(ways).map((w) => {
       const [, from, sign, to, say = '', mark = ''] = w.match(
         /^([^->]+)([->])([^:]+?)(?::(.*?))?([*x~]?)$/,
       )!
@@ -613,7 +615,7 @@ export function ladder(names: string, s: string, marks = ''): Art {
       hot: text.endsWith('!'),
     }
   })
-  const notes = list(curly(marks)).map((m) => m.split(':'))
+  const notes = some(marks).map((m) => m.split(':'))
   return {
     art: 'ladder',
     names: list(curly(names)),
@@ -629,7 +631,7 @@ export const buffer = (s: string, key = ''): Art => ({
     const [name, cells, say = ''] = r.split(':')
     return { name, cells, say }
   }),
-  key: list(curly(key)).map((k) => k.split(':')),
+  key: some(key).map((k) => k.split(':')),
 })
 // The front of a switch: panel('Floor 2', 'Ana:0|Ben:0|Till:1|-|Uplink:*', 'Office|Shop'). Numbers name
 // the group of a port, a star stands for all of them, and a dash is a free port.
@@ -637,7 +639,7 @@ export const panel = (name: string, ports: string, key = ''): Art => ({
   art: 'panel',
   name: curly(name),
   ports: list(curly(ports)).map((p) => p.split(':')),
-  key: list(curly(key)),
+  key: some(key),
 })
 // Letters that grow with their distance from the center, so that all of them can be read at once
 export const glimpse = (letters: string): Art => ({ art: 'glimpse', letters })

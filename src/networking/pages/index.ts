@@ -1,6 +1,7 @@
 import { withHands } from '../../read/model.ts'
 import { tries } from '../hands/index.ts'
 import wire from './wire.ts'
+import lan from './lan.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...wire }, tries)
+export const taught = withHands({ ...wire, ...lan }, tries)

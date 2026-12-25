@@ -385,6 +385,14 @@ export type Sims = {
   hamming: object
   budget: { kind?: 'copper' | 'near' | 'far' | 'air' }
   valley: object
+  ether: { people?: number }
+  dissect: object
+  bridge: object
+  arp: { liar?: boolean }
+  spanning: object
+  vlan: object
+  hidden: { gap?: number }
+  silent: { round?: number }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -2019,6 +2027,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose a radio, a dish and a mast, and then let it rain.',
     course: 'Networking',
     numbers: 'rate cost rain',
+  },
+  ether: {
+    name: 'Talking at the same time',
+    about: 'Several computers share one cable. Teach them manners and watch the crashes disappear.',
+    course: 'Networking',
+    numbers: 'people useful load',
+  },
+  dissect: {
+    name: 'Inside a frame',
+    about: 'Take a frame apart, byte by byte, and see how much of it is your message.',
+    course: 'Networking',
+    numbers: 'all extra size',
+  },
+  bridge: {
+    name: 'A switch that learns',
+    about:
+      'Send frames through a switch, watch it learn who is where, and move a cable behind its back.',
+    course: 'Networking',
+    numbers: 'copies lost moved got known',
+  },
+  arp: {
+    name: 'Who has this address?',
+    about: 'Follow a question through a small network, and see what happens if a stranger answers.',
+    course: 'Networking',
+    numbers: 'liar done right fooled',
+  },
+  spanning: {
+    name: 'The endless shout',
+    about: 'Connect five switches in circles, shout once, and stop the storm with a tree.',
+    course: 'Networking',
+    numbers: 'guard cut reached storm quiet peak',
+  },
+  vlan: {
+    name: 'Three networks in one box',
+    about: 'Give each socket of two switches a network, and check who can still hear whom.',
+    course: 'Networking',
+    numbers: 'mixed apart',
+  },
+  hidden: {
+    name: 'Two that can’t hear each other',
+    about: 'Move two laptops apart until each believes the air is free, then let them ask first.',
+    course: 'Networking',
+    numbers: 'hidden useful',
+  },
+  silent: {
+    name: 'A quiet office',
+    about: 'Read the counters of a switch, find the cause, and change as little as possible.',
+    course: 'Networking',
+    numbers: 'fixed pulls',
   },
 }
 export type Sim<K extends SimName = SimName> = {

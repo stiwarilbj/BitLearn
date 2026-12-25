@@ -15,4 +15,11 @@ export const terms: Record<string, string> = {
     'A unit for how many times stronger or weaker something is. 3 dB are about twice, 10 dB are ten times.',
   'link budget':
     'The sum of everything that makes a signal stronger or weaker on its way, from sender to receiver.',
+  backoff: 'Waiting for a random time after a crash, and for longer after each further one.',
+  'mac address': 'The address of a network card, 6 bytes long. It only counts inside the local network.',
+  switch: 'A box that joins the cables of a local network and sends each frame to the right socket.',
+  arp: 'Address Resolution Protocol: the question “Who has this IP address?”, sent to everybody on the local network.',
+  vlan: 'A virtual local network: a group of sockets that behave as if they had a switch of their own.',
+  trunk:
+    'A cable between two switches that carries several networks. Each frame has a tag with its network.',
 }

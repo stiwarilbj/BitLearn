@@ -379,9 +379,9 @@ That works, but it's expensive. Two thirds of everything you send are repetition
     [
       page(
         'The weekend that started it',
-        `Around 1950, Richard Hamming worked at Bell Labs with a computer that read its programs from paper tape. When it found an error on a weekend, it gave up and went on to the next job. On Monday, he'd find his work undone, twice in a row.
+        `Around 1950, Richard Hamming worked at Bell Labs with a computer that read its programs from paper tape. When it found an error on a weekend, it gave up and went on to the next job. On Monday morning, Hamming's work was still undone, twice in a row.
 
-“If the machine can detect an error, why can't it locate the position of the error and correct it?” he asked himself. His answer needs only three extra bits for four bits of data. Each of the three watches over a different group, and the pattern of complaints points at the culprit.`,
+“If the machine can detect an error, why can't it locate the position of the error and correct it?” That was the question, and the answer needs only three extra bits for four bits of data. Each of the three watches over a different group, and the pattern of complaints points at the culprit.`,
         venn('Group A', 'in both', 'Group B', 'b'),
       ),
       page(

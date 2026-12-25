@@ -723,6 +723,18 @@ export const moves = {
   '1326 Three circles find the culprit': 'Message bit 1: 1 > Message bit 2: 0',
   '1327 Spend your decibels': 'Fiber, 1,550 nm > Distance=11',
   '1328 Build it, then let it rain': '5 GHz radio > Height of the masts=11 > Rain=100',
+  '1329 Teach them some manners': 'Computers on the cable=10 > Listen and stop',
+  '1330 Take a frame apart': 'Everybody > Bytes to send=1500',
+  '1331 Watch the switch learn':
+    'Send a frame > Move Ana’s cable > From/Printer > To/Ana > Send a frame > From/Ana > To/Printer > Send a frame',
+  '1332 Print a document':
+    'Somebody lies > The switch checks answers > Next message > Next message > Next message > Next message',
+  '1333 Shout once': 'Agree on a tree > Cable between 1 and 2 > Shout once > One hop further*3',
+  '1334 Three networks, two floors':
+    'Socket of Guest: Office > Socket of Till 1: Office > Socket of Till 1: Guests > Socket of Visitor: Office > Socket of Till 2: Office > Socket of Till 2: Guests > Uplink carries 2 > Uplink carries 3',
+  '1335 Two laptops, one router': 'Each one’s distance to the router=8 > Ask before talking',
+  '1336 The cupboard with the switch':
+    'Socket 4 > New cable > The next morning > Socket 6 > Unplug 6 > The next morning > Socket 5 > Other network',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
