@@ -85,6 +85,14 @@ export const status = (p: Pod): string => {
 }
 export const readyText = (p: Pod) => `${p.cans.filter((c) => c.ready).length}/${p.cans.length}`
 
+// The first place where a text can't be base64, counted as the real API server does
+const crooked = (s: string): number | undefined => {
+  const body = s.replace(/={1,2}$/, ''),
+    bad = body.search(/[^A-Za-z0-9+/\n]/)
+  if (bad >= 0) return bad
+  if (s.replace(/\n/g, '').length % 4) return s.length - (s.length % 4)
+}
+
 export function kubectl(c: Cluster) {
   let space = 'default',
     // Ran over a command: what `rollout status` and `-w` print while they wait
@@ -606,6 +614,12 @@ export function kubectl(c: Cluster) {
       throw new Refused(
         `Error from server (BadRequest): error when ${verb} "${name}": ${k} in version "${version}" cannot be handled as a ${k}: ${wrong.types.length ? wrong.types[0] : 'strict decoding error: ' + wrong.names.join(', ')}`,
       )
+    const odd = k === 'Secret' ? Object.values(dict(y.data)).map((v) => crooked(text(v))) : [],
+      first = odd.find((n) => n !== undefined)
+    if (first !== undefined)
+      throw new Refused(
+        `Error from server (BadRequest): error when ${verb} "${name}": Secret in version "v1" cannot be handled as a Secret: illegal base64 data at input byte ${first}`,
+      )
     return y
   }
   const refuse = (y: Dict) => {
@@ -1085,7 +1099,7 @@ export function kubectl(c: Cluster) {
 
   const flags = {
     value:
-      'f|filename n|namespace o|output l|selector c|container tail since replicas image port type target-port name for timeout to-revision as from-literal from-file from-env-file from verb resource serviceaccount role clusterrole user schedule restart env p|patch k|kustomize cpu cpu-percent min max grace-period field-selector sort-by node-selector requests limits overrides labels context to-latest dry-run revision',
+      'f|filename n|namespace o|output l|selector c|container tail since replicas image port type target-port name for timeout to-revision as from-literal from-file from-env-file from verb resource serviceaccount role clusterrole user schedule restart env p|patch k|kustomize cpu cpu-percent min max grace-period wait field-selector sort-by node-selector requests limits overrides labels context to-latest dry-run revision',
     yes: 'A|all-namespaces w|watch all i|stdin t|tty rm previous follow show-labels no-headers ignore-daemonsets delete-emptydir-data force overwrite current it now recursive local command expose',
   }
   function run(args: string[], s: Hands): Result {
@@ -1545,7 +1559,8 @@ export function kubectl(c: Cluster) {
         }
         c.settle()
         // kubectl waits until the pods are really gone, at most a minute here.
-        until(() => leaving.every((p) => c.get('Pod', p.ns, p.name) !== p), 60)
+        if (o.one('wait') !== 'false')
+          until(() => leaving.every((p) => c.get('Pod', p.ns, p.name) !== p), 60)
         c.settle()
         return { out, err, code: err ? 1 : 0 }
       }

@@ -695,6 +695,12 @@ export type Sims = {
   glass: {}
   switchboard: {}
   composer: {}
+  noteboard: {}
+  onename: {}
+  twoplaces: {}
+  seating: {}
+  filmstrip: {}
+  crewdesk: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4197,6 +4203,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Start three containers from one file and watch the first seconds',
     course: 'Docker and Kubernetes',
     numbers: 'crashes ready',
+  },
+  noteboard: {
+    name: 'Notes on a board',
+    about: 'Send the staff of a cluster home one by one, and see which work is left undone.',
+    course: 'Docker and Kubernetes',
+    numbers: 'running waiting',
+  },
+  onename: {
+    name: 'One name for all of them',
+    about: 'Follow a request through a Service to pods whose addresses keep changing.',
+    course: 'Docker and Kubernetes',
+    numbers: 'seen ok',
+  },
+  twoplaces: {
+    name: 'One image, two rooms',
+    about: 'Change a setting and find out when the running program notices.',
+    course: 'Docker and Kubernetes',
+    numbers: 'lb restarts',
+  },
+  seating: {
+    name: 'Who sits where?',
+    about: 'Seat eight pods on four machines and see how the scheduler decides.',
+    course: 'Docker and Kubernetes',
+    numbers: 'seated pairs',
+  },
+  filmstrip: {
+    name: 'Three evenings on film',
+    about: 'Bring a site through an update, a broken version and new machines without losing a visitor.',
+    course: 'Docker and Kubernetes',
+    numbers: 'nights copies',
+  },
+  crewdesk: {
+    name: 'Four patients',
+    about: 'Find out with real commands why four parts of a cluster don’t run, and repair them.',
+    course: 'Docker and Kubernetes',
+    numbers: 'healthy',
   },
 }
 export type Sim<K extends SimName = SimName> = {

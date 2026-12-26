@@ -1182,6 +1182,16 @@ export const moves = {
   '1637 Plug them together': 'api:3000 > Door of db > api on back > db on back > db on front',
   '1638 The first 14 seconds':
     'Ask db whether it’s ready > Let api wait until it is > docker compose up -d > wait 6000',
+  '1639 Who reads which note?': 'Step*14 > Scheduler > More: Pods you wish for > Step*3',
+  '1640 Follow one call':
+    'app: web > 3000 > Open the page*3 > Replace all pods > wait 2500 > Open the page*3',
+  '1641 One image, two rooms':
+    'as a folder > Unit for live/lb > Wait a minute > Wait a minute > Wait a minute',
+  '1642 Eight pods, four machines': '0.5 CPU > video may > Spread web > Step*8',
+  '1643 Three evenings on film':
+    'More: Copies > Ask each > Always keep > Roll the film > wait 4000 > A broken version > Roll the film > wait 4000 > New Linux > Roll the film > wait 4000',
+  '1644 Four patients':
+    'File~web:11~web:1 > Apply > api > File~DB_HOTS~DB_HOST > Apply > db > File~64Gi~64Mi > Apply > scale > File~8080~3000 > Apply > wait 6000',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -2347,6 +2347,8 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
           else if (value.o !== '/dev/null') write(value.o, env.cwd, body + '\n')
           if (value.w) out += value.w.replace('%{http_code}', status).replace(/\\n/g, '\n')
         }
+        // With -s, even an error stays quiet, unless -S asks for it.
+        if (has('s') && !has('S')) err = ''
         break
       }
       case 'df': {

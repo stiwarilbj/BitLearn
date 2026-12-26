@@ -2,13 +2,18 @@ import { useState, type KeyboardEvent } from 'react'
 import { Hourglass } from 'lucide-react'
 import { Do } from './kit'
 import { Lines, Paper, Prompt, type Said } from './Terminal'
-import { yard } from './dock'
+import { yard, type Yard } from './dock'
 import './harbor.css'
 
 // A terminal on a computer with the practice Docker or a practice cluster. The pictures next to it read
 // their state from the same machine.
-export function useDesk(setup: string) {
-  const [lab, open] = useState(() => yard(setup)),
+export function useDesk(setup: string, first?: (y: Yard) => void) {
+  const made = () => {
+    const y = yard(setup)
+    first?.(y)
+    return y
+  }
+  const [lab, open] = useState(made),
     [log, write] = useState<Said[]>([]),
     [count, add] = useState(0)
   const put = (...said: Said[]) => write((l) => [...l.slice(-40), ...said])
@@ -36,7 +41,7 @@ export function useDesk(setup: string) {
       add((n) => n + 1)
     },
     clean() {
-      open(yard(setup))
+      open(made())
       write([])
       add(0)
     },

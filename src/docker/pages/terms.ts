@@ -19,4 +19,30 @@ export const terms: Record<string, string> = {
     'A part of Docker that reads one file with several containers, networks and volumes, and starts or stops them together.',
   'health check':
     'A small question that is asked again and again, such as “do you accept connections?”. It tells a program that runs from one that works.',
+  kubernetes:
+    'A program that runs containers on many machines. You describe what should be there, and it keeps comparing and repairing. Often written K8s.',
+  deployment:
+    'A wish for a number of equal, replaceable pods. It also takes care of new versions and of the way back.',
+  pod: 'The smallest thing Kubernetes runs: one container, or a few that share an address and always sit on the same machine.',
+  'api server':
+    'The place where all wishes and all states of a cluster are kept. Everybody else only talks to it, never to each other.',
+  kubelet:
+    'The program on each machine of a cluster that starts and stops containers there and reports how they’re doing.',
+  service: 'A name and an address that stay the same, in front of pods that come and go.',
+  'readiness probe':
+    'A question the kubelet asks a container again and again. Only while the answer is good does the pod get visitors.',
+  'gateway api':
+    'The successor of Ingress: rules for calls from outside, divided between the people who run the door and those who run the programs.',
+  configmap: 'A note with settings that the cluster keeps and hands to pods, as variables or as files.',
+  secret:
+    'Like a ConfigMap, but for passwords and keys, so that separate rules can say who may read it. It isn’t encrypted by that alone.',
+  namespace:
+    'A room inside a cluster. Names only have to be unique in the same room, and many rules apply to one room.',
+  scheduler: 'The part of a cluster that picks a machine for each new pod.',
+  'rolling update':
+    'A new version replaces the old one pod by pod, while visitors keep getting answers.',
+  replicaset:
+    'The helper of a Deployment that keeps a certain number of pods of one version alive. You rarely touch it yourself.',
+  poddisruptionbudget:
+    'A rule for planned work on machines: how many pods of a program have to stay up while others move.',
 }
