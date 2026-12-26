@@ -621,6 +621,13 @@ const views: { [K in SimName]: View<K> } = {
   conductor: lazy(() => import('./News.tsx').then((m) => ({ default: m.ConductorSim }))),
   powercut: lazy(() => import('./News.tsx').then((m) => ({ default: m.PowercutSim }))),
   lostletter: lazy(() => import('./News.tsx').then((m) => ({ default: m.LostletterSim }))),
+  onepantry: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.OnepantrySim }))),
+  askorcopy: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.AskorcopySim }))),
+  questionbook: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.QuestionbookSim }))),
+  everyrose: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.EveryroseSim }))),
+  shoulder: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.ShoulderSim }))),
+  forgetme: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.ForgetmeSim }))),
+  lastforty: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.LastfortySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

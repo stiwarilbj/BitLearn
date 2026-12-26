@@ -58,4 +58,19 @@ export const terms: Record<string, string> = {
     'A separate place for messages that couldn’t be handled after several tries, so that they don’t block the others.',
   reconciliation:
     'Comparing two lists that should agree, such as orders and deliveries, to find what’s missing on one side.',
+  'shared database':
+    'A database that several services read and write directly. Each of its columns becomes a promise to all of them.',
+  cqrs: 'Command Query Responsibility Segregation: one model for writing, and one or more others for reading, kept up to date by events.',
+  'event sourcing':
+    'Storing every change as an event and calculating the current state from them, like the lines of a bank account.',
+  snapshot:
+    'A saved result up to a certain event, so that you don’t have to read everything from the beginning.',
+  'dual write':
+    'Writing the same change into two systems one after the other. If something fails in between, they differ from then on.',
+  watermark:
+    'A mark in a log that says “up to here”. When a table is copied in parts, two of them show what changed during one part.',
+  'crypto-shredding':
+    'Deleting data by deleting the key it was encrypted with. What’s left can’t be read by anybody.',
+  reservation:
+    'Holding something for one person for a limited time. If they don’t pay in time, it’s free again.',
 }

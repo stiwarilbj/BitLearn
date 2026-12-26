@@ -16,7 +16,7 @@ export default {
     ),
     hands(
       'Whose memory is it?',
-      'Two copies of the shop are running. Ana’s first click lands on the left one, her second click on the right one. Each copy writes the basket into its own memory.',
+      'Two copies of the shop are running. Ana’s first click lands on the left one, the second click on the right one. Each copy writes the basket into its own memory.',
       js(
         `const store = new Map()  // one small store for all copies
 

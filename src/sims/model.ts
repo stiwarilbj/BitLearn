@@ -730,6 +730,13 @@ export type Sims = {
   conductor: {}
   powercut: {}
   lostletter: {}
+  onepantry: {}
+  askorcopy: {}
+  questionbook: {}
+  everyrose: {}
+  shoulder: {}
+  forgetme: {}
+  lastforty: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4442,6 +4449,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Catch eighteen orders that got lost without anybody noticing',
     course: 'Cloud-Native Architecture',
     numbers: 'silent late behind calls',
+  },
+  onepantry: {
+    name: 'One pantry, five cooks',
+    about: 'Rename three columns of a table that five programs read, without breaking any',
+    course: 'Cloud-Native Architecture',
+    numbers: 'changes broken moved',
+  },
+  askorcopy: {
+    name: 'Ask, or keep a copy?',
+    about: 'Choose for four facts whether a page asks for them or keeps a copy',
+    course: 'Cloud-Native Architecture',
+    numbers: 'ms wrong loose ears down dead',
+  },
+  questionbook: {
+    name: 'A notebook for questions',
+    about: 'Give the busiest questions their own notebook, and look over Ana’s shoulder',
+    course: 'Cloud-Native Architecture',
+    numbers: 'ms books gone',
+  },
+  everyrose: {
+    name: 'Everything that ever happened',
+    about: 'Find a typo in the book of a cold room and correct it without erasing',
+    course: 'Cloud-Native Architecture',
+    numbers: 'off erased reads',
+  },
+  shoulder: {
+    name: 'Reading over the shoulder',
+    about: 'Copy twelve prices while people keep changing them',
+    course: 'Cloud-Native Architecture',
+    numbers: 'done wrong waits how',
+  },
+  forgetme: {
+    name: 'Forget me, everywhere',
+    about: 'Delete one address from eleven places, and leave one of them alone',
+    course: 'Cloud-Native Architecture',
+    numbers: 'left law day',
+  },
+  lastforty: {
+    name: 'The last forty roses',
+    about: 'Sell forty roses to three hundred people, each of them once',
+    course: 'Cloud-Native Architecture',
+    numbers: 'sold double angry',
   },
 }
 export type Sim<K extends SimName = SimName> = {

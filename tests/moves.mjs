@@ -1232,6 +1232,16 @@ export const moves = {
     'Write down each finished step > Put a number on each request > Go on*3 > Pull the plug > Turn the power back on > Go on*10',
   '1673 Eighteen of two thousand':
     'three times > put it into a side box > Ring a bell > Note the news together > Compare the lists each night',
+  '1674 Three small changes':
+    'Change the column price > Change the column stems > Change the column place > Shop > Invoices > Statistics > Florists',
+  '1675 Four facts for one page':
+    'Name and photo/copy every hour > Price/copy, and listen > Bouquets left/copy, and listen > Prices is down',
+  '1676 Who gets a notebook?': 'My orders > What do I bind today? > Show the new order right away',
+  '1677 Find the typo': 'Write a correction=108 > every 10 pages',
+  '1678 Copy a moving target': 'the same, with marks > Step*10',
+  '1679 Eleven places, one address':
+    'Florists > Courier > Points > Search > Mail service > One key per customer > Search all shared drives > after 14 days > Days since=14',
+  '1680 Forty roses, three hundred clicks': 'it’s held for a while > Keep a waiting list > Held for=6',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':

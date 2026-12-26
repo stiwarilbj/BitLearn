@@ -296,7 +296,7 @@ In one program with one database, you’d say “forget it”, and everything wo
         'What it costs when it goes wrong',
         `On a good day, dancing is lovely. Four links, and everybody’s independent. But in the simulator, three more were needed as soon as something could go wrong, and each of them is easy to forget. Nobody notices until there’s money missing.
 
-With a conductor, it’s five links, whether it goes well or not. And when Ana calls to ask where her flowers are, there’s one place to look. On the other hand, everybody now has to come to an agreement with the conductor’s team.`,
+With a conductor, it’s five links, whether it goes well or not. And when Ana calls and asks about the flowers, there’s one place to look. On the other hand, everybody now has to come to an agreement with the conductor’s team.`,
         columns('Dancers, good day:4|Dancers, with undo:7|Conductor:5', '', 'links between programs'),
       ),
       page(
