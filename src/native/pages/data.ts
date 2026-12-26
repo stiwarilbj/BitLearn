@@ -35,8 +35,8 @@ export default {
 
 Today, five teams read the table with the flowers, and nobody knows exactly who reads what. The Stock team would like to store prices in cents. It’s a change of ten minutes. It’s been on the list for two years, because every time somebody asks: “Does anything break if we do that?”`,
         wire(
-          'Shop:0:0|Search:0:2|Flowers:1:1|Invoices:2:0|Florists:2:2',
-          '0>2 price|1>2 name|3>2 price|4>2 place',
+          'Shop:0:0|Search:0:2|Flowers:1:1|Invoices:2:0|Florists:2:2|Statistics:1:2',
+          '0>2 price|1>2 name|3>2 price|4>2 place|5>2 stems',
           [2],
         ),
       ),
@@ -236,7 +236,7 @@ Banks would never do it like that. Your account isn’t a number, it’s a list:
           ':wipe: Only the number=204. That’s all there is to know.',
           ':letters: The list=Every line says what happened, and why.',
           note('Roses', 'today: 204'),
-          note('Roses', 'delivered: +200|Ben: −36|wilted: −11|canceled: +12'),
+          note('Roses', 'delivered: +200|Ben: −36|wilted: −11|Cleo canceled: +24'),
         ),
       ),
       page(
@@ -332,7 +332,7 @@ Netflix described a neat solution in 2019. Copy the table in small parts, and wr
           'Rows per part',
           [1, 20, 5],
           (n) =>
-            `With {}000 rows per part, a table with 2 million rows needs **${Math.ceil(2000 / n)}** parts. ${n < 3 ? 'That’s a lot of marks. But if something fails, you only lose seconds.' : n < 12 ? 'A good middle. The people in the shop won’t feel a thing.' : 'If one of them fails, it takes a while to do it again, and the database can feel it.'}`,
+            `With {} thousand rows per part, a table with 2 million rows needs **${Math.ceil(2000 / n)}** parts. ${n < 3 ? 'That’s a lot of marks. But if something fails, you only lose seconds.' : n < 12 ? 'A good middle. The people in the shop won’t feel a thing.' : 'If one of them fails, it takes a while to do it again, and the database can feel it.'}`,
           (n) =>
             columns(`Parts:${Math.ceil(2000 / n)}|Rows in one:${n * 100}`, '', 'rows shown in tens'),
         ),
@@ -442,7 +442,7 @@ The first answer goes: look whether there are any left, and if so, sell one. But
         `A [[reservation]] with an end sounds simple, and has one nasty spot. Ana presses “Pay” with four seconds left. The bank takes six. When the answer comes, the hold is over, and Ben already has the rose. Now Ana has paid for nothing.
 
 So stop the clock as soon as the payment starts. Or give the bank more time than you show on the page: it says five minutes, and you keep it for six. People who play fair with others are allowed to cheat a little with clocks.`,
-        runs('Page:5 min 4 3 2 1 over -|Really:held held held held held held free', [5]),
+        runs('Page:5 4 3 2 1 over -|Really:held held held held held held free', [5]),
       ),
       page(
         'Three hundred people at one row',

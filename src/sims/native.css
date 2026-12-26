@@ -1119,6 +1119,7 @@
 }
 .wh-grid button {
   border-color: #3f7fe8;
+  font-size: 12px;
   cursor: pointer;
 }
 .wh-grid.locked button {
