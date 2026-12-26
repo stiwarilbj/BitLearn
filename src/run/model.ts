@@ -1,13 +1,16 @@
 import { curly } from '../read/quotes.ts'
 
 // Programs that run inside a lesson. Python is MicroPython, SQL is SQLite, JavaScript and web pages
-// use the browser's own engine, and C and the shell are small versions from this folder.
-export type Lang = 'python' | 'js' | 'sql' | 'html' | 'c' | 'shell'
+// use the browser's own engine, and C and the shell are small versions from this folder. A Dockerfile
+// or a YAML file goes to the practice Docker and Kubernetes in harbor/.
+export type Lang = 'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml'
 export type Run = {
   touch: 'run'
   lang: Lang
   code: string
-  // Runs first and stays folded. For SQL and the shell, these are the tables and files.
+  // Runs first and stays folded. For SQL and the shell, these are the tables and files. For a
+  // Dockerfile and YAML, "@save web.yaml" names the edited file, and lines with > are the commands
+  // that Run executes.
   before: string
   task: string
   // One way to do the task: pieces of the code and what replaces them.
@@ -26,6 +29,8 @@ export type Event = {
   chart?: Chart
   grid?: Cells
   error?: Fault
+  // The line of the edited file that an error message names
+  at?: number
   started?: boolean
   done?: boolean
 }
@@ -36,6 +41,8 @@ export const languages: Record<Lang, string> = {
   html: 'HTML and CSS',
   c: 'C',
   shell: 'Shell',
+  docker: 'Dockerfile',
+  yaml: 'YAML',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -64,6 +71,20 @@ export const sql = make('sql')
 export const html = make('html')
 export const c = make('c')
 export const shell = make('shell')
+export const docker = make('docker')
+export const yaml = make('yaml')
+
+// The lines in front of a Dockerfile or a YAML file: its name, the setup and the commands
+export function manifest({ lang, before }: { lang: Lang; before: string }) {
+  const lines = before.split('\n')
+  return {
+    name:
+      lines.find((l) => l.startsWith('@save '))?.slice(6) ??
+      (lang === 'docker' ? 'Dockerfile' : 'app.yaml'),
+    setup: lines.filter((l) => !/^(@save |> )/.test(l)).join('\n'),
+    commands: lines.filter((l) => l.startsWith('> ')).map((l) => l.slice(2)),
+  }
+}
 
 export const repaired = (r: Run) => r.fix.reduce((s, [from, to]) => s.replace(from, () => to), r.code)
 // The printed text, with tables written out as rows.

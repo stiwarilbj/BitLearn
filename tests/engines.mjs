@@ -8,6 +8,7 @@ import { loadMicroPython } from '@micropython/micropython-webassembly-pyscript/m
 import { compile } from '../src/run/c.ts'
 import { schema } from '../src/run/model.ts'
 import { ordered } from '../src/run/ordered.ts'
+import { sail } from '../src/run/harbor/index.ts'
 import { terminal } from '../src/run/shell.ts'
 
 const glue = readFileSync(new URL('../src/run/glue.js', import.meta.url), 'utf8')
@@ -70,6 +71,8 @@ export async function run({ lang, code, before = '' }) {
     await runSql(init, { before: schema(before), code })
     return list
   }
+  if (lang === 'docker' || lang === 'yaml' || /^@(docker|kube)\b/m.test(before))
+    return sail({ lang, code, before })
   if (lang === 'shell') return terminal(before, code)
   if (lang === 'c')
     try {

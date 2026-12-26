@@ -1,4 +1,4 @@
-import { c, html, js, python, shell, sql, type Run } from './model.ts'
+import { c, docker, html, js, python, shell, sql, yaml, type Run } from './model.ts'
 
 // Starting points for the playground. The lessons have their own examples.
 export const samples: [title: string, run: Run][] = [
@@ -146,6 +146,59 @@ grep ERROR server.log | cut -d ' ' -f 2 | sort | uniq -c`,
       'grep ERROR server.log | cut ~> grep OK server.log | cut',
       '      3 /home',
       `server.log=OK /home 12ms\\nERROR /cart 90ms\\nOK /home 15ms\\nERROR /pay 88ms\\nERROR /cart 97ms\\nOK /home 11ms`,
+    ),
+  ],
+  [
+    'Pack a small website',
+    docker(
+      `
+FROM node:24-alpine
+WORKDIR /app
+COPY site.js .
+# try another town
+ENV TOWN=Lima
+CMD ["node", "site.js"]`,
+      'Give the container another `TOWN`, and see the page change.',
+      'TOWN=Lima ~> TOWN=Oslo',
+      'Hello from Oslo',
+      `@docker
+site.js=page('/', () => 'Hello from ' + env.TOWN)\\nlisten(3000)
+> docker build -t site .
+> docker run -d --name site -p 8080:3000 site
+> curl localhost:8080
+> docker images site`,
+    ),
+  ],
+  [
+    'Keep copies running',
+    yaml(
+      `
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site
+spec:
+  replicas: 2 # try 5
+  selector:
+    matchLabels: { app: site }
+  template:
+    metadata:
+      labels: { app: site }
+    spec:
+      containers:
+        - name: site
+          image: site:1`,
+      'Ask for 5 copies. The cluster starts the ones that are missing.',
+      'replicas: 2 # try 5 ~> replicas: 5',
+      'site   5/5',
+      `@kube
+site.js=page('/', () => 'Hello')\\nlisten(3000)
+@image site:1 site.js
+@save site.yaml
+> kubectl apply -f site.yaml
+> sleep 5
+> kubectl get deployment site
+> kubectl get pods`,
     ),
   ],
 ]

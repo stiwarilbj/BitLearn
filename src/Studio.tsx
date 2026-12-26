@@ -12,7 +12,9 @@ const models = {
   'margin:2:8': 'Margin',
   'votes:1': 'Neighbors',
 }
-const starters: Record<Lang, string> = {
+// A Dockerfile and YAML need other files around them, so they're only in lessons and in the labs.
+type Own = Exclude<Lang, 'docker' | 'yaml'>
+const starters: Record<Own, string> = {
   python: 'price = 20\nprint("With tax:", price * 1.2)',
   js: "const price = 20\nconsole.log('With tax:', price * 1.2)",
   sql: 'SELECT 20 * 1.2 AS with_tax;',
@@ -25,7 +27,7 @@ const starters: Record<Lang, string> = {
 type Draft = { title: string; question: string; lab: string; why: string; code?: string }
 const blank: Draft = { title: '', question: '', lab: 'python', why: '', code: starters.python }
 const key = 'bitlearn.studio.1'
-const isLang = (s: string): s is Lang => s in languages
+const isLang = (s: string): s is Own => s in starters
 
 export function Studio() {
   const [list, update] = useState<Draft[]>(() => JSON.parse(localStorage.getItem(key) || '[]'))
@@ -103,11 +105,13 @@ export function Studio() {
                 }}
               >
                 <optgroup label="Programs">
-                  {Object.entries(languages).map(([id, name]) => (
-                    <option key={id} value={id}>
-                      {name}
-                    </option>
-                  ))}
+                  {(Object.keys(starters) as Own[])
+                    .map((k) => [k, languages[k]])
+                    .map(([id, name]) => (
+                      <option key={id} value={id}>
+                        {name}
+                      </option>
+                    ))}
                 </optgroup>
                 <optgroup label="Models">
                   {Object.entries(models).map(([id, name]) => (

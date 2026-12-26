@@ -18,8 +18,15 @@ const keys: Record<Lang, Set<string>> = {
   ),
   shell: words('for in do done if then else fi while exit export cd'),
   html: words(''),
+  docker: words(
+    'FROM AS RUN COPY ADD WORKDIR CMD ENTRYPOINT ENV ARG EXPOSE USER HEALTHCHECK LABEL VOLUME STOPSIGNAL SHELL',
+  ),
+  yaml: words('true false null yes no'),
 }
 const rules: Record<Lang, RegExp> = {
+  docker:
+    /(^\s*#.*)|("(?:\\.|[^"\\\n])*"?|'[^'\n]*'?)|((?<![\w.:/@-])\d+(?![\w.-]))|([A-Za-z_][\w-]*)/gm,
+  yaml: /((?<=^|\s)#.*)|("(?:\\.|[^"\\\n])*"?|(?<![\w])'[^'\n]*'?)|((?<![\w.:/-])\d[\d.]*(?:m|Ki|Mi|Gi|%|s)?(?![\w.:-]))|([A-Za-z_][\w./-]*)/gm,
   python:
     /(#.*)|([fr]?"""[^]*?"""|[fr]?"(?:\\.|[^"\\\n])*"?|[fr]?'(?:\\.|[^'\\\n])*'?)|(\b\d[\d_.]*(?:e[-+]?\d+)?\b)|([A-Za-z_]\w*)/g,
   js: /(\/\/.*|\/\*[^]*?(?:\*\/|$))|(`(?:\\.|[^`\\])*`?|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b(?:0x[\da-f]+|\d[\d_.]*(?:e[-+]?\d+)?)n?\b)|([A-Za-z_$][\w$]*)/gi,
@@ -52,13 +59,15 @@ export function pieces(code: string, lang: Lang): Piece[][] {
               ? w[0] === '<' || w.endsWith('>')
                 ? 'k'
                 : 'f'
-              : w[0] === '$' && lang === 'shell'
-                ? 'v'
-                : w[0] === '#' || keys[lang].has(lang === 'sql' ? w.toLowerCase() : w)
-                  ? 'k'
-                  : /^\s*\(/.test(code.slice(at, at + 3))
-                    ? 'f'
-                    : '',
+              : lang === 'yaml' && /^:(\s|$)/.test(code.slice(at, at + 2))
+                ? 'f'
+                : w[0] === '$' && lang === 'shell'
+                  ? 'v'
+                  : w[0] === '#' || keys[lang].has(lang === 'sql' ? w.toLowerCase() : w)
+                    ? 'k'
+                    : /^\s*\(/.test(code.slice(at, at + 3))
+                      ? 'f'
+                      : '',
       m[0],
     )
   }

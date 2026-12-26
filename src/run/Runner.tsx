@@ -13,6 +13,7 @@ import { Inline } from '../read/Text'
 import {
   inviting,
   languages,
+  manifest,
   reached,
   repaired,
   tables,
@@ -302,6 +303,35 @@ const named: Record<string, string> = {
 }
 const tidyCell = (v: string | number) => (typeof v === 'number' ? tidy(v) : v)
 
+// The files next to a Dockerfile or a manifest. A tap opens one, because no `cat` can show it here.
+function Shelf({ r }: { r: Run }) {
+  const [seen, see] = useState('')
+  const files = manifest(r)
+    .setup.split('\n')
+    .filter((l) => l && !/^(\$|@\w+)/.test(l))
+    .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replaceAll('\\n', '\n')])
+  if (!files.length) return null
+  const text = files.find((f) => f[0] === seen)?.[1]
+  return (
+    <div className="run-shelf">
+      <p className="run-files">
+        <span>In this folder:</span>
+        {files.map(([name]) => (
+          <button
+            key={name}
+            aria-expanded={seen === name}
+            onClick={() => see(seen === name ? '' : name)}
+          >
+            <FileText />
+            {name}
+          </button>
+        ))}
+      </p>
+      {text !== undefined && <pre tabIndex={0} aria-label={seen} children={text} />}
+    </div>
+  )
+}
+
 // What runs before the visible code: more code, tables or files.
 function Ahead({ r }: { r: Run }) {
   if (!r.before || r.lang === 'html') return null
@@ -324,6 +354,7 @@ function Ahead({ r }: { r: Run }) {
       </details>
     )
   }
+  if (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before)) return <Shelf r={r} />
   if (r.lang === 'shell') {
     // "@file path size days" is a file with a size, and "path=text" one with contents.
     const files = r.before
@@ -466,7 +497,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <div className="run-panes">
         <div className="run-code">
           <div className="run-bar-top">
-            <b>{languages[r.lang]}</b>
+            <b>{r.lang === 'yaml' ? manifest(r).name : languages[r.lang]}</b>
             {code !== r.code && (
               <button
                 onClick={() => {
@@ -483,7 +514,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
             lang={r.lang}
             code={code}
             original={r.code}
-            wrong={stale ? undefined : fault?.line}
+            wrong={stale ? undefined : (fault?.line ?? events.find((e) => e.at)?.at)}
             change={write}
             run={() => run()}
             out={() => main.current?.focus()}

@@ -20,7 +20,7 @@ type Node = {
   // Days since the last change
   days: number
 }
-type Result = { out: string; err: string; code: number }
+export type Result = { out: string; err: string; code: number }
 type Env = {
   cwd: string
   vars: Map<string, string>
@@ -220,12 +220,47 @@ const long: Record<string, string> = {
 }
 const short = (l: string) => l.replace(/\s+#.*/, '')
 
+// More commands for the shell, such as `docker` and `kubectl`. They live in a folder of their own and only
+// load where they're needed.
+export type Hands = {
+  cwd: string
+  env: Record<string, string>
+  stdin: string
+  // Files, as this shell sees them
+  text: (path: string) => string | undefined
+  write: (path: string, text: string) => void
+  list: (path: string) => [string, { text: string; size: number }][]
+  shell: (code: string) => Result
+  // Lets time pass while a command waits
+  wait: (ms: number) => void
+}
+// What curl -i says after the number
+const spoken: Record<string, string> = {
+  200: 'OK',
+  404: 'Not Found',
+  500: 'Internal Server Error',
+  502: 'Bad Gateway',
+  503: 'Service Unavailable',
+}
+export type Tools = {
+  names: string[]
+  run: (name: string, args: string[], s: Hands) => Result | undefined
+  // Lines of the setup that start with @
+  setup?: (what: string, rest: string[], s: Hands) => boolean
+  tick?: (now: number) => void
+  // Answers for curl, before anybody else is asked
+  fetch?: (url: string) => { status: number; body: string } | undefined
+}
+export type Plug = (now: () => number) => Tools
+type Seat = { user?: string; dir?: string; env?: Record<string, string>; host?: string }
 export type Session = ReturnType<typeof session>
-export const terminal = (before: string, code: string): Event[] => session(before).run(code)
+export const terminal = (before: string, code: string, plug?: Plug): Event[] =>
+  session(before, plug).run(code)
 
 // A shell that stays open. It remembers the folder, the variables and all files from one command
 // to the next.
-export function session(before: string) {
+export function session(before: string, plug?: Plug, seat: Seat = {}) {
+  const lord = seat.user === 'root'
   let count = 1000,
     work = 0
   const node = (kind: Node['kind'], mode: number): Node => ({
@@ -243,7 +278,7 @@ export function session(before: string) {
     // What sudo turns on for the length of one command
     boss = false,
     // sudo -u lets somebody else run a command.
-    me = 'ann',
+    me = seat.user && !lord ? seat.user : 'ann',
     clock = today,
     ticks = 0,
     mask = 0o022,
@@ -253,6 +288,7 @@ export function session(before: string) {
   const pages = new Map<string, string>()
   // Names, routes and servers of a pretend internet, for machines that have one
   const web = wires(() => clock)
+  const extra = plug?.(() => clock)
   let procs: Proc[] = [],
     ports: { port: number; pid: number; text: string }[] = [],
     // Deleted files that a program still has open. Their space isn't free yet.
@@ -973,6 +1009,7 @@ export function session(before: string) {
   // Lets time pass, and hands over what the jobs printed that are done by then
   const pass = (ms: number) => {
     clock += ms
+    if (!apart) extra?.tick?.(clock)
     if (apart) return ''
     const end = (p: Proc) => ends.get(p.pid) ?? Infinity
     const over = procs.filter((p) => end(p) <= clock).sort((a, b) => end(a) - end(b))
@@ -1145,6 +1182,7 @@ export function session(before: string) {
   // Where a command comes from: the shell itself, or the first folder in PATH that has it
   function where(name: string, env: Env): string | undefined {
     if (inside.has(name)) return 'builtin'
+    if (extra?.names.includes(name)) return '/usr/bin/' + name
     for (const d of places(env)) {
       if (/^(\/usr)?\/bin$/.test(d) && name in tools) return d + '/' + name
       const p = absolute(d.replace(/^~/, home) + '/' + name, env.cwd),
@@ -1212,7 +1250,36 @@ export function session(before: string) {
     send(one, r.out)
     return { ...parts, code: r.code }
   }
+  const hands = (env: Env, stdin: string): Hands => ({
+    cwd: env.cwd,
+    env: Object.fromEntries(env.vars),
+    stdin,
+    text: (p) => {
+      const n = look(absolute(p.replace(/^~/, home), env.cwd))
+      return n?.kind === 'file' ? n.text : undefined
+    },
+    write(p, text) {
+      const path = absolute(p, env.cwd)
+      program(['mkdir', '-p', split(path)[0]], env, '')
+      write(path, '/', text)
+    },
+    list(p) {
+      const from = absolute(p, env.cwd),
+        n = look(from)
+      const go = (path: string, x: Node): [string, { text: string; size: number }][] =>
+        x.kind === 'dir'
+          ? [...x.kids].flatMap(([k, kid]) => go(path ? path + '/' + k : k, kid))
+          : [[path, { text: x.text, size: size(x) }]]
+      return n ? go(n.kind === 'dir' ? '' : split(from)[1], n) : []
+    },
+    shell: (code) => list(parse(code), copy(env), ''),
+    wait: (ms) => void pass(ms),
+  })
   function program([name, ...args]: string[], env: Env, stdin: string): Result {
+    if (extra?.names.includes(name)) {
+      const r = extra.run(name, args, hands(env, stdin))
+      if (r) return r
+    }
     const flags = new Set<string>(),
       rest: string[] = [],
       value: Record<string, string> = {},
@@ -2251,18 +2318,31 @@ export function session(before: string) {
               .replace(/\\n/g, '\n')
           return { ...r, out: text }
         }
+        const said = extra?.fetch?.(rest[0] ?? '')
         const at = (rest[0] ?? '').replace(/^https?:\/\//, ''),
           host = at.split('/')[0],
           port = +(host.split(':')[1] ?? 80),
-          page = pages.get(at) ?? pages.get(at.includes('/') ? at.replace(/\/$/, '') : at + '/')
+          page = said?.status
+            ? said.status + ' ' + said.body
+            : (pages.get(at) ?? pages.get(at.includes('/') ? at.replace(/\/$/, '') : at + '/'))
         const local = /^(localhost|127\.0\.0\.1)/.test(host)
-        if (local && !ports.some((p) => p.port === port))
+        if (said && !said.status)
+          bad(
+            said.body === 'timeout'
+              ? `(28) Failed to connect to ${host.split(':')[0]} port ${port}: Connection timed out`
+              : said.body === 'reset'
+                ? '(56) Recv failure: Connection reset by peer'
+                : `(7) Failed to connect to ${host.split(':')[0]} port ${port}: Connection refused`,
+            said.body === 'timeout' ? 28 : said.body === 'reset' ? 56 : 7,
+          )
+        else if (!said && local && !ports.some((p) => p.port === port))
           bad(`(7) Failed to connect to ${host.split(':')[0]} port ${port}: Connection refused`, 7)
         else if (page === undefined && !local) bad(`(6) Could not resolve host: ${host}`, 6)
         else {
           const [, status = '200', body = ''] = (page ?? '404 Not Found').match(/^(?:(\d{3}) )?([^]*)$/)!
           if (has('f') && +status >= 400) bad(`(22) The requested URL returned error: ${status}`, 22)
           else if (has('I')) out = `HTTP/1.1 ${status}\n`
+          else if (has('i')) out = `HTTP/1.1 ${status} ${spoken[status] ?? ''}`.trim() + `\n\n${body}\n`
           else if (value.o === undefined) out = body + '\n'
           else if (value.o !== '/dev/null') write(value.o, env.cwd, body + '\n')
           if (value.w) out += value.w.replace('%{http_code}', status).replace(/\\n/g, '\n')
@@ -2779,13 +2859,14 @@ export function session(before: string) {
   }
 
   const env: Env = {
-    cwd: home,
+    cwd: seat.dir ?? home,
     vars: new Map([
-      ['HOME', home],
-      ['USER', 'ann'],
+      ['HOME', lord ? '/root' : home],
+      ['USER', seat.user ?? 'ann'],
       ['PATH', '/usr/local/bin:/usr/bin:/bin'],
+      ...Object.entries(seat.env ?? {}),
     ]),
-    exported: new Set(['HOME', 'USER', 'PATH']),
+    exported: new Set(['HOME', 'USER', 'PATH', ...Object.keys(seat.env ?? {})]),
     code: 0,
     args: [],
     opts: new Set(),
@@ -2799,6 +2880,7 @@ export function session(before: string) {
   function setup(l: string) {
     const [what, ...rest] = l.split(' ')
     if (web.setup(what, rest)) return
+    if (extra?.setup?.(what, rest, hands(env, ''))) return
     if (what === '$') return void list(parse(l.slice(2)), copy(env), '')
     boss = true
     if (what === '@file') {
@@ -2842,6 +2924,7 @@ export function session(before: string) {
       wakes.push({ name: rest[0], page: rest[1], now, check })
     } else if (what === '@disk') disk = { size: bytes(rest[0]), used: bytes(rest[1]) }
     else if (what === '@typed') typed.push(rest.join(' '))
+    else if (what === '@in') env.cwd = absolute(rest[0], home)
     else if (l.endsWith('/')) program(['mkdir', '-p', l], env, '')
     else {
       const i = l.indexOf('='),
@@ -2874,17 +2957,18 @@ export function session(before: string) {
   }
   let broken: Event | undefined
   try {
-    program(['mkdir', '-p', home, '/tmp', '/usr/bin', '/usr/local/bin'], env, '')
+    boss = lord
+    program(['mkdir', '-p', seat.dir ?? home, '/tmp', '/usr/bin', '/usr/local/bin'], env, '')
     const list = before.split('\n').filter(Boolean)
     list.filter((l) => l !== '@system').forEach(setup)
     if (list.includes('@system')) system()
   } catch (e) {
     broken = failed(e)
   }
-  boss = false
+  boss = lord
   live = true
 
-  function run(code: string, notes = true): Event[] {
+  function run(code: string, notes: boolean | 'all' = true): Event[] {
     if (broken) return [broken]
     const events: Event[] = []
     work = 0
@@ -2892,7 +2976,7 @@ export function session(before: string) {
     aside = ''
     try {
       const steps = parse(code),
-        several = notes && steps.length > 1
+        several = notes === 'all' || (notes && steps.length > 1)
       list(steps, env, '', (s, r) => {
         // Show each command above its output, without comments and only the first line of a block.
         const [top, ...more] = s.source.split('\n')
@@ -2901,6 +2985,12 @@ export function session(before: string) {
         // What curl -v tells about a conversation comes before the page, and it isn't a problem.
         const chat = r.err && !r.code && /\bcurl\b[^|]* -\w*v/.test(s.source)
         if (chat) events.push({ out: r.err.replace(/\n$/, '') })
+        // Docker fetches a missing image before the container says anything.
+        const fetched = r.err.match(/^Unable to find image [^]*?\nStatus: Downloaded .*\n/)?.[0] ?? ''
+        if (fetched) {
+          events.push({ out: fetched.trimEnd() })
+          r = { ...r, err: r.err.slice(fetched.length) }
+        }
         if (r.out) events.push({ out: r.out.replace(/\n$/, '').slice(0, 6000) })
         if (r.err && !chat) events.push({ out: r.err.replace(/\n$/, ''), tone: 'bad' })
       })
@@ -2908,7 +2998,7 @@ export function session(before: string) {
       events.push(failed(e))
       env.code = 2
     }
-    boss = false
+    boss = lord
     track = undefined
     env.over = false
     env.jump = undefined
@@ -2940,6 +3030,49 @@ export function session(before: string) {
         return 2
       }
     },
+    // Runs one command whose words are already apart
+    call(words: string[]): { text: string; bad: boolean }[] {
+      work = 0
+      depth = 0
+      try {
+        const r = find(words, env, '')
+        env.code = r.code
+        return [
+          { text: r.out.replace(/\n$/, ''), bad: false },
+          { text: r.err.replace(/\n$/, ''), bad: true },
+        ].filter((x) => x.text)
+      } catch (e) {
+        env.code = 2
+        return [{ text: failed(e).error!.text, bad: true }]
+      }
+    },
+    // Files that come from outside, such as those of an image
+    put(p: string, f: { text: string; size?: number; owner?: string }) {
+      const was = boss
+      boss = true
+      const path = absolute(p, '/')
+      program(['mkdir', '-p', p.endsWith('/') ? path : split(path)[0]], env, '')
+      if (!p.endsWith('/')) {
+        write(path, '/', f.text)
+        const n = look(path)!
+        if (f.size && f.size > f.text.length) n.bulk = f.size
+        n.owner = f.owner ?? 'root'
+        n.mode = 0o755
+      }
+      const dir = look(p.endsWith('/') ? path : split(path)[0])
+      if (dir && dir.kind === 'dir' && f.owner) dir.owner = f.owner
+      boss = was
+    },
+    dump(): [string, { text: string; size: number; owner: string }][] {
+      const go = (path: string, n: Node): [string, { text: string; size: number; owner: string }][] =>
+        n.kind === 'dir'
+          ? [...n.kids].flatMap(([k, kid]) => go(path + '/' + k, kid))
+          : [[path, { text: n.text, size: size(n), owner: n.owner }]]
+      return go('', root)
+    },
+    clock: () => clock,
+    // Lets time pass without a command
+    wait: (ms: number) => void pass(ms),
     cwd: () => env.cwd,
     code: () => env.code,
     typed: () => [...typed],

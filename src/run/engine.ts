@@ -128,10 +128,15 @@ export function start(
       tell(e.data)
     }
   }
-  if (lang === 'shell') {
-    import('./shell').then(({ terminal }) => {
+  if (lang === 'shell' || lang === 'docker' || lang === 'yaml') {
+    // Docker and Kubernetes are only loaded where a program uses them.
+    const said =
+      lang !== 'shell' || /^@(docker|kube)\b/m.test(before)
+        ? import('./harbor/index').then(({ sail }) => sail({ lang, code, before }))
+        : import('./shell').then(({ terminal }) => terminal(before, code))
+    said.then((list) => {
       if (over) return
-      terminal(before, code).forEach(tell)
+      list.forEach(tell)
       end()
     })
     return end
