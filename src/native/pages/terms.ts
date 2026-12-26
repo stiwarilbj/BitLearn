@@ -102,4 +102,13 @@ export const terms: Record<string, string> = {
   mtls: 'TLS in which both sides show a certificate, so each of them knows who the other one is.',
   'request isolation':
     'Sending only certain requests to a test version, with a note that travels along through all services.',
+  trace: 'The whole story of one request: which services worked on it, when, and who called whom.',
+  span: 'One piece of work inside a trace, with a start, an end, and the one who asked for it.',
+  'critical path':
+    'The chain of steps that the customer really waited for. Speeding up anything else changes nothing.',
+  'tail sampling':
+    'Deciding whether to keep a trace only once it’s over, so that errors and slow ones can be kept on purpose.',
+  'shadow traffic': 'Copies of real requests for a new version, whose answers no customer ever sees.',
+  'can-i-deploy':
+    'A question to the table of tested contracts: does this version fit everything that’s live right now?',
 }

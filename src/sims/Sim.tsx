@@ -643,6 +643,13 @@ const views: { [K in SimName]: View<K> } = {
   passport: lazy(() => import('./Road.tsx').then((m) => ({ default: m.PassportSim }))),
   ownshop: lazy(() => import('./Road.tsx').then((m) => ({ default: m.OwnshopSim }))),
   oneroad: lazy(() => import('./Road.tsx').then((m) => ({ default: m.OneroadSim }))),
+  followbouquet: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.FollowbouquetSim }))),
+  strangeones: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.StrangeonesSim }))),
+  rehearse: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.RehearseSim }))),
+  maygo: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.MaygoSim }))),
+  onebouquet: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.OnebouquetSim }))),
+  needany: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.NeedanySim }))),
+  mothersday: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.MothersdaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

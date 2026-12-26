@@ -752,6 +752,13 @@ export type Sims = {
   passport: {}
   ownshop: {}
   oneroad: {}
+  followbouquet: {}
+  strangeones: {}
+  rehearse: {}
+  maygo: {}
+  onebouquet: {}
+  needany: {}
+  mothersday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4598,6 +4605,50 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose what three people build for thirty teams in one quarter',
     course: 'Cloud-Native Architecture',
     numbers: 'saved used must done',
+  },
+  followbouquet: {
+    name: 'Follow the bouquet',
+    about: 'Speed up some of the services that work on one order, and see whether the customer notices',
+    course: 'Cloud-Native Architecture',
+    numbers: 'total weeks only',
+  },
+  strangeones: {
+    name: 'Keep the strange ones',
+    about: 'Decide which orders’ stories are kept, by dice at the start or by what happened at the end',
+    course: 'Cloud-Native Architecture',
+    numbers: 'errors slow share usual memory',
+  },
+  rehearse: {
+    name: 'Rehearse in the dark',
+    about: 'Let a new price service answer along with the old one, and look at every difference',
+    course: 'Cloud-Native Architecture',
+    numbers: 'calm twice slow done',
+  },
+  maygo: {
+    name: 'May I go now?',
+    about: 'Send new versions in an order in which everybody can still read everybody else',
+    course: 'Cloud-Native Architecture',
+    numbers: 'stock broken shop app',
+  },
+  onebouquet: {
+    name: 'What does one bouquet cost?',
+    about:
+      'Give back what six services have reserved and never use, without cutting into the busiest hour',
+    course: 'Cloud-Native Architecture',
+    numbers: 'cents tight trial',
+  },
+  needany: {
+    name: 'Do you need any of this?',
+    about:
+      'Choose tools for a flower shop, a start-up and a big company, and see how much of the week is left',
+    course: 'Cloud-Native Architecture',
+    numbers: 'flower posy start',
+  },
+  mothersday: {
+    name: 'Mother’s Day',
+    about: 'Spend ten days on getting ready, open the shop, and read what happened',
+    course: 'Cloud-Native Architecture',
+    numbers: 'share twice days open',
   },
 }
 export type Sim<K extends SimName = SimName> = {

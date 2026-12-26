@@ -1267,6 +1267,19 @@ export const moves = {
     'in the test shop, with a note > Shop/hands it on > Basket/hands it on > Orders/hands it on',
   '1695 Your first quarter':
     'First, watch five teams > One form for a new service > A database in five minutes > A shop of your own > Guardrails > Instructions > Build it',
+  '1696 One order, eleven services': 'Basket > Stock > Fraud check',
+  '1697 240 orders, nine strange ones':
+    'at the end > Also: everything with an error > Also: everything over 2 seconds > Wait for the end=9',
+  '1698 The understudy':
+    'Copies of orders=50 > The new one may not > Let an hour*3 > Three roses at $4.99, 10% off/Repair the new one > A coupon and points together/Repair the new one > A free card, bought alone/The old one was wrong > Let an hour*5',
+  '1699 In which order?':
+    'Test App 1 × Stock 2 > Send Stock 2 > Send Shop 2 > Test App 2 × Stock 2 > Send App 2 > Test Shop 2 × Stock 3 > Test App 2 × Stock 3 > Send Stock 3',
+  '1700 $21,000, please':
+    'Shop=75 > Search=50 > Photo cards=115 > Stock=35 > Payment=25 > Trial from last spring=0',
+  '1701 Three companies, seven tools':
+    'Tests and releases > Somebody else runs > Posy today > Tests and releases > Somebody else runs > Many services > A cluster > A log > Following > A platform team',
+  '1702 The biggest day of the year':
+    'Call the copies > A short line > Tell the courier > A notebook > A rehearsal > No changes on Sunday > Open the shop',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':
