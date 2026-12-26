@@ -1211,6 +1211,17 @@ export const moves = {
     '/photos: 100% > /search: 100% > /prices: 5% > Repair prices > /prices: 100% > /basket: 100% > /orders: 5% > Repair orders > /orders: 100% > /login: 100%',
   '1658 Eleven jobs, up to five programs':
     'Photos*3 > Prices > Payment > Invoices > Stock*2 > Calendar*2 > Routes*2 > Tracking*2',
+  '1659 Three readers, one answer':
+    'The app skips fields > Add a field > Send millimeters as well > Take out the grower > Ask for less',
+  '1660 Every byte has a job': '1 to 6 > number 3 on a list > a new number',
+  '1661 More copies, same queue': 'Copies of Prices=6 > to all copies in turn',
+  '1662 Keep the list fresh': 'A copy says “I’m here” every=5 > Callers look at the list every=10',
+  '1663 Choose the question': 'Can you answer a small order yourself? > Sent away after=3',
+  '1664 Move the chores out': 'in one assistant per machine > Plus two that can read',
+  '1665 When the customer has left':
+    'Stock needs=2180 > Each call says how much time is left > Florists have a plan B',
+  '1666 Set the table for 4,000 people':
+    'all at once > “Quick” means within=175 > Delivery day/if it’s quick > For you/load it later > Reviews/if it’s quick > Points/if it’s quick',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':

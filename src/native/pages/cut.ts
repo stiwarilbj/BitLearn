@@ -297,7 +297,7 @@ The second warning is about size. “Small” isn’t a goal. A service with a h
 
 Move the other part to its own machine, and the same line of code now writes a letter, sends it through a cable, waits for somebody to read it, and waits for the reply. The code looks the same. It’s ten thousand times slower, and it can fail.`,
         table(
-          'The other part is in,One question takes/the same program,0.00005 ms/another machine,0.5 ms/another house,1.2 ms/another continent,90 ms',
+          ',One question takes/the same program,0.00005 ms/another machine,0.5 ms/another house,1.2 ms/another continent,90 ms',
         ),
       ),
       page(

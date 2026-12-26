@@ -715,6 +715,14 @@ export type Sims = {
   walls: {}
   vine: {}
   cutshop: {}
+  threereaders: {}
+  wirebytes: {}
+  longcall: {}
+  leases: {}
+  howareyou: {}
+  assistants: {}
+  travelclock: {}
+  onescreen: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4337,6 +4345,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Put eleven jobs into programs and keep an eye on four limits',
     course: 'Cloud-Native Architecture',
     numbers: 'wait ms care waste',
+  },
+  threereaders: {
+    name: 'A promise in writing',
+    about: 'Change an answer in eight ways and see which of its three readers break',
+    course: 'Cloud-Native Architecture',
+    numbers: 'made broken',
+  },
+  wirebytes: {
+    name: 'Numbers instead of names',
+    about: 'Write the same order in 95 bytes and in 11, and tap every single one',
+    course: 'Cloud-Native Architecture',
+    numbers: 'bytes wrong new',
+  },
+  longcall: {
+    name: 'The call that never ends',
+    about: 'Start more copies and find out whether anybody calls them',
+    course: 'Cloud-Native Architecture',
+    numbers: 'most idle copies ms',
+  },
+  leases: {
+    name: 'A list that’s a little old',
+    about: 'Decide how quickly an address disappears from the list',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wrong kicked asks',
+  },
+  howareyou: {
+    name: 'How are you, really?',
+    about: 'Choose the question that decides which copy gets visitors',
+    course: 'Cloud-Native Architecture',
+    numbers: 'lost',
+  },
+  assistants: {
+    name: 'An assistant for every program',
+    about: 'Move retries and encryption out of the programs, and see what it costs',
+    course: 'Cloud-Native Architecture',
+    numbers: 'mb days retries services ms',
+  },
+  travelclock: {
+    name: 'The clock travels along',
+    about: 'Let a slow service find out that the customer has already left',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wasted happy slow',
+  },
+  onescreen: {
+    name: 'One screen, six kitchens',
+    about: 'Decide for six parts of a screen whether they’re worth waiting for',
+    course: 'Cloud-Native Architecture',
+    numbers: 'slow broken parts jumps empty',
   },
 }
 export type Sim<K extends SimName = SimName> = {

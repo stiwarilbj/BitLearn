@@ -485,3 +485,304 @@
   line-height: 1.3;
   text-overflow: ellipsis;
 }
+/* Unit 2: how the parts talk */
+.tk-msg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 5px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: #20232b;
+  color: #f4f4f7;
+  list-style: none;
+  font:
+    14px/1.45 ui-monospace,
+    monospace;
+}
+.tk-msg li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.tk-msg b {
+  font-weight: 500;
+  color: #a9c8ff;
+}
+.tk-msg .new {
+  background: #1d4a37;
+}
+.tk-msg .other {
+  background: #5a4413;
+}
+.tk-msg .gone {
+  background: #5a2a20;
+  text-decoration: line-through;
+}
+.gd-cards .tk-shows {
+  font-family: ui-monospace, monospace;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.tk-wire {
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.tk-wire h4 {
+  margin: 0 0 5px;
+  font-size: 14.5px;
+}
+.tk-wire .tk-json {
+  margin: 0 0 14px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #20232b;
+  color: #f4f4f7;
+  font:
+    13.5px/1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.tk-wire > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tk-wire > p:last-child {
+  min-height: 3em;
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+.tk-wire button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.6px solid #151520;
+  border-radius: 8px;
+  color: #151520;
+  font:
+    600 14px ui-monospace,
+    monospace;
+}
+.tk-wire button.label {
+  border-bottom-width: 5px;
+}
+.tk-wire button[aria-pressed='true'] {
+  outline: 3px solid #1fa86c;
+  outline-offset: 1px;
+}
+.tk-wire .warm {
+  background: #ffcf4a;
+}
+.tk-wire .cool {
+  background: #9fc3ff;
+}
+.tk-wire .good {
+  background: #7fe5b4;
+}
+.tk-wire .violet {
+  background: #cbb5ff;
+}
+.tk-wire .bad {
+  background: #ffa593;
+}
+.tk-wire .dim {
+  background: #d3d7df;
+}
+.tk-load {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.tk-load svg,
+.tk-yard {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+.tk-load text {
+  fill: var(--ink);
+  font-size: 12.5px;
+}
+.tk-load .soft {
+  fill: var(--soft);
+  font-size: 11.5px;
+}
+.tk-load circle {
+  stroke: #151520;
+  stroke-width: 1.4;
+}
+.tk-load .seat {
+  fill: var(--line);
+  stroke: none;
+}
+.tk-load .none {
+  fill: none;
+  stroke: none;
+}
+.tk-load .good {
+  fill: #3ecb8c;
+}
+.tk-load .warm {
+  fill: #ffcf4a;
+}
+.tk-load .bad {
+  fill: #ff8468;
+}
+.tk-faces {
+  width: 100%;
+  max-width: 150px;
+}
+.tk-faces circle {
+  fill: #7fe5b4;
+  stroke: #151520;
+  stroke-width: 2;
+}
+.tk-faces path {
+  fill: none;
+  stroke: #151520;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.tk-faces .ill circle {
+  fill: #ff8468;
+}
+.tk-faces .out circle {
+  fill: #d3d7df;
+  stroke-dasharray: 3 3;
+}
+.tk-yard .host {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.tk-yard .program {
+  stroke: #151520;
+  stroke-width: 1.8;
+}
+.tk-yard .a {
+  fill: #9fc3ff;
+}
+.tk-yard .b {
+  fill: #cbb5ff;
+}
+.tk-yard .c {
+  fill: #ffa593;
+}
+.tk-yard .inside {
+  stroke: #151520;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.tk-yard .helper {
+  fill: #ffcf4a;
+  stroke: #151520;
+  stroke-width: 1.8;
+}
+.tk-home {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+.tk-phone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 16px 9px;
+  border: 3px solid #151520;
+  border-radius: 20px;
+  background: #fff;
+}
+.tk-phone span {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  border: 1.6px solid #151520;
+  border-radius: 8px;
+  background: #7fe5b4;
+  color: #151520;
+  font-size: 12px;
+  font-weight: 640;
+  text-align: center;
+}
+.tk-phone .catalog {
+  grid-column: 1 / -1;
+  min-height: 70px;
+}
+.tk-phone .maybe {
+  background: #ffe39b;
+}
+.tk-phone .later {
+  border-style: dashed;
+  background: #dbe8ff;
+}
+.tk-phone .friends {
+  grid-column: 1 / -1;
+}
+.tk-home p {
+  display: grid;
+  grid-template-columns: 1fr auto 44px;
+  gap: 2px 8px;
+  align-items: center;
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+.tk-home p small {
+  color: var(--soft);
+  font-weight: 450;
+}
+.tk-home p > span {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1.6px solid var(--line);
+  border-radius: 9px;
+}
+.tk-home p em {
+  font-style: normal;
+  text-align: right;
+}
+.tk-home button {
+  min-height: 34px;
+  padding: 3px 8px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+}
+.tk-home button:last-child {
+  border-right: 0;
+}
+.tk-home button[aria-pressed='true'] {
+  background: var(--good);
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .tk-home {
+    grid-template-columns: 1fr;
+  }
+  .tk-phone {
+    width: 170px;
+    margin-inline: auto;
+  }
+  .tk-home p {
+    grid-template-columns: 1fr 44px;
+  }
+  .tk-home p > span {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .tk-home button {
+    flex: 1;
+  }
+}

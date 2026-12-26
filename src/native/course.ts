@@ -56,7 +56,7 @@ const outline: Unit[] = [
       ],
       [
         'Numbers instead of names',
-        'The same order in 95 bytes or in 15. The price is a number you can never use again.',
+        'The same order in 95 bytes or in 11. The price is a number you can never use again.',
       ],
       ['One call that never ends', 'Three copies are running, and one of them does all the work.'],
       [

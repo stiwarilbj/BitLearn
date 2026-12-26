@@ -606,6 +606,14 @@ const views: { [K in SimName]: View<K> } = {
   walls: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.WallsSim }))),
   vine: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.VineSim }))),
   cutshop: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.CutshopSim }))),
+  threereaders: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.ThreereadersSim }))),
+  wirebytes: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.WirebytesSim }))),
+  longcall: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.LongcallSim }))),
+  leases: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.LeasesSim }))),
+  howareyou: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.HowareyouSim }))),
+  assistants: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.AssistantsSim }))),
+  travelclock: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.TravelclockSim }))),
+  onescreen: lazy(() => import('./Talking.tsx').then((m) => ({ default: m.OnescreenSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
