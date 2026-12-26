@@ -574,6 +574,14 @@ export type Sims = {
   stages: {}
   askfirst: {}
   invitation: {}
+  nextup: {}
+  travel: {}
+  pieces: {}
+  pause: {}
+  painted: {}
+  doorcheck: {}
+  draft: {}
+  saturday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3348,6 +3356,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Look into a broken page, and repair each fault at its cause',
     course: 'Web Applications',
     numbers: 'fixed',
+  },
+  nextup: {
+    name: 'What comes next?',
+    about: 'Give four lines a time to speak, and watch in which order the browser gets to them',
+    course: 'Web Applications',
+    numbers: 'reversed',
+  },
+  travel: {
+    name: 'A click on its way',
+    about: 'Press a box inside a box inside a box, and see who hears about it',
+    course: 'Web Applications',
+    numbers: 'trash deleted opened closed',
+  },
+  pieces: {
+    name: 'One pair of hands',
+    about: 'Cut a long job into pieces, and freeze your own page to feel the difference',
+    course: 'Web Applications',
+    numbers: 'worst done',
+  },
+  pause: {
+    name: 'After the last letter',
+    about: 'Choose when a search starts, for recorded typing and for your own',
+    course: 'Web Applications',
+    numbers: 'requests delay',
+  },
+  painted: {
+    name: 'The painted button',
+    about: 'Teach a colored box everything that a real button can do',
+    course: 'Web Applications',
+    numbers: 'able',
+  },
+  doorcheck: {
+    name: 'Two people check the ticket',
+    about: 'Decide what the browser checks and what the server checks, and let six orders in',
+    course: 'Web Applications',
+    numbers: 'bad slow',
+  },
+  draft: {
+    name: 'Twenty minutes of writing',
+    about: 'Keep a draft in up to three places, and let five mishaps happen',
+    course: 'Web Applications',
+    numbers: 'lost leak',
+  },
+  saturday: {
+    name: 'Six guests and a form',
+    about: 'Set up a form so that six unlucky people all get onto the list',
+    course: 'Web Applications',
+    numbers: 'made',
   },
 }
 export type Sim<K extends SimName = SimName> = {

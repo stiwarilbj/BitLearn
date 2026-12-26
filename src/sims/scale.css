@@ -253,7 +253,8 @@
   font-style: normal;
   font-weight: 700;
 }
-.rg-picks button[aria-pressed='true'] {
+.rg-picks button[aria-pressed='true'],
+.sim .rg-picks button[aria-pressed='true']:hover:enabled {
   border-color: #15171b;
   background: #ffcf4a;
   color: #15171b;

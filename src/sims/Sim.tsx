@@ -465,6 +465,14 @@ const views: { [K in SimName]: View<K> } = {
   stages: lazy(() => import('./Render.tsx').then((m) => ({ default: m.StagesSim }))),
   askfirst: lazy(() => import('./Render.tsx').then((m) => ({ default: m.AskfirstSim }))),
   invitation: lazy(() => import('./Render.tsx').then((m) => ({ default: m.InvitationSim }))),
+  nextup: lazy(() => import('./Events.tsx').then((m) => ({ default: m.NextupSim }))),
+  travel: lazy(() => import('./Events.tsx').then((m) => ({ default: m.TravelSim }))),
+  pieces: lazy(() => import('./Events.tsx').then((m) => ({ default: m.PiecesSim }))),
+  pause: lazy(() => import('./Events.tsx').then((m) => ({ default: m.PauseSim }))),
+  painted: lazy(() => import('./Events.tsx').then((m) => ({ default: m.PaintedSim }))),
+  doorcheck: lazy(() => import('./Events.tsx').then((m) => ({ default: m.DoorcheckSim }))),
+  draft: lazy(() => import('./Events.tsx').then((m) => ({ default: m.DraftSim }))),
+  saturday: lazy(() => import('./Events.tsx').then((m) => ({ default: m.SaturdaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

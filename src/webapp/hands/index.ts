@@ -1,4 +1,5 @@
 import type { Page } from '../../read/model.ts'
 import render from './render.ts'
+import events from './events.ts'
 
-export const tries: Record<number, [Page, Page]> = { ...render }
+export const tries: Record<number, [Page, Page]> = { ...render, ...events }

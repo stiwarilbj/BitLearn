@@ -984,6 +984,17 @@ export const moves = {
   '1516 Sort the questions': 'All questions first',
   '1517 Repair the invitation':
     'box-sizing: border-box > The button > .card .join > The guests > flex-wrap: wrap > The flag > Animate transform',
+  '1518 Say it backward': 'Say A=later > Say B=soon > Say C=promise > Say D=now > Step*9',
+  '1519 Throw the pie away, quietly': 'unless a button was hit > Press: Trash',
+  '1520 Six hundred photos and one click': 'Work in one go=4',
+  '1521 Mina looks for tomato soup': 'after a pause > Length of the pause=300',
+  '1522 Teach a box to be a button': 'a real <button> > disabled, while',
+  '1523 Six orders at the door':
+    'Email has an @: Server > 1 to 8 seats: Server > A seat is still free: Server',
+  '1524 Five mishaps, 600 words':
+    'On this device > On the server > after each pause > Delete it after sending',
+  '1525 Send in the six guests':
+    'After the first press > Each field says > Real labels > After a mistake, jump > Keep a draft > Empty the form > No pasting > All six',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

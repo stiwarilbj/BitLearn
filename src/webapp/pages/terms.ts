@@ -24,4 +24,24 @@ export const terms: Record<string, string> = {
   flip: 'First, last, invert, play: put something in its new place at once, push it back with a transform, and let it glide.',
   'forced layout':
     'A layout in the middle of a program, because somebody asks for a size right after a change. Also called forced reflow.',
+  'main thread':
+    'The one worker in a browser tab that runs your program, answers clicks, and does layout and paint. It does one thing at a time.',
+  'event loop':
+    'The endless circle of a browser: take the next note, do it to the end, draw a picture if one is due, take the next note.',
+  microtask:
+    'An urgent note that is dealt with right after the running program, before any timer, click or picture. Promises use it.',
+  event:
+    'Something that has happened, such as a click, a key or an answer from the server. Programs can wait for it.',
+  bubbling:
+    'The way of an event from the element that was hit up to the page, past every box around it.',
+  delegation:
+    'One listener on a parent takes care of all the children, including the ones that are added later.',
+  'long task':
+    'Work that keeps the main thread busy for more than 50 milliseconds in one piece. Clicks have to wait until it is over.',
+  'web worker':
+    'A second program next to the page, with its own thread. It can calculate, but it can’t see or change the page.',
+  debounce:
+    'Wait until something has been quiet for a while, and only then react once. Each new event starts the wait again.',
+  throttle:
+    'React at a steady pace at most, for example ten times a second, however many events come in.',
 }
