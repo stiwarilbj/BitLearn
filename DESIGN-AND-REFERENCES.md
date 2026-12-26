@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Docker and Kubernetes review](#docker-and-kubernetes-review)
 - [Cloud Computing review](#cloud-computing-review)
 - [Web Applications review](#web-applications-review)
 - [Scalability, Security and Reliability review](#scalability-security-and-reliability-review)
@@ -45,6 +46,68 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Docker and Kubernetes review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-course.png) shows a small harbor with a crane and a beehive. Containers and ships are where the names come from, and the beehives are what the example website is about.
+
+| Visual | What to inspect |
+| --- | --- |
+| [An X-ray of an image](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-xray.png) | Each area is as large as its part of the image. The password would be red. |
+| [The switchboard](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-switchboard.png) | Three containers, two networks, and below them the way of one call. |
+| [The first 14 seconds](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-composer.png) | The file on top, and a film of all three parts below it. The API stays pale until the database answers. |
+| [The board with notes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-board.png) | Everybody only reads their own kind of note. One of them has gone home. |
+| [Eight pods, four machines](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-seating.png) | For each machine, why a pod may not sit there, or how well it would fit. |
+| [Three evenings on film](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-film.png) | One row for each machine, with its pods every two seconds. Red stretches are machines that are being emptied, and the bars at the bottom are visitors. |
+| [Four patients](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-patients.png) | A terminal for any command, above the file that has to be repaired. |
+| [The punch card](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-punchcard.png) | Four holes. Below them, what the robot can do, and what a thief can’t. |
+| [Twelve minutes of a Saturday](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-saturday.png) | The crowd, the power cut and the new version, and the machine that went dark. |
+| [A file to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-editor.png) | YAML with colors, the line to change, and the answers of the cluster. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-interview.png) | The plan with its numbered ways, and a sketch of the terminal next to it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Docker-dark.png) | The night with jobs. Each cross at the bottom is a report that never ran. |
+
+### How real are the commands?
+
+The practice Docker and the practice cluster are part of the page (`src/run/harbor/`). No container is started, no image is downloaded, and nothing leaves your device. They read real Dockerfiles, Compose files and manifests, keep time, and let small programs run, listen, crash and wait.
+
+While the course was written, a real **Docker 29.10** with Compose 5.8 and a real **Kubernetes 1.37** cluster with four machines ran next to it. The commands of the lessons were tried there, and the practice version was corrected until the answers matched: the words of an error, the order of lines, the waiting times after a crash, and what a drain says when a budget stops it. `tests/harbor.test.mjs` keeps those texts.
+
+**Compared, with the same result:** 14 of the 18 programs, in lessons 1633 to 1639, 1641, 1642, 1644 to 1646, 1649 and 1650. Most of them ran there after the change as well. The files and messages in the interview about 900 routes and the one about twelve teams were checked there as well.
+
+**Not compared:** the two programs that need an Ingress (1640, 1643), because the test cluster had none. The autoscaler (1647), because its image couldn’t be downloaded. For the guest list of the database (1648), the real cluster accepted the file, but its network couldn’t enforce it. These four behave as the documentation says.
+
+**Left out on purpose:** Helm, service meshes, Windows containers, and many fields of a manifest. If you use a field, a kind or a command that only the real tools have, the page says so and doesn’t call it a typo. A few fields are read without having an effect, such as `pull_policy` in a Compose file.
+
+### What the simulators can and can’t say
+
+Thirteen of the 18 simulators ask the same practice engine as the editor. The board with the notes, the sheets of glass, the switchboard, the night with jobs and the rush to draw are models of their own. For the first four, `tests/docker-models.test.mjs` plays every setting, or several whole nights, on the engine as well and compares the results. The rush uses the formula from the documentation.
+
+Sizes of images are rounded from real ones. Build times, the speed of the café’s Wi-Fi and the number of visitors are chosen so that a lesson takes minutes and not hours.
+
+### Security stays on paper
+
+The lesson about access shows what a stolen key can do in a cluster, so that you can give out smaller ones. All of it happens in the practice cluster. The attempts are five ordinary `kubectl` commands, and there’s nothing that would get around a protection.
+
+### Sources for rules and numbers
+
+- **Which door is open:** [Docker on published ports](https://docs.docker.com/engine/network/port-publishing/), and [on firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/) that don’t see them
+- **Boxes that call each other:** [networks of your own and names](https://docs.docker.com/engine/network/drivers/bridge/), and [the same with Compose](https://docs.docker.com/compose/how-tos/networking/)
+- **The order of a Dockerfile:** [how the build cache works](https://docs.docker.com/get-started/docker-concepts/building-images/using-the-build-cache/), [two stages](https://docs.docker.com/get-started/docker-concepts/building-images/multi-stage-builds/), and [a cache in the registry](https://docs.docker.com/build/cache/backends/registry/)
+- **Eleven shops in one week:** [Docker on logs](https://docs.docker.com/engine/logging/configure/). Without a setting, they grow until the disk is full.
+- **One address for all of them:** [Services](https://kubernetes.io/docs/concepts/services-networking/service/) and [the list of who’s ready](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+- **The door to the internet:** [the end of Ingress NGINX in March 2026](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/), and [the way to the Gateway API](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/)
+- **When a setting arrives:** [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) and [an exercise in changing one](https://kubernetes.io/docs/tutorials/configuration/updating-configuration-via-a-configmap/)
+- **A Secret isn’t a safe:** [good practices](https://kubernetes.io/docs/concepts/security/secrets-good-practices/) and [encryption on the disk](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/)
+- **Emptying a machine:** [disruptions and budgets](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) and [draining](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)
+- **50 seconds and five minutes:** [settings of the controllers](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/) and [how long a pod puts up with a silent machine](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
+- **Pods that remember:** [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), [why one isn’t replaced on a silent machine](https://kubernetes.io/docs/tasks/run-application/force-delete-stateful-set-pod/), and [what happens to the disk](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+- **Once a night:** [CronJobs](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)
+- **More hands when it’s busy:** [the formula of the autoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), with a tenth of tolerance and five calm minutes, and [when a machine is returned](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md), after ten
+- **Doors that stay shut:** [rights only ever add up](https://kubernetes.io/docs/reference/access-authn-authz/rbac/), and [a guest list needs a network that reads it](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+- **Do you need it at all?** [Three versions a year](https://kubernetes.io/releases/release/), each [supported for about 14 months](https://kubernetes.io/releases/patch-releases/)
+- **The database of the clinic:** [CloudNativePG on copies that confirm](https://cloudnative-pg.io/docs/1.28/replication/), with at least three machines
+
+Most of these sites can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. The interview cases are made up. Their math comes from the functions in `src/docker/cases.ts`.
 
 ## Cloud Computing review
 

@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-26 | [Docker and Kubernetes, a new course](2026-12-26-docker-and-kubernetes-course.md) | Part 20 with 18 lessons on 126 pages, a practice Docker and a practice cluster, 18 new simulators, and six interview cases |
 | 2026-12-26 | [Cloud Computing, a new course](2026-12-26-cloud-computing-course.md) | Part 19 with 76 lessons on 532 pages, 76 new simulators, 76 programs, and ten interview cases |
 | 2026-12-26 | [Web Applications, a new course](2026-12-26-web-applications-course.md) | Part 18 with 47 lessons on 329 pages, 47 new simulators with small web pages inside, 47 programs, and six interview cases |
 | 2026-12-25 | [Scalability, Security and Reliability, a new course](2026-12-25-scalability-security-reliability-course.md) | Part 17 with 117 lessons on 819 pages in three sections, 117 new simulators, 117 programs, and 15 interview cases |

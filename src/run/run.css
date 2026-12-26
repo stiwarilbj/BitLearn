@@ -218,6 +218,11 @@
   padding: 0 14px;
   background: color-mix(in srgb, #4e8df5 15%, transparent);
 }
+.run-out.columns {
+  width: max-content;
+  min-width: 100%;
+  white-space: pre;
+}
 .run-out.note {
   color: var(--dim);
 }
@@ -527,7 +532,19 @@
     grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
   }
 }
+@container (min-width: 700px) {
+  .run[data-wide] .run-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .run[data-wide] .run-result {
+    border-top: 2px solid var(--line);
+    border-left: 0;
+  }
+}
 @container (max-width: 480px) {
+  .run-out.columns {
+    font-size: 13px;
+  }
   .run-task {
     display: grid;
     padding: 12px;

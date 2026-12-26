@@ -245,7 +245,7 @@ live/
   1650: [
     hands(
       'Twelve minutes of a Saturday',
-      'All of it is real, except for the bees: pods, probes and visitors come from the same practice cluster as before. Decide what to prepare, and let it run.',
+      'Nothing here is painted in advance. Pods, probes and visitors come from the same practice cluster as before. Decide what to prepare, and let it run.',
       sim(
         'warmday',
         {},

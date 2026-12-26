@@ -53,7 +53,7 @@ About four in ten explanation pages hold an interactive part. It sits between tw
 | `parts` | Name the pieces of a row, stack or grid | `parts('stack', 'Cache=…\|Memory=…')` |
 | `flip` | Compare before and after, with a picture each | `flip('Before=…', 'After=…', show, show)` |
 | `race` | Feel a difference in time or size | `race('Memory:100\|Disk:9000', 'ns', '…')` |
-| `python`, `js`, `sql`, `html`, `c`, `shell` | Change a short program and run it | see [Programs to run](#programs-to-run) |
+| `python`, `js`, `sql`, `html`, `c`, `shell`, `docker`, `yaml` | Change a short program and run it | see [Programs to run](#programs-to-run) |
 | `sim` | Build, run or break the real thing | `sim('net', { data: 'circle', layers: [1] }, 'Get 98% right.', 'accuracy>=98')` |
 
 - Neighboring pages in a lesson never use the same part, and a unit uses at least five kinds.
@@ -89,6 +89,8 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - Pick the language people use for the topic: SQL for joins, C for pointers, shell for processes, JavaScript for the event loop. Otherwise use Python.
 - Random programs need a goal that holds for every seed.
 - **The internet in a program is invented.** `online(servers, code, …)` in `src/net/web.ts` gives JavaScript a `fetch`, and each server is a small function: `server('tea.example', 40, (ask) => 'Hello')`. The clock jumps to whatever is due next, so `now()` is exact and two requests that start together end together. For the shell, lines such as `@name shop.example A 203.0.113.10 300` and `@web https://shop.example/ 200 Lamps` describe what `dig`, `ping`, `traceroute`, `whois` and `curl` find. All kinds are listed in `src/run/net.ts`. Addresses always come from the ranges reserved for examples.
+- **`docker` is a Dockerfile, and `yaml` a manifest or a Compose file.** Both run in the practice harbor in `src/run/harbor/`. The last argument sets the scene, one line each: `@docker` or `@kube workers=3` starts the machines, `server.js=…` writes a file (a line break inside is `\\n` in a template), `@image bees/web:1 server.js` puts a finished image on the shelf, `@save web.yaml` names the edited file, and `> kubectl apply -f web.yaml` is a command that runs and shows its answer. The small programs in there use words such as `page`, `listen`, `sleep` and `connect`.
+- **What the harbor says comes from the real tools.** If you add a command or a field, record what Docker or a real cluster answers, and put it into `tests/harbor.test.mjs`.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -139,7 +141,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 574 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 592 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -166,7 +168,7 @@ hands(
 
 | Use | When |
 | --- | --- |
-| A program in one of the six languages | One changed line makes the idea visible. This is the usual choice |
+| A program in one of the eight languages | One changed line makes the idea visible. This is the usual choice |
 | `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
 | `sim(…)` | One of the simulators shows it better than either |
 
@@ -185,7 +187,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, and cloud computing have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, and Docker have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

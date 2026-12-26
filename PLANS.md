@@ -2,6 +2,43 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 20 · Docker and Kubernetes
+
+[Start the course](README.md#docker-and-kubernetes) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/docker-0). A unit takes about an hour, and its last lesson puts the others together. Each unit prepares you for two interview cases.
+
+### Four clues before you change anything
+
+Most questions about containers are about something that doesn’t run. Whoever starts by changing a file is guessing. These four commands take a minute, and each of them rules something out. Lesson 1644 lets you practice them on four patients.
+
+| Look | What it tells you | A typical find |
+| --- | --- | --- |
+| `kubectl get pods` | Which word stands behind the pod | `ImagePullBackOff`: the image has another name |
+| `kubectl describe pod` | What the cluster tried, at the very end | `Insufficient memory`: no machine has that much |
+| `kubectl logs --previous` | The last words of a program that crashed | A setting is missing, or has a typo |
+| `kubectl get endpointslices` | Whether anybody stands behind the name | Nobody: the label or the readiness check is wrong |
+
+Say out loud what each look rules out. That’s what your partner wants to hear, more than the name of a command.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what may break, for how long, and who’s there when it does. | A question whose answer changes the plan. |
+| 5–10 | Calculate: copies, machines, minutes, megabytes. | A rough number with its unit, said out loud. |
+| 10–25 | Draw it, starting with the smallest thing that works. That may be a single server. | Why it takes a cluster, or why it doesn’t. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | Who notices, what happens by itself, and what a person has to do. |
+| 35–45 | Last questions. Say what you left out, and why. | A limit you chose on purpose. |
+
+### Page balance and scope
+
+The 18 lessons have **126 pages**: 54 with text and a graphic (42.9%), 36 that mix text with something to try (28.6%) and 36 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal ended with this challenge: replace a container while keeping one healthy replica reachable. Lesson 1643 is that challenge now. On three evenings, you bring out a good version, a broken one and a new Linux for every machine, and nobody may notice.
+
+Why containers exist, and what a cluster does in general, is also part of the unit [Boxes in Boxes](https://stiwarilbj.github.io/BitLearn/#lesson/1581) in Cloud Computing. This course goes on from there with the real commands and files. How Linux keeps processes apart stays in [Operating Systems](README.md#operating-systems). The course doesn’t cover how to install a cluster, Helm, or service meshes.
+
 ## Part 19 · Cloud Computing
 
 [Start the course](README.md#cloud-computing) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/cloud-0). A unit takes a little over an hour, and its last lesson puts the others together. It’s good preparation for the interview case with the same number.
@@ -38,7 +75,7 @@ The 76 lessons have **532 pages**: 228 with text and a graphic (42.9%), 152 that
 
 The original proposal below ended with this challenge: place a service in two regions and estimate response time after an outage. The last lesson (1632) is that challenge now. You choose two cities, turn one of them off in the busiest week of the year, and read how long a customer in Vienna, New York and Sydney waits. Lessons 1565 to 1572 lead up to it.
 
-What happens inside a crowd of servers is part of [Scalability, Security and Reliability](README.md#scalability-security-and-reliability), and how packets travel in a data center is part of [Networking](README.md#networking). No lesson asks you to learn the products of one provider. The course uses names that say what a service does, and the design notes connect them to the real documentation. Containers get one unit here. The planned course on Docker and Kubernetes can go deeper.
+What happens inside a crowd of servers is part of [Scalability, Security and Reliability](README.md#scalability-security-and-reliability), and how packets travel in a data center is part of [Networking](README.md#networking). No lesson asks you to learn the products of one provider. The course uses names that say what a service does, and the design notes connect them to the real documentation. Containers get one unit here. [Docker and Kubernetes](#part-20--docker-and-kubernetes) goes deeper.
 
 ## Part 18 · Web Applications
 
@@ -447,7 +484,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-119) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -592,7 +629,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-119) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -814,7 +851,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-119) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -992,7 +1029,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-119) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

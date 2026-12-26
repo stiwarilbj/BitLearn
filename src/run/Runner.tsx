@@ -308,7 +308,7 @@ function Shelf({ r }: { r: Run }) {
   const [seen, see] = useState('')
   const files = manifest(r)
     .setup.split('\n')
-    .filter((l) => l && !/^(\$|@\w+)/.test(l))
+    .filter((l) => l.includes('=') && !/^(\$|@\w+)/.test(l))
     .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).replaceAll('\\n', '\n')])
   if (!files.length) return null
   const text = files.find((f) => f[0] === seen)?.[1]
@@ -354,7 +354,7 @@ function Ahead({ r }: { r: Run }) {
       </details>
     )
   }
-  if (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before)) return <Shelf r={r} />
+  if (inHarbor(r)) return <Shelf r={r} />
   if (r.lang === 'shell') {
     // "@file path size days" is a file with a size, and "path=text" one with contents.
     const files = r.before
@@ -392,6 +392,11 @@ function Ahead({ r }: { r: Run }) {
     </details>
   )
 }
+
+// Docker and kubectl answer with wide tables. They get the full width, and their columns stay in line.
+const inHarbor = (r: Run) =>
+  /^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? '')
+const columns = (text: string) => /^[A-Z][A-Z-]+( ID|\([A-Z]\))? {2,}[A-Z]/.test(text)
 
 const flat = (list: Event[]) => new Set(list.flatMap((e) => e.out?.split('\n') ?? []))
 
@@ -486,13 +491,23 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     ) : e.out !== undefined ? (
       <span
         key={i}
-        className={'run-out' + (e.tone ? ' ' + e.tone : past.length && !seen.has(e.out) ? ' new' : '')}
+        className={
+          'run-out' +
+          (e.tone ? ' ' + e.tone : past.length && !seen.has(e.out) ? ' new' : '') +
+          (columns(e.out) ? ' columns' : '')
+        }
         children={e.out || ' '}
       />
     ) : null,
   )
   return (
-    <div className="run" data-lang={r.lang} data-state={state} data-won={won || undefined}>
+    <div
+      className="run"
+      data-lang={r.lang}
+      data-state={state}
+      data-won={won || undefined}
+      data-wide={inHarbor(r) || undefined}
+    >
       <Ahead r={r} />
       <div className="run-panes">
         <div className="run-code">

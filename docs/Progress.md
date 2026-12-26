@@ -27,8 +27,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Scalability, Security and Reliability | 117     | 819   | 43%                 | 29%   | 29%      | 117             | 117                    |
 | Web Applications                      | 47      | 329   | 43%                 | 29%   | 29%      | 47              | 47                     |
 | Cloud Computing                       | 76      | 532   | 43%                 | 29%   | 29%      | 76              | 76                     |
+| Docker and Kubernetes                 | 18      | 126   | 43%                 | 29%   | 29%      | 18              | 18                     |
 
-All nineteen courses are complete: 1,632 lessons, 11,342 pages, 2,940 programs you can change and run, and 574 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty courses are complete: 1,650 lessons, 11,468 pages, 2,958 programs you can change and run, and 592 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -41,6 +42,7 @@ Newest first.
 
 ### 2026-12-26
 
+- **Docker and Kubernetes, a new course.** Part 20 has 18 lessons that take a small website from a laptop into containers and then into a cluster, up to a busy Saturday with a power cut. You type real Docker and kubectl commands into a practice version that was compared with the real tools. It comes with 18 new simulators, 18 files and commands to change, and six interview cases. [Details](changes/2026-12-26-docker-and-kubernetes-course.md)
 - **Cloud Computing, a new course.** Part 19 has 76 lessons that move a small photo book company into the cloud: renting machines, cities, storage, containers, functions, keys, the bill, recipes, managed services, and moving. It comes with 76 new simulators, 76 programs and ten interview cases. [Details](changes/2026-12-26-cloud-computing-course.md)
 - **Web Applications, a new course.** Part 18 has 47 lessons that build a small app for a dinner with friends: from text to picture, clicks and forms, one true list, talking to the server, strangers, and speed on a bus. It comes with 47 new simulators with small web pages inside, 47 programs and six interview cases. Two repairs help all courses: web pages in the code editor always measure themselves correctly, and simulators in the labs are readable in the dark theme. [Details](changes/2026-12-26-web-applications-course.md)
 
