@@ -1145,4 +1145,13 @@ export const interviews = {
   'The gate stays down': 'Give up after=5 > Tonight, the partner',
   'Four thousand cash machines': 'It goes first to=1 > Then wait for=25 > Compare it with > Version 214',
   'The station that mustn’t go quiet': 'A copy every hour',
+  // Web Applications
+  'Two seats next to each other': 'A card needs at least=110 > auto-fill: keep them',
+  'A street party in 14 fields': 'A sign-in lasts=2 > If it has run out',
+  'Paint, and change your mind':
+    'copy only the row > Row 1, square 1 > Row 1, square 2 > Row 2, square 3 > Row 3, square 4 > Row 4, square 1 > Row 4, square 2 > Row 2, square 5 > Row 3, square 6 > Undo*4',
+  'The library that searches along': 'after a pause > Length of the pause=200',
+  'Three dollars and a kind word': 'only from its own pages',
+  'What’s for lunch?':
+    'Pumpkin soup, the recipe=static > Who’s bringing what on Saturday=mixed > My dinners=mixed',
 }
