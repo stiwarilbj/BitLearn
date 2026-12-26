@@ -38,6 +38,20 @@ function render(text: string, term: (shown: string, key: string, i: number) => R
     )
   })
 }
+// Only the `code` in a text, for drawings in which a star is a star
+export const Coded = ({ text }: { text: string }) => (
+  <>
+    {text.split(/(`[^`]+`)/).map((s, i) =>
+      i % 2 ? (
+        <code key={i} className={s.length < 23 ? 'rd-whole' : undefined}>
+          {words(s.slice(1, -1))}
+        </code>
+      ) : (
+        s
+      ),
+    )}
+  </>
+)
 export const Inline = ({ text }: { text: string }) => <>{render(text, (shown) => shown)}</>
 
 export function Paragraph({ text }: { text: string }) {

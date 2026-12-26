@@ -6,6 +6,7 @@ import { HciIcon } from './hci/Art'
 import { NetIcon } from './net/Art'
 import { NetworkIcon } from './networking/Art'
 import { ScaleIcon } from './scale/Art'
+import { WebIcon } from './webapp/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -48,8 +49,10 @@ import {
   isNet,
   isNetwork,
   isScale,
+  isWebApp,
   networks,
   scale,
+  webapps,
   isTerminal,
   people,
   internet,
@@ -92,7 +95,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isScale(l) && !l.last ? (
+      {isWebApp(l) && !l.last ? (
+        <WebIcon unit={l.unit} step={l.step} />
+      ) : isScale(l) && !l.last ? (
         <ScaleIcon unit={l.unit} step={l.step} />
       ) : isNetwork(l) && l.id % 8 !== 0 ? (
         <NetworkIcon unit={l.unit} step={(l.id - 1) % 8} />
@@ -127,7 +132,7 @@ export function Row({
       ) : (
         <Art
           i={
-            isScale(l) || l.id % 8 === 0
+            isScale(l) || isWebApp(l) || l.id % 8 === 0
               ? 7
               : l.unit === 0
                 ? l.id - 1
@@ -171,6 +176,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             internet,
             networks,
             scale,
+            webapps,
           ].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
@@ -214,6 +220,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === interfaces && (
           <a className="mock-start" href="#labs/ux-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === webapps && (
+          <a className="mock-start" href="#labs/web-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -462,6 +473,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === interfaces && (
         <a className="mock-start" href="#labs/ux-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === webapps && (
+        <a className="mock-start" href="#labs/web-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}

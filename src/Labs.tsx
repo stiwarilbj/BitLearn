@@ -27,6 +27,7 @@ import {
   internet,
   networks,
   scale,
+  webapps,
   databases,
   type Course,
 } from './courses'
@@ -44,6 +45,8 @@ import { uxLinks } from './ux/course'
 import { hciLinks } from './hci/course'
 import { HciIcon } from './hci/Art'
 import { scaleLinks } from './scale/course'
+import { webLinks } from './webapp/course'
+import { WebIcon } from './webapp/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -60,6 +63,7 @@ const AgentStudio = lazy(() => import('./agents/Studio'))
 const AiStudio = lazy(() => import('./ai/Studio'))
 const UxStudio = lazy(() => import('./ux/Studio'))
 const HciStudio = lazy(() => import('./hci/Studio'))
+const WebStudio = lazy(() => import('./webapp/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
 const NetStudio = lazy(() => import('./net/Studio'))
@@ -137,6 +141,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^web-[0-5]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <WebStudio key={slug} unit={Number(slug.slice(4))} />
       </Suspense>
     )
   if (slug && /^scale-(\d|1[0-4])$/.test(slug))
@@ -301,6 +311,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{webapps.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/web-0')}>
+        <WebIcon unit={0} job /> Web interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + webapps.path)}>
+        <Network /> Web concept map <ArrowRight />
       </button>
       <h2>{scale.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/scale-0')}>
@@ -512,37 +529,39 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
-      : course === scale
-        ? scaleLinks
-        : course === networks
-          ? networkLinks
-          : course === internet
-            ? netLinks
-            : course === people
-              ? hciLinks
-              : course === commands
-                ? terminalLinks
-                : course === interfaces
-                  ? uxLinks
-                  : course === intelligence
-                    ? aiLinks
-                    : course === agents
-                      ? agentLinks
-                      : course === design
-                        ? designLinks
-                        : course === concepts
-                          ? conceptLinks
-                          : course === architecture
-                            ? archLinks
-                            : course === operating
-                              ? osLinks
-                              : course === language
-                                ? languageLinks
-                                : course === dsa
-                                  ? interviewLinks
-                                  : course === systems
-                                    ? systemsLinks
-                                    : machineLinks
+      : course === webapps
+        ? webLinks
+        : course === scale
+          ? scaleLinks
+          : course === networks
+            ? networkLinks
+            : course === internet
+              ? netLinks
+              : course === people
+                ? hciLinks
+                : course === commands
+                  ? terminalLinks
+                  : course === interfaces
+                    ? uxLinks
+                    : course === intelligence
+                      ? aiLinks
+                      : course === agents
+                        ? agentLinks
+                        : course === design
+                          ? designLinks
+                          : course === concepts
+                            ? conceptLinks
+                            : course === architecture
+                              ? archLinks
+                              : course === operating
+                                ? osLinks
+                                : course === language
+                                  ? languageLinks
+                                  : course === dsa
+                                    ? interviewLinks
+                                    : course === systems
+                                      ? systemsLinks
+                                      : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

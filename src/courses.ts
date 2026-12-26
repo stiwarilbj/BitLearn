@@ -219,6 +219,20 @@ export const scale = {
 export function isScale(l: Lesson): l is ScaleLesson {
   return 'scale' in l
 }
+import { webLessons, webUnits, type WebLesson } from './webapp/course.ts'
+export const webapps = {
+  path: 'web-applications',
+  title: 'Web Applications',
+  lessons: webLessons,
+  units: webUnits,
+  art: './webapp.webp',
+  alt: 'A browser window with a small table set for dinner, a mouse pointer and a stack of colored boxes',
+  intro:
+    'See what happens between a click and a picture. Build pages that listen, remember, talk to a server, and stay quick on an old phone.',
+}
+export function isWebApp(l: Lesson): l is WebLesson {
+  return 'webapp' in l
+}
 export const courses = [
   machine,
   systems,
@@ -237,6 +251,7 @@ export const courses = [
   internet,
   networks,
   scale,
+  webapps,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -257,6 +272,7 @@ export const allLessons = [
   ...netLessons,
   ...networkLessons,
   ...scaleLessons,
+  ...webLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -280,6 +296,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks
   if (isNet(lesson)) return internet

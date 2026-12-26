@@ -973,6 +973,17 @@ export const moves = {
   '1508 A hundred tired evenings': 'Give Lou > Make the real > Have people type',
   '1509 Keep the doors open':
     'A waiting room > The start page > Four tickets > Three buildings > Practice > A number for',
+  // Web Applications
+  '1510 Grow a tree of your own': 'Your text=<ul><li>Soup<li>Bread<li>Pie',
+  '1511 Win without shouting': 'Your rule wants green. Whom does it speak to?=.page .card .join',
+  '1512 Make room without losing a card':
+    'Padding inside=16 > Gap between them=12 > the whole box > 50% minus half the gap',
+  '1513 Settle the negotiation': 'More: grow: Search > Fewer: shrink: Join > Width of the row=240',
+  '1514 Three screens at the same time': 'A card needs at least=170 > auto-fill: keep them',
+  '1515 Fly a flag across a full page': 'transform > Things on the page=2000',
+  '1516 Sort the questions': 'All questions first',
+  '1517 Repair the invitation':
+    'box-sizing: border-box > The button > .card .join > The guests > flex-wrap: wrap > The flag > Animate transform',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

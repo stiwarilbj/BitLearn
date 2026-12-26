@@ -457,6 +457,14 @@ const views: { [K in SimName]: View<K> } = {
   command: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.CommandSim }))),
   nofault: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.NofaultSim }))),
   finale: lazy(() => import('./Worst.tsx').then((m) => ({ default: m.FinaleSim }))),
+  sprout: lazy(() => import('./Render.tsx').then((m) => ({ default: m.SproutSim }))),
+  argue: lazy(() => import('./Render.tsx').then((m) => ({ default: m.ArgueSim }))),
+  halves: lazy(() => import('./Render.tsx').then((m) => ({ default: m.HalvesSim }))),
+  leftover: lazy(() => import('./Render.tsx').then((m) => ({ default: m.LeftoverSim }))),
+  fitgrid: lazy(() => import('./Render.tsx').then((m) => ({ default: m.FitgridSim }))),
+  stages: lazy(() => import('./Render.tsx').then((m) => ({ default: m.StagesSim }))),
+  askfirst: lazy(() => import('./Render.tsx').then((m) => ({ default: m.AskfirstSim }))),
+  invitation: lazy(() => import('./Render.tsx').then((m) => ({ default: m.InvitationSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

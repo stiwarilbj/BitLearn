@@ -18,6 +18,7 @@ import {
   Waves,
 } from './Draw'
 import { Screen } from './Screen'
+import { Coded } from './Text'
 import { Anatomy, Belt, Folders, Keys, Term } from './Term'
 import { Buffer, Header, Panel, Pulse, Slants, Topo } from './Topo'
 import { Atlas, Bits, Cascade, Letter, Nest } from './Net'
@@ -579,8 +580,12 @@ export function Illustration({ a }: { a: Art }) {
           <dl>
             {a.rows.map(([name, text]) => (
               <div key={name}>
-                <dt>{name}</dt>
-                <dd>{text}</dd>
+                <dt>
+                  <Coded text={name} />
+                </dt>
+                <dd>
+                  <Coded text={text} />
+                </dd>
               </div>
             ))}
           </dl>

@@ -1164,6 +1164,15 @@
 .rd-cheat dd {
   margin: 0;
 }
+.rd-cheat code {
+  padding: 0.08em 0.32em;
+  border-radius: 0.3em;
+  background: #ece7d6;
+  color: #15171b;
+  font:
+    600 0.92em ui-monospace,
+    monospace;
+}
 .rd-say {
   display: block;
   text-align: center;

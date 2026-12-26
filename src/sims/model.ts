@@ -566,6 +566,14 @@ export type Sims = {
   command: {}
   nofault: {}
   finale: {}
+  sprout: {}
+  argue: {}
+  halves: {}
+  leftover: {}
+  fitgrid: {}
+  stages: {}
+  askfirst: {}
+  invitation: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3292,6 +3300,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A wave of fans, an army of robots and a fire, all within an hour',
     course: 'Scalability, Security and Reliability',
     numbers: 'fans down twice days',
+  },
+  sprout: {
+    name: 'Grow a tree',
+    about: 'Type a few tags, forget half of them, and see the tree your browser makes of it',
+    course: 'Web Applications',
+    numbers: 'entries endings',
+  },
+  argue: {
+    name: 'The rule with the last word',
+    about: 'Write a rule of your own, and beat three others without shouting',
+    course: 'Web Applications',
+    numbers: 'green ids shout',
+  },
+  halves: {
+    name: 'Two halves in one row',
+    about: 'Give two cards some space without pushing one of them out',
+    course: 'Web Applications',
+    numbers: 'row pad gap',
+  },
+  leftover: {
+    name: 'Too much room, too little room',
+    about: 'Decide who grows and who gives way when a row changes its width',
+    course: 'Web Applications',
+    numbers: 'search button spill',
+  },
+  fitgrid: {
+    name: 'One line, three screens',
+    about: 'Set the smallest width of a card, and watch a phone, a tablet and a wall',
+    course: 'Web Applications',
+    numbers: 'phone wall',
+  },
+  stages: {
+    name: 'What moving costs',
+    about: 'Move a flag in five ways, and see what the browser has to redo each time',
+    course: 'Web Applications',
+    numbers: 'moved fps things',
+  },
+  askfirst: {
+    name: 'Questions first',
+    about: 'Sort eight steps so that the page is laid out only once',
+    course: 'Web Applications',
+    numbers: 'forced right',
+  },
+  invitation: {
+    name: 'Four complaints, one page',
+    about: 'Look into a broken page, and repair each fault at its cause',
+    course: 'Web Applications',
+    numbers: 'fixed',
   },
 }
 export type Sim<K extends SimName = SimName> = {
