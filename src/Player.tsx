@@ -16,6 +16,7 @@ import {
   isNetwork,
   isScale,
   isWebApp,
+  isCloud,
   isTerminal,
   isArchitecture,
   isConcept,
@@ -164,6 +165,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isDatabase(lesson) && to('db-' + unit, 'Open the database room')}
       {isAgent(lesson) && to('agent-' + unit, 'Open the agent room')}
       {isUx(lesson) && to('ux-' + unit, 'Open the interview for this unit')}
+      {isCloud(lesson) && to('cloud-' + unit, 'Open the interview for this unit')}
       {isWebApp(lesson) && to('web-' + unit, 'Open the interview for this unit')}
       {isScale(lesson) && to('scale-' + unit, 'Open the interview for this unit')}
       {isNetwork(lesson) && to('networking-' + unit, 'Open the interview for this unit')}

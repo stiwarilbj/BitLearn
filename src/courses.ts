@@ -233,6 +233,20 @@ export const webapps = {
 export function isWebApp(l: Lesson): l is WebLesson {
   return 'webapp' in l
 }
+import { cloudLessons, cloudUnits, type CloudLesson } from './cloud/course.ts'
+export const clouds = {
+  path: 'cloud-computing',
+  title: 'Cloud Computing',
+  lessons: cloudLessons,
+  units: cloudUnits,
+  art: './cloud.webp',
+  alt: 'A friendly cloud with three small houses full of servers, a price tag and a key',
+  intro:
+    'Rent a computer by the second, keep files where nothing gets lost, and read the bill. Learn what the cloud does for you, and what it leaves to you.',
+}
+export function isCloud(l: Lesson): l is CloudLesson {
+  return 'cloud' in l
+}
 export const courses = [
   machine,
   systems,
@@ -252,6 +266,7 @@ export const courses = [
   networks,
   scale,
   webapps,
+  clouds,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -273,6 +288,7 @@ export const allLessons = [
   ...networkLessons,
   ...scaleLessons,
   ...webLessons,
+  ...cloudLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -296,6 +312,7 @@ export function isOperating(l: Lesson): l is OperatingLesson {
 export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
+  if (isCloud(lesson)) return clouds
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

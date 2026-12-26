@@ -1051,6 +1051,20 @@ export const moves = {
     'When the window opens > Esc closes > Afterward, the focus > Tab*2 > Enter > Esc > Tab > Enter > Tab > Enter*2 > Tab > Enter',
   '1556 Seven o’clock, sixty minutes':
     'The first screen comes > Load the map only > Small photos > Give each entry > Count the dishes > Ask again when',
+  // Cloud Computing
+  '1557 Buy some, rent the rest': 'Machines you buy=5',
+  '1558 Ten guests, three hosts':
+    'A into host 1 > B into host 2 > C into host 2 > D into host 2 > E into host 1 > F into host 1 > G into host 3 > H into host 3 > I into host 3 > J into host 3',
+  '1559 Three programs, one budget':
+    'Thinker > 2 cores > Print pictures > Thinker > 16 cores > Order database > Elephant > 8 cores',
+  '1560 Three hours of work on a small machine': 'Start at=16',
+  '1561 Get dressed before you wake up':
+    'Updates of the system > Language and libraries > Your program > Build a new image every=7',
+  '1562 Three things, three disks':
+    'Photos of the customers, 200 GB/File storage > Database with the orders, 20 GB/Disk on the network > Keep the network disk when the machine is deleted > Delete the machine',
+  '1563 A year with seven surprises': 'Functions > Your program > Who may do what > Your data',
+  '1564 Move while people are ordering':
+    'Shorten the memory of the address > Copy all new orders*2 > Close the shop > Copy all new orders > Turn the sign > Open the shop > Switch off the closet',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

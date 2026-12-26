@@ -613,6 +613,14 @@ export type Sims = {
   mondaytab: {}
   whereto: {}
   dinner: {}
+  rentbuy: {}
+  hosts: {}
+  sizes: {}
+  credits: {}
+  baked: {}
+  survive: {}
+  whose: {}
+  movein: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3623,6 +3631,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Spend 60 minutes on repairs, and watch three phones at eight o’clock',
     course: 'Web Applications',
     numbers: 'first photo ready twice stale minutes',
+  },
+  rentbuy: {
+    name: 'Buy or rent?',
+    about: 'Decide how many machines to buy and how many to rent, hour by hour',
+    course: 'Cloud Computing',
+    numbers: 'cost own evening',
+  },
+  hosts: {
+    name: 'Ten guests, three hosts',
+    about: 'Fit ten rented machines into three real ones, by cores and by memory',
+    course: 'Cloud Computing',
+    numbers: 'placed',
+  },
+  sizes: {
+    name: 'Three programs and a menu',
+    about: 'Pick kind and size of a machine for a web page, a printer and a database',
+    course: 'Cloud Computing',
+    numbers: 'month tight',
+  },
+  credits: {
+    name: 'A piggy bank for minutes',
+    about: 'Run three hours of work on a cheap machine that has to save up for it',
+    course: 'Cloud Computing',
+    numbers: 'small work slowed done',
+  },
+  baked: {
+    name: 'Dressed before it wakes up',
+    about: 'Move chores from the start of a machine into its image',
+    course: 'Cloud Computing',
+    numbers: 'ready leaked stale builds',
+  },
+  survive: {
+    name: 'What’s left in the morning',
+    about: 'Put three things on three kinds of disks, and delete the machine',
+    course: 'Cloud Computing',
+    numbers: 'gone lost stuck month',
+  },
+  whose: {
+    name: 'A year with seven surprises',
+    about: 'Hand over more or fewer duties, and see who answers the phone',
+    course: 'Cloud Computing',
+    numbers: 'hit duties own',
+  },
+  movein: {
+    name: 'Out of the closet',
+    about: 'Move 48,000 orders while new ones keep coming in',
+    course: 'Cloud Computing',
+    numbers: 'moved lost away off',
   },
 }
 export type Sim<K extends SimName = SimName> = {

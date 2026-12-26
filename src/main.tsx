@@ -29,6 +29,7 @@ import {
   networks,
   scale,
   webapps,
+  clouds,
   databases,
   concepts,
 } from './courses'
@@ -75,36 +76,40 @@ function App() {
               ? intelligence
               : page === 'labs' && /^ux-[0-4]$/.test(slug)
                 ? interfaces
-                : page === 'labs' && /^web-[0-5]$/.test(slug)
-                  ? webapps
-                  : page === 'labs' && /^scale-(\d|1[0-4])$/.test(slug)
-                    ? scale
-                    : page === 'labs' && /^networking-[0-8]$/.test(slug)
-                      ? networks
-                      : page === 'labs' && /^net-[0-6]$/.test(slug)
-                        ? internet
-                        : page === 'labs' && /^hci-[0-6]$/.test(slug)
-                          ? people
-                          : page === 'labs' && /^terminal-[0-3]$/.test(slug)
-                            ? commands
-                            : page === 'labs' && labIndex(slug) >= 0
-                              ? design
-                              : page === 'labs' && isSim(slug)
-                                ? courses.find((c) => c.title === sims[slug.slice(4) as SimName].course)!
-                                : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
-                                  ? concepts
-                                  : page === 'labs' && archLabs.some((l) => l[0] === slug)
-                                    ? architecture
-                                    : page === 'labs' && osLabs.some((l) => l[0] === slug)
-                                      ? operating
-                                      : page === 'labs' && labMenu.some((l) => l[0] === slug)
-                                        ? language
-                                        : page === 'labs' && slug === 'interviews'
-                                          ? dsa
-                                          : page === 'labs' &&
-                                              systemLabs.some((lab) => lab.slug === slug)
-                                            ? systems
-                                            : courseOf(p.last?.id))
+                : page === 'labs' && /^cloud-[0-9]$/.test(slug)
+                  ? clouds
+                  : page === 'labs' && /^web-[0-5]$/.test(slug)
+                    ? webapps
+                    : page === 'labs' && /^scale-(\d|1[0-4])$/.test(slug)
+                      ? scale
+                      : page === 'labs' && /^networking-[0-8]$/.test(slug)
+                        ? networks
+                        : page === 'labs' && /^net-[0-6]$/.test(slug)
+                          ? internet
+                          : page === 'labs' && /^hci-[0-6]$/.test(slug)
+                            ? people
+                            : page === 'labs' && /^terminal-[0-3]$/.test(slug)
+                              ? commands
+                              : page === 'labs' && labIndex(slug) >= 0
+                                ? design
+                                : page === 'labs' && isSim(slug)
+                                  ? courses.find(
+                                      (c) => c.title === sims[slug.slice(4) as SimName].course,
+                                    )!
+                                  : page === 'labs' && conceptLabs.some((l) => l[0] === slug)
+                                    ? concepts
+                                    : page === 'labs' && archLabs.some((l) => l[0] === slug)
+                                      ? architecture
+                                      : page === 'labs' && osLabs.some((l) => l[0] === slug)
+                                        ? operating
+                                        : page === 'labs' && labMenu.some((l) => l[0] === slug)
+                                          ? language
+                                          : page === 'labs' && slug === 'interviews'
+                                            ? dsa
+                                            : page === 'labs' &&
+                                                systemLabs.some((lab) => lab.slug === slug)
+                                              ? systems
+                                              : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path
