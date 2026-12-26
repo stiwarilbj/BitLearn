@@ -62,7 +62,7 @@ But the recipe still says “medium”. On Tuesday, Ben changes something quite 
       ),
       page(
         'Which side is right?',
-        `Not every difference is a mistake. Ask why it’s there, and only then decide. There are three possible answers.`,
+        `Not every difference is a mistake. Ask why it’s there, and only then decide which side has to change. There are three cases.`,
         choose(
           'needed|an accident|unclear',
           [

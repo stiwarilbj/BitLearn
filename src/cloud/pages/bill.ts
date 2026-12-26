@@ -314,7 +314,7 @@ On the 30th, the bill arrived. The thirty machines had been waiting for work for
       ),
       page(
         'When should the bell ring?',
-        `The same mistake, three bells. The difference is when somebody hears about it, and every day costs another $180.`,
+        `The same mistake, three bells. The only difference is when somebody hears about it, and every day until then costs another $180.`,
         choose(
           'when the money’s gone|when the forecast says so|when a day is unusual',
           [
