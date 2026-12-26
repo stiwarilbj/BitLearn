@@ -79,4 +79,18 @@ export const terms: Record<string, string> = {
     'A new version first gets a small share of the visitors. If it goes well, the share grows.',
   kernel:
     'The innermost part of an operating system. It hands out memory, disks and time, and keeps programs apart.',
+  function:
+    'A small piece of code that only runs when something happens. The provider starts it and clears it away again.',
+  serverless:
+    'You rent work instead of machines. There are servers, but somebody else looks after them, and you pay per use.',
+  'visibility timeout':
+    'The time for which a letter in a queue stays hidden after somebody has taken it. Without a confirmation, it shows up again.',
+  idempotent:
+    'Doing it twice has the same effect as doing it once. That makes repeated messages harmless.',
+  'poison message': 'A message that fails every time it’s read, because something in it is broken.',
+  'dead-letter queue':
+    'A second queue for messages that have failed several times. A person can look at them there.',
+  event:
+    'A short message that something has happened, such as “order paid”. The sender doesn’t know who’s listening.',
+  saga: 'A process with several steps in different systems. For each step, there’s one that undoes it.',
 }

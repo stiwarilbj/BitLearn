@@ -1102,6 +1102,16 @@ export const moves = {
   '1587 Take the sick one out': 'The label on box 3=app=sick,version=1 > Keep five of version 1',
   '1588 Repair five boxes':
     'image=owlbook/shop:41 > Open mail > setting DATABASE=orders-db > Open prints > memory limit in MB=800 > Open report > reserved cores=2 > Open cart > port to ask=8080',
+  '1589 Drop in a photo and count the helpers': 'a second bucket > Drop in 12 > Let them work',
+  '1590 Turn the memory up': 'Memory=6',
+  '1591 Three thousand orders at 8 pm': 'Let the orders wait > Ten helpers share one connection',
+  '1592 Who has the letter?': 'The letter is hidden for=60 > The first helper crashes',
+  '1593 Two broken letters among thirty': 'After some tries > Say exactly which letters',
+  '1594 Three listeners, three rules':
+    'Printer=kind=order.paid > Customs papers=kind=order.paid and country!=at > Thank-you card=kind=order.paid and total>200',
+  '1595 Four steps and three bad days':
+    'More: Tries for each step*2 > Give it back > Pay it back > Write down each finished step',
+  '1596 Build the way of an order': 'In between > Make the pages > Can’t be read > Print',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

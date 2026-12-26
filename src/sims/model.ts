@@ -645,6 +645,14 @@ export type Sims = {
   rolling: {}
   labels: {}
   fixpods: {}
+  perphoto: {}
+  memdial: {}
+  helperflood: {}
+  visible: {}
+  badletters: {}
+  eventbus: {}
+  stepflow: {}
+  bookline: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3847,6 +3855,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Read what happened, read the log, and repair the wish',
     course: 'Cloud Computing',
     numbers: 'fine',
+  },
+  perphoto: {
+    name: 'A helper for each photo',
+    about: 'Drop photos into a bucket and watch who wakes up',
+    course: 'Cloud Computing',
+    numbers: 'out runs busy in',
+  },
+  memdial: {
+    name: 'The memory dial',
+    about: 'Give a function more memory and compare time and cost',
+    course: 'Cloud Computing',
+    numbers: 'image ms cost fits',
+  },
+  helperflood: {
+    name: 'A thousand helpers, one database',
+    about: 'Send a rush through functions to a database with 100 lines',
+    course: 'Cloud Computing',
+    numbers: 'burst failed again secs peak',
+  },
+  visible: {
+    name: 'Out of sight for a moment',
+    about: 'Choose how long a letter stays hidden while somebody works on it',
+    course: 'Cloud Computing',
+    numbers: 'crash printed secs work',
+  },
+  badletters: {
+    name: 'The letter nobody can read',
+    about: 'Keep two broken letters from stopping all the others',
+    course: 'Cloud Computing',
+    numbers: 'done innocent stuck twice rounds',
+  },
+  eventbus: {
+    name: 'Who listens to what?',
+    about: 'Write rules so that three listeners hear exactly what they need',
+    course: 'Cloud Computing',
+    numbers: 'right',
+  },
+  stepflow: {
+    name: 'Steps with a way back',
+    about: 'Let four steps survive a stutter, a broken printer and a crash',
+    course: 'Cloud Computing',
+    numbers: 'well',
+  },
+  bookline: {
+    name: 'From phone to bookshelf',
+    about: 'Build the way of an order and send 400 of them at once',
+    course: 'Cloud Computing',
+    numbers: 'lost twice stuck minutes links',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -536,6 +536,14 @@ const views: { [K in SimName]: View<K> } = {
   rolling: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.RollingSim }))),
   labels: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.LabelsSim }))),
   fixpods: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.FixpodsSim }))),
+  perphoto: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.PerphotoSim }))),
+  memdial: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.MemdialSim }))),
+  helperflood: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.HelperfloodSim }))),
+  visible: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.VisibleSim }))),
+  badletters: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.BadlettersSim }))),
+  eventbus: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.EventbusSim }))),
+  stepflow: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.StepflowSim }))),
+  bookline: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.BooklineSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

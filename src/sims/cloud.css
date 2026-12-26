@@ -814,3 +814,86 @@
     monospace;
   overflow-wrap: anywhere;
 }
+
+/* Buckets that fill up with files */
+.hp-buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.hp-buckets section {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 10px 12px;
+  border: 2.5px solid var(--ink);
+  border-top-width: 7px;
+  border-radius: 6px 6px 18px 18px;
+}
+.hp-buckets h4 {
+  margin: 0;
+  font:
+    700 15px/1.3 Figtree,
+    sans-serif;
+}
+.hp-buckets p {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
+  margin: 0;
+}
+.hp-buckets i {
+  width: 13px;
+  height: 16px;
+  border: 1.5px solid #15171b;
+  border-radius: 3px;
+  background: #9fc3ff;
+}
+.hp-buckets b {
+  font:
+    600 14px/1.3 Figtree,
+    sans-serif;
+}
+
+/* A listener with its rule and the events it hears */
+.hp-ear {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+.hp-ear p {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+}
+.hp-ear p b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  font:
+    700 13px/1 Figtree,
+    sans-serif;
+}
+.hp-ear p b.good {
+  border-color: #15171b;
+  background: #7fe5b4;
+  color: #15171b;
+}
+.hp-ear p b.bad {
+  border-color: #15171b;
+  background: #ff9c86;
+  color: #15171b;
+}
+.hp-ear p b.miss {
+  border: 2.5px dashed #e4572e;
+}
