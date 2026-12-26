@@ -66,26 +66,26 @@ async function reading() {
   await loc('.tree .pill').click()
   await page.waitForURL(url + '#lesson/1534')
 }
-// A sketch is a drawn screen, a terminal, or a letter with its answer.
-const sketches = '.iv-board :is(.sc, .rd-shell, .rd-letter)'
+// A sketch is a drawn screen, a few lines of code, or a letter with its answer.
+const sketches = '.iv-board :is(.sc, .rd-code, .rd-letter)'
 // Every interview from the first question to the simulator at the end
 async function interviews(part) {
   const small = part % 2 === 1
   const page = watch(await (await browser.newContext({ viewport: small ? phone : wide })).newPage())
   const click = (name) => page.getByRole('button', { name, exact: true }).click()
-  // *Emphasis* is shown without its stars.
+  // *Emphasis* and `code` are shown without their marks.
   const see = (text) =>
     page
-      .getByText(text.replace(/\*([^*]+)\*/g, '$1'), { exact: true })
+      .getByText(text.replace(/\*([^*]+)\*/g, '$1').replaceAll('`', ''), { exact: true })
       .first()
       .waitFor()
   await page.goto(url + '#labs')
-  await page.locator('.listitem').getByText('Web Applications interview guide', { exact: true }).click()
-  await page.waitForURL(url + '#labs/scale-0')
+  await page.locator('.listitem').getByText('Web interview guide', { exact: true }).click()
+  await page.waitForURL(url + '#labs/web-0')
   if (small) await click('Use dark mode')
   for (const [n, c] of cases.entries()) {
     if (n % 2 !== part) continue
-    await page.goto(url + '#labs/scale-' + n)
+    await page.goto(url + '#labs/web-' + n)
     await page.getByRole('heading', { name: c.title }).waitFor()
     await see(c.brief)
     for (const [ask, reply] of c.asks) {

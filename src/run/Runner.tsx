@@ -512,14 +512,24 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
               return (
                 <iframe
                   key={page}
-                  ref={last ? view : undefined}
                   className={last ? undefined : 'before'}
                   title="The page"
                   aria-hidden={!last || undefined}
                   sandbox="allow-scripts"
-                  srcDoc={page}
                   style={{ height }}
-                  onLoad={() => open((all) => (all.length > 1 && all.at(-1) === page ? [page] : all))}
+                  // The frame gets its size first. Otherwise, a page that measures itself while it
+                  // loads would sometimes find itself in a frame that's 0 pixels wide.
+                  ref={(frame) => {
+                    if (last) view.current = frame
+                    if (!frame || frame.srcdoc === page) return
+                    frame.getBoundingClientRect()
+                    frame.srcdoc = page
+                  }}
+                  onLoad={(e) => {
+                    // The empty frame has loaded as well, before the page was put in.
+                    if (e.currentTarget.srcdoc === page)
+                      open((all) => (all.length > 1 && all.at(-1) === page ? [page] : all))
+                  }}
                 />
               )
             })}

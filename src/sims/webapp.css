@@ -222,6 +222,9 @@
   white-space: nowrap;
 }
 @media (max-width: 640px) {
+  .wb-times i b.narrow {
+    font-size: 0;
+  }
   .wb-ticks small:nth-child(even) {
     display: none;
   }

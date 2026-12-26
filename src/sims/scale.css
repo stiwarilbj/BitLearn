@@ -576,6 +576,7 @@ mark.note {
   }
   .rg-matrix table thead th {
     font-size: 10.5px;
+    padding-inline: 4.5px;
   }
   .rg-matrix table tbody th {
     padding-right: 4px;

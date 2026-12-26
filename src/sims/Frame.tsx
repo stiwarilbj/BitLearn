@@ -50,6 +50,8 @@ export function Times(p: {
 }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((k) => Math.round(p.end * k))
   const at = (n: number) => `${Math.max(0, Math.min(100, (100 * n) / p.end))}%`
+  // On a phone, the row is about 200 pixels wide. A word that would be cut in half stays away.
+  const narrow = (s: Span) => !!s.say && ((s.to - s.from) / p.end) * 200 < 6.2 * s.say.length + 9
   return (
     <div className="wb-times" role="group" aria-label={p.label}>
       {p.rows.map((r) => (
@@ -59,7 +61,7 @@ export function Times(p: {
             {r.spans.map((s, i) => (
               <b
                 key={i}
-                className={s.look}
+                className={[s.look, narrow(s) && 'narrow'].filter(Boolean).join(' ')}
                 style={{
                   left: at(s.from),
                   width: `max(3px, ${(100 * (Math.min(p.end, s.to) - s.from)) / p.end}%)`,

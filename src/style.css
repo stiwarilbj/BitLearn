@@ -728,7 +728,8 @@ tr:hover {
   font-size: clamp(36px, 4vw, 56px);
   line-height: 1.1;
 }
-.page p,
+/* Simulators bring their own colors, in the labs as in a lesson. */
+.page p:where(:not(.sim p)),
 dialog p {
   color: var(--soft);
   font-weight: 510;
