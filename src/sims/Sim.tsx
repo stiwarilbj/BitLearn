@@ -592,6 +592,12 @@ const views: { [K in SimName]: View<K> } = {
   seating: lazy(() => import('./Crew.tsx').then((m) => ({ default: m.SeatingSim }))),
   filmstrip: lazy(() => import('./Crew.tsx').then((m) => ({ default: m.FilmstripSim }))),
   crewdesk: lazy(() => import('./Crew.tsx').then((m) => ({ default: m.CrewdeskSim }))),
+  lockers: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.LockersSim }))),
+  nightshift: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.NightshiftSim }))),
+  drawday: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.DrawdaySim }))),
+  punchcard: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.PunchcardSim }))),
+  twonotes: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.TwonotesSim }))),
+  warmday: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.WarmdaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

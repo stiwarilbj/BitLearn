@@ -1192,6 +1192,16 @@ export const moves = {
     'More: Copies > Ask each > Always keep > Roll the film > wait 4000 > A broken version > Roll the film > wait 4000 > New Linux > Roll the film > wait 4000',
   '1644 Four patients':
     'File~web:11~web:1 > Apply > api > File~DB_HOTS~DB_HOST > Apply > db > File~64Gi~64Mi > Apply > scale > File~8080~3000 > Apply > wait 6000',
+  '1645 Whose disk is it?':
+    'StatefulSet > Write into db-1*2 > Throw away db-1 > wait 3500 > Fewer: Copies of db*1 > wait 3500 > Fewer: Copies of db > wait 3500 > More: Copies of db > wait 3500',
+  '1646 One night, minute by minute': 'Forbid > The controllers are away',
+  '1647 Draw the rush yourself': 'The paper writes > 5 s > Add pods above=50',
+  '1648 Close the holes':
+    'the room > Close all holes > get deployments > patch deployments > list pods > get pods log',
+  '1649 The robot and the night shift':
+    'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
+  '1650 Twelve minutes of a Saturday':
+    'More: Copies*2 > Add pods > Ask each > The door > Let Saturday begin > wait 7500',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

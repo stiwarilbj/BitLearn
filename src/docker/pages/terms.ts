@@ -45,4 +45,26 @@ export const terms: Record<string, string> = {
     'The helper of a Deployment that keeps a certain number of pods of one version alive. You rarely touch it yourself.',
   poddisruptionbudget:
     'A rule for planned work on machines: how many pods of a program have to stay up while others move.',
+  statefulset:
+    'A wish for pods that aren’t interchangeable. Each one keeps its name and its disk, even if it’s replaced.',
+  persistentvolumeclaim:
+    'An order slip for a disk: how big, how fast, who may use it. The cluster gets one and ties the two together.',
+  operator:
+    'A program inside the cluster that knows how to look after one certain thing, such as a PostgreSQL database with copies.',
+  job: 'A wish for work with an end. It’s fulfilled once the work has succeeded as often as it should.',
+  cronjob: 'Creates a Job again and again, at the times you’ve written down.',
+  idempotent:
+    'Doing it twice has the same result as doing it once. Pressing the button for floor 3 is an example.',
+  horizontalpodautoscaler:
+    'Changes the number of pods according to how busy they are, between a lower and an upper limit.',
+  'cluster autoscaler':
+    'Orders another machine when pods don’t find a place, and returns machines that are nearly empty.',
+  rbac: 'Role-based access control. Rules that say who may do what with which things. What isn’t allowed is forbidden.',
+  networkpolicy:
+    'A guest list for pods: who may call them, on which port, and whom they may call themselves.',
+  kernel: 'The innermost part of an operating system. All containers on a machine share the same one.',
+  gitops:
+    'Git describes how the cluster should look, and a program inside the cluster keeps making it true.',
+  kustomize:
+    'A part of kubectl that takes a set of files and changes a few lines for each place, without copying the rest.',
 }

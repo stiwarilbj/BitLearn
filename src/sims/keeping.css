@@ -1,0 +1,383 @@
+/* The third unit of Docker and Kubernetes */
+.hk-lockers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.hk-lockers section {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  min-height: 148px;
+  padding: 9px 9px 10px;
+  border: 2px solid var(--line);
+  border-radius: 9px 9px 5px 5px;
+  background: var(--bg);
+}
+.hk-lockers .is-shut {
+  border-style: dashed;
+  opacity: 0.75;
+}
+.hk-lockers .is-shelf {
+  border-style: dashed;
+  background: transparent;
+}
+.hk-lockers h4,
+.hk-lockers p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+.hk-lockers h4 {
+  font-size: 15px;
+}
+.hk-lockers p {
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.hk-lockers svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.hk-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 3px;
+  min-height: 38px;
+  padding: 5px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  font-size: 13px;
+}
+.hk-notes i {
+  width: 19px;
+  height: 12px;
+  border: 1.5px solid #15171b;
+  border-radius: 2px;
+  background: #ffcf4a;
+}
+.hk-lockers section > span {
+  display: flex;
+  gap: 6px;
+}
+.hk-lockers button {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 36px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: inherit;
+  cursor: pointer;
+}
+.hk-lockers button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.hk-slow {
+  fill: #cbb5ff;
+  opacity: 0.4;
+}
+.hk-away {
+  fill: var(--ink);
+  opacity: 0.13;
+}
+.hk-tag,
+.hk-hour {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.hk-hour {
+  opacity: 0.75;
+  font-weight: 500;
+}
+.hk-run {
+  fill: #7fe5b4;
+  stroke: #15171b;
+  stroke-width: 1.2;
+}
+.hk-run.is-late {
+  fill: #ffcf4a;
+}
+.hk-run.is-cut {
+  fill: #ff8f77;
+}
+.hk-cross {
+  fill: none;
+  stroke: #c2331b;
+  stroke-width: 2.2;
+}
+.hk-run + .hk-cross {
+  stroke: #15171b;
+}
+.hk-tick,
+.hk-grid {
+  stroke: var(--ink);
+  opacity: 0.5;
+}
+.hk-grid {
+  opacity: 0.22;
+}
+.hk-draw {
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.hk-draw .sim-stage {
+  margin-inline: auto;
+}
+.hk-room {
+  fill: #7fe5b4;
+  opacity: 0.62;
+}
+.hk-soon {
+  fill: none;
+  stroke: #2f9d6d;
+  stroke-dasharray: 3 3;
+  stroke-width: 1.5;
+}
+.hk-lost {
+  fill: #e5482d;
+}
+.hk-load {
+  fill: none;
+  stroke: #3d7bf0;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.hk-dot {
+  fill: #fff;
+  stroke: #3d7bf0;
+  stroke-width: 2.5;
+}
+.hk-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 12px 14px 14px;
+  background: #f4e3b2;
+  color: #15171b;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+}
+.hk-card p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 6px 14px;
+}
+.hk-card svg {
+  width: 19px;
+  height: 19px;
+}
+.sim .hk-card table,
+.sim .hk-both {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  background: none;
+}
+.sim .hk-card table {
+  table-layout: fixed;
+}
+.sim .hk-card th:first-child {
+  width: 29%;
+}
+.sim .hk-card :is(th, td) {
+  padding: 1px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: center;
+}
+.sim .hk-card th {
+  font:
+    600 13px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.sim .hk-card tbody th {
+  text-align: left;
+}
+.hk-card button {
+  position: relative;
+  width: 100%;
+  max-width: 48px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hk-card button::after {
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 28px;
+  border: 1.5px solid #a58a45;
+  border-radius: 4px;
+  content: '';
+}
+.hk-card button[aria-pressed='true']::after {
+  border-color: #15171b;
+  background: #23262e;
+}
+.hk-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.hk-two h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.hk-two ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hk-two li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14.5px;
+  text-align: left;
+  justify-content: flex-start;
+  cursor: pointer;
+}
+.hk-two li svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #7fe5b4;
+  color: #15171b;
+}
+.hk-two .is-off svg {
+  background: #ff8f77;
+}
+.hk-two pre {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1d2028;
+  color: #e9ebf2;
+  font:
+    12.5px/1.45 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.hk-beads {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hk-beads li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px auto 1fr 24px;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+}
+.hk-beads li:not(:last-child)::before {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  height: 100%;
+  border-left: 3px solid var(--line);
+  content: '';
+}
+.hk-beads i {
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  border: 2.5px solid #15171b;
+  border-radius: 50%;
+  background: #9fc3ff;
+}
+.hk-beads .is-new i {
+  background: #ffcf4a;
+}
+.hk-beads .is-here i {
+  background: #7fe5b4;
+}
+.hk-beads code {
+  font-size: 13.5px;
+}
+.hk-beads span {
+  min-width: 0;
+  font-size: 15px;
+}
+.sim .hk-both {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 14.5px;
+}
+.sim .hk-both :is(th, td) {
+  padding: 7px 9px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.sim .hk-both td {
+  border-block: 2px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.sim .hk-both td:nth-child(2) {
+  border-left: 2px solid var(--line);
+  border-radius: 8px 0 0 8px;
+}
+.sim .hk-both td:last-child {
+  border-right: 2px solid var(--line);
+  border-radius: 0 8px 8px 0;
+}
+.sim .hk-both .is-off td {
+  background: #ffd9cf;
+  color: #15171b;
+}
+.hk-node {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.hk-node.is-off {
+  fill: color-mix(in srgb, var(--ink) 14%, var(--bg));
+  stroke-dasharray: 5 4;
+}
+.hk-v {
+  font-size: 12px;
+  font-weight: 700;
+}
+.hk-flag {
+  stroke: var(--ink);
+  stroke-dasharray: 3 3;
+  opacity: 0.6;
+}

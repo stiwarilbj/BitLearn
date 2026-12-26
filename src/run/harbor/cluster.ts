@@ -104,6 +104,8 @@ export type Load = {
   from?: Pod
   history: { at: number; ok: number; failed: number; ms: number }[]
   shed: number
+  // The door tries another pod if the first one doesn't answer at all
+  again?: boolean
 }
 export type Options = {
   workers?: number
@@ -933,27 +935,51 @@ export function cluster(o: Options = {}, remote: Map<string, Image> = new Map())
       const s = spec(c),
         st = dict((c.y.status ??= {})),
         minute = Math.floor(now / 60000)
-      if (
-        s.suspend ||
-        num(st.minute) === minute ||
-        minute * 60000 < c.born ||
-        !due(text(s.schedule), minute * 60000)
-      )
+      if (s.suspend) {
+        st.minute = minute
         continue
+      }
+      // Every minute since the last look, in case the controllers were away. Only the latest one counts.
+      const from = Math.max(num(st.minute) + 1, Math.ceil(c.born / 60000), minute - 1500)
+      for (let m = from; m <= minute; m++)
+        if (due(text(s.schedule), m * 60000)) {
+          st.waits = m
+          st.told = false
+        }
       st.minute = minute
-      const busy = owned(c, 'Job').filter((j) => !dict(j.y.status).done)
-      if (busy.length && s.concurrencyPolicy === 'Forbid') {
+      if (st.waits === undefined) continue
+      const planned = num(st.waits)
+      if (
+        s.startingDeadlineSeconds !== undefined &&
+        now - planned * 60000 > num(s.startingDeadlineSeconds) * 1000
+      ) {
         tell(
           c,
-          'JobAlreadyActive',
-          `Not starting job because prior execution is running and concurrency policy is Forbid`,
+          'MissSchedule',
+          `Missed scheduled time to start a job: ${new Date(planned * 60000).toUTCString()}`,
           'cronjob-controller',
+          'Warning',
         )
+        delete st.waits
+        continue
+      }
+      const busy = owned(c, 'Job').filter((j) => !dict(j.y.status).done)
+      if (busy.length && s.concurrencyPolicy === 'Forbid') {
+        // It keeps its place in line, and starts as soon as the other one is done.
+        if (!st.told)
+          tell(
+            c,
+            'JobAlreadyActive',
+            `Not starting job because prior execution is running and concurrency policy is Forbid`,
+            'cronjob-controller',
+          )
+        st.told = true
         continue
       }
       if (s.concurrencyPolicy === 'Replace') busy.forEach(drop)
       st.last = now
-      start(c, `${c.name}-${minute}`)
+      delete st.waits
+      start(c, `${c.name}-${planned}`)
     }
     for (const c of all('CronJob'))
       for (const [done, keep] of [
@@ -1857,11 +1883,14 @@ export function cluster(o: Options = {}, remote: Map<string, Image> = new Map())
       const inner = way ?? near ?? (outer?.pod && siblings(outer.pod, l.url))
       const goal = inner?.pods ?? []
       if (!goal.length) failed = l.rate
-      const each = l.rate / Math.max(1, goal.length)
-      for (const p of goal) {
-        const r = ask({ pods: [p], port: inner!.port, ip: '' }, at.path, l.from),
+      const said = goal.map((p) => ask({ pods: [p], port: inner!.port, ip: '' }, at.path, l.from)),
+        live = said.filter((r) => r?.status).length,
+        each = l.rate / Math.max(1, l.again && live ? live : goal.length)
+      for (const [i, p] of goal.entries()) {
+        const r = said[i],
           able = power(p)
         if (!r?.status) {
+          if (l.again && live) continue
           failed += each
           continue
         }

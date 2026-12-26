@@ -1063,9 +1063,9 @@ export function kubectl(c: Cluster) {
     !done(d) && c.now() - num(d.y.progress, d.born) > num(spec(d).progressDeadlineSeconds, 600) * 1000
 
   // ——— Who may do what
-  const may = (who: string, verb: string, k: string, ns: string): boolean => {
+  const may = (who: string, verb: string, k: string, ns: string, sub = ''): boolean => {
     const [, sns, name] = who.match(/^system:serviceaccount:([^:]+):(.+)$/) ?? []
-    const many = kinds[k].many,
+    const many = kinds[k].many + (sub && '/' + sub),
       api = kinds[k].api.includes('/') ? kinds[k].api.split('/')[0] : ''
     const bound = [...c.all('RoleBinding', ns), ...c.all('ClusterRoleBinding')].filter((b) =>
       dicts(b.y.subjects).some((s) =>
@@ -1099,7 +1099,7 @@ export function kubectl(c: Cluster) {
 
   const flags = {
     value:
-      'f|filename n|namespace o|output l|selector c|container tail since replicas image port type target-port name for timeout to-revision as from-literal from-file from-env-file from verb resource serviceaccount role clusterrole user schedule restart env p|patch k|kustomize cpu cpu-percent min max grace-period wait field-selector sort-by node-selector requests limits overrides labels context to-latest dry-run revision',
+      'f|filename n|namespace o|output l|selector c|container tail since replicas image port type target-port name for timeout to-revision as from-literal from-file from-env-file from verb resource serviceaccount role clusterrole user schedule restart env p|patch k|kustomize cpu cpu-percent min max grace-period wait field-selector sort-by node-selector requests limits overrides labels context to-latest dry-run revision subresource',
     yes: 'A|all-namespaces w|watch all i|stdin t|tty rm previous follow show-labels no-headers ignore-daemonsets delete-emptydir-data force overwrite current it now recursive local command expose',
   }
   function run(args: string[], s: Hands): Result {
@@ -1120,10 +1120,10 @@ export function kubectl(c: Cluster) {
     const [verb, ...rest] = o.rest
     const ns = o.one('n') ?? space
     const who = o.one('as')
-    const guard = (v: string, k: string, name?: string) => {
-      if (who && !may(who, v, k, ns))
+    const guard = (v: string, k: string, name?: string, sub = '') => {
+      if (who && !may(who, v, k, ns, sub))
         throw new Refused(
-          `Error from server (Forbidden): ${kinds[k].many}${group(k)}${name ? ` "${name}"` : ''} is forbidden: User "${who}" cannot ${v} resource "${kinds[k].many}" in API group "${kinds[k].api.includes('/') ? kinds[k].api.split('/')[0] : ''}" in the namespace "${ns}"`,
+          `Error from server (Forbidden): ${kinds[k].many}${group(k)}${name ? ` "${name}"` : ''} is forbidden: User "${who}" cannot ${v} resource "${kinds[k].many}${sub && '/' + sub}" in API group "${kinds[k].api.includes('/') ? kinds[k].api.split('/')[0] : ''}" in the namespace "${ns}"`,
         )
     }
     // deploy/web, or deploy web api
@@ -1156,12 +1156,16 @@ export function kubectl(c: Cluster) {
     const single = (words: string[]): Thing => {
       const [t] = named(words)
       if (!t?.name) throw new Refused('error: resource(s) were provided, but no name was specified')
+      guard('get', t.k, t.name)
       return need(t.k, ns, t.name)
     }
     const podOf = (word: string): { p: Pod; note: string } => {
-      if (!word.includes('/') || word.startsWith('pod'))
+      if (!word.includes('/') || word.startsWith('pod')) {
+        guard('get', 'Pod', word.split('/').at(-1))
         return { p: need('Pod', ns, word.split('/').at(-1)!) as Pod, note: '' }
+      }
       const t = single([word])
+      guard('list', 'Pod')
       const list = (t.kind === 'Service' ? c.matches(t) : mates(t))
         .filter((p) => !p.dying)
         .sort((a, b) => +b.ready - +a.ready)
@@ -1329,7 +1333,7 @@ export function kubectl(c: Cluster) {
           const found: Thing[] = []
           const by = new Map<string, Thing[]>()
           for (const a of asked) {
-            guard(a.name ? 'get' : 'list', a.k)
+            guard(a.name ? 'get' : 'list', a.k, a.name)
             let things: Thing[] = []
             try {
               things = a.name ? [need(a.k, ns, a.name)] : every(a.k, all ? undefined : ns).filter(filter)
@@ -1447,10 +1451,12 @@ export function kubectl(c: Cluster) {
       }
       case 'logs': {
         const tags = o.one('l')
+        if (tags) guard('list', 'Pod')
         const targets = tags ? c.pods(ns).filter((p) => chosen(tags, labels(p))) : []
         const { p, note } = tags ? { p: targets[0], note: '' } : podOf(rest[0] ?? '')
         if (!p) return { out: '', err: `No resources found in ${ns} namespace.\n`, code: 0 }
         const say = (p: Pod) => {
+          guard('get', 'Pod', p.name, 'log')
           const all = [...p.inits, ...p.cans],
             name = o.one('c') ?? rest[1],
             x = name ? all.find((x) => x.name === name) : p.cans[0]
@@ -1491,6 +1497,16 @@ export function kubectl(c: Cluster) {
         const word = rest[0] ?? '',
           cmd = after.length ? after : rest.slice(1)
         const { p } = podOf(word)
+        try {
+          guard('create', 'Pod', p.name, 'exec')
+        } catch (e) {
+          throw new Refused(
+            (e as Error).message.replace(
+              'Error from server (Forbidden):',
+              'error: unable to upgrade connection:',
+            ),
+          )
+        }
         const x = o.one('c') ? p.cans.find((y) => y.name === o.one('c')) : p.cans[0]
         if (!x)
           throw new Refused(
@@ -1545,7 +1561,7 @@ export function kubectl(c: Cluster) {
           err = ''
         const leaving: Pod[] = []
         for (const a of asked) {
-          guard('delete', a.k)
+          guard('delete', a.k, a.name)
           const t = c.get(a.k, a.ns, a.name)
           if (!t) {
             err += missing(a.k, a.name).message + '\n'
@@ -1568,7 +1584,7 @@ export function kubectl(c: Cluster) {
         const t = single(rest)
         if (o.one('replicas') === undefined)
           throw new Refused('error: The --replicas=COUNT flag is required')
-        guard('patch', t.kind)
+        guard('patch', t.kind, t.name, 'scale')
         spec(t).replicas = +o.one('replicas')!
         c.settle()
         return ok(`${one(t.kind)}/${t.name} scaled`)
@@ -1615,7 +1631,7 @@ export function kubectl(c: Cluster) {
                   : 'spec.template.spec.containers',
             ),
           )
-        guard('patch', t.kind)
+        guard('patch', t.kind, t.name)
         const which = (n?: string) => boxes.filter((b) => !n || n === '*' || b.name === n)
         if (what === 'image')
           for (const [n, v] of pairs) {
@@ -1704,7 +1720,7 @@ export function kubectl(c: Cluster) {
       case 'patch': {
         const t = single(rest),
           y = dict(parseYaml(o.one('p') ?? '{}')[0])
-        guard('patch', t.kind)
+        guard('patch', t.kind, t.name)
         const next = dict(merge(t.y, undefined, y)),
           calm = same(next, t.y)
         const wrong = check(
@@ -1988,7 +2004,7 @@ export function kubectl(c: Cluster) {
             err: `Warning: the server doesn't have a resource type '${rest[2]}'\n`,
             code: 1,
           }
-        const yes = !who || may(who, rest[1], k, ns)
+        const yes = !who || may(who, rest[1], k, ns, o.one('subresource'))
         return { out: yes ? 'yes\n' : 'no\n', err: '', code: yes ? 0 : 1 }
       }
       case 'run': {
@@ -2030,6 +2046,7 @@ export function kubectl(c: Cluster) {
             restartPolicy: o.one('restart') ?? 'Always',
           },
         }
+        guard('create', 'Pod')
         if (c.get('Pod', ns, name))
           throw new Refused(`Error from server (AlreadyExists): pods "${name}" already exists`)
         // busybox wget …: the words after -- start with a program.
@@ -2113,7 +2130,7 @@ export function kubectl(c: Cluster) {
         return ok(`Forwarding from 127.0.0.1:${local} -> ${port}`)
       }
       case 'create':
-        return create(rest, o, s, ns, after)
+        return create(rest, o, s, ns, after, (k) => guard('create', k))
       case 'replace':
       case 'edit':
       case 'explain':
@@ -2129,11 +2146,13 @@ export function kubectl(c: Cluster) {
     s: Hands,
     ns: string,
     after: string[],
+    guard: (kind: string) => void,
   ): Result {
     const [what, ...more] = rest
     const add = (y: Dict) => {
       const k = text(y.kind),
         name = text(deep(y, 'metadata.name'))
+      guard(k)
       if (o.one('dry-run'))
         return ok(o.one('o') === 'yaml' ? toYaml(y) : `${one(k)}/${name} created (dry run)`)
       if (c.get(k, wideKinds(k) ? '' : ns, name))

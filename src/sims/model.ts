@@ -701,6 +701,12 @@ export type Sims = {
   seating: {}
   filmstrip: {}
   crewdesk: {}
+  lockers: {}
+  nightshift: {}
+  drawday: {}
+  punchcard: {}
+  twonotes: {}
+  warmday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4239,6 +4245,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find out with real commands why four parts of a cluster don’t run, and repair them.',
     course: 'Docker and Kubernetes',
     numbers: 'healthy',
+  },
+  lockers: {
+    name: 'Lockers with a name',
+    about: 'Throw pods away and see whether their notes come back.',
+    course: 'Docker and Kubernetes',
+    numbers: 'back shelf',
+  },
+  nightshift: {
+    name: 'A night with jobs',
+    about: 'Plan reports for one night, with a slow hour and a gap in the middle.',
+    course: 'Docker and Kubernetes',
+    numbers: 'out most cut done',
+  },
+  drawday: {
+    name: 'A day you draw yourself',
+    about: 'Draw the visitors with your finger and watch the autoscaler try to keep up.',
+    course: 'Docker and Kubernetes',
+    numbers: 'lost paid top',
+  },
+  punchcard: {
+    name: 'A card with holes',
+    about: 'Take rights away from a robot until it can do its two jobs and nothing else.',
+    course: 'Docker and Kubernetes',
+    numbers: 'jobs harm',
+  },
+  twonotes: {
+    name: 'Two notes that should agree',
+    about: 'Let a robot keep a cluster the way Git describes it, even if somebody meddles.',
+    course: 'Docker and Kubernetes',
+    numbers: 'healed undone same',
+  },
+  warmday: {
+    name: 'The first warm Saturday',
+    about: 'Bring a site through a rush, a power cut and an update within twelve minutes.',
+    course: 'Docker and Kubernetes',
+    numbers: 'over lost copies',
   },
 }
 export type Sim<K extends SimName = SimName> = {

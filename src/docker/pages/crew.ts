@@ -126,7 +126,7 @@ A [[Service]] solves this. It has a name and an address that stay, and behind th
         `A pod that has just started may need a few seconds to load. Another one may be drowning in work. Both are there, but they shouldn’t get visitors.
 
 That’s what the [[readiness probe]] is for: a small page such as \`/healthz\`, which the kubelet asks for every few seconds. As long as the answer is good, the pod is on the list of the Service. Otherwise it’s taken off the list and left alone until it feels better. Without such a question, a pod counts as ready the moment it runs.`,
-        runs('The pod:starts starts works works drowns works|On the list:- - yes yes - yes', [4], true),
+        runs('The pod:loads loads fine stuck fine|On the list:- - yes - yes', [3], true),
       ),
       page(
         'Four ways in',
@@ -334,13 +334,13 @@ For a few minutes, both versions answer side by side. So version 2 has to get al
 
 The last one is dangerous. If that page also checks the database, and the database stumbles, all pods fail at once and get restarted in the middle of the trouble. So only ask whether the program itself still reacts. When in doubt, leave this question out.`,
         code(
-          `startupProbe:       # done starting?
-  httpGet: {path: /up, port: 3000}
+          `startupProbe:    # done starting?
+  httpGet: {path: /up, port: 80}
   failureThreshold: 30
-readinessProbe:     # ready for visitors?
-  httpGet: {path: /ready, port: 3000}
-livenessProbe:      # still alive?
-  httpGet: {path: /up, port: 3000}`,
+readinessProbe:  # ready?
+  httpGet: {path: /ok, port: 80}
+livenessProbe:   # still alive?
+  httpGet: {path: /up, port: 80}`,
           [0, 3, 5],
         ),
       ),
@@ -416,12 +416,12 @@ scale-6qhck   0/1    Running`,
           (i) =>
             code(
               [
-                '0/4 nodes are available:\n  1 node(s) had untolerated taint(s),\n  3 Insufficient memory.',
+                '0/4 nodes are available:\n  1 node(s) had untolerated\n    taint(s),\n  3 Insufficient memory.',
                 'Failed to pull image "bees/web:11":\n  bees/web:11: not found',
                 '$ kubectl logs api-fkcld --previous\nError: DB_HOST is missing',
                 'Readiness probe failed:\n  Get "http://10.244.1.9:8080/":\n  connect: connection refused',
               ][i],
-              [[2], [1], [1], [1]][i],
+              [[3], [1], [1], [1]][i],
             ),
         ),
       ),
