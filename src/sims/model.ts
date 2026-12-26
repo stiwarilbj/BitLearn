@@ -745,6 +745,13 @@ export type Sims = {
   staysjam: {}
   dealtcards: {}
   nightbefore: {}
+  caretaker: {}
+  oneform: {}
+  guardrails: {}
+  oneorten: {}
+  passport: {}
+  ownshop: {}
+  oneroad: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4547,6 +4554,50 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Keep the line short during a burst while one of four copies recovers',
     course: 'Cloud-Native Architecture',
     numbers: 'wait lost falls away',
+  },
+  caretaker: {
+    name: 'Look, compare, repair',
+    about:
+      'Change a list, crash copies, and see who notices: somebody who waits for messages, or somebody who looks',
+    course: 'Cloud-Native Architecture',
+    numbers: 'missed wrong copies how',
+  },
+  oneform: {
+    name: 'One form instead of nine files',
+    about: 'Give five short answers, and read the nine files that a form makes out of them',
+    course: 'Cloud-Native Architecture',
+    numbers: 'files open data size new',
+  },
+  guardrails: {
+    name: 'Guardrails, not gates',
+    about:
+      'Choose rules for what may enter the cluster, and see whom they’d stop, for good or for no reason',
+    course: 'Cloud-Native Architecture',
+    numbers: 'risky wrong stop seen',
+  },
+  oneorten: {
+    name: 'One house or ten?',
+    about: 'Split a shop into clusters, by service or by city, and turn off the light in one of them',
+    course: 'Cloud-Native Architecture',
+    numbers: 'hurt hours test',
+  },
+  passport: {
+    name: 'A passport for an hour',
+    about: 'Decide what a service asks the five visitors at its door',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wrong shut checks',
+  },
+  ownshop: {
+    name: 'A shop of your own for the afternoon',
+    about: 'Send a request with a note through a shared test shop, up to your own version',
+    course: 'Cloud-Native Architecture',
+    numbers: 'copies calm mine people minutes',
+  },
+  oneroad: {
+    name: 'Thirty teams, one road',
+    about: 'Choose what three people build for thirty teams in one quarter',
+    course: 'Cloud-Native Architecture',
+    numbers: 'saved used must done',
   },
 }
 export type Sim<K extends SimName = SimName> = {

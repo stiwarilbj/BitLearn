@@ -1253,6 +1253,20 @@ export const moves = {
   '1687 Deal the copies': 'a hand of cards > If one copy doesn’t answer > Customer 10',
   '1688 Ten minutes to midnight':
     'Room in the line=600 > Orders first > Be gentle with the fourth copy > Call more copies',
+  '1689 The caretaker oversleeps':
+    'goes and looks > The caretaker is asleep > One more on the list for Vienna*2 > Crash one > The caretaker is asleep > Step*3',
+  '1690 Five answers':
+    'medium > Customers can reach it > It needs a database > The platform team improves the form',
+  '1691 Eight at the gate':
+    'No “latest” > Nobody runs as root > Everybody says how much memory > At least two copies > Exception > don’t let it in',
+  '1692 Build a street':
+    'More: Clusters for customers*2 > all services, for a few cities > One more, only for tests > Light off',
+  '1693 Five at the door':
+    'Does it come from our network? > Does it say > Is the passport from our office? > Is it still valid? > Is the name in it',
+  '1694 Follow the note':
+    'in the test shop, with a note > Shop/hands it on > Basket/hands it on > Orders/hands it on',
+  '1695 Your first quarter':
+    'First, watch five teams > One form for a new service > A database in five minutes > A shop of your own > Guardrails > Instructions > Build it',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':

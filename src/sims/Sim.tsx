@@ -636,6 +636,13 @@ const views: { [K in SimName]: View<K> } = {
   staysjam: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.StaysjamSim }))),
   dealtcards: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.DealtcardsSim }))),
   nightbefore: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.NightbeforeSim }))),
+  caretaker: lazy(() => import('./Road.tsx').then((m) => ({ default: m.CaretakerSim }))),
+  oneform: lazy(() => import('./Road.tsx').then((m) => ({ default: m.OneformSim }))),
+  guardrails: lazy(() => import('./Road.tsx').then((m) => ({ default: m.GuardrailsSim }))),
+  oneorten: lazy(() => import('./Road.tsx').then((m) => ({ default: m.OneortenSim }))),
+  passport: lazy(() => import('./Road.tsx').then((m) => ({ default: m.PassportSim }))),
+  ownshop: lazy(() => import('./Road.tsx').then((m) => ({ default: m.OwnshopSim }))),
+  oneroad: lazy(() => import('./Road.tsx').then((m) => ({ default: m.OneroadSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -88,4 +88,18 @@ export const terms: Record<string, string> = {
     'Giving each customer their own small selection of copies. Hardly anybody has exactly the same one, so a problem spreads to very few.',
   'slow start':
     'Giving a copy that has just started only a few requests at first, and then more and more, until it’s warmed up.',
+  'control loop':
+    'A program that keeps comparing what should be with what is, and takes a small step whenever they differ.',
+  'level-triggered':
+    'Acting on what’s true right now. The opposite, edge-triggered, acts on the message that something has changed, and misses it if the message gets lost.',
+  operator:
+    'A control loop for one particular kind of thing, such as databases, written by people who know it well.',
+  'golden path':
+    'The supported way to build and run a service, with everything included. Leaving it is allowed.',
+  guardrail:
+    'A rule that a program checks by itself at the entrance. It lets everything good pass without a wait, and says how to fix the rest.',
+  'blast radius': 'How much is affected if a certain part fails or a certain mistake is made.',
+  mtls: 'TLS in which both sides show a certificate, so each of them knows who the other one is.',
+  'request isolation':
+    'Sending only certain requests to a test version, with a note that travels along through all services.',
 }
