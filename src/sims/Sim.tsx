@@ -520,6 +520,14 @@ const views: { [K in SimName]: View<K> } = {
   stayhome: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.StayhomeSim }))),
   chatty: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.ChattySim }))),
   quietcity: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.QuietcitySim }))),
+  shelves: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.ShelvesSim }))),
+  prefix: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.PrefixSim }))),
+  multipart: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.MultipartSim }))),
+  signedlink: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.SignedlinkSim }))),
+  revisions: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.RevisionsSim }))),
+  coldshelf: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.ColdshelfSim }))),
+  photovault: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.PhotovaultSim }))),
+  spares: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.SparesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -39,4 +39,24 @@ export const terms: Record<string, string> = {
     'In which country or region data is stored. Contracts and laws often have something to say about it.',
   pseudonymization:
     'Names are replaced by numbers, and the list that connects the two is kept apart and well guarded.',
+  'block storage':
+    'A disk on the network that belongs to one machine. Any small block on it can be changed.',
+  'shared storage': 'A folder that several machines can open at the same time.',
+  'object storage':
+    'Storage for whole files, reached over the web. A file is replaced as a whole, never changed in the middle.',
+  bucket:
+    'A container in object storage with a name of its own. All files in it lie side by side, without real folders.',
+  durability:
+    'How unlikely it is that stored data gets lost. Eleven nines means 99.999999999% in a year.',
+  'erasure coding':
+    'Data is cut into pieces, and spare pieces are computed from them. Any part of them that’s large enough brings back the rest.',
+  'multipart upload': 'A big file travels in numbered pieces that the storage puts together at the end.',
+  'signed link':
+    'A web address with a time limit and a signature. Whoever holds it may do exactly one thing until the time is up.',
+  versioning: 'Overwriting or deleting a file keeps the older versions of it.',
+  'delete marker': 'A newest “version” that says a file is deleted. If you remove it, the file is back.',
+  'lifecycle rule': 'A rule that moves or deletes files when they reach a certain age.',
+  'object lock': 'For a set time, nobody can delete or overwrite a file, not even an administrator.',
+  'storage class':
+    'A price level for stored files. Cheaper classes cost more to read or need more time.',
 }

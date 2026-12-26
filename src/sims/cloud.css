@@ -385,3 +385,217 @@
   line-height: 18px;
   white-space: nowrap;
 }
+
+/* Names in a storage without folders */
+.by-keys {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+}
+.by-keys button,
+.by-keys code {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 12px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 14px/1.35 ui-monospace,
+    monospace;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.by-keys button {
+  border-color: #15171b;
+  background: #ffcf4a;
+  color: #15171b;
+  cursor: pointer;
+}
+.by-keys button b {
+  font-weight: 500;
+}
+.by-keys button u {
+  text-decoration: none;
+  font-weight: 800;
+}
+.by-keys button small {
+  font:
+    600 12px/1.3 Figtree,
+    sans-serif;
+  white-space: nowrap;
+}
+.by-keys code {
+  justify-content: flex-start;
+  gap: 0;
+}
+.by-keys code u {
+  opacity: 0.55;
+  text-decoration: none;
+}
+.by-keys code.hit {
+  border-color: #1fa86c;
+}
+.by-keys em {
+  text-align: center;
+  font-style: normal;
+}
+
+/* Disks in a house */
+.by-disks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.by-disks button {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #15171b;
+  border-radius: 50%;
+  background: #ffcf4a;
+  color: #15171b;
+  font:
+    800 14px/1 Figtree,
+    sans-serif;
+  cursor: pointer;
+}
+.by-disks button.spare {
+  background: #cbb5ff;
+}
+.by-disks button.gone {
+  background: #ff9c86;
+}
+
+/* Versions on top of each other */
+.by-piles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.by-piles section {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.by-piles h4 {
+  margin: 0 0 2px;
+  font:
+    600 13px/1.3 ui-monospace,
+    monospace;
+  text-align: center;
+}
+.by-piles p {
+  margin: 0;
+  padding: 7px 9px;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  background: #7fe5b4;
+  color: #15171b;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.by-piles p.old {
+  margin: 0 7px;
+  filter: saturate(0.55);
+}
+.by-piles p.bad {
+  background: #ff9c86;
+}
+.by-piles p.gone {
+  background: #fff;
+  border-style: dashed;
+}
+.by-piles em {
+  padding: 8px;
+  border: 2px dashed #e4572e;
+  border-radius: 8px;
+  font-size: 13px;
+  font-style: normal;
+  text-align: center;
+}
+.by-piles section > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+.by-piles button {
+  padding: 5px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    600 12px/1.3 Figtree,
+    sans-serif;
+  cursor: pointer;
+}
+.by-piles button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.by-piles button:focus-visible,
+.by-disks button:focus-visible,
+.by-keys button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The cost of a photo, month by month */
+.by-ages {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: min(100%, 520px);
+  height: 170px;
+  margin: 0 auto 24px;
+  border-bottom: 2px solid var(--ink);
+}
+.by-ages i {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.by-ages b,
+.by-ages u {
+  display: block;
+  background: #ffcf4a;
+}
+.by-ages b.cool {
+  background: #9fc3ff;
+}
+.by-ages b.violet {
+  background: #cbb5ff;
+}
+.by-ages u {
+  background: #ff9c86;
+}
+.by-ages small {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  font:
+    600 12px/1 Figtree,
+    sans-serif;
+}
+
+@media (max-width: 520px) {
+  .cl-stations li:nth-child(odd)::before {
+    display: none;
+  }
+}

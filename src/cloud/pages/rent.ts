@@ -33,9 +33,9 @@ export default {
     [
       page(
         'A computer you’ll never see',
-        `Ida runs the technology at Owlbook, a small company that prints photo books. She needs a server. Years ago, that meant ordering one, waiting three weeks and finding a corner with power and cool air.
+        `Ida runs the technology at Owlbook, a small company that prints photo books. A new server is needed. Years ago, that meant ordering one, waiting three weeks and finding a corner with power and cool air.
 
-Today she types a line. In a hall several hundred miles away, a computer starts working for her, and in half a minute it answers. When she doesn’t need it anymore, she gives it back. That’s the [[cloud]] in one sentence: computers that belong to somebody else, rented by the second and ordered by a program.`,
+Today, Ida types a line. In a hall several hundred miles away, a computer starts up, and in half a minute it answers. When it isn’t needed anymore, it goes back. That’s the [[cloud]] in one sentence: computers that belong to somebody else, rented by the second and ordered by a program.`,
         term(
           'ida@owlbook',
           '$ cloud machine create shop-1 --cores 2 --memory 8\nshop-1 is running   (31 seconds)\n$ cloud machine delete shop-1\nshop-1 is gone      you used it for 0.4 hours',
@@ -247,7 +247,7 @@ For guests like that, there’s a special offer: the [[burstable machine]]. It c
     [
       page(
         'The mystery of 4 o’clock',
-        `Every afternoon at 4, Owlbook’s website gets slow. Ida opens the chart: the core is at 20%. That looks like a machine with plenty of time on its hands. So she searches the program for two days and finds nothing.
+        `Every afternoon at 4, Owlbook’s website gets slow. Ida opens the chart: the core is at 20%. That looks like a machine with plenty of time on its hands. Two days of searching the program follow, and there’s nothing wrong with it.
 
 The line is suspiciously straight, though. It isn’t a machine that has little to do. It’s one that isn’t allowed to do more. The piggy bank has been empty since 4, and 20% is all it gets.`,
         runs('Wanted:20 60 80 90 90 40|Allowed:20 60 80 20 20 20', [3], true),

@@ -629,6 +629,14 @@ export type Sims = {
   stayhome: {}
   chatty: {}
   quietcity: {}
+  shelves: {}
+  prefix: {}
+  multipart: {}
+  signedlink: {}
+  revisions: {}
+  coldshelf: {}
+  photovault: {}
+  spares: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3735,6 +3743,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find a rule for outages of unknown length, and then play one live',
     course: 'Cloud Computing',
     numbers: 'mean outages',
+  },
+  shelves: {
+    name: 'Three kinds of shelves',
+    about: 'Change a file on a disk, in a shared folder and in object storage',
+    course: 'Cloud Computing',
+    numbers: 'amp moved size',
+  },
+  prefix: {
+    name: 'Folders that don’t exist',
+    about: 'Type the beginning of a name and see what a storage answers',
+    course: 'Cloud Computing',
+    numbers: 'vienna extra',
+  },
+  multipart: {
+    name: 'A movie on a train',
+    about: 'Choose the size of the pieces and how many travel at once',
+    course: 'Cloud Computing',
+    numbers: 'finished pieces tunnel',
+  },
+  signedlink: {
+    name: 'A link with a signature',
+    about: 'Sign a link, let time pass, and try to change it',
+    course: 'Cloud Computing',
+    numbers: 'open late sign',
+  },
+  revisions: {
+    name: 'Versions on a pile',
+    about: 'Save, delete and restore files with and without old versions',
+    course: 'Cloud Computing',
+    numbers: 'wild fine',
+  },
+  coldshelf: {
+    name: 'Door, back room, cellar',
+    about: 'Decide when photos move to a cheaper place',
+    course: 'Cloud Computing',
+    numbers: 'cost waits',
+  },
+  photovault: {
+    name: 'The path of a photo',
+    about: 'Build a storage for two million photos and play a year',
+    course: 'Cloud Computing',
+    numbers: 'ok cost',
+  },
+  spares: {
+    name: 'A photo in pieces',
+    about: 'Cut a photo up, compute spare pieces, and break disks and houses',
+    course: 'Cloud Computing',
+    numbers: 'alive dark broken space',
   },
 }
 export type Sim<K extends SimName = SimName> = {

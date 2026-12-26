@@ -1075,6 +1075,18 @@ export const moves = {
   '1570 Follow one order': 'Backup, now in > Error messages > Statistics > Help at night',
   '1571 Count what crosses the street': 'The page asks the cart > Answers are packed',
   '1572 Twenty outages and one rule': 'Wait this long, then move=45',
+  '1573 Change four kilobytes': 'Database',
+  '1574 Search by the first letters': 'City first > Show me all names that begin with=vienna/',
+  '1575 Break some disks':
+    'Cut the photo into=5 > Computed spare pieces=4 > Three houses with disks. Press a disk to break it, or turn off a house./Light off > Disk 2, fine',
+  '1576 Send a movie from a train': 'One piece=4 > More: Pieces at the same time*4',
+  '1577 Sign it, wait, cheat':
+    'Open the link > Time now=30 > Open the link > The link~until=10~until=60 > Open the link',
+  '1578 A program runs wild':
+    'Keep old versions > A program runs wild > Take the top off owl.jpg > Take the top off eva.jpg > Take the top off cover.pdf > Take the top off price.txt',
+  '1579 When may a photo move?': 'Into the back room=2 > Into the cellar=12',
+  '1580 Build the path, then play a year':
+    'The way in > Big files > The shelf > Old versions > Growing old > Showing them > Play a year',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

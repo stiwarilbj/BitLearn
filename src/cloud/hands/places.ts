@@ -171,7 +171,7 @@ console.log("The last one:", last, "s")`,
   1570: [
     hands(
       'Follow one order',
-      'Eva Novak lives in Vienna and orders a photo book. Her name should stay in the European Union. Look where it turns up, move the stops, or send a number instead of a name.',
+      'Eva Novak lives in Vienna and orders a photo book. The name should stay in the European Union. Look where it turns up, move the stops, or send a number instead of a name.',
       sim(
         'stayhome',
         {},

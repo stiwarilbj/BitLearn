@@ -339,7 +339,7 @@ So good checkers are a little slow on purpose. They ask from several places in t
     [
       page(
         'Eva’s name goes on a trip',
-        `Eva lives in Vienna. Owlbook has promised that her data stays in Europe, and the database is in Frankfurt. All good, then?
+        `Eva lives in Vienna. Owlbook has promised that all customer data stays in Europe, and the database is in Frankfurt. All good, then?
 
 In March, a printer runs out of paper. The program writes an error message with the whole order in it: name, city, title of the book. The service that collects the messages stands in Virginia. So Eva’s name has traveled across the ocean, because of a printer. Where data is kept is called [[data residency]], and it’s decided in a hundred small places.`,
         letter(
