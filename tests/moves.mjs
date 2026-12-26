@@ -1010,6 +1010,20 @@ export const moves = {
     'one word > Search > It fails > Search > The answer comes > Search',
   '1533 Five phones, five stories':
     'Work out the number > Each row gets > The filter goes > Take a new list > One word for',
+  '1534 Three apps read the same answer': 'Add “names” > Add “day”',
+  '1535 Set the table for ten dishes':
+    'Address of a small photo > Name of the cook > The whole recipe > All comments > everything in one request',
+  '1536 Read on while somebody writes':
+    'go on after the last one > Read the first page > Somebody writes > Next page > Somebody writes > Next page',
+  '1537 Who has the last word?': 'cancel the old question',
+  '1538 Give Mina’s pie a heart':
+    'shows it at once and can take it back > The server takes=100 > Give a heart > wait 300 > The server says no > Take the heart back > wait 300',
+  '1539 Look at the list eleven times':
+    'Counts as fresh for=2 > show the old list > Ask again after my own change',
+  '1540 Three onions and a cup of cream':
+    'put both together > More onions > Add cream > Noor: save > Ben: save',
+  '1541 Eight o’clock, five phones':
+    'Without a signal, keep > Give each action a number > The server tells all > After a gap > Step*8',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

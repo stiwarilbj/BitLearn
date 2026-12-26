@@ -481,6 +481,14 @@ const views: { [K in SimName]: View<K> } = {
   timetravel: lazy(() => import('./State.tsx').then((m) => ({ default: m.TimetravelSim }))),
   ghosts: lazy(() => import('./State.tsx').then((m) => ({ default: m.GhostsSim }))),
   liar: lazy(() => import('./State.tsx').then((m) => ({ default: m.LiarSim }))),
+  lastyear: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.LastyearSim }))),
+  tray: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.TraySim }))),
+  turnpage: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.TurnpageSim }))),
+  lastword: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.LastwordSim }))),
+  asif: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.AsifSim }))),
+  yesterday: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.YesterdaySim }))),
+  twocooks: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.TwocooksSim }))),
+  golive: lazy(() => import('./Talk.tsx').then((m) => ({ default: m.GoliveSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

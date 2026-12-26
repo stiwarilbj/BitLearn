@@ -590,6 +590,14 @@ export type Sims = {
   timetravel: {}
   ghosts: {}
   liar: {}
+  lastyear: {}
+  tray: {}
+  turnpage: {}
+  lastword: {}
+  asif: {}
+  yesterday: {}
+  twocooks: {}
+  golive: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3461,6 +3469,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find out why five guests see five different things, and repair the app until they agree',
     course: 'Web Applications',
     numbers: 'right',
+  },
+  lastyear: {
+    name: 'Three generations of an app',
+    about: 'Edit the answer of a server, and see what each of three app versions makes of it',
+    course: 'Web Applications',
+    numbers: 'working broken',
+  },
+  tray: {
+    name: 'Ten dishes and their cooks',
+    about: 'Choose which fields to fetch and in how many trips, and watch the requests on a timeline',
+    course: 'Web Applications',
+    numbers: 'missing extra time distance',
+  },
+  turnpage: {
+    name: 'Turning pages while others write',
+    about: 'Read comments page by page while new ones come in at the top',
+    course: 'Web Applications',
+    numbers: 'pages written repeated skipped',
+  },
+  lastword: {
+    name: 'Three questions, three answers',
+    about: 'Set how long each answer takes, and decide which of them may reach the screen',
+    course: 'Web Applications',
+    numbers: 'scrambled right vain',
+  },
+  asif: {
+    name: 'A heart on credit',
+    about: 'Press a real heart button in front of a slow server that sometimes says no',
+    course: 'Web Applications',
+    numbers: 'felt yes no lie',
+  },
+  yesterday: {
+    name: 'A day with an old list',
+    about: 'Set how long a list counts as fresh, and look at it eleven times during the day',
+    course: 'Web Applications',
+    numbers: 'waits stale requests',
+  },
+  twocooks: {
+    name: 'Two cooks, one recipe',
+    about: 'Edit the same recipe on two phones, and save both',
+    course: 'Web Applications',
+    numbers: 'noor ben lost',
+  },
+  golive: {
+    name: 'Five phones and a tunnel',
+    about: 'Give an app the right tools, then play an evening with bad signal and lost answers',
+    course: 'Web Applications',
+    numbers: 'agree requests',
   },
 }
 export type Sim<K extends SimName = SimName> = {

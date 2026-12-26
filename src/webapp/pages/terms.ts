@@ -57,4 +57,24 @@ export const terms: Record<string, string> = {
   immutability: 'Data is never changed, only replaced by a new version. The old one stays as it was.',
   'state machine':
     'A list of states with arrows between them. The page is always in exactly one, and only the arrows lead to others.',
+  api: 'What a server promises to its apps: which questions they may ask, and what the answers look like.',
+  'expand and contract':
+    'Change something in three steps: add the new next to the old, wait until everybody uses the new, take the old away.',
+  'n+1 problem':
+    'One request for a list, and then one more for each of the N entries. Most of the time goes into the trips.',
+  underfetching:
+    'An answer brings less than a screen needs, so the app has to ask again. The opposite, overfetching, brings more than it needs.',
+  cursor: 'A bookmark for the next page: “go on after entry 7”. It holds, whatever is added at the top.',
+  'race condition': 'The result depends on which of two things happens to finish first.',
+  'optimistic update':
+    'The page shows a change at once, as if the server had already said yes, and takes it back if it says no.',
+  cache:
+    'A copy of something that would take longer to fetch again. It’s quick, and it may be out of date.',
+  'stale-while-revalidate': 'Show the old copy at once, fetch a new one meanwhile, and swap them.',
+  invalidation:
+    'Marking a copy as out of date, so that it’s fetched again. For example after a change of your own.',
+  'lost update': 'Two people save, and the second overwrites the change of the first without noticing.',
+  'optimistic locking':
+    'Everybody may write. When saving, a version number shows whether somebody was faster.',
+  idempotent: 'Doing it twice has the same effect as doing it once.',
 }

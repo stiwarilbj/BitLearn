@@ -3,6 +3,7 @@ import { tries } from '../hands/index.ts'
 import render from './render.ts'
 import events from './events.ts'
 import state from './state.ts'
+import talk from './talk.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...render, ...events, ...state }, tries)
+export const taught = withHands({ ...render, ...events, ...state, ...talk }, tries)
