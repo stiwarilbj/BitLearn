@@ -1136,6 +1136,19 @@ export const moves = {
     'when a day is unusual > Unusual means this much above the average=100 > Each machine carries the name',
   '1611 Six thousand, please':
     'Take smaller machines > Promise them for a year > Lights off in the playground > Old photos onto cold > Send smaller pictures > Keep diaries for 30 days',
+  '1612 Four settings, three surprises':
+    'Into the recipe: Machine size > Back to the recipe: Door 22 > Back to the recipe: Backups',
+  '1613 Read the plan, then sign it': 'a larger machine > a machine for printing > Carry it out',
+  '1614 Seven things, and which goes first?':
+    'Network > Role > Bucket > Next round > Firewall > Next round > Database > Next round > Shop > Next round > Front door',
+  '1615 Two cooks, one notebook':
+    'Only one person at a time > Ida reads > Theo reads > Ida writes > Theo reads > Theo writes',
+  '1616 Rehearse in the same play':
+    'small, $30 > How many=1 > Spread over two houses > Rehearsal > small, $30 > How many=3 > Live > How many=5',
+  '1617 Four machines become twins':
+    'The font for covers > A newer Python > The job at 3 am > Replace all four',
+  '1618 Prepare for a bad Thursday':
+    'Network and firewall > Shop machines > Names and certificates > Passwords and keys > Roles and rights > in another one > Rehearsals=2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

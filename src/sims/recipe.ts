@@ -235,20 +235,57 @@ export function serve(k: Kitchen, d: Dose) {
 }
 
 // ——— Don’t fix it, replace it
-export type Host = { id: number; age: number; notes: number }
-export const fleet = (): Host[] => [
-  { id: 1, age: 400, notes: 4 },
-  { id: 2, age: 380, notes: 2 },
-  { id: 3, age: 210, notes: 5 },
-  { id: 4, age: 90, notes: 1 },
-]
-export const secrets = [
-  'a hand-made firewall rule',
-  'a newer version of Python',
-  'a job in the timetable',
-  'a larger swap file',
-  'a font for covers',
-]
+export const notes = [
+  { key: 'font', name: 'The font for covers', need: true },
+  { key: 'python', name: 'A newer Python', need: true },
+  { key: 'job', name: 'The job at 3 am', need: true },
+  { key: 'port', name: 'Door 22 open for everybody', need: false },
+  { key: 'word', name: 'A test password', need: false },
+] as const
+export type Note = (typeof notes)[number]['key']
+export type Host = { id: number; image: number; has: Note[] }
+export type Fleet = {
+  image: Note[]
+  version: number
+  hosts: Host[]
+  broken: { id: number; missing: Note[] }[]
+}
+export const fleet = (): Fleet => ({
+  image: [],
+  version: 1,
+  hosts: [
+    { id: 1, image: 0, has: ['font', 'python', 'port'] },
+    { id: 2, image: 0, has: ['font', 'word'] },
+    { id: 3, image: 0, has: ['font', 'python', 'job'] },
+    { id: 4, image: 0, has: ['python'] },
+  ],
+  broken: [],
+})
+export const bake = (f: Fleet, k: Note): Fleet => ({
+  ...f,
+  version: f.version + 1,
+  image: f.image.includes(k) ? f.image.filter((x) => x !== k) : [...f.image, k],
+})
+export function swap(f: Fleet, id: number): Fleet {
+  // Whatever a machine could do by hand and the recipe doesn’t know is gone.
+  const old = f.hosts.find((h) => h.id === id)!,
+    missing = old.has.filter((k) => !f.image.includes(k) && notes.find((n) => n.key === k)!.need)
+  return {
+    ...f,
+    hosts: f.hosts.map((h) => (h.id === id ? { id, image: f.version, has: [...f.image] } : h)),
+    broken: [...f.broken.filter((b) => b.id !== id), ...(missing.length ? [{ id, missing }] : [])],
+  }
+}
+export function twins(f: Fleet) {
+  const look = (h: Host) => [...h.has].sort().join(),
+    all = f.hosts.map(look)
+  return {
+    kinds: new Set(all).size,
+    fresh: f.hosts.filter((h) => h.image > 0).length,
+    works: f.hosts.filter((h) => notes.every((n) => !n.need || h.has.includes(n.key))).length,
+    junk: f.hosts.filter((h) => h.has.some((k) => !notes.find((n) => n.key === k)!.need)).length,
+  }
+}
 
 // ——— Rebuild it by Friday
 export const inventory = [
@@ -280,5 +317,6 @@ export function rebuild({ recipe, copy, tried }: Kit) {
     // Nobody’s first attempt goes smoothly. Each rehearsal removes surprises.
     surprises = [14, 5, 2, 1][Math.min(3, tried)],
     hours = rows.reduce((n, r) => n + r.hours, 0) + surprises
-  return { rows, surprises, hours }
+  // One day for each part that’s written down, one for a copy elsewhere, one for each rehearsal
+  return { rows, surprises, hours, days: recipe.length + (copy === 'other' ? 1 : 0) + tried }
 }

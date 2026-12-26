@@ -668,6 +668,13 @@ export type Sims = {
   bored: {}
   whoordered: {}
   halve: {}
+  clicked: {}
+  planfirst: {}
+  needs: {}
+  statelock: {}
+  kitchens: {}
+  replaceit: {}
+  fromnothing: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4008,6 +4015,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Put seven measures in the right order',
     course: 'Cloud Computing',
     numbers: 'sum days',
+  },
+  clicked: {
+    name: 'Somebody clicked something',
+    about: 'Compare a recipe with what’s really running, and settle the differences',
+    course: 'Cloud Computing',
+    numbers: 'apart wise',
+  },
+  planfirst: {
+    name: 'Look before you leap',
+    about: 'Edit a recipe and read what would happen before it does',
+    course: 'Cloud Computing',
+    numbers: 'done added changed lost',
+  },
+  needs: {
+    name: 'What needs what?',
+    about: 'Build seven things in rounds, without one of them missing what it needs',
+    course: 'Cloud Computing',
+    numbers: 'done failed minutes',
+  },
+  statelock: {
+    name: 'The notebook in the kitchen',
+    about: 'Let two people change the same notebook at the same time',
+    course: 'Cloud Computing',
+    numbers: 'real lost waited',
+  },
+  kitchens: {
+    name: 'One recipe, three kitchens',
+    about: 'Set up testing, rehearsal and the live shop from one recipe',
+    course: 'Cloud Computing',
+    numbers: 'good',
+  },
+  replaceit: {
+    name: 'Don’t fix it, replace it',
+    about: 'Turn four repaired machines into four twins',
+    course: 'Cloud Computing',
+    numbers: 'kinds fresh works junk',
+  },
+  fromnothing: {
+    name: 'Rebuild it by Friday',
+    about: 'Prepare for the day when the whole account is gone',
+    course: 'Cloud Computing',
+    numbers: 'hours days',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -107,4 +107,15 @@ export const terms: Record<string, string> = {
     'Machines that nobody is renting right now, for much less money. The provider can take them back at short notice.',
   checkpoint:
     'A saved state of unfinished work. After an interruption, the program continues from there.',
+  'infrastructure as code':
+    'Writing down machines, networks and databases in text files. A tool reads the files and builds what they say.',
+  drift:
+    'The gap between what’s written in the recipe and what’s really running, usually because somebody changed something by hand.',
+  plan: 'A list of what a tool would create, change and delete. Nothing happens until somebody agrees.',
+  state:
+    'The notebook of the tool. It says which name in the recipe belongs to which real machine or bucket.',
+  lock: 'A sign that says somebody’s writing right now. Everybody else has to wait, so that no change gets lost.',
+  module: 'A building block of a recipe with a few inputs. It’s written once and used many times.',
+  immutable:
+    'Never changed after it’s been started. If something has to be different, a new one takes its place.',
 }

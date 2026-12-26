@@ -1201,3 +1201,292 @@
     600 12px/16px 'Figtree Variable',
     sans-serif;
 }
+
+/* The recipe on one side, what’s really running on the other */
+.rc-drift {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.rc-drift li {
+  padding: 8px 12px;
+  border: 2px solid #57c99a;
+  border-radius: 12px;
+  background: none;
+}
+.rc-drift li.bad {
+  border-color: #f0694c;
+}
+.rc-drift h4,
+.rc-plan h4,
+.rc-fleet h4,
+.rc-cooks h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.rc-drift p {
+  display: grid;
+  grid-template-columns: 1fr 24px 1fr;
+  align-items: end;
+  margin: 2px 0 0;
+}
+.rc-drift small {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+}
+.rc-drift p b {
+  font-size: 15.5px;
+}
+.rc-drift p i {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 17px;
+}
+.rc-drift div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.rc-drift em {
+  flex-basis: 100%;
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.rc-drift button,
+.rc-cooks button,
+.rc-fleet button {
+  padding: 5px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rc-cooks button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The plan: a sign, a thing, and what happens to it */
+.rc-plan {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 540px);
+  margin: 0 auto;
+}
+.rc-plan p {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  margin: 0;
+  padding: 6px 10px;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  background: #fff;
+  color: #15171b;
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.rc-plan p.good {
+  background: #c5f2da;
+}
+.rc-plan p.warm {
+  background: #ffe9a8;
+}
+.rc-plan p.bad {
+  background: #ffc6b8;
+}
+.rc-plan p.dim {
+  background: #e6e8ee;
+}
+.rc-plan p > b {
+  font-size: 19px;
+  line-height: 1.05;
+  text-align: center;
+}
+.rc-plan em {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* What needs what: boxes with arrows to what has to be there first */
+.rc-need {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 2;
+}
+.rc-tip {
+  fill: var(--dim);
+}
+.rc-box {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.rc-name,
+.rc-time {
+  fill: var(--ink);
+  font-weight: 700;
+  font-size: 12.5px;
+  text-anchor: middle;
+}
+.rc-time {
+  font-weight: 600;
+  font-size: 11px;
+}
+.rc-name.on,
+.rc-time.on {
+  fill: #15171b;
+}
+
+/* Two people and one notebook */
+.rc-cooks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.rc-cooks section {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 9px 11px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+}
+.rc-cooks section.on {
+  border-color: #f1b81f;
+}
+.rc-cooks p {
+  min-height: 2.7em;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.rc-book {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 230px);
+  margin: 0 auto;
+  padding: 9px 14px;
+  border: 2px solid #15171b;
+  border-left-width: 9px;
+  border-radius: 5px 11px 11px 5px;
+  background: #fffdf2;
+  color: #15171b;
+}
+.rc-book span,
+.rc-book small {
+  font-size: 13px;
+}
+.rc-book b {
+  font-size: 19px;
+}
+
+/* One recipe next to the values for one environment */
+.rc-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(100%, 540px);
+  margin: 0 auto;
+}
+.rc-pair figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+}
+.rc-pair figcaption {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.rc-pair pre {
+  margin: 0;
+}
+
+/* Four machines, each with its own history */
+.rc-fleet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+.rc-fleet section {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 5px;
+  padding: 9px 11px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: none;
+}
+.rc-fleet section.good {
+  border-color: #57c99a;
+}
+.rc-fleet section.bad {
+  border-color: #f0694c;
+}
+.rc-fleet small {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.rc-fleet ul {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+@media (max-width: 600px) {
+  .rc-pair {
+    grid-template-columns: 1fr;
+  }
+  .rc-cooks button,
+  .rc-fleet button {
+    padding: 5px 7px;
+    font-size: 13.5px;
+  }
+}
+
+/* Ready-made changes for a recipe */
+.rc-edits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.rc-edits button {
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rc-edits button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rc-plan strong {
+  color: inherit;
+}

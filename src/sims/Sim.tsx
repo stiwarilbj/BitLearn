@@ -559,6 +559,13 @@ const views: { [K in SimName]: View<K> } = {
   bored: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.BoredSim }))),
   whoordered: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.WhoorderedSim }))),
   halve: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.HalveSim }))),
+  clicked: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.ClickedSim }))),
+  planfirst: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.PlanfirstSim }))),
+  needs: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.NeedsSim }))),
+  statelock: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.StatelockSim }))),
+  kitchens: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.KitchensSim }))),
+  replaceit: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.ReplaceitSim }))),
+  fromnothing: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.FromnothingSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
