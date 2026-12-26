@@ -396,9 +396,9 @@ What applies to you is a question for somebody who knows the law. Your part is t
 
 For a single order, that’s nothing. But modern shops consist of many small programs, and they talk all day. One page can mean 40 questions among them, and you never see any of it.`,
         lengths(
-          'Within the house:0|To the next house:2|To the internet:9',
+          'To the next house:2|To another city:2|To the internet:9',
           '¢ per GB',
-          'Typical list prices. They differ from provider to provider',
+          'Within a house, it’s free. These are typical list prices, and they differ by provider',
         ),
       ),
       page(

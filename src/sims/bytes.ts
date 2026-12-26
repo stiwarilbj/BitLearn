@@ -263,7 +263,7 @@ export function vault(v: Vault) {
         say: v.past ? 'The versions from yesterday are still there.' : 'They’re gone, in all copies.',
       },
       {
-        name: 'Eva opens her photos from last month',
+        name: 'Eva opens photos from last month',
         ok: v.age < 2,
         say: v.age < 2 ? 'They’re there at once.' : '“Your photo will be ready in 12 hours.”',
       },
