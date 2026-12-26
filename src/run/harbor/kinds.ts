@@ -214,11 +214,38 @@ const go: Record<string, string> = {
   l: '[]string',
 }
 
+// Fields and kinds that a real cluster has and this one doesn't. Nobody misspelled them. The first word of
+// each line is the part that the fields belong to.
+const elsewhere = new Map(
+  `PodSpec hostPID hostIPC hostUsers shareProcessNamespace dnsPolicy dnsConfig hostAliases hostname subdomain enableServiceLinks schedulerName schedulingGates runtimeClassName overhead ephemeralContainers preemptionPolicy priority os readinessGates resourceClaims serviceAccount resources
+Container volumeDevices terminationMessagePath terminationMessagePolicy stdinOnce resizePolicy restartPolicyRules
+ContainerPort hostIP
+VolumeMount mountPropagation recursiveReadOnly subPathExpr
+Volume csi nfs iscsi projected downwardAPI image ephemeral fc
+SecurityContext supplementalGroups supplementalGroupsPolicy fsGroupChangePolicy sysctls seLinuxOptions windowsOptions appArmorProfile procMount
+JobSpec backoffLimitPerIndex maxFailedIndexes podFailurePolicy successPolicy podReplacementPolicy managedBy manualSelector selector
+StatefulSetSpec ordinals
+PersistentVolumeClaimSpec dataSource dataSourceRef volumeAttributesClassName
+ServiceSpec clusterIPs externalIPs ipFamilies ipFamilyPolicy loadBalancerIP loadBalancerSourceRanges healthCheckNodePort allocateLoadBalancerNodePorts sessionAffinityConfig
+ResourceQuotaSpec scopeSelector
+TopologySpreadConstraints matchLabelKeys nodeAffinityPolicy nodeTaintsPolicy
+ObjectMeta selfLink managedFields deletionTimestamp deletionGracePeriodSeconds
+StorageClass mountOptions allowedTopologies
+ClusterRole aggregationRule`
+    .split('\n')
+    .map((l) => [l.split(' ')[0], l.split(' ').slice(1)] as const),
+)
+export const others =
+  'Endpoints LimitRange ReplicationController PodTemplate Lease PriorityClass RuntimeClass IngressClass VolumeAttachment CSIDriver CSINode CustomResourceDefinition APIService ValidatingWebhookConfiguration MutatingWebhookConfiguration ValidatingAdmissionPolicy MutatingAdmissionPolicy CertificateSigningRequest ControllerRevision GatewayClass GRPCRoute ReferenceGrant'.split(
+    ' ',
+  )
+
 // Problems with an object, in the words of the server. The first list is about types, the second about names.
-export function check(y: Dict): { types: string[]; names: string[] } {
+export function check(y: Dict): { types: string[]; names: string[]; lacks: string[] } {
   const k = text(y.kind),
     types: string[] = [],
-    names: string[] = []
+    names: string[] = [],
+    lacks: string[] = []
   const walk = (v: Yaml, shape: Record<string, Shape>, path: string, bare: string, owner: string) => {
     for (const [name, x] of Object.entries(dict(v))) {
       const s = shape[name],
@@ -228,7 +255,13 @@ export function check(y: Dict): { types: string[]; names: string[] } {
         void types.push(
           `json: cannot unmarshal ${word(got)} into Go struct field ${owner}.${plain}${more} of type ${type}`,
         )
-      if (!s) names.push(`unknown field "${at}"`)
+      const part = /jobTemplate\.spec$/.test(path)
+        ? 'JobSpec'
+        : /volumeClaimTemplates\[\d+\]\.spec$/.test(path)
+          ? 'PersistentVolumeClaimSpec'
+          : owner
+      if (!s && elsewhere.get(part)?.includes(name)) lacks.push(at)
+      else if (!s) names.push(`unknown field "${at}"`)
       else if (x === null) continue
       else if (s.fields) {
         const next =
@@ -259,7 +292,7 @@ export function check(y: Dict): { types: string[]; names: string[] } {
     }
   }
   walk(y, { ...fields(top), ...fields(bodies[k] ?? '') }, '', '', k)
-  return { types, names }
+  return { types, names, lacks }
 }
 // Rules between fields, checked after the names
 export function sound(y: Dict): string[] {

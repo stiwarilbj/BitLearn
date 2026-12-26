@@ -200,7 +200,10 @@ export function Wire({
   const top = zones.length ? 30 : 0
   const mid = (n: Node) => [pad + n.x * stepX + w / 2, top + pad + n.y * stepY + h / 2]
   const wide = pad * 2 + Math.max(...nodes.map((n) => n.x)) * stepX + w,
-    high = pad * 2 + top + Math.max(...nodes.map((n) => n.y)) * stepY + h
+    last = Math.max(...nodes.map((n) => n.y)),
+    // Somebody in the last row who calls themselves needs room for the loop below.
+    loop = arrows.some((a) => a.from === a.to && nodes[a.from].y === last) ? 46 : 0,
+    high = pad * 2 + top + last * stepY + h + loop
   const faces = icons(nodes.map((n) => [n.name, ''])).map((face, i) => own[nodes[i].name] ?? face)
   return (
     <div className="rd-wire">
@@ -248,6 +251,28 @@ export function Wire({
               [x2, y2] = mid(nodes[a.to]),
               d = Math.hypot(x2 - x1, y2 - y1),
               [ux, uy] = [(x2 - x1) / d, (y2 - y1) / d]
+            if (a.from === a.to) {
+              const y = y1 + h / 2 + 5
+              return (
+                <g key={i}>
+                  <path
+                    d={`M${x1 + 30} ${y}C${x1 + 34} ${y + 42} ${x1 - 34} ${y + 42} ${x1 - 30} ${y}`}
+                    className={a.shut ? 'way shut' : 'way'}
+                    markerEnd={`url(#${id}${+a.shut})`}
+                  />
+                  <circle
+                    className="spot"
+                    cx={x1}
+                    cy={y + 31}
+                    r="12"
+                    fill={a.shut ? '#d8361b' : '#15171b'}
+                  />
+                  <text x={x1} y={y + 36} textAnchor="middle" className="badge">
+                    {i + 1}
+                  </text>
+                </g>
+              )
+            }
             // Two arrows between the same parts run side by side.
             const twin = arrows.some((b) => b.from === a.to && b.to === a.from) ? 13 : 0
             const [ox, oy] = [-uy * twin, ux * twin]

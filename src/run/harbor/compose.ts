@@ -44,6 +44,11 @@ const allowed: Record<string, string> = {
     'image build ports volumes environment env_file depends_on command entrypoint healthcheck restart networks user container_name deploy mem_limit cpus read_only expose labels profiles scale working_dir init secrets configs develop hostname stop_grace_period tmpfs pull_policy extends',
   healthcheck: 'test interval timeout retries start_period start_interval disable',
 }
+// Keys that the real Compose has and this one doesn't
+const elsewhere =
+  'annotations cap_add cap_drop cgroup cgroup_parent cpu_shares cpuset device_cgroup_rules devices dns dns_opt dns_search domainname external_links extra_hosts gpus group_add ipc isolation links logging mac_address memswap_limit models network_mode oom_kill_disable oom_score_adj pid pids_limit platform post_start pre_stop privileged provider runtime security_opt shm_size stdin_open stop_signal storage_opt sysctls tty ulimits use_api_socket userns_mode uts volumes_from'.split(
+    ' ',
+  )
 const dict = (y: Yaml | undefined): Dict => (y && typeof y === 'object' && !Array.isArray(y) ? y : {})
 const list = (y: Yaml | undefined): Yaml[] =>
   Array.isArray(y) ? y : y === undefined || y === null ? [] : [y]
@@ -97,6 +102,8 @@ export function plan(
   if (!Object.keys(dict(y.services)).length) throw new Refused('empty compose file')
   const services = Object.entries(dict(y.services)).map(([name, raw]): Service => {
     const s = dict(raw)
+    for (const k of Object.keys(s))
+      if (elsewhere.includes(k)) throw new Refused(`${k} isn't part of this practice shell.`)
     for (const k of Object.keys(s))
       if (!allowed.service.split(' ').includes(k)) throw bad(`services.${name}.${k} false schema`)
     const h = dict(s.healthcheck)

@@ -226,6 +226,10 @@ export function instructions(text: string): Line[] {
     }
     const [, word, rest] = l.match(/^(\S+)\s*(.*)$/)!
     const big = word.toUpperCase()
+    if (big === 'ONBUILD' || big === 'MAINTAINER')
+      throw new BuildError(
+        `dockerfile parse error on line ${no}: ${big} isn't part of this practice shell`,
+      )
     if (!spelled.includes(big))
       throw new BuildError(
         `dockerfile parse error on line ${no}: unknown instruction: ${word}${near(big, spelled) ? ` (did you mean ${near(big, spelled)}?)` : ''}`,

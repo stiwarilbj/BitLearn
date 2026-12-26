@@ -732,7 +732,7 @@ const all: Case[] = [
         at: [0, 1],
         look: term(
           '4:06 am',
-          '$ kubectl create -f salt.yaml\nError from server (AlreadyExists): jobs.batch\n"salt-2026-12-26-04" already exists',
+          '$ kubectl create -f salt.yaml\nError from server (AlreadyExists): error when\ncreating "salt.yaml": jobs.batch\n"salt-2026-12-26-04" already exists',
           [1],
         ),
       },

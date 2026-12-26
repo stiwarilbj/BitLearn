@@ -563,6 +563,8 @@ export function dock(remote: Map<string, Image> = new Map()) {
       throw new Refused(
         'ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory',
       )
+    if (!/^\s*[^#\s]/m.test(text))
+      throw new Refused('ERROR: failed to build: failed to solve: the Dockerfile cannot be empty')
     const wide = 56
     const row = (name: string, secs: number) =>
       ` => ${(name.length > wide ? name.slice(0, wide - 3) + '...' : name).padEnd(wide)} ${(secs.toFixed(1) + 's').padStart(6)}\n`
@@ -854,6 +856,12 @@ export function dock(remote: Map<string, Image> = new Map()) {
         'Usage:  docker [OPTIONS] COMMAND\n\nCommon Commands:\n  run         Create and run a new container from an image\n  exec        Execute a command in a running container\n  ps          List containers\n  build       Build an image from a Dockerfile\n  pull        Download an image from a registry\n  push        Upload an image to a registry\n  images      List images\n  logs        Fetch the logs of a container',
       )
     if (verb === '--version' || verb === '-v') return ok('Docker version 29.10.1, build 8b04a2f')
+    if (
+      /^(attach|config|context|debug|diff|export|import|init|load|manifest|model|node|plugin|save|scout|search|secret|service|stack|swarm|trust|update)$/.test(
+        verb,
+      )
+    )
+      throw new Refused(`docker ${verb} isn't part of this practice shell.`)
     if (!verbs.includes(verb)) {
       throw new Refused(
         `docker: unknown command: docker ${verb}\n\nRun 'docker --help' for more information`,

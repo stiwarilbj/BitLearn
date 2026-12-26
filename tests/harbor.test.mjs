@@ -183,6 +183,36 @@ test('mistakes in a manifest get the answers of a real server', () => {
   )
   assert.equal(run('kubectl get pods'), 'No resources found in default namespace.')
 })
+test('what the real tools have and this one lacks isn’t called a mistake', () => {
+  const { run } = crew({
+    'pod.yaml': `apiVersion: v1
+kind: Pod
+metadata: { name: a }
+spec: { hostPID: true, containers: [{ name: a, image: nginx:alpine }] }`,
+    'place.yaml': deployment('web').replace(
+      '      containers:',
+      '      image: hives:1\n      containers:',
+    ),
+    'limits.yaml': 'apiVersion: v1\nkind: LimitRange\nmetadata: { name: a }',
+  })
+  assert.match(run('kubectl apply -f pod.yaml'), /real cluster knows the field spec\.hostPID/)
+  assert.match(run('kubectl apply -f limits.yaml'), /real cluster knows the kind LimitRange/)
+  // The same word in the wrong place stays a mistake.
+  assert.match(run('kubectl apply -f place.yaml'), /unknown field "spec\.template\.spec\.image"/)
+  assert.match(run('kubectl debug a'), /isn't part of this practice cluster/)
+  assert.match(run('kubectl gett pods'), /unknown command "gett" for "kubectl"/)
+  assert.equal(run('kubectl get pods --watch'), '^C')
+  const docker = machine('@docker', {
+    'compose.yaml': 'services:\n  a: { image: "nginx:alpine", logging: { driver: local } }',
+    Dockerfile: 'FROM alpine:3\nONBUILD RUN ls',
+  })
+  assert.match(docker.run('docker compose up -d'), /logging isn't part of this practice shell/)
+  assert.match(docker.run('docker build .'), /ONBUILD isn't part of this practice shell/)
+  const bare = machine('@docker', { Dockerfile: '# Later\n' })
+  assert.match(bare.run('docker build .'), /the Dockerfile cannot be empty/)
+  assert.match(docker.run('docker swarm init'), /isn't part of this practice shell/)
+  assert.match(docker.run('docker biuld .'), /unknown command: docker biuld/)
+})
 test('pods that can’t start say why', () => {
   const set = (more) => deployment('web', { count: 1, more })
   const state = (file, options) => {

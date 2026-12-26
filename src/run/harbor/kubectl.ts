@@ -25,6 +25,7 @@ import {
   merge,
   num,
   one,
+  others,
   pack,
   picks,
   same,
@@ -36,6 +37,7 @@ import { overlay } from './overlay.ts'
 
 // `kubectl` for the practice cluster. Tables, answers and errors follow kubectl 1.38.
 const table = (rows: string[][]) => {
+  if (!rows.length) return ''
   const wide = rows[0].map((_, i) => Math.max(6, ...rows.map((r) => (r[i] ?? '').length + 3)))
   return rows
     .map(
@@ -604,6 +606,8 @@ export function kubectl(c: Cluster) {
         `error: error validating "${name}": error validating data: [${lacks.join(', ')}]; if you choose to ignore these errors, turn validation off with --validate=false`,
       )
     }
+    if (!kinds[k] && others.includes(k))
+      throw new Refused(`A real cluster knows the kind ${k}. This practice cluster doesn't have it.`)
     if (!kinds[k] || kinds[k].api !== y.apiVersion)
       throw new Refused(
         `error: resource mapping not found for name: "${text(deep(y, 'metadata.name'))}" namespace: "${text(deep(y, 'metadata.namespace'))}" from "${name}": no matches for kind "${k}" in version "${text(y.apiVersion)}"\nensure CRDs are installed first`,
@@ -613,6 +617,10 @@ export function kubectl(c: Cluster) {
     if (wrong.types.length || wrong.names.length)
       throw new Refused(
         `Error from server (BadRequest): error when ${verb} "${name}": ${k} in version "${version}" cannot be handled as a ${k}: ${wrong.types.length ? wrong.types[0] : 'strict decoding error: ' + wrong.names.join(', ')}`,
+      )
+    if (wrong.lacks.length)
+      throw new Refused(
+        `A real cluster knows the field ${wrong.lacks[0]}. This practice cluster doesn't have it.`,
       )
     const odd = k === 'Secret' ? Object.values(dict(y.data)).map((v) => crooked(text(v))) : [],
       first = odd.find((n) => n !== undefined)
@@ -2138,6 +2146,10 @@ export function kubectl(c: Cluster) {
           `kubectl ${verb} isn't part of this practice cluster. Change the file and use kubectl apply.`,
         )
     }
+    if (
+      /^(api-versions|attach|certificate|completion|cp|debug|events|options|plugin|proxy)$/.test(verb!)
+    )
+      throw new Refused(`kubectl ${verb} isn't part of this practice cluster.`)
     throw new Refused(`error: unknown command "${verb}" for "kubectl"`)
   }
   function create(
