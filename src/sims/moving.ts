@@ -274,7 +274,7 @@ export function finale({ main, second, mode, size, spare }: Plan, out: boolean) 
       return {
         ...c,
         at,
-        ms: Math.round(2 * c.to[at] + (full <= 0.85 ? 80 : 80 + (full - 0.85) * 900)),
+        ms: Math.round(2 * c.to[at] + (full <= 0.86 ? 80 : 80 + (full - 0.86) * 900)),
         full,
       }
     }),

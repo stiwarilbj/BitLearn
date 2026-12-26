@@ -682,6 +682,13 @@ export type Sims = {
   quota: {}
   control: {}
   oldorders: {}
+  sevenways: {}
+  truck: {}
+  halfhalf: {}
+  twoclouds: {}
+  edgeof: {}
+  sunny: {}
+  december: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4106,6 +4113,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Spread ten years over four kinds of storage',
     course: 'Cloud Computing',
     numbers: 'cost ok',
+  },
+  sevenways: {
+    name: 'Seven ways to move',
+    about: 'Empty a basement with five programs before the lease ends',
+    course: 'Cloud Computing',
+    numbers: 'days month bad',
+  },
+  truck: {
+    name: 'A truck full of disks',
+    about: 'Race a truck against an internet line',
+    course: 'Cloud Computing',
+    numbers: 'tb days pause fits cost',
+  },
+  halfhalf: {
+    name: 'Half here, half there',
+    about: 'Keep a shop quick although its database is in a basement',
+    course: 'Cloud Computing',
+    numbers: 'page cost survives',
+  },
+  twoclouds: {
+    name: 'How hard is it to leave?',
+    about: 'Decide for each part how tightly it’s tied to one cloud',
+    course: 'Cloud Computing',
+    numbers: 'care exit',
+  },
+  edgeof: {
+    name: 'Close to the camera',
+    about: 'Spread three jobs over a camera, a box and the cloud',
+    course: 'Cloud Computing',
+    numbers: 'ok cut',
+  },
+  sunny: {
+    name: 'When the wind blows',
+    about: 'Find a clean hour and a clean place for seven hours of computing',
+    course: 'Cloud Computing',
+    numbers: 'kg cost ok',
+  },
+  december: {
+    name: 'December',
+    about: 'Turn off a whole city in the best week of the year',
+    course: 'Cloud Computing',
+    numbers: 'out ms turned back cost',
   },
 }
 export type Sim<K extends SimName = SimName> = {

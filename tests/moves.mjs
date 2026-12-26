@@ -1160,6 +1160,17 @@ export const moves = {
   '1624 An afternoon without a control room': 'three > by a switch at the door',
   '1625 Where do ten years belong?':
     'This year: Columns > Years 2 and 3: Main database > Years 2 and 3: Drawers > Years 2 and 3: Columns > Years 4 to 10: Main database > Years 4 to 10: Columns',
+  '1626 Five programs in a basement':
+    'Fax program=off > Payroll=buy > Card shop=swap > Customer database=swap > Paper cutter=stay',
+  '1627 Truck against line': 'by truck, and the rest by line > Boxes with 80 TB each=3',
+  '1628 A database in the basement': 'Questions for each page=8 > A second tunnel > Send an excavator',
+  '1629 How tightly are you tied?':
+    'Boxes: the ordinary > Orders database: the ordinary > Letters: with an adapter > Logins: with an adapter',
+  '1630 The knife can’t wait':
+    'Stop the knife if there’s a hand: camera > Find crooked pages: box > Only send pictures > Unplug the internet',
+  '1631 Find a clean hour': 'Start at=17 > Leave out covers',
+  '1632 The best week of the year':
+    'a shop that joins in > Machines in Frankfurt=14 > Machines in Virginia=14 > Turn off Frankfurt',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

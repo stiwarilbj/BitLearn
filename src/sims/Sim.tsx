@@ -573,6 +573,13 @@ const views: { [K in SimName]: View<K> } = {
   quota: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.QuotaSim }))),
   control: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.ControlSim }))),
   oldorders: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.OldordersSim }))),
+  sevenways: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.SevenwaysSim }))),
+  truck: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.TruckSim }))),
+  halfhalf: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.HalfhalfSim }))),
+  twoclouds: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.TwocloudsSim }))),
+  edgeof: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.EdgeofSim }))),
+  sunny: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.SunnySim }))),
+  december: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.DecemberSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

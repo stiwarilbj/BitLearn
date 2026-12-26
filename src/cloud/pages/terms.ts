@@ -134,4 +134,14 @@ export const terms: Record<string, string> = {
     'The part of a cloud that does the daily work, such as answering visitors and reading files.',
   'static stability':
     'Building so that a failure needs no action. Whatever is needed is already running.',
+  'seven rs':
+    'Seven ways to deal with a program when moving to a cloud: retire, retain, rehost, relocate, repurchase, replatform, refactor.',
+  latency:
+    'How long it takes until the first bit arrives. It says nothing about how much arrives afterward.',
+  'hybrid cloud': 'One part runs in a cloud and another in your own building, and both work together.',
+  'lock-in': 'How tied you are to one provider, because leaving would take a lot of time and money.',
+  'edge computing':
+    'Computing close to where something happens, for example in a workshop, instead of far away in a data center.',
+  'carbon intensity':
+    'How many grams of CO₂ are caused by one kilowatt-hour. It changes with the place and the time of day.',
 }

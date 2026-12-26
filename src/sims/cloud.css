@@ -1642,3 +1642,224 @@
     font-size: 12.5px;
   }
 }
+
+/* Five programs in a basement, each with its own way out */
+.mv-moves,
+.mv-ties {
+  display: grid;
+  gap: 7px;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.mv-moves li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 3px 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: none;
+  font-size: 15px;
+}
+.mv-moves li.bad,
+.mv-ties li.bad {
+  border-color: #f0694c;
+}
+.mv-ties li.good {
+  border-color: #57c99a;
+}
+.mv-moves small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+}
+.mv-moves select {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+.mv-moves em,
+.mv-ties em {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: 13.5px;
+  font-style: normal;
+}
+.mv-moves .bad em {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* A part of the shop with three choices next to it */
+.mv-ties li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  align-items: center;
+  padding: 7px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: none;
+  font-size: 15px;
+}
+.mv-ties span {
+  display: inline-flex;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.mv-ties button {
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mv-ties button + button {
+  border-left: 2px solid var(--ink);
+}
+.mv-ties button[aria-pressed='true'] {
+  background: #ffd04a;
+  color: #15171b;
+}
+.mv-ties button:focus-visible {
+  outline: 3px solid #2f80ed;
+  outline-offset: -3px;
+}
+
+/* The shop up there, the database down here, and every trip between them */
+.mv-half {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  width: min(100%, 540px);
+  margin: 0 auto;
+}
+.mv-half section,
+.mv-path span {
+  padding: 10px 12px;
+  border: 2px solid #15171b;
+  border-radius: 11px;
+  background: #9fc3ff;
+  color: #15171b;
+  font-size: 13px;
+  text-align: center;
+}
+.mv-half section:last-child {
+  background: #ffd04a;
+}
+.mv-half section b,
+.mv-path b {
+  display: block;
+  font-size: 15px;
+}
+.mv-half div {
+  position: relative;
+  display: grid;
+  gap: 1px;
+}
+.mv-half i {
+  height: 2px;
+  border-radius: 1px;
+  background: #57c99a;
+}
+.mv-half .cut i {
+  background: repeating-linear-gradient(90deg, #f0694c 0 7px, transparent 7px 13px);
+}
+.mv-half div span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  padding: 2px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 21px;
+  transform: translate(-50%, -50%);
+}
+
+/* Camera, box, cloud: three places, further and further away */
+.mv-path {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1.6fr;
+  gap: 8px;
+  align-items: stretch;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.mv-path span:first-child {
+  background: #82e6b5;
+}
+.mv-path span:nth-child(2) {
+  background: #ffd04a;
+}
+.mv-path span.off {
+  background: #ff9c86;
+}
+
+/* How clean the electricity is, hour by hour */
+.mv-air {
+  display: block;
+  width: min(100%, 580px);
+  margin: 0 auto;
+}
+.mv-air rect {
+  opacity: 0.38;
+}
+.mv-air rect.on {
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  opacity: 1;
+}
+.mv-air .dirty {
+  fill: #f0694c;
+}
+.mv-air .so {
+  fill: #f1b81f;
+}
+.mv-air .clean {
+  fill: #35b783;
+}
+.mv-air line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.mv-air text {
+  fill: var(--soft);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .mv-moves li,
+  .mv-ties li {
+    grid-template-columns: 1fr;
+  }
+  .mv-ties span {
+    justify-self: start;
+  }
+  .mv-half section,
+  .mv-path span {
+    padding: 8px 6px;
+    font-size: 12.5px;
+  }
+  .mv-half section b,
+  .mv-path b {
+    font-size: 14px;
+  }
+  .mv-air text {
+    font-size: 13px;
+  }
+}
