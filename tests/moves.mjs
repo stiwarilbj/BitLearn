@@ -1171,6 +1171,17 @@ export const moves = {
   '1631 Find a clean hour': 'Start at=17 > Leave out covers',
   '1632 The best week of the year':
     'a shop that joins in > Machines in Frankfurt=14 > Machines in Virginia=14 > Turn off Frankfurt',
+  // Docker and Kubernetes
+  '1633 Three boxes from one image':
+    'docker run -d --name web > docker run -d -p 8081 > Command=docker run -d -p 8082:3000 bees/hives:1 > Run > docker rm -f $(docker ps -aq)',
+  '1634 What does each line cost?':
+    'Dockerfile~COPY . .~COPY package.json . > Dockerfile~install~install\nCOPY . . > Build > Change server.js > Build',
+  '1635 What’s taking up the space?': 'Alpine > Build in one box, run in another',
+  '1636 Look through the sheets':
+    'The next box gets a volume for its notes > Throw the box away > Save a note*2 > Throw the box away',
+  '1637 Plug them together': 'api:3000 > Door of db > api on back > db on back > db on front',
+  '1638 The first 14 seconds':
+    'Ask db whether it’s ready > Let api wait until it is > docker compose up -d > wait 6000',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

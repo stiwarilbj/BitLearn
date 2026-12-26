@@ -580,6 +580,12 @@ const views: { [K in SimName]: View<K> } = {
   edgeof: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.EdgeofSim }))),
   sunny: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.SunnySim }))),
   december: lazy(() => import('./Moving.tsx').then((m) => ({ default: m.DecemberSim }))),
+  dockdesk: lazy(() => import('./Dock.tsx').then((m) => ({ default: m.DockdeskSim }))),
+  bench: lazy(() => import('./Dock.tsx').then((m) => ({ default: m.BenchSim }))),
+  xray: lazy(() => import('./Dock.tsx').then((m) => ({ default: m.XraySim }))),
+  glass: lazy(() => import('./Dock.tsx').then((m) => ({ default: m.GlassSim }))),
+  switchboard: lazy(() => import('./Dock.tsx').then((m) => ({ default: m.SwitchboardSim }))),
+  composer: lazy(() => import('./Dock.tsx').then((m) => ({ default: m.ComposerSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

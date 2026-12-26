@@ -29,6 +29,7 @@ import {
   scale,
   webapps,
   clouds,
+  harbor,
   databases,
   type Course,
 } from './courses'
@@ -48,8 +49,10 @@ import { HciIcon } from './hci/Art'
 import { scaleLinks } from './scale/course'
 import { webLinks } from './webapp/course'
 import { cloudLinks } from './cloud/course'
+import { harborLinks } from './docker/course'
 import { WebIcon } from './webapp/Art'
 import { CloudIcon } from './cloud/Art'
+import { HarborIcon } from './docker/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -68,6 +71,7 @@ const UxStudio = lazy(() => import('./ux/Studio'))
 const HciStudio = lazy(() => import('./hci/Studio'))
 const WebStudio = lazy(() => import('./webapp/Studio'))
 const CloudStudio = lazy(() => import('./cloud/Studio'))
+const HarborStudio = lazy(() => import('./docker/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
 const NetStudio = lazy(() => import('./net/Studio'))
@@ -125,7 +129,7 @@ const labs = [
   [
     'Code playground',
     'code',
-    'Run Python, JavaScript, SQL, HTML, C or shell commands, change anything you like and see what happens.',
+    'Run Python, JavaScript, SQL, HTML, C, shell commands, a Dockerfile or a Kubernetes manifest, change anything you like and see what happens.',
     8,
   ],
 ] as const
@@ -145,6 +149,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^docker-[0-5]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <HarborStudio key={slug} unit={Number(slug.slice(7))} />
       </Suspense>
     )
   if (slug && /^cloud-[0-9]$/.test(slug))
@@ -321,6 +331,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{harbor.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/docker-0')}>
+        <HarborIcon unit={0} job /> Docker and Kubernetes interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + harbor.path)}>
+        <Network /> Docker and Kubernetes concept map <ArrowRight />
       </button>
       <h2>{clouds.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/cloud-0')}>
@@ -546,41 +563,43 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
-      : course === clouds
-        ? cloudLinks
-        : course === webapps
-          ? webLinks
-          : course === scale
-            ? scaleLinks
-            : course === networks
-              ? networkLinks
-              : course === internet
-                ? netLinks
-                : course === people
-                  ? hciLinks
-                  : course === commands
-                    ? terminalLinks
-                    : course === interfaces
-                      ? uxLinks
-                      : course === intelligence
-                        ? aiLinks
-                        : course === agents
-                          ? agentLinks
-                          : course === design
-                            ? designLinks
-                            : course === concepts
-                              ? conceptLinks
-                              : course === architecture
-                                ? archLinks
-                                : course === operating
-                                  ? osLinks
-                                  : course === language
-                                    ? languageLinks
-                                    : course === dsa
-                                      ? interviewLinks
-                                      : course === systems
-                                        ? systemsLinks
-                                        : machineLinks
+      : course === harbor
+        ? harborLinks
+        : course === clouds
+          ? cloudLinks
+          : course === webapps
+            ? webLinks
+            : course === scale
+              ? scaleLinks
+              : course === networks
+                ? networkLinks
+                : course === internet
+                  ? netLinks
+                  : course === people
+                    ? hciLinks
+                    : course === commands
+                      ? terminalLinks
+                      : course === interfaces
+                        ? uxLinks
+                        : course === intelligence
+                          ? aiLinks
+                          : course === agents
+                            ? agentLinks
+                            : course === design
+                              ? designLinks
+                              : course === concepts
+                                ? conceptLinks
+                                : course === architecture
+                                  ? archLinks
+                                  : course === operating
+                                    ? osLinks
+                                    : course === language
+                                      ? languageLinks
+                                      : course === dsa
+                                        ? interviewLinks
+                                        : course === systems
+                                          ? systemsLinks
+                                          : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

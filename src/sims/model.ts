@@ -689,6 +689,12 @@ export type Sims = {
   edgeof: {}
   sunny: {}
   december: {}
+  dockdesk: {}
+  bench: {}
+  xray: {}
+  glass: {}
+  switchboard: {}
+  composer: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4155,6 +4161,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Turn off a whole city in the best week of the year',
     course: 'Cloud Computing',
     numbers: 'out ms turned back cost',
+  },
+  dockdesk: {
+    name: 'A laptop with Docker',
+    about: 'Type real commands and watch images and containers come and go',
+    course: 'Docker and Kubernetes',
+    numbers: 'most left images',
+  },
+  bench: {
+    name: 'The price of a line',
+    about: 'Change a Dockerfile and see what each line costs in the next build',
+    course: 'Docker and Kubernetes',
+    numbers: 'quick',
+  },
+  xray: {
+    name: 'An X-ray of an image',
+    about: 'See what takes up the space, and leave it out',
+    course: 'Docker and Kubernetes',
+    numbers: 'mb secret',
+  },
+  glass: {
+    name: 'Sheets of glass',
+    about: 'Look through the layers of an image, and write only on the top one',
+    course: 'Docker and Kubernetes',
+    numbers: 'old lost',
+  },
+  switchboard: {
+    name: 'The switchboard',
+    about: 'Plug three containers into networks and follow a request',
+    course: 'Docker and Kubernetes',
+    numbers: 'page open',
+  },
+  composer: {
+    name: 'Who’s ready first?',
+    about: 'Start three containers from one file and watch the first seconds',
+    course: 'Docker and Kubernetes',
+    numbers: 'crashes ready',
   },
 }
 export type Sim<K extends SimName = SimName> = {

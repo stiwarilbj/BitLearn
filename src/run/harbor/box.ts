@@ -253,7 +253,7 @@ const dialect = (s: string, i: Image, sh = 'sh') =>
     : s
         .replace(/^(?:bash: )?(\S+): command not found$/gm, `${sh}: line 0: $1: not found`)
         .replace(
-          /^(\/\S+): (Permission denied|Is a directory|No such file or directory)$/gm,
+          /^(\S+): (Permission denied|Is a directory|No such file or directory)$/gm,
           `${sh}: line 0: can't create $1: $2`,
         )
         .replace(
@@ -463,12 +463,10 @@ export function open(w: Wish, now: number): Box {
       () =>
         Array.isArray(script)
           ? sh.call(script)
-          : sh
-              .run(script, false)
-              .map((e) => ({
-                text: e.out ?? e.error?.text.replace('Shell: ', '') ?? '',
-                bad: !!e.error || e.tone === 'bad',
-              })),
+          : sh.run(script, false).map((e) => ({
+              text: e.out ?? e.error?.text.replace('Shell: ', '') ?? '',
+              bad: !!e.error || e.tone === 'bad',
+            })),
       [],
     )
     const after = new Map(sh.dump())

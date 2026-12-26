@@ -133,9 +133,12 @@ export const took = (ms: number) => {
 }
 export class Refused extends Error {
   code: number
-  constructor(text: string, code = 1) {
+  // What was printed before it failed
+  out: string
+  constructor(text: string, code = 1, out = '') {
     super(text)
     this.code = code
+    this.out = out
   }
 }
 // Splits words into options and the rest. Options in `value` take the next word.
@@ -227,7 +230,8 @@ export function dock(remote: Map<string, Image> = new Map()) {
     now = 0,
     ports = 32768,
     turn = 0,
-    last = 0
+    last = 0,
+    near = false
   // The last build, for pictures
   const seen: { built?: ReturnType<typeof build>; asked: { to: string; ok: boolean; at: number }[] } = {
     asked: [],
@@ -778,8 +782,9 @@ export function dock(remote: Map<string, Image> = new Map()) {
       const id = c && o.on('d') ? c.id + '\n' : ''
       if (c?.gone) remove(c)
       throw new Refused(
-        `${said}${id}docker: ${e.message}\n\nRun 'docker run --help' for more information`,
+        `${said}docker: ${e.message}\n\nRun 'docker run --help' for more information`,
         e.code,
+        id,
       )
     }
     if (o.on('d')) return { ...ok(c.id), err: said }
@@ -1446,16 +1451,22 @@ export function dock(remote: Map<string, Image> = new Map()) {
         return r
       } catch (e) {
         if (!(e instanceof Refused)) throw e
-        return no(e.message, e.code)
+        return no(e.message, e.code, e.out)
       }
     },
     setup(what, rest, s) {
-      if (what === 'docker') return true
+      // @docker local: whatever @image lists is on this computer already, so nothing has to be fetched
+      if (what === 'docker') {
+        near = rest[0] === 'local'
+        return true
+      }
       // @image bees/web:1 server.js puts a small program into an image that can be pulled
       if (what === 'image') {
         const code = s.text(rest[1])
         if (code === undefined) throw Error(`@image ${rest[0]}: put ${rest[1]} above this line`)
-        remote.set(full(rest[0]), box(rest[0], code, rest[2]))
+        const made = box(rest[0], code, rest[2])
+        remote.set(full(rest[0]), made)
+        if (near) images.set(full(rest[0]), made)
         return true
       }
       return false

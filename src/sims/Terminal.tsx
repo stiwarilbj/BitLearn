@@ -9,7 +9,7 @@ import type { Sims } from './model'
 import './terminal.css'
 
 export const tilde = (p: string) => p.replace(/^\/home\/ann(?=\/|$)/, '~')
-type Said = { kind: 'ask' | 'out' | 'bad'; text: string; at?: string }
+export type Said = { kind: 'ask' | 'out' | 'bad'; text: string; at?: string }
 
 // Tables with up to 60 letters in a line get smaller on narrow screens, so their columns stay whole.
 const fit = (r: Said) => {

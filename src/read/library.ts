@@ -5,6 +5,7 @@ export type Shelf = { taught: Record<number, Taught>; terms: Record<string, stri
 // Courses by path. Each one downloads when its first lesson opens.
 const shelves: Record<string, () => Promise<Shelf>> = {
   'cloud-computing': () => import('../cloud/pages/index.ts'),
+  'docker-and-kubernetes': () => import('../docker/pages/index.ts'),
   'web-applications': () => import('../webapp/pages/index.ts'),
   'scalability-security-and-reliability': () => import('../scale/pages/index.ts'),
   networking: () => import('../networking/pages/index.ts'),

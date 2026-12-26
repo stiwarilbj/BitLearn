@@ -234,6 +234,7 @@ export function isWebApp(l: Lesson): l is WebLesson {
   return 'webapp' in l
 }
 import { cloudLessons, cloudUnits, type CloudLesson } from './cloud/course.ts'
+import { harborLessons, harborUnits, type HarborLesson } from './docker/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -243,6 +244,19 @@ export const clouds = {
   alt: 'A friendly cloud with three small houses full of servers, a price tag and a key',
   intro:
     'Rent a computer by the second, keep files where nothing gets lost, and read the bill. Learn what the cloud does for you, and what it leaves to you.',
+}
+export const harbor = {
+  path: 'docker-and-kubernetes',
+  title: 'Docker and Kubernetes',
+  lessons: harborLessons,
+  units: harborUnits,
+  art: './docker.webp',
+  alt: 'A small harbor with colorful shipping containers, a friendly crane and a beehive on the dock',
+  intro:
+    'Pack a program into a box that runs anywhere, then let a crew of machines keep it alive. You’ll type the real commands and read the real errors.',
+}
+export function isHarbor(l: Lesson): l is HarborLesson {
+  return 'harbor' in l
 }
 export function isCloud(l: Lesson): l is CloudLesson {
   return 'cloud' in l
@@ -267,6 +281,7 @@ export const courses = [
   scale,
   webapps,
   clouds,
+  harbor,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -289,6 +304,7 @@ export const allLessons = [
   ...scaleLessons,
   ...webLessons,
   ...cloudLessons,
+  ...harborLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -313,6 +329,7 @@ export function courseOf(id?: number) {
   const lesson = id ? allLessons[id - 1] : undefined
   if (!lesson) return machine
   if (isCloud(lesson)) return clouds
+  if (isHarbor(lesson)) return harbor
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks
