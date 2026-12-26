@@ -68,7 +68,7 @@ async function reading() {
   await page.waitForURL(url + '#lesson/1589')
 }
 // A sketch is a terminal, a note, a chart, a few lines of a recipe or a drawn screen.
-const sketches = '.iv-board :is(.sc, .rd-code, .rd-shell, .rd-note, .rd-draw:has(.rd-column))'
+const sketches = '.iv-board :is(.sc, .rd-code, .rd-shell, .rd-note, svg:has(.rd-column))'
 // Every interview from the first question to the simulator at the end
 async function interviews(part) {
   const small = part % 2 === 1
@@ -179,11 +179,11 @@ async function keyboard() {
   // Repairing five boxes by typing
   await open(1588)
   const cures = [
-    ['image', 'owlbook/shop:41'],
-    ['setting DATABASE', 'orders-db', /^Open mail/],
-    ['memory limit in MB', '800', /^Open prints/],
-    ['reserved cores', '2', /^Open report/],
-    ['port to ask', '8080', /^Open cart/],
+    [/^image$/, 'owlbook/shop:41'],
+    [/^setting DATABASE$/, 'orders-db', /^Open mail/],
+    [/^memory limit in MB$/, '800', /^Open prints/],
+    [/^reserved cores$/, '2', /^Open report/],
+    [/^port to ask$/, '8080', /^Open cart/],
   ]
   for (const [name, text, box] of cures) {
     if (box) {

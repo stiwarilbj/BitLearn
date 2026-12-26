@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-26 | [Cloud Computing, a new course](2026-12-26-cloud-computing-course.md) | Part 19 with 76 lessons on 532 pages, 76 new simulators, 76 programs, and ten interview cases |
 | 2026-12-26 | [Web Applications, a new course](2026-12-26-web-applications-course.md) | Part 18 with 47 lessons on 329 pages, 47 new simulators with small web pages inside, 47 programs, and six interview cases |
 | 2026-12-25 | [Scalability, Security and Reliability, a new course](2026-12-25-scalability-security-reliability-course.md) | Part 17 with 117 lessons on 819 pages in three sections, 117 new simulators, 117 programs, and 15 interview cases |
 | 2026-12-25 | [Networking, a new course](2026-12-25-networking-course.md) | Part 16 with 72 lessons on 504 pages, 72 new simulators, 72 programs, and nine interview cases |

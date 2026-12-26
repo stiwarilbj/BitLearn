@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Cloud Computing review](#cloud-computing-review)
 - [Web Applications review](#web-applications-review)
 - [Scalability, Security and Reliability review](#scalability-security-and-reliability-review)
 - [Networking review](#networking-review)
@@ -44,6 +45,61 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Cloud Computing review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-course.png) shows a cloud that rests on three small houses. The houses come back in many lessons, because most of what the cloud promises depends on having more than one of them.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A city for your machines](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-map.png) | The map with eight places, and below it the way, the price and the exhaust of the chosen one. |
+| [A photo in nine pieces](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-spares.png) | One house is dark and one more disk is broken. Five pieces are left, and five are enough. |
+| [Somebody keeps comparing](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-watcher.png) | A machine without power. Its boxes have moved to the others. |
+| [Three thousand orders](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-flood.png) | The connections of the database, and the line of orders getting shorter. |
+| [Three rules, six requests](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-policy.png) | Each request shows its answer and the rule that decided it. |
+| [A promise for a year](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-promise.png) | The hours of a week, with a line for the machines that are paid for in any case. |
+| [The plan before the change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-plan.png) | The recipe as text, and what would be created, changed or thrown away. |
+| [December](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-december.png) | Frankfurt is off, and everybody is served from Virginia. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-interview.png) | The plan with its numbered ways, and a sketch of what the bakery sees. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Cloud-dark.png) | The next 36 hours of electricity. The chosen hours stand out by their brightness, not only by their color. |
+
+### What the simulators can and can’t say
+
+All simulators calculate in the browser. Nothing is rented, no provider is contacted, and no account is needed. `tests/cloud-models.test.mjs` checks the calculations by hand, or by trying every possible setting and comparing which ones reach the goal.
+
+Prices are round numbers for this course: ten cents for an hour of a machine, 23 dollars for a terabyte. They’re close to common list prices, but every provider and region differs, and they change. The proportions matter more than the amounts. The same goes for times, such as how long a container takes to start, and for grams of CO₂ in each city.
+
+### Names
+
+Providers call the same thing by different names. The lessons use everyday words first, such as “house” for a zone and “badge” for temporary credentials, and explain the technical term next to them. Terms that all providers share, such as bucket, role, image and queue, are used as they are.
+
+### Security stays on paper
+
+The unit about access shows how a stolen key or an open bucket does harm so that you can prevent it. All keys, accounts and addresses are made up, and there’s nothing that would work against a real account.
+
+### Sources for rules and numbers
+
+- **What counts as a cloud:** [NIST SP 800-145](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf)
+- **Saving up for later:** [AWS on CPU credits](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html). One credit is a full core for a minute.
+- **Three houses, one city:** [AWS on zones](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html), with their own power and up to about 100 kilometers apart
+- **A second kitchen, and an afternoon without a control room:** [AWS on planning for recovery](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html), with four ways from a backup to two active cities
+- **A movie in a hundred pieces:** [limits for uploads in parts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html), at most 10,000 parts
+- **The cold cellar, and eleven nines:** [storage classes and how long it takes to get something back](https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html)
+- **One in, one out:** [Kubernetes on rolling updates](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), and [on checks and waiting times after a crash](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+- **Paid by the blink:** [limits of functions](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). With about 1,769 MB comes a whole core.
+- **Out of sight for a moment:** [AWS on queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SetQueueAttributes.html). A letter is hidden for 30 seconds unless you set something else.
+- **How to read a policy:** [AWS on allow and deny](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html). Without a rule, the answer is no, and a no beats every yes.
+- **The box on the sidewalk:** [Article 33 of the GDPR](https://www.legislation.gov.uk/eur/2016/679/article/33), with 72 hours to report a leak, counted from the moment somebody notices it
+- **The cheap seats:** [AWS on notices before an interruption](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html), two minutes ahead, and [Google on spot machines](https://docs.cloud.google.com/compute/docs/instances/spot)
+- **Look before you leap:** [Terraform on plans](https://developer.hashicorp.com/terraform/cli/commands/plan) and [on differences that somebody clicked](https://developer.hashicorp.com/terraform/tutorials/state/resource-drift)
+- **The stove and the pantry:** [AWS on storage apart from the machines](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html), with six copies in three zones
+- **A drawer with a good name:** [AWS on choosing keys](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html), and on a suffix for a key that’s too popular
+- **Seven ways to move:** [AWS on migration strategies](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
+- **A truck full of disks:** [AWS on the end of its disk boxes for new customers](https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html). The idea stays the same, but not every provider still offers it.
+- **How hard is it to leave?** [DatacenterDynamics on switching fees in the EU](https://www.datacenterdynamics.com/en/news/cloud-switching-fees-to-be-prohibited-in-the-eu-from-january-2027/), which end on January 12, 2027
+- **When the wind blows:** [a study on moving work to clean hours](https://arxiv.org/abs/2106.11750) and [one on its limits](https://arxiv.org/abs/2306.06502)
+
+Most of these sites can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. The interview cases are made up. Their math comes from the functions in `src/cloud/cases.ts`.
 
 ## Web Applications review
 
