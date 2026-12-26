@@ -1274,4 +1274,21 @@ export const interviews = {
   'Three dollars and a kind word': 'only from its own pages',
   'What’s for lunch?':
     'Pumpkin soup, the recipe=static > Who’s bringing what on Saturday=mixed > My dinners=mixed',
+  // Cloud Computing
+  'The line on opening night':
+    'Updates of the system > Language and libraries > Your program > Fill the cache > Build a new image every=3',
+  'An X-ray, no matter what': 'A second shop, just as big > The move has been practiced',
+  'Two hundred years of newspapers':
+    'Cut the photo into=4 > Computed spare pieces=2 > Three houses with disks. Press a disk to break it, or turn off a house./Light off',
+  'Sixty bakeries, four in the morning':
+    'I want this many=8 > Three machines with boxes. Press a box to stop it./Pull the plug > Somebody keeps comparing > wait 6000',
+  'The dawn chorus':
+    'Orders at 8 pm=5000 > Helpers at most=400 > Let the orders wait > Ten helpers share one connection',
+  'The key on the whiteboard': 'Diaries > Backups*2 > the shop is broken into',
+  'The bill after the launch': 'Promise this many machines=6',
+  'One vote, once a year':
+    'Network and firewall > Shop machines > Passwords and keys > Roles and rights > in another one > Rehearsals=1',
+  'Where’s the nearest bike?': 'the order number',
+  'The program from 1994':
+    'Photos to move=400 > by truck, and the rest by line > Boxes with 80 TB each=6',
 }
