@@ -1242,6 +1242,17 @@ export const moves = {
   '1679 Eleven places, one address':
     'Florists > Courier > Points > Search > Mail service > One key per customer > Search all shared drives > after 14 days > Days since=14',
   '1680 Forty roses, three hundred clicks': 'it’s held for a while > Keep a waiting list > Held for=6',
+  '1681 Turn out the pockets':
+    'Ana’s basket > Who’s logged in > A photo for the card > Remind Ben > Send copy A home > Send copy B home',
+  '1682 The relaxed helper': 'when the line gets long > One helper for every=20 > Before sending=3',
+  '1683 Ten guests at once': 'Chairs kept warm=6 > whoever only keeps a chair warm',
+  '1684 Bouquets on the floor':
+    'Box full? The shop waits > Box full? Binding waits > Box full? Wrapping waits > A second person > Step*20',
+  '1685 Feel your way': 'the program feels its way > Try this many more=3',
+  '1686 Clear the jam': 'From minute 12, let in=60 > For how long?=2',
+  '1687 Deal the copies': 'a hand of cards > If one copy doesn’t answer > Customer 10',
+  '1688 Ten minutes to midnight':
+    'Room in the line=600 > Orders first > Be gentle with the fourth copy > Call more copies',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':

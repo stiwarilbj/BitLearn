@@ -73,4 +73,19 @@ export const terms: Record<string, string> = {
     'Deleting data by deleting the key it was encrypted with. What’s left can’t be read by anybody.',
   reservation:
     'Holding something for one person for a limited time. If they don’t pay in time, it’s free again.',
+  stateless:
+    'Without anything of its own that would be missed. A stateless copy can be stopped and replaced at any time.',
+  keda: 'A tool that starts and stops copies in Kubernetes depending on events, such as the length of a queue. It can also go down to zero.',
+  priority:
+    'The rank of a pod. If there’s no room for one with a higher priority, pods with a lower one have to leave.',
+  backpressure:
+    'A signal that travels backward: if the next station is full, the one before it slows down, all the way to the start.',
+  'adaptive concurrency':
+    'Letting a program find out by itself how many requests may run at the same time, by watching how long answers take.',
+  'metastable failure':
+    'An outage that stays after its cause is gone, because something, often repeated tries, keeps the system overloaded.',
+  'shuffle sharding':
+    'Giving each customer their own small selection of copies. Hardly anybody has exactly the same one, so a problem spreads to very few.',
+  'slow start':
+    'Giving a copy that has just started only a few requests at first, and then more and more, until it’s warmed up.',
 }

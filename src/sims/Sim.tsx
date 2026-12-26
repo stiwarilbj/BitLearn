@@ -628,6 +628,14 @@ const views: { [K in SimName]: View<K> } = {
   shoulder: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.ShoulderSim }))),
   forgetme: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.ForgetmeSim }))),
   lastforty: lazy(() => import('./Whose.tsx').then((m) => ({ default: m.LastfortySim }))),
+  pockets: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.PocketsSim }))),
+  countline: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.CountlineSim }))),
+  warmchair: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.WarmchairSim }))),
+  slowerplease: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.SlowerpleaseSim }))),
+  howmany: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.HowmanySim }))),
+  staysjam: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.StaysjamSim }))),
+  dealtcards: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.DealtcardsSim }))),
+  nightbefore: lazy(() => import('./Breath.tsx').then((m) => ({ default: m.NightbeforeSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

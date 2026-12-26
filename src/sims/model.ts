@@ -737,6 +737,14 @@ export type Sims = {
   shoulder: {}
   forgetme: {}
   lastforty: {}
+  pockets: {}
+  countline: {}
+  warmchair: {}
+  slowerplease: {}
+  howmany: {}
+  staysjam: {}
+  dealtcards: {}
+  nightbefore: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4491,6 +4499,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Sell forty roses to three hundred people, each of them once',
     course: 'Cloud-Native Architecture',
     numbers: 'sold double angry',
+  },
+  pockets: {
+    name: 'Nothing in the pockets',
+    about: 'Send copies of the shop home, and see what was only in their pockets',
+    course: 'Cloud-Native Architecture',
+    numbers: 'closed lost ms',
+  },
+  countline: {
+    name: 'Count the line, not the sweat',
+    about: 'Decide when more helpers are called while photos pile up',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wait turns paid',
+  },
+  warmchair: {
+    name: 'Keep a chair warm',
+    about: 'Fill a few seats with placeholders that get up when a rush comes',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wait rush machines',
+  },
+  slowerplease: {
+    name: 'Slower, please',
+    about: 'Pull a brake at the right station, so that no bouquet ends up on the floor',
+    course: 'Cloud-Native Architecture',
+    numbers: 'at lost out',
+  },
+  howmany: {
+    name: 'How many at once?',
+    about: 'Let a program feel how many calls a bank has room for',
+    course: 'Cloud-Native Architecture',
+    numbers: 'ms idle',
+  },
+  staysjam: {
+    name: 'The jam that stays',
+    about: 'Clear a jam whose cause has been gone for half an hour',
+    course: 'Cloud-Native Architecture',
+    numbers: 'load tries well turned',
+  },
+  dealtcards: {
+    name: 'Dealt like cards',
+    about: 'Deal eight copies to 56 customers, so that a broken app hurts almost nobody',
+    course: 'Cloud-Native Architecture',
+    numbers: 'bad dead half load',
+  },
+  nightbefore: {
+    name: 'The night before Valentine’s Day',
+    about: 'Keep the line short during a burst while one of four copies recovers',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wait lost falls away',
   },
 }
 export type Sim<K extends SimName = SimName> = {
