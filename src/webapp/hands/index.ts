@@ -4,6 +4,7 @@ import events from './events.ts'
 import state from './state.ts'
 import talk from './talk.ts'
 import strangers from './strangers.ts'
+import swift from './swift.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...render,
@@ -11,4 +12,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...state,
   ...talk,
   ...strangers,
+  ...swift,
 }

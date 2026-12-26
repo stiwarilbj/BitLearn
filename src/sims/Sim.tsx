@@ -496,6 +496,14 @@ const views: { [K in SimName]: View<K> } = {
   devtools: lazy(() => import('./Strangers.tsx').then((m) => ({ default: m.DevtoolsSim }))),
   paid: lazy(() => import('./Strangers.tsx').then((m) => ({ default: m.PaidSim }))),
   walkthrough: lazy(() => import('./Strangers.tsx').then((m) => ({ default: m.WalkthroughSim }))),
+  cooked: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.CookedSim }))),
+  feeling: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.FeelingSim }))),
+  suitcase: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.SuitcaseSim }))),
+  holdstill: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.HoldstillSim }))),
+  longlist: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.LonglistSim }))),
+  mondaytab: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.MondaytabSim }))),
+  whereto: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.WheretoSim }))),
+  dinner: lazy(() => import('./Swift.tsx').then((m) => ({ default: m.DinnerSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

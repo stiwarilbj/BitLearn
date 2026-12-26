@@ -605,6 +605,14 @@ export type Sims = {
   devtools: {}
   paid: {}
   walkthrough: {}
+  cooked: {}
+  feeling: {}
+  suitcase: {}
+  holdstill: {}
+  longlist: {}
+  mondaytab: {}
+  whereto: {}
+  dinner: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3566,6 +3574,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Knock on five places of an app, and spend your time where it helps the most',
     course: 'Web Applications',
     numbers: 'risk minutes',
+  },
+  cooked: {
+    name: 'Four pages, four kitchens',
+    about:
+      'Decide for each page where it’s cooked, and see how long people wait and how much the server has to do',
+    course: 'Web Applications',
+    numbers: 'wrong late work',
+  },
+  feeling: {
+    name: 'A page you can feel',
+    about: 'Load a page in real time, press a heart, and bring three numbers into the green',
+    course: 'Web Applications',
+    numbers: 'lcp inp cls',
+  },
+  suitcase: {
+    name: 'What’s in the suitcase?',
+    about: 'Unpack a program that’s too big, tile by tile',
+    course: 'Web Applications',
+    numbers: 'start broken',
+  },
+  holdstill: {
+    name: 'Hit the right button',
+    about: 'Press Cancel while things are still pushing into the page',
+    course: 'Web Applications',
+    numbers: 'cls wrong holes',
+  },
+  longlist: {
+    name: 'Ten thousand real rows',
+    about: 'Scroll through 10,000 rows, built all at once or only where you look',
+    course: 'Web Applications',
+    numbers: 'rows nodes gap seen',
+  },
+  mondaytab: {
+    name: 'Kim’s tab, Monday to Friday',
+    about: 'Release a new version every evening without breaking an old tab',
+    course: 'Web Applications',
+    numbers: 'errors lost keep',
+  },
+  whereto: {
+    name: 'Three keys, no mouse',
+    about: 'Delete two dishes with the keyboard, and hear what a screen reader says',
+    course: 'Web Applications',
+    numbers: 'gone escaped lost keys',
+  },
+  dinner: {
+    name: 'An hour before dinner',
+    about: 'Spend 60 minutes on repairs, and watch three phones at eight o’clock',
+    course: 'Web Applications',
+    numbers: 'first photo ready twice stale minutes',
   },
 }
 export type Sim<K extends SimName = SimName> = {

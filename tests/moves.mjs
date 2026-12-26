@@ -1035,6 +1035,22 @@ export const moves = {
     'the bank sends a message > Check the seal > One ticket per payment > Next customer*5',
   '1548 Knock, before somebody else does':
     'Address > Comments > Order > Map > Menu > The server believes > Comments are put > /dinners/8 shows > The map runs',
+  '1549 Four pages, four kitchens':
+    'Pumpkin soup, the recipe=static > Who’s bringing what on Saturday=server > My dinners=mixed',
+  '1550 Feel the three numbers':
+    'Size of the photo=350 > Fetch the photo > Keep the space > Show the heart first > ♥ > wait 700',
+  '1551 Unpack the suitcase':
+    'Map > load it when > Photo editor > load it when > Emoji picker > use what > Calendar dates > use what > Snow for > leave it out',
+  '1552 Cancel, not forty pies':
+    'Photo of the soup, after 0.9 s/has space > A notice: “Two seats left”, after 2.0 s/lies at the bottom',
+  '1553 Ten thousand real rows':
+    '10,000 > only what can be seen > Rows in reserve, above and below=12 > Jump to the end > wait 300',
+  '1554 Kim’s tab, Monday to Friday':
+    'Old files stay on the server for=1 > The server understands older forms=3 > with the next change',
+  '1555 Three keys, no mouse':
+    'When the window opens > Esc closes > Afterward, the focus > Tab*2 > Enter > Esc > Tab > Enter > Tab > Enter*2 > Tab > Enter',
+  '1556 Seven o’clock, sixty minutes':
+    'The first screen comes > Load the map only > Small photos > Give each entry > Count the dishes > Ask again when',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

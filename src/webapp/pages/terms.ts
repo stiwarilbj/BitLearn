@@ -91,4 +91,22 @@ export const terms: Record<string, string> = {
     'A message that one server sends to another by itself when something has happened, such as a payment.',
   signature:
     'A number worked out from a text and a secret. It shows that the text is from somebody who knows the secret, and that nobody changed it.',
+  hydration:
+    'The moment when a program connects itself to a page that came ready-made from the server. Only then do the buttons react.',
+  'core web vitals':
+    'Three numbers for how a page feels: when you can see the most important thing, how quickly it reacts, and whether it holds still.',
+  lcp: 'Largest Contentful Paint: the time until the biggest thing on the first screen has appeared. Good up to 2.5 seconds.',
+  inp: 'Interaction to Next Paint: the time from a tap until the screen changes, for nearly the slowest tap of a visit. Good up to 200 milliseconds.',
+  cls: 'Cumulative Layout Shift: how much of the page jumps without anybody having asked for it. Good up to 0.1.',
+  '75th percentile':
+    'The value that three out of four visits reach or beat. It shows the slow ones that an average hides.',
+  bundler:
+    'A tool that packs your files and all the packages they use into a few files for the browser.',
+  'code splitting':
+    'Packing a program into several files, so that the browser loads some of them only when they’re needed.',
+  virtualization:
+    'Building only the rows of a long list that can be seen right now, and exchanging them while somebody scrolls.',
+  focus: 'The place on a page that hears the keyboard. The Tab key moves it on, and Enter presses it.',
+  'live region':
+    'A place on the page whose changes a screen reader speaks by itself, without anybody going there.',
 }
