@@ -653,6 +653,14 @@ export type Sims = {
   eventbus: {}
   stepflow: {}
   bookline: {}
+  badge: {}
+  verdict: {}
+  trimstar: {}
+  visitor: {}
+  openbucket: {}
+  accounts: {}
+  rotate: {}
+  lastday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3903,6 +3911,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Build the way of an order and send 400 of them at once',
     course: 'Cloud Computing',
     numbers: 'lost twice stuck minutes links',
+  },
+  badge: {
+    name: 'A key or a badge?',
+    about: 'Let somebody copy a key, and see how long it’s worth something',
+    course: 'Cloud Computing',
+    numbers: 'badge thief broken doors',
+  },
+  verdict: {
+    name: 'Allow, deny, or nothing',
+    about: 'Write three rules and watch how six requests are decided',
+    course: 'Cloud Computing',
+    numbers: 'right',
+  },
+  trimstar: {
+    name: 'Take the star apart',
+    about: 'Remove rights that nobody uses, then let a year go by',
+    course: 'Cloud Computing',
+    numbers: 'left broken ran',
+  },
+  visitor: {
+    name: 'A visitor from another account',
+    about: 'Let the right guest in, for the right customer',
+    course: 'Cloud Computing',
+    numbers: 'right',
+  },
+  openbucket: {
+    name: 'The box on the sidewalk',
+    about: 'Show one picture to everybody without opening the whole bucket',
+    course: 'Cloud Computing',
+    numbers: 'shown leaked all',
+  },
+  accounts: {
+    name: 'Walls between accounts',
+    about: 'Spread six things over accounts, then let somebody break in',
+    course: 'Cloud Computing',
+    numbers: 'accounts play shop calm hit',
+  },
+  rotate: {
+    name: 'Change the lock at noon',
+    about: 'Swap a password while four programs keep using it',
+    course: 'Cloud Computing',
+    numbers: 'errors done',
+  },
+  lastday: {
+    name: 'The last day at work',
+    about: 'Close seven ways in without stopping the backup',
+    course: 'Cloud Computing',
+    numbers: 'left broken',
   },
 }
 export type Sim<K extends SimName = SimName> = {

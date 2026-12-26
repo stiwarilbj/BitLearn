@@ -544,6 +544,14 @@ const views: { [K in SimName]: View<K> } = {
   eventbus: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.EventbusSim }))),
   stepflow: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.StepflowSim }))),
   bookline: lazy(() => import('./Helpers.tsx').then((m) => ({ default: m.BooklineSim }))),
+  badge: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.BadgeSim }))),
+  verdict: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.VerdictSim }))),
+  trimstar: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.TrimstarSim }))),
+  visitor: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.VisitorSim }))),
+  openbucket: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.OpenbucketSim }))),
+  accounts: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.AccountsSim }))),
+  rotate: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.RotateSim }))),
+  lastday: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.LastdaySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

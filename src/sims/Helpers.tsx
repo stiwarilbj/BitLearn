@@ -446,7 +446,7 @@ export function BadlettersSim({ set: _ }: { set: Sims['badletters'] }) {
         {now.stuck ? (
           <b>
             Letter 7 can’t be read. The bundle goes back and comes again, and {now.stuck - 2} healthy
-            letters behind it don’t get their turn.
+            letters don’t get their turn.
           </b>
         ) : now.innocent ? (
           <b>
