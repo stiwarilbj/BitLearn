@@ -90,7 +90,7 @@ If somebody still gets hold of a badge, it’s soon worthless. Even the length i
         'The bouncer with the list',
         `A bouncer stands at every door in the cloud. Whoever wants something gets checked: who are you, what do you want to do, and with what? The bouncer has a list, and it’s called a [[policy]].
 
-Each line says yes or no to something. The bouncer doesn’t think and has no feelings. If it says `photos/*`, that’s every photo, including the embarrassing one. So you have to read a policy exactly the way the bouncer does: word by word.`,
+Each line says yes or no to something. The bouncer doesn’t think and has no feelings. If it says \`photos/*\`, that’s every photo, including the embarrassing one. So you have to read a policy exactly the way the bouncer does: word by word.`,
         labels('row', 'allow=yes or no|read=to do what|photos/*=with which things'),
       ),
       page(
