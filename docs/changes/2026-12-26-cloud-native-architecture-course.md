@@ -50,7 +50,8 @@ The lessons have the numbers 1651–1702. No existing number, answer or storage 
 - `npm run test:native` reads all 52 lessons offline, uses five simulators without a mouse, and plays all seven interviews: every question, slider, step, surprise and simulator.
 - `npm run test:sims` solves the task on all 933 pages with a simulator.
 - All other browser suites: the twenty other courses, the code editor, and sync across three browsers.
-- All pages were looked at in light at phone width, and the interviews also in dark on a phone and in light on a wide screen.
+- All pages were looked at in dark at phone width (390 pixels) and in light at 640 pixels, and the interviews also in light on a wide screen.
+- After publishing, a script opened the live site: the first lesson of each unit and the last one, one program, all seven interviews with their simulators, and the links to all 52 simulators. There were no errors.
 - Rules and numbers were checked against the sources in the [design notes](../../DESIGN-AND-REFERENCES.md#cloud-native-architecture-review), mostly through search results.
 
 ## Limits
