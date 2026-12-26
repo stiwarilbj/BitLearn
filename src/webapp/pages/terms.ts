@@ -77,4 +77,18 @@ export const terms: Record<string, string> = {
   'optimistic locking':
     'Everybody may write. When saving, a version number shows whether somebody was faster.',
   idempotent: 'Doing it twice has the same effect as doing it once.',
+  session: 'The time from signing in to signing out, during which a server knows who you are.',
+  'cross-site request forgery':
+    'Another page makes your browser send a request to a site where you’re signed in. The cookie comes along, and it looks as if it were you.',
+  'cross-site scripting':
+    'Text from somebody else ends up in a page as a piece of the page, and may run as a program for everybody who opens it.',
+  escaping:
+    'Swapping characters that have a special meaning for a description of themselves, such as &lt; for the angle bracket.',
+  iframe: 'A page within a page. It comes from its own address, and the browser keeps the two apart.',
+  'content-security-policy':
+    'A list that the server sends along with a page: which programs may run there, and where it may send something.',
+  webhook:
+    'A message that one server sends to another by itself when something has happened, such as a payment.',
+  signature:
+    'A number worked out from a text and a secret. It shows that the text is from somebody who knows the secret, and that nobody changed it.',
 }

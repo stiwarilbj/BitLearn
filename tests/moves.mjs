@@ -1024,6 +1024,17 @@ export const moves = {
     'put both together > More onions > Add cream > Noor: save > Ben: save',
   '1541 Eight o’clock, five phones':
     'Without a signal, keep > Give each action a number > The server tells all > After a gap > Step*8',
+  '1542 A letter, a phone call and a next guest': 'A sign-in lasts=2 > Every key counts',
+  '1543 Who may order a pie?': 'only when I go there myself > A plain link can place',
+  '1544 Pack it for the right place':
+    'In the text=angle > In a label=quotes > As a link=address > In a program=json',
+  '1545 A map moves in': 'in a locked frame > The locked frame may run programs',
+  '1546 Open the drawers':
+    'Leave it on the server: The button “Delete > Leave it on the server: The price > Network > Leave it on the server: The phone > Leave it on the server: The key > Storage > Leave it on the server: The role',
+  '1547 Five people at the till':
+    'the bank sends a message > Check the seal > One ticket per payment > Next customer*5',
+  '1548 Knock, before somebody else does':
+    'Address > Comments > Order > Map > Menu > The server believes > Comments are put > /dinners/8 shows > The map runs',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

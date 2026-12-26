@@ -598,6 +598,13 @@ export type Sims = {
   yesterday: {}
   twocooks: {}
   golive: {}
+  midletter: {}
+  kitten: {}
+  fourplaces: {}
+  houseguest: {}
+  devtools: {}
+  paid: {}
+  walkthrough: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3517,6 +3524,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Give an app the right tools, then play an evening with bad signal and lost answers',
     course: 'Web Applications',
     numbers: 'agree requests',
+  },
+  midletter: {
+    name: 'A letter of 40 minutes',
+    about: 'Set how long a sign-in lasts, and see what happens to a long letter and to the next guest',
+    course: 'Web Applications',
+    numbers: 'lost prompts stranger',
+  },
+  kitten: {
+    name: 'Orders from the kitten page',
+    about: 'Five ways lead to your server. Decide which of them may place an order',
+    course: 'Web Applications',
+    numbers: 'orders works',
+  },
+  fourplaces: {
+    name: 'One comment, four places',
+    about: 'Type a comment and pack it for a text, a label, a link and a program',
+    course: 'Web Applications',
+    numbers: 'bad odd',
+  },
+  houseguest: {
+    name: 'A map moves in',
+    about: 'Invite a map from another company into a page, and decide what it can reach',
+    course: 'Web Applications',
+    numbers: 'map reach',
+  },
+  devtools: {
+    name: 'Press F12',
+    about: 'Look behind a page with the developer tools, and clear out what doesn’t belong there',
+    course: 'Web Applications',
+    numbers: 'leaks missing',
+  },
+  paid: {
+    name: 'Five customers at the till',
+    about: 'Decide whose word counts as a payment, and serve five customers',
+    course: 'Web Applications',
+    numbers: 'seen wrong',
+  },
+  walkthrough: {
+    name: 'Fifty minutes before dinner',
+    about: 'Knock on five places of an app, and spend your time where it helps the most',
+    course: 'Web Applications',
+    numbers: 'risk minutes',
   },
 }
 export type Sim<K extends SimName = SimName> = {

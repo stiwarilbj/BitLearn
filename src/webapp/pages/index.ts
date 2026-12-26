@@ -4,6 +4,7 @@ import render from './render.ts'
 import events from './events.ts'
 import state from './state.ts'
 import talk from './talk.ts'
+import strangers from './strangers.ts'
 export { terms } from './terms.ts'
 
-export const taught = withHands({ ...render, ...events, ...state, ...talk }, tries)
+export const taught = withHands({ ...render, ...events, ...state, ...talk, ...strangers }, tries)
