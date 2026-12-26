@@ -40,4 +40,22 @@ export const terms: Record<string, string> = {
     'The moment after which nobody needs the answer anymore. It travels along with a request, unlike a timeout, which each program sets for itself.',
   'backend for frontend':
     'A small service that belongs to one screen or one app. It asks all the others and puts together exactly what that screen needs.',
+  event:
+    'A message that says what has happened, such as “bouquet ordered”. Whoever sends it doesn’t say what should be done about it.',
+  cloudevents:
+    'A standard for the outside of an envelope: every event says its type, its source, a number and which version of the rules it follows.',
+  log: 'A list of events that only grows at the end. Readers don’t take anything out. Each one remembers how far it has read.',
+  replay:
+    'Letting a reader go through old events again, usually to correct a mistake or to give a new program its history.',
+  lag: 'How far a reader is behind the newest event. If it keeps growing, the reader is too slow or stuck.',
+  partition:
+    'One lane of a log. Events in the same partition are read in order, and different partitions are read independently.',
+  'partition key': 'The value that decides which lane an event goes to. Same key, same lane.',
+  saga: 'A series of steps in several programs, where each step has an opposite that undoes it if a later one fails.',
+  'durable execution':
+    'Running a program so that every finished step is saved. After a crash, it continues where it stopped, even weeks later.',
+  'dead letter queue':
+    'A separate place for messages that couldn’t be handled after several tries, so that they don’t block the others.',
+  reconciliation:
+    'Comparing two lists that should agree, such as orders and deliveries, to find what’s missing on one side.',
 }

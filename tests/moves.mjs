@@ -1222,6 +1222,16 @@ export const moves = {
     'Stock needs=2180 > Each call says how much time is left > Florists have a plan B',
   '1666 Set the table for 4,000 people':
     'all at once > “Quick” means within=175 > Delivery day/if it’s quick > For you/load it later > Reviews/if it’s quick > Points/if it’s quick',
+  '1667 Ask, or just tell?': 'Mail > Courier > Points > Statistics > Points is down today',
+  '1668 Pack the envelope': 'Flowers > Total > Customer number',
+  '1669 Read the diary again':
+    'Repair the counting > Set the sum to zero > Statistics/Back to page 1 > Statistics/Read to the end',
+  '1670 Sort the mail': 'one per order number',
+  '1671 The fourth step fails': 'a conductor > Step*7',
+  '1672 Pull the plug':
+    'Write down each finished step > Put a number on each request > Go on*3 > Pull the plug > Turn the power back on > Go on*10',
+  '1673 Eighteen of two thousand':
+    'three times > put it into a side box > Ring a bell > Note the news together > Compare the lists each night',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':

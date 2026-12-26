@@ -723,6 +723,13 @@ export type Sims = {
   assistants: {}
   travelclock: {}
   onescreen: {}
+  whohears: {}
+  inenvelope: {}
+  bookmarks: {}
+  keylanes: {}
+  conductor: {}
+  powercut: {}
+  lostletter: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4393,6 +4400,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Decide for six parts of a screen whether they’re worth waiting for',
     course: 'Cloud-Native Architecture',
     numbers: 'slow broken parts jumps empty',
+  },
+  whohears: {
+    name: 'Somebody ordered roses',
+    about: 'Decide who gets asked and who just listens, and let one of them have a bad day',
+    course: 'Cloud-Native Architecture',
+    numbers: 'ms lost wrong down',
+  },
+  inenvelope: {
+    name: 'What’s in the envelope?',
+    about: 'Fill an envelope for four readers, without telling them too much',
+    course: 'Cloud-Native Architecture',
+    numbers: 'asks loose bytes lost',
+  },
+  bookmarks: {
+    name: 'A diary you can read twice',
+    about: 'Repair a counter, move its bookmark back and read all pages again',
+    course: 'Cloud-Native Architecture',
+    numbers: 'right twice stock',
+  },
+  keylanes: {
+    name: 'Lanes for what belongs together',
+    about: 'Sort forty letters into lanes and find the ones that were read too early',
+    course: 'Cloud-Native Architecture',
+    numbers: 'mixed wait lanes',
+  },
+  conductor: {
+    name: 'With or without a conductor',
+    about: 'Let the fourth of five steps fail and see who undoes the first three',
+    course: 'Cloud-Native Architecture',
+    numbers: 'left failed links',
+  },
+  powercut: {
+    name: 'Pull the plug',
+    about: 'Cut the power in the middle of an order and count how often the card is charged',
+    course: 'Cloud-Native Architecture',
+    numbers: 'charges done risky cuts',
+  },
+  lostletter: {
+    name: 'The bouquet that never came',
+    about: 'Catch eighteen orders that got lost without anybody noticing',
+    course: 'Cloud-Native Architecture',
+    numbers: 'silent late behind calls',
   },
 }
 export type Sim<K extends SimName = SimName> = {
