@@ -142,7 +142,7 @@ for (const address of [
         'const allowed = ["*"] ~> const allowed = ["table.example", "maps.example"]',
         'blocked https://free-prizes.example/fun.js',
       ),
-      'In real life, it’s a line that the server sends along: `Content-Security-Policy: script-src table.example maps.example`.',
+      'In real life, this list is a single line that the server sends along: `Content-Security-Policy: script-src table.example maps.example`.',
     ),
   ],
   1546: [

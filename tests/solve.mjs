@@ -7,6 +7,9 @@ import { pagesOf } from '../src/read/screens.ts'
 // Chrome by default. Set BITLEARN_CHROMIUM to the path of another Chromium build to use that.
 const path = process.env.BITLEARN_CHROMIUM
 export const launch = () => chromium.launch(path ? { executablePath: path } : { channel: 'chrome' })
+// A dialog in a page program wants the focus. The browser keeps it where the reader is typing,
+// which is right, and says so in the console.
+export const harmless = (text) => text.includes('focus-without-user-activation')
 // Run a program with the suggested change and wait until it prints what the task asks for.
 export async function reach(root) {
   await root.getByRole('button', { name: 'Change it for me' }).evaluate((e) => e.click())
@@ -88,7 +91,8 @@ export async function cross(page, url, course, extra = async (page, l) => walk(p
         own.setDefaultTimeout(9000)
         own.on('pageerror', (e) => wrong.push(e.message))
         own.on('console', (e) => {
-          if (['warning', 'error'].includes(e.type())) wrong.push(e.text().slice(0, 200))
+          if (['warning', 'error'].includes(e.type()) && !harmless(e.text()))
+            wrong.push(e.text().slice(0, 200))
         })
       }
       await own.goto(url + '#lesson/' + list[0].id)

@@ -127,7 +127,7 @@ A few weeks later, somebody else adds a menu that closes on any click outside. O
         `Clicks are only one kind of event. Keys, forms and pointers travel the same way. A few don’t go up, such as the one for the keyboard focus. It has a twin that does, called \`focusin\`.`,
         cheat(
           'Events on their way',
-          'What was hit: `event.target`|Who’s listening: `event.currentTarget`|Is it inside an entry?: `event.target.closest("li")`|No page change, no form sent: `event.preventDefault()`. The journey goes on|End the journey: `event.stopPropagation()`. Almost never the right repair',
+          'What was hit: `event.target`|Who’s listening: `event.currentTarget`|Is it inside an entry?: `target.closest("li")`|No page change, no form sent: `event.preventDefault()`. The journey goes on|End the journey: `event.stopPropagation()`. Almost never the right repair',
         ),
       ),
     ],

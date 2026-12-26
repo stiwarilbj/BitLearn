@@ -1,4 +1,4 @@
-import { cross, launch, walk } from './solve.mjs'
+import { cross, harmless, launch, walk } from './solve.mjs'
 import { exerciseSim } from './sim-play.mjs'
 import assert from 'node:assert/strict'
 import { webapps as course } from '../src/courses.ts'
@@ -13,7 +13,8 @@ const errors = []
 const watch = (page) => {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (e) => {
-    if (['warning', 'error'].includes(e.type())) errors.push(e.text().slice(0, 150))
+    if (['warning', 'error'].includes(e.type()) && !harmless(e.text()))
+      errors.push(e.text().slice(0, 150))
   })
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(r.status() + ' ' + r.url())

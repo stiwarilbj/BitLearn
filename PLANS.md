@@ -2,6 +2,45 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 18 · Web Applications
+
+[Start the course](README.md#web-applications) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/web-0). A unit takes a little over an hour, and its last lesson puts the others together. It’s good preparation for the interview case with the same number.
+
+### Follow one tap from the thumb to the server and back
+
+Interviews about web apps often start with a small wish: a search field, a form, a list. It helps to follow a single tap through the whole app and to ask one question at each stop.
+
+| Stop | Ask | What often goes wrong there |
+| --- | --- | --- |
+| The page | Can somebody reach it with a thumb, a keyboard and their ears? | A painted box that only works with a mouse |
+| The event | What if it happens twice, or while something else is running? | Two orders, or a page that doesn’t react |
+| The data | Where does each piece live, and who has the only true copy? | Two numbers that disagree |
+| The request | What if the answer comes late, twice or never? | Results for an older question |
+| The server | Who’s asking, and may they? | A check that only happens in the browser |
+| The next picture | What has to change, and what stays where it is? | A button that jumps away from the finger |
+
+You don’t have to go through all six out loud. Pick the two that matter most for the case, and say why.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask who uses the page, on what device, and what annoys them today. | A question whose answer changes the page. |
+| 5–10 | Calculate: pixels for a finger, requests a second, kilobytes on a bus. | A rough number with its unit, said out loud. |
+| 10–25 | Draw the way of one tap, and sketch the page next to it. | Which part knows what, and which one decides. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What the person on the page sees in the meantime. |
+| 35–45 | Last questions. Say what you left out, and why. | A limit you chose on purpose. |
+
+### Page balance and scope
+
+The 47 lessons have **329 pages**: 141 with text and a graphic (42.9%), 94 that mix text with something to try (28.6%) and 94 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal below listed the course as number 20 with 32 lessons and ended with this challenge: repair a stale view, a duplicate submission and a slow first render in one application. The last lesson (1556) is that challenge now. It’s seven o’clock, the guests come at eight, and you have 60 minutes for the right repairs.
+
+How a page looks good is part of [UI/UX Principles](README.md#uiux-principles). What happens between browser and server is explained step by step in [Internet Fundamentals](README.md#internet-fundamentals), and what the server does with a crowd in [Scalability, Security and Reliability](README.md#scalability-security-and-reliability). No lesson asks you to learn a particular framework. The ideas behind them, such as keys in lists and data that’s never changed, are explained with a few lines of plain JavaScript.
+
 ## Part 17 · Scalability, Security and Reliability
 
 [Start the course](README.md#scalability-security-and-reliability) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/scale-0). A unit takes a little over an hour, and its last lesson puts the others together. It’s good preparation for the interview case with the same number.
@@ -370,7 +409,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-117) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-118) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -515,7 +554,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-117) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-118) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -737,7 +776,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-117) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-118) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -915,7 +954,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-117) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-118) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

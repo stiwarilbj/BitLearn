@@ -106,7 +106,7 @@ Or you describe once what the page looks like for any list, whatever’s in it. 
         `Think of the page as a machine. Data goes in at the top, and a picture comes out at the bottom. The same data always gives the same picture, whatever was there before.`,
         walk(
           'Data=Three guests and four seats. That’s all the machine gets to see.|Rules=For each guest a line. If no seat is free, the button turns gray.|Picture=The page as it should be, written as a tree.|Page=The browser is changed until it looks like that.',
-          (i) => wire('Data:0:0|Rules:1:0|Tree:2:0|Page:3:0', '0>1 in|1>2 out|2>3 compare', [i]),
+          (i) => wire('Data:0:0|Rules:1:0|Tree:1:1|Page:0:1', '0>1 in|1>2 out|2>3 compare', [i]),
         ),
       ),
     ],

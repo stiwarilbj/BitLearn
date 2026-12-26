@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-25
+**Last updated:** 2026-12-26
 
 ## Courses
 
@@ -25,8 +25,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Internet Fundamentals                 | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 | Networking                            | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
 | Scalability, Security and Reliability | 117     | 819   | 43%                 | 29%   | 29%      | 117             | 117                    |
+| Web Applications                      | 47      | 329   | 43%                 | 29%   | 29%      | 47              | 47                     |
 
-All seventeen courses are complete: 1,509 lessons, 10,481 pages, 2,817 programs you can change and run, and 451 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All eighteen courses are complete: 1,556 lessons, 10,810 pages, 2,864 programs you can change and run, and 498 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -36,6 +37,10 @@ All seventeen courses are complete: 1,509 lessons, 10,481 pages, 2,817 programs 
 ## Log
 
 Newest first.
+
+### 2026-12-26
+
+- **Web Applications, a new course.** Part 18 has 47 lessons that build a small app for a dinner with friends: from text to picture, clicks and forms, one true list, talking to the server, strangers, and speed on a bus. It comes with 47 new simulators with small web pages inside, 47 programs and six interview cases. Two repairs help all courses: web pages in the code editor always measure themselves correctly, and simulators in the labs are readable in the dark theme. [Details](changes/2026-12-26-web-applications-course.md)
 
 ### 2026-12-25
 

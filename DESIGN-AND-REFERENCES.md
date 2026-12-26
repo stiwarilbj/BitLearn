@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Web Applications review](#web-applications-review)
 - [Scalability, Security and Reliability review](#scalability-security-and-reliability-review)
 - [Networking review](#networking-review)
 - [Internet Fundamentals review](#internet-fundamentals-review)
@@ -43,6 +44,54 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Web Applications review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-course.png) shows a browser window on a dinner table. Small windows run through the whole course, because most simulators contain a page that you can press, type into or break.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A tree from your own text](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-tree.png) | The boxes come from the browser’s own parser. Dashed ones were added by it. |
+| [Three rules, one button](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-argue.png) | Each rule shows its weight in three columns. The winner is at the top. |
+| [One thing at a time](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-nextup.png) | Notes wait at three walls: said, promised and timed. A picture is drawn in between. |
+| [Notes on the wrong guest](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-spot.png) | The list before and after somebody joins at the top. |
+| [The slow answer](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-lastword.png) | Bars show when each answer comes. The last row is what the page shows. |
+| [One comment, four places](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-fourplaces.png) | Five comments in four places, with the text that really ends up in the page. |
+| [Three numbers](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-feeling.png) | A page that loads, jumps and reacts, next to its three measurements. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-interview.png) | The plan with its numbered ways, and a sketch of the page at this step. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Web-dark.png) | The small windows stay light, like a page of its own, with dark text on them. |
+
+### What the simulators can and can’t say
+
+A few of them don’t imitate anything. The tree comes from the browser you’re using, the painted box and the real button react to your own keys, and the list with 10,000 rows is a real list. The others calculate with the rules of the web. `tests/webapp-models.test.mjs` checks them against worked examples of the standards, against calculations by hand, or by trying every possible setting. The order of promises and timers is compared with a real JavaScript engine, for all 256 programs with four lines.
+
+Times are plausible, but made up: how long a layout takes on an old phone, how fast a bus has signal, how long a server needs. They show which way things move. For your own app, measure with the tools of the browser.
+
+### Security stays on paper
+
+The lessons show how a foreign form or a comment with a tag can do harm so that you can prevent it. Everything happens inside the page, with addresses that end in `.example`. The comments are harmless, and nothing leaves the browser.
+
+### Sources for rules and numbers
+
+- **What a browser makes of bad text:** the [HTML standard on parsing](https://html.spec.whatwg.org/multipage/parsing.html)
+- **Who wins between two rules:** [Selectors Level 4](https://www.w3.org/TR/selectors-4/) and [MDN on specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Specificity)
+- **Who gets the leftover space:** [CSS Flexible Box Layout, “Resolving Flexible Lengths”](https://www.w3.org/TR/css-flexbox-1/)
+- **What the browser picks up next:** the [HTML standard on event loops](https://html.spec.whatwg.org/multipage/webappapis.html) and [MDN on microtasks](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide/In_depth)
+- **50 milliseconds in one piece:** [web.dev on long tasks](https://web.dev/articles/optimize-long-tasks)
+- **Ask first, then change:** [web.dev on layout thrashing](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing)
+- **Three numbers for a feeling:** [LCP](https://web.dev/articles/lcp), and [how the limits were chosen](https://web.dev/articles/defining-core-web-vitals-thresholds)
+- **A name tag for each row:** [React on preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state)
+- **Show the old, fetch the new:** [RFC 5861](https://datatracker.ietf.org/doc/html/rfc5861)
+- **Somebody was faster:** [MDN on conditional requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Conditional_requests)
+- **One comment, four places:** [OWASP on cross-site scripting](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
+- **Cookies that stay at home:** [OWASP on sessions](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) and [MDN on third-party cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies). What a browser does without a `SameSite` setting differs, so the lessons say to set it.
+- **A guest in a locked frame:** [MDN on `sandbox`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) and on the [Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy)
+- **A word from the bank:** [Stripe on webhooks, seals and duplicates](https://docs.stripe.com/webhooks), and on [handing out what was bought](https://docs.stripe.com/checkout/fulfillment)
+- **44 pixels for a finger:** [WCAG 2.2, target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html). The stricter level asks for 44, the normal one for 24.
+- **Where the focus goes:** [W3C practices for dialogs](https://www.w3.org/TR/2021/NOTE-wai-aria-practices-1.2-20211129/)
+- **One in twelve men:** the [National Eye Institute on color blindness](https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness)
+
+Most of these sites can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. The interview cases are made up. Their math comes from the functions in `src/webapp/cases.ts`.
 
 ## Scalability, Security and Reliability review
 
