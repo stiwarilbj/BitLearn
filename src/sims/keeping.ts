@@ -88,6 +88,36 @@ export const toss = (y: Yard, name: string) =>
 export const crowd = (y: Yard, kind: Kind, many: number) =>
   y.shell.run(`kubectl scale ${kind.toLowerCase()}/db --replicas=${many}`, false)
 
+// What was written into which pod before something happened, and what became of it
+export type Books = {
+  notes: Record<string, number>
+  thrown: string[]
+  away: string[]
+  back: number
+  shelf: number
+  lost: number
+}
+export const books = (): Books => ({ notes: {}, thrown: [], away: [], back: 0, shelf: 0, lost: 0 })
+export const remember = (b: Books, now: Locker[], thrown?: string): Books => {
+  const notes = { ...b.notes }
+  for (const d of now) if (d.ready && d.notes) notes[d.name] = d.notes
+  return { ...b, notes, thrown: thrown && notes[thrown] ? [...b.thrown, thrown] : b.thrown }
+}
+export function balance(b: Books, kind: Kind, now: Locker[]): Books {
+  const next = { ...b, notes: { ...b.notes }, thrown: [] as string[], away: [] as string[] }
+  for (const [name, notes] of Object.entries(b.notes)) {
+    const here = now.find((d) => d.name === name)
+    // A StatefulSet keeps the disk for this name. A Deployment never uses the name again.
+    if (!here && kind === 'StatefulSet') next.away.push(name)
+    else if (!here || here.notes < notes) {
+      next.lost++
+      delete next.notes[name]
+    } else if (b.thrown.includes(name)) next.back++
+    else if (b.away.includes(name)) next.shelf++
+  }
+  return next
+}
+
 // ——— A night with jobs. All times are minutes after midnight.
 export type Policy = 'Allow' | 'Forbid' | 'Replace'
 export type Night = { every: number; policy: Policy; outage: boolean; backup: boolean }

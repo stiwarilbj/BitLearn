@@ -36,16 +36,13 @@ import './harbor.css'
 import './keeping.css'
 
 // ——— Lockers with and without a name
-type Memo = Record<string, number>
 export function LockersSim({ set: _ }: { set: Sims['lockers'] }) {
   const [kind, sort] = useState<m.Kind>('Deployment'),
     [y, begin] = useState(() => m.lockers('Deployment')),
     [many, want] = useState(3),
     [, blink] = useState(0),
-    [tally, count] = useState({ back: 0, shelf: 0, lost: 0, moves: 0 })
-  // What was written into a pod before it was thrown away or put on the shelf
-  const gone = useRef<Memo>({}),
-    resting = useRef<Memo>({})
+    [tally, count] = useState(m.books),
+    [moves, move] = useState(0)
   const doors = m.doors(y),
     shelf = m.lonely(y),
     done = m.settled(y, many)
@@ -53,30 +50,13 @@ export function LockersSim({ set: _ }: { set: Sims['lockers'] }) {
     y.shell.wait(1000)
     blink((n) => n + 1)
     if (!m.settled(y, many)) return
-    const now = Object.fromEntries(m.doors(y).map((d) => [d.name, d.notes]))
-    const next = { back: 0, shelf: 0, lost: 0 }
-    for (const [name, notes] of Object.entries(gone.current))
-      if ((now[name] ?? 0) >= notes) next.back++
-      else next.lost++
-    gone.current = {}
-    for (const [name, notes] of Object.entries(resting.current))
-      if ((now[name] ?? 0) >= notes) {
-        next.shelf++
-        delete resting.current[name]
-      } else if (kind === 'Deployment') {
-        next.lost++
-        delete resting.current[name]
-      }
-    count((t) => ({
-      ...t,
-      back: t.back + next.back,
-      shelf: t.shelf + next.shelf,
-      lost: t.lost + next.lost,
-    }))
+    const now = m.doors(y)
+    count((b) => m.balance(b, kind, now))
     return false
   }, 420)
-  const moved = () => {
-    count((t) => ({ ...t, moves: t.moves + 1 }))
+  const moved = (thrown?: string) => {
+    count((b) => m.remember(b, doors, thrown))
+    move((n) => n + 1)
     run(true)
   }
   const fresh = (k: m.Kind) => {
@@ -84,9 +64,8 @@ export function LockersSim({ set: _ }: { set: Sims['lockers'] }) {
     sort(k)
     begin(m.lockers(k))
     want(3)
-    gone.current = {}
-    resting.current = {}
-    count({ back: 0, shelf: 0, lost: 0, moves: 0 })
+    count(m.books())
+    move(0)
   }
   return (
     <>
@@ -134,9 +113,8 @@ export function LockersSim({ set: _ }: { set: Sims['lockers'] }) {
                 aria-label={`Throw away ${d.name}`}
                 disabled={!d.ready || on}
                 onClick={() => {
-                  if (d.notes) gone.current[d.name] = d.notes
                   m.toss(y, d.name)
-                  moved()
+                  moved(d.name)
                 }}
               >
                 <Trash2 />
@@ -164,7 +142,6 @@ export function LockersSim({ set: _ }: { set: Sims['lockers'] }) {
         value={many}
         set={(n) => {
           if (on) return
-          if (n < many) for (const d of doors) if (d.notes) resting.current[d.name] = d.notes
           m.crowd(y, kind, n)
           want(n)
           moved()
@@ -196,7 +173,7 @@ export function LockersSim({ set: _ }: { set: Sims['lockers'] }) {
           <>Three pods with a disk each. Write a few notes into one of them with the pencil.</>
         )}
       </Say>
-      <Reset run={() => fresh(kind)} off={!tally.moves && !doors.some((d) => d.notes)} />
+      <Reset run={() => fresh(kind)} off={!moves && !doors.some((d) => d.notes)} />
     </>
   )
 }
