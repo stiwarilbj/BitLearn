@@ -1322,4 +1322,14 @@ export const interviews = {
   'Where’s the nearest bike?': 'the order number',
   'The program from 1994':
     'Photos to move=400 > by truck, and the rest by line > Boxes with 80 TB each=6',
+  // Docker and Kubernetes
+  'Coffee, forty times a day': 'Distroless > Build in one box, run in another > .dockerignore',
+  'A till in forty toy shops':
+    'The next box gets a volume for its notes > Throw the box away > Save a note*3 > Throw the box away',
+  'Thirty tickets a minute':
+    'More: Copies > Ask each > Always keep > Roll the film > wait 4000 > A broken version > Roll the film > wait 4000 > New Linux > Roll the film > wait 4000',
+  'Twelve teams in one house': 'the room > Close all holes > get deployments > list pods > get pods log',
+  'Salt before seven': '15 min > Forbid',
+  'Twenty to three, at the clinic':
+    'More: Copies > Add pods > The door > Let Saturday begin > wait 7500',
 }
