@@ -24,4 +24,19 @@ export const terms: Record<string, string> = {
   'software as a service':
     'You use a finished app and bring only your data and your people. Short: SaaS.',
   dns: 'The phone book of the internet. It turns a name such as owlbook.example into an address, and the answer may be remembered for a while.',
+  region:
+    'A city or area where a provider has several data centers. You choose it when you order something.',
+  'availability zone':
+    'One or more data centers with their own power, cooling and network, within a region. If one zone fails, the others go on.',
+  'cascading failure': 'One part fails, its load moves to the others, and those fail because of it.',
+  'recovery time objective': 'How long a service may be down after something bad happens. Short: RTO.',
+  'recovery point objective':
+    'How much of the newest data may be missing after something bad happens, measured in time. Short: RPO.',
+  'health check':
+    'A question that a program asks again and again to find out whether another one is still working.',
+  'time to live': 'How long an answer may be remembered before somebody has to ask again. Short: TTL.',
+  'data residency':
+    'In which country or region data is stored. Contracts and laws often have something to say about it.',
+  pseudonymization:
+    'Names are replaced by numbers, and the list that connects the two is kept apart and well guarded.',
 }

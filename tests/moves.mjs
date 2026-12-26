@@ -1065,6 +1065,16 @@ export const moves = {
   '1563 A year with seven surprises': 'Functions > Your program > Who may do what > Your data',
   '1564 Move while people are ordering':
     'Shorten the memory of the address > Copy all new orders*2 > Close the shop > Copy all new orders > Turn the sign > Open the shop > Switch off the closet',
+  '1565 Turn off a light':
+    '3 houses > The houses, with their machines. Turn off a light and see where the visitors go./Light off',
+  '1566 Put your finger on the map': 'Your machines are in/Stockholm',
+  '1567 Find what’s only in house A': 'Machines > Database > Photos > Address > house A',
+  '1568 A copy in another city': 'A small copy that runs > The move has been practiced',
+  '1569 A hundred visitors at a dark door':
+    'The old address may be remembered for/1 min > Somebody checks the shop every/10 s > More: Failed checks it takes*2',
+  '1570 Follow one order': 'Backup, now in > Error messages > Statistics > Help at night',
+  '1571 Count what crosses the street': 'The page asks the cart > Answers are packed',
+  '1572 Twenty outages and one rule': 'Wait this long, then move=45',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

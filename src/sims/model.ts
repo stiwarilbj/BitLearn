@@ -621,6 +621,14 @@ export type Sims = {
   survive: {}
   whose: {}
   movein: {}
+  threehouses: {}
+  whichcity: {}
+  scopes: {}
+  standby: {}
+  switchover: {}
+  stayhome: {}
+  chatty: {}
+  quietcity: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3679,6 +3687,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Move 48,000 orders while new ones keep coming in',
     course: 'Cloud Computing',
     numbers: 'moved lost away off',
+  },
+  threehouses: {
+    name: 'Three houses, one city',
+    about: 'Spread machines over houses and turn off a light',
+    course: 'Cloud Computing',
+    numbers: 'machines dark lit refused',
+  },
+  whichcity: {
+    name: 'A city for your machines',
+    about: 'Weigh distance, price, exhaust and law on a map of the world',
+    course: 'Cloud Computing',
+    numbers: 'vienna ms price grams eu',
+  },
+  scopes: {
+    name: 'How far does it reach?',
+    about: 'Find the parts of a shop that live in only one house',
+    course: 'Cloud Computing',
+    numbers: 'dark open month',
+  },
+  standby: {
+    name: 'A second kitchen',
+    about: 'Prepare a second city, from a backup to a whole shop, and time the move',
+    course: 'Cloud Computing',
+    numbers: 'down lost month',
+  },
+  switchover: {
+    name: 'The sign on the door',
+    about: 'Send visitors to another city, quickly and without false alarms',
+    course: 'Cloud Computing',
+    numbers: 'most alarms',
+  },
+  stayhome: {
+    name: 'Where Eva’s name turns up',
+    about: 'Follow the data of one order through five services and three cities',
+    course: 'Cloud Computing',
+    numbers: 'leaks broken apart',
+  },
+  chatty: {
+    name: 'Two programs that chat all day',
+    about: 'See what crosses the street between two houses, and what it costs',
+    course: 'Cloud Computing',
+    numbers: 'cost houses',
+  },
+  quietcity: {
+    name: 'Wait or move?',
+    about: 'Find a rule for outages of unknown length, and then play one live',
+    course: 'Cloud Computing',
+    numbers: 'mean outages',
   },
 }
 export type Sim<K extends SimName = SimName> = {

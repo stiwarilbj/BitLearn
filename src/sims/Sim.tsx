@@ -512,6 +512,14 @@ const views: { [K in SimName]: View<K> } = {
   survive: lazy(() => import('./Rent.tsx').then((m) => ({ default: m.SurviveSim }))),
   whose: lazy(() => import('./Rent.tsx').then((m) => ({ default: m.WhoseSim }))),
   movein: lazy(() => import('./Rent.tsx').then((m) => ({ default: m.MoveinSim }))),
+  threehouses: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.ThreehousesSim }))),
+  whichcity: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.WhichcitySim }))),
+  scopes: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.ScopesSim }))),
+  standby: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.StandbySim }))),
+  switchover: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.SwitchoverSim }))),
+  stayhome: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.StayhomeSim }))),
+  chatty: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.ChattySim }))),
+  quietcity: lazy(() => import('./Zones.tsx').then((m) => ({ default: m.QuietcitySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
