@@ -1,9 +1,10 @@
 import { useState, type ComponentType, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Check, Lightbulb, MessageCircleQuestion, Minus } from 'lucide-react'
 import { Illustration } from '../read/Art'
+import { Picture } from '../read/Picture'
 import { Inline } from '../read/Text'
 import { Wire } from '../read/Wire'
-import type { Art } from '../read/model'
+import type { Show } from '../read/model'
 import { SimView } from '../sims/Sim'
 import type { Sim } from '../sims/model'
 import type { Lesson } from '../course'
@@ -99,7 +100,7 @@ function Numbers({ c }: { c: Case }) {
     </>
   )
 }
-function Design({ c, at, look }: { c: Case; at?: number[]; look?: Art }) {
+function Design({ c, at, look }: { c: Case; at?: number[]; look?: Show }) {
   const last = c.steps.length - 1
   const [i, go] = useState(0)
   const [name, text, parts, arrows] = c.steps[at ? last : i]
@@ -111,7 +112,7 @@ function Design({ c, at, look }: { c: Case; at?: number[]; look?: Art }) {
     <>
       <div className={sketch && 'iv-board'}>
         <Wire nodes={nodes} arrows={ways} zones={zones} hot={hot} upTo={[parts, arrows]} />
-        {sketch && <Illustration a={sketch} />}
+        {sketch && ('art' in sketch ? <Illustration a={sketch} /> : <Picture show={sketch} />)}
       </div>
       {!at && (
         <div className="iv-step">

@@ -1414,4 +1414,16 @@ export const interviews = {
   'Salt before seven': '15 min > Forbid',
   'Twenty to three, at the clinic':
     'More: Copies > Add pods > The door > Let Saturday begin > wait 7500',
+  // Cloud-Native Architecture
+  'Twelve hundred schools, four releases':
+    '/photos: 100% > /search: 100% > /prices: 5% > Repair prices > /prices: 100% > /basket: 100% > /orders: 5% > Repair orders > /orders: 100% > /login: 100%',
+  'The board in the control room':
+    'Stock needs=2180 > Each call says how much time is left > Florists have a plan B',
+  'Two million parcels a day': 'one per order number',
+  'One patient, fourteen places':
+    'Florists > Courier > Points > Search > Mail service > One key per customer > Search all shared drives > after 14 days > Days since=14',
+  'Results at eight': 'From minute 12, let in=60 > For how long?=2',
+  'Two banks become one':
+    'No “latest” > Nobody runs as root > Everybody says how much memory > At least two copies > Exception > don’t let it in',
+  'Ninety services, twelve people': 'A start-up > Tests and releases > Somebody else runs',
 }
