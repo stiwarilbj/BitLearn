@@ -599,3 +599,218 @@
     display: none;
   }
 }
+
+/* Machines with boxes in them */
+.bx-hosts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 12px;
+}
+.bx-hosts section {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.bx-hosts section.off {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.bx-hosts h4 {
+  margin: 0;
+  font:
+    700 14px/1.3 Figtree,
+    sans-serif;
+}
+.bx-hosts section > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  gap: 6px;
+}
+.bx-hosts div > * {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #15171b;
+  border-radius: 7px;
+  background: #9fc3ff;
+  color: #15171b;
+  font:
+    700 13px/1 Figtree,
+    sans-serif;
+}
+.bx-hosts div > i {
+  border: 2px dashed var(--line);
+  background: none;
+}
+.bx-hosts div > button {
+  cursor: pointer;
+}
+.bx-hosts div > .good {
+  background: #7fe5b4;
+}
+.bx-hosts div > .warm {
+  background: #ffcf4a;
+}
+.bx-hosts div > .bad {
+  background: #ff9c86;
+}
+.bx-hosts .switch {
+  padding: 6px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    600 13px/1.2 Figtree,
+    sans-serif;
+  cursor: pointer;
+}
+.bx-hosts button:focus-visible,
+.bx-cake button:focus-visible,
+.bx-tags button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A recipe whose lines become layers */
+.bx-cake {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.bx-cake li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 52px 60px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  background: #7fe5b4;
+  color: #15171b;
+}
+.bx-cake li.warm {
+  background: #ffcf4a;
+}
+.bx-cake code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    600 13px/1.35 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.bx-cake span,
+.bx-cake small {
+  font:
+    700 13px/1.2 Figtree,
+    sans-serif;
+  text-align: right;
+}
+.bx-cake small {
+  font-weight: 500;
+}
+.bx-cake button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #15171b;
+  border-radius: 7px;
+  background: #fff;
+  color: #15171b;
+  font:
+    700 16px/1 Figtree,
+    sans-serif;
+  cursor: pointer;
+}
+.bx-cake button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Programs behind walls or curtains */
+.bx-walls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20px, 1fr));
+  gap: 5px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+}
+.bx-walls i {
+  height: 18px;
+  border-radius: 4px;
+  background: #7fe5b4;
+}
+.bx-walls.wall0 {
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+}
+.bx-walls.wall0 i {
+  height: 26px;
+  border: 7px solid #8a6d1c;
+}
+.bx-walls.wall1 i {
+  border: 1.5px dashed #15171b;
+}
+.bx-walls.wall2 i {
+  border: 3px solid #5b46a8;
+}
+.bx-walls i.hit {
+  background: #ff6a4a;
+}
+
+/* Boxes with labels */
+.bx-tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.bx-tags button {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 8px;
+  border: 2px solid #15171b;
+  border-radius: 10px;
+  background: #d5d9e0;
+  color: #15171b;
+  text-align: center;
+  cursor: pointer;
+}
+.bx-tags button.in {
+  background: #7fe5b4;
+}
+.bx-tags button.in.sick {
+  background: #ff9c86;
+}
+.bx-tags button[aria-pressed='true'] {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.bx-tags b {
+  font:
+    700 14px/1.3 Figtree,
+    sans-serif;
+}
+.bx-tags small {
+  padding: 2px 4px;
+  border-radius: 5px;
+  background: #fff;
+  font:
+    600 11.5px/1.3 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}

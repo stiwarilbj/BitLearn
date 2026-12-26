@@ -528,6 +528,14 @@ const views: { [K in SimName]: View<K> } = {
   coldshelf: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.ColdshelfSim }))),
   photovault: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.PhotovaultSim }))),
   spares: lazy(() => import('./Bytes.tsx').then((m) => ({ default: m.SparesSim }))),
+  layercake: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.LayercakeSim }))),
+  density: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.DensitySim }))),
+  reconcile: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.ReconcileSim }))),
+  requests: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.RequestsSim }))),
+  probes: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.ProbesSim }))),
+  rolling: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.RollingSim }))),
+  labels: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.LabelsSim }))),
+  fixpods: lazy(() => import('./Boxes.tsx').then((m) => ({ default: m.FixpodsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

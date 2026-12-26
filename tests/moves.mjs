@@ -1087,6 +1087,21 @@ export const moves = {
   '1579 When may a photo move?': 'Into the back room=2 > Into the cellar=12',
   '1580 Build the path, then play a year':
     'The way in > Big files > The shelf > Old versions > Growing old > Showing them > Play a year',
+  '1581 Change the order of the recipe':
+    'Move up: COPY list-of-libraries > Move up: RUN install libraries > Start from the slim > Leave the compiler behind',
+  '1582 Fill the host, then break out':
+    'Micro-VMs > Programs that want in=120 > One program breaks through',
+  '1583 Break it, and watch':
+    'Three machines with boxes. Press a box to stop it./Pull the plug > Stop box 2 > Stop box 3 > Somebody keeps comparing',
+  '1584 Fit twelve boxes in':
+    'Reserve memory=650 > Stop it above=900 > Reserve cores=6 > Slow it down above=20 > Fewer: Machines, 8 GB and 4 cores each',
+  '1585 Four minutes in the life of a box':
+    '“Are you ready?” > does the program answer? > Leave it alone after a start for=40',
+  '1586 Replace eight boxes':
+    'Fewer: Fewer than eight, for a while*2 > Step*12 > crashes at the start > Step*4',
+  '1587 Take the sick one out': 'The label on box 3=app=sick,version=1 > Keep five of version 1',
+  '1588 Repair five boxes':
+    'image=owlbook/shop:41 > Open mail > setting DATABASE=orders-db > Open prints > memory limit in MB=800 > Open report > reserved cores=2 > Open cart > port to ask=8080',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

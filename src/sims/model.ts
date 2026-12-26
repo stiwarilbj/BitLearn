@@ -637,6 +637,14 @@ export type Sims = {
   coldshelf: {}
   photovault: {}
   spares: {}
+  layercake: {}
+  density: {}
+  reconcile: {}
+  requests: {}
+  probes: {}
+  rolling: {}
+  labels: {}
+  fixpods: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3791,6 +3799,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Cut a photo up, compute spare pieces, and break disks and houses',
     course: 'Cloud Computing',
     numbers: 'alive dark broken space',
+  },
+  layercake: {
+    name: 'Layers of an image',
+    about: 'Reorder a recipe and see which layers are built again',
+    course: 'Cloud Computing',
+    numbers: 'ok secs mb',
+  },
+  density: {
+    name: 'Walls or curtains?',
+    about: 'Fill a host with programs and let one of them break out',
+    course: 'Cloud Computing',
+    numbers: 'n hole hit',
+  },
+  reconcile: {
+    name: 'Wanted and there',
+    about: 'Stop boxes and machines while somebody keeps comparing',
+    course: 'Cloud Computing',
+    numbers: 'lost dark gap hands want',
+  },
+  requests: {
+    name: 'Room for twelve boxes',
+    about: 'Reserve memory and cores, and set the limits',
+    course: 'Cloud Computing',
+    numbers: 'placed killed slow machines booked',
+  },
+  probes: {
+    name: 'Alive, but not ready',
+    about: 'Ask a box two questions and watch four minutes of its life',
+    course: 'Cloud Computing',
+    numbers: 'errors restarts good',
+  },
+  rolling: {
+    name: 'One in, one out',
+    about: 'Replace eight boxes, first with a good version and then with a broken one',
+    course: 'Cloud Computing',
+    numbers: 'good bad',
+  },
+  labels: {
+    name: 'Look for the label',
+    about: 'Change labels and see where the door sends its visitors',
+    course: 'Cloud Computing',
+    numbers: 'inside errors kept ones',
+  },
+  fixpods: {
+    name: 'Five boxes in trouble',
+    about: 'Read what happened, read the log, and repair the wish',
+    course: 'Cloud Computing',
+    numbers: 'fine',
   },
 }
 export type Sim<K extends SimName = SimName> = {

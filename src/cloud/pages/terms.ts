@@ -59,4 +59,24 @@ export const terms: Record<string, string> = {
   'object lock': 'For a set time, nobody can delete or overwrite a file, not even an administrator.',
   'storage class':
     'A price level for stored files. Cheaper classes cost more to read or need more time.',
+  'container image':
+    'A finished package with a program and everything it needs to run. Any number of containers can be started from it.',
+  container:
+    'A running copy of an image. It’s shut off from its neighbors, and shares the kernel of the host with them.',
+  'micro-vm': 'A very small virtual machine with a tiny kernel. It starts in a fraction of a second.',
+  kubernetes:
+    'Free software that looks after containers on many machines. You say what you want, and it keeps it that way.',
+  'desired state':
+    'A description of how things should be. A program compares it with reality again and again and repairs the difference.',
+  'resource request':
+    'What a container reserves in memory and cores. It decides which machine has room for it.',
+  'liveness probe': 'The question “are you alive?”. After several times no, the container is restarted.',
+  'readiness probe':
+    'The question “are you ready?”. As long as the answer is no, the container gets no visitors.',
+  'rolling update': 'Old copies are replaced by new ones step by step, while the service keeps running.',
+  selector: 'A condition such as “app=shop”. It picks everything that carries these labels.',
+  'canary release':
+    'A new version first gets a small share of the visitors. If it goes well, the share grows.',
+  kernel:
+    'The innermost part of an operating system. It hands out memory, disks and time, and keeps programs apart.',
 }
