@@ -661,6 +661,13 @@ export type Sims = {
   accounts: {}
   rotate: {}
   lastday: {}
+  thebill: {}
+  egress: {}
+  commit: {}
+  spotmarket: {}
+  bored: {}
+  whoordered: {}
+  halve: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3959,6 +3966,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Close seven ways in without stopping the backup',
     course: 'Cloud Computing',
     numbers: 'left broken',
+  },
+  thebill: {
+    name: 'A bill with 48 lines',
+    about: 'Open a bill group by group until you find what has grown',
+    course: 'Cloud Computing',
+    numbers: 'lines grown',
+  },
+  egress: {
+    name: 'It costs to leave',
+    about: 'Follow four streams of data and make the bill smaller',
+    course: 'Cloud Computing',
+    numbers: 'views sum',
+  },
+  commit: {
+    name: 'How much do you promise?',
+    about: 'Draw a line through 168 hours and compare two years',
+    course: 'Cloud Computing',
+    numbers: 'year half level',
+  },
+  spotmarket: {
+    name: 'The cheap seats',
+    about: 'Finish a night’s work on a machine that’s taken away again and again',
+    course: 'Cloud Computing',
+    numbers: 'ready cost cheap',
+  },
+  bored: {
+    name: 'Lights off at night',
+    about: 'Switch a test shop on and off without locking anybody out',
+    course: 'Cloud Computing',
+    numbers: 'on missing',
+  },
+  whoordered: {
+    name: 'Who ordered this?',
+    about: 'Set a bell for thirty forgotten machines',
+    course: 'Cloud Computing',
+    numbers: 'damage alarms watch',
+  },
+  halve: {
+    name: 'Half the bill in ten days',
+    about: 'Put seven measures in the right order',
+    course: 'Cloud Computing',
+    numbers: 'sum days',
   },
 }
 export type Sim<K extends SimName = SimName> = {

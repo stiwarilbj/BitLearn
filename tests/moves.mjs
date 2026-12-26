@@ -1125,6 +1125,17 @@ export const moves = {
     'Add a second one > Give Shop the new > Give Printer the new > Give Mail the new > Who still uses the old one? > Give Night report the new > Delete the old one',
   '1604 Close seven ways in':
     'Give the nightly backup > Main login > Open session > Key from two years > Newsletter tool > Second factor > Guest at the print shop',
+  '1605 Find the line that grew': 'Diaries > Covers > Virginia',
+  '1606 Four streams, four prices':
+    'Send pictures that fit > Let the front door > Put the shop into the same house',
+  '1607 Draw the line': 'Promise this many machines=4',
+  '1608 Print posters overnight': 'a cheap one > Save the work=2',
+  '1609 Turn the lights off, but not on Theo':
+    'Lights on at=8 > Lights off at=18 > On weekends, too > A bell: whoever comes',
+  '1610 A bell for thirty machines':
+    'when a day is unusual > Unusual means this much above the average=100 > Each machine carries the name',
+  '1611 Six thousand, please':
+    'Take smaller machines > Promise them for a year > Lights off in the playground > Old photos onto cold > Send smaller pictures > Keep diaries for 30 days',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

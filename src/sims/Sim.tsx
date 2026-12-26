@@ -552,6 +552,13 @@ const views: { [K in SimName]: View<K> } = {
   accounts: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.AccountsSim }))),
   rotate: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.RotateSim }))),
   lastday: lazy(() => import('./Badges.tsx').then((m) => ({ default: m.LastdaySim }))),
+  thebill: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.ThebillSim }))),
+  egress: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.EgressSim }))),
+  commit: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.CommitSim }))),
+  spotmarket: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.SpotmarketSim }))),
+  bored: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.BoredSim }))),
+  whoordered: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.WhoorderedSim }))),
+  halve: lazy(() => import('./Bill.tsx').then((m) => ({ default: m.HalveSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

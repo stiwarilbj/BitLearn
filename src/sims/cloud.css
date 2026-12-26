@@ -427,7 +427,7 @@
 }
 .by-keys button small {
   font:
-    600 12px/1.3 Figtree,
+    600 12px/1.3 'Figtree Variable',
     sans-serif;
   white-space: nowrap;
 }
@@ -465,7 +465,7 @@
   background: #ffcf4a;
   color: #15171b;
   font:
-    800 14px/1 Figtree,
+    800 14px/1 'Figtree Variable',
     sans-serif;
   cursor: pointer;
 }
@@ -538,7 +538,7 @@
   background: var(--bg);
   color: var(--ink);
   font:
-    600 12px/1.3 Figtree,
+    600 12px/1.3 'Figtree Variable',
     sans-serif;
   cursor: pointer;
 }
@@ -590,7 +590,7 @@
   top: calc(100% + 5px);
   left: 0;
   font:
-    600 12px/1 Figtree,
+    600 12px/1 'Figtree Variable',
     sans-serif;
 }
 
@@ -623,7 +623,7 @@
 .bx-hosts h4 {
   margin: 0;
   font:
-    700 14px/1.3 Figtree,
+    700 14px/1.3 'Figtree Variable',
     sans-serif;
 }
 .bx-hosts section > div {
@@ -641,7 +641,7 @@
   background: #9fc3ff;
   color: #15171b;
   font:
-    700 13px/1 Figtree,
+    700 13px/1 'Figtree Variable',
     sans-serif;
 }
 .bx-hosts div > i {
@@ -667,7 +667,7 @@
   background: var(--bg);
   color: var(--ink);
   font:
-    600 13px/1.2 Figtree,
+    600 13px/1.2 'Figtree Variable',
     sans-serif;
   cursor: pointer;
 }
@@ -714,7 +714,7 @@
 .bx-cake span,
 .bx-cake small {
   font:
-    700 13px/1.2 Figtree,
+    700 13px/1.2 'Figtree Variable',
     sans-serif;
   text-align: right;
 }
@@ -730,7 +730,7 @@
   background: #fff;
   color: #15171b;
   font:
-    700 16px/1 Figtree,
+    700 16px/1 'Figtree Variable',
     sans-serif;
   cursor: pointer;
 }
@@ -802,7 +802,7 @@
 }
 .bx-tags b {
   font:
-    700 14px/1.3 Figtree,
+    700 14px/1.3 'Figtree Variable',
     sans-serif;
 }
 .bx-tags small {
@@ -835,7 +835,7 @@
 .hp-buckets h4 {
   margin: 0;
   font:
-    700 15px/1.3 Figtree,
+    700 15px/1.3 'Figtree Variable',
     sans-serif;
 }
 .hp-buckets p {
@@ -856,7 +856,7 @@
 }
 .hp-buckets b {
   font:
-    600 14px/1.3 Figtree,
+    600 14px/1.3 'Figtree Variable',
     sans-serif;
 }
 
@@ -881,7 +881,7 @@
   border-radius: 50%;
   background: none;
   font:
-    700 13px/1 Figtree,
+    700 13px/1 'Figtree Variable',
     sans-serif;
 }
 .hp-ear p b.good {
@@ -918,13 +918,13 @@
 .bd-rooms h4 {
   margin: 0 0 2px;
   font:
-    700 14px/1.3 Figtree,
+    700 14px/1.3 'Figtree Variable',
     sans-serif;
 }
 .bd-rooms em {
-  color: var(--muted);
+  color: var(--soft);
   font:
-    500 13px/1.4 Figtree,
+    500 13px/1.4 'Figtree Variable',
     sans-serif;
 }
 .bd-rooms button {
@@ -935,7 +935,7 @@
   background: #9fc3ff;
   color: #15171b;
   font:
-    650 13.5px/1.25 Figtree,
+    650 13.5px/1.25 'Figtree Variable',
     sans-serif;
   cursor: pointer;
 }
@@ -950,4 +950,254 @@
 }
 .bd-rooms button.bad {
   background: #ff9c86;
+}
+
+/* A bill that can be opened group by group */
+.bl-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font:
+    600 14px/1.4 'Figtree Variable',
+    sans-serif;
+}
+.bl-trail button {
+  padding: 4px 10px;
+  border: 2px solid #15171b;
+  border-radius: 99px;
+  background: #ffd04a;
+  color: #15171b;
+  font: inherit;
+  cursor: pointer;
+}
+.bl-groups {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.bl-groups button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 5px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: inherit;
+  font:
+    600 14.5px/1.3 'Figtree Variable',
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.bl-groups button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.bl-groups button:not(:disabled):hover {
+  border-color: var(--ink);
+}
+.bl-groups button span {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+.bl-groups em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.bl-groups i {
+  display: grid;
+  gap: 3px;
+}
+.bl-groups u,
+.bl-groups s {
+  display: block;
+  height: 9px;
+  min-width: 3px;
+  border: 1.5px solid #15171b;
+  border-radius: 3px;
+  background: #9fc3ff;
+}
+.bl-groups s {
+  background: #ffd04a;
+}
+.bl-groups s.bad {
+  background: #ff8d74;
+}
+
+/* Data on its way, with a price for each direction */
+.bl-ways {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 540px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.bl-ways li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(40px, 1fr) 74px;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: none;
+  font:
+    600 14.5px/1.3 'Figtree Variable',
+    sans-serif;
+}
+.bl-ways small {
+  display: block;
+  color: var(--soft);
+  font:
+    500 13px/1.35 'Figtree Variable',
+    sans-serif;
+}
+.bl-ways i {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+.bl-ways u {
+  display: block;
+  margin-right: 12px;
+  border-radius: 3px 0 0 3px;
+  background: #57c99a;
+}
+.bl-ways i::after {
+  position: absolute;
+  right: 0;
+  border: 13px solid transparent;
+  border-right: 0;
+  border-left: 13px solid #57c99a;
+  content: '';
+}
+.bl-ways .warm u {
+  background: #f1b81f;
+}
+.bl-ways .warm i::after {
+  border-left-color: #f1b81f;
+}
+.bl-ways .bad u {
+  background: #f0694c;
+}
+.bl-ways .bad i::after {
+  border-left-color: #f0694c;
+}
+.bl-ways em {
+  font-style: normal;
+  text-align: right;
+}
+.bl-ways em b {
+  display: block;
+  font-size: 16px;
+}
+
+/* All hours of a week, with a line for what’s promised */
+.bl-hours {
+  display: block;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.bl-hours .vow {
+  fill: #57c99a;
+}
+.bl-hours .top {
+  fill: #86b2ff;
+}
+.bl-hours .idle {
+  fill: #ff9c86;
+  opacity: 0.75;
+}
+.bl-hours line {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.bl-hours text {
+  fill: var(--soft);
+  font:
+    600 11px 'Figtree Variable',
+    sans-serif;
+}
+
+/* A week as seven rows of 24 hours */
+.bl-week {
+  display: grid;
+  gap: 3px;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.bl-week p {
+  display: grid;
+  grid-template-columns: 34px repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+  margin: 0;
+}
+.bl-week span {
+  font:
+    600 13px/1 'Figtree Variable',
+    sans-serif;
+}
+.bl-week i {
+  height: 17px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.bl-week i.used {
+  background: #57c99a;
+}
+.bl-week i.idle {
+  background: #ffd04a;
+}
+.bl-week i.missing {
+  background: #f0694c;
+}
+.bl-week small {
+  color: var(--soft);
+  font:
+    600 12px/1.2 'Figtree Variable',
+    sans-serif;
+}
+
+/* Thirty days as columns, with a bell where somebody was told */
+.bl-month {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 2px;
+  align-items: end;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+.bl-month p {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+.bl-month b {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: #86b2ff;
+}
+.bl-month b.bad {
+  background: #f0694c;
+}
+.bl-month i {
+  height: 20px;
+  font: normal 13px/20px sans-serif;
+}
+.bl-month small {
+  height: 16px;
+  color: var(--soft);
+  font:
+    600 12px/16px 'Figtree Variable',
+    sans-serif;
 }

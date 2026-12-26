@@ -98,4 +98,13 @@ export const terms: Record<string, string> = {
   'least privilege': 'Everybody gets the rights they need for their work, and no others.',
   'confused deputy': 'An honest program with many rights is tricked into using them for somebody else.',
   'blast radius': 'Everything that’s affected when one part is broken or taken over.',
+  tags: 'Labels on machines, disks and buckets, such as team or purpose. They make it possible to sort the bill.',
+  egress:
+    'Data that leaves the cloud. It’s charged for each gigabyte, while data coming in is usually free.',
+  commitment:
+    'A promise to rent a certain amount for one or three years. In return, there’s a discount, whether you use it or not.',
+  'spot instances':
+    'Machines that nobody is renting right now, for much less money. The provider can take them back at short notice.',
+  checkpoint:
+    'A saved state of unfinished work. After an interruption, the program continues from there.',
 }

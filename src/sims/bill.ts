@@ -46,7 +46,12 @@ export function groups(by: Part, f: Filter) {
       }
     })
     .filter((r) => r.lines)
-  return { rows, count: hit.length, before: hit.reduce((n, l) => n + l.before, 0), after: hit.reduce((n, l) => n + l.after, 0) }
+  return {
+    rows,
+    count: hit.length,
+    before: hit.reduce((n, l) => n + l.before, 0),
+    after: hit.reduce((n, l) => n + l.after, 0),
+  }
 }
 
 // ——— It’s free to come in
@@ -56,8 +61,18 @@ export function traffic({ views, small, door, together }: Way) {
   const seen = views * (small ? 0.25 : 1), // terabytes a month
     ways = [
       { name: 'Photos coming in', tb: 3, price: 0, say: 'free' },
-      { name: 'Pictures to visitors', tb: seen, price: door ? tariff.door : tariff.out, say: door ? 'through the front door' : 'straight from the bucket' },
-      { name: 'Shop to database', tb: 8, price: together ? 0 : tariff.house, say: together ? 'in the same house' : 'from house to house, both ways' },
+      {
+        name: 'Pictures to visitors',
+        tb: seen,
+        price: door ? tariff.door : tariff.out,
+        say: door ? 'through the front door' : 'straight from the bucket',
+      },
+      {
+        name: 'Shop to database',
+        tb: 8,
+        price: together ? 0 : tariff.house,
+        say: together ? 'in the same house' : 'from house to house, both ways',
+      },
       { name: 'Copy in a second city', tb: 2, price: tariff.city, say: 'from city to city' },
     ].map((w) => ({ ...w, sum: w.tb * 1000 * w.price }))
   return { ways, sum: ways.reduce((n, w) => n + w.sum, 0) }
@@ -81,7 +96,12 @@ export function promise(level: number, less: boolean, price = 0.6) {
     top = need.reduce((n, h) => n + Math.max(0, h - level), 0),
     idle = need.reduce((n, h) => n + Math.max(0, level - h), 0),
     week = level * 168 * 0.1 * price + top * 0.1
-  return { need, year: week * 52, idle: level ? idle / (level * 168) : 0, plain: need.reduce((n, h) => n + h, 0) * 5.2 }
+  return {
+    need,
+    year: week * 52,
+    idle: level ? idle / (level * 168) : 0,
+    plain: need.reduce((n, h) => n + h, 0) * 5.2,
+  }
 }
 export const best = Array.from({ length: 21 }, (_, i) => promise(i, false).year).reduce(
   (b, x, i, all) => (x < all[b] ? i : b),
@@ -141,7 +161,8 @@ export function night({ cheap, every }: Seat, seed = 3) {
 // ——— Lights off at night
 export const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const
 // Who needs the test shop, and when? On Thursday, Theo works late.
-export const needs = (d: number, h: number) => (d < 5 && h >= 8 && h < 18) || (d === 3 && h >= 20 && h < 22)
+export const needs = (d: number, h: number) =>
+  (d < 5 && h >= 8 && h < 18) || (d === 3 && h >= 20 && h < 22)
 export type Lights = { from: number; to: number; weekend: boolean; bell: boolean }
 export function lights({ from, to, weekend, bell }: Lights) {
   const cells = week.map((_, d) =>
@@ -160,7 +181,9 @@ export function lights({ from, to, weekend, bell }: Lights) {
 export const start = 9 // On this day, somebody forgets thirty big machines.
 export const usual = (() => {
   const roll = dice(8)
-  return Array.from({ length: 30 }, (_, i) => Math.round((40 * (0.9 + roll() * 0.2) + (i + 1 === 28 ? 26 : 0)) * 1))
+  return Array.from({ length: 30 }, (_, i) =>
+    Math.round((40 * (0.9 + roll() * 0.2) + (i + 1 === 28 ? 26 : 0)) * 1),
+  )
 })()
 export const extra = 180
 export type Watch = { kind: 'none' | 'spent' | 'odd'; limit: number; tag: boolean }
@@ -232,6 +255,9 @@ export function halved(order: readonly Measure[]) {
     bill,
     sum: Object.values(bill).reduce((n, x) => n + x, 0),
     days: order.reduce((n, k) => n + measures.find((m) => m.key === k)!.days, 0),
-    stuck: order.includes('promise') && order.includes('shrink') && order.indexOf('promise') < order.indexOf('shrink'),
+    stuck:
+      order.includes('promise') &&
+      order.includes('shrink') &&
+      order.indexOf('promise') < order.indexOf('shrink'),
   }
 }
