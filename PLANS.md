@@ -2,6 +2,44 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 21 · Cloud-Native Architecture
+
+[Start the course](README.md#cloud-native-architecture) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/native-0). A unit takes about an hour and a quarter, and its last lesson puts the others together. Each unit prepares you for one interview case.
+
+### Five sentences before you draw a box
+
+These interviews are rarely lost on a missing tool. They’re lost because somebody draws twelve boxes before asking what hurts. Finish these five sentences first, out loud. If one of them stays empty, that’s your next question.
+
+| Sentence | An example from the course | Lesson |
+| --- | --- | --- |
+| “What hurts today is …” | Three teams share one release, and the slowest decides when it leaves | 1652 |
+| “This may be slow or missing, that may not: …” | One of the six dishes on the start page may be missing | 1666 |
+| “Whoever is asked has to answer. Whoever is only told …” | Mail and statistics can read about it later | 1667 |
+| “This fact belongs to …” | The price belongs to one team, and everybody else asks or listens | 1674 |
+| “I’d think again when …” | A second team joins, or we reach 50 orders a second | 1701 |
+
+The last one is worth the most. It shows that you know the big solution, and that you’ve decided against it for now.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what hurts, who waits for whom, and what may never go wrong. | A question whose answer changes the plan. |
+| 5–10 | Calculate: requests a second, changes in a release, minutes in line. | A rough number with its unit, and what it means. |
+| 10–25 | Draw it in three steps. The first one has to help already, even if the others never come. | Why this cut and not another, and who owns the data. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What you do in the first minute, and what you repair afterward. |
+| 35–45 | Last questions. Say what you left out, and at which number you’d add it. | A limit you chose on purpose. |
+
+### Page balance and scope
+
+The 52 lessons have **364 pages**: 156 with text and a graphic (42.9%), 104 that mix text with something to try (28.6%) and 104 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal ended with this challenge: handle a burst while one of four replicas is still recovering, and keep the queue bounded. Lesson 1688 is that challenge now. It’s ten minutes to midnight before Valentine’s Day, and the fourth copy has just come back.
+
+Several neighbors are in other courses, and this one only points to them: circuit breakers, bulkheads, canary releases and error budgets are in [Scalability, Security and Reliability](README.md#scalability-security-and-reliability), sagas and clocks in [Distributed Systems](README.md#distributed-systems), and probes, rollouts and GitOps in [Docker and Kubernetes](README.md#docker-and-kubernetes). The course doesn’t teach how to install a particular product.
+
 ## Part 20 · Docker and Kubernetes
 
 [Start the course](README.md#docker-and-kubernetes) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/docker-0). A unit takes about an hour, and its last lesson puts the others together. Each unit prepares you for two interview cases.
@@ -484,7 +522,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-121) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -629,7 +667,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-121) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -851,7 +889,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-121) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -1029,7 +1067,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-120) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-121) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

@@ -402,7 +402,7 @@ test('a caretaker who looks finds what one who only listens has missed', () => {
   assert.equal(day('look'), 0)
   assert(day('news') > 0)
 })
-test('six answers become nine files that all carry the same name', () => {
+test('five answers become nine files that all carry the same name', () => {
   const form = { name: 'photo-cards', team: 'cards', open: true, data: true, size: 'M', version: 2 },
     said = (f) => f.flatMap((x) => x.lines.map((l) => l.say))
   const all = road.files(form)

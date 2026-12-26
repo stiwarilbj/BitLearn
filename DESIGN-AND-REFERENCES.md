@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Cloud-Native Architecture review](#cloud-native-architecture-review)
 - [Docker and Kubernetes review](#docker-and-kubernetes-review)
 - [Cloud Computing review](#cloud-computing-review)
 - [Web Applications review](#web-applications-review)
@@ -46,6 +47,76 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Cloud-Native Architecture review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-course.png) shows five flower pots on a shelf under a small cloud. Every pot can be taken down and replanted without the others, and the green strings between them are the talking that this costs.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Pull the lines apart](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-cuts.png) | Nine jobs in three colors. A thick line means that two of them often change together. |
+| [Every byte has a job](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-bytes.png) | An order, byte by byte. Colors show whether a byte is a label, a size or a value. |
+| [A deadline that travels along](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-deadline.png) | Five services, one below the other. The black line is the moment when the customer leaves. Here, nobody works past it. |
+| [Sort the mail](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-lanes.png) | Letters about one order have the same color and stay in one lane. |
+| [Find the typo](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-diary.png) | The stock of roses as a line, and below it the last entries. The green one corrects a typo without tearing anything out. |
+| [The jam that stays](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-jam.png) | What people ask for, and what gets done. The red stripe is the cause, and the blue one is the half-closed door that ends the jam. |
+| [Deal the copies](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-cards.png) | 56 customers with a hand of two cards each. Only one of them has the same hand as the one who breaks everything. |
+| [Build a street](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-streets.png) | Clusters as houses, and what stays lit when one of them goes dark. |
+| [One order, eleven services](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-trace.png) | A trace. The services that the customer waited for have a border. |
+| [May I go now?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-table.png) | Who has been tested with whom, and what’s live at the moment. |
+| [The biggest day of the year](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-sunday.png) | Ten days of preparation above, and the Sunday that comes of it below. |
+| [A program to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-editor.png) | JavaScript with small servers, the line to change, and what they answered. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-interview.png) | The plan with its numbered ways, and a table with a row of its own below it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Native-dark.png) | A rehearsal in the dark. The new service has a dashed border, and not only another color. |
+
+### What the simulators can and can’t say
+
+All 52 are small models of their own (`cutting.ts`, `talking.ts`, `news.ts`, `whose.ts`, `breath.ts`, `road.ts` and `seeing.ts` in `src/sims/`). No service, queue or cluster runs behind them. `tests/native-models.test.mjs` tries many of their settings, for some models all of them. For example, it colors the nine jobs in all 19,683 ways to make sure that the best cut really is the best one, pulls the plug after every possible step, and copies a table 1,500 times while it changes at random.
+
+- **Times and prices are chosen.** They’re in a plausible range, but they aren’t measurements of a product. Where a number does come from a source, it’s listed below.
+- **Rush hours are short.** A minute stands for a day or an hour, so that you see the end of it.
+- **The jam is simple on purpose.** One number for the load, one for the repeated requests, and a shop that does less if it’s asked for too much at once. The papers below show that real ones have many causes.
+- **The amounts of time that a tool costs or saves** in lesson 1701 are estimates. They’re meant to start a discussion.
+
+### Whose claim is it?
+
+- **8% of the reserved processors at work** (lesson 1700) comes from a company that sells tools against exactly that. The page says so.
+- **The company Segment** wrote about its own way back from more than 140 services, and so did others. A story from one company is an example, and no proof.
+- **Not used:** the often repeated “up to 90% cheaper” of a video service, because only second-hand reports could be found.
+- **30 days** for the deletion in lesson 1679 is the month that European law gives for an answer. This isn’t legal advice, and other countries have other rules.
+
+### Sources for rules and numbers
+
+- **What “cloud native” means:** [the definition of the CNCF](https://github.com/cncf/toc/blob/main/DEFINITION.md)
+- **Programs look like the teams that build them:** [Melvin Conway, 1968](https://queue.acm.org/detail.cfm?id=3395214), and [Team Topologies](https://martinfowler.com/bliki/TeamTopologies.html)
+- **The vine around the old tree:** [Martin Fowler, 2004](https://martinfowler.com/bliki/StranglerFigApplication.html)
+- **Numbers instead of names:** [Protocol Buffers](https://protobuf.dev/programming-guides/proto3/). The numbers 1 to 15 take one byte, and a used one is never used again.
+- **One call that never ends:** [gRPC behind one address](https://linkerd.io/2018/11/14/grpc-load-balancing-on-kubernetes-without-tears/)
+- **Questions about health:** [Kubernetes on probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/), [Amazon on checks that go too deep](https://aws.amazon.com/builders-library/implementing-health-checks/), and [Envoy’s limit of 50%](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)
+- **An assistant for every program:** [Istio’s two ways](https://istio.io/latest/docs/overview/dataplane-modes/), and [the one without sidecars, ready since 1.24](https://istio.io/blog/2024/ambient-reaches-ga/)
+- **The clock travels along:** [gRPC on deadlines](https://grpc.io/docs/guides/deadlines/) and [on calling off work](https://grpc.io/docs/guides/cancellation/)
+- **What’s in the envelope:** [CloudEvents](https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md). The same source and ID mean the same event.
+- **Lanes, and readers who share one:** [Kafka’s share groups](https://kafka.apache.org/43/getting-started/upgrade/)
+- **A recipe that survives a power cut:** [the event history in Temporal](https://docs.temporal.io/encyclopedia/event-history/event-history-python)
+- **Copy a table while it changes:** [DBLog, by Netflix](https://arxiv.org/abs/2010.12597)
+- **Count the line, not the sweat:** [KEDA’s settings](https://keda.sh/docs/2.20/reference/scaledobject-spec), with a look every 30 seconds and 300 seconds of patience before zero
+- **Keep a chair warm:** [placeholders with a low priority](https://kubernetes.io/docs/tasks/administer-cluster/node-overprovisioning/)
+- **How many at once:** [Netflix, 2018](https://netflixtechblog.medium.com/performance-under-load-3e6fa9a60581), and [the filter in Envoy](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/adaptive_concurrency_filter)
+- **The jam that stays:** [the paper that gave it a name](https://pure.psu.edu/en/publications/metastable-failures-in-distributed-systems/), and [22 cases from 11 organizations](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)
+- **Dealt like cards:** [shuffle sharding at Amazon](https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding). Two of eight make 28 different hands.
+- **Look, compare, repair:** [are controllers loops or events?](https://speakerdeck.com/thockin/kubernetes-controllers-are-they-loops-or-events)
+- **A paved road:** [golden paths, and where the word comes from](https://redhat.com/en/topics/devops/golden-paths)
+- **Guardrails:** [rules inside the cluster](https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/), stable since Kubernetes 1.30
+- **A passport for an hour:** [SPIRE’s default of one hour](https://spiffe.io/docs/latest/deploying/spire_server/)
+- **A shop of your own:** [testing with a note that’s handed on](https://www.cncf.io/blog/2025/10/09/testing-asynchronous-workflows-using-opentelemetry-and-istio/)
+- **Keep the strange ones:** [why all parts of a trace have to meet in one place](https://docs.cloud.google.com/trace/docs/trace-sampling)
+- **Rehearse in the dark:** [Istio’s copied traffic](https://istio.io/blog/2018/traffic-mirroring/), and [Scientist, by GitHub](https://github.blog/developer-skills/application-development/scientist/)
+- **May I go now:** [Pact’s `can-i-deploy`](https://docs.pact.io/can_i_deploy)
+- **Reserved, but not used:** [a report from 2026 by a company that sells tools for it](https://cast.ai/press-release/2026-state-of-kubernetes-optimization-report/)
+- **The way back to one program:** [Segment, 2018](https://segment.com/blog/goodbye-microservices)
+- **Flowers for Valentine’s Day:** [more than 250 million roses](https://safnow.org/aboutflowers/holidays-occasions/valentines-day/valentines-day-floral-statistics/)
+
+Most of these sites can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. The interview cases are made up. Their math comes from the functions in `src/native/cases.ts`.
 
 ## Docker and Kubernetes review
 

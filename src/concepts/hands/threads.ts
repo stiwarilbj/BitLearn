@@ -214,7 +214,7 @@ const breathe = () => new Promise((go) => setTimeout(go))
 
 setTimeout(() => {
   const late = Date.now() - start - 50
-  console.log(late < 40 ? '🔔 on time' : '🔔 far too late')
+  console.log(late < 100 ? '🔔 on time' : '🔔 far too late')
 }, 50)
 
 for (let slice = 0; slice < 30; slice++) {

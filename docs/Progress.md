@@ -28,8 +28,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Web Applications                      | 47      | 329   | 43%                 | 29%   | 29%      | 47              | 47                     |
 | Cloud Computing                       | 76      | 532   | 43%                 | 29%   | 29%      | 76              | 76                     |
 | Docker and Kubernetes                 | 18      | 126   | 43%                 | 29%   | 29%      | 18              | 18                     |
+| Cloud-Native Architecture             | 52      | 364   | 43%                 | 29%   | 29%      | 52              | 52                     |
 
-All twenty courses are complete: 1,650 lessons, 11,468 pages, 2,958 programs you can change and run, and 592 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-one courses are complete: 1,702 lessons, 11,832 pages, 3,010 programs you can change and run, and 644 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -42,6 +43,7 @@ Newest first.
 
 ### 2026-12-26
 
+- **Cloud-Native Architecture, a new course.** Part 21 has 52 lessons in seven units. A shop for bouquets grows from one program into 40 services, and you decide where to cut it, how the parts talk, who owns the data, and what isn’t worth it. It comes with 52 new simulators, 52 programs to change, and seven interview cases. [Details](changes/2026-12-26-cloud-native-architecture-course.md)
 - **Docker and Kubernetes, a new course.** Part 20 has 18 lessons that take a small website from a laptop into containers and then into a cluster, up to a busy Saturday with a power cut. You type real Docker and kubectl commands into a practice version that was compared with the real tools. It comes with 18 new simulators, 18 files and commands to change, and six interview cases. [Details](changes/2026-12-26-docker-and-kubernetes-course.md)
 - **Cloud Computing, a new course.** Part 19 has 76 lessons that move a small photo book company into the cloud: renting machines, cities, storage, containers, functions, keys, the bill, recipes, managed services, and moving. It comes with 76 new simulators, 76 programs and ten interview cases. [Details](changes/2026-12-26-cloud-computing-course.md)
 - **Web Applications, a new course.** Part 18 has 47 lessons that build a small app for a dinner with friends: from text to picture, clicks and forms, one true list, talking to the server, strangers, and speed on a bus. It comes with 47 new simulators with small web pages inside, 47 programs and six interview cases. Two repairs help all courses: web pages in the code editor always measure themselves correctly, and simulators in the labs are readable in the dark theme. [Details](changes/2026-12-26-web-applications-course.md)
