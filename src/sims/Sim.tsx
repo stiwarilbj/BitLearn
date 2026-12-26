@@ -598,6 +598,14 @@ const views: { [K in SimName]: View<K> } = {
   punchcard: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.PunchcardSim }))),
   twonotes: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.TwonotesSim }))),
   warmday: lazy(() => import('./Keeping.tsx').then((m) => ({ default: m.WarmdaySim }))),
+  badday: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.BaddaySim }))),
+  train: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.TrainSim }))),
+  threeroses: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.ThreerosesSim }))),
+  thinline: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.ThinlineSim }))),
+  chattycalls: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.ChattycallsSim }))),
+  walls: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.WallsSim }))),
+  vine: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.VineSim }))),
+  cutshop: lazy(() => import('./Cutting.tsx').then((m) => ({ default: m.CutshopSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

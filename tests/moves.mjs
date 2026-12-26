@@ -1198,6 +1198,19 @@ export const moves = {
   '1647 Draw the rush yourself': 'The paper writes > 5 s > Add pods above=50',
   '1648 Close the holes':
     'the room > Close all holes > get deployments > patch deployments > list pods > get pods log',
+  // Cloud-Native Architecture
+  '1651 Follow one bad day': 'Keeps baskets outside > Runs as three copies > Starts in ten seconds',
+  '1652 The station on Fridays': 'per team, whenever something is done > Teams=6',
+  '1653 One big rose for everybody':
+    'Title: Florist > Title: Courier > Price: Florist > Price: Courier > Stem length: Shop > Stem length: Courier > Days in water: Shop > Days in water: Courier > Weight: Shop > Weight: Florist > Has to stand: Shop > Has to stand: Florist',
+  '1654 Pull the lines apart': 'Cards*2 > Search > Payment > Refund*2 > Stock*2 > Calendar',
+  '1655 Move the prices away': 'another house > for all of them in one question',
+  '1656 Which shortcut hurts most?':
+    'Basket → Stock > Delivery → Stock > Payment → Stock > Basket → Payment',
+  '1657 Six paths, one after the other':
+    '/photos: 100% > /search: 100% > /prices: 5% > Repair prices > /prices: 100% > /basket: 100% > /orders: 5% > Repair orders > /orders: 100% > /login: 100%',
+  '1658 Eleven jobs, up to five programs':
+    'Photos*3 > Prices > Payment > Invoices > Stock*2 > Calendar*2 > Routes*2 > Tracking*2',
   '1649 The robot and the night shift':
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':

@@ -235,6 +235,7 @@ export function isWebApp(l: Lesson): l is WebLesson {
 }
 import { cloudLessons, cloudUnits, type CloudLesson } from './cloud/course.ts'
 import { harborLessons, harborUnits, type HarborLesson } from './docker/course.ts'
+import { nativeLessons, nativeUnits, type NativeLesson } from './native/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -254,6 +255,19 @@ export const harbor = {
   alt: 'A small harbor with colorful shipping containers, a friendly crane and a beehive on the dock',
   intro:
     'Pack a program into a box that runs anywhere, then let a crew of machines keep it alive. You’ll type the real commands and read the real errors.',
+}
+export const native = {
+  path: 'cloud-native-architecture',
+  title: 'Cloud-Native Architecture',
+  lessons: nativeLessons,
+  units: nativeUnits,
+  art: './native.webp',
+  alt: 'A flower stand whose colorful pots are connected by one green vine, with a small cloud watering them',
+  intro:
+    'Split a flower shop into parts that can fail, grow and change on their own. Draw the borders, let the parts talk, and keep the bouquets moving on the busiest night of the year.',
+}
+export function isNative(l: Lesson): l is NativeLesson {
+  return 'native' in l
 }
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
@@ -282,6 +296,7 @@ export const courses = [
   webapps,
   clouds,
   harbor,
+  native,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -305,6 +320,7 @@ export const allLessons = [
   ...webLessons,
   ...cloudLessons,
   ...harborLessons,
+  ...nativeLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -330,6 +346,7 @@ export function courseOf(id?: number) {
   if (!lesson) return machine
   if (isCloud(lesson)) return clouds
   if (isHarbor(lesson)) return harbor
+  if (isNative(lesson)) return native
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

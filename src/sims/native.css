@@ -1,0 +1,487 @@
+/* Shared parts of the simulators for Cloud-Native Architecture */
+.gd-zone rect {
+  fill: var(--bg);
+  stroke: var(--dim);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 5;
+}
+.gd-zone.good rect {
+  fill: #7fe5b42e;
+}
+.gd-zone.warm rect {
+  fill: #ffcf4a2e;
+}
+.gd-zone.cool rect {
+  fill: #9fc3ff2e;
+}
+.gd-zone.violet rect {
+  fill: #cbb5ff2e;
+}
+.gd-zone.bad rect {
+  fill: #ffa59336;
+}
+.sim-stage .gd-zone text {
+  fill: var(--soft);
+  font-size: 12px;
+  text-anchor: start;
+}
+.gd-vine > path:not(.gd-head) {
+  fill: none;
+  stroke: var(--dim);
+  stroke-linecap: round;
+}
+.gd-vine.dash > path:not(.gd-head):not(.gd-cut) {
+  stroke-dasharray: 2 7;
+}
+.gd-head {
+  fill: var(--dim);
+}
+.gd-vine.good > path:not(.gd-head) {
+  stroke: #1fa86c;
+}
+.gd-vine.good .gd-head,
+.gd-vine.good .gd-dot {
+  fill: #1fa86c;
+}
+.gd-vine.bad > path:not(.gd-head),
+.gd-vine > path.gd-cut:not(.gd-head) {
+  stroke: #e4572e;
+}
+.gd-vine > path.gd-cut:not(.gd-head) {
+  stroke-width: 4;
+}
+.gd-vine.bad .gd-head,
+.gd-vine.bad .gd-dot {
+  fill: #e4572e;
+}
+.gd-vine.warm > path:not(.gd-head) {
+  stroke: #e8a200;
+}
+.gd-vine.warm .gd-head,
+.gd-vine.warm .gd-dot {
+  fill: #e8a200;
+}
+.gd-vine.cool > path:not(.gd-head) {
+  stroke: #3f7de8;
+}
+.gd-vine.cool .gd-head,
+.gd-vine.cool .gd-dot {
+  fill: #3f7de8;
+}
+.gd-vine.violet > path:not(.gd-head) {
+  stroke: #8d63e6;
+}
+.gd-vine.violet .gd-head,
+.gd-vine.violet .gd-dot {
+  fill: #8d63e6;
+}
+.gd-dot {
+  fill: var(--ink);
+  stroke: var(--shade);
+  stroke-width: 1.5;
+}
+.sim-stage .gd-vine text {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 640;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--shade);
+  stroke-width: 5;
+}
+.gd-shade {
+  fill: #151520;
+}
+.gd-box {
+  fill: #fff;
+  stroke: #151520;
+  stroke-width: 2;
+}
+.gd-spot.good .gd-box {
+  fill: #7fe5b4;
+}
+.gd-spot.bad .gd-box {
+  fill: #ffa593;
+}
+.gd-spot.warm .gd-box {
+  fill: #ffcf4a;
+}
+.gd-spot.cool .gd-box {
+  fill: #9fc3ff;
+}
+.gd-spot.violet .gd-box {
+  fill: #cbb5ff;
+}
+.gd-spot.dim .gd-box {
+  fill: #d3d7df;
+}
+.gd-spot.off {
+  opacity: 0.42;
+}
+.gd-spot.on .gd-box {
+  stroke-width: 3.6;
+}
+.sim-stage .gd-spot text {
+  fill: #151520;
+  font-size: 13px;
+  font-weight: 680;
+  text-anchor: middle;
+}
+.sim-stage .gd-spot text.sub {
+  font-size: 10.8px;
+  font-weight: 540;
+}
+.gd-cards {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+}
+.gd-cards section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 1.6px solid var(--line);
+  border-top: 6px solid #c9ced8;
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.gd-cards section.good {
+  border-top-color: #3ecb8c;
+}
+.gd-cards section.bad {
+  border-top-color: #ff8468;
+}
+.gd-cards section.warm {
+  border-top-color: #ffcf4a;
+}
+.gd-cards section.cool {
+  border-top-color: #7eaefb;
+}
+.gd-cards section.violet {
+  border-top-color: #b698fb;
+}
+.gd-cards h4 {
+  margin: 0;
+  color: var(--soft);
+  font-size: 13.5px;
+  font-weight: 640;
+}
+.gd-cards section > b {
+  font-size: 21px;
+  line-height: 1.15;
+}
+.gd-cards p {
+  margin: 0;
+}
+.gd-cards .rg-crowd {
+  gap: 2px;
+}
+/* Everything stands in the middle, however wide the page is. */
+.gd-cards,
+.ct-rails,
+.ct-rails svg,
+.ct-calls,
+.ct-doors,
+.ct-tree,
+.ct-board,
+.ct-parts {
+  margin-inline: auto;
+}
+/* Unit 1: where to cut */
+.ct-rails {
+  width: 100%;
+  max-width: 560px;
+  margin-block: 0;
+}
+.ct-rails svg,
+.ct-calls {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+}
+.ct-rails text {
+  fill: var(--ink);
+  font-size: 12.5px;
+}
+.ct-rails text.ct-day {
+  fill: var(--soft);
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+.ct-rail {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.ct-go {
+  stroke: #1fa86c;
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+}
+.ct-wait {
+  stroke: #7eaefb;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.ct-rails circle {
+  fill: #2b62c4;
+}
+.ct-rails .bad .ct-wait {
+  stroke: #ff8468;
+}
+.ct-rails .bad circle {
+  fill: #c93f18;
+}
+.ct-rails .both .ct-wait {
+  stroke: #b698fb;
+}
+.ct-rails .both circle {
+  fill: #6a3fe0;
+}
+.ct-slip {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+}
+.ct-slip li:first-child {
+  font-weight: 680;
+}
+.ct-slip .gone {
+  color: #c93f18;
+  font-weight: 640;
+}
+.dark .ct-slip .gone {
+  color: #ff9c86;
+}
+.ct-slip .job {
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.ct-calls rect {
+  fill: #7eaefb;
+}
+.ct-calls .first {
+  fill: #b698fb;
+}
+.ct-calls .many {
+  fill: #3ecb8c;
+}
+.ct-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+}
+.ct-doors > span {
+  width: 100%;
+  font-weight: 640;
+}
+.ct-doors button {
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1.6px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+.ct-doors button[aria-pressed='true'] {
+  border-color: #1fa86c;
+  background: var(--good);
+}
+.ct-tree {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+}
+.ct-tree svg {
+  width: 100%;
+}
+.ct-tree .ground {
+  fill: var(--line);
+}
+.ct-tree .wood {
+  fill: #c98f5c;
+  stroke: #151520;
+  stroke-width: 3;
+}
+.ct-tree .crown {
+  fill: #9fb08d;
+  stroke: #151520;
+  stroke-width: 3;
+}
+.ct-tree .vine {
+  fill: none;
+  stroke: #1fa86c;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.ct-tree .bud {
+  fill: #cbb5ff;
+  stroke: #151520;
+  stroke-width: 2.4;
+}
+.ct-tree .ill .vine {
+  stroke: #e4572e;
+}
+.ct-tree .ill .bud {
+  fill: #ffa593;
+}
+.ct-tree .bloom {
+  fill: #ffcf4a;
+  stroke: #151520;
+  stroke-width: 3;
+}
+.ct-tree p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+}
+.ct-tree p code {
+  width: 74px;
+  font-size: 14px;
+}
+.ct-tree p > span {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1.6px solid var(--line);
+  border-radius: 9px;
+}
+.ct-tree p > span button {
+  min-width: 46px;
+  min-height: 34px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.ct-tree p > span button:last-child {
+  border-right: 0;
+}
+.ct-tree p > span button[aria-pressed='true'] {
+  background: var(--good);
+  font-weight: 700;
+}
+.ct-tree p.ill > span button[aria-pressed='true'] {
+  background: #ffd9cf;
+  color: #151520;
+}
+.ct-tree .fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1.6px solid #e4572e;
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.ct-tree .fix svg {
+  width: 15px;
+  height: 15px;
+}
+.ct-board {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: center;
+  width: 100%;
+  max-width: 580px;
+}
+.ct-board h4,
+.ct-parts h4 {
+  margin: 0;
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.ct-board > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ct-board button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 6px 4px 11px;
+  border: 1.8px solid #151520;
+  border-radius: 10px;
+  background: #d3d7df;
+  color: #151520;
+  font-size: 14px;
+}
+.ct-board button b {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  background: #151520;
+  color: #fff;
+  font-size: 13.5px;
+}
+.ct-board .cool,
+.ct-parts .cool {
+  background: #9fc3ff;
+}
+.ct-board .good,
+.ct-parts .good {
+  background: #7fe5b4;
+}
+.ct-board .violet,
+.ct-parts .violet {
+  background: #cbb5ff;
+}
+.ct-board .warm,
+.ct-parts .warm {
+  background: #ffcf4a;
+}
+.ct-parts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: 580px;
+}
+.ct-parts section {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 74px;
+  padding: 6px;
+  border: 1.6px solid var(--dim);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.ct-parts section.none {
+  border-style: dashed;
+  border-color: var(--line);
+}
+.ct-parts i {
+  overflow: hidden;
+  padding: 2px 4px;
+  border-radius: 5px;
+  color: #151520;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}

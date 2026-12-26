@@ -707,6 +707,14 @@ export type Sims = {
   punchcard: {}
   twonotes: {}
   warmday: {}
+  badday: {}
+  train: {}
+  threeroses: {}
+  thinline: {}
+  chattycalls: {}
+  walls: {}
+  vine: {}
+  cutshop: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4281,6 +4289,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Bring a site through a rush, a power cut and an update within twelve minutes.',
     course: 'Docker and Kubernetes',
     numbers: 'over lost copies',
+  },
+  badday: {
+    name: 'One bad day',
+    about: 'Change four habits of a program and see which of them saves the most orders',
+    course: 'Cloud-Native Architecture',
+    numbers: 'lost changes',
+  },
+  train: {
+    name: 'The release train',
+    about: 'Let finished changes wait for each other, or let every team go on its own',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wait teams shared',
+  },
+  threeroses: {
+    name: 'Three roses',
+    about: 'Take away facts until every place knows just enough about a rose',
+    course: 'Cloud-Native Architecture',
+    numbers: 'shared missing',
+  },
+  thinline: {
+    name: 'Where it’s thin',
+    about: 'Color nine jobs so that few changes cross a border',
+    course: 'Cloud-Native Architecture',
+    numbers: 'crossing parts biggest',
+  },
+  chattycalls: {
+    name: 'The price of a question',
+    about: 'Move the prices far away and count the trips',
+    course: 'Cloud-Native Architecture',
+    numbers: 'ms items away city',
+  },
+  walls: {
+    name: 'Walls inside one house',
+    about: 'Close shortcuts between rooms, and see which of them were worth it',
+    course: 'Cloud-Native Architecture',
+    numbers: 'broken days desks',
+  },
+  vine: {
+    name: 'A vine around an old tree',
+    about: 'Move six paths to a new program, a small share first',
+    course: 'Cloud-Native Architecture',
+    numbers: 'old moved hurt',
+  },
+  cutshop: {
+    name: 'Cut the flower shop',
+    about: 'Put eleven jobs into programs and keep an eye on four limits',
+    course: 'Cloud-Native Architecture',
+    numbers: 'wait ms care waste',
   },
 }
 export type Sim<K extends SimName = SimName> = {
