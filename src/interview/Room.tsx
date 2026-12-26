@@ -107,12 +107,18 @@ function Design({ c, at, look }: { c: Case; at?: number[]; look?: Show }) {
   const { nodes, arrows: ways, zones } = c.plan as Extract<Case['plan'], { art: 'wire' }>
   const fresh = i ? c.steps[i - 1][2] : 0
   const sketch = look ?? (at ? undefined : c.looks?.[i])
+  // Tables, timelines and code need more room than the column next to the plan has.
+  const roomy = sketch && (!('art' in sketch) || ['runs', 'code'].includes(sketch.art))
   const hot = at ?? nodes.map((_, k) => k).filter((k) => k >= fresh && k < parts)
   return (
     <>
-      <div className={sketch && 'iv-board'}>
+      <div className={sketch && (roomy ? 'iv-board roomy' : 'iv-board')}>
         <Wire nodes={nodes} arrows={ways} zones={zones} hot={hot} upTo={[parts, arrows]} />
-        {sketch && ('art' in sketch ? <Illustration a={sketch} /> : <Picture show={sketch} />)}
+        {sketch && (
+          <div className="iv-sketch">
+            {'art' in sketch ? <Illustration a={sketch} /> : <Picture show={sketch} />}
+          </div>
+        )}
       </div>
       {!at && (
         <div className="iv-step">

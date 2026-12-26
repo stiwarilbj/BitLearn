@@ -225,8 +225,8 @@ const all: Case[] = [
         : `Added up, at least one of ${services === 1 ? 'them' : `the ${services}`} is ill for about ${n0(bad)} hours a year. ${limit > 1000 ? `And with a limit of ${time(limit / 1000)}, everybody waits that long each time.` : 'With a short limit, that costs one gray corner, and not the whole wall.'}`
     },
     plan: wire(
-      'Board:0:0|Collector:1:0|Calls:2:0|Vehicles:2:1|Last values:0:1|Traffic, beds, …:1:1',
-      '1>0 whole picture|1>2 at once|1>3 at once|1>4 remember|5>1 300 ms at most',
+      'Board:0:0|Collector:1:0|Calls:2:0|Vehicles:2:1|Traffic, beds, …:1:1|Last values:0:1',
+      '1>0 whole picture|1>2 at once|1>3 at once|4>1 300 ms at most|1>5 remember',
       [1],
     ),
     steps: [
@@ -239,8 +239,8 @@ const all: Case[] = [
       [
         'Everybody gets a deadline',
         'Each service gets 300 ms. Whoever isn’t done by then is left out this time, and the call is really ended, so it doesn’t go on working for nobody. For what’s missing, the collector uses the last value it has. The next round comes in two seconds anyway.',
-        6,
         5,
+        4,
       ],
       [
         'Show the age, not a gray wall',
@@ -282,7 +282,7 @@ const all: Case[] = [
         weak: 'Then we’ll wait a bit between the retries.',
         strong:
           'The board asks again in two seconds anyway. So it doesn’t need a single retry. For services that ask only once, one retry is fine, and only in one place. If the collector, the library and the mesh each try three times, that’s 27 requests instead of one.',
-        at: [1, 5],
+        at: [1, 4],
         look: columns('No retry:1|One place:3|Three places:27', '', 'requests for one question'),
       },
       {

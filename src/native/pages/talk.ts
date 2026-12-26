@@ -499,7 +499,7 @@ So keep a little time in reserve for your plan B. A plan B that starts when the 
 In an interview, this looks like a question about speed. It’s mostly a question about manners: who may keep the table waiting, and who’s allowed to be missing?`,
         mock(
           'phone Posy',
-          'h Good morning\ncard Spring bouquets | from $39\ntext Delivered tomorrow\nrow Reviews | 4.8\ntext You have 120 points\nmain Send flowers',
+          'h Good morning\nrow Spring bouquets | from $39\np Delivered tomorrow\nrow Reviews | 4.8\np You have 120 points\nmain Send flowers',
         ),
       ),
       page(

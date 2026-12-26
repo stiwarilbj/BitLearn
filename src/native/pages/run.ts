@@ -462,7 +462,7 @@ After that, you know what to do with the other eight days. And a list of what yo
 
 That’s also how you’d end the interview. Say what you’d look at afterward, and what you’d do differently with more time. Cloud native was never about owning as many tools as possible. It’s being able to change a big thing in small steps, every day, without holding your breath. If you can explain that with a bouquet of peonies, you’re ready.`,
         tiles(
-          ':swap: Cut=Along the teams|:letters: Talk=Letters, if nobody has to wait|:memory: Data=One owner, many copies|:wipe: Breathe=Count the line|:folder: Road=One good way for all|:target: Watch=Follow one order',
+          ':swap: Cut=Along the teams|:letters: Talk=Letters, if nobody has to wait|:memory: Data=One owner, many copies|:wipe: Breathe=Count the line|:target: Run=One good way for all, and follow each order',
         ),
       ),
     ],

@@ -528,10 +528,13 @@
   min-width: 0;
 }
 .iv-board .rd-code {
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
   font-size: 0.84em;
 }
 @media (min-width: 996px) {
-  .iv-board {
+  .iv-board:not(.roomy) {
     grid-template-columns: 1fr 292px;
   }
 }
