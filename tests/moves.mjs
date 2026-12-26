@@ -1149,6 +1149,17 @@ export const moves = {
     'The font for covers > A newer Python > The job at 3 am > Replace all four',
   '1618 Prepare for a bad Thursday':
     'Network and firewall > Shop machines > Names and certificates > Passwords and keys > Roles and rights > in another one > Rehearsals=2',
+  '1619 The main database goes dark':
+    'an understudy next door > They switch over by themselves > 5 seconds > The shop dials again',
+  '1620 Newsletter at six': 'in one shared pantry > At most this many=9',
+  '1621 Six terabytes for one number':
+    'column by column > A separate folder for each month > date, city and price',
+  '1622 What do you write on the drawers?': 'the customer > Inside the drawer',
+  '1623 Eight times as many visitors':
+    'Visitors on sale day=8 > More: machines > More: helpers at once > More: emails a day > Ask this long before the sale=7 > Four boxes share',
+  '1624 An afternoon without a control room': 'three > by a switch at the door',
+  '1625 Where do ten years belong?':
+    'This year: Columns > Years 2 and 3: Main database > Years 2 and 3: Drawers > Years 2 and 3: Columns > Years 4 to 10: Main database > Years 4 to 10: Columns',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

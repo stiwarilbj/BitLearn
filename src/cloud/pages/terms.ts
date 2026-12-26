@@ -118,4 +118,20 @@ export const terms: Record<string, string> = {
   module: 'A building block of a recipe with a few inputs. It’s written once and used many times.',
   immutable:
     'Never changed after it’s been started. If something has to be different, a new one takes its place.',
+  standby:
+    'A second database in another house that has every entry right away. It takes over when the main one fails.',
+  partition:
+    'A part of the data with its own place, for example a folder for each month. Whatever isn’t asked for stays closed.',
+  'key-value store':
+    'A database that finds things by their label only. It’s very fast, as long as you know the label.',
+  'hot partition':
+    'One part of a database that gets most of the work, while the other parts have nothing to do.',
+  quota:
+    'A limit on how much of something an account may use. Some can be raised if you ask, others can’t.',
+  'control plane':
+    'The part of a cloud in which things are created, changed and deleted. It’s complex and fails more often.',
+  'data plane':
+    'The part of a cloud that does the daily work, such as answering visitors and reading files.',
+  'static stability':
+    'Building so that a failure needs no action. Whatever is needed is already running.',
 }

@@ -566,6 +566,13 @@ const views: { [K in SimName]: View<K> } = {
   kitchens: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.KitchensSim }))),
   replaceit: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.ReplaceitSim }))),
   fromnothing: lazy(() => import('./Recipe.tsx').then((m) => ({ default: m.FromnothingSim }))),
+  flipover: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.FlipoverSim }))),
+  apart: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.ApartSim }))),
+  scanned: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.ScannedSim }))),
+  tablekeys: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.TablekeysSim }))),
+  quota: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.QuotaSim }))),
+  control: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.ControlSim }))),
+  oldorders: lazy(() => import('./Managed.tsx').then((m) => ({ default: m.OldordersSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

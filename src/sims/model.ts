@@ -675,6 +675,13 @@ export type Sims = {
   kitchens: {}
   replaceit: {}
   fromnothing: {}
+  flipover: {}
+  apart: {}
+  scanned: {}
+  tablekeys: {}
+  quota: {}
+  control: {}
+  oldorders: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4057,6 +4064,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Prepare for the day when the whole account is gone',
     course: 'Cloud Computing',
     numbers: 'hours days',
+  },
+  flipover: {
+    name: 'The understudy',
+    about: 'Let a second database step in when the first one goes dark',
+    course: 'Cloud Computing',
+    numbers: 'back lost',
+  },
+  apart: {
+    name: 'The stove and the pantry',
+    about: 'Run a database with and without a shared store of data',
+    course: 'Cloud Computing',
+    numbers: 'waiting cost data',
+  },
+  scanned: {
+    name: 'Read less, pay less',
+    about: 'Ask one question about March and watch how much is read for it',
+    course: 'Cloud Computing',
+    numbers: 'cost',
+  },
+  tablekeys: {
+    name: 'A drawer with a good name',
+    about: 'Choose what decides in which drawer an order ends up',
+    course: 'Cloud Computing',
+    numbers: 'open read hottest',
+  },
+  quota: {
+    name: 'The limit nobody read',
+    about: 'Prepare five limits for eight times as many visitors',
+    course: 'Cloud Computing',
+    numbers: 'times blocked asked before',
+  },
+  control: {
+    name: 'When the control room goes dark',
+    about: 'Survive an afternoon on which nothing new can be started',
+    course: 'Cloud Computing',
+    numbers: 'lost total ok',
+  },
+  oldorders: {
+    name: 'Ten years of orders',
+    about: 'Spread ten years over four kinds of storage',
+    course: 'Cloud Computing',
+    numbers: 'cost ok',
   },
 }
 export type Sim<K extends SimName = SimName> = {

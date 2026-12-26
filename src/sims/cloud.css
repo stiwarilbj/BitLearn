@@ -1490,3 +1490,155 @@
 .rc-plan strong {
   color: inherit;
 }
+
+/* A year of orders as a shelf: columns side by side, months from top to bottom */
+.mg-scan {
+  display: grid;
+  gap: 2px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+.mg-scan p {
+  display: grid;
+  grid-template-columns: 16px repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+  margin: 0;
+}
+.mg-scan b,
+.mg-scan small,
+.mg-scan span {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+.mg-scan small {
+  color: var(--soft);
+}
+.mg-scan i {
+  position: relative;
+  height: 15px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.mg-scan i.read {
+  background: #ffd04a;
+}
+.mg-scan i.want {
+  background: #57c99a;
+}
+.mg-scan i.want::after {
+  position: absolute;
+  inset: 4px calc(50% - 3.5px);
+  border-radius: 50%;
+  background: #15171b;
+  content: '';
+}
+
+/* Four drawers with small cards in them */
+.mg-drawers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 580px);
+  margin: 0 auto;
+}
+.mg-drawers section {
+  padding: 7px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+.mg-drawers h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.mg-drawers small {
+  display: block;
+  color: var(--soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.mg-drawers div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.mg-drawers i {
+  width: 25px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.mg-drawers i.eva {
+  background: #ffd04a;
+  color: #15171b;
+}
+.mg-drawers i.today {
+  background: #9fc3ff;
+  color: #15171b;
+}
+
+/* Which years are kept where */
+.mg-homes table {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  border-spacing: 5px;
+  border-collapse: separate;
+  table-layout: fixed;
+}
+.mg-homes th {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mg-homes tbody th {
+  text-align: left;
+}
+.mg-homes small {
+  display: block;
+  color: inherit;
+  font-weight: 500;
+}
+.mg-homes button {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mg-homes button[aria-pressed='true'] {
+  border-color: #15171b;
+  background: #82e6b5;
+  color: #15171b;
+}
+.mg-homes button.main {
+  background: #ff9c86 !important;
+}
+.mg-homes button.keys {
+  background: #ffd04a !important;
+}
+.mg-homes button.deep {
+  background: #9fc3ff !important;
+}
+@media (max-width: 600px) {
+  .mg-drawers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mg-homes table {
+    border-spacing: 3px;
+  }
+  .mg-homes th {
+    font-size: 12.5px;
+  }
+}
