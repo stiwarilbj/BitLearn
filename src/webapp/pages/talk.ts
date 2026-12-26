@@ -37,7 +37,7 @@ Out there, thousands of phones still have the app from last year. Nobody has upd
         compare(
           'Today’s app=Asks for names, gets names.',
           'Last year’s app=Asks for a number, gets a list, and shows nonsense.',
-          mock('phone Saturday', 'p Coming:\nitem Noor\nitem Ben\nitem Mina'),
+          mock('phone Saturday', 'p Coming:\nrow Noor\nrow Ben\nrow Mina'),
           mock('phone Saturday', 'p Coming:\nbig Noor,Ben,Mina\np guests\nalert ??? seats free'),
         ),
       ),
@@ -464,10 +464,10 @@ A request gets there, and its answer doesn’t. A phone sleeps for ten minutes. 
             mock(
               'phone Potluck',
               [
-                'item Soup, Noor\nquiet Bread, you · later',
-                'item Soup, Noor\nquiet Bread, you · later\ntip 1 in the outbox',
-                'item Soup, Noor\nquiet Bread, you · sending …',
-                'item Soup, Noor\nitem Bread, you\nok All sent',
+                'row Soup, Noor\nquiet Bread, you · later',
+                'row Soup, Noor\nquiet Bread, you · later\ntip 1 in the outbox',
+                'row Soup, Noor\nquiet Bread, you · sending …',
+                'row Soup, Noor\nrow Bread, you\nok All sent',
               ][i],
             ),
         ),

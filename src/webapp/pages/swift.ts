@@ -71,7 +71,7 @@ A recipe that’s the same for a year belongs in the display case. A guest list 
           (i) =>
             mock(
               'phone Saturday',
-              `h Saturday\nitem Soup\nitem Bread\n${i === 1 ? 'quiet' : 'main'} Count me in\n${['quiet Looks finished', 'alert Tap … nothing', 'tip Connected', 'ok You’re in!'][i]}`,
+              `h Saturday\nrow Soup\nrow Bread\n${i === 1 ? 'quiet' : 'main'} Count me in\n${['quiet Looks finished', 'alert Tap … nothing', 'tip Connected', 'ok You’re in!'][i]}`,
             ),
         ),
       ),
@@ -110,7 +110,7 @@ Theo might mean: I see nothing for a long time. Or: I tap, and nothing happens. 
                 'quiet …',
                 'h Pumpkin soup\np For six people',
                 'h Pumpkin soup\npic Soup\np For six people',
-                'h Pumpkin soup\npic Soup\np For six people\nitem 14 comments\nquiet Imprint',
+                'h Pumpkin soup\npic Soup\np For six people\nrow 14 comments\nquiet Imprint',
               ][i],
             ),
         ),
@@ -241,7 +241,7 @@ For an answer from the server, gray bars as tall as the real rows will do. And w
         flip(
           'You tapped=Below your finger, the comments unfold. You expected that.',
           'Nobody tapped=The same movement, out of nowhere. It counts.',
-          mock('card', 'h Pumpkin soup\nmain Hide comments\nitem Lovely!\nitem More salt'),
+          mock('card', 'h Pumpkin soup\nmain Hide comments\nrow Lovely!\nrow More salt'),
           mock('card', 'alert Two seats left!\nh Pumpkin soup\nmain Show comments'),
         ),
       ),
@@ -357,7 +357,7 @@ And the server keeps understanding the old forms for a while, just like in “An
               [
                 'h Welcome!\nfield Comment | \nquiet (Where’s my text?)',
                 'tip There’s a new version. Load now?\nfield Comment | Dear all, on Sat …',
-                'h Guest list\nitem Noor\nitem Ben\nquiet v4',
+                'h Guest list\nrow Noor\nrow Ben\nquiet v4',
               ][i],
             ),
         ),

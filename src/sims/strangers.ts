@@ -150,7 +150,8 @@ export function lands(spot: SpotKey, how: Packing, comment: string): 'good' | 'o
     return 'good'
   }
   if (how === 'json') return 'good'
-  if (s.includes('"') || /<\//.test(s)) return 'bad'
+  // Only the end tag of a script would end the program early. Other tags are just letters there.
+  if (s.includes('"') || /<\/script|<!--/i.test(s)) return 'bad'
   return s !== comment ? 'odd' : 'good'
 }
 export function harvest(plan: Record<SpotKey, Packing>) {

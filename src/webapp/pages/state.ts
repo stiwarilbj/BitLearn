@@ -312,8 +312,8 @@ The opposite is no better. A large photo fills the whole screen, somebody presse
         flip(
           'Only the address=The list loads from the top. Dish number 34 has to be found all over again.',
           'The whole place=The list stands where it was. Dish 34 is still in the middle of the screen.',
-          mock('phone Dishes', 'field Filter | \nitem 1 Roast\nitem 2 Soup\nitem 3 Stew'),
-          mock('phone Dishes', 'field Filter | veg\nitem 33 Salad\nitem 34 Lentil pie\nitem 35 Rice'),
+          mock('phone Dishes', 'field Filter | \nrow 1 Roast\nrow 2 Soup\nrow 3 Stew'),
+          mock('phone Dishes', 'field Filter | veg\nrow 33 Salad\nrow 34 Lentil pie\nrow 35 Rice'),
         ),
       ),
     ],
@@ -444,9 +444,9 @@ Such a list of states with arrows between them is called a [[state machine]]. Th
             mock(
               'phone Dishes',
               [
-                'p Looking for “soup” …\nblank\nblank',
+                'p Looking for “soup” …\ngap.big',
                 'alert No connection\nmain Try again',
-                'item Pumpkin soup\nitem Tomato soup\nitem Lentil soup',
+                'row Pumpkin soup\nrow Tomato soup\nrow Lentil soup',
               ][i],
             ),
         ),

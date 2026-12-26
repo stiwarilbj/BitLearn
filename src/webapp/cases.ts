@@ -532,7 +532,7 @@ const all: Case[] = [
     looks: [
       mock(
         'page Library',
-        'field Title or author | mom\nitem Momo\nitem Moments of being\nquiet 214 books',
+        'field Title or author | mom\nrow Momo\nrow Moments of being\nquiet 214 books',
       ),
       code(
         'const mine = ++latest\nconst books = await search(text)\nif (mine === latest) show(books)',
@@ -540,7 +540,7 @@ const all: Case[] = [
       ),
       mock(
         'page Library',
-        'field Title or author | momo\nitem Momo\nrow Shelf | K 12\nok 3 of 5 copies are here',
+        'field Title or author | momo\nrow Momo\nrow Shelf | K 12\nok 3 of 5 copies are here',
       ),
     ],
     twists: [
@@ -683,7 +683,7 @@ const all: Case[] = [
       mock('page Market square', 'big Thank you, Theo!\np “<h1>For the old dogs</h1>”\nquiet $7'),
       mock(
         'phone Shelter',
-        'h New words\nitem “For the old dogs”\npair Take away | Show now\nbar 60 | Shown in 24 seconds',
+        'h New words\nrow “For the old dogs”\npair Take away | Show now\nbar 60 | Shown in 24 seconds',
       ),
     ],
     twists: [
