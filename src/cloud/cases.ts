@@ -247,7 +247,7 @@ const all: Case[] = [
       ),
       term(
         'monthly check',
-        '$ compare --city two --pick 50\n49 the same\n 1 missing: 87002, on its way for 3 min\n\nslowest copy this month   6 min',
+        '$ compare --city two --pick 50\n49 the same\n 1 on its way for 3 min\n\nslowest this month: 6 min',
         [2],
       ),
     ],
@@ -980,7 +980,7 @@ const all: Case[] = [
       columns('Downloads:14580|Diaries:3600|Servers:1400|Rest:500', ' dollars', 'last month'),
       term(
         'one game in a hundred',
-        'before   7,200 GB a month\n         read by nobody\n\nafter       80 GB a month\n         all 212 errors kept',
+        'before  7,200 GB a month\n        read by nobody\n\nafter      80 GB a month\n        all errors kept',
         [3],
       ),
       mock(
@@ -1124,7 +1124,7 @@ const all: Case[] = [
     looks: [
       term(
         'plan',
-        '$ plan\n+ network       vote\n+ database      votes     locked\n+ machines      vote      4\n\n3 to add, 0 to change, 0 to delete',
+        '$ plan\n+ network       vote\n+ database      votes     locked\n+ machines      vote      4\n\n3 to add, 0 to delete',
         [2],
       ),
       mock(
@@ -1159,7 +1159,7 @@ const all: Case[] = [
         at: [1, 6],
         look: term(
           'plan',
-          '-/+ database "votes"\n      name: votes -> citizen-votes\n      # must be replaced\n\n1 to add, 1 to delete',
+          '-/+ database "votes"\n  name -> citizen-votes\n  # must be replaced\n\n1 to add, 1 to delete',
           [2, 4],
         ),
       },
@@ -1284,7 +1284,7 @@ const all: Case[] = [
       code('{ "bike": 4711,\n  "square": "u2edk7",\n  "free": true,\n  "seen": "08:02:10" }', [1]),
       term(
         'columns',
-        '$ ask --estimate "empty stations in May"\nfolders read      31 of 90\ncolumns read       2 of 9\ncosts             $0.02',
+        '$ ask --estimate may.sql\nfolders read      31 of 90\ncolumns read       2 of 9\ncosts             $0.02',
         [3],
       ),
       mock(
@@ -1459,7 +1459,7 @@ const all: Case[] = [
         at: [2, 6],
         look: term(
           'new against old',
-          '1,000 orders\n  988 labels the same\n   12 different: all beans\n\nrule found: beans get "keep dry"',
+          '1,000 orders\n  988 labels the same\n   12 different: all beans\n\nnew rule: keep beans dry',
           [2],
         ),
       },
