@@ -582,6 +582,14 @@ export type Sims = {
   doorcheck: {}
   draft: {}
   saturday: {}
+  derived: {}
+  picture: {}
+  spot: {}
+  home: {}
+  trail: {}
+  timetravel: {}
+  ghosts: {}
+  liar: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -3404,6 +3412,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Set up a form so that six unlucky people all get onto the list',
     course: 'Web Applications',
     numbers: 'made',
+  },
+  derived: {
+    name: 'Who updates the number?',
+    about: 'Let guests come and go, and see which numbers on the page fall behind',
+    course: 'Web Applications',
+    numbers: 'wrong notes events',
+  },
+  picture: {
+    name: 'The page is a picture',
+    about: 'Edit the data of a dinner as text, and the page is drawn again with every key',
+    course: 'Web Applications',
+    numbers: 'guests full twice missing',
+  },
+  spot: {
+    name: 'Notes that wander',
+    about: 'A real list with real fields: choose how rows are recognized, then let somebody join',
+    course: 'Web Applications',
+    numbers: 'joined mixed born',
+  },
+  home: {
+    name: 'Five things and four homes',
+    about:
+      'Decide where each piece of state is kept, then reload, share the link and visit as somebody else',
+    course: 'Web Applications',
+    numbers: 'wrong',
+  },
+  trail: {
+    name: 'What Back brings back',
+    about: 'Decide which steps leave a page in the history, then press Back like Mina does',
+    course: 'Web Applications',
+    numbers: 'surprises presses out',
+  },
+  timetravel: {
+    name: 'A tablecloth with a past',
+    about: 'Paint a tablecloth, undo it, and compare three ways to keep the old versions',
+    course: 'Web Applications',
+    numbers: 'painted undone memory',
+  },
+  ghosts: {
+    name: 'Screens that can’t exist',
+    about: 'Drive a page with three switches into nonsense, then try it with one word',
+    course: 'Web Applications',
+    numbers: 'events failures ghosts',
+  },
+  liar: {
+    name: 'Five phones, one dinner',
+    about: 'Find out why five guests see five different things, and repair the app until they agree',
+    course: 'Web Applications',
+    numbers: 'right',
   },
 }
 export type Sim<K extends SimName = SimName> = {

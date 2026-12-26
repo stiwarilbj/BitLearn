@@ -995,6 +995,21 @@ export const moves = {
     'On this device > On the server > after each pause > Delete it after sending',
   '1525 Send in the six guests':
     'After the first press > Each field says > Real labels > After a mistake, jump > Keep a draft > Empty the form > No pasting > All six',
+  '1526 An evening with three numbers':
+    'Always work out: Guests > Always work out: Seats free > Always work out: Slices > A whole evening',
+  '1527 Four seats, no soup twice':
+    'The data={"day":"Saturday","seats":4,"guests":[{"name":"Noor","brings":"soup"},{"name":"Ben","brings":"bread"},{"name":"Mina","brings":"salad"},{"name":"Theo","brings":"pie"}]}',
+  '1528 Ada joins at the top': 'the guest > Ada joins at the top',
+  '1529 Find a home for five things':
+    'Filter: vegetarian: Address > Dark colors: Device > The guest list: Server > A half-written note: Device',
+  '1530 Mina presses Back':
+    'Typing in the filter leaves behind/swap the address > Enlarging the photo leaves behind/new page > Back*3',
+  '1531 Paint a tablecloth, then change your mind':
+    'copy only the row > Row 1, square 1 > Row 1, square 2 > Row 2, square 3 > Row 3, square 4 > Undo*2',
+  '1532 Drive the page into nonsense':
+    'one word > Search > It fails > Search > The answer comes > Search',
+  '1533 Five phones, five stories':
+    'Work out the number > Each row gets > The filter goes > Take a new list > One word for',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

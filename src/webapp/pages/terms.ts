@@ -44,4 +44,17 @@ export const terms: Record<string, string> = {
     'Wait until something has been quiet for a while, and only then react once. Each new event starts the wait again.',
   throttle:
     'React at a steady pace at most, for example ten times a second, however many events come in.',
+  state:
+    'Everything a page knows at the moment: the list of guests, the text in a field, whether a menu is open.',
+  'derived value':
+    'A value that can be worked out from others, such as the number of guests from the list. It doesn’t have to be stored.',
+  declarative: 'You describe what the result should look like, and not each step on the way there.',
+  reconciliation:
+    'Comparing the tree that is on the page with the one that is wanted, and changing only the difference.',
+  'list key': 'A name tag for each row of a list, by which a library recognizes it in the next picture.',
+  'history api':
+    'The functions with which a page can add an entry to the browser’s history or change the top one, without loading anything.',
+  immutability: 'Data is never changed, only replaced by a new version. The old one stays as it was.',
+  'state machine':
+    'A list of states with arrows between them. The page is always in exactly one, and only the arrows lead to others.',
 }
