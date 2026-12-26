@@ -93,4 +93,9 @@ export const terms: Record<string, string> = {
   event:
     'A short message that something has happened, such as “order paid”. The sender doesn’t know who’s listening.',
   saga: 'A process with several steps in different systems. For each step, there’s one that undoes it.',
+  policy:
+    'A list of rules about who may do what with which things. A program checks it for every single request.',
+  'least privilege': 'Everybody gets the rights they need for their work, and no others.',
+  'confused deputy': 'An honest program with many rights is tricked into using them for somebody else.',
+  'blast radius': 'Everything that’s affected when one part is broken or taken over.',
 }

@@ -66,7 +66,7 @@ export function BadgeSim({ set: _ }: { set: Sims['badge'] }) {
             spans: e.badge ? [{ from: h(m.pause[0]), to: h(m.pause[1]), look: 'dim' }] : [],
           },
         ]}
-        marks={[{ at: h(m.theft), say: 'copied' }]}
+        marks={[{ at: h(m.theft), show: '10:20', say: 'copied' }]}
       />
       <Stats
         items={[
@@ -115,16 +115,14 @@ export function VerdictSim({ set: _ }: { set: Sims['verdict'] }) {
       <Head>What the page program wants to do</Head>
       <Grid
         label="Six requests and what the rules say"
-        head={['', 'Request', 'Answer', 'Because of', 'As wished?']}
+        head={['Request', 'Answer', '']}
         rows={now.rows.map((r) => ({
           key: r.act + r.what,
           hue: r.right ? 'good' : 'bad',
           cells: [
-            r.act,
-            r.what,
-            r.may ? 'yes' : 'no',
-            r.by === undefined ? 'no rule' : 'rule ' + (r.by + 1),
-            r.right ? '✓' : r.want ? 'should be yes' : 'should be no',
+            `${r.act} ${r.what}`,
+            (r.may ? 'yes, ' : 'no, ') + (r.by === undefined ? 'no rule fits' : 'rule ' + (r.by + 1)),
+            r.right ? '✓' : '✗',
           ],
         }))}
       />
@@ -181,7 +179,7 @@ export function TrimstarSim({ set: _ }: { set: Sims['trimstar'] }) {
           return {
             on: !gone.includes(k),
             hue: seen ? 'good' : 'warm',
-            say: gone.includes(k) ? '' : seen ? (u[3] > 999 ? 'often' : u[3] + ' ×') : 'never',
+            say: gone.includes(k) ? '' : seen ? (u[3] > 999 ? 'often' : u[3] + ' ×') : '0',
           }
         }}
         tap={(i, j) => change(flip(gone, i * m.verbs.length + j))}

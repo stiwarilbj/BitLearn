@@ -45,7 +45,8 @@ export function Times(p: {
   label: string
   end: number
   rows: { name: string; spans: Span[] }[]
-  marks?: { at: number; say: string }[]
+  // `show` replaces the number, for example with a clock time.
+  marks?: { at: number; say: string; show?: string }[]
   unit?: string
 }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((k) => Math.round(p.end * k))
@@ -91,7 +92,7 @@ export function Times(p: {
         <ul>
           {p.marks.map((m, i) => (
             <li key={i}>
-              <b>{m.at.toLocaleString('en-US')}</b> {m.say}
+              <b>{m.show ?? m.at.toLocaleString('en-US')}</b> {m.say}
             </li>
           ))}
         </ul>

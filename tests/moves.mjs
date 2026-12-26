@@ -1112,6 +1112,19 @@ export const moves = {
   '1595 Four steps and three bad days':
     'More: Tries for each step*2 > Give it back > Pay it back > Write down each finished step',
   '1596 Build the way of an order': 'In between > Make the pages > Can’t be read > Print',
+  '1597 Somebody copies it at 10:20':
+    'a badge that expires > A badge is valid for=2 > Fetch the next badge > It only opens the photos',
+  '1598 Three rules for six requests':
+    'Rule 1=allow read photos/* > Rule 2=allow read,write pages/* > Rule 3=deny * photos/private/*',
+  '1599 Take away what nobody uses': '365 days > Take away what wasn’t used > Let a year go by',
+  '1600 Three visitors, one guest': 'Countwell > Only with the number > At Countwell: the program',
+  '1601 One picture for everybody': 'A front door that hands out > Main lock for the whole account',
+  '1602 Spread six things over four accounts':
+    'Playground > Test data > Diaries*2 > Backups*3 > the playground’s key leaks',
+  '1603 Change the lock at noon':
+    'Add a second one > Give Shop the new > Give Printer the new > Give Mail the new > Who still uses the old one? > Give Night report the new > Delete the old one',
+  '1604 Close seven ways in':
+    'Give the nightly backup > Main login > Open session > Key from two years > Newsletter tool > Second factor > Guest at the print shop',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
