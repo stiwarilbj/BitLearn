@@ -1334,6 +1334,20 @@ export const moves = {
     'Pretend that a missing word is there > Complain only once per line > go on with the next line',
   '1738 Change as little as you can':
     'Minnow code~flash(9)~flash(8) > Minnow code~flash(8)~flash(9) > Minnow code~  }\n}~  }\n',
+  '1739 Bring both trees together':
+    'Drop the brackets > Skip parts with a single child > Move the sign up',
+  '1740 Calculate it with as few cups as you can':
+    '4, part 8 > 5, part 9 > *, part 7 > 3, part 6 > +, part 5 > 2, part 4 > *, part 3 > 1, part 2 > +, part 1 > Parent first > Parent in the middle > Parent last',
+  '1741 Make all three agree': 'Minnow code~signal() {~signal(fog) { > Minnow code~signal()~signal(fog)',
+  '1742 Search four drawers deep':
+    'Minnow code~flash(fog + extra)~repeat extra {\n      flash(fog)\n    } > Step*40',
+  '1743 Read it only once': 'Move beam up*4 > Move signal up*3 > Move night down*2 > Announce pong',
+  '1744 Fill three backpacks':
+    'Next round*3 > a copy of its value > Next round*3 > the variable itself > a new one in each round > Next round*3',
+  '1745 Tune the hint':
+    'Slips that are allowed=3 > Two swapped letters are one slip > Longer words may have more',
+  '1746 Rename it by hand':
+    'fog in line 2, number 1 > fog in line 3, number 2 > fog in line 11, number 1 > New name for fog=gap',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

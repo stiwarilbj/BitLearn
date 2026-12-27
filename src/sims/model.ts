@@ -795,6 +795,14 @@ export type Sims = {
   twomoves: {}
   keepgoing: {}
   onlychanged: {}
+  bracketshome: {}
+  handwalk: {}
+  whichone: {}
+  drawers: {}
+  twopasses: {}
+  backpacks: {}
+  didyoumean: {}
+  renameall: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4905,6 +4913,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Edit a program, and see which parts of its tree can stay',
     course: 'Compiler Design',
     numbers: 'small big',
+  },
+  bracketshome: {
+    name: 'The brackets can go home',
+    about: 'Take away everything a tree doesn’t need, until two different texts have the same tree',
+    course: 'Compiler Design',
+    numbers: 'same most',
+  },
+  handwalk: {
+    name: 'Three ways through a tree',
+    about:
+      'Calculate a tree by tapping its parts, with as few cups as possible, and compare three walks',
+    course: 'Compiler Design',
+    numbers: 'walks cups',
+  },
+  whichone: {
+    name: 'Which one is meant?',
+    about: 'Change a program until three different rules for names agree about it',
+    course: 'Compiler Design',
+    numbers: 'agree lights',
+  },
+  drawers: {
+    name: 'A pile of drawers',
+    about: 'Write a program, and watch how a compiler looks for each name in a pile of drawers',
+    course: 'Compiler Design',
+    numbers: 'deep',
+  },
+  twopasses: {
+    name: 'Used before it was written',
+    about: 'Sort functions in a file so that a compiler can read it only once',
+    course: 'Compiler Design',
+    numbers: 'notes passes wrong',
+  },
+  backpacks: {
+    name: 'Names that travel along',
+    about: 'Make functions in a loop, and choose what goes into their backpacks',
+    course: 'Compiler Design',
+    numbers: 'threes ways',
+  },
+  didyoumean: {
+    name: 'Did you mean this?',
+    about: 'Tune the rules for a helpful hint until eight typed words are handled right',
+    course: 'Compiler Design',
+    numbers: 'right',
+  },
+  renameall: {
+    name: 'Rename it everywhere',
+    about: 'Rename a variable in a program where the same three letters appear nine times',
+    course: 'Compiler Design',
+    numbers: 'caught right',
   },
 }
 export type Sim<K extends SimName = SimName> = {

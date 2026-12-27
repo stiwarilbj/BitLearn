@@ -686,6 +686,14 @@ const views: { [K in SimName]: View<K> } = {
   twomoves: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.TwomovesSim }))),
   keepgoing: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.KeepgoingSim }))),
   onlychanged: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.OnlychangedSim }))),
+  bracketshome: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.BracketshomeSim }))),
+  handwalk: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.HandwalkSim }))),
+  whichone: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.WhichoneSim }))),
+  drawers: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.DrawersSim }))),
+  twopasses: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.TwopassesSim }))),
+  backpacks: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.BackpacksSim }))),
+  didyoumean: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.DidyoumeanSim }))),
+  renameall: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.RenameallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

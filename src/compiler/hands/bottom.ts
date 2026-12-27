@@ -276,7 +276,7 @@ repeat 2 {
   dark(1 ~>   dark(1)`,
         'Lamp: light 3',
       ),
-      'Without the second message, you’d have fixed one bracket, run it again, and found out that there’s more. With twenty mistakes, that’s twenty rounds.',
+      'Without the second message, you’d have fixed one of them, run it again, and found out that there’s more. With twenty mistakes, that’s twenty rounds.',
     ),
   ],
   1738: [

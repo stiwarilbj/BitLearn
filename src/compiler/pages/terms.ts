@@ -73,4 +73,15 @@ export const terms: Record<string, string> = {
     'A way of going on after a mistake: skip words until a safe place, such as the next line.',
   'incremental parsing':
     'Changing an existing tree after an edit, in place of building it from scratch.',
+  ast: 'Short for abstract syntax tree: a tree with only the things that matter for the meaning. Brackets and commas are gone.',
+  scope: 'The part of a program in which a name can be used.',
+  shadowing: 'When an inner name hides an outer one that’s called the same.',
+  'symbol table':
+    'The compiler’s notebook about names: what each one is, its type, and where it was made.',
+  'forward declaration': 'A line that only announces a function, so that others can already call it.',
+  closure: 'A function together with the variables from outside that it still needs.',
+  'edit distance':
+    'How many letters have to be added, removed or changed to get from one word to another.',
+  'language server':
+    'A program that knows a language and answers an editor’s questions about your code.',
 }

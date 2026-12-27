@@ -694,12 +694,12 @@ export const keys = (s: string, who = 'Owner|Group|Everyone else', folder = fals
 // under each: twig('(+ 2 3)::brackets first|(* 2 3)::…'). A sign is an op, a number is a leaf, and names that
 // start with a colon are only words.
 export function knot(s: string): Knot {
-  const parts = s.match(/"[^"]*"|[()]|[^\s()"]+/g)!
+  const parts = s.match(/"[^"]*"|\\[()]|[()]|[^\s()"\\]+/g)!
   let i = 0
   const kind = (n: string, kids: number) =>
     /^-?\d|^"|^(true|false)$/.test(n)
       ? 'leaf'
-      : /^[-+*/%<>=!&|]+$|^\[/.test(n)
+      : /^[-+*/%<>=!&|]+$|^[[\\]/.test(n)
         ? 'op'
         : /\(\)$|^flash|^dark|^show/.test(n)
           ? 'call'
@@ -710,7 +710,7 @@ export function knot(s: string): Knot {
               : kids
                 ? 'stmt'
                 : 'name'
-  const word = (n: string) => n.replace(/^:/, '').replaceAll('_', ' ')
+  const word = (n: string) => n.replace(/^[:\\]/, '').replaceAll('_', ' ')
   const one = (): Knot => {
     if (parts[i] !== '(') {
       const n = parts[i++]
