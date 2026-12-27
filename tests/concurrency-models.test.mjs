@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as weave from '../src/sims/weave.ts'
+import * as crowns from '../src/sims/crowns.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
 
@@ -106,4 +107,94 @@ test('the map of all shows finds the same endings as the search, and every spot 
       }
     }
   }
+})
+
+// Unit 2: only one crown
+test('the crown has to cover both lines that use the wall, and nothing else is quicker', () => {
+  const all = [false, true].flatMap((late) =>
+    [0, 1, 2, 3, 4].flatMap((from) =>
+      [0, 1, 2, 3, 4]
+        .filter((to) => to >= from)
+        .map((to) => ({ late, from, to, list: crowns.duty(late) }))
+        .map((x) => ({
+          ...x,
+          ok: crowns.covered(x.list, x.from, x.to),
+          ...crowns.evening(x.list, x.from, x.to),
+        })),
+    ),
+  )
+  const best = all.filter((x) => x.ok).sort((a, b) => a.end - b.end)
+  assert.deepEqual([best[0].late, best[0].from, best[0].to, best[0].end], [true, 1, 2, 16])
+  assert.equal(best.filter((x) => x.end === 16).length, 1)
+  // Four people who wear the crown all the time are as slow as one.
+  assert.equal(crowns.evening(crowns.duty(false), 0, 4).end, 40)
+  // Nobody wears the crown while somebody else does.
+  for (const x of all) {
+    const worn = x.rows
+      .flatMap((r) => r.bars.filter((b) => b.kind === 'hot'))
+      .sort((a, b) => a.from - b.from)
+    worn.forEach((b, i) => assert.ok(!i || b.from >= worn[i - 1].to))
+  }
+})
+test('three kinds of manners fail, each in its own way, and Peterson’s doesn’t', () => {
+  const kinds = Object.keys(crowns.manners).map((k) => crowns.flaw(k)?.kind ?? 'fine')
+  assert.deepEqual(kinds, ['both', 'stuck', 'alone', 'fine'])
+  // The way that the search shows really leads there.
+  const go = (k, way) => way.reduce((n, i) => crowns.polite(k, n, i), crowns.calm())
+  assert.deepEqual(crowns.onStage('look', go('look', crowns.flaw('look').way)), [0, 1])
+  assert.ok([0, 1].every((i) => !crowns.may('note', go('note', crowns.flaw('note').way), i)))
+})
+test('a swap lets in one person at a time, two moves don’t', () => {
+  let h = crowns.hook()
+  for (const i of [0, 1, 0, 1]) h = crowns.reach(h, i, false)
+  assert.deepEqual(h.inside, [0, 1])
+  // Every order of six swaps by three people, with everyone leaving whenever they’re asked again
+  const signs = (x) => [x.hook, ...x.hands].filter((s) => s === 'free').length
+  for (let n = 0; n < 3 ** 6; n++) {
+    let x = crowns.hook()
+    for (let k = 0, r = n; k < 6; k++, r = Math.floor(r / 3)) {
+      const i = r % 3
+      x = x.inside.includes(i) ? crowns.leave(x, i) : crowns.reach(x, i, true)
+      assert.ok(x.inside.length <= 1)
+      assert.equal(signs(x), 1)
+    }
+  }
+})
+test('looking for as long as a nap costs is never worse than twice the best', () => {
+  assert.ok(Math.abs(crowns.worst(10) - 2) < 0.001)
+  for (const limit of [0, 1, 2, 5, 20, 50, 100, 1000])
+    assert.ok(crowns.worst(limit) > 2.9, String(limit))
+})
+test('more keys help until somebody needs all of them', () => {
+  const ends = (counts) =>
+    [1, 2, 3, 4, 6, 12].map((k) => crowns.cabinet(crowns.wishes(48, 20, counts), k).end)
+  const none = ends(0),
+    six = ends(6)
+  assert.equal(Math.min(...none), none[5])
+  assert.equal(Math.min(...six), six[4])
+  assert.equal(none[0], 48 * 2.25)
+  assert.equal(crowns.wishes(48, 20, 6).filter((j) => j.drawers === 'all').length, 6)
+})
+test('lookers share the poster, painters don’t, and a line lets painters in', () => {
+  for (const rule of ['one', 'readers', 'line'])
+    for (const every of [1, 2, 3, 6]) {
+      const g = crowns.gallery(crowns.guests(every, 4), rule)
+      for (const a of g.done)
+        for (const b of g.done)
+          if (a !== b && a.from < b.to && b.from < a.to)
+            assert.ok(rule !== 'one' && !a.paints && !b.paints)
+    }
+  assert.ok(crowns.gallery(crowns.guests(2, 4), 'readers').painter > 30)
+  // Whoever’s inside may finish: that’s four minutes at most.
+  for (const every of [0.5, 1, 2, 3, 6])
+    assert.ok(crowns.gallery(crowns.guests(every, 4), 'line').painter <= 4)
+})
+test('the drawers add up, and 28 percent for the busiest key is possible, but not less than 25', () => {
+  assert.equal(
+    crowns.drawers.reduce((s, d) => s + d[1], 0),
+    100,
+  )
+  assert.equal(crowns.load(crowns.byRow).busiest, 62)
+  assert.equal(crowns.load(crowns.byTurn).busiest, 36)
+  assert.equal(crowns.load([0, 1, 2, 2, 3, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3]).busiest, 26)
 })

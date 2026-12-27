@@ -206,7 +206,7 @@ function loud(w: World, t: Thread): boolean {
     case 'enter':
     case 'exit': {
       const v = at(1)
-      return T.isThing(v) && v.t !== 'obj'
+      return T.isThing(v) && (v.t !== 'obj' || w.whole.includes(v.cls.name))
     }
     case 'await':
       return true
@@ -1168,6 +1168,13 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
         if (m === undefined)
           T.raise('TypeError', `'${v.cls.name}' object does not support the context manager protocol`)
         pile.pop()
+        if (w.whole.includes(v.cls.name)) {
+          heard(w, t, v)
+          pile.push(now(w, t, m!, [v]))
+          sent(w, t, v)
+          said(w, t, line, 'write', `goes into ${nameOf(v)}`, nameOf(v))
+          return
+        }
         const got = enter(w, t, m!, [v], new Map(), line)
         if (got !== later) pile.push(got as Val)
         return
@@ -1186,7 +1193,13 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
       const e = bad ? (pile[pile.length - 2] as Obj) : null
       if (T.isThing(v) && v.t === 'obj') {
         const m = part(v.cls, '__exit__') ?? part(v.cls, '__aexit__')
+        const whole = w.whole.includes(v.cls.name)
+        if (whole) heard(w, t, v)
         const got = now(w, t, m!, [v, e ? e.cls : null, e, null])
+        if (whole) {
+          sent(w, t, v)
+          said(w, t, line, 'write', `leaves ${nameOf(v)}`, nameOf(v))
+        }
         pile.pop()
         if (bad) {
           pile.pop()

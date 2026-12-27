@@ -759,6 +759,13 @@ const views: { [K in SimName]: View<K> } = {
   gapfinder: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.GapfinderSim }))),
   whoshares: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.WhosharesSim }))),
   allshows: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.AllshowsSim }))),
+  crown: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.CrownSim }))),
+  courtesy: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.CourtesySim }))),
+  swaplock: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.SwaplockSim }))),
+  spinsleep: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.SpinsleepSim }))),
+  biglock: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.BiglockSim }))),
+  readwrite: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.ReadwriteSim }))),
+  stripes: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.StripesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

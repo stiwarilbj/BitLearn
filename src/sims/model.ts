@@ -868,6 +868,13 @@ export type Sims = {
   gapfinder: {}
   whoshares: {}
   allshows: {}
+  crown: {}
+  courtesy: {}
+  swaplock: {}
+  spinsleep: {}
+  biglock: {}
+  readwrite: {}
+  stripes: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5423,6 +5430,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'See every situation that a small program can get into, and the way that leads to a bad one.',
     course: 'Concurrency',
     numbers: 'a complete search through the shown program',
+  },
+  crown: {
+    name: 'How long to wear the crown',
+    about: 'Choose which lines need the lock, and see who has to wait for how long.',
+    course: 'Concurrency',
+    numbers: 'times added up for four people in line',
+  },
+  courtesy: {
+    name: 'Four kinds of good manners',
+    about: 'Try to share a stage with notes alone, and let a search break every idea but one.',
+    course: 'Concurrency',
+    numbers: 'a complete search through every order',
+  },
+  swaplock: {
+    name: 'One “free” sign',
+    about: 'Build a lock with two moves, break it, and then build it with a single swap.',
+    course: 'Concurrency',
+    numbers: 'a model of three people and one hook',
+  },
+  spinsleep: {
+    name: 'Look again, or take a nap?',
+    about: 'Choose how long to keep looking before going to sleep, and see what it costs at worst.',
+    course: 'Concurrency',
+    numbers: 'costs calculated for waits from 0.1 µs to 1 ms',
+  },
+  biglock: {
+    name: 'One key or twelve?',
+    about: 'Change the number of keys for a cabinet and see when more keys stop helping.',
+    course: 'Concurrency',
+    numbers: 'a timetable of 48 jobs',
+  },
+  readwrite: {
+    name: 'Lookers and painters',
+    about: 'Let many people look at a poster at once, and make sure the painter still gets a turn.',
+    course: 'Concurrency',
+    numbers: 'a timetable of all visits',
+  },
+  stripes: {
+    name: 'Four keys for sixteen drawers',
+    about: 'Hang keys on drawers until no key is much busier than the others.',
+    course: 'Concurrency',
+    numbers: 'shares added up from how often each drawer is needed',
   },
 }
 export type Sim<K extends SimName = SimName> = {

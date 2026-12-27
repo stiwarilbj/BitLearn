@@ -89,7 +89,14 @@ export type Art =
       say: string
     }
   | { art: 'knots'; nodes: string[]; ties: Tie[]; say: string }
-  | { art: 'shifts'; rows: Shift[]; unit: string; mark?: { at: number; say: string }; say: string }
+  | {
+      art: 'shifts'
+      rows: Shift[]
+      unit: string
+      mark?: { at: number; say: string }
+      say: string
+      end?: number
+    }
   | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
   | {
       art: 'mock'
@@ -824,9 +831,10 @@ export const knots = (nodes: string, ties: string, say = ''): Art => ({
   say: curly(say),
 })
 // Who works when: shifts('Ivo:0-3 Carve;3-5? waits|Mara:0-2 Paint', 'h'). A ? is waiting, a ! is bad news,
-// a * is the bar to look at. `mark` draws a line: '5 Done'.
-export const shifts = (s: string, unit = '', mark = '', say = ''): Art => ({
+// a * is the bar to look at. `mark` draws a line: '5 Done'. With `end`, the scale stays the same from step to step.
+export const shifts = (s: string, unit = '', mark = '', say = '', end?: number): Art => ({
   art: 'shifts',
+  end,
   unit,
   mark: mark ? { at: parseFloat(mark), say: curly(mark.replace(/^\S+ /, '')) } : undefined,
   rows: list(s).map((r) => {

@@ -1449,6 +1449,17 @@ export const moves = {
   '1809 Find the gap': 'Mara comes at=3.5 > Both in one single move',
   '1810 One for both, or one each?': 'One count for both > One person for both > Both write into total',
   '1811 The map of all shows': 'Ending 1, wrong > Only with the crown on your head',
+  '1812 How long do you wear it?':
+    'Hang up the coat after writing > Crown off after line=3 > Crown on before line=2',
+  '1813 Break the good manners':
+    'Ivo’s move > Mara’s move > Back > Search every order > Note first > Search every order > Strict turns > Search every order > Note, then “after you” > Search every order',
+  '1814 Only one free sign':
+    'Ivo’s move > Mara’s move > Ivo’s move > Mara’s move > Swap signs > Pim’s move > Ivo’s move > Mara’s move > Ivo’s move > Mara’s move',
+  '1815 How long do you keep looking?': 'Keep looking for up to=4',
+  '1816 How many keys?': 'Stocktakings that need all drawers=6 > Keys for 12 drawers=4',
+  '1817 Let them look, but let them paint': 'Lookers always > Nobody passes a painter',
+  '1818 Hand out the keys':
+    'Key 2 > Sword > Key 3 > Fox mask > Lantern > Map > Key 4 > Rope > Bell > Rose > Fish > Cup',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

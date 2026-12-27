@@ -20,4 +20,21 @@ export const terms: Record<string, string> = {
     'Two threads use the same piece of memory, at least one of them writes, and nothing decides who goes first.',
   state:
     'Everything that matters for what can happen next: the shared values, and how far each thread has come.',
+  lock: 'Something that only one thread can hold at a time. Everyone else who wants it has to wait. Also called a mutex.',
+  'critical section': 'The part of a program between taking a lock and giving it back.',
+  invariant:
+    'A promise about your data that always holds when nobody is working on it, for example “the total equals the sum of the rows”.',
+  atomic:
+    'Something that happens completely or not at all. Nobody can get in between or see it half-done.',
+  spinlock: 'A lock whose waiting threads keep looking until it’s free, without going to sleep.',
+  futex:
+    '“Fast userspace mutex”: a number in a program’s own memory, and a way to ask Linux to let you sleep until it changes.',
+  'coarse lock':
+    'One lock that protects a lot, for example a whole table. The opposite is a fine-grained lock.',
+  gil: 'The global interpreter lock: in the usual Python, only the thread that holds it can run Python code.',
+  'read-write lock': 'A lock that lets in many readers at once, or a single writer.',
+  starvation:
+    'A thread waits forever because others keep getting ahead of it, although nothing is stuck.',
+  'lock striping':
+    'A few locks share many things among them, for example by the remainder of a division.',
 }

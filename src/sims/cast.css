@@ -140,6 +140,10 @@
   padding: 0.14em 0.8em;
 }
 .ct-scripts li code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
   font-size: 0.86em;
   white-space: pre-wrap;
 }
@@ -245,4 +249,34 @@
   border: 0;
   background: none;
   color: inherit;
+}
+.ct-drawers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4em;
+}
+.ct-drawers button {
+  display: grid;
+  gap: 0.1em;
+  justify-items: center;
+  min-width: 0;
+  padding: 0.55em 0.2em;
+  border: 2.5px solid #15171b;
+  border-radius: 9px;
+  color: #15171b;
+  font: inherit;
+  cursor: pointer;
+}
+.ct-drawers b {
+  font-size: 0.9em;
+}
+.ct-drawers small {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 0.78em;
+}
+.ct-drawers svg {
+  width: 1em;
+  height: 1em;
 }

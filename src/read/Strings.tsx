@@ -455,6 +455,6 @@ export const KnotsArt = ({ a }: { a: Of<'knots'> }) => (
 )
 export const ShiftsArt = ({ a }: { a: Of<'shifts'> }) => (
   <Under say={a.say}>
-    <Shifts rows={a.rows} unit={a.unit} mark={a.mark} />
+    <Shifts rows={a.rows} unit={a.unit} mark={a.mark} end={a.end} />
   </Under>
 )
