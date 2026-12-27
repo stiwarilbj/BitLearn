@@ -43,7 +43,7 @@ Such a thing is called an [[event]]. A push is one. So is a new pull request, a 
         'Five bells, five reasons',
         `You’ll need more than one of them, because each one answers a question of its own. Here are the five that you’ll meet in nearly every project.`,
         walk(
-          'push=Does the main line still work? Usually, you only listen to `main` here.|pull_request=May this change come in? It runs for every new commit in there.|tags=Is this a release? A tag like v1.5.0 marks one.|schedule=Has the world around us changed? Libraries get new versions, even if nobody touches your code.|workflow_dispatch=Does a person want it right now? This one puts a button on the website.',
+          'push=Does the main line still work? Usually, you only listen to `main` here.|pull_request=May this change come in? It runs for every new commit in there.|tags=Is this a release? A tag like v1.5.0 marks one.|schedule=Has the world around us changed? Libraries get new versions, even if nobody touches your code.|by hand=Does a person want it right now? This one puts a button on the website.',
           (i) =>
             code(
               `on:
@@ -80,7 +80,7 @@ A filter for paths helps with changes that can’t break anything. But be carefu
     [
       page(
         'One recipe or several?',
-        `A repository can have many recipes, and each one has its own bells. Which of these belongs into which file?`,
+        `A repository can have many recipes, and each one has its own bells. This is how the cable car has sorted them.`,
         parts(
           'stack',
           'ci.yml=Every push to main and every pull request. Quick, and it has to be green.|release.yml=Only for tags. Builds the thing that guests will get.|nightly.yml=Every night. Slow tests, and a look at new versions of all libraries.|again.yml=Only by hand. Sends an older version up again.',
@@ -380,7 +380,7 @@ Until a test failed. The robot saw red and stopped, as it should. Step four neve
     [
       page(
         'Where to sweep',
-        `The cleaning step belongs into the same job as the mess, because only this machine knows what it has started. If the machine is thrown away afterward anyway, you don’t need to delete your files. What needs cleaning are the things outside: a rented server, a test database, a motor in the workshop.
+        `The cleaning step belongs in the same job as the mess, because only this machine knows what it has started. If the machine is thrown away afterward anyway, you don’t need to delete your files. What needs cleaning are the things outside: a rented server, a test database, a motor in the workshop.
 
 And what if the machine itself dies? Then even \`always()\` doesn’t help. So give such things a date on which they vanish by themselves. It’s your second net.`,
         story(
@@ -487,7 +487,7 @@ The graph only knows what somebody has written down. If the website reads a file
         `The recipe of the cable car has grown over two years. Everybody has added something, nobody has taken anything away. Now it takes 41 minutes, and people have found ways around it. They push in the evening and look the next morning. They collect three changes, because it isn’t worth it for one.
 
 You know what that means: large cabins, seldom. The slow robot has quietly undone everything from unit 1.`,
-        ruler('A glance:1|Coffee:10|Our robot:41|The next morning:960', 'min', true),
+        ruler('1:A glance|10:Coffee|41:Our robot|960:The next morning', 'min', true),
       ),
       page(
         'Why ten?',
