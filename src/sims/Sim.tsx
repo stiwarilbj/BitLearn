@@ -657,6 +657,14 @@ const views: { [K in SimName]: View<K> } = {
   meetmiddle: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.MeetmiddleSim }))),
   climbladder: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.ClimbladderSim }))),
   tinycompiler: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.TinycompilerSim }))),
+  cutmarks: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.CutmarksSim }))),
+  patternkit: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.PatternkitSim }))),
+  wordwalk: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.WordwalkSim }))),
+  crowdname: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.CrowdnameSim }))),
+  samecircles: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.SamecirclesSim }))),
+  munch: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.MunchSim }))),
+  indents: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.IndentsSim }))),
+  twolights: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.TwolightsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

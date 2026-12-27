@@ -1295,6 +1295,15 @@ export const moves = {
     'More: Languages*3 > More: Machines*3 > Everybody meets at one shared draft',
   '1708 Climb the ladder': 'Translate > Translate > Version 2 > Translate > Translate',
   '1709 Take a wheel out': 'Forget which signs are stronger > Step*5',
+  '1710 Cut it yourself': 'Line/a< > Let a program cut',
+  '1711 Build a pattern':
+    'Numbers with or without a point > Pattern=\\d > Add once or more > Add ( > Add point > Add digit > Add once or more > Add ) > Add maybe',
+  '1712 Repair the map': 'point: ok to stop here > From point with a digit*4',
+  '1713 Switch on every light': '(a|aa)*b > Text=aaaaaaaaaaaaaa',
+  '1714 Name the crowds': 'Pattern=(a|b)*a(a|b)(a|b) > Step*16',
+  '1715 Merge what’s the same': 'Circle A > Circle C > Circle B > Circle D > Circle E > Circle F',
+  '1716 Who gets the next letters?': 'Whoever can take the longest piece gets it > Move up: the word if',
+  '1717 Push lines around': 'Line 5=0 > Line 5=6',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

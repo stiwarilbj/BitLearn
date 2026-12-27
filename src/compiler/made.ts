@@ -43,7 +43,7 @@ export const draftOf = (
   how: '' | 'versions' | PassName[] = '',
   hot: number[] = [],
   caption = '',
-): Art => code(print(drafted(text, how)).replaceAll('|', '¦'), hot, caption)
+): Art => code(print(drafted(text, how)), hot, caption)
 export const flowOf = (
   text: string,
   how: '' | 'versions' | PassName[] = '',

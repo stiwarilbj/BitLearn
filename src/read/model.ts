@@ -187,7 +187,11 @@ export type Page = {
 export type Taught = { tries: [Page, Page]; before: Page[]; between: Page[]; after: Page[] }
 // What a course writes down. The hands-on pages come from a file of their own.
 export type Told = Omit<Taught, 'tries'>
-const list = (s: string) => curly(s).split('|')
+// A bar inside a text is written as ¦.
+const list = (s: string) =>
+  curly(s)
+    .split('|')
+    .map((x) => x.replaceAll('¦', '|'))
 // Takes a picture, an interactive part or a second picture, and the number of paragraphs before it.
 export function page(
   title: string,

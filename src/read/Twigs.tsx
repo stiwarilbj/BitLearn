@@ -63,7 +63,7 @@ export function Tree(p: {
   )
 }
 
-const R = 19
+const R = 21
 export function States(p: {
   states: State[]
   paths: Path[]
@@ -83,7 +83,10 @@ export function States(p: {
     bends = p.paths.some(
       (a) => a.from !== a.to && p.paths.some((b) => b.to === a.from && b.from === a.to),
     ),
-    h = top + rows * sy + (bends ? 42 : 34),
+    deep = p.paths.some(
+      (w) => w.from === w.to && rows > 0 && p.states.find((s) => s.name === w.from)!.y >= rows - 0.4,
+    ),
+    h = top + rows * sy + (deep ? 66 : bends ? 44 : 36),
     at = (n: string) => {
       const s = p.states.find((s) => s.name === n)!
       return [50 + s.x * sx, top + s.y * sy]
@@ -112,21 +115,24 @@ export function States(p: {
       {p.paths.map((e, i) => {
         const hot = p.way?.(e) ? ' hot' : ''
         if (e.from === e.to) {
-          const [x, y] = at(e.from)
+          const [x, y] = at(e.from),
+            // On the lowest row, the loop hangs below its circle.
+            down = rows > 0 && p.states.find((s) => s.name === e.from)!.y >= rows - 0.4,
+            k = down ? -1 : 1
           words.push(
-            <text key={i} className={'say' + hot} x={x} y={y - R - 23}>
+            <text key={i} className={'say' + hot} x={x} y={down ? y + R + 33 : y - R - 23}>
               {e.say}
             </text>,
           )
           return (
             <g key={i} className={'way' + hot}>
               <path
-                d={`M${x - 9} ${y - R + 2}C${x - 26} ${y - R - 25} ${x + 26} ${y - R - 25} ${x + 9} ${y - R + 1}`}
+                d={`M${x - 9} ${y - k * (R - 2)}C${x - 26} ${y - k * (R + 25)} ${x + 26} ${y - k * (R + 25)} ${x + 9} ${y - k * (R - 1)}`}
               />
               <path
                 className="tip"
                 d="M-9 -5L0 0L-9 5Z"
-                transform={`translate(${x + 8.5} ${y - R + 1.5}) rotate(118)`}
+                transform={`translate(${x + 8.5} ${y - k * (R - 1.5)}) rotate(${k * 118})`}
               />
             </g>
           )
@@ -182,7 +188,11 @@ export function States(p: {
           >
             <circle cx={x} cy={y} r={R} />
             {s.end && <circle className="end" cx={x} cy={y} r={R - 4} />}
-            <text x={x} y={y + 4.5} className={s.name.length > 4 ? 'long' : undefined}>
+            <text
+              x={x}
+              y={y + 4.5}
+              className={s.name.length > 4 ? 'long' : s.name.length > 3 ? 'mid' : undefined}
+            >
               {s.name}
             </text>
             {s.say && (

@@ -364,3 +364,144 @@
   background: none;
   color: inherit;
 }
+.rf-tape {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.5em;
+  justify-content: center;
+}
+.rf-tape > span {
+  display: flex;
+}
+.rf-tape b {
+  display: grid;
+  width: 1.55em;
+  height: 1.9em;
+  place-items: center;
+  border: 2px solid #15171b;
+  background: #fffaf0;
+  color: #15171b;
+  font:
+    700 1.05em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-tape:not(.still) > span + span b {
+  border-left-width: 0;
+}
+.rf-tape button {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  margin: -6px -11px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.rf-tape button::before {
+  content: '';
+  position: absolute;
+  inset: 0 9px;
+  border-radius: 3px;
+}
+.rf-tape button:hover::before,
+.rf-tape button:focus-visible::before {
+  background: #ffcf4a;
+}
+.rf-tape button[aria-pressed='true']::before {
+  inset: 0 8px;
+  background: #e4572e;
+}
+.rf-tape button[aria-pressed='true'] + b {
+  margin-left: 5px;
+  border-left: 2px solid #15171b;
+}
+.rf-tape.still > span + span b {
+  border-left-width: 0;
+}
+.rf-tape .read b {
+  background: #9ff0c8;
+}
+.rf-tape .next b {
+  background: #ffcf4a;
+}
+.rf-words small {
+  display: block;
+  font:
+    600 0.7em system-ui,
+    sans-serif;
+  opacity: 0.75;
+}
+.rf-bit {
+  display: grid;
+  justify-items: center;
+  padding: 0.3em 0.6em;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: inherit;
+  cursor: pointer;
+}
+.rf-bit:hover {
+  border-color: var(--ink);
+}
+.sim .rf-bit code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+}
+.rf-bit small {
+  color: var(--soft);
+  font-size: 0.72em;
+}
+.rf-from {
+  min-width: 3.6em;
+  font:
+    700 0.95em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-rules {
+  display: grid;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rf-rules li {
+  display: grid;
+  grid-template-columns: 2.2em 1fr auto;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.22em 0.6em 0.22em 0.3em;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+}
+.rf-rules button {
+  display: grid;
+  height: 1.9em;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: #ffe08a;
+  color: #15171b;
+  cursor: pointer;
+}
+.rf-rules button:disabled {
+  opacity: 0.25;
+}
+.rf-rules svg {
+  width: 1.1em;
+}
+.rf-lines p {
+  margin: 0;
+  padding: 0.05em 0.7em;
+  font:
+    500 0.92em/1.6 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}

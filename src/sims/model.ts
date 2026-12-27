@@ -766,6 +766,14 @@ export type Sims = {
   meetmiddle: {}
   climbladder: {}
   tinycompiler: {}
+  cutmarks: {}
+  patternkit: {}
+  wordwalk: {}
+  crowdname: {}
+  samecircles: {}
+  munch: {}
+  indents: {}
+  twolights: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4698,6 +4706,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Type a sum, watch four stages work, and take a wheel out of the clockwork',
     course: 'Compiler Design',
     numbers: 'result broken done first',
+  },
+  cutmarks: {
+    name: 'Where does a word end?',
+    about: 'Cut a line of code between its characters until every piece is a word',
+    course: 'Compiler Design',
+    numbers: 'fine line pieces',
+  },
+  patternkit: {
+    name: 'A pattern workshop',
+    about: 'Build a pattern for numbers, names or texts, and see which of ten samples fit',
+    course: 'Compiler Design',
+    numbers: 'right point quotes',
+  },
+  wordwalk: {
+    name: 'A walk along the letters',
+    about: 'Walk through a small map letter by letter, and repair its arrows and ends',
+    course: 'Compiler Design',
+    numbers: 'right',
+  },
+  crowdname: {
+    name: 'A name for every crowd',
+    about: 'Turn a map with crowds into one with a single place at a time, question by question',
+    course: 'Compiler Design',
+    numbers: 'done crowds circles more',
+  },
+  samecircles: {
+    name: 'Circles that say the same',
+    about: 'Compare circles, find the word that tells them apart, or merge them',
+    course: 'Compiler Design',
+    numbers: 'circles',
+  },
+  munch: {
+    name: 'The longest word wins',
+    about: 'Change the order of rules and decide who gets the next piece of text',
+    course: 'Compiler Design',
+    numbers: 'right pieces',
+  },
+  indents: {
+    name: 'Spaces that mean something',
+    about: 'Move lines in and out, and see how spaces turn into marks for beginning and end',
+    course: 'Compiler Design',
+    numbers: 'once wrong deep',
+  },
+  twolights: {
+    name: 'Two places at once',
+    about:
+      'Read a text while several circles are lit, and compare that with trying one road after the other',
+    course: 'Compiler Design',
+    numbers: 'tries looks length',
   },
 }
 export type Sim<K extends SimName = SimName> = {
