@@ -1314,7 +1314,7 @@ Question: Which clamp do I close first?`,
       ],
       [
         'Hide the rest, and watch the slowest',
-        'The model works backwards through its layers. As soon as a layer’s done, its list can start its journey while the next one’s being worked on. So the adding up happens on the side. What’s left is the slowest card, and a small program watches for it. The warm ones get swapped, and then 1,024 cards are worth nearly 1,000.',
+        'The model works backward through its layers. As soon as a layer’s done, its list can start its journey while the next one’s being worked on. So the adding up happens on the side. What’s left is the slowest card, and a small program watches for it. The warm ones get swapped, and then 1,024 cards are worth nearly 1,000.',
         7,
         6,
       ],

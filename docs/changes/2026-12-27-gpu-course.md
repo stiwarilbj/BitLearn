@@ -48,7 +48,7 @@ The lessons have the numbers 1861–1932. No existing number, answer or storage 
 ## How it was checked
 
 - `npm test`: 48 files, three of them new. `tests/gpu.test.mjs` compares the practice GPU with the same programs compiled by a real C++ compiler, with one real thread for each thread of the GPU. `tests/gpu-models.test.mjs` has 64 tests for the models, and many of them try every possible answer. `tests/gpu-course.test.mjs` checks the units, the terms, and the interview math at both ends of every slider.
-- **The last checks found four small mistakes** just before the release. A program could take more memory than one practice GPU has if it asked in two steps. The plate of metal never said that heat leans to one side if you work with a single list. A label in the chart with the roof hid behind its dot. And one surprise in an interview promised 477 times instead of 476. All four are repaired.
+- **The last checks found five small mistakes** just before the release. A program could take more memory than one practice GPU has if it asked in two steps. The plate of metal never said that heat leans to one side if you work with a single list. A label in the chart with the roof hid behind its dot. One surprise in an interview promised 477 times instead of 476. And on a phone, a large number in the interviews broke in the middle, which could have happened in every other course as well. All five are repaired.
 - `npm run test:gpu` reads all 72 lessons offline, uses five simulators without a mouse, and plays all nine interviews: every question, slider, step, surprise and simulator.
 - `npm run test:sims` solves the task on all 1,163 pages with a simulator.
 - All other browser suites: the 23 other courses, the code editor, and sync across three browsers.

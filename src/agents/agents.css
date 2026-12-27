@@ -518,6 +518,8 @@
   font-weight: 800;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
+  /* A number stays in one piece. */
+  overflow-wrap: break-word;
 }
 .iv-board {
   display: grid;
