@@ -132,4 +132,15 @@ export const terms: Record<string, string> = {
   inlining: 'Putting the steps of a function right where it’s called, so that there’s no call anymore.',
   'phase ordering problem':
     'The question in which order the improvements of a compiler should run, since each one changes what the next one finds.',
+  'cache line':
+    'The piece that memory hands over at once, usually 64 bytes. If you need one number of it, its neighbors come along.',
+  'loop interchange':
+    'Swapping an inner and an outer loop, for example so that a table is read along the memory and not across it.',
+  'loop tiling':
+    'Cutting the work of nested loops into small tiles, so that everything needed for one of them fits into fast memory.',
+  'loop unrolling':
+    'Writing several rounds of a loop into one, so that it has to ask less often whether it’s done.',
+  simd: 'One instruction that does the same thing to several numbers at once. Each number has a lane of its own.',
+  dependence:
+    'A step needs something from an earlier one, or would get in its way. So their order has to stay.',
 }

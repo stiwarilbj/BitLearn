@@ -335,7 +335,7 @@ export function Board(p: {
   tap?: (row: number, col: number) => void
 }) {
   return (
-    <div className="rf-board">
+    <div className={'rf-board' + (p.cols.length > 6 ? ' tight' : '')}>
       <table aria-label={p.label}>
         <thead>
           <tr>

@@ -1399,6 +1399,14 @@ export const moves = {
   '1776 Five desks, five visits': 'Calculate > Throw away > Carry out > Cheaper > Share',
   '1777 Prove Odo wrong':
     'Idea 2 > fog=-7 > Idea 4 > fog=7 > Idea 5 > The largest fog > Idea 7 > Let a robot try',
+  '1778 Eight by eight': 'Minnow code~two * 8 + one~one * 8 + two > Step*64',
+  '1779 Turn the table':
+    'Size of a tile/4 × 4 > Shelves that fit on the desk/4 > Size of a tile/2 × 2 > Shelves that fit on the desk/16 > Size of a tile/8 × 8 > Step*40',
+  '1780 Ask less often': 'Rounds in one/4 > A second loop for the rest',
+  '1781 Program the lanes': 'Add: b is 5 > Add: m is > Add: a is b > Add: store > Step*9',
+  '1782 Arrows between rounds': 'Fewer: reads > Fewer: reads > More: reads*4',
+  '1783 Before the fog comes':
+    'Minnow code~row * 64 + col] * 10 / 5~col * 64 + row] > Minnow code~show(deepest)~show(deepest * 2)',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

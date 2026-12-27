@@ -725,6 +725,12 @@ const views: { [K in SimName]: View<K> } = {
   housecall: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.HousecallSim }))),
   cleaningorder: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.CleaningorderSim }))),
   odosideas: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.OdosideasSim }))),
+  shelfwalk: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.ShelfwalkSim }))),
+  smalltiles: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.SmalltilesSim }))),
+  roundsinone: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.RoundsinoneSim }))),
+  fourlanes: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.FourlanesSim }))),
+  dependsweb: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.DependswebSim }))),
+  seafloor: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.SeafloorSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

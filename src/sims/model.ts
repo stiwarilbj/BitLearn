@@ -834,6 +834,12 @@ export type Sims = {
   housecall: {}
   cleaningorder: {}
   odosideas: {}
+  shelfwalk: {}
+  smalltiles: {}
+  roundsinone: {}
+  fourlanes: {}
+  dependsweb: {}
+  seafloor: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5184,6 +5190,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find numbers that prove a clever shortcut wrong, by hand or with a robot',
     course: 'Compiler Design',
     numbers: 'bad',
+  },
+  shelfwalk: {
+    name: 'Walk along the shelf',
+    about: 'Change a loop so that it uses up a whole row of numbers before it fetches the next one',
+    course: 'Compiler Design',
+    numbers: 'seen trips',
+  },
+  smalltiles: {
+    name: 'Small tiles',
+    about: 'Turn a table around in tiles, and find the size that fits the desk',
+    course: 'Compiler Design',
+    numbers: 'found',
+  },
+  roundsinone: {
+    name: 'Four rounds in one',
+    about: 'Pack several rounds of a loop into one, and don’t forget the rest',
+    course: 'Compiler Design',
+    numbers: 'always per words',
+  },
+  fourlanes: {
+    name: 'Four numbers in one go',
+    about: 'Write a loop for a machine that does the same thing in several lanes at once',
+    course: 'Compiler Design',
+    numbers: 'right times',
+  },
+  dependsweb: {
+    name: 'Does round 5 need round 4?',
+    about: 'Choose what each round reads and writes, and see which rounds may run together',
+    course: 'Compiler Design',
+    numbers: 'edge free',
+  },
+  seafloor: {
+    name: 'A map of the sea floor',
+    about: 'Rewrite a slow loop over 4,096 squares until it’s more than three times as fast',
+    course: 'Compiler Design',
+    numbers: 'beats right',
   },
 }
 export type Sim<K extends SimName = SimName> = {

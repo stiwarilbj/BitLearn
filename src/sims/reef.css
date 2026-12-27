@@ -591,6 +591,19 @@
   text-align: center;
   white-space: nowrap;
 }
+/* Many columns still have to fit on a phone. */
+@media (max-width: 480px) {
+  .rf-board.tight table {
+    border-spacing: 2px;
+  }
+  .rf-board.tight th {
+    padding: 0.2em;
+  }
+  .rf-board.tight tbody td {
+    min-width: 2.1em;
+    padding: 0.15em 0.2em;
+  }
+}
 .rf-board td:has(> button) {
   padding: 0;
 }
@@ -722,6 +735,19 @@
 @media (max-width: 480px) {
   .rf-board th {
     padding: 0.2em 0.25em;
+  }
+  /* Many columns still have to fit on a phone. */
+  @media (max-width: 480px) {
+    .rf-board.tight table {
+      border-spacing: 2px;
+    }
+    .rf-board.tight th {
+      padding: 0.2em;
+    }
+    .rf-board.tight tbody td {
+      min-width: 2.1em;
+      padding: 0.15em 0.2em;
+    }
   }
   .rf-board td:has(> button) {
     min-width: 2.2em;
@@ -956,4 +982,86 @@
 }
 .rf-jumps li.bad {
   background: #e0532f33;
+}
+/* A sheet of squares seen from above, and the arrows between the rounds of a loop */
+.rf-sheet {
+  display: block;
+  width: min(100%, 17em);
+  margin: 0 auto;
+}
+.rf-sheet .deep0 {
+  fill: color-mix(in srgb, #4e8df5 8%, var(--bg));
+}
+.rf-sheet .deep1 {
+  fill: color-mix(in srgb, #4e8df5 24%, var(--bg));
+}
+.rf-sheet .deep2 {
+  fill: color-mix(in srgb, #4e8df5 40%, var(--bg));
+}
+.rf-sheet .deep3 {
+  fill: color-mix(in srgb, #4e8df5 58%, var(--bg));
+}
+.rf-sheet .deep4 {
+  fill: color-mix(in srgb, #4e8df5 76%, var(--bg));
+}
+.rf-sheet .deep5 {
+  fill: #3b74d6;
+}
+.rf-sheet .seen {
+  fill: #ffcf4a;
+  opacity: 0.75;
+}
+.rf-sheet .on {
+  fill: #12a66a;
+  opacity: 0.55;
+}
+.rf-sheet .grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.rf-sheet .now {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+.rf-sheet .miss {
+  stroke: #e0532f;
+}
+.rf-sheet text,
+.rf-web text {
+  fill: var(--ink);
+  font: 700 12px var(--text, sans-serif);
+  text-anchor: middle;
+}
+.rf-web {
+  display: block;
+  width: min(100%, 26em);
+  margin: 0 auto;
+}
+.rf-web .group {
+  fill: color-mix(in srgb, #4e8df5 16%, transparent);
+  stroke: var(--line);
+}
+.rf-web circle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.rf-web path {
+  fill: none;
+  stroke: #12a66a;
+  stroke-width: 2.2;
+}
+.rf-web .tip {
+  fill: #12a66a;
+  stroke: none;
+}
+.rf-web .bad path {
+  stroke: #e0532f;
+  stroke-width: 3;
+}
+.rf-web .bad .tip {
+  fill: #e0532f;
+  stroke: none;
 }

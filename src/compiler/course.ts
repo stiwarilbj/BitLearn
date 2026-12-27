@@ -344,7 +344,7 @@ const outline: Unit[] = [
     lessons: [
       [
         'Walk along the shelf',
-        'Swap two lines, and the same loop runs six times as fast. The sums didn’t change at all.',
+        'Swap two names, and the same loop runs almost four times as fast. The sum stays the same.',
       ],
       [
         'Small tiles',
@@ -364,7 +364,7 @@ const outline: Unit[] = [
       ],
       [
         'Put it together · A map of the sea floor',
-        '64 times 64 points before the fog comes. Choose your changes, and count the beats.',
+        '64 times 64 points before the fog comes. Change the program, and count the beats.',
       ],
     ],
   },
