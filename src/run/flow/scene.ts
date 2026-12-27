@@ -324,7 +324,9 @@ export function stage(before: string, code: string, fallback = '.github/workflow
         seal()
         const sha = tipOf(o.at ?? 'main')
         r.tags.set(plain[0], { id: sha })
-        add({ kind: 'push', after, sha, ref: 'refs/tags/' + plain[0], name: plain[0], tag: true })
+        // `@tag v1 before` was there long before this story begins
+        if (plain[1] !== 'before')
+          add({ kind: 'push', after, sha, ref: 'refs/tags/' + plain[0], name: plain[0], tag: true })
         break
       }
       case '@cron':

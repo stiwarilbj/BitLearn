@@ -1021,6 +1021,14 @@ export type Sims = {
   matkey: {}
   meltingkey: {}
   partslist: {}
+  darkride: {}
+  twelvecabins: {}
+  twocables: {}
+  firstcabin: {}
+  switchinside: {}
+  tworooms: {}
+  waydown: {}
+  fridayplan: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6507,6 +6515,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Look for a broken part in 24 cabins, with a list and without one',
     course: 'CI/CD',
     numbers: 'missed hours fake knot',
+  },
+  darkride: {
+    name: 'Riding along in the dark',
+    about: 'Let new code run next to the old one and compare what they say',
+    course: 'CI/CD',
+    numbers: 'found felt',
+  },
+  twelvecabins: {
+    name: 'Swap twelve cabins',
+    about: 'Change the cabins on a running cable, a few at a time',
+    course: 'CI/CD',
+    numbers: 'least bad minutes broken',
+  },
+  twocables: {
+    name: 'Two cables and a lever',
+    about: 'Move all guests to a new cable, and be quick when it goes wrong',
+    course: 'CI/CD',
+    numbers: 'done errors',
+  },
+  firstcabin: {
+    name: 'How much do two guests tell you?',
+    about: 'Choose how many guests ride first, until the number means something',
+    course: 'CI/CD',
+    numbers: 'seen hurt minutes',
+  },
+  switchinside: {
+    name: 'Who gets the new one?',
+    about: 'Switch a feature on for some guests, and see who’s chosen at the next visit',
+    course: 'CI/CD',
+    numbers: 'share flicker twice',
+  },
+  tworooms: {
+    name: 'How far back can you go?',
+    about: 'Plan when an old column may go, so that the way back stays open',
+    course: 'CI/CD',
+    numbers: 'back tidy wrong',
+  },
+  waydown: {
+    name: 'Back or forward?',
+    about: 'Prepare for a bad release and see how long the guests wait',
+    course: 'CI/CD',
+    numbers: 'down',
+  },
+  fridayplan: {
+    name: 'Twelve weeks and five rules',
+    about: 'Find out which rules save the weekend and which only move the trouble',
+    course: 'CI/CD',
+    numbers: 'ruined bad wait',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -76,7 +76,7 @@ export async function run({ lang, code, before = '' }) {
     await runSql(init, { before: schema(before), code })
     return list
   }
-  if (lang === 'docker' || lang === 'yaml' || /^@(docker|kube)\b/m.test(before))
+  if (lang === 'docker' || lang === 'yaml' || (lang === 'shell' && /^@(docker|kube)\b/m.test(before)))
     return sail({ lang, code, before })
   if (lang === 'minnow') return fish(code, before)
   if (lang === 'gpu') return kernel(code, before)

@@ -60,4 +60,23 @@ export const terms: Record<string, string> = {
   sbom: 'Software bill of materials: a list of all the parts in a program that a machine can read.',
   provenance: 'A note about where a package comes from: which code, which recipe, which machine.',
   slsa: 'Supply-chain Levels for Software Artifacts. A ladder of steps that make a build harder to fake.',
+  deployment: 'Bringing a new version onto the servers. The users don’t have to notice it.',
+  release: 'Making something new visible to the users.',
+  'dark launch': 'Letting new code work with real requests, without showing its results to anybody.',
+  'rolling update':
+    'Replacing old copies of a program with new ones, a few at a time, while the others keep working.',
+  'blue-green deployment':
+    'Two complete copies side by side. A switch in front of them decides which one the users get.',
+  'load balancer':
+    'The spot that all requests come by, and that hands them on to one of several servers.',
+  'canary release':
+    'Giving a new version to a small share of the users first, and watching them before the others follow.',
+  'feature flag': 'A switch in the code that turns a feature on or off while the program is running.',
+  migration: 'A change to the shape of a database, written down as a small program.',
+  'expand and contract':
+    'Changing something shared in small steps: first add the new, move everybody over, then remove the old.',
+  rollback: 'Putting the previous version back into use.',
+  'roll forward': 'Repairing a mistake with another new version, and not by going back.',
+  environment:
+    'A place that a job can deploy to, with rules of its own: who has to agree, from which branch, with which keys.',
 }

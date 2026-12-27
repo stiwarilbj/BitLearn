@@ -911,6 +911,14 @@ const views: { [K in SimName]: View<K> } = {
   matkey: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.MatkeySim }))),
   meltingkey: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.MeltingkeySim }))),
   partslist: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.PartslistSim }))),
+  darkride: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.DarkrideSim }))),
+  twelvecabins: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.TwelvecabinsSim }))),
+  twocables: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.TwocablesSim }))),
+  firstcabin: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.FirstcabinSim }))),
+  switchinside: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.SwitchinsideSim }))),
+  tworooms: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.TworoomsSim }))),
+  waydown: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.WaydownSim }))),
+  fridayplan: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.FridayplanSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {

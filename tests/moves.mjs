@@ -1672,6 +1672,16 @@ export const moves = {
   '1963 A letter in place of a key':
     'Which project?/arven/lift > the environment production > an hour > only the release',
   '1964 What’s in the cabin?': 'knot > a list of really all parts > The robot seals > The summit checks',
+  '1965 Riding along in the dark': 'Guests for whom=50 > The new code sends mails',
+  '1966 Swap twelve cabins':
+    'Swapped at the same time=3 > Hang up the new > Check the doors > The new version is broken > Step*12',
+  '1967 Two cables and a lever':
+    'Build a second > Test ride > Pull the lever > Pull the lever > Repair green > Test ride > Pull the lever > Take the idle',
+  '1968 How much do two guests tell you?': 'Guests in the new=34 > How long=30',
+  '1969 Who gets the new one?': 'from the name and',
+  '1970 How far can you go back?': 'Drop the old=6 > Stop writing=4 > Read the new=2',
+  '1971 Back or forward?': 'An alarm > Yesterday > Everybody may > The table still',
+  '1972 Twelve weeks and five rules': 'The first cabin > If the count',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
