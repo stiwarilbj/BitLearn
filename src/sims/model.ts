@@ -989,6 +989,14 @@ export type Sims = {
   shareshop: {}
   darkhall: {}
   bighall: {}
+  stickynote: {}
+  threeweeks: {}
+  twogreens: {}
+  robotday: {}
+  exitcodes: {}
+  standstill: {}
+  bisectline: {}
+  monthride: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5939,7 +5947,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   caller: {
     name: 'One voice, eight pairs of hands',
-    about: 'Every call changes all eight numbers at once. Reach the row that’s wanted with as few calls as you can.',
+    about:
+      'Every call changes all eight numbers at once. Reach the row that’s wanted with as few calls as you can.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'rows',
   },
@@ -5951,7 +5960,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   fractal: {
     name: 'The longest loop decides',
-    about: 'A famous picture where some stones need 1 round and others 64. Cut it into crews and see who waits.',
+    about:
+      'A famous picture where some stones need 1 round and others 64. Cut it into crews and see who waits.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'whole calls',
   },
@@ -5993,7 +6003,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   trolleys: {
     name: 'What rides along for nothing',
-    about: '32 people each take a stone. See how many trolleys have to come, and how much on them nobody wants.',
+    about:
+      '32 people each take a stone. See how many trolleys have to come, and how much on them nobody wants.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'used trips',
   },
@@ -6035,19 +6046,22 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   tablewait: {
     name: 'Wait at the right moment',
-    about: 'Eight people put something on a shelf and take what the neighbor has put there. Find the right place to wait.',
+    about:
+      'Eight people put something on a shelf and take what the neighbor has put there. Find the right place to wait.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'wrong spread',
   },
   onebowl: {
     name: 'Eight hands in one bowl',
-    about: 'A crew counts at the same call, and stones vanish. Give everybody a bowl, or use one command that can’t be split.',
+    about:
+      'A crew counts at the same call, and stones vanish. Give everybody a bowl, or use one command that can’t be split.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'total atomic ran',
   },
   linebowl: {
     name: 'How many bowls?',
-    about: 'One counter means a long line, and a thousand mean a lot of adding up. Find the best number.',
+    about:
+      'One counter means a long line, and a thousand mean a lot of adding up. Find the best number.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'beats',
   },
@@ -6083,7 +6097,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   oneleft: {
     name: 'One number is left',
-    about: 'Sixteen numbers meet in different ways. Compare the rounds, and find the rule that doesn’t allow it.',
+    about:
+      'Sixteen numbers meet in different ways. Compare the rounds, and find the rule that doesn’t allow it.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'calls odd',
   },
@@ -6101,7 +6116,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   neighborheat: {
     name: 'Heat a metal plate',
-    about: 'Every field looks at its neighbors, a hundred times in a row. Turn it up until it goes wild.',
+    about:
+      'Every field looks at its neighbors, a hundred times in a row. Turn it up until it goes wild.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'wild calm',
   },
@@ -6131,7 +6147,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   roofwalk: {
     name: 'Under the roof',
-    about: 'Move your kernel along the roof of a graphics card, and find the corner where nothing stands idle.',
+    about:
+      'Move your kernel along the roof of a graphics card, and find the corner where nothing stands idle.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'sums road',
   },
@@ -6179,7 +6196,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   tablefish: {
     name: 'Four numbers move a fish',
-    about: 'Turn, stretch or mirror a picture with a table of two by two, and watch the sum for a single stone.',
+    about:
+      'Turn, stretch or mirror a picture with a table of two by two, and watch the sum for a single stone.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'off',
   },
@@ -6203,7 +6221,8 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   modelfits: {
     name: 'Does it fit?',
-    about: 'Weights, slopes, notes: see what takes up the memory when you ask a model and when you train it.',
+    about:
+      'Weights, slopes, notes: see what takes up the memory when you ask a model and when you train it.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'fits billions room',
   },
@@ -6272,6 +6291,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Weights, words, cards, roads and saves. The time and the bill follow.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'billions words days cost',
+  },
+  stickynote: {
+    name: 'Eleven steps on a sticky note',
+    about: 'Hand a release over to a robot, one step at a time, and count the rough weeks',
+    course: 'CI/CD',
+    numbers: 'rough script',
+  },
+  threeweeks: {
+    name: 'Two people, one timetable',
+    about: 'Choose how long two people work apart before they put their pages together',
+    course: 'CI/CD',
+    numbers: 'worst pace',
+  },
+  twogreens: {
+    name: 'Six changes that all work',
+    about: 'Let changes into the main line and find two that don’t get along',
+    course: 'CI/CD',
+    numbers: 'red changes',
+  },
+  robotday: {
+    name: 'The robot’s routine',
+    about: 'Put five steps in the right order, so that a mistake gets reported',
+    course: 'CI/CD',
+    numbers: 'told',
+  },
+  exitcodes: {
+    name: 'What the robot hears',
+    about: 'Break a line of a script, and see which number arrives at the end',
+    course: 'CI/CD',
+    numbers: 'heard tests',
+  },
+  standstill: {
+    name: 'Everybody stands still',
+    about: 'The main line is broken, and eight people need it. Choose what to do first',
+    course: 'CI/CD',
+    numbers: 'lost search',
+  },
+  bisectline: {
+    name: 'Sixty-four suspects',
+    about: 'Find the change that broke something, with as few tests as possible',
+    course: 'CI/CD',
+    numbers: 'found tries',
+  },
+  monthride: {
+    name: 'A month on the mountain',
+    about: 'Decide how often a cabin rides, and what happens if one is broken',
+    course: 'CI/CD',
+    numbers: 'down wait team',
   },
 }
 export type Sim<K extends SimName = SimName> = {

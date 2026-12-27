@@ -879,6 +879,14 @@ const views: { [K in SimName]: View<K> } = {
   cutmodel: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.CutmodelSim }))),
   shareshop: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.ShareshopSim }))),
   darkhall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.DarkhallSim }))),
+  stickynote: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.StickynoteSim }))),
+  threeweeks: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.ThreeweeksSim }))),
+  twogreens: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.TwogreensSim }))),
+  robotday: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.RobotdaySim }))),
+  exitcodes: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.ExitcodesSim }))),
+  standstill: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.StandstillSim }))),
+  bisectline: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.BisectlineSim }))),
+  monthride: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.MonthrideSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {

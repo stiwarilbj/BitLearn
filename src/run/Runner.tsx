@@ -387,7 +387,7 @@ function Ahead({ r }: { r: Run }) {
       </details>
     )
   }
-  if (r.lang === 'flow') return <Shelves r={r} />
+  if (r.lang === 'flow' || onLaptop(r)) return <Shelves r={r} />
   if (inHarbor(r)) return <Shelf r={r} />
   if (r.lang === 'shell') {
     // "@file path size days" is a file with a size, and "path=text" one with contents.
@@ -434,8 +434,11 @@ function Ahead({ r }: { r: Run }) {
 }
 
 // Docker and kubectl answer with wide tables. They get the full width, and their columns stay in line.
+// A shell in the practice repository, with git
+const onLaptop = (r: Run) => r.lang === 'shell' && /^@laptop\b/m.test(r.before ?? '')
 const inHarbor = (r: Run) =>
   r.lang === 'flow' ||
+  onLaptop(r) ||
   (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? ''))
 const columns = (text: string) => /^[A-Z][A-Z-]+( ID|\([A-Z]\))? {2,}[A-Z]/.test(text)
 
@@ -548,7 +551,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     ) : e.tracks ? (
       <TrackView key={i} t={e.tracks} />
     ) : e.flow ? (
-      <FlowView key={ran + ':' + i} f={e.flow} clock={times[flows++]} />
+      <FlowView key={ran + ':' + i} f={e.flow} clock={times[flows++]} calm={times.length > 2} />
     ) : e.out !== undefined ? (
       <span
         key={i}

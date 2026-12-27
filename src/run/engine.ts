@@ -134,7 +134,9 @@ export function start(
     const said =
       lang !== 'shell' || /^@(docker|kube)\b/m.test(before)
         ? import('./harbor/index').then(({ sail }) => sail({ lang, code, before }))
-        : import('./shell').then(({ terminal }) => terminal(before, code))
+        : /^@laptop\b/m.test(before)
+          ? import('./flow/desk').then(({ desk }) => desk({ code, before }))
+          : import('./shell').then(({ terminal }) => terminal(before, code))
     said.then((list) => {
       if (over) return
       list.forEach(tell)

@@ -34,13 +34,14 @@ export function shelves(before: string): { groups: Shelf[]; notes: string[] } {
         `Package ${rest[0]} ${rest[1]}${option('from') ? ` appears after ${option('from')}` : ''}`,
       )
     else if (!/^[@$>-]/.test(l) && l.includes('='))
-      groups
-        .at(-1)!
-        .files.push({
-          name: l.slice(0, l.indexOf('=')),
-          text: l.slice(l.indexOf('=') + 1).replaceAll('\\n', '\n'),
-        })
+      groups.at(-1)!.files.push({
+        name: l.slice(0, l.indexOf('=')),
+        text: l.slice(l.indexOf('=') + 1).replaceAll('\\n', '\n'),
+      })
   }
   if (secrets.length) notes.unshift(`${secrets.length > 1 ? 'Secrets' : 'Secret'} ${secrets.join(', ')}`)
-  return { groups: groups.filter((g) => g.files.length), notes }
+  // A long history is told in one line
+  const full = groups.filter((g) => g.files.length)
+  if (full.length > 5) notes.push(`${full.length - 1} more commits`)
+  return { groups: full.length > 5 ? full.slice(0, 1) : full, notes }
 }

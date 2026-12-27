@@ -63,8 +63,11 @@ const firstStep = (f: Flow, j: Job) =>
   j.steps.find((s) => s.state === 'bad' || s.state === 'stop') ??
   j.steps.findLast((s) => s.state !== 'skip' && s.log.length > 1 && !/^(Post |Set up job)/.test(s.name))
 
-export function FlowView({ f, clock }: { f: Flow; clock: Clock }) {
-  const [open, set] = useState<string | null>(() => firstJob(f)?.name ?? null)
+// With `calm`, a run that went well keeps its steps to itself until somebody asks.
+export function FlowView({ f, clock, calm }: { f: Flow; clock: Clock; calm?: boolean }) {
+  const [open, set] = useState<string | null>(() =>
+    calm && f.state === 'ok' && !f.show ? null : (firstJob(f)?.name ?? null),
+  )
   const span = clock.to - clock.from,
     job = f.jobs.find((j) => j.name === open),
     late = f.at - clock.from

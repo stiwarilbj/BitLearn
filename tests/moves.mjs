@@ -1626,6 +1626,16 @@ export const moves = {
     'The loud one’s jobs=12 > All at once > Put up walls > Let the loud one crash',
   '1931 How often should you save?': 'The hall next door, 20 s > Save=2',
   '1932 Plan the big hall': 'Cards=3 > Fast, $2.40 per card and hour > Save=1',
+  // CI/CD
+  '1933 Hand the note to a robot':
+    'Write the new version number > Keep a copy of the old version > Sign in to the server > Open the ticket office > Buy a ticket',
+  '1934 Three weeks, two pages': 'Days until they put it together=1',
+  '1935 Six changes, all of them green': 'Rename price to fare > Tickets for groups',
+  '1936 Teach it the order': 'Later: Tell Jonna the result*4 > Later: Run the tests*3',
+  '1937 What arrives at the end?': 'Stop at the first line > Listen to the whole pipe',
+  '1938 Eight people and one red light': 'Take the change back > Minutes to find and mend it=90',
+  '1939 Hunt it down': 'Test the middle*6',
+  '1940 Forty changes in one month': 'every day > A robot tests and packs > A way back, in 15 minutes',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

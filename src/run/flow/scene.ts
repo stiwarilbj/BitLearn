@@ -127,7 +127,7 @@ export function stage(before: string, code: string, fallback = '.github/workflow
       say: 'First version',
       tree: new Map(),
     }
-  if (!lines.some((l) => l.startsWith('@save '))) now.tree.set(scene.file, code + '\n')
+  if (scene.file && !lines.some((l) => l.startsWith('@save '))) now.tree.set(scene.file, code + '\n')
   const seal = () => {
     if (!now) return
     const tip = r.branches.get(now.branch)

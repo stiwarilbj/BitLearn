@@ -1,0 +1,367 @@
+/* Simulators of the CI/CD course */
+.lf-chores {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+.lf-chores button {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lf-chores button[aria-pressed='true'] {
+  border-color: #12a66a;
+  background: color-mix(in srgb, #7fe5b4 22%, var(--bg));
+}
+.lf-chores .who {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #ffe3a1;
+  color: #15171b;
+}
+.lf-chores [aria-pressed='true'] .who {
+  background: #7fe5b4;
+}
+.lf-chores svg {
+  width: 18px;
+  height: 18px;
+}
+.lf-chores b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lf-chores small,
+.lf-routine small {
+  color: var(--soft);
+  font-size: 0.86rem;
+}
+.lf-chores .weeks {
+  display: grid;
+  grid-template-columns: repeat(26, 1fr);
+  gap: 2px;
+}
+.lf-chores .weeks i {
+  height: 9px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.lf-chores .weeks .bad {
+  background: #e14b4b;
+}
+.lf-pages text,
+.lf-calls text,
+.lf-lanes text {
+  fill: var(--ink);
+  font:
+    600 12.5px 'Figtree Variable',
+    sans-serif;
+}
+.lf-pages text.soft,
+.lf-lanes text.soft {
+  fill: var(--soft);
+  font-weight: 500;
+}
+.lf-pages .sheet {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.lf-pages .line {
+  fill: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.lf-pages .a {
+  fill: #3f7de8;
+}
+.lf-pages .b {
+  fill: #9a6cf0;
+}
+.lf-pages .torn {
+  fill: #e14b4b;
+}
+.lf-days {
+  display: grid;
+  grid-template-columns: repeat(21, 1fr);
+  gap: 2px;
+  margin: 12px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.lf-days li {
+  display: grid;
+  height: 26px;
+  margin: 0;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--shade);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.lf-days .ok {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.lf-days .bad {
+  background: #e14b4b;
+  color: #fff;
+}
+.lf-days .now {
+  outline: 2px solid var(--ink);
+}
+.lf-calls path {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+}
+.lf-calls rect {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.lf-calls text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  text-anchor: middle;
+}
+.lf-calls .none rect {
+  stroke: var(--line);
+  stroke-dasharray: 5 4;
+}
+.lf-calls .none text {
+  fill: var(--soft);
+}
+.lf-calls path.bad {
+  stroke: #e14b4b;
+  stroke-dasharray: 6 5;
+}
+.lf-calls g.bad rect {
+  fill: color-mix(in srgb, #e14b4b 14%, var(--bg));
+  stroke: #e14b4b;
+}
+.lf-verdict {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #7fe5b4 26%, var(--bg));
+}
+.lf-verdict.bad {
+  background: color-mix(in srgb, #e14b4b 16%, var(--bg));
+}
+.lf-verdict.warm {
+  background: color-mix(in srgb, #ffcf4a 28%, var(--bg));
+}
+.lf-verdict p,
+.lf-verdict ul {
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 0.96rem;
+}
+.lf-verdict ul {
+  padding-left: 18px;
+}
+.lf-routine {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.lf-routine li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 44px 44px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.lf-routine .no {
+  display: grid;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--shade);
+  font-weight: 700;
+}
+.lf-routine b,
+.lf-routine small {
+  display: block;
+  line-height: 1.3;
+}
+.lf-routine [data-state='ok'] {
+  border-color: #12a66a;
+}
+.lf-routine [data-state='ok'] .no {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.lf-routine [data-state='find'] {
+  border-color: #c9821c;
+}
+.lf-routine [data-state='find'] .no {
+  background: #ffcf4a;
+  color: #15171b;
+}
+.lf-routine [data-state='bad'] {
+  border-color: #e14b4b;
+}
+.lf-routine [data-state='bad'] .no {
+  background: #e14b4b;
+  color: #fff;
+}
+.lf-routine [data-state='skip'] {
+  border-style: dashed;
+}
+.lf-routine button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.lf-routine button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lf-routine svg {
+  width: 18px;
+}
+.lf-exits {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.lf-exits > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--shade);
+}
+.lf-exits .off {
+  opacity: 0.45;
+}
+.lf-exits > div > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lf-exits em {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-weight: 700;
+}
+.lf-exits button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 6px 4px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.lf-exits button[aria-pressed='true'] {
+  border-color: #e14b4b;
+}
+.lf-exits button b {
+  display: grid;
+  min-width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--shade);
+}
+.lf-exits .good {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.lf-exits .bad {
+  background: #e14b4b;
+  color: #fff;
+}
+.lf-exits .sum {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+.lf-lanes .red {
+  fill: color-mix(in srgb, #e14b4b 18%, transparent);
+}
+.lf-lanes .day {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.lf-lanes .wait {
+  stroke: #ff9d3c;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.lf-lanes circle {
+  fill: #12a66a;
+  stroke: var(--bg);
+  stroke-width: 1.2;
+}
+.lf-lanes .held {
+  fill: #c96a0a;
+}
+.lf-lanes .risk {
+  fill: #e14b4b;
+}
+.lf-line rect {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.lf-line .good {
+  fill: #7fe5b4;
+}
+.lf-line .bad {
+  fill: #ffb0a4;
+}
+.lf-line .found {
+  fill: #e14b4b;
+}
+.lf-line circle {
+  fill: #15171b;
+}
+.cb-cabin text.lf-count {
+  fill: #c02f2f;
+  font:
+    700 10.5px 'Figtree Variable',
+    sans-serif;
+  text-anchor: middle;
+}
+@media (max-width: 560px) {
+  .lf-chores button {
+    grid-template-columns: 30px minmax(0, 1fr);
+    padding: 7px 10px;
+  }
+  .lf-chores .weeks {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(52, 1fr);
+    gap: 1px;
+  }
+}

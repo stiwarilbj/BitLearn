@@ -969,10 +969,13 @@ export function gitTool(
           parent = c.parents[0]
         if (c.parents.length > 1 && !value('-m'))
           stop(`error: commit ${id} is a merge but no -m option was given.\nfatal: ${what} failed`)
+        // The first commit has nothing before it. For Git, that’s an empty folder.
+        if (!parent) r.commits.set('-', { ...c, id: '-', parents: [], tree: new Map() })
         const m =
           what === 'revert'
-            ? join(r, tip!, parent, `parent of ${short(id)} (${c.say.split('\n')[0]})`, id)
-            : join(r, tip!, id, `${short(id)} (${c.say.split('\n')[0]})`, parent)
+            ? join(r, tip!, parent ?? '-', `parent of ${short(id)} (${c.say.split('\n')[0]})`, id)
+            : join(r, tip!, id, `${short(id)} (${c.say.split('\n')[0]})`, parent ?? '-')
+        r.commits.delete('-')
         const text =
           what === 'revert' ? `Revert "${c.say.split('\n')[0]}"\n\nThis reverts commit ${id}.` : c.say
         lay(m.tree)
@@ -1062,13 +1065,27 @@ export function gitTool(
         const [sub, ...more] = rest
         if (sub === 'start') {
           r.bisect = { good: [], back: where(), skipped: [] }
-          const [bad, ...good] = more.filter((x) => x[0] !== '-').map((x) => need(x))
+          // As in real Git, whatever follows an unknown option counts as a path
+          const cut = more.findIndex((x) => x[0] === '-'),
+            [bad, ...good] = (cut < 0 ? more : more.slice(0, cut)).map((x) => need(x))
+          if (bad && good.includes(bad)) {
+            r.bisect = undefined
+            return { out: '', err: `${bad} was both good and bad\n`, code: 1 }
+          }
+          if (good.some((g) => !ancestors(r, bad).has(g))) {
+            r.bisect = undefined
+            return stop(
+              'Some good revs are not ancestors of the bad rev.\ngit bisect cannot work properly in this case.\nMaybe you mistook good and bad revs?',
+              1,
+            )
+          }
           r.bisect.bad = bad
           r.bisect.good = good
           search()
           return done()
         }
         if (sub === 'reset') {
+          if (more[0]?.[0] === '-') return stop(`error: '${more[0]}' is not a valid commit`, 1)
           if (!r.bisect) return { out: 'We are not bisecting.\n', err: '', code: 0 }
           const { back } = r.bisect
           r.bisect = undefined
