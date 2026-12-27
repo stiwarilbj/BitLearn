@@ -249,7 +249,7 @@ for (const command of program) {
   1762: [
     hands(
       'Map first, program second',
-      'Normally, a program comes in and a map comes out. Now it’s your turn to go backwards: here’s the map, and you write a program that fits. What’s inside of the blocks is up to you.',
+      'Normally, a program comes in and a map comes out. Now it’s your turn to go backward: here’s the map, and you write a program that fits. What’s inside of the blocks is up to you.',
       sim('drawmap', {}, 'Draw at least *three* of the four maps.', 'maps>=3'),
     ),
     hands(

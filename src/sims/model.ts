@@ -5122,7 +5122,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
   },
   stillneeded: {
     name: 'Is this still needed?',
-    about: 'Walk through a program backwards, and see for each value how long somebody still needs it',
+    about: 'Walk through a program backward, and see for each value how long somebody still needs it',
     course: 'Compiler Design',
     numbers: 'dead names width',
   },

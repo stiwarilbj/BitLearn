@@ -376,7 +376,7 @@ export const ideas: {
     now: 'fog >> 1',
     one: (f) => div(f, 2),
     two: (f) => work('>>', f, 1),
-    why: 'A division rounds towards zero, and a shift always rounds down. Below zero, that’s not the same.',
+    why: 'A division rounds toward zero, and a shift always rounds down. Below zero, that’s not the same.',
   },
   {
     was: 'fog - fog',

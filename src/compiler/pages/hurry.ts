@@ -213,7 +213,7 @@ Modern machines have wide cups with several [[lanes|simd]]. In each lane lies a 
       ),
       page(
         'It’s been getting wider',
-        `Over the years, more and more numbers have fit into one cup. Here are four stops on the way.`,
+        `Over the years, more and more numbers have fit into one of the wide cups. Here are four stops on the way.`,
         walk(
           '1999=SSE came with the Pentium III: four small decimals at once.|2011=AVX: eight at once.|2016=AVX-512, first in machines for science: sixteen at once.|Phones=On most phones, it’s four. New ones can do more, and the program doesn’t even have to know how many.',
           (i) => strip(Array.from({ length: [4, 8, 16, 4][i] }, () => '·').join('|'), []),
@@ -230,7 +230,7 @@ So all lanes do the work, and at the end, each one decides what it keeps. First 
       ),
       page(
         'What doesn’t go with it?',
-        `A compiler looks at each loop: could that be done in lanes? Tap what gets in the way.`,
+        `A compiler looks at each loop and asks whether it could be done in lanes. Tap a card to see what gets in the way.`,
         parts(
           'grid',
           'A call=Nobody knows whether the function could be called for four numbers at once.|A leftover=19 numbers in lanes of four: three are left over, and they’re done one by one.|Big steps=If only every tenth number is needed, they have to be picked up one by one before the lanes can start.|Waiting=Round 5 needs the result from round 4. Then they can’t run at the same time. That’s our next lesson.',
@@ -348,7 +348,7 @@ Gene Amdahl put it into a formula in 1967: the part that you don’t improve lim
       ),
       page(
         'A bill for each step',
-        `Here’s how our reference solution went. Step through it and watch the beats, in thousands.`,
+        `Here’s how our reference solution went, from the first version to the last. Step through it, and watch how the number of beats drops.`,
         walk(
           'At first=607,300 beats. Each square means a trip.|Swap the names=245,200 beats. Now each row is used up before the next one comes.|Move the division=179,700 beats. “Times 10, by 5” is enough once, at the very end, for the deepest square.|One loop instead of two=161,700 beats. The squares lie next to each other, so a single counter from 0 to 4,095 is enough.',
           (i) =>

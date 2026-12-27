@@ -4,9 +4,10 @@ import { ordered } from './ordered'
 import glue from './glue.js?raw'
 
 // Every run gets its own hidden frame. The frame has no access to the site, to storage or to the
-// network, and the program inside it sits in a worker, so an endless loop can be stopped.
+// network, and the program inside it sits in a worker, so an endless loop can be stopped. Programs may
+// build more code while they run, which gives them nothing that they couldn’t do already in there.
 const policy =
-  "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob:"
+  "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src blob:"
 const frame = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${policy}"><script>
 addEventListener('message', ({ data, source }) => {
   if (source !== parent) return

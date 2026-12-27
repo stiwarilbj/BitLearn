@@ -369,7 +369,7 @@ Once you know the edge of each block, it’s simple. A name is written in B3? Pu
       ),
       page(
         'Not even all of those',
-        `If nobody uses the name afterwards, a φ is useless, even at the right place. Good compilers check that first.`,
+        `If nobody uses the name afterward, a φ is useless, even at the right place. Good compilers check that first.`,
         flip(
           'Somebody uses it=fog is needed after the if. So the φ stays.',
           'Nobody uses it=After the if, nobody asks for fog. The two versions can meet as much as they like.',

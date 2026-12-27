@@ -4,8 +4,8 @@ import { c, js, python } from '../../run/model.ts'
 export default {
   1763: [
     hands(
-      'Read it backwards',
-      'For each line, we’d like to know whose value is still needed afterwards. That’s easiest from the end. Step from the bottom up: a dot appears where a value is read, and it stays until the line that made it.',
+      'Read it backward',
+      'For each line, we’d like to know whose value is still needed afterward. That’s easiest from the end. Step from the bottom up: a dot appears where a value is read, and it stays until the line that made it.',
       sim(
         'stillneeded',
         {},
@@ -15,7 +15,7 @@ export default {
     ),
     hands(
       'Four lines are enough',
-      'Each line says which name it writes and which ones it reads. Going backwards, the written name is taken off the list, and the ones that are read go on it.',
+      'Each line says which name it writes and which ones it reads. Going backward, the written name is taken off the list, and the ones that are read go on it.',
       python(
         `lines = [("fog", []), ("gap", []), ("spare", ["fog"]),
          ("light", ["fog", "gap"]),
@@ -108,7 +108,7 @@ print("calm after", rounds, "rounds")`,
   1766: [
     hands(
       'May it be used again?',
-      'Two roads lead to B3, and B3 needs fog * 2. If the result is there already, it could save the work. Decide what the other blocks do. The table shows what would arrive on each road.',
+      'Two roads lead to B3, and B3 needs `fog * 2`. If the result is there already, it could save the work. Decide what the other blocks do. The table shows what would arrive on each road.',
       sim(
         'everyroad',
         {},

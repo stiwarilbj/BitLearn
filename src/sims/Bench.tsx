@@ -828,7 +828,7 @@ export function PileupSim({ set: _ }: { set: Sims['pileup'] }) {
         ) : (
           <>
             {plural(s!.deep, 'call')} {s!.deep === 1 ? 'is' : 'are'} waiting right now. Each “way back”
-            is the number of the line where it goes on afterwards.
+            is the number of the line where it goes on afterward.
           </>
         )}
       </Say>

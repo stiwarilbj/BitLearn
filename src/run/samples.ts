@@ -215,7 +215,7 @@ repeat 4 {
 }`,
       'Let the light get shorter by `2` each time, and see how the machine’s words change.',
       'beats = beats - 1  // try beats - 2 ~> beats = beats - 2',
-      'sub r0, r0, 2',
+      '/sub (r\\d), \\1, 2/',
       '@see machine cost',
     ),
   ],

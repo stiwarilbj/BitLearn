@@ -216,7 +216,8 @@ export function readCode(
         return x
       },
       number = (x = '') => {
-        if (!/^-?\d{1,9}$/.test(x)) stop(`“${x || 'nothing'}” isn’t a number.`)
+        if (!/^-?\d+$/.test(x)) stop(`“${x || 'nothing'}” isn’t a number.`)
+        if (Number(x) !== (Number(x) | 0)) stop(`${x} is too large. It doesn’t fit into 32 bits.`)
         return Number(x)
       },
       either = (x = '') => (/^r/.test(x) ? cup(x) : number(x)),

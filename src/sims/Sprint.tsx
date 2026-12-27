@@ -551,7 +551,7 @@ export function DependswebSim({ set: _ }: { set: Sims['dependsweb'] }) {
         </svg>
       </Part>
       <Board
-        label="The list afterwards"
+        label="The list afterward"
         rows={['one by one', 'in groups']}
         cols={Array.from({ length: 8 }, (_, i) => String(i + 1))}
         cell={(i, j) => {

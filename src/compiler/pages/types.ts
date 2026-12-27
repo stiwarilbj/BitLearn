@@ -41,7 +41,7 @@ A type is a label that says what a value *means*: a number, a text, yes or no. W
       ),
       page(
         'What’s three plus true?',
-        `There’s no right answer, and languages have very different ones. Pick a language, and see what its designers thought.`,
+        `There’s no right answer, and languages have very different ones. Pick a language, and see what its designers thought was the most useful.`,
         choose(
           'C|JavaScript|Python|Minnow',
           [
@@ -87,7 +87,7 @@ The first is like checking your bags at home. The second is like noticing at the
     ],
     [
       page(
-        'The best of both',
+        'Types, but only where you want them',
         `The border between the two camps has become blurry. TypeScript puts types on JavaScript, and Python has had notes for types since 2015. You can write them where they help, and leave them out where they don’t.
 
 Does it pay off? In 2017, researchers took bugs from JavaScript projects and tried whether TypeScript would have caught them. The answer was: about 15 out of 100. That’s not a miracle. It’s also 15 fewer bugs, for something that never gets tired.`,
@@ -450,7 +450,7 @@ So the compiler is picky about it. It trusts a name that nobody has changed sinc
           'skip it|take a default|leave early|insist',
           [
             'You can {}: do it only if there’s something, and otherwise nothing at all.',
-            'You can {}: with ?? there’s always a value afterwards.',
+            'You can {}: with ?? there’s always a value afterward.',
             'You can {}: get rid of the empty case in the first line, and forget about it.',
             'You can {}: “I know it’s there.” If you’re wrong, it crashes. It’s your word against the machine.',
           ],
@@ -490,7 +490,7 @@ The two don’t cancel out. A good rule rejects what’s nearly always a mistake
       ),
       page(
         'Three kinds of “same”',
-        `May you compare a number with a text? Languages have tried three answers, from very relaxed to very strict.`,
+        `May you compare a number with a text? Over the years, languages have tried three answers, from very relaxed to very strict.`,
         choose(
           'helpful|strict|very strict',
           [

@@ -243,7 +243,7 @@ const third = build(second(source))
 console.log('second and third are the same:',
   second(source) === third(source))
 console.log(third('fn wave() { say "hello" }'))`,
-        'Teach it a second word: `say` should become `return`. Remove the `// try` in the source, and the new word travels all the way into the third generation.',
+        'Teach it a second word: `say` should become `return`. Remove `// try`, and the word travels into the third generation.',
         "// try .replaceAll('sa' + 'y ', 'return ') ~> .replaceAll('sa' + 'y ', 'return ')",
         '{ return "hello" }',
         `const build = (text) => new Function(text + '\\nreturn translate')()

@@ -321,7 +321,7 @@ A map would’ve noticed. That’s the price for the short walk. Newer versions 
     [
       page(
         'Good enough, and right away',
-        `How much slower is the program in the end? On a machine with 31 registers, the simple walk usually came within about 12 percent of the best possible. For a page that’s open for two minutes, that’s a bargain.
+        `How much slower is the program in the end? On a machine with 31 registers, the simple walk usually came within about 12 percent of a careful map. For a page that’s open for two minutes, that’s a bargain.
 
 So it depends on who’s waiting. A compiler that runs along with your program likes the walk. One that builds a release overnight takes the map, or something like it. And in some systems, there are both: first the quick one, and later the thorough one for the lines that turn out to matter. You’ll see that in the next unit.`,
         balance('compiled quickly', 'runs quickly', 0),
@@ -435,7 +435,7 @@ Real ones are a compromise. Some cups are saved by the caller, some by the other
     [
       page(
         'The last call needs no note',
-        `Some functions end with a call, and there’s nothing left to do afterwards. Why should you leave a note there? You’d only come back to go back again. So a clever compiler replaces the call with a jump. That’s a [[tail call]], and the pile stays as it is, even with a million calls.
+        `Some functions end with a call, and there’s nothing left to do afterward. Why should you leave a note there? You’d only come back to go back again. So a clever compiler replaces the call with a jump. That’s a [[tail call]], and the pile stays as it is, even with a million calls.
 
 In the language Scheme, it’s even a must. C compilers often do it with −O2. Python doesn’t, and it’s on purpose: if something goes wrong, you should be able to see in the error message who called whom.`,
         compare(

@@ -326,7 +326,7 @@ That’s what the announcement is for, the [[forward declaration]]. It says what
       ),
       page(
         'What about variables?',
-        `For functions, “somewhere in this file” is fine. For variables, most languages say no. Here’s why there’s a difference.`,
+        `For functions, “somewhere in this file” is fine. For variables, most languages say no: first the variable, then the lines that use it. Here’s why there’s a difference.`,
         choose(
           'a function|a variable|a variable in a function that runs later',
           [
@@ -396,7 +396,7 @@ So which way is right? A copy would fix it. But if two functions share a counter
       ),
       page(
         'The variable, or its value?',
-        `Languages disagree about what gets packed, and you’ll meet both kinds. Neither of them is wrong.`,
+        `Languages disagree about what gets packed: the name itself, or only what it stood for at that moment. You’ll meet both kinds, and neither of them is wrong.`,
         flip(
           'The variable=JavaScript, Python, Swift: if it changes later, the function notices. Two functions can share it.',
           'A copy of the value=Java, and C++ if you ask for it: nothing can change behind your back. Java even insists that the variable never changes at all.',
@@ -451,7 +451,7 @@ The number of such steps between two words is the [[edit distance]]. The compile
       ),
       page(
         'Point at the cause, not at the symptom',
-        `Sometimes, the place where it hurts isn’t the place where it went wrong. A good message shows both.`,
+        `Sometimes, the place where it hurts isn’t the place where it went wrong. A good message shows both, so that you don’t have to search.`,
         flip(
           'Only the symptom=Correct, and it’ll take you a while. Line 9 looks fine, and it is fine.',
           'With its cause=A second mark at another line. The compiler knew that all along, since it’s in its notebook.',
@@ -496,7 +496,7 @@ For a text editor, a program is a long row of letters. It can find t-m-p-2. Whet
       ),
       page(
         'How the compiler does it',
-        `With the notebook and its arrows, it’s nearly easy. Five steps, and only the last one touches your text.`,
+        `With the notebook and its arrows, it’s nearly easy. There are five steps, and only the last one touches your text.`,
         walk(
           'Click=You click on the name in line 6. The tree knows which node is at this place.|Follow the arrow=The arrow leads to line 1. That’s where it was made.|Collect=Which other uses have an arrow to line 1? Those are the ones.|Check=Would the new name collide with another one, anywhere on the way?|Change=Only now does it change the text, in all places at once.',
           (i) =>

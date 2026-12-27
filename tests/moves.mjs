@@ -1374,7 +1374,7 @@ export const moves = {
     'Your value=fog + (gap + (turns + boats)) > Step*8 > Your value=fog + gap + turns + boats',
   '1762 Map first, program second':
     'Minnow code~flash(fog)~if fog == 4 {\n  flash(1)\n}\nflash(2) > Two ways, one road > Minnow code~}~} else {\n  dark(1)\n} > Round and round > Minnow code~if fog == 4~while fog == 4 > Minnow code~ else {\n  dark(1)\n}~',
-  '1763 Read it backwards':
+  '1763 Read it backward':
     'Minnow code~let spare = fog * 8\nlet light = fog + gap\nflash(light)\ndark(gap)~let light = fog + gap\nflash(light)\nlet rest = 4\ndark(rest) > Step*12',
   '1764 Where does it come from?':
     'Minnow code~  light = 9~  light = 9\n} else {\n  light = 2\n}\nif fog == 6 {\n  light = 4 > Line 11',

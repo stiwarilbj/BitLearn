@@ -124,7 +124,7 @@ export type Stop = {
   did: Did[]
   env: Map<string, number | string | number[]>
 }
-// Every line that runs, in order, with what the names stand for afterwards
+// Every line that runs, in order, with what the names stand for afterward
 export function ride(f: Fn, list: Flat[], most = 400): Stop[] {
   const env: Stop['env'] = new Map(),
     by = new Map(f.blocks.map((b) => [b.name, b])),

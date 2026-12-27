@@ -101,6 +101,15 @@ const jobs = {
       await run('console.log(typeof localStorage, typeof document, typeof window)'),
       /^undefined undefined/,
     )
+    // Code that is built from text while a program runs works, and can’t get out either.
+    assert.equal(
+      await run('console.log(new Function("a", "return a * 2")(21), eval("typeof localStorage"))'),
+      '42 undefined',
+    )
+    assert.match(
+      await run('await fetch("https://example.com").then(() => console.log("open"))'),
+      /Error|Failed/,
+    )
     await pick('html')
     await page
       .locator('.run-editor textarea')

@@ -141,7 +141,7 @@ And then there are lines that could *stop* the program. If you remove a division
       ),
       page(
         'Who writes such lines anyway?',
-        `Hardly anyone does it on purpose. Tap to see where they come from, and you’ll recognize one or two.`,
+        `Hardly anyone does it on purpose. Tap a card to see where such lines come from, and you’ll probably recognize one or two.`,
         parts(
           'grid',
           'Leftovers=You changed the program, and an old line stayed. Your editor shows it in gray.|Other desks=After “calculate it now”, nobody asks for the name anymore. The most dead code is made by the compiler itself.|Big boxes=You need one function out of a library, and 600 come along.|Switches=Code for another machine or another country, which is turned off in this version.',
@@ -333,7 +333,7 @@ Machines have easy and hard calculations as well. On our Lantern, a sum takes on
         'Half of minus seven',
         `If you shift to the left, the number doubles. To the right, it’s halved, and a digit falls off. For 7, that gives 3. Good. But what about −7?
 
-A division in C, Java or Minnow rounds *towards zero*, so it gives −3. A shift always rounds *down*, so it gives −4. The two neighbors look alike, and below zero, they disagree. So a compiler adds 1 to negative numbers before it shifts. That’s one or two beats more, and still far less than twelve.`,
+A division in C, Java or Minnow rounds *toward zero*, so it gives −3. A shift always rounds *down*, so it gives −4. The two neighbors look alike, and below zero, they disagree. So a compiler adds 1 to negative numbers before it shifts. That’s one or two beats more, and still far less than twelve.`,
         table('x,x ÷ 2,x shifted/7,3,3/6,3,3/−6,−3,−3/−7,−3,−4!!'),
       ),
       page(

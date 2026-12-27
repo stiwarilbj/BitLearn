@@ -42,7 +42,7 @@ A compiler asks itself that for every value, after every line. If nobody is goin
         ),
       ),
       page(
-        'Two rules, and you walk backwards',
+        'Two rules, and you walk backward',
         `The future lies further down in the program. So start at the end, where nobody needs anything anymore, and go up line by line.`,
         walk(
           'dark(gap)=It reads gap. So above this line, gap is needed.|flash(light)=It reads light. Now both are on the list.|light gets fog + gap=It writes light. Above this line, nobody needs the old one, so it goes off the list. fog comes on.|gap gets 2=It writes gap, so gap goes off. Only fog is left.|fog gets 3=And fog goes off, too. The list is empty, just as it should be at the start.',
@@ -63,7 +63,7 @@ In this program, fog is only read in B3. Yet it has to survive all the way from 
         `It isn’t only good for cleaning up. Several desks further down are waiting for it, and so is your editor.`,
         parts(
           'grid',
-          'Clean up=A line whose value nobody reads can be deleted, if it does nothing else.|Hand out cups=Two values that are never needed at the same time can share a cup.|Save less=Before a call, only those cups have to be saved that are still needed afterwards.|Warn you=“This value is never used.” In your editor, such names turn gray.',
+          'Clean up=A line whose value nobody reads can be deleted, if it does nothing else.|Hand out cups=Two values that are never needed at the same time can share a cup.|Save less=Before a call, only those cups have to be saved that are still needed afterward.|Warn you=“This value is never used.” In your editor, such names turn gray.',
         ),
       ),
     ],
@@ -93,7 +93,7 @@ You’ve just searched for the definitions that *reach* a line. The compiler doe
       ),
       page(
         'A new value covers the old one',
-        `Walk with a value through the program, from the line that writes it. How far does it get?`,
+        `Walk with a value through the program, from the line that writes it. It gets as far as the next line that writes the same name.`,
         walk(
           'Written=light = 1 stands on the list from here on.|At the fork=It goes along both roads. We don’t know which one will be taken.|Overwritten=On this road, there’s a new light. The old one goes no further.|They meet=Both can arrive. On the list, there are two of them now.',
           (i) => flowOf(either, '', ['B0', 'B1 B2', 'B1', 'B2'][i]),
@@ -102,12 +102,12 @@ You’ve just searched for the definitions that *reach* a line. The compiler doe
     ],
     [
       page(
-        'Forwards instead of backwards',
+        'Forward instead of backward',
         `The last lesson was about the future: will somebody read this? Now it’s about the past: who could have written it? So this time, we walk with the arrows, from the top to the bottom.
 
 The rest is the same. At each block, something falls off the list and something new comes on. Where roads meet, the lists are joined. If you’ve understood one of these questions, you’ve understood all of them. Gary Kildall noticed that in 1973 and put them all into one scheme.`,
         table(
-          'Question,Direction,Where roads meet/Is it still needed?,backwards,on some road/Who may have written it?,forwards,on some road/Has it been calculated?,forwards,on every road!!',
+          'Question,Direction,Where roads meet/Is it still needed?,backward,on some road/Who may have written it?,forward,on some road/Has it been calculated?,forward,on every road!!',
         ),
       ),
       page(
@@ -352,7 +352,7 @@ In a program, two names can lead to the same place in memory. That’s called [[
       ),
       page(
         'What it can’t do because of that',
-        `Look at three harmless lines. May we skip looking into the box in the last one?`,
+        `Look at three harmless lines. The last one reads a box that was filled two lines earlier. May we skip looking into it again?`,
         flip(
           'If they’re different=The write to q changes nothing for p. So *p is still 1, and nobody has to look again.',
           'If they’re the same=The write to q was a write to p. Now *p is 2, and the shortcut would show a wrong number.',
@@ -375,7 +375,7 @@ Since 1999, you can write \`restrict\` in C. It means: “I promise that nobody 
       ),
       page(
         'How can it find out?',
-        `It can’t follow every pointer exactly. But it knows a few good arguments, from “certainly not” to “no idea”.`,
+        `It can’t follow every pointer exactly. But it does know a few good arguments, and they reach from “certainly not” to “no idea”.`,
         parts(
           'stack',
           'Both are new=Two lists that were made in two different lines can’t be the same one.|It never left home=If the address of a variable was never given away, nobody else can have it.|Different types=In C, an int pointer and a float pointer must not lead to the same place. The compiler believes that.|No idea=Then it says “maybe”, and looks into memory each time. That’s slow, and right.',
@@ -408,7 +408,7 @@ It isn’t smarter than you. It’s just never tired, and it looks at all the ro
       ),
       page(
         'What each question finds',
-        `You know all of these by now. Tap one to see which kind of bug it’s good for.`,
+        `You know all of these by now, and each one is good at something else. Tap one to see which kind of bug it finds.`,
         parts(
           'grid',
           'Still needed?=Finds values that were calculated and then forgotten.|Which arrives?=Finds variables that somebody reads before they’ve been set.|Signs=Finds a possible division by zero.|From … to …=Finds a look behind the end of a list.|Reachable?=Finds code behind a return, or a question with only one answer.|Two names?=Finds a file that was closed twice.',
@@ -444,7 +444,7 @@ So tools for everyday work make a different deal than those for airplanes. They 
 That sounds like bad news. But you’ve seen what people make of it. You just have to allow a third answer besides yes and no: maybe. And with a well-placed maybe, a compiler gets surprisingly far. In the next unit, we’ll finally use all that knowledge to save work.`,
         cheat(
           'What do we know here?',
-          'Still needed?: Backwards, some road|Who wrote it?: Forwards, some road|Calculated already?: Forwards, every road|Fixed point: Ask until nothing changes|Signs: Few values stand for all|Two names: One may write, the other sees it|Not sure?: Say maybe, never a lie',
+          'Still needed?: Backward, some road|Who wrote it?: Forward, some road|Calculated already?: Forward, every road|Fixed point: Ask until nothing changes|Signs: Few values stand for all|Two names: One may write, the other sees it|Not sure?: Say maybe, never a lie',
         ),
       ),
     ],

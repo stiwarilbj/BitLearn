@@ -253,7 +253,7 @@ if fog > 3 && gap < 3 {
         'light 12',
         '@see tree\n',
       ),
-      'The brackets themselves are gone from the tree. They’ve done their job: they moved the + below the *.',
+      'The brackets themselves are gone from the tree. They’ve done their job: they moved the `+` below the `*`.',
     ),
   ],
 } as Record<number, [Page, Page]>

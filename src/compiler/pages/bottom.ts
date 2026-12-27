@@ -307,7 +307,7 @@ There can be two reasons. Either the grammar really allows two trees, and then s
     [
       page(
         'The compromise that won',
-        `The careful method, LR(1), makes no mistakes, but its maps explode. For a language like C, it needs thousands of circles, and in 1970 nobody had memory for that.
+        `The careful method, LR(1), makes no mistakes, but its maps explode. For a language like C, it needs about 1,600 circles instead of 350, and in 1970 nobody had memory for that.
 
 In 1969, Frank DeRemer found the trick: merge all circles that differ only in what may follow. The map becomes as small as the simplest one, and nearly all real languages still fit. That’s [[LALR|lalr]], and it’s what Yacc uses. Only very odd rules, like the twins in the simulator, need more.`,
         table(

@@ -198,7 +198,7 @@ console.log('done after', now)`,
   1790: [
     hands(
       'The pile grows',
-      'Here, a function calls itself. For each call, a note goes on the pile: where to go on afterwards, and what was in the cups. Step through it, and watch the pile grow and shrink.',
+      'Here, a function calls itself. For each call, a note goes on the pile: where to go on afterward, and what was in the cups. Step through it, and watch the pile grow and shrink.',
       sim(
         'pileup',
         {},

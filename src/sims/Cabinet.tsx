@@ -482,7 +482,7 @@ export function BackpacksSim({ set: _ }: { set: Sims['backpacks'] }) {
           Next round
         </Do>
         <Do run={() => add(later + 10)} off={!all || later >= 20}>
-          Add 10 to i afterwards
+          Add 10 to i afterward
         </Do>
         <Reset run={() => fresh(p)} off={!rounds} />
       </Row>

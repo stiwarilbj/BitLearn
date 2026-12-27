@@ -19,7 +19,7 @@ const programs = shelves.flatMap(({ course, taught }) =>
 const queries = (course) =>
   course.lessons.flatMap((l) => pagesOf(taught[l.id])).filter((p) => p.show?.database === 'sql').length
 // These start with an error on purpose. Fixing it is the task.
-const broken = [403, 434, 815, 1041]
+const broken = [403, 434, 815, 1041, 1728, 1737, 1743, 1747, 1752, 1753, 1754]
 const text = (lang, code, before) => run({ lang, code, before }).then(printed)
 const c = (body, top = '') =>
   text(
@@ -173,6 +173,27 @@ test('C keeps its rules about memory and numbers', async () => {
   assert.match(await c('int *p = NULL; *p = 3;'), /segmentation|null/i)
   assert.match(await c('int x = 1\nprintf("a");'), /;/)
   assert.match(await c('case alert(1):;'), /Error/)
+})
+test('C has goto, and a comparison inside a sum counts as 0 or 1', async () => {
+  assert.equal(
+    await c(
+      'int i = 0; again: if (i >= 3) goto done; printf("%d ", i); i++; goto again; done: puts("end");',
+    ),
+    '0 1 2 end',
+  )
+  assert.equal(
+    await c(
+      'int x = -4, y = 0; printf("%d %d %d %d", x + (x < 0), 1 + (x && y), 2 + (x || y), 3 + !y);',
+    ),
+    '-3 1 3 4',
+  )
+  assert.match(await c('goto nowhere;'), /nowhere/)
+})
+test('Minnow finds mistakes before anything runs, and prints what the compiler sees', async () => {
+  const code = 'let fog = 3\nshow(fog + 1)'
+  assert.equal(await text('minnow', code), '4')
+  assert.match(await text('minnow', code.replace('fog + 1', 'fogg + 1')), /fogg[^]*fog\b/)
+  assert.match(await text('minnow', code, '@see draft'), /fog = 3[^]*fog \+ 1/)
 })
 test('the shell keeps files, permissions and pipes', async () => {
   const sh = (code, before) => text('shell', code, before)

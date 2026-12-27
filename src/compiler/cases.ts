@@ -123,7 +123,7 @@ const all: Case[] = [
       twig('(rule (and paper (>= total 500)) (off 10%))::what the form and the text both turn into'),
       mock(
         'page New rule',
-        'h 10% off paper from 500\np Yesterday: 412 of 9,300 orders\np Cheaper by $1,900 in all\nbutton.main Ask for approval',
+        'h 10% off paper from 500\np Yesterday: 412 of 9,300 orders\np Cheaper by $1,900 in all\nbutton Ask for approval',
       ),
       table(
         'Version,Valid from,Rule/1,Jan 4,8% off paper/2,Mar 1,10% off paper from 500/3,Jun 15,12% off paper from 800',
@@ -264,7 +264,7 @@ const all: Case[] = [
       runs('Pattern 1:3 3 2 3 2 3|Pattern 2:50 stop - - - -|Pattern 3:2 2 2 2 2 2', []),
       mock(
         'page New folder',
-        'h Order numbers\np Pattern: A-\\d{6}\np Fits 84 of your last 1,000 tickets\nbutton.main Save',
+        'h Order numbers\np Pattern: A-\\d{6}\np Fits 84 of your last 1,000 tickets\nbutton Save',
       ),
     ],
     twists: [
@@ -412,7 +412,7 @@ const all: Case[] = [
       ),
       mock(
         'phone',
-        'h Diesel or hybrid\np and\nh Under $20,000\np Did you mean “hybrid”? You wrote hybrd.\nbutton.main Show 1,214 cars',
+        'h Diesel or hybrid\np and\nh Under $20,000\np Did you mean “hybrid”? You wrote hybrd.\nbutton Show 1,214 cars',
       ),
       code(
         "SELECT * FROM cars\nWHERE (fuel = $1 OR fuel = $2)\n  AND price < $3;\n-- $1 'diesel'  $2 'hybrid'  $3 20000",
@@ -559,7 +559,7 @@ const all: Case[] = [
       ),
       mock(
         'page Your price list',
-        'h Taken over: 39,998\np Line 812: no price\np Line 4,077: the price is “ask us”\nbutton.main Send again',
+        'h Taken over: 39,998\np Line 812: no price\np Line 4,077: the price is “ask us”\nbutton Send again',
       ),
     ],
     twists: [
