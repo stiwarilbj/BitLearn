@@ -26,7 +26,7 @@ int main() {
         'block 3, thread 2',
         '@shuffle 5',
       ),
-      'There’s one `printf` in the recipe, and twelve lines come out. That’s the whole idea of a kernel.',
+      'There’s one `printf` in the recipe, and a line from everybody comes out. That’s the whole idea of a kernel.',
     ),
   ],
   1870: [

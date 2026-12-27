@@ -79,10 +79,7 @@ async function interviews(part) {
   // *Emphasis* and `code` are shown without their marks.
   const see = (text) => page.getByText(plain(text), { exact: true }).first().waitFor()
   await page.goto(url + '#labs')
-  await page
-    .locator('.listitem')
-    .getByText('GPU Architecture and Parallel Computing interview guide', { exact: true })
-    .click()
+  await page.locator('.listitem').getByText('GPU interview guide', { exact: true }).click()
   await page.waitForURL(url + '#labs/gpu-0')
   if (small) await click('Use dark mode')
   for (const [n, c] of cases.entries()) {

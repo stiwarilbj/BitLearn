@@ -64,7 +64,7 @@ About four in ten explanation pages hold an interactive part. It sits between tw
 
 ### Programs to run
 
-A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, Minnow in its own compiler in `src/run/minnow/`, and Python with threads on a machine in `src/run/threads/` that can stop after every step.
+A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, Minnow in its own compiler in `src/run/minnow/`, Python with threads on a machine in `src/run/threads/` that can stop after every step, and CUDA C on a practice GPU in `src/run/gpu/`.
 
 ```ts
 python(
@@ -95,6 +95,8 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **`threads` is Python with threads, and it can try every order.** It knows `threading`, `queue`, `asyncio`, `concurrent.futures`, `random` and `time`. Lines in the last argument say what to do: `@orders` plays every possible order, `@good Sold: 2` names a result that’s right so that all others turn red (there can be several, `\n` stands for a new line, and `/…/` is a pattern), `@runs 1000` rolls dice again and again, `@switch 0.01` sets how often somebody cuts in, `@switches 1` allows only that many interruptions, `@seed 7` repeats the same run, `@lanes` shows who did what, `@races` reports uses that nothing puts in order, `@whole Atomic` makes the functions of a class one single move, `@jumpy` wakes sleepers for no reason, `@pads` (or `@pads loose`) sends what’s written through a notepad that only `fence()` or a lock empties, and `@quiet` leaves out the output of a single run. Everything else in there is Python that runs first.
 - **Keep a program with `@orders` tiny.** Two threads with a few shared steps are enough. More than 15,000 situations are cut off, and the reader is told so. A program that starts broken on purpose goes into the list `broken` in `tests/run.test.mjs`.
 - **What the practice Python prints comes from the real one.** If you add something, put a program with one possible output into `tests/threads.json`.
+- **`gpu` is CUDA C on a practice GPU.** It knows kernels, blocks and warps, shared memory, barriers, atomics, shuffles, streams, events and four cards. `look(wall, wide, high, 'title')` draws an array as a wall of stones, and `on_gpu(n)` makes one. Both are in `src/gpu/made.ts`. Lines in the last argument say what else to show: `@meter lanes lines time` is a table of all kernels, `@lanes 0` follows warp 0 line by line, `@trays stones` draws the lines of memory that it fetched, `@races` reports places that two threads use at once, and `@timeline` shows what the CPU, the copies and the kernels did when. `@shuffle 3` runs the blocks in a random order, `@warp 64` changes the width of a crew, and `@cores 2` and `@slots 4` make the GPU smaller. Everything else in there is C that comes first.
+- **Its results come from a real compiler.** If you add something, put a program into `tests/gpu-real.json` with what g++ makes of it. Its times come from the few rules in `src/run/gpu/time.ts`, so compare two kernels and don’t quote a time as if a real card had measured it.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -143,6 +145,12 @@ Use a picture where an interactive part would only hide text.
 | `plane` | All orders of two threads as a map. Walls are places where both can’t be at once | `plane('Ivo:crown\|bow', 'Mara:crown\|bow', '1-2:1-2:both', 'RRUU')` |
 | `knots` | Who has what, and who wants what. Things start with `#`, and `?` means wanting | `knots('Ivo\|#Sword\|Mara', 'Mara>Sword has\|Ivo>Sword? wants')` |
 | `shifts` | Who works when. `?` is waiting, `!` is bad news, `*` is the bar to look at | `shifts('Ivo:0-3 Carve;3-5? waits\|Mara:0-2 Paint', 'h', '5 Done')` |
+| `mosaic` | Walls of stones. Motifs are `fish`, `sun`, `bird`, `half`, `checks`, `disk`, `triangles` and `rows`, and `laid 40`, `from 50`, `blocks 8x4`, `hot 1`, `blur 2` or `turn` say what has happened to them | `mosaic('Now=sun 24x16; Later=sun 24x16', 'laid 30;')` |
+| `crew` | Who works at which call. The word after `#` is the tone | `crew('Lift:all\|coral# Polish:0-7:the others wait')` |
+| `trolley` | Lines of memory with 32 places each | `trolley('In a row:0-31\|Every other:0-31/2')` |
+| `die` | A chip seen from above | `die('cpu\|gpu')` |
+| `roof` | How fast a kernel can get, from billions of sums and GB per second | `roof(82600, 1008, 'Add two pictures:0.17:120!')` |
+| `tables` | Tables of numbers with glowing rows, columns or tiles | `tables('A:4x4:row 1\|B:4x4:col 2\|C:4x4:cell 1 2', '×\|=')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 In a `table`, two exclamation marks at the end of a cell highlight it. A bar inside a text is written `¦`, because the usual one separates the parts.
@@ -155,7 +163,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 802 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 874 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -182,7 +190,7 @@ hands(
 
 | Use | When |
 | --- | --- |
-| A program in one of the ten languages | One changed line makes the idea visible. This is the usual choice |
+| A program in one of the eleven languages | One changed line makes the idea visible. This is the usual choice |
 | `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
 | `sim(…)` | One of the simulators shows it better than either |
 
@@ -201,7 +209,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, and concurrency have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, and GPUs have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

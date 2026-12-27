@@ -1798,4 +1798,16 @@ export const interviews = {
     'Say where the answer goes > Give every wish a number > The window > Windows=8',
   'The counter that stopped the traffic': 'Everyone on their own > From one note to the next=4',
   'Four million bills before six': 'People who sew=10 > Two > Cut with a stencil',
+  'Three programs and one shopping list': 'Stones=5 > Rounds before they come back=4',
+  'Softer skin for 2,000 wedding photos': 'Rounds=3 > At the edge, only count neighbors that exist',
+  'Four thousand microphones in the forest': 'Sorted first > All alike',
+  'Tomorrow’s weather, too late': 'Threads that wait for a number=18',
+  'Nine hundred million votes': 'Bowls for the same color=5',
+  'Two million vans, every minute':
+    'Scratches I can live with=40 > Is mine good? > Count up to me > Go to my place',
+  'Forty cards at one hundred percent':
+    'Leave the wall in the hall > Put neighbors side by side > Sort by path',
+  'A helper for 6,000 nurses':
+    'A free seat goes to the next one at once > Hand out memory page by page > Cards=2',
+  'A thousand cards, and three hundred times faster': 'Around in a ring > Halls=8 > Step*14',
 }

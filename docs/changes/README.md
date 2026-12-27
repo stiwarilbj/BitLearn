@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-27 | [GPU Architecture and Parallel Computing, a new course](2026-12-27-gpu-course.md) | Part 24 with 72 lessons on 504 pages, a practice GPU that runs CUDA C in the browser, 72 new simulators, 72 programs to change, and nine interview cases |
 | 2026-12-27 | [Concurrency, a new course](2026-12-27-concurrency-course.md) | Part 23 with 56 lessons on 392 pages, a practice Python that tries every order of its threads, 56 new simulators, 56 programs to change, and eight interview cases |
 | 2026-12-27 | [Compiler Design, a new course](2026-12-27-compiler-design-course.md) | Part 22 with 102 lessons on 714 pages, a small compiler that runs in the browser, 102 new simulators, 102 programs to change, and 14 interview cases |
 | 2026-12-26 | [Cloud-Native Architecture, a new course](2026-12-26-cloud-native-architecture-course.md) | Part 21 with 52 lessons on 364 pages, 52 new simulators, 52 programs to change, and seven interview cases |

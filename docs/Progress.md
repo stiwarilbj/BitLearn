@@ -6,33 +6,34 @@ Where the project stands and what changed, updated with every change. For the de
 
 ## Courses
 
-| Course                                | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
-| ------------------------------------- | ------- | ----- | ------------------- | ----- | -------- | --------------- | ---------------------- |
-| Machine Learning                      | 88      | 632   | 41%                 | 31%   | 28%      | 209             | 75                     |
-| Distributed Systems                   | 96      | 666   | 41%                 | 30%   | 29%      | 232             | 57                     |
-| DSA to Pass Interviews                | 88      | 640   | 42%                 | 31%   | 28%      | 262             | 45                     |
-| Large Language Models                 | 128     | 933   | 43%                 | 30%   | 27%      | 233             | 121                    |
-| Operating Systems                     | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
-| Computer Architecture                 | 160     | 1054  | 41%                 | 28%   | 30%      | 330             | 180                    |
-| CS Concepts for Technical Interviews  | 112     | 742   | 42%                 | 28%   | 30%      | 273             | 99                     |
-| System Design Interviews              | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
-| AI Agents and Agentic Systems         | 96      | 673   | 43%                 | 29%   | 29%      | 174             | 107                    |
-| Databases & Management                | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
-| Artificial Intelligence               | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
-| UI/UX Principles                      | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
-| Terminal Commands                     | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
-| Human–Computer Interaction            | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
-| Internet Fundamentals                 | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
-| Networking                            | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
-| Scalability, Security and Reliability | 117     | 819   | 43%                 | 29%   | 29%      | 117             | 117                    |
-| Web Applications                      | 47      | 329   | 43%                 | 29%   | 29%      | 47              | 47                     |
-| Cloud Computing                       | 76      | 532   | 43%                 | 29%   | 29%      | 76              | 76                     |
-| Docker and Kubernetes                 | 18      | 126   | 43%                 | 29%   | 29%      | 18              | 18                     |
-| Cloud-Native Architecture             | 52      | 364   | 43%                 | 29%   | 29%      | 52              | 52                     |
-| Compiler Design                       | 102     | 714   | 43%                 | 29%   | 29%      | 102             | 102                    |
-| Concurrency                           | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| Course                                  | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
+| --------------------------------------- | ------- | ----- | ------------------- | ----- | -------- | --------------- | ---------------------- |
+| Machine Learning                        | 88      | 632   | 41%                 | 31%   | 28%      | 209             | 75                     |
+| Distributed Systems                     | 96      | 666   | 41%                 | 30%   | 29%      | 232             | 57                     |
+| DSA to Pass Interviews                  | 88      | 640   | 42%                 | 31%   | 28%      | 262             | 45                     |
+| Large Language Models                   | 128     | 933   | 43%                 | 30%   | 27%      | 233             | 121                    |
+| Operating Systems                       | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
+| Computer Architecture                   | 160     | 1054  | 41%                 | 28%   | 30%      | 330             | 180                    |
+| CS Concepts for Technical Interviews    | 112     | 742   | 42%                 | 28%   | 30%      | 273             | 99                     |
+| System Design Interviews                | 64      | 448   | 43%                 | 29%   | 29%      | 128             | 72                     |
+| AI Agents and Agentic Systems           | 96      | 673   | 43%                 | 29%   | 29%      | 174             | 107                    |
+| Databases & Management                  | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
+| Artificial Intelligence                 | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
+| UI/UX Principles                        | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
+| Terminal Commands                       | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
+| Human–Computer Interaction              | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| Internet Fundamentals                   | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| Networking                              | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
+| Scalability, Security and Reliability   | 117     | 819   | 43%                 | 29%   | 29%      | 117             | 117                    |
+| Web Applications                        | 47      | 329   | 43%                 | 29%   | 29%      | 47              | 47                     |
+| Cloud Computing                         | 76      | 532   | 43%                 | 29%   | 29%      | 76              | 76                     |
+| Docker and Kubernetes                   | 18      | 126   | 43%                 | 29%   | 29%      | 18              | 18                     |
+| Cloud-Native Architecture               | 52      | 364   | 43%                 | 29%   | 29%      | 52              | 52                     |
+| Compiler Design                         | 102     | 714   | 43%                 | 29%   | 29%      | 102             | 102                    |
+| Concurrency                             | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
+| GPU Architecture and Parallel Computing | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
 
-All twenty-three courses are complete: 1,860 lessons, 12,938 pages, 3,168 programs you can change and run, and 802 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-four courses are complete: 1,932 lessons, 13,442 pages, 3,240 programs you can change and run, and 874 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -45,6 +46,7 @@ Newest first.
 
 ### 2026-12-27
 
+- **GPU Architecture and Parallel Computing, a new course.** Part 24 has 72 lessons in nine units about chips with thousands of slow hands: kernels, crews that follow one voice, the long way to the memory, atomics, sums and sorting, finding the brake, matrices, and more than one card. It’s told in a workshop that lays mosaics. It comes with a practice GPU that runs CUDA C in the browser, 72 new simulators, 72 programs to change, and nine interview cases. [Details](changes/2026-12-27-gpu-course.md)
 - **Concurrency, a new course.** Part 23 has 56 lessons in eight units about programs in which several things happen at once: orders that go wrong, locks, deadlocks, cues, async code, messages, memory, and sharing work. It’s told in a small puppet theater. It comes with a practice Python that tries every possible order of its threads, 56 new simulators, 56 programs to change, and eight interview cases. [Details](changes/2026-12-27-concurrency-course.md)
 - **Compiler Design, a new course.** Part 22 has 102 lessons in 14 units. You build the compiler for a lighthouse, from the letters to the machine code, and decide which shortcuts are allowed. It comes with a real small compiler that runs in the browser, 102 new simulators, 102 programs to change, and 14 interview cases. [Details](changes/2026-12-27-compiler-design-course.md)
 

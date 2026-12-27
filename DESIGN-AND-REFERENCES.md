@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [GPU Architecture review](#gpu-architecture-review)
 - [Concurrency review](#concurrency-review)
 - [Compiler Design review](#compiler-design-review)
 - [Cloud-Native Architecture review](#cloud-native-architecture-review)
@@ -49,6 +50,81 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## GPU Architecture review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-course.png) shows a wall on an easel. A fish is nearly done, and robot arms lay its last stones at the same time. All of them follow the same recipe.
+
+| Visual | What to inspect |
+| --- | --- |
+| [How many people for one day?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-laying.png) | 2,048 slow people and a wall after one hour. Everybody lays their own stones, so they’re scattered all over. |
+| [Cut 200 stones into crews](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-crews.png) | Four crews of 64. In the last one, 56 people have nothing to do. |
+| [Soften the edges](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-soft.png) | A fish after three rounds in which every stone looked at its eight neighbors. |
+| [Nuri has one voice](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-caller.png) | Eight people, one call at a time, and the row that they’re supposed to reach. |
+| [The hardest stone sets the pace](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-fractal.png) | A fractal, cut into crews. The bars show who still works and who waits for the slowest one. |
+| [Send for the trolleys](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-trolleys.png) | One trolley with 32 stones, and all of them are wanted. |
+| [Share what you’ve fetched](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-shelf.png) | A block of 32 by 32 stones. The yellow edge belongs to the neighbors. |
+| [Shorter lines](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-bowl.png) | 32 bowls for the same color, with a line at each one. |
+| [Warm in the middle](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-heat.png) | A plate of metal after 20 calm steps. |
+| [Eight numbers through a net](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-sort.png) | A net that sorts. Three of its comparisons are gone, and all 256 orders still come out right. |
+| [Four hundred flakes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-snow.png) | Each flake only looks into the boxes around it. |
+| [Hit your head on the roof](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-roof.png) | The road and the crews of a real card, and a kernel that uses both. |
+| [Four suspects](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-brake.png) | A slow kernel after three repairs, in the right order. |
+| [Numbers that march](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-pulse.png) | Sixteen small machines that pass numbers on and never fetch one twice. |
+| [When does the bus leave?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-bus.png) | Seats, waiting time and speed of a model that answers questions. |
+| [Watch the seam](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-wall.png) | One picture in four halls that borrow rows from each other. |
+| [Around in a circle](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-ring.png) | Eight halls that all know the whole sum, and none has sent more than two lists. |
+| [Plan the big hall](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-hall.png) | The last lesson: 70 billion weights, 8,192 cards, 30 days and $15 million. |
+| [A program to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-editor.png) | A kernel in the editor, the wall it has laid, and how busy its lanes were. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-interview.png) | The plan with its numbered ways, and a sketch next to it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GPU-dark.png) | Eight ribbons in a row after three calls. |
+
+### What’s real, and what’s a model
+
+**The practice GPU is an interpreter.** No browser can run CUDA, and a real card wouldn’t show you who waits at which line. So `src/run/gpu/` reads the program, and a small machine carries it out, warp by warp.
+
+- **It gives the same results as a real compiler.** Programs in `tests/gpu-real.json` were compiled with g++, with one real thread of the operating system for each thread of the GPU. `tests/gpu.test.mjs` compares every line. No program was run on a real graphics card.
+- **Its times follow a few simple rules.** Four cores, one instruction per beat and core, four beats for a sum, 30 for shared memory, 400 for the large memory, and one line of 128 bytes per beat for all cores together. That’s enough to show which of two kernels is quicker. A real card has more of everything, and more surprises.
+- **Memory lines are counted by NVIDIA’s rule:** 128 bytes in four pieces of 32.
+- **Everybody in a crew goes at the same time.** Since 2017, real cards can also mix the two sides of an `if`. The course says so in words, and the machine keeps to the simple picture.
+- **Four cards with 64 MB each** stand in for a large hall. The roads have round numbers: 25 GB per second to the office, and 100 from one card to the next.
+- **The other simulators** are small models of their own, in `office.ts`, `slips.ts`, `caller.ts`, `haul.ts`, `bowl.ts`, `patterns.ts`, `clock.ts`, `tables.ts` and `streets.ts` in `src/sims/`. Where one claims that something is the best possible plan, a test has tried the others.
+- **One of them uses your real graphics chip.** Lesson 1863 adds two tables with a triangle in WebGL. If there’s no WebGL, it says so.
+
+### Whose claim is it?
+
+- **The numbers on the box** (H100, RTX 4090) are the maker’s own, and they hold for perfect conditions. Lesson 1910 is about what’s left of them.
+- **Cycles until a number arrives** (lessons 1882 and 1890) were measured by researchers, and not published by NVIDIA. They differ from chip to chip.
+- **Energy per sum and per fetch** (lessons 1915 and 1919) is from a talk in 2014, for chips of that time. The text says so. The order is what counts.
+- **Twenty to 38 percent of the memory in use** (lesson 1924) is what the authors of vLLM found in older systems, while they were presenting a better one.
+- **419 interruptions in 54 days** (lesson 1931) is from Meta’s own report about Llama 3.
+- **29 billion keys per second** (interview 6) was measured by the authors of that method, on one card and with numbers in random order.
+- **About one addition per beat for a single bowl** (lesson 1895) is an estimate from a forum of NVIDIA and from people who measured it. It isn’t in the manual.
+- **Prices, companies and traffic in the interviews** are invented. Their math comes from the functions in `src/gpu/cases.ts`.
+
+### Sources for rules and numbers
+
+- **Blocks, threads and warps:** [the programming model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html), [writing kernels](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html), and [a bookmark for every thread since Volta](https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html)
+- **The office goes on without waiting:** [asynchronous execution](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html)
+- **Trolleys of 128 bytes, full rooms, and how to stop the clock:** [NVIDIA’s best practices](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html)
+- **How long a number takes:** [measured on two chips, 2025](https://arxiv.org/abs/2501.12084)
+- **Cards and their numbers:** [H100](https://en.wikipedia.org/wiki/Hopper_(microarchitecture)) and [RTX 4090](https://en.wikipedia.org/wiki/GeForce_40_series)
+- **From triangles to sums:** [GeForce 256](https://en.wikipedia.org/wiki/GeForce_256), [GeForce 3](https://en.wikipedia.org/wiki/GeForce_3_series), [CUDA](https://en.wikipedia.org/wiki/CUDA), and [AlexNet](https://en.wikipedia.org/wiki/AlexNet)
+- **Crews of 64:** [AMD’s hardware](https://rocm.docs.amd.com/projects/HIP/en/develop/understand/hardware_implementation.html). **In the browser:** [WebGPU](https://en.wikipedia.org/wiki/WebGPU)
+- **Everything up to here:** [prefix sums on a GPU](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda), after Hillis and Steele in 1986 and Guy Blelloch in 1990
+- **A net that sorts:** [Ken Batcher, 1968](https://en.wikipedia.org/wiki/Bitonic_sorter). **Sorting today:** [Onesweep, 2022](https://arxiv.org/abs/2206.01784)
+- **A sloping roof and a flat one:** [the roofline model](https://en.wikipedia.org/wiki/Roofline_model)
+- **Busy in the display, idle in the hall:** [how NVIDIA counts](https://forums.developer.nvidia.com/t/gpu-utilization/79939)
+- **What a sum costs, and what a trip costs:** [Mark Horowitz, 2014](https://gwern.net/doc/cs/hardware/2014-horowitz-2.pdf)
+- **A chip that can do one thing:** [Google’s TPU](https://en.wikipedia.org/wiki/Tensor_Processing_Unit)
+- **Half the digits:** [mixed precision, 2017](https://arxiv.org/abs/1710.03740). **Forget it and work it out again:** [gradient checkpointing, 2016](https://arxiv.org/abs/1604.06174)
+- **Memory for chats, page by page:** [vLLM, 2023](https://arxiv.org/abs/2309.06180)
+- **Around in a ring:** [why nobody sends more than two lists](https://arxiv.org/abs/2305.18461), after Patarasuk and Yuan in 2009
+- **Copy, floor or slice:** [Megatron, 2021](https://arxiv.org/abs/2104.04473), and [530 billion weights](https://arxiv.org/abs/2201.11990)
+- **One card for seven:** [MIG](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-mig-profiles.html)
+- **How often to save:** [John Young’s formula and what it means today](https://epoch.ai/blog/hardware-failures-wont-limit-ai-scaling). **What breaks:** [the report on Llama 3](https://arxiv.org/abs/2407.21783)
+
+NVIDIA’s pages and many others can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. A few remarks in passing have no source of their own here, such as the ones on libraries that people use instead of their own kernels, and on how a team shares cards in practice.
 
 ## Concurrency review
 

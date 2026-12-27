@@ -40,7 +40,7 @@ export default {
 
 Tove, who runs the office, does a quick sum. A trained hand lays one stone in four seconds. Without a break and without sleep, that’s 384 days. The station opens in May.
 
-“Then I’ll work faster,” says Lio, the apprentice. Tove shakes the head. Nobody becomes a hundred times as quick. But there can be a hundred of you.`,
+“Then I’ll work faster,” says Lio, the apprentice. Tove doubts it. Nobody becomes a hundred times as quick. But there can be a hundred of you.`,
         mosaic('fish 64x36', 'laid 4', 'After two weeks of work by one person'),
       ),
       page(

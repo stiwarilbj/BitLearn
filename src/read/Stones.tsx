@@ -261,7 +261,7 @@ export function Roof(p: {
         d={`M${x(1 / 16)} ${y(p.wide / 16)}L${x(bend)} ${y(p.peak)}H${r}V${b}H${l}Z`}
       />
       <path className="line" d={`M${x(1 / 16)} ${y(p.wide / 16)}L${x(bend)} ${y(p.peak)}H${r}`} />
-      <text className="top" x={r - 4} y={y(p.peak) - 6}>
+      <text className="top" x={r - 4} y={y(p.peak) - 13}>
         {tall(p.peak)} sums per second
       </text>
       <text x={(l + r) / 2} y={232}>

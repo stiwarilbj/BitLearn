@@ -2,6 +2,44 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 24 · GPU Architecture and Parallel Computing
+
+[Start the course](README.md#gpu-architecture-and-parallel-computing) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/gpu-0). A unit takes a little more than an hour, and its last lesson puts the others together. Each unit prepares you for one interview case.
+
+### Five sentences before you order a card
+
+“Put it on the GPU” sounds like an answer, and often it’s a very expensive one. Finish these sentences first, out loud. If one of them stays empty, that’s your next question.
+
+| Sentence | An example from the course | Lesson |
+| --- | --- | --- |
+| “Everybody can do their part without asking, because …” | Each stone works out its color from its own place | 1864 |
+| “The trip pays off, because …” | The wall stays on the card for a hundred rounds, and the truck only drives twice | 1867 |
+| “Two of them could write to the same place, so …” | Everybody gets a bowl of their own, and the bowls are added up in the end | 1895 |
+| “The crew waits whenever …” | One of the 32 has a hard stone, so the hard ones get a crew of their own | 1884 |
+| “What holds it up is …, and I know that from …” | The road to the memory, because the kernel hits the sloping roof and not the flat one | 1909 |
+
+The last one is worth the most. Nearly everybody guesses that a GPU needs faster sums. Most of the time, it’s waiting for numbers.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask how much there is, how often it comes, and where the numbers are now. | A question whose answer changes the plan. |
+| 5–10 | Calculate: the trip, the sums, the memory. | Three times next to each other, and which one is the largest. |
+| 10–25 | Draw it in three steps. Say at each arrow how many bytes go along it. | A reason why a part stays with the CPU. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What you’d measure before you change a line. |
+| 35–45 | Last questions. Say what it costs. | A cheaper way, even if it needs no GPU. |
+
+### Page balance and scope
+
+The 72 lessons have **504 pages**: 216 with text and a graphic (42.9%), 144 that mix text with something to try (28.6%) and 144 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal listed threads, warps, memory access and reductions, and ended with this problem: rearrange adjacent memory reads to reduce the number of transactions. That’s lesson 1886 now, and it comes back in 1887, 1888 and 1892.
+
+Some neighbors are in other courses, and this one only points to them: how a processor works with vectors is in [Computer Architecture](README.md#computer-architecture), races and locks are in [Concurrency](README.md#concurrency), and what a language model does with all these tables is in [Large Language Models](README.md#large-language-models). Shaders for games aren’t part of it.
+
 ## Part 23 · Concurrency
 
 [Start the course](README.md#concurrency) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/concurrency-0). A unit takes about an hour, and its last lesson puts the others together. Each unit prepares you for one interview case.
@@ -598,7 +636,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -743,7 +781,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -965,7 +1003,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -1143,7 +1181,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 
