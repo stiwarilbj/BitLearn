@@ -80,7 +80,7 @@ onmessage = ({ data }) => runSql(initSqlJs, data)`,
     }
   }
   if (lang === 'c') {
-    code = (await import('./c')).compile(code)
+    code = (await import('./c')).compile(code, before)
     before = ''
   }
   const head = `${glue}\nasync function __main() {'use strict'\n${before ? before + '\n' : ''}`,

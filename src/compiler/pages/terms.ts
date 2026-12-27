@@ -61,4 +61,16 @@ export const terms: Record<string, string> = {
   peg: 'A kind of grammar in which the ways of a rule are tried in order, and the first one that fits wins.',
   packrat:
     'Parsing with a note for every rule at every place, so that nothing is ever worked out twice.',
+  'bottom-up':
+    'A way of parsing that starts with the words and puts them together into larger and larger parts.',
+  shift: 'To take the next word and lay it on the pile.',
+  reduce: 'To replace what’s on top of the pile with the name of the rule it matches.',
+  item: 'A rule with a dot in it. What’s left of the dot has been read, and what’s right of it is still to come.',
+  lr: 'Said of a parser that reads from the left and works from the bottom up, with a map of all situations it can be in.',
+  lalr: 'A slimmed-down kind of LR parser that keeps the map small. Yacc and Bison make this kind.',
+  conflict: 'A cell in a parser’s table with more than one entry, so the parser can’t know what to do.',
+  'panic mode':
+    'A way of going on after a mistake: skip words until a safe place, such as the next line.',
+  'incremental parsing':
+    'Changing an existing tree after an edit, in place of building it from scratch.',
 }

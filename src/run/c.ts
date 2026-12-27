@@ -64,10 +64,10 @@ const suffix = (t: Type) =>
 
 type Token = { s: string; k: 'id' | 'num' | 'str' | 'chr' | 'op' | 'end'; line: number }
 let standard = new Map<string, Token[]>()
-function scan(src: string): Token[] {
+function scan(src: string, first = 1): Token[] {
   const out: Token[] = [],
     macros = new Map(standard)
-  let line = 1,
+  let line = first,
     i = 0
   const rule =
     /(\s+|\/\/[^\n]*|\/\*[^]*?\*\/)|(#[^\n]*)|([A-Za-z_]\w*)|(0[xX][\da-fA-F]+[uUlL]*|\d+\.?\d*(?:[eE][-+]?\d+)?[uUlLfF]*|\.\d+[fF]?)|("(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])')|(->|\+\+|--|<<=|>>=|<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%&|^]=|[-+*/%&|^~!<>=?:;,.()[\]{}])/y
@@ -124,8 +124,10 @@ const fixed: Record<string, Type> = {
   int64_t: long,
 }
 
-export function compile(src: string): string {
-  const list = scan(src)
+// `before` holds code that the reader doesn’t have to look at. Its lines count backward from 0.
+export function compile(text: string, before = ''): string {
+  const src = before ? before + '\n' + text : text
+  const list = scan(src, before ? -(before.split('\n').length - 1) : 1)
   let at = 0,
     frame = 0,
     data = 4096,

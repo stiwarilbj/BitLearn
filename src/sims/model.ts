@@ -788,6 +788,13 @@ export type Sims = {
   whofirst: {}
   tugofwar: {}
   trynotes: {}
+  waitdecide: {}
+  dotmoves: {}
+  wholemap: {}
+  twogrids: {}
+  twomoves: {}
+  keepgoing: {}
+  onlychanged: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4854,6 +4861,50 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Count how often each rule is tried, with notes and without',
     course: 'Compiler Design',
     numbers: 'fits deep tries',
+  },
+  waitdecide: {
+    name: 'Wait first, decide later',
+    about:
+      'Build a tree from its leaves with two moves, taking and folding, and get into a dead end on purpose',
+    course: 'Compiler Design',
+    numbers: 'done traps long',
+  },
+  dotmoves: {
+    name: 'A dot that moves',
+    about: 'Move a dot through the rules, and see which of them are still possible',
+    course: 'Compiler Design',
+    numbers: 'mixed places',
+  },
+  wholemap: {
+    name: 'The map of all dots',
+    about: 'Write rules, and watch the map of everything a parser could have seen grow circle by circle',
+    course: 'Compiler Design',
+    numbers: 'circles lines',
+  },
+  twogrids: {
+    name: 'Two grids and a pile',
+    about: 'Follow a sentence through the two tables that drive most generated parsers',
+    course: 'Compiler Design',
+    numbers: 'high done',
+  },
+  twomoves: {
+    name: 'When two moves fit',
+    about:
+      'Compare four methods on five languages, look into the cells with two entries, and settle them',
+    course: 'Compiler Design',
+    numbers: 'sums result same',
+  },
+  keepgoing: {
+    name: 'Keep going after a mistake',
+    about: 'Switch three habits on and off, and count real mistakes and false alarms',
+    course: 'Compiler Design',
+    numbers: 'found noise',
+  },
+  onlychanged: {
+    name: 'Read only what changed',
+    about: 'Edit a program, and see which parts of its tree can stay',
+    course: 'Compiler Design',
+    numbers: 'small big',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -679,6 +679,13 @@ const views: { [K in SimName]: View<K> } = {
   whofirst: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.WhofirstSim }))),
   tugofwar: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.TugofwarSim }))),
   trynotes: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.TrynotesSim }))),
+  waitdecide: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.WaitdecideSim }))),
+  dotmoves: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.DotmovesSim }))),
+  wholemap: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.WholemapSim }))),
+  twogrids: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.TwogridsSim }))),
+  twomoves: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.TwomovesSim }))),
+  keepgoing: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.KeepgoingSim }))),
+  onlychanged: lazy(() => import('./Upward.tsx').then((m) => ({ default: m.OnlychangedSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

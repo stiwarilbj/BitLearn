@@ -78,7 +78,7 @@ export async function run({ lang, code, before = '' }) {
   if (lang === 'shell') return terminal(before, code)
   if (lang === 'c')
     try {
-      return await inWorker(compile(code), '')
+      return await inWorker(compile(code, before), '')
     } catch (e) {
       return [{ error: { text: e.message, line: e.line } }]
     }

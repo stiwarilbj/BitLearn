@@ -34,7 +34,10 @@ export const fold = (h: Hand, f: { name: string; way: string[] }): Hand => ({
   ...h,
   pile: [
     ...h.pile.slice(0, -f.way.length),
-    { name: f.name, tree: { name: f.name, kind: 'part', kids: h.pile.slice(-f.way.length).map((b) => b.tree) } },
+    {
+      name: f.name,
+      tree: { name: f.name, kind: 'part', kids: h.pile.slice(-f.way.length).map((b) => b.tree) },
+    },
   ],
 })
 export const whole1 = (r: Rules, h: Hand, words: string[]) =>
@@ -153,14 +156,14 @@ export function circles(r: Rules, how: How, most = 80): Circle[] {
     }
     to.push(group.get(k)!)
   }
-  for (const [i, c] of all.entries())
-    for (const [w, n] of Object.entries(c.go)) out[to[i]].go[w] = to[n]
+  for (const [i, c] of all.entries()) for (const [w, n] of Object.entries(c.go)) out[to[i]].go[w] = to[n]
   for (const c of out) if (c.from) c.from = [to[c.from[0]], c.from[1]]
   return out
 }
 
 // ——— The two grids: what to do with the next word, and where to go after folding
-export type Act = { do: 'take'; to: number } | { do: 'fold'; name: string; way: string[] } | { do: 'done' }
+export type Act =
+  { do: 'take'; to: number } | { do: 'fold'; name: string; way: string[] } | { do: 'done' }
 export type Grids = {
   words: string[]
   names: string[]
@@ -175,7 +178,8 @@ export function grids(r: Rules, how: How): Grids {
     act: Record<string, Act[]> = {},
     go: Record<string, number> = {}
   for (const n of r.names)
-    for (const way of r.ways[n]) for (const w of way) if (!isRule(r, w) && !words.includes(w)) words.push(w)
+    for (const way of r.ways[n])
+      for (const w of way) if (!isRule(r, w) && !words.includes(w)) words.push(w)
   words.push('the end')
   const add = (i: number, w: string, a: Act) => (act[i + ' ' + w] ??= []).push(a)
   for (const [i, c] of all.entries()) {
@@ -231,19 +235,33 @@ export function drive(r: Rules, g: Grids, text: string, s?: Settle) {
   const kind = () =>
     at >= words.length
       ? 'the end'
-      : (g.words.find((w) => w === words[at]) ?? g.words.find((w) => fitsWord(w, words[at])) ?? words[at])
+      : (g.words.find((w) => w === words[at]) ??
+        g.words.find((w) => fitsWord(w, words[at])) ??
+        words[at])
   while (steps.length < 300) {
     const here = pile[pile.length - 1].at,
       w = kind(),
       acts = g.act[here + ' ' + w],
       cell: [number, string] = [here, w]
     if (!acts) {
-      steps.push({ pile, at, cell, stuck: true, say: `Circle ${here}, next word ${at < words.length ? '“' + words[at] + '”' : 'the end'}: the cell is empty. That’s a mistake in the text.` })
+      steps.push({
+        pile,
+        at,
+        cell,
+        stuck: true,
+        say: `Circle ${here}, next word ${at < words.length ? '“' + words[at] + '”' : 'the end'}: the cell is empty. That’s a mistake in the text.`,
+      })
       return { words, steps }
     }
     const a = decide(acts, w, s) ?? acts.find((x) => x.do === 'take') ?? acts[0]
     if (a.do === 'done') {
-      steps.push({ pile, at, cell, done: true, say: 'One name is left on the pile, and the text is used up. Done.' })
+      steps.push({
+        pile,
+        at,
+        cell,
+        done: true,
+        say: 'One name is left on the pile, and the text is used up. Done.',
+      })
       return { words, steps, tree: trees[0] }
     }
     if (a.do === 'take') {
@@ -270,36 +288,49 @@ export function drive(r: Rules, g: Grids, text: string, s?: Settle) {
 
 // ——— Four famous languages, and four ways to decide when to fold
 export const quarrels = [
-  { key: 'levels', name: 'Sums with levels', text: 'sum → sum + part | part\npart → part * number | number' },
+  {
+    key: 'levels',
+    name: 'Sums with levels',
+    text: 'sum → sum + part | part\npart → part * number | number',
+  },
   { key: 'flat', name: 'Sums without levels', text: 'sum → sum + sum | sum * sum | number' },
-  { key: 'star', name: 'Assignments in C', text: 'line → place = value | value\nplace → * value | name\nvalue → place' },
-  { key: 'twins', name: 'Two that look alike', text: 'line → a one c | a two d | b two c | b one d\none → x\ntwo → x' },
+  {
+    key: 'star',
+    name: 'Assignments in C',
+    text: 'line → place = value | value\nplace → * value | name\nvalue → place',
+  },
+  {
+    key: 'twins',
+    name: 'Two that look alike',
+    text: 'line → a one c | a two d | b two c | b one d\none → x\ntwo → x',
+  },
   { key: 'plain', name: 'Only brackets', text: 'pair → ( pair ) | x' },
 ] as const
 export const bookOf = (key: string) => book(quarrels.find((q) => q.key === key)!.text) as Rules
 
-// ——— Keep going after a mistake. Reads short lines of Minnow, with three habits that can be switched on.
-export type Habits = { insert: boolean; skip: boolean; quiet: boolean }
+// ——— Keep going after a mistake. Reads short lines of Minnow, with three habits.
+export type Habits = { then: 'stop' | 'next' | 'line'; insert: boolean; quiet: boolean }
 export type Report = { line: number; say: string }
 export function examine(text: string, h: Habits): Report[] {
   const { tokens } = lex(text),
     out: Report[] = []
-  let at = 0,
-    calm = -9,
-    stopped = false
+  let at = 0
   const now = () => tokens[at],
     last = () => tokens[Math.max(0, at - 1)]
   const say = (line: number, text: string) => {
-    if (h.quiet && at - calm < 3) return
-    out.push({ line, say: text })
-    calm = at
+    if (!h.quiet || !out.some((o) => o.line === line)) out.push({ line, say: text })
   }
   const seen = (t: Token) => (t.kind === 'end' ? 'the end' : `“${t.text}”`)
   class Lost extends Error {}
-  const want = (text: string, name = `“${text}”`) => {
-    if (now().text === text && now().kind !== 'text') return void at++
-    say(last().line, `${name} is missing before ${seen(now())}.`)
+  class Stop extends Error {}
+  const oops = (line: number, text: string) => {
+    say(line, text)
+    if (h.then === 'stop' && !h.insert) throw new Stop()
     if (!h.insert) throw new Lost()
+  }
+  const want = (text: string) => {
+    if (now().text === text && now().kind !== 'text') return void at++
+    oops(last().line, `“${text}” is missing before ${seen(now())}.`)
   }
   const value = (): void => {
     for (;;) {
@@ -309,11 +340,7 @@ export function examine(text: string, h: Habits): Report[] {
         at++
         value()
         want(')')
-      } else {
-        say(t.kind === 'end' ? last().line : t.line, `A value is missing before ${seen(t)}.`)
-        if (!h.insert) throw new Lost()
-        return
-      }
+      } else return oops(last().line, `A value is missing before ${seen(t)}.`)
       if (!/^([-+*/<>]|==)$/.test(now().text)) return
       at++
     }
@@ -323,10 +350,7 @@ export function examine(text: string, h: Habits): Report[] {
     if (t.text === 'let') {
       at++
       if (now().kind === 'name') at++
-      else {
-        say(t.line, `A name is missing after let.`)
-        if (!h.insert) throw new Lost()
-      }
+      else oops(t.line, `A name is missing before ${seen(now())}.`)
       want('=')
       value()
     } else if (t.text === 'repeat' || t.text === 'if') {
@@ -347,7 +371,7 @@ export function examine(text: string, h: Habits): Report[] {
       }
     } else {
       say(t.line, `No line can start with ${seen(t)}.`)
-      throw new Lost()
+      throw h.then === 'stop' ? new Stop() : new Lost()
     }
   }
   const guard = () => {
@@ -356,38 +380,35 @@ export function examine(text: string, h: Habits): Report[] {
       line()
     } catch (e) {
       if (!(e instanceof Lost)) throw e
-      if (!h.skip && !h.insert && !h.quiet) {
-        stopped = true
-        at = tokens.length - 1
-        return
-      }
-      if (h.skip) {
-        const here = tokens[Math.max(before, at - 1)].line
-        while (now().kind !== 'end' && now().line <= here && now().text !== '}') at++
-        if (now().text === '}' && at === before) at++
-      } else if (at === before || !h.insert) at++
-      if (at >= tokens.length) at = tokens.length - 1
+      if (h.then === 'line') {
+        const here = Math.max(tokens[before].line, last().line)
+        while (now().kind !== 'end' && now().line <= here) at++
+      } else if (at === before) at++
     }
     if (at === before && now().kind !== 'end') at++
   }
-  while (now().kind !== 'end' && !stopped && out.length < 30) guard()
+  try {
+    while (now().kind !== 'end' && out.length < 30) guard()
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e
+  }
   return out
 }
 export const patients = [
   {
-    name: 'A bracket is missing',
-    text: 'let fog = 3\nflash(fog\ndark(1)\nflash(2)',
-    wrong: [2],
-  },
-  {
-    name: 'Three in one go',
-    text: 'let = 4\nrepeat 3 {\n  flash(2 + )\n  dark(1)\n}\nlet gap 5\nflash(gap)',
-    wrong: [1, 3, 6],
-  },
-  {
-    name: 'Something odd',
-    text: 'let gap = 2\n) flash(gap)\ndark(gap\nrepeat 2 {\n  flash(1)\n}',
+    name: 'Small slips',
+    text: 'let fog = 3\nflash(fog\nrepeat 3\n  dark(1)\n}\nflash(2)',
     wrong: [2, 3],
+  },
+  {
+    name: 'Words in the way',
+    text: 'let 4 fog = 2\nflash(2 2 + 1)\ndark(1)\n) flash(fog)',
+    wrong: [1, 2, 4],
+  },
+  {
+    name: 'A long one',
+    text: 'let gap 5\nrepeat 3 {\n  flash(2 + )\n  dark(1))\n}\nflash(gap)',
+    wrong: [1, 3, 4],
   },
 ]
 export const judge = (h: Habits) =>
@@ -416,46 +437,73 @@ if fog > 2 {
 }
 signal(4)
 flash(9)`
-export type Again = { tree: Twig; kept: Set<Twig>; words: number; read: number; nodes: number; keptCount: number; bad: boolean }
+export type Again = {
+  tree: Twig
+  kept: Set<Twig>
+  words: number
+  read: number
+  old: number
+  lost: number
+  bad: string
+}
+const count = (x: Twig): number => 1 + x.kids.reduce((n, k) => n + count(k), 0)
 export function again(before: string, after: string): Again {
   const a = lex(before).tokens,
-    b = lex(after).tokens
+    b = lex(after).tokens,
+    eq = (x: Token, y: Token) => x.text === y.text && x.kind === y.kind
   let head = 0,
     tail = 0
-  const eq = (x: Token, y: Token) => x.text === y.text && x.kind === y.kind
   while (head < Math.min(a.length, b.length) && eq(a[head], b[head])) head++
-  while (tail < Math.min(a.length, b.length) - head && eq(a[a.length - 1 - tail], b[b.length - 1 - tail])) tail++
-  const same = head === a.length && head === b.length
+  while (
+    tail < Math.min(a.length, b.length) - head &&
+    eq(a[a.length - 1 - tail], b[b.length - 1 - tail])
+  )
+    tail++
   const t = parse(after),
     tree = whole(t),
     old = whole(parse(before))
-  // A part of the old tree can be used again if none of its words changed, and neither did the word behind it.
-  const shape = (x: Twig): string => x.name + '(' + x.kids.map(shape).join() + ')'
-  const pool = new Map<string, number>()
-  const fill = (x: Twig) => {
-    pool.set(shape(x), (pool.get(shape(x)) ?? 0) + 1)
-    x.kids.forEach(fill)
-  }
+  // What looks exactly as before can be taken over in one piece, with everything below it.
+  const shape = (x: Twig): string => x.name + '(' + x.kids.map(shape).join() + ')',
+    pool = new Map<string, number>(),
+    fill = (x: Twig) => {
+      pool.set(shape(x), (pool.get(shape(x)) ?? 0) + 1)
+      x.kids.forEach(fill)
+    },
+    drop = (x: Twig) => {
+      pool.set(shape(x), (pool.get(shape(x)) ?? 0) - 1)
+      x.kids.forEach(drop)
+    },
+    kept = new Set<Twig>(),
+    keep = (x: Twig) => {
+      kept.add(x)
+      x.kids.forEach(keep)
+    },
+    mark = (x: Twig) => {
+      if ((pool.get(shape(x)) ?? 0) > 0) {
+        drop(x)
+        keep(x)
+      } else x.kids.forEach(mark)
+    }
   fill(old)
-  const kept = new Set<Twig>()
-  let nodes = 0
-  const mark = (x: Twig, whole: boolean) => {
-    nodes++
-    const s = shape(x),
-      ok = whole || (pool.get(s) ?? 0) > 0
-    if (ok) kept.add(x)
-    if (ok && !whole) pool.set(s, pool.get(s)! - 1)
-    x.kids.forEach((k) => mark(k, ok))
-  }
-  mark(tree, same)
-  const fresh = nodes - kept.size
+  mark(tree)
+  const size = count(old)
   return {
     tree,
     kept,
     words: b.length - 1,
-    read: same ? 0 : Math.min(b.length - 1, Math.max(1, b.length - head - tail) + 1),
-    nodes,
-    keptCount: kept.size,
-    bad: t.troubles.length > 0 || fresh < 0,
+    // The changed words, and one more on each side to see whether they still belong together
+    read: before === after ? 0 : Math.min(b.length - 1, Math.max(0, b.length - head - tail) + 2),
+    old: size,
+    lost: Math.max(0, size - kept.size),
+    bad: t.troubles[0]?.say ?? '',
   }
+}
+// Is the new text only one character away from the old one?
+export function oneKey(a: string, b: string) {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false
+  let i = 0,
+    j = 0
+  while (i < a.length && a[i] === b[i]) i++
+  while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++
+  return Math.max(a.length, b.length) - i - j <= 1
 }

@@ -692,3 +692,37 @@
   width: 9.5em;
   color: var(--dim);
 }
+.rf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  align-items: flex-start;
+  min-height: 4.5em;
+  padding: 0.6em;
+  border: 2px solid var(--line);
+  border-left-color: var(--ink);
+  border-radius: 4px 12px 12px 4px;
+}
+.rf-row > div {
+  width: auto;
+}
+.rf-row .tw-tree {
+  width: auto;
+  max-width: 100% !important;
+  height: auto;
+}
+.rf-dot {
+  color: #e4572e;
+  font-size: 1.3em;
+}
+.rf-words small {
+  opacity: 0.7;
+}
+@media (max-width: 480px) {
+  .rf-board th {
+    padding: 0.2em 0.25em;
+  }
+  .rf-board td:has(> button) {
+    min-width: 2.2em;
+  }
+}

@@ -1323,6 +1323,17 @@ export const moves = {
   '1730 Pull a new sign into place': 'Pull to its right=0',
   '1731 Try less often':
     'Rules~number | name | name ( sum )~number | name ( sum ) | name > Sentence=(((((2))))) > Write down every result, and look it up next time',
+  '1732 Build a tree by hand':
+    'Take the next word > number becomes part > part becomes sum > Take the next word*2 > number becomes part > sum + part becomes sum > One step back > Take the next word*2 > part * number becomes part > sum + part becomes sum',
+  '1733 Move the dot': 'sum > + > part > * > number > One step back*5 > number > One step back > part',
+  '1734 Draw the whole map': 'Rules=sum → sum + part | part\npart → number | ( sum ) > Step*12',
+  '1735 Follow both grids': 'Sentence=2 + ( 3 + ( 4 + 5 ) ) > Step*40',
+  '1736 Settle the argument':
+    'Sums without levels with LR(1): 4 clashes > Strength of +=1 > Strength of *=2',
+  '1737 Find them all':
+    'Pretend that a missing word is there > Complain only once per line > go on with the next line',
+  '1738 Change as little as you can':
+    'Minnow code~flash(9)~flash(8) > Minnow code~flash(8)~flash(9) > Minnow code~  }\n}~  }\n',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
