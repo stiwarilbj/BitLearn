@@ -436,7 +436,7 @@ export function Courses({ p, begin }: Props) {
   return (
     <section className="page">
       <h1>Courses</h1>
-      <p>Choose a course or search for a lesson.</p>
+      <p>Choose a course or search for a lesson</p>
       <label className="search">
         <Search />
         <input
