@@ -81,4 +81,26 @@ export const terms: Record<string, string> = {
   pipeline: 'Several stations in a row, each with its own worker, with queues in between.',
   immutable:
     'Never changed after it’s been made. If you want something different, you make a new version.',
+  'store buffer':
+    'A small notepad in every processor core. What it writes goes there first and reaches the shared memory later.',
+  'sequential consistency':
+    'The textbook’s idea of memory: all steps of all threads happen in one single row, and everybody sees the same one.',
+  'happens-before':
+    'An order between two steps that a program can rely on. Locks, messages, and starting or ending a thread create it.',
+  release: 'A write that others wait for. Nothing that comes before it in the code may slip behind it.',
+  acquire: 'A read that waits for others. Nothing that comes after it in the code may get ahead of it.',
+  'compare and swap':
+    'One single move: if a value is still the same as you’ve seen it, replace it. If not, do nothing and say so.',
+  'lock-free':
+    'Somebody always gets on, even if any one of the threads is put to sleep in the middle of its work.',
+  'aba problem':
+    'A value changes from A to B and back to A. Whoever only compares the value thinks that nothing has happened.',
+  'cache line':
+    'The piece in which memory travels between the main memory and the cores, usually 64 bytes.',
+  'false sharing':
+    'Two threads use different data, but it’s in the same cache line. So they slow each other down anyway.',
+  'sharded counter':
+    'A number that’s split up into several counters, so that many can count at once. For the total, you add them up.',
+  'litmus test':
+    'A tiny program with a few lines per thread that shows what a computer’s memory may and may not do.',
 }

@@ -28,6 +28,7 @@ import { ending, replay, search, waiting, type Orders } from './orders.ts'
 //   @races                  report two uses of one thing that nothing puts in order
 //   @whole Atomic           the functions of this class happen in one move
 //   @jumpy                  a waiting thread may wake up for no reason
+//   @pads [loose]           writes go through a notepad (a store buffer) and reach the others later
 //   @quiet                  don’t show what one single run prints
 // All other hidden lines are Python code that runs first.
 export type Asked = { front: string; say: (key: string) => string | undefined }
@@ -131,6 +132,7 @@ export async function threads(
   const wish: Wish = {
     whole: say('whole')?.split(' ') ?? [],
     jumpy: say('jumpy') !== undefined,
+    pads: say('pads') === undefined ? undefined : say('pads') === 'loose' ? 'loose' : 'line',
   }
   const pause = () => new Promise<void>((done) => setTimeout(done))
   try {
@@ -193,14 +195,12 @@ export async function threads(
       tell({
         orders: {
           runs: runs.toLocaleString('en-US'),
-          rows: rows
-            .slice(0, 12)
-            .map(([s, { n, bad }]) => ({
-              say: flat(s),
-              count: n.toLocaleString('en-US'),
-              share: (n / runs) * 100,
-              bad: bad || undefined,
-            })),
+          rows: rows.slice(0, 12).map(([s, { n, bad }]) => ({
+            say: flat(s),
+            count: n.toLocaleString('en-US'),
+            share: (n / runs) * 100,
+            bad: bad || undefined,
+          })),
           more: Math.max(0, rows.length - 12) || undefined,
         },
       })

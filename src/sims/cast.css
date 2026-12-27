@@ -705,3 +705,193 @@
   font-size: 0.92em;
   font-weight: 700;
 }
+/* Below the stage: lines that change places, pairs of release and acquire, and small tests */
+.ct-tidy p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.2em 0.6em;
+  min-width: 0;
+  margin: 0;
+  padding: 0.4em 0.8em;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+}
+.ct-tidy .bad p {
+  border-color: #e2583c;
+  background: color-mix(in srgb, #e2583c 14%, transparent);
+}
+.ct-tidy small {
+  padding: 0.1em 0.6em;
+  border-radius: 99px;
+  color: #15171b;
+  font-weight: 700;
+}
+.ct-tie,
+.ct-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5em;
+}
+.ct-tie section,
+.ct-board section {
+  position: relative;
+  display: grid;
+  gap: 0.25em;
+  align-content: start;
+  min-width: 0;
+  padding: 0.4em 0.6em 0.6em;
+  border: 2.5px solid var(--line);
+  border-top-width: 8px;
+  border-radius: 12px;
+  background: var(--shade);
+}
+.ct-tie h4,
+.ct-board h4 {
+  margin: 0;
+  font-size: 0.92em;
+}
+.ct-tie code {
+  padding: 0.1em 0.4em;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 0.8em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ct-tie code.key {
+  outline: 2px dashed var(--line);
+}
+.ct-tie code.hot {
+  background: #7fe5b4;
+  color: #15171b;
+  font-weight: 700;
+}
+.ct-tie section > svg {
+  position: absolute;
+  right: -1.5em;
+  top: calc(50% - 0.6em);
+  width: 1.3em;
+  opacity: 0.2;
+}
+.ct-tie section > svg.on {
+  color: #12a66a;
+  opacity: 1;
+}
+.ct-seen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-seen li {
+  display: grid;
+  grid-template-columns: 1.3em 1fr;
+  gap: 0 0.5em;
+  align-items: center;
+  padding: 0.5em 0.7em;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font-size: 0.92em;
+  font-weight: 700;
+}
+.ct-seen svg {
+  width: 1.2em;
+}
+.ct-seen small {
+  grid-column: 2;
+  color: var(--soft);
+  font-weight: 600;
+}
+.ct-seen .good {
+  border-color: #12a66a;
+}
+.ct-seen .bad {
+  border-color: #e2583c;
+}
+.ct-seen .none {
+  color: var(--dim);
+}
+.ct-wall {
+  display: grid;
+  justify-items: center;
+  gap: 0.1em;
+  justify-self: center;
+  margin: 0;
+  padding: 0.4em 1.8em 0.5em;
+  border: 2.5px solid #15171b;
+  border-radius: 14px;
+  background: #fff4d1;
+  color: #15171b;
+}
+.ct-wall span {
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.ct-wall b {
+  font-size: 2em;
+  line-height: 1.1;
+}
+.ct-board button {
+  padding: 0.4em 0.5em;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ct-board button.none {
+  border-style: dashed;
+  background: none;
+}
+.ct-board button.fence {
+  border-color: #15171b;
+  background: #ffcf4a;
+  color: #15171b;
+}
+.ct-board code,
+.ct-results code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+.ct-results table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  text-align: center;
+}
+.ct-results th {
+  padding: 0.3em 0.25em;
+  font-size: 0.86em;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+.ct-results td {
+  padding: 0.35em 0.25em;
+  border-top: 2px solid var(--line);
+  font-weight: 700;
+}
+.ct-results svg {
+  width: 1.2em;
+  color: #12a66a;
+  vertical-align: middle;
+}
+.ct-results svg.no {
+  color: var(--dim);
+  opacity: 0.6;
+}
+.ct-results .phone td {
+  background: color-mix(in srgb, #e2583c 22%, transparent);
+}
+.ct-results .laptop td {
+  background: color-mix(in srgb, #ffcf4a 26%, transparent);
+}

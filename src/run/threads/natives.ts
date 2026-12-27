@@ -19,6 +19,7 @@ import {
   again,
   called,
   each,
+  drain,
   heard,
   lockName,
   nameOf,
@@ -524,7 +525,11 @@ def(
   },
   quiet,
 )
-gates['thread.join'] = (x) => timed(x, (x.self as Thread).state === 'done', key(x, 0, 'timeout'))
+// Whoever waits for a thread also sees everything it has written.
+gates['thread.join'] = (x) => {
+  const t = x.self as Thread
+  return timed(x, t.state === 'done' && !t.pad?.length, key(x, 0, 'timeout'))
+}
 def('thread.join', (x) => {
   const t = x.self as Thread
   if (t.state === 'done') heard(x.w, x.t, t)
@@ -534,6 +539,8 @@ def('thread.join', (x) => {
   )
 })
 def('thread.is_alive', (x) => (x.self as Thread).state === 'on')
+// Not a part of Python: processors have a command that empties the notepad.
+def('fence', (x) => (drain(x.w, x.t), x.say('do', 'empties the notepad'), null), { loud: true })
 def('threading.current_thread', (x) => x.t)
 def('threading.get_ident', (x) => 1000 + x.t.id)
 def('threading.active_count', (x) => x.w.threads.filter((t) => t.state === 'on').length)

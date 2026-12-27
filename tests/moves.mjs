@@ -1505,6 +1505,18 @@ export const moves = {
   '1845 Eight seats, many versions':
     'Change seat C > Copy only the way to it > Change seat A > Change seat D > Change seat H > Look at version=1',
   '1846 Design the ticket office': 'Say where the answer goes > Give every wish a number > The window',
+  '1847 Two signs on their way':
+    'Ivo’s move > Mara’s move > Ivo’s move > Mara’s move > Empty the notepad > Ivo’s move > Ivo’s note’s move > Ivo’s move > Mara’s move > Mara’s note’s move > Mara’s move',
+  '1848 Four lines, two drawers':
+    'Let the compiler tidy up > Start over > Mark > Move price up > Let the compiler tidy up > Start over > Move stamp up',
+  '1849 How do you say “ready”?': 'Phone (ARM) > Fence first > Fence after it > Release > Acquire',
+  '1850 Look, then only if it’s still true':
+    'Ivo’s move > Ivo’s move > More: People who count*2 > Everyone at once*5 > Start over > One after the other*5',
+  '1851 Take the fox, please':
+    'Ivo’s move > Mara’s move*3 > Ivo’s move > Count every change > Ivo’s move > Mara’s move*3 > Ivo’s move',
+  '1852 Four counters in a row':
+    'Everyone on their own > From one note to the next=2 > From one note to the next=4 > From one note to the next=3',
+  '1853 A test bench for two threads': 'Two orders > Letter and flag > Ivo, line 2 > Mara, line 2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

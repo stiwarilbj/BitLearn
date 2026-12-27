@@ -150,6 +150,9 @@ export type Thread = {
   last?: number
   label?: string
   daemon?: boolean
+  // Writes that nobody else can see yet, and the helper that carries them to the table
+  pad?: [string, Val][]
+  flush?: { of: number; id?: string }
   _turn?: number
   _clock?: number[]
 }

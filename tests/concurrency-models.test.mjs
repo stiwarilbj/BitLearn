@@ -6,6 +6,8 @@ import * as tangle from '../src/sims/tangle.ts'
 import * as cues from '../src/sims/cues.ts'
 import * as solo from '../src/sims/solo.ts'
 import * as posts from '../src/sims/posts.ts'
+import * as below from '../src/sims/below.ts'
+import * as litmus from '../src/sims/litmus.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
 
@@ -608,4 +610,179 @@ test('the ticket office needs an address, a number, quick letters and four windo
         }
   assert.deepEqual(good[0], ['window', true, true, 4])
   assert.ok(good.every(([pays, reply, number, n]) => pays === 'window' && reply && number && n >= 4))
+})
+
+// Unit 7: under the stage
+test('the test bench agrees with what’s known about the memory of real processors', () => {
+  // Textbook, x86-TSO and ARMv8, for the usual tests: 1 means that the odd result is possible
+  const known = [
+    ['two signs', ['x = 1; a = y', 'y = 1; b = x'], { a: 0, b: 0 }, '011'],
+    ['with fences', ['x = 1; fence; a = y', 'y = 1; fence; b = x'], { a: 0, b: 0 }, '000'],
+    ['with one fence', ['x = 1; fence; a = y', 'y = 1; b = x'], { a: 0, b: 0 }, '011'],
+    ['letter and flag', ['x = 1; y = 1', 'a = y; b = x'], { a: 1, b: 0 }, '001'],
+    ['only release', ['x = 1; y = 1:rel', 'a = y; b = x'], { a: 1, b: 0 }, '001'],
+    ['release and acquire', ['x = 1; y = 1:rel', 'a = y:acq; b = x'], { a: 1, b: 0 }, '000'],
+    ['two orders', ['a = x; y = 1', 'b = y; x = 1'], { a: 1, b: 1 }, '001'],
+    ['the same place twice', ['x = 1', 'a = x; b = x'], { a: 1, b: 0 }, '000'],
+    [
+      'my own note first',
+      ['x = 1; a = x; b = y', 'y = 1; c = y; d = x'],
+      { a: 1, b: 0, c: 1, d: 0 },
+      '011',
+    ],
+    [
+      'four people',
+      ['x = 1', 'y = 1', 'a = x; b = y', 'c = y; d = x'],
+      { a: 1, b: 0, c: 1, d: 0 },
+      '001',
+    ],
+    [
+      'four people with acquire',
+      ['x = 1', 'y = 1', 'a = x:acq; b = y:acq', 'c = y:acq; d = x:acq'],
+      { a: 1, b: 0, c: 1, d: 0 },
+      '000',
+    ],
+  ]
+  for (const [name, program, seen, want] of known)
+    assert.equal(litmus.machines.map((m) => +litmus.can(program, m, seen)).join(''), want, name)
+})
+test('whatever the textbook allows, a laptop does too, and a phone does everything a laptop does', () => {
+  const lines = ['x = 1', 'y = 1', 'a = x', 'a = y', 'fence']
+  for (const p of lines)
+    for (const q of lines)
+      for (const r of lines)
+        for (const s of lines) {
+          const program = [`${p}; ${q}`, `${r}; ${s}`.replaceAll('a =', 'b =')].map(litmus.read)
+          const [t, i, a] = litmus.machines.map(
+            (m) => new Set(litmus.results(program, m).map((x) => JSON.stringify(x))),
+          )
+          assert.ok([...t].every((x) => i.has(x)) && [...i].every((x) => a.has(x)))
+        }
+})
+test('both land on the stage only without fences, as in the program of the same lesson', () => {
+  for (const fence of [false, true]) {
+    const ends = new Set()
+    const go = (s) => {
+      const next = [0, 1]
+        .flatMap((i) => [below.act(s, i, fence), below.carry(s, i)])
+        .filter((n) => n !== s)
+      if (!next.length) ends.add(s.saw.map(Number).join(''))
+      next.forEach(go)
+    }
+    go(below.night())
+    assert.deepEqual([...ends].sort(), fence ? ['01', '10', '11'] : ['00', '01', '10', '11'])
+    // The practice Python with notepads finds the same results.
+    const { outcomes } = explore(
+      build(
+        `import threading
+a = 0
+b = 0
+def ivo():
+    global a
+    a = 1
+    ${fence ? 'fence()' : 'pass'}
+    seen["ivo"] = b
+def mara():
+    global b
+    b = 1
+    ${fence ? 'fence()' : 'pass'}
+    seen["mara"] = a
+seen = {}
+crew = [threading.Thread(target=f) for f in [ivo, mara]]
+for p in crew: p.start()
+for p in crew: p.join()
+print(str(seen["ivo"]) + str(seen["mara"]))`,
+      ),
+      { pads: 'line' },
+    )
+    assert.deepEqual(outcomes.map((o) => o.text).sort(), [...ends].sort())
+  }
+})
+test('tidying up saves trips, and only a marked flag stays behind the rest', () => {
+  const all = below.lines.map((l) => l.id)
+  assert.equal(below.trips(all), 4)
+  for (const atomic of [false, true]) {
+    // Everything that can be reached by swapping neighbors
+    const seen = new Set()
+    const go = (o) => {
+      if (seen.has(o.join())) return
+      seen.add(o.join())
+      o.forEach((id, i) => {
+        if (below.maySwap(o, i, atomic)) go(o.map((x, k) => (k === i - 1 ? id : k === i ? o[i - 1] : x)))
+      })
+    }
+    go(all)
+    assert.equal(seen.size, atomic ? 6 : 24)
+    const orders = [...seen].map((s) => s.split(','))
+    assert.equal(Math.min(...orders.map(below.trips)), 2)
+    assert.equal(
+      orders.some((o) => below.missing(o).length),
+      !atomic,
+    )
+    const best = below.tidy(atomic)
+    assert.ok(seen.has(best.join()) && below.trips(best) === 2)
+    assert.equal(below.missing(best).length, atomic ? 0 : 2)
+  }
+})
+test('a message needs both halves on a phone, and nothing at all on a laptop', () => {
+  for (const out of ['plain', 'tied', 'fence'])
+    for (const back of ['plain', 'tied', 'fence']) {
+      assert.equal(below.letter(out, back, 'intel').bad, 0)
+      assert.equal(below.letter(out, back, 'textbook').bad, 0)
+      assert.equal(below.letter(out, back, 'arm').bad > 0, out === 'plain' || back === 'plain')
+    }
+  assert.equal(below.letter('tied', 'tied', 'arm').cost, 2)
+})
+test('with compare and swap nobody gets lost, and at worst n(n−1)/2 tries are for nothing', () => {
+  for (const people of [2, 3]) {
+    let worst = 0
+    const seen = new Set()
+    const go = (r) => {
+      const key = JSON.stringify([r.value, r.saw, r.done, r.fails])
+      if (seen.has(key)) return
+      seen.add(key)
+      if (r.done.every(Boolean)) {
+        assert.equal(r.value, people)
+        worst = Math.max(worst, r.fails)
+      } else r.done.forEach((d, i) => d || go(below.attempt(r, i)))
+    }
+    go(below.race(people))
+    assert.equal(worst, (people * (people - 1)) / 2)
+  }
+  let crowd = below.race(5),
+    line = below.race(5)
+  for (let i = 0; i < 5; i++) {
+    crowd = below.rush(crowd)
+    line = below.single(line)
+  }
+  assert.deepEqual([crowd.value, crowd.fails, line.value, line.fails], [5, 10, 5, 0])
+})
+test('the puppet that comes back breaks the pile, and a number on the label prevents it', () => {
+  for (const counted of [false, true]) {
+    let broken = 0,
+      ends = 0
+    const go = (p, tries) => {
+      if (below.double(p).length) broken++
+      const next = []
+      if (p.at < 3) next.push(below.mara(p))
+      if (p.ivo === null && p.top && tries < 8) next.push(below.ivo(p, counted))
+      if (!next.length) {
+        ends++
+        if (!below.double(p).length) {
+          const all = [...below.stack(p), ...p.mara, ...(p.ivo ? [p.ivo] : [])]
+          assert.deepEqual(all.sort(), ['Fox', 'King', 'Owl'])
+        }
+      }
+      next.forEach((n) => go(n, n.refused > p.refused || n.saw !== p.saw ? tries + 1 : tries))
+    }
+    go(below.pile(), 0)
+    assert.ok(ends > 10)
+    assert.equal(broken > 0, !counted)
+  }
+})
+test('four counters need a block each, and not a byte more', () => {
+  const full = below.gaps.filter((g) => below.cache(g, true).pace === 100)
+  assert.deepEqual(full, [64, 128])
+  assert.equal(below.cache(64, true).bytes, 256)
+  assert.ok(below.cache(8, false).pace < 1 && below.cache(32, true).pace <= 1)
 })

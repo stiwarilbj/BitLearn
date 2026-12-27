@@ -903,6 +903,13 @@ export type Sims = {
   assembly: {}
   snapshots: {}
   ticketoffice: {}
+  notepads: {}
+  reorder: {}
+  happens: {}
+  casloop: {}
+  aba: {}
+  closetogether: {}
+  litmus: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5668,6 +5675,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Design the letters and the office so that every seat is sold exactly once.',
     course: 'Concurrency',
     numbers: '230 wishes with delays drawn at random',
+  },
+  notepads: {
+    name: 'Two signs and two notepads',
+    about: 'Let two people write, look and wait for their notes until both end up on stage.',
+    course: 'Concurrency',
+    numbers: 'every step of two processors with store buffers',
+  },
+  reorder: {
+    name: 'Tidy up four lines',
+    about: 'Change the order of four lines and see who notices.',
+    course: 'Concurrency',
+    numbers: 'trips to memory and what another thread can see',
+  },
+  happens: {
+    name: 'Release and acquire',
+    about: 'Say “ready” in three ways on three kinds of computers.',
+    course: 'Concurrency',
+    numbers: 'all results that a small memory model allows',
+  },
+  casloop: {
+    name: 'Look, then only if',
+    about: 'Up to five people count with compare and swap.',
+    course: 'Concurrency',
+    numbers: 'a compare-and-swap loop, move by move',
+  },
+  aba: {
+    name: 'The Fox is back',
+    about: 'Take puppets from a pile while somebody else changes it.',
+    course: 'Concurrency',
+    numbers: 'a linked pile with and without a change counter',
+  },
+  closetogether: {
+    name: 'Four counters in memory',
+    about: 'Move four counters apart until nobody has to wait.',
+    course: 'Concurrency',
+    numbers: 'cache blocks of 64 bytes and four cores',
+  },
+  litmus: {
+    name: 'A test bench for two threads',
+    about: 'Build tiny programs and see what three kinds of computers can show.',
+    course: 'Concurrency',
+    numbers: 'every order that three memory models allow',
   },
 }
 export type Sim<K extends SimName = SimName> = {

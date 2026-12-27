@@ -794,6 +794,13 @@ const views: { [K in SimName]: View<K> } = {
   assembly: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.AssemblySim }))),
   snapshots: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.SnapshotsSim }))),
   ticketoffice: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.TicketofficeSim }))),
+  notepads: lazy(() => import('./Below.tsx').then((m) => ({ default: m.NotepadsSim }))),
+  reorder: lazy(() => import('./Below.tsx').then((m) => ({ default: m.ReorderSim }))),
+  happens: lazy(() => import('./Below.tsx').then((m) => ({ default: m.HappensSim }))),
+  casloop: lazy(() => import('./Below.tsx').then((m) => ({ default: m.CasloopSim }))),
+  aba: lazy(() => import('./Below.tsx').then((m) => ({ default: m.AbaSim }))),
+  closetogether: lazy(() => import('./Below.tsx').then((m) => ({ default: m.ClosetogetherSim }))),
+  litmus: lazy(() => import('./Below.tsx').then((m) => ({ default: m.LitmusSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -29,6 +29,9 @@ export type World = {
   whole: string[]
   // May a waiting thread wake up without being called?
   jumpy: boolean
+  // Does every thread write into a notepad of its own first, as processors do? Then what others see comes
+  // later. A processor from Intel or AMD keeps the notes in order (“line”), and others may not (“loose”).
+  pads: 'line' | 'loose' | null
   _tick: number
   _said: Said[] | null
   _watch: Watch | null
@@ -47,7 +50,14 @@ export type Watch = {
   things: WeakMap<object, number[]>
   next: number
 }
-export type Wish = { loose?: boolean; seed?: number; whole?: string[]; watch?: boolean; jumpy?: boolean }
+export type Wish = {
+  loose?: boolean
+  seed?: number
+  whole?: string[]
+  watch?: boolean
+  jumpy?: boolean
+  pads?: 'line' | 'loose'
+}
 
 const quietSteps = 60000
 export function boot(program: Program, wish: Wish = {}): World {
@@ -64,6 +74,7 @@ export function boot(program: Program, wish: Wish = {}): World {
     done: 0,
     whole: wish.whole ?? [],
     jumpy: wish.jumpy ?? false,
+    pads: wish.pads ?? null,
     _tick: 0,
     _said: [],
     _watch: wish.watch
@@ -291,6 +302,7 @@ function calm(w: World, t: Thread): boolean {
   return T.isThing(fn) && fn.t === 'nat' && /^(thread\.join|future\.result|pool\.shutdown)$/.test(fn.id)
 }
 function can(w: World, t: Thread): boolean {
+  if (t.flush) return note(w, t) >= 0
   if (t.thrown) return true
   const h = t.hold
   if (h) return awake(w, t, h)
@@ -557,6 +569,14 @@ function glide(w: World, t: Thread) {
 }
 // One move of one thread
 export function step(w: World, t: Thread) {
+  if (t.flush) {
+    const { pad } = w.threads[t.flush.of],
+      [[id, v]] = pad!.splice(note(w, t), 1)
+    w.vars.set(id, v)
+    said(w, t, 0, 'write', `${id} = ${short(v)} reaches the table`, id)
+    settle(w)
+    return
+  }
   if (t.loop) {
     w.busy = t.id
     w.line = w.line.filter((id) => id !== t.id)
@@ -565,6 +585,25 @@ export function step(w: World, t: Thread) {
   else once(w, t)
   glide(w, t)
   settle(w)
+}
+// Which note goes to the table next? Notes about the same name always stay in order.
+const note = (w: World, t: Thread) => {
+  const { of, id } = t.flush!
+  return (w.threads[of].pad ?? []).findIndex((n) => id === undefined || n[0] === id)
+}
+// Everything on the notepad goes to the table at once: at a fence, and whenever a lock is given back.
+export function drain(w: World, t: Thread) {
+  t.pad?.splice(0).forEach(([id, v]) => w.vars.set(id, v))
+}
+function jot(w: World, t: Thread, id: string, v: Val) {
+  t.pad ??= []
+  t.pad.push([id, v])
+  const own = w.pads === 'loose' ? id : undefined
+  if (w.threads.some((f) => f.flush?.of === t.id && f.flush.id === own)) return
+  const f = thread(w, `${called(t)}’s notepad`, null, [])
+  f.state = 'on'
+  f.daemon = true
+  f.flush = { of: t.id, id: own }
 }
 // Nobody can move, but somebody waits for a certain time: the clock jumps ahead.
 export function advance(w: World): boolean {
@@ -691,6 +730,7 @@ const join = (t: Thread, c: number[]) => {
   c.forEach((n, i) => (t._clock![i] = Math.max(t._clock![i] ?? 0, n ?? 0)))
 }
 export function sent(w: World, t: Thread, x: object) {
+  drain(w, t)
   if (!w._watch) return
   const old = w._watch.things.get(x) ?? [],
     c = t._clock!
@@ -817,7 +857,8 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
     }
     case 'get': {
       const id = a as string
-      let v = w.vars.get(id)
+      // Your own notes come first: you always see what you’ve written yourself.
+      let v = t.pad?.findLast((n) => n[0] === id)?.[1] ?? w.vars.get(id)
       if (v === undefined) {
         v = T.errors.get(id) ?? (natives[id] && !id.includes('.') ? { t: 'nat', id } : undefined)
         if (v === undefined) T.raise('NameError', `name '${id}' is not defined`)
@@ -838,7 +879,8 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
       }
       if (w.program.inside.has(id)) share(v)
       label(v, id)
-      w.vars.set(id, v)
+      if (w.pads && t.id && w.program.shared.has(id)) jot(w, t, id, v)
+      else w.vars.set(id, v)
       return
     }
     case 'own': {
