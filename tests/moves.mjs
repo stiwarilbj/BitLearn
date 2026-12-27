@@ -1387,6 +1387,18 @@ export const moves = {
     'q points to/box A > Step*4 > q points to/box C > r points to/box C > Step*4',
   '1769 Collect warnings':
     'Minnow code~dark(gap)~let spare = 5\nfog = fog\nif 1 == 2 {\n  flash(gap)\n}\ndark(fog + 1)',
+  '1770 Do the math before the lamp does':
+    'Calculate t1 > Calculate night > Calculate t2 > Calculate if > Calculate light',
+  '1771 Pull out one line': 'Minnow code~flash(deep)~let wide = deep * 2\nflash(wide + 1) > flash(t1)',
+  '1772 Every value gets a number':
+    'a + b is the same as b + a > Minnow code~fog = 5~let more = near * far\nfog = 5 > Step*13',
+  '1773 What can wait outside?': 'Move let far > Move let part > Rounds=0 > gap=0',
+  '1774 Four beats or fewer':
+    'shift by 1 > add x > We need x times/5 > shift by 2 > add x > We need x times/7 > shift by 3 > take x away > We need x times/10 > shift by 2 > add x > shift by 1',
+  '1775 Who gets a guest?': 'Line 9 > Line 12 > Line 13',
+  '1776 Five desks, five visits': 'Calculate > Throw away > Carry out > Cheaper > Share',
+  '1777 Prove Odo wrong':
+    'Idea 2 > fog=-7 > Idea 4 > fog=7 > Idea 5 > The largest fog > Idea 7 > Let a robot try',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -826,6 +826,14 @@ export type Sims = {
   maybesign: {}
   samebox: {}
   sevenwarnings: {}
+  foldnow: {}
+  dominofall: {}
+  numbertwice: {}
+  carryout: {}
+  cheapsteps: {}
+  housecall: {}
+  cleaningorder: {}
+  odosideas: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5127,6 +5135,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Write a program that runs, and still gets as many different warnings as possible',
     course: 'Compiler Design',
     numbers: 'kinds',
+  },
+  foldnow: {
+    name: 'Calculate it now',
+    about:
+      'Tap the lines of a draft whose numbers are known, until the lamp has nothing left to calculate',
+    course: 'Compiler Design',
+    numbers: 'all left',
+  },
+  dominofall: {
+    name: 'Nobody asked for that',
+    about: 'Switch off one line, and watch which others lose their only reader',
+    course: 'Compiler Design',
+    numbers: 'fell off',
+  },
+  numbertwice: {
+    name: 'You’ve done that already',
+    about: 'Give every value a number, and find the sums that are there already',
+    course: 'Compiler Design',
+    numbers: 'fake saved',
+  },
+  carryout: {
+    name: 'Carry it out of the loop',
+    about: 'Move lines out of a loop, and check whether the lamp still does the same',
+    course: 'Compiler Design',
+    numbers: 'saved trap',
+  },
+  cheapsteps: {
+    name: 'Cheaper neighbors',
+    about: 'Build a multiplication out of shifts and sums that take only one beat each',
+    course: 'Compiler Design',
+    numbers: 'won',
+  },
+  housecall: {
+    name: 'Move in with the caller',
+    about: 'Decide for each call whether the function should move in, and keep an eye on time and room',
+    course: 'Compiler Design',
+    numbers: 'cycles words',
+  },
+  cleaningorder: {
+    name: 'Who cleans up first?',
+    about: 'Send a function past five desks in an order of your own, and count the beats',
+    course: 'Compiler Design',
+    numbers: 'cycles',
+  },
+  odosideas: {
+    name: 'Are you allowed to?',
+    about: 'Find numbers that prove a clever shortcut wrong, by hand or with a robot',
+    course: 'Compiler Design',
+    numbers: 'bad',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -101,6 +101,8 @@ export type Text = {
   pad?: number
   key?: string
   name?: string
+  // A line that can’t be tapped, although others can
+  still?: boolean
 }
 // Lines of a draft or of machine code
 export function Lines(p: {
@@ -124,7 +126,7 @@ export function Lines(p: {
         )
         return (
           <li key={l.key ?? i} className={(l.hue ?? '') + (hot.includes(i) ? ' hot' : '')}>
-            {p.tap ? (
+            {p.tap && !l.still ? (
               <button aria-label={l.name} aria-pressed={hot.includes(i)} onClick={() => p.tap!(i)}>
                 {body}
               </button>

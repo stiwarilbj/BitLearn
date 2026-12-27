@@ -119,4 +119,17 @@ export const terms: Record<string, string> = {
   aliasing:
     'Two names that lead to the same place in memory. If one of them writes there, the other one sees it.',
   'static analyzer': 'A program that looks for mistakes in other programs without running them.',
+  'constant folding':
+    'Calculating during translation what depends only on known numbers, so that the finished program doesn’t have to.',
+  'dead code':
+    'Lines whose results nobody reads, or that can never be reached. Without them, the program does the same.',
+  'common subexpression elimination':
+    'Finding a calculation that has been done already, and using its result again.',
+  'loop-invariant code motion':
+    'Moving a line out of a loop if it gives the same result in every round.',
+  'strength reduction':
+    'Replacing an expensive calculation with a cheaper one that has the same result, such as times 8 with a shift.',
+  inlining: 'Putting the steps of a function right where it’s called, so that there’s no call anymore.',
+  'phase ordering problem':
+    'The question in which order the improvements of a compiler should run, since each one changes what the next one finds.',
 }

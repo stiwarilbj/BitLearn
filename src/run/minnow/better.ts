@@ -309,7 +309,12 @@ export const cheaper: Pass = (f0) => {
 }
 
 // A small function moves in with its callers. Works before names get versions.
-export function inline(d: Draft, most = 12): { draft: Draft; notes: Note[] } {
+// `pick` may turn down the calls on a line.
+export function inline(
+  d: Draft,
+  most = 12,
+  pick?: (line: number) => boolean,
+): { draft: Draft; notes: Note[] } {
   const notes: Note[] = []
   const small = (g?: Fn) =>
     !!g &&
@@ -329,7 +334,11 @@ export function inline(d: Draft, most = 12): { draft: Draft; notes: Note[] } {
     for (let i = 0; i < blocks.length; i++) {
       const b = blocks[i],
         at = b.ins.findIndex(
-          (x) => x.op === 'call' && x.name !== f.name && small(d.find((g) => g.name === x.name)),
+          (x) =>
+            x.op === 'call' &&
+            x.name !== f.name &&
+            (pick?.(x.line) ?? true) &&
+            small(d.find((g) => g.name === x.name)),
         )
       if (at < 0) continue
       const x = b.ins[at] as Extract<Ins, { op: 'call' }>,

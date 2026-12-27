@@ -43,7 +43,12 @@ export const draftOf = (
   how: '' | 'versions' | PassName[] = '',
   hot: number[] = [],
   caption = '',
-): Art => code(print(drafted(text, how)), hot, caption)
+  // Only one of the functions
+  fn?: number,
+): Art => {
+  const d = drafted(text, how)
+  return code(print(fn === undefined ? d : [d[fn]]), hot, caption)
+}
 export const flowOf = (
   text: string,
   how: '' | 'versions' | PassName[] = '',

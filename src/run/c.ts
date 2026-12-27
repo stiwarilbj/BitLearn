@@ -218,7 +218,7 @@ export function compile(text: string, before = ''): string {
       b = flat(r)
     if (/^(==|!=|<|>|<=|>=)$/.test(op)) {
       const t = a.t.k === 'ptr' || b.t.k === 'ptr' ? ptr(none) : common(a.t, b.t)
-      return { t: int, v: `+(${to(a, t)}${op}${to(b, t)})` }
+      return { t: int, v: `(+(${to(a, t)}${op}${to(b, t)}))` }
     }
     if (a.t.k === 'ptr' || b.t.k === 'ptr') {
       if (op === '-' && a.t.k === 'ptr' && b.t.k === 'ptr')
@@ -346,7 +346,7 @@ export function compile(text: string, before = ''): string {
     while (list[at].k === 'op' && levels[level].includes(peek())) {
       const op = next().s,
         r = binary(level + 1)
-      l = level < 2 ? { t: int, v: `+(${truth(l)}${op}${truth(r)})` } : math(op, l, r)
+      l = level < 2 ? { t: int, v: `(+(${truth(l)}${op}${truth(r)}))` } : math(op, l, r)
     }
     return l
   }
@@ -386,7 +386,7 @@ export function compile(text: string, before = ''): string {
     if (list[at].k === 'op') {
       if (take('++')) return step(unary(), '+', false)
       if (take('--')) return step(unary(), '-', false)
-      if (take('!')) return { t: int, v: `+!(${flat(unary()).v})` }
+      if (take('!')) return { t: int, v: `(+!(${flat(unary()).v}))` }
       if (take('+')) return unary()
       if (take('-')) {
         const x = unary()

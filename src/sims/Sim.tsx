@@ -717,6 +717,14 @@ const views: { [K in SimName]: View<K> } = {
   maybesign: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.MaybesignSim }))),
   samebox: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.SameboxSim }))),
   sevenwarnings: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.SevenwarningsSim }))),
+  foldnow: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.FoldnowSim }))),
+  dominofall: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.DominofallSim }))),
+  numbertwice: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.NumbertwiceSim }))),
+  carryout: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.CarryoutSim }))),
+  cheapsteps: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.CheapstepsSim }))),
+  housecall: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.HousecallSim }))),
+  cleaningorder: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.CleaningorderSim }))),
+  odosideas: lazy(() => import('./Saving.tsx').then((m) => ({ default: m.OdosideasSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

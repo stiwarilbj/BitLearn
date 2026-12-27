@@ -93,7 +93,7 @@
   cursor: pointer;
 }
 .rf-lines {
-  max-height: 24em;
+  max-height: 28em;
   margin: 0;
   padding: 0.35em 0;
   overflow: auto;
@@ -115,6 +115,7 @@
   text-align: left;
 }
 .rf-lines button {
+  align-items: center;
   width: calc(100% + 1.4em);
   margin: -0.06em -0.7em;
   border: 0;
