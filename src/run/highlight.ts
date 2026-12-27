@@ -18,6 +18,7 @@ const keys: Record<Lang, Set<string>> = {
   ),
   shell: words('for in do done if then else fi while exit export cd'),
   html: words(''),
+  minnow: words('let fn return if else while repeat true false'),
   docker: words(
     'FROM AS RUN COPY ADD WORKDIR CMD ENTRYPOINT ENV ARG EXPOSE USER HEALTHCHECK LABEL VOLUME STOPSIGNAL SHELL',
   ),
@@ -34,6 +35,7 @@ const rules: Record<Lang, RegExp> = {
   c: /(\/\/.*|\/\*[^]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|(\b(?:0x[\da-f]+|\d[\d.]*(?:e[-+]?\d+)?)[ulf]*\b)|(#\s*\w+|[A-Za-z_]\w*)/gi,
   shell:
     /((?<=^|\s)#.*)|("(?:\\.|[^"\\])*"?|'[^']*'?)|((?<![\w.-])\d+(?![\w.-]))|(\$\{?\w+\}?|[A-Za-z_][\w-]*)/gm,
+  minnow: /(\/\/.*)|("[^"\n]*"?)|(\b\d+\b)|([A-Za-z_]\w*)/g,
   html: /(<!--[^]*?(?:-->|$)|\/\*[^]*?(?:\*\/|$)|(?<=^|\s)\/\/.*)|("[^"\n]*"?|'[^'\n]*'?)|((?<![\w-])\d[\d.]*(?:px|em|rem|%|fr|ms|s|vw|vh)?(?![\w-]))|(<\/?[\w-]+|\/?>|[A-Za-z][\w-]*(?=\s*[:=]))/gm,
 }
 export function pieces(code: string, lang: Lang): Piece[][] {

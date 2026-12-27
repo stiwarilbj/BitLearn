@@ -21,6 +21,7 @@ const starters: Record<Own, string> = {
   html: '<h1>Hello</h1>\n<style>h1 { color: tomato }</style>',
   c: '#include <stdio.h>\n\nint main() {\n  printf("%d\\n", 6 * 7);\n}',
   shell: 'echo "Hello" > note.txt\ncat note.txt',
+  minnow: 'repeat 3 {\n  flash(2)\n  dark(1)\n}',
 }
 // `question` and `why` are the text above and below. Pages from an older version also have a list of
 // answers, which is no longer shown.

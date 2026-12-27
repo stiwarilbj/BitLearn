@@ -2,8 +2,9 @@ import { curly } from '../read/quotes.ts'
 
 // Programs that run inside a lesson. Python is MicroPython, SQL is SQLite, JavaScript and web pages
 // use the browser's own engine, and C and the shell are small versions from this folder. A Dockerfile
-// or a YAML file goes to the practice Docker and Kubernetes in harbor/.
-export type Lang = 'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml'
+// or a YAML file goes to the practice Docker and Kubernetes in harbor/. Minnow, the language of the
+// compiler course, has a compiler of its own in minnow/.
+export type Lang = 'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml' | 'minnow'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -28,6 +29,8 @@ export type Event = {
   table?: Table
   chart?: Chart
   grid?: Cells
+  // How long a lamp is on and off
+  lamp?: [on: boolean, beats: number][]
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -43,6 +46,7 @@ export const languages: Record<Lang, string> = {
   shell: 'Shell',
   docker: 'Dockerfile',
   yaml: 'YAML',
+  minnow: 'Minnow',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -73,6 +77,7 @@ export const c = make('c')
 export const shell = make('shell')
 export const docker = make('docker')
 export const yaml = make('yaml')
+export const minnow = make('minnow')
 
 // The lines in front of a Dockerfile or a YAML file: its name, the setup and the commands
 export function manifest({ lang, before }: { lang: Lang; before: string }) {
@@ -87,6 +92,8 @@ export function manifest({ lang, before }: { lang: Lang; before: string }) {
 }
 
 export const repaired = (r: Run) => r.fix.reduce((s, [from, to]) => s.replace(from, () => to), r.code)
+export const lit = (l: NonNullable<Event['lamp']>) =>
+  'Lamp: ' + l.map(([on, n]) => (on ? 'light ' : 'dark ') + n).join(', ')
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list
@@ -101,9 +108,11 @@ export const printed = (list: Event[]) =>
             ]
           : e.grid
             ? e.grid.rows.map((r) => r.join(' '))
-            : e.error
-              ? ['Error: ' + e.error.text]
-              : [],
+            : e.lamp
+              ? [lit(e.lamp)]
+              : e.error
+                ? ['Error: ' + e.error.text]
+                : [],
     )
     .join('\n')
 export function reached(want: string, list: Event[]) {

@@ -583,3 +583,33 @@
   color: var(--soft);
   font-weight: 600;
 }
+/* The lamp of the compiler course: one box for every beat */
+.run-lamp {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.35em;
+  align-items: center;
+  margin: 0.35em 0;
+}
+.run-lamp i {
+  flex: none;
+  width: calc(var(--beats) * 0.95em);
+  height: 1.7em;
+  background: repeating-linear-gradient(90deg, #2b2f3a 0 calc(0.95em - 1px), #454b5a 0 0.95em);
+}
+.run-lamp i.on {
+  background: repeating-linear-gradient(90deg, #ffd257 0 calc(0.95em - 1px), #e0a81c 0 0.95em);
+}
+.run-lamp i:first-child {
+  border-radius: 0.35em 0 0 0.35em;
+}
+.run-lamp i:last-of-type {
+  border-radius: 0 0.35em 0.35em 0;
+}
+.run-lamp span {
+  margin-left: 0.6em;
+  color: var(--dim);
+}
+.run-line.lit {
+  background: color-mix(in srgb, #ffd257 32%, transparent);
+}

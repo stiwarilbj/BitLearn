@@ -1,4 +1,5 @@
 // Runs programs in Node with the same code that the site uses in its sandbox.
+import { fish } from '../src/run/minnow/run.ts'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -73,6 +74,7 @@ export async function run({ lang, code, before = '' }) {
   }
   if (lang === 'docker' || lang === 'yaml' || /^@(docker|kube)\b/m.test(before))
     return sail({ lang, code, before })
+  if (lang === 'minnow') return fish(code, before)
   if (lang === 'shell') return terminal(before, code)
   if (lang === 'c')
     try {

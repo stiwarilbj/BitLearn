@@ -141,6 +141,14 @@ export function start(
     })
     return end
   }
+  if (lang === 'minnow') {
+    import('./minnow/run').then(({ fish }) => {
+      if (over) return
+      fish(code, before).forEach(tell)
+      end()
+    })
+    return end
+  }
   prepare(lang, code, before).then(
     (made) => {
       if (over) return

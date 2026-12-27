@@ -13,6 +13,7 @@ import { Inline } from '../read/Text'
 import {
   inviting,
   languages,
+  lit,
   manifest,
   reached,
   repaired,
@@ -35,7 +36,8 @@ const tidy = (n: number) =>
     ? n.toExponential(1)
     : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
 
-function Editor({
+// The simulators of the compiler course use it as well, with lines that light up.
+export function Editor({
   lang,
   code,
   original,
@@ -43,6 +45,7 @@ function Editor({
   change,
   run,
   out,
+  lit,
 }: {
   lang: Lang
   code: string
@@ -51,6 +54,7 @@ function Editor({
   change: (s: string) => void
   run: () => void
   out: () => void
+  lit?: Set<number>
 }) {
   const help = useId()
   const lines = useMemo(() => pieces(code, lang), [code, lang]),
@@ -66,6 +70,7 @@ function Editor({
             key={i}
             className={
               'run-line' +
+              (lit?.has(i + 1) ? ' lit' : '') +
               (wrong === i + 1 ? ' wrong' : inviting(text[i]) ? ' try' : !was.has(text[i]) ? ' own' : '')
             }
             data-n={i + 1}
@@ -237,6 +242,27 @@ function Plot({ c, old }: { c: Chart; old?: Chart }) {
           )}
         </p>
       )}
+    </figure>
+  )
+}
+
+// The lamp of the lighthouse as a strip of film: one box for every beat
+export function Lamp({ film }: { film: NonNullable<Event['lamp']> }) {
+  const all = film.reduce((n, [, w]) => n + w, 0),
+    cut = 96
+  let left = cut
+  return (
+    <figure className="run-lamp" role="img" aria-label={lit(film)}>
+      {film.map(([on, n], i) => {
+        const w = Math.min(n, left)
+        left -= w
+        return (
+          w > 0 && (
+            <i key={i} className={on ? 'on' : undefined} style={{ '--beats': w } as CSSProperties} />
+          )
+        )
+      })}
+      {all > cut && <span>and {all - cut} more beats</span>}
     </figure>
   )
 }
@@ -488,6 +514,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <Plot key={i} c={e.chart} old={old[charts++]?.chart} />
     ) : e.grid ? (
       <Board key={i} g={e.grid} />
+    ) : e.lamp ? (
+      <Lamp key={i} film={e.lamp} />
     ) : e.out !== undefined ? (
       <span
         key={i}

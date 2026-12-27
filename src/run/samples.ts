@@ -1,4 +1,4 @@
-import { c, docker, html, js, python, shell, sql, yaml, type Run } from './model.ts'
+import { c, docker, html, js, minnow, python, shell, sql, yaml, type Run } from './model.ts'
 
 // Starting points for the playground. The lessons have their own examples.
 export const samples: [title: string, run: Run][] = [
@@ -199,6 +199,24 @@ site.js=page('/', () => 'Hello')\\nlisten(3000)
 > sleep 5
 > kubectl get deployment site
 > kubectl get pods`,
+    ),
+  ],
+  [
+    'Watch a compiler work',
+    minnow(
+      `
+let beats = 2 * 3
+let pause = 1
+
+repeat 4 {
+  flash(beats)
+  dark(pause)
+  beats = beats - 1  // try beats - 2
+}`,
+      'Let the light get shorter by `2` each time, and see how the machine’s words change.',
+      'beats = beats - 1  // try beats - 2 ~> beats = beats - 2',
+      'sub r0, r0, 2',
+      '@see machine cost',
     ),
   ],
 ]
