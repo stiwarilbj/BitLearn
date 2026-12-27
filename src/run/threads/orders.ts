@@ -143,6 +143,8 @@ export function sign(w: World): string {
       s += '(done' + t.id
       go(t.value)
       go(t.error)
+      // What it wrote may still be on its way to the others.
+      if (t.pad?.length) go(t.pad)
       if (t.last !== undefined && t.loop) s += ' '
       s += ')'
       return

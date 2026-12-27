@@ -6,7 +6,6 @@ import {
   dial,
   flip,
   formula,
-  lengths,
   lesson,
   lines,
   note,
@@ -456,10 +455,8 @@ Everybody has counted again, and there have always been three. So nobody has mad
         `Now you could get clever: one crown for each shelf, so that two people can work at the same time. You’ve seen what happens if they aren’t taken in the same order. With one crown, there are six possible nights, and all of them are fine. With two in the wrong order, there are 26, and in ten of them, everybody waits for everybody.
 
 So begin with the simple repair. If it’s too slow one day, you’ll see it in the numbers. Then you can still split it up, and you have a rule and a test that tell you whether it’s still right.`,
-        lengths(
-          'One crown:0|Two, each in their own order:10',
-          'nights that get stuck',
-          'All possible nights, with everybody keeping to the rule.',
+        table(
+          'The rule,Possible nights,Get stuck/One crown for all three,6,0/Two crowns with the left one first,6,0/Two and each starts with their own,26,10!!',
         ),
       ),
       page(

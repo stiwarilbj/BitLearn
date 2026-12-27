@@ -422,7 +422,7 @@ const all: Case[] = [
         [1],
       ),
       table(
-        'Who,Takes first,Then/A move,the smaller account,the larger account/Interest,the branch,its accounts from 1 up/A report,the branch,its accounts from 1 up',
+        'Who,First,Then/Move,smaller account,larger account/Interest,branch,accounts in order/Report,branch,accounts in order',
       ),
       term(
         'photo',
@@ -581,7 +581,7 @@ const all: Case[] = [
         strong:
           'It takes nothing new from the list. Then I put a note on the shelf for each worker: “closing time”. They finish what they have in their hands and go home when they get to the note. After 30 seconds, we stop whoever’s still there. Their photos start again later. So every step has to be fine with being done twice, and the printer is asked first: have you already printed number 4711?',
         at: [1, 2, 4],
-        look: strip('photo|photo|closing|closing|closing', [2, 3, 4], 'next||note 1|note 2|note 3'),
+        look: strip('photo|photo|stop|stop|stop', [2, 3, 4], 'next||note 1|note 2|note 3'),
       },
       {
         name: 'One broken photo',
@@ -1011,7 +1011,7 @@ const all: Case[] = [
       ),
       strip('812|790|805|...|798', [], 'core 1|core 2|core 3||core 64'),
       table(
-        'Page,Hour,Customer 7,Written down/core 1,14:00,812 MB,yes/core 2,14:00,790 MB,yes/core 2 again,14:00,790 MB,already there!!',
+        'Page,Hour,Traffic,Saved/core 1,2 pm,812 MB,yes/core 2,2 pm,790 MB,yes/core 2,2 pm,790 MB,twice: no!!',
       ),
     ],
     twists: [

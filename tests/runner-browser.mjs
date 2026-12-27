@@ -62,7 +62,7 @@ const jobs = {
       sql: ['SELECT 40 + 2 AS answer;', /42/],
       threads: [
         'import threading\nt = threading.Thread(target=lambda: print(6 * 7))\nt.start()\nt.join()',
-        '42',
+        /^42\nThe only possible order/,
       ],
     }
     for (const [lang, [code, want]] of Object.entries(checks)) {

@@ -33,9 +33,11 @@ const percent = (n: number) =>
 export function OrderView({ o }: { o: Orders }) {
   const title = o.runs
     ? `${o.runs} runs`
-    : o.total
-      ? `All ${o.total === '1' ? '' : o.total + ' '}possible order${o.total === '1' ? '' : 's'}`
-      : 'The possible endings'
+    : o.total === '1'
+      ? 'The only possible order'
+      : o.total
+        ? `All ${o.total} possible orders`
+        : 'The possible endings'
   return (
     <figure className="run-chart run-orders">
       <figcaption>{title}</figcaption>

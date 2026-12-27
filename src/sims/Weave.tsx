@@ -190,7 +190,7 @@ export function HowshowsSim({ set: _ }: { set: Sims['howshows'] }) {
             return (
               <Hit
                 key={x + '-' + y}
-                label={`${x} moves by Ivo, ${y} by Mara: ${n} ways`}
+                label={`${x} by Ivo, ${y} by Mara, orders: ${n}`}
                 run={() => look([x, y])}
                 on={on}
                 cell={r * (a + 1) + x}
@@ -578,7 +578,7 @@ export function AllshowsSim({ set: _ }: { set: Sims['allshows'] }) {
                 run={() => pick(i)}
                 label={
                   (s.end ? `Ending ${s.text}, ${s.end === 'good' ? 'right' : 'wrong'}` : 'Situation') +
-                  ` after ${s.at[0]} moves by Ivo and ${s.at[1]} by Mara`
+                  ` after ${s.at[0]} by Ivo and ${s.at[1]} by Mara`
                 }
               >
                 <g className={['spot', s.end ?? '', i === at ? 'on' : ''].join(' ')}>

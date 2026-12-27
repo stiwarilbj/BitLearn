@@ -161,54 +161,49 @@ async function keyboard() {
       .first()
       .focus()
   const reached = () => page.locator('.sim-goal.done').waitFor()
-  // A concurrency that translates itself
-  await open(1708)
-  for (const name of [/^Translate/, /^Translate/, /^Version 2/, /^Translate/, /^Translate/]) {
-    await focus(name)
-    await press('Space')
-  }
-  await reached()
-  // One name in advance, and everybody can be read in one pass
-  await open(1743)
-  for (const [name, times] of [
-    [/^Move beam up/, 4],
-    [/^Move signal up/, 3],
-    [/^Move night down/, 2],
-    [/^Announce pong/, 1],
-  ])
-    for (let i = 0; i < times; i++) {
-      await focus(name)
+  // Every order in which two puppets can take two steps each
+  await open(1805)
+  for (const order of ['IIMM', 'IMIM', 'IMMI', 'MIIM', 'MIMI', 'MMII']) {
+    for (const who of order) {
+      await focus(who === 'I' ? /^Ivo’s move/ : /^Mara’s move/)
       await press('Space')
     }
+    if (order !== 'MMII') {
+      await focus(/^Next show/)
+      await press('Enter')
+    }
+  }
   await reached()
-  // Closing blocks on a map
-  await open(1758)
-  for (const name of [/^Close B1/, /^Secret passage/, /^Close B2/]) {
+  // A map of all shows, and the way that leads to the wrong ending
+  await open(1811)
+  for (const name of [/^Ending 1, wrong/, /^Only with the crown/]) {
     await focus(name)
     await press('Space')
   }
   await reached()
-  // Five desks in a row
-  await open(1776)
-  for (const name of [/^Calculate/, /^Throw away/, /^Carry out/, /^Cheaper/, /^Share/]) {
+  // Whoever goes home hands back what everybody else is waiting for
+  await open(1822)
+  for (const name of [/^Bo:/, /^Bo:/, /^Pim:/, /^Ben:/]) {
+    await focus(name)
+    await press('Enter')
+  }
+  await reached()
+  // Hand work on until all stations take equally long
+  await open(1831)
+  for (const name of [/^Sew,/, /^Carve,/, /^Carve,/, /^Oil,/, /^Oil,/]) {
     await focus(name)
     await press('Space')
   }
   await reached()
-  // Loads go to the top, so that nobody waits for them
-  await open(1789)
-  for (const [name, times] of [
-    [/^load c/, 1],
-    [/^Move up/, 1],
-    [/^load e/, 1],
-    [/^Move up/, 2],
-    [/^set g/, 1],
-    [/^Move up/, 1],
-    [/^dark g/, 1],
-    [/^Move up/, 1],
-  ]) {
+  // More people don’t help until the right job is cut in half
+  await open(1855)
+  await focus('People')
+  await press('End')
+  await press('Home')
+  await press('ArrowRight', 2)
+  for (const name of [/^Shoes/, /^Beard/, /^Hat/, /^Coat/, /^Shoes/, /^Beard/]) {
     await focus(name)
-    await press('Space', times)
+    await press('Space')
   }
   await reached()
   await checkWidth(page)
@@ -216,7 +211,7 @@ async function keyboard() {
 try {
   await Promise.all([reading(), keyboard(), ...[0, 1].map(interviews)])
   assert.deepEqual(errors, [])
-  console.log(`PASS 56 offline lessons, 5 simulators by keyboard, 14 interviews with their simulators`)
+  console.log(`PASS 56 offline lessons, 5 simulators by keyboard, 8 interviews with their simulators`)
 } finally {
   await browser.close()
 }

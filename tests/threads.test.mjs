@@ -234,6 +234,31 @@ test('hidden lines ask for more than one plain run', async () => {
   const [good] = out.find((e) => e.orders?.runs).orders.rows
   assert(good.say === 'Sold: 2' && good.share > 85)
 })
+test('notepads show what real processors allow: a laptop keeps notes in order, and a phone doesn’t', () => {
+  const seen = (a, b, pads) => {
+    const code = crew(
+      `left = right = 0\none = two = 0\ndef a():\n  global left, right, one, two\n${a}\ndef b():\n  global left, right, one, two\n${b}`,
+      'a, b',
+      'print(one, two)',
+    )
+    return explore(code, { pads })
+      .outcomes.map((x) => x.text)
+      .sort()
+  }
+  // Both write one thing and look for the other.
+  const both = (mark = '') => [`  left = 1${mark}\n  one = right`, `  right = 1${mark}\n  two = left`]
+  assert.deepEqual(seen(...both()), ['0 1', '1 0', '1 1'])
+  for (const pads of ['line', 'loose']) {
+    assert.deepEqual(seen(...both(), pads), ['0 0', '0 1', '1 0', '1 1'])
+    assert.deepEqual(seen(...both('\n  fence()'), pads), ['0 1', '1 0', '1 1'])
+  }
+  // A message on one side and a flag on the other: “1 0” is the flag without the message.
+  const post = (mark = '') => [`  left = 1${mark}\n  right = 1`, '  one = right\n  two = left']
+  assert(!seen(...post()).includes('1 0'))
+  assert(!seen(...post(), 'line').includes('1 0'))
+  assert(seen(...post(), 'loose').includes('1 0'))
+  assert(!seen(...post('\n  fence()'), 'loose').includes('1 0'))
+})
 test('mistakes get a clear message and the right line', async () => {
   for (const [code, line, say] of [
     ['x = 1\nif x = 2:\n  pass', 2, /There should be a “:”/],
