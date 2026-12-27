@@ -80,4 +80,16 @@ export const terms: Record<string, string> = {
     'An atomic command that writes a new value only if the old one is still what you expect.',
   float: 'A number with a decimal point that takes 4 bytes and keeps about seven digits.',
   histogram: 'A count of how many things belong to each kind, such as pixels per brightness.',
+  reduction: 'Many numbers become one, for example their sum. The groups may be chosen freely.',
+  associative: 'It doesn’t matter how you set the brackets: (a + b) + c is the same as a + (b + c).',
+  scan: 'For every place in a list, the sum of everything before it, worked out by a crowd in a few rounds.',
+  compaction: 'Keep some entries of a list and close the gaps between them.',
+  'radix sort': 'A sort that never compares two numbers. It splits the list digit by digit.',
+  stencil: 'A fixed pattern of neighbors that every point looks at to work out its next value.',
+  'ping-pong': 'Two copies of the data take turns: read from one, write to the other, then swap.',
+  'sorting network':
+    'A fixed plan of comparisons that sorts any list, no matter which numbers are in it.',
+  sparse: 'A table in which nearly all fields are zero, so that only the others are stored.',
+  csr: 'Compressed sparse row: the numbers row by row, their columns, and where each row starts.',
+  frontier: 'All places that a search has reached in its last step.',
 }

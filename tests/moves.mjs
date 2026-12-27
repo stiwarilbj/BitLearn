@@ -1579,6 +1579,18 @@ export const moves = {
   '1899 Same numbers, other order': 'Shuffle > In pairs > Small ones first',
   '1900 The bill for the supplier':
     'Atomic, one set of bowls for all > Atomic, a set of bowls in each room',
+  '1901 Sixteen numbers, one left': 'Subtract > Everybody in pairs > Add up',
+  '1902 Ribbons without a gap':
+    'Add the sum 1 to the left > Add the sum 2 to the left > Add the sum 4 to the left',
+  '1903 Sixteen people close the gaps':
+    'Scratches I can live with=40 > Is mine good? > Count up to me > Go to my place',
+  '1904 Warm in the middle':
+    'How much each neighbor counts=32 > Step*30 > Start over > How much each neighbor counts=20 > Step*20',
+  '1905 Eight numbers through a net':
+    'Step 3: compare line 1 with line 4 > Step 3: compare line 5 with line 8 > Step 6: compare line 1 with line 8 > Other numbers',
+  '1906 Where are the numbers?': 'Look at row=5 > How much isn’t zero=50',
+  '1907 Who knows it already?': 'Hall, not reached yet > Only the newest ones ask > Step*4',
+  '1908 Four hundred flakes': 'Size of a box=3 > Let it snow > wait 700 > Stop the snow',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

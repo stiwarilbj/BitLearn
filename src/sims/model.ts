@@ -957,6 +957,14 @@ export type Sims = {
   nochat: {}
   othersum: {}
   colorcount: {}
+  oneleft: {}
+  ribbons: {}
+  keepgood: {}
+  neighborheat: {}
+  sortnet: {}
+  mostlynothing: {}
+  waves: {}
+  snow: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6048,6 +6056,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Three ways to fill six bowls: one is wrong, one is slow, and one is what everybody uses.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'right beats',
+  },
+  oneleft: {
+    name: 'One number is left',
+    about: 'Sixteen numbers meet in different ways. Compare the rounds, and find the rule that doesn’t allow it.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'calls odd',
+  },
+  ribbons: {
+    name: 'Where does mine start?',
+    about: 'Eight ribbons of different lengths, and three calls until each one lies in the right place.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'wrong calls',
+  },
+  keepgood: {
+    name: 'Close the gaps',
+    about: 'Mark the good stones, count up to each one, and move them, all at the same time.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'kept step',
+  },
+  neighborheat: {
+    name: 'Heat a metal plate',
+    about: 'Every field looks at its neighbors, a hundred times in a row. Turn it up until it goes wild.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'wild calm',
+  },
+  sortnet: {
+    name: 'A net that sorts',
+    about: 'Take comparisons out of the net and see which ones it can do without.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'removed fails',
+  },
+  mostlynothing: {
+    name: 'Store a table without its zeros',
+    about: 'Two sliders, three lists, and the point from which the trick no longer pays.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'more filled',
+  },
+  waves: {
+    name: 'News in the tunnels',
+    about: 'Pick a station and watch the news travel to all the others, wave by wave.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'done waves',
+  },
+  snow: {
+    name: 'Snow in boxes',
+    about: 'Four hundred flakes, and each one only asks those nearby. Find the best size for a box.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'checks missed',
   },
 }
 export type Sim<K extends SimName = SimName> = {

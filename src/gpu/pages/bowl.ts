@@ -322,7 +322,7 @@ key = 0;                               // give it back`,
       ),
       page(
         'One voice for two groups',
-        `Follow the caller. Person 3 has the key, and the 31 others are still in the loop.`,
+        `Follow the caller through the next few calls. Person 3 is about to get the key, and the 31 others will stay in the loop.`,
         walk(
           'Who gets the key?=All 32 try. Person 3 is first.|Two groups=31 people want to go around the loop again. One wants to go on to the bowl.|Whom do I call?=The caller has one voice and chooses the loop. “Try again.” Nobody gets it.|And again=“Try again.” Person 3 stands there with the key and isn’t called. It never ends.',
           (i) =>
@@ -347,7 +347,7 @@ A lock says: only one at a time. A GPU says: all at once. The two don’t fit to
       ),
       page(
         'What to do in its place',
-        `There’s a better idea for nearly every lock.`,
+        `There’s a better idea for nearly every lock. Which one fits depends on what you want to do while you hold the key.`,
         parts(
           'grid',
           'One command=If it’s about adding, the largest or the smallest, use an atomic. No key needed.|Look, then swap=`atomicCAS` writes only if nobody has changed the value since you looked. Otherwise, you try again.|Own bowls=Everybody has their own, and they’re added up at the end.|Sort first=If all stones of one color stand together, one person per color is enough.',
@@ -404,7 +404,7 @@ That’s the only meeting point for the whole hall, and it’s cheap enough: a f
       ),
       page(
         'What the rooms may share',
-        `Blocks aren’t completely cut off from each other. They just can’t wait. What works, and what doesn’t?`,
+        `Blocks aren’t completely cut off from each other. They all see the same warehouse. They just can’t wait for one another. What works, and what doesn’t?`,
         choose(
           'add to a common bowl|read something that another block writes|wait until another block is ready',
           [

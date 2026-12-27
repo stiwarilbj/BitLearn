@@ -848,6 +848,14 @@ const views: { [K in SimName]: View<K> } = {
   nochat: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.NochatSim }))),
   othersum: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.OthersumSim }))),
   colorcount: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.ColorcountSim }))),
+  oneleft: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.OneleftSim }))),
+  ribbons: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.RibbonsSim }))),
+  keepgood: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.KeepgoodSim }))),
+  neighborheat: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.NeighborheatSim }))),
+  sortnet: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.SortnetSim }))),
+  mostlynothing: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.MostlynothingSim }))),
+  waves: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.WavesSim }))),
+  snow: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.SnowSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
