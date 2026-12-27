@@ -594,6 +594,13 @@ export function read(text: string, before = ''): Program {
       while (!take(';')) at++
       continue
     }
+    if (now().k === 'id' && take('typedef')) {
+      // typedef unsigned char stone_t;
+      const t = stars(kind().t)
+      structs.set(name(), t)
+      need(';')
+      continue
+    }
     // A function has a "(" after its name. dim3 grid(…) can’t stand outside of one.
     const from = at,
       { t, marks: seen } = kind(),

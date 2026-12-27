@@ -1591,6 +1591,20 @@ export const moves = {
   '1906 Where are the numbers?': 'Look at row=5 > How much isn’t zero=50',
   '1907 Who knows it already?': 'Hall, not reached yet > Only the newest ones ask > Step*4',
   '1908 Four hundred flakes': 'Size of a box=3 > Let it snow > wait 700 > Stop the snow',
+  '1909 Hit your head on the roof': 'Sums for each stone=10 > Bytes for each stone=12',
+  '1910 Nine out of eighty-two':
+    'Only additions, no “times, then plus” > Four of ten seats are empty > Sums per byte=9',
+  '1911 What did the clock see?':
+    'Wait until the GPU is done > Runs to throw away first=1 > Runs to measure=6 > The one in the middle',
+  '1912 Do you see a difference?':
+    '4 bits > 8 bits > Prices, up to 90,000 > 16 bits > 16 bits, wide range',
+  '1913 Five steps, ten walks':
+    'Between Tint and Blur > Between Tint and Blur > Between Brighten and Tint > Between Blur and Darken the edge > Between Darken the edge and Clamp',
+  '1914 A hundred percent of what?':
+    'Rooms in use=1 > Crews in each room=1 > People at work in each crew=1 > Pause between two kernels=0 > Rooms in use=24 > Crews in each room=16 > People at work in each crew=32',
+  '1915 Slower, and no later': 'Mostly fetching > Beats per second=1000',
+  '1916 Four suspects':
+    'Sort by path > Start over > Leave the wall in the hall > Put neighbors side by side > Sort by path',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

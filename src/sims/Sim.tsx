@@ -856,6 +856,14 @@ const views: { [K in SimName]: View<K> } = {
   mostlynothing: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.MostlynothingSim }))),
   waves: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.WavesSim }))),
   snow: lazy(() => import('./Patterns.tsx').then((m) => ({ default: m.SnowSim }))),
+  roofwalk: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.RoofwalkSim }))),
+  labelread: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.LabelreadSim }))),
+  stopclock: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.StopclockSim }))),
+  fewdigits: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.FewdigitsSim }))),
+  onetrip: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.OnetripSim }))),
+  busylight: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.BusylightSim }))),
+  warmhall: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.WarmhallSim }))),
+  findbrake: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.FindbrakeSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -92,4 +92,7 @@ export const terms: Record<string, string> = {
   sparse: 'A table in which nearly all fields are zero, so that only the others are stored.',
   csr: 'Compressed sparse row: the numbers row by row, their columns, and where each row starts.',
   frontier: 'All places that a search has reached in its last step.',
+  roofline:
+    'A drawing that shows the best speed a kernel can reach: either the memory or the sums set the limit.',
+  fusion: 'Joining several small kernels into one, so that the data is only fetched once.',
 }

@@ -965,6 +965,14 @@ export type Sims = {
   mostlynothing: {}
   waves: {}
   snow: {}
+  roofwalk: {}
+  labelread: {}
+  stopclock: {}
+  fewdigits: {}
+  onetrip: {}
+  busylight: {}
+  warmhall: {}
+  findbrake: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6104,6 +6112,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Four hundred flakes, and each one only asks those nearby. Find the best size for a box.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'checks missed',
+  },
+  roofwalk: {
+    name: 'Under the roof',
+    about: 'Move your kernel along the roof of a graphics card, and find the corner where nothing stands idle.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'sums road',
+  },
+  labelread: {
+    name: 'From the box to your kernel',
+    about: 'Start with 82.6 trillion sums per second and see what’s left, reason by reason.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'got reasons',
+  },
+  stopclock: {
+    name: 'Stop at the right moment',
+    about: 'One kernel, one clock, and four ways to measure nonsense.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'off runs',
+  },
+  fewdigits: {
+    name: 'Fewer bits, same picture',
+    about: 'Store brightness or prices in 32, 16, 8 or 4 bits, and look for the mistake.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'bits off prices',
+  },
+  onetrip: {
+    name: 'One walk in place of five',
+    about: 'Join five steps for a picture, but watch out for the one that looks at its neighbors.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'kernels right',
+  },
+  busylight: {
+    name: 'What the display doesn’t tell you',
+    about: 'Get the display to 100% with nearly nobody at work, and then fill the hall.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'fooled real',
+  },
+  warmhall: {
+    name: 'Turn down the clock',
+    about: 'Two kernels and one slider for the speed. For one of them, slower costs nothing.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'saved longer',
+  },
+  findbrake: {
+    name: 'Find the brake',
+    about: 'Four suspects and a table with numbers. Every repair costs a day.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'faster repairs',
   },
 }
 export type Sim<K extends SimName = SimName> = {
