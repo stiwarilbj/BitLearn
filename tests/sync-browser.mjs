@@ -190,6 +190,7 @@ try {
     [1702, 'cloud-native-architecture'],
     [1804, 'compiler-design'],
     [1860, 'concurrency'],
+    [1932, 'gpu'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)

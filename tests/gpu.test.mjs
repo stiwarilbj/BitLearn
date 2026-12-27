@@ -225,3 +225,72 @@ int main() {
     /2 4 -2 3/,
   )
 })
+test('Four GPUs with their own memory, and a road between them', () => {
+  const says = (code) => printed(kernel(code)).trim()
+  const twice = `__global__ void twice(int* a) { a[threadIdx.x] *= 2; }\n`
+  // GPU 0 starts, GPU 1 goes on, and the office reads the result there.
+  const pass = (road) => `${twice}int main() {
+  int here[4] = {1, 2, 3, 4}, *a, *b, n;
+  cudaGetDeviceCount(&n);
+  cudaMalloc(&a, 16);
+  cudaMemcpy(a, here, 16, cudaMemcpyHostToDevice);
+  twice<<<1, 4>>>(a);
+  cudaSetDevice(1);
+  cudaMalloc(&b, 16);
+  ${road}
+  cudaMemcpy(here, b, 16, cudaMemcpyDeviceToHost);
+  printf("%d GPUs: %d %d %d %d", n, here[0], here[1], here[2], here[3]);
+}`
+  assert.equal(says(pass('cudaMemcpyPeer(b, 1, a, 0, 16);\n  twice<<<1, 4>>>(b);')), '4 GPUs: 4 8 12 16')
+  // A kernel can’t reach into the memory of another GPU.
+  assert.match(fault(pass('twice<<<1, 4>>>(a);')).text, /memory of GPU 0, but the kernel runs on GPU 1/)
+  assert.match(fault('int main() { cudaSetDevice(4); }').text, /GPU 4|0 to 3/)
+  // Each GPU has 64 MB of its own.
+  const fill = (move) => `int main() {
+  float *a, *b;
+  cudaMalloc(&a, 40000000);
+  ${move}
+  cudaMalloc(&b, 40000000);
+  printf("fine");
+}`
+  assert.match(fault(fill('')).text, /b would need 38 MB, but this GPU has only 26 MB left/)
+  assert.equal(says(fill('cudaSetDevice(2);')), 'fine')
+})
+test('Two GPUs work at the same time, and the timeline has a row for each', () => {
+  const run = (second) => `__global__ void work(float* a) {
+  float x = a[threadIdx.x];
+  for (int i = 0; i < 500; i++) x = x * 1.01f + 0.1f;
+  a[threadIdx.x] = x;
+}
+int main() {
+  float *a, *b;
+  cudaMalloc(&a, 128);
+  work<<<64, 32>>>(a);
+  ${second}
+  cudaMalloc(&b, 128);
+  work<<<64, 32>>>(b);
+  cudaDeviceSynchronize();
+  cudaSetDevice(0);
+  cudaDeviceSynchronize();
+}`
+  const tracks = (second) => get(kernel(run(second), '@timeline'), 'tracks').rows
+  const [one, two] = [tracks(''), tracks('cudaSetDevice(1);')]
+  const bars = (l) => l.flatMap((t) => t.bars).filter((b) => b.kind === 'work')
+  const end = (l) => Math.max(...bars(l).map((b) => b.to))
+  assert(two.some((t) => t.name === 'GPU 0') && two.some((t) => t.name === 'GPU 1'))
+  assert(end(two) < end(one) * 0.65, end(two) + ' and ' + end(one))
+})
+test('A variable outside of all functions can change, a const can’t', () => {
+  const says = (code) => printed(kernel(code)).trim()
+  assert.equal(
+    says(`int trips = 0;
+const int seats = 32;
+void drive() { trips = trips + 1; }
+int main() {
+  for (int i = 0; i < 3; i++) drive();
+  printf("%d trips, %d seats", trips, trips * seats);
+}`),
+    '3 trips, 96 seats',
+  )
+  assert(fault('const int seats = 32;\nint main() { seats = 4; }'))
+})

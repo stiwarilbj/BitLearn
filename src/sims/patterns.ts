@@ -82,15 +82,16 @@ export function spread(now: number[], much: number, two: boolean) {
 export const heat = (n: number[]) => ({
   most: Math.max(...n),
   least: Math.min(...n),
-  // How far the warm spot has moved off its place
-  shift: Math.abs(
-    n.reduce((s, v, i) => s + v * (i % plate.wide), 0) /
-      Math.max(
-        1e-9,
-        n.reduce((s, v) => s + v, 0),
-      ) -
-      6,
-  ),
+  // The spot starts in column 6. How different are its left and its right half?
+  lean:
+    n.reduce((s, v, i) => {
+      const d = (i % plate.wide) - 6
+      return d > 0 && d < 6 ? s + Math.abs(v - n[i - 2 * d]) : s
+    }, 0) /
+    Math.max(
+      1e-9,
+      n.reduce((s, v) => s + Math.abs(v), 0),
+    ),
 })
 
 // ——— A net of comparisons for eight stones. Which of them aren’t needed?

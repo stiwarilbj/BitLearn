@@ -527,7 +527,7 @@ Often, you don’t need to sort exactly. Two boxes are enough: easy and hard. An
         ),
       ),
       page(
-        'Three ways out',
+        'Which tool fits when?',
         `When your crews split up, you now have a small toolbox. Which tool fits depends on what you know in advance.`,
         choose(
           'you know the effort|you only notice it while working|it depends on the place',

@@ -332,8 +332,8 @@ export function NeighborheatSim({ set: _ }: { set: Sims['neighborheat'] }) {
       <Say>
         {mad
           ? 'White and black fields are far beyond 100 and below 0. If the four neighbors together count for more than 100%, every step overshoots. Start over and go lower.'
-          : !two && h.shift > 0.3
-            ? 'The warm spot drifts to the right and down. Whoever comes later already sees the new values of those before them.'
+          : !two && h.lean > 0.06
+            ? 'The warm spot grows more to the right and down. Whoever comes later already sees the new values of those before them.'
             : 'Each field looks at four neighbors and moves a little toward them. Tap the plate to heat it somewhere else.'}
       </Say>
     </>

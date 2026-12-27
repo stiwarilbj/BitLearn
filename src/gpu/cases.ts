@@ -1339,10 +1339,10 @@ Question: Which clamp do I close first?`,
         ask: 'They’re offering us a network that’s twice as fast. It costs 20% more. Should we take it?',
         weak: 'Yes, the network’s the brake.',
         strong:
-          'With your plan from today, it would help a lot: from 325 to 477. With the new plan, the adding up is already hidden behind the work, and a faster network has nothing left to save. So it would be 20% more for nothing. I’d change the plan first, measure, and then answer them. This may change if the model gets much larger.',
+          'With your plan from today, it would help a lot: from 325 to 476. With the new plan, the adding up is already hidden behind the work, and a faster network has nothing left to save. So it would be 20% more for nothing. I’d change the plan first, measure, and then answer them. This may change if the model gets much larger.',
         at: [3],
         look: columns(
-          'Old plan:325|Old plan, twice the network:477|New plan:890',
+          'Old plan:325|Old plan, twice the network:476|New plan:890',
           '',
           'What 1,024 cards are worth',
         ),

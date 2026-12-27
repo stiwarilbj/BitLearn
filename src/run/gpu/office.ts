@@ -412,13 +412,22 @@ export class Office {
             const bytes = size.run(w, m)[0],
               { rooms } = this.world.memory
             // A program that asks gets an error code. All others stop with a message.
-            if (this.program.asks && where === 'gpu') {
-              const used = rooms.reduce(
-                (n, r) =>
-                  n + (r.where === 'gpu' && !r.gone && r.gpu === this.world.memory.gpu ? r.size : 0),
-                0,
-              )
-              if (used + bytes > 64 * 1024 * 1024) {
+            if (where === 'gpu') {
+              const full = 64 * 1024 * 1024,
+                used = rooms.reduce(
+                  (n, r) =>
+                    n + (r.where === 'gpu' && !r.gone && r.gpu === this.world.memory.gpu ? r.size : 0),
+                  0,
+                )
+              if (used + bytes > full) {
+                const mb = (v: number) => Math.round(v / 1048576).toLocaleString('en-US') + ' MB'
+                if (!this.program.asks)
+                  throw new Wrong(
+                    used
+                      ? `${room} would need ${mb(bytes)}, but this GPU has only ${mb(full - used)} left`
+                      : `${room} would need ${mb(bytes)}. The practice GPU has 64 MB.`,
+                    line,
+                  )
                 out[0] = 0
                 keep(w, m)
                 return k.row().fill(2)

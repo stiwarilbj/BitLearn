@@ -401,7 +401,7 @@ Typical finds: photos are unpacked one by one on the CPU. The CPU puts numbers i
         ),
       ),
       page(
-        'Three ways out',
+        'Three ways to push the limit',
         `Once you know which part holds you up, there are only three things you can do about it. Tap them. They work for the workshop just as well as for a program.`,
         parts(
           'row',

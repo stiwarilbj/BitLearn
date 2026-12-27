@@ -527,7 +527,7 @@ Which share of the seats was at work? How much of what the trolleys brought was 
     ],
     [
       page(
-        'What you can do now',
+        'Your toolbox against the brake',
         `You’ve got a real skill now: you can tell a slow kernel why it’s slow. Under which roof is it? What does the clock really say? Are the numbers too large, the walks too many, the seats empty?
 
 Next comes the job that fits this hall like no other, and that has made these cards famous: multiplying tables. It’s behind every picture that a computer recognizes and behind every answer from a chatbot.`,
