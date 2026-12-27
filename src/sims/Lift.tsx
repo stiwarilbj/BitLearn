@@ -39,7 +39,7 @@ export function Timeline(p: {
           {Array.from({ length: Math.floor(p.span / gap) + 1 }, (_, i) => (
             <small key={i} style={{ left: at(i * gap) }}>
               {i * gap}
-              {i === 0 && p.unit ? ' ' + p.unit : ''}
+              {i === 0 && p.unit && <em> {p.unit}</em>}
             </small>
           ))}
         </i>

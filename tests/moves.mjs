@@ -1650,6 +1650,17 @@ export const moves = {
   '1947 Follow the ripple': 'and whoever uses it > money',
   '1948 Forty-one minutes, eight ideas':
     'Split it into jobs > Keep the packages > Keep the layers > Four machines > Rent quicker machines',
+  '1949 Hang up the nets': 'Small tests: one=300 > Middle ones=50 > Big ones=20',
+  '1950 Sort the turnstiles':
+    'Earlier: Check the style*3 > Earlier: Check the types*3 > Later: Click through*2',
+  '1951 Three runs of the same commit': 'last cabin > map loads > free seats',
+  '1952 Seven little changes':
+    'call it for everybody > fare(3, 1) > fare(6, 1) > fare(16, 1) > fare(40, 10)',
+  '1953 Give everybody the same': 'the long ones first > Cut the longest > Helpers=6',
+  '1954 Let them in': 'through a queue > Tested at the same time=4',
+  '1955 The rules of the door':
+    'Only through a pull > The tests must > Somebody else has > New commits need > It holds for > The robot answers',
+  '1956 Plan your gate': 'All 300 clicks/at night > A thousand guests at once/at night > A signature from the office/never',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

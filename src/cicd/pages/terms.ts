@@ -35,4 +35,15 @@ export const terms: Record<string, string> = {
   matrix: 'A list of versions or systems. The robot runs the same job once for each combination.',
   monorepo: 'One repository that holds several apps and libraries.',
   'dependency graph': 'A map of which part uses which other parts.',
+  linter:
+    'A program that reads code without running it, and points at everything that looks like a mistake.',
+  hook: 'A command that Git runs by itself at a certain moment, for example before each commit.',
+  'flaky test': 'A test that is sometimes green and sometimes red, although the code is the same.',
+  'code coverage': 'The share of the lines that ran at least once during the tests.',
+  'mutation testing': 'Changing small spots of a program on purpose, to see whether any test notices.',
+  shard: 'One of several parts of the tests, which run on different machines at the same time.',
+  'merge queue':
+    'A line of approved changes. Each one is tested on top of all those in front of it before it gets into main.',
+  'branch protection':
+    'Rules of a repository that say who may change a branch, and what has to be green first.',
 }

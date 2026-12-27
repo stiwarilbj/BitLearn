@@ -27,3 +27,18 @@ export const app = wind + '\n' + windTest
 // The three steps in front of nearly every job
 export const ready = `      - uses: actions/checkout@v6
       - run: pip install -q pytest`
+
+// The ticket shop: what somebody pays, and what a family pays together. Children are a bit too expensive.
+export const fares = file(
+  'tickets.py',
+  `
+def fare(age):
+    if age < 6:
+        return 0
+    if age < 12:
+        return 12
+    return 24
+
+def bill(ages):
+    return sum(fare(age) for age in ages)`,
+)

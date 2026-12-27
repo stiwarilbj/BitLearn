@@ -895,6 +895,14 @@ const views: { [K in SimName]: View<K> } = {
   sweeper: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.SweeperSim }))),
   touched: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.TouchedSim }))),
   tenminutes: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.TenminutesSim }))),
+  nets: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.NetsSim }))),
+  turnstile: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.TurnstileSim }))),
+  moody: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.MoodySim }))),
+  mutants: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.MutantsSim }))),
+  heavypile: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.HeavypileSim }))),
+  lineup: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.LineupSim }))),
+  gatekeeper: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.GatekeeperSim }))),
+  gateplan: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.GateplanSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {

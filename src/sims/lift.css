@@ -443,6 +443,9 @@
 .lf-time small:first-child {
   transform: none;
 }
+.lf-time .ticks em {
+  font-style: normal;
+}
 .lf-paper {
   margin: 12px 0;
   overflow: hidden;
@@ -853,5 +856,346 @@
   }
   .lf-cooks th {
     font-size: 0.82rem;
+  }
+}
+.lf-nets path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.lf-nets .mesh {
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.lf-nets .way {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.lf-nets text {
+  fill: var(--soft);
+  stroke: var(--bg);
+  stroke-width: 5;
+  paint-order: stroke;
+  font:
+    600 11.5px 'Figtree Variable',
+    sans-serif;
+}
+.lf-nets .held > :last-child {
+  fill: #7fe5b4;
+  stroke: #15171b;
+  stroke-width: 1.5;
+}
+.lf-nets .free > :last-child {
+  fill: #e14b4b;
+  stroke: #15171b;
+  stroke-width: 1.5;
+}
+.lf-gates,
+.lf-knock {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.lf-gates li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) 58px 44px 44px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 5px 8px 5px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.lf-gates li > span b,
+.lf-gates small {
+  display: block;
+  line-height: 1.25;
+}
+.lf-gates small,
+.lf-moods small,
+.lf-code small,
+.lf-knock small,
+.lf-plan small {
+  color: var(--soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.lf-gates i {
+  display: flex;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--shade);
+}
+.lf-gates i b {
+  background: #a5c4ff;
+}
+.lf-gates i .bad {
+  background: #ff8f7d;
+}
+.lf-gates em {
+  font-size: 0.88rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.lf-gates button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.lf-gates button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lf-gates svg {
+  width: 18px;
+}
+.lf-moods {
+  display: grid;
+  gap: 3px;
+  margin: 12px 0;
+}
+.lf-moods > * {
+  display: grid;
+  grid-template-columns: 124px repeat(18, minmax(0, 1fr));
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin: 0;
+  padding: 2px 6px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.lf-moods > p:first-child {
+  min-height: 20px;
+}
+.lf-moods p:first-child small {
+  grid-column: span 3;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+}
+.lf-moods button {
+  border-color: var(--line);
+  cursor: pointer;
+}
+.lf-moods button > span,
+.lf-moods .sum > span {
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.lf-moods span small {
+  display: block;
+}
+.lf-moods i {
+  display: grid;
+  height: 22px;
+  place-items: center;
+  border-radius: 4px;
+  background: #7fe5b4;
+  color: #15171b;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 800;
+}
+.lf-moods .bad {
+  background: #e14b4b;
+  color: #fff;
+}
+.lf-moods .gap {
+  margin-left: 4px;
+}
+.lf-moods [aria-pressed='true'] {
+  border-style: dashed;
+}
+.lf-moods [aria-pressed='true'] i {
+  opacity: 0.28;
+}
+.lf-moods .lie {
+  outline: 2.5px solid #e08a1e;
+}
+.lf-moods .sum {
+  margin-top: 4px;
+  background: var(--shade);
+}
+.lf-code {
+  margin: 12px 0;
+  padding: 8px 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #15171b;
+  color: #f2f4f7;
+}
+.lf-code p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-height: 28px;
+  margin: 0;
+  padding: 1px 12px 1px 10px;
+  border-left: 4px solid transparent;
+}
+.lf-code .seen {
+  border-left-color: #6fa2ff;
+  background: #1f2a3f;
+}
+.lf-code code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    0.88rem ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre;
+}
+.lf-code span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+.lf-code span b {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.lf-code small {
+  color: #c5cbd5;
+}
+.lf-code svg {
+  width: 16px;
+  height: 16px;
+}
+.lf-code .dead {
+  color: #7fe5b4;
+}
+.lf-code .alive {
+  color: #ffa394;
+}
+.lf-knock li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1.5px solid #e08a1e;
+  border-radius: 12px;
+  line-height: 1.3;
+}
+.lf-knock [data-right] {
+  border-color: #12a66a;
+}
+.lf-knock small {
+  display: block;
+}
+.lf-knock i {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--shade);
+}
+.lf-knock i.in {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.lf-knock svg {
+  width: 19px;
+}
+.lf-plan {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.lf-plan > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 8px 6px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.lf-plan b,
+.lf-plan small {
+  display: block;
+  line-height: 1.3;
+}
+.lf-plan > div > div {
+  display: flex;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+.lf-plan button {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.lf-plan button + button {
+  border-left: 1.5px solid var(--line);
+}
+.lf-plan [aria-pressed='true'] {
+  background: #ffcf4a;
+  color: #15171b;
+  font-weight: 650;
+}
+@media (max-width: 560px) {
+  .lf-time .ticks em {
+    display: none;
+  }
+  .lf-gates li {
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+  }
+  .lf-gates li i {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .lf-gates li em {
+    grid-row: 2;
+    grid-column: 2 / -1;
+  }
+  .lf-moods > * {
+    grid-template-columns: 78px repeat(18, minmax(0, 1fr));
+    gap: 1px;
+    padding: 2px 4px;
+  }
+  .lf-moods .gap {
+    margin-left: 2px;
+  }
+  .lf-moods p:first-child small {
+    font-size: 0;
+  }
+  .lf-plan > div {
+    grid-template-columns: 1fr;
+  }
+  .lf-plan > div > div button {
+    flex: 1;
+    padding: 0 4px;
   }
 }

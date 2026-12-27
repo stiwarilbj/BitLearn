@@ -1005,6 +1005,14 @@ export type Sims = {
   sweeper: {}
   touched: {}
   tenminutes: {}
+  nets: {}
+  turnstile: {}
+  moody: {}
+  mutants: {}
+  heavypile: {}
+  lineup: {}
+  gatekeeper: {}
+  gateplan: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6395,6 +6403,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Shorten a slow pipeline with as little work as possible',
     course: 'CI/CD',
     numbers: 'minutes days',
+  },
+  nets: {
+    name: 'Three nets',
+    about: 'Hang small, middle and big tests below each other, and see what falls through',
+    course: 'CI/CD',
+    numbers: 'caught minutes find',
+  },
+  turnstile: {
+    name: 'Five gates in a row',
+    about: 'Put the gates in order, so that a broken change turns back early',
+    course: 'CI/CD',
+    numbers: 'red paid',
+  },
+  moody: {
+    name: 'Which test is moody?',
+    about: 'Compare three runs of the same commit, and set the right tests aside',
+    course: 'CI/CD',
+    numbers: 'wrong lost',
+  },
+  mutants: {
+    name: 'Seven little changes',
+    about: 'Change one spot of a program after another, and see which tests notice',
+    course: 'CI/CD',
+    numbers: 'killed tests cover',
+  },
+  heavypile: {
+    name: 'One pile, many hands',
+    about: 'Share test files between helpers until nobody stands around',
+    course: 'CI/CD',
+    numbers: 'minutes helpers paid',
+  },
+  lineup: {
+    name: 'A queue in front of main',
+    about: 'Let eight green changes in without breaking anything',
+    course: 'CI/CD',
+    numbers: 'broken last runs',
+  },
+  gatekeeper: {
+    name: 'The rules of the door',
+    about: 'Choose rules for the main line, and see who still gets past them',
+    course: 'CI/CD',
+    numbers: 'right',
+  },
+  gateplan: {
+    name: 'Where to put each gate',
+    about: 'Before the merge, after it, or at night: find a place for six checks',
+    course: 'CI/CD',
+    numbers: 'wait alarms guests',
   },
 }
 export type Sim<K extends SimName = SimName> = {
