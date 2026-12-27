@@ -38,9 +38,6 @@
   padding: 0;
   margin: 0 0 0.22em;
 }
-button.ca-bit:enabled:hover {
-  transform: translateY(-3px);
-}
 .ca-word small,
 .ca-path small {
   font-weight: 750;

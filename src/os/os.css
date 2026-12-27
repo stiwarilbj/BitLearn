@@ -162,9 +162,6 @@
 .os-lane button {
   font: inherit;
 }
-.os-lane button:enabled:hover {
-  transform: translateY(-3px);
-}
 .os-lane button:focus-visible {
   outline-offset: 3px;
 }

@@ -51,9 +51,6 @@
 .dsa-cell:nth-of-type(3n) {
   background: #b9a2ff;
 }
-button.dsa-cell:not(:disabled):hover {
-  translate: 0 -3px;
-}
 .dsa-board .lit,
 .dsa-tape .lit {
   background: #61e6a1;

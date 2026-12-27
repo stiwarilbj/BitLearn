@@ -1182,14 +1182,6 @@ textarea {
     padding: 0.5em 0.75em;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .row .art {
-    transition: translate 0.18s ease;
-  }
-  .row:hover .art {
-    translate: 0 -2px;
-  }
-}
 @keyframes reveal {
   from {
     opacity: 0.1;

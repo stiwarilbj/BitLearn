@@ -109,12 +109,6 @@
   .hops i svg {
     animation: transit 0.76s ease-out both;
   }
-  .machines button:hover:not(:disabled) .sys-icon {
-    transform: translateY(-4px);
-  }
-  .machines .sys-icon {
-    transition: transform 0.17s;
-  }
   @keyframes transit {
     from {
       left: 0;
