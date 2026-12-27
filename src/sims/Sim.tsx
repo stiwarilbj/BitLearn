@@ -887,6 +887,14 @@ const views: { [K in SimName]: View<K> } = {
   standstill: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.StandstillSim }))),
   bisectline: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.BisectlineSim }))),
   monthride: lazy(() => import('./Cabins.tsx').then((m) => ({ default: m.MonthrideSim }))),
+  whowakes: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.WhowakesSim }))),
+  emptyroom: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.EmptyroomSim }))),
+  wiring: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.WiringSim }))),
+  pantry: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.PantrySim }))),
+  twelvecooks: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.TwelvecooksSim }))),
+  sweeper: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.SweeperSim }))),
+  touched: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.TouchedSim }))),
+  tenminutes: lazy(() => import('./Robot.tsx').then((m) => ({ default: m.TenminutesSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {

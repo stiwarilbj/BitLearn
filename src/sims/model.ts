@@ -997,6 +997,14 @@ export type Sims = {
   standstill: {}
   bisectline: {}
   monthride: {}
+  whowakes: {}
+  emptyroom: {}
+  wiring: {}
+  pantry: {}
+  twelvecooks: {}
+  sweeper: {}
+  touched: {}
+  tenminutes: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6339,6 +6347,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Decide how often a cabin rides, and what happens if one is broken',
     course: 'CI/CD',
     numbers: 'down wait team',
+  },
+  whowakes: {
+    name: 'Who wakes the robot?',
+    about: 'Choose the events that start a pipeline, and look at a whole day of them',
+    course: 'CI/CD',
+    numbers: 'right',
+  },
+  emptyroom: {
+    name: 'Two rooms',
+    about: 'Find out what the second job really gets from the first one',
+    course: 'CI/CD',
+    numbers: 'new steps fresh',
+  },
+  wiring: {
+    name: 'Who waits for whom?',
+    about: 'Tie and cut the arrows between six jobs, and watch the clock',
+    course: 'CI/CD',
+    numbers: 'minutes early',
+  },
+  pantry: {
+    name: 'A pantry for packages',
+    about: 'Choose what’s written on the boxes, and see what each run finds',
+    course: 'CI/CD',
+    numbers: 'seconds copies',
+  },
+  twelvecooks: {
+    name: 'One dish in twelve kitchens',
+    about: 'Test on fewer versions and systems without missing a mistake',
+    course: 'CI/CD',
+    numbers: 'found cost',
+  },
+  sweeper: {
+    name: 'What still runs?',
+    about: 'Decide which steps run on good days and on bad days',
+    course: 'CI/CD',
+    numbers: 'wrong',
+  },
+  touched: {
+    name: 'What can this change break?',
+    about: 'Follow a change through nine parts, and test only what it reaches',
+    course: 'CI/CD',
+    numbers: 'week missed spare gap wide',
+  },
+  tenminutes: {
+    name: 'Ten minutes, no more',
+    about: 'Shorten a slow pipeline with as little work as possible',
+    course: 'CI/CD',
+    numbers: 'minutes days',
   },
 }
 export type Sim<K extends SimName = SimName> = {

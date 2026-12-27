@@ -1636,6 +1636,20 @@ export const moves = {
   '1938 Eight people and one red light': 'Take the change back > Minutes to find and mend it=90',
   '1939 Hunt it down': 'Test the middle*6',
   '1940 Forty changes in one month': 'every day > A robot tests and packs > A way back, in 15 minutes',
+  '1941 A day in Arven':
+    'only on main > A pull request > A tag like > Every night > A button > Ignore texts',
+  '1942 What lies on the floor?':
+    'an empty room > Fetch the code > Build a cabin > Upload the cabin > Download the cabin',
+  '1943 Cut the arrows':
+    'Check the style > Small tests > Small tests > Build the app > Test in a browser > Look for old > Build the app > Look for old > Check the style > Send it up > Small tests > Send it up > Test in a browser > Send it up',
+  '1944 Label the boxes': 'the list of packages > If there’s no such box',
+  '1945 Twelve kitchens and four mistakes':
+    'Linux with 3.11 > Linux with 3.12 > Linux with 3.13 > Windows with 3.12 > Windows with 3.13 > Windows with 3.14 > macOS with 3.11 > macOS with 3.12 > macOS with 3.13 > macOS with 3.14',
+  '1946 Four different days':
+    'Keep the log/after a failure > Switch off the cable/always > Send Jonna a message/after a failure',
+  '1947 Follow the ripple': 'and whoever uses it > money',
+  '1948 Forty-one minutes, eight ideas':
+    'Split it into jobs > Keep the packages > Keep the layers > Four machines > Rent quicker machines',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

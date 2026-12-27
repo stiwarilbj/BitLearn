@@ -255,6 +255,9 @@ word('join', (s, x) =>
     )
     .join(s),
 )
+word('splitlines', (s, x) =>
+  T.list(x.args[0] ? (s.match(/[^\n]*\n|[^\n]+$/g) ?? []) : s.replace(/\n$/, '').split(s ? '\n' : /$^/)),
+)
 word('split', (s, x) =>
   T.list(
     x.args[0] === undefined || x.args[0] === null

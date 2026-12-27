@@ -461,7 +461,10 @@ export function gitTool(
       get = (id: string) => r.commits.get(id)!,
       tip = headOf(r),
       treeOf = (id?: string): Tree => (id ? get(id).tree : new Map()),
-      need = (name: string, text = `fatal: bad revision '${name}'`) => find(r, name) ?? stop(text)
+      need = (name: string, text = `fatal: bad revision '${name}'`) => find(r, name) ?? stop(text),
+      // Commands that take commits and files can’t tell what an unknown word was meant to be.
+      lost = (name: string) =>
+        `fatal: ambiguous argument '${name}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'`
     const inside = h.cwd === root ? '' : h.cwd.slice(root.length + (root === '/' ? 0 : 1)) + '/'
     const seen = (): Tree => {
       const all: Tree = new Map()
@@ -660,9 +663,9 @@ export function gitTool(
       rest.filter((a, i) => a[0] !== '-' && !skip.includes(rest[i - 1]))
     const range = (name: string): { from?: string; to: string } => {
       const m = name.match(/^(.*?)(\.{2,3})(.*)$/)
-      if (!m) return { to: need(name) }
-      const a = need(m[1] || 'HEAD'),
-        b = need(m[3] || 'HEAD')
+      if (!m) return { to: need(name, lost(name)) }
+      const a = need(m[1] || 'HEAD', lost(name)),
+        b = need(m[3] || 'HEAD', lost(name))
       return { from: m[2] === '...' ? base(r, a, b) : a, to: b }
     }
     const search = () => {
@@ -776,7 +779,7 @@ export function gitTool(
         return done()
       }
       case 'show': {
-        const c = get(need(plain()[0] ?? 'HEAD')),
+        const c = get(need(plain()[0] ?? 'HEAD', lost(plain()[0]))),
           a = treeOf(c.parents[0])
         full(c)
         if (flag('--stat')) say.push('', ...stat(a, c.tree))
@@ -789,6 +792,14 @@ export function gitTool(
           names = (cut < 0 ? rest : rest.slice(0, cut)).filter((x) => x[0] !== '-'),
           known = names.filter((x) => x.includes('..') || find(r, x)),
           only = [...names.filter((x) => !known.includes(x)), ...(cut < 0 ? [] : rest.slice(cut + 1))]
+        for (const x of cut < 0 ? names : [])
+          if (
+            !known.includes(x) &&
+            ![...seen().keys(), ...r.stage.keys()].some(
+              (f) => f === x || f.startsWith(x.replace(/\/$/, '') + '/'),
+            )
+          )
+            stop(lost(x))
         let a: Tree, b: Tree
         if (known.length === 2) [a, b] = known.map((x) => treeOf(need(x))) as [Tree, Tree]
         else if (known[0]?.includes('..')) {
@@ -1010,7 +1021,7 @@ export function gitTool(
         return done()
       }
       case 'describe': {
-        const all = ancestors(r, need(plain()[0] ?? 'HEAD')),
+        const all = ancestors(r, need(plain()[0] ?? 'HEAD', lost(plain()[0]))),
           any = flag('--tags')
         const marks = [...r.tags].filter(([, t]) => all.has(t.id) && (any || t.note !== undefined))
         if (!marks.length)
@@ -1052,7 +1063,7 @@ export function gitTool(
         return done()
       }
       case 'reset': {
-        const id = need(plain()[0] ?? 'HEAD')
+        const id = need(plain()[0] ?? 'HEAD', lost(plain()[0]))
         r.merging = undefined
         if (flag('--hard')) {
           lay(treeOf(id))

@@ -1132,7 +1132,8 @@ export function flow(before: string, code: string): Event[] {
             : (repo.branches.get(ref.replace('refs/heads/', '')) ??
               repo.tags.get(ref.replace('refs/tags/', ''))?.id)
           if (!sha) return no(`A branch or tag with the name '${ref}' could not be found`)
-          const all = w['fetch-depth'] === '0',
+          const depth = Math.floor(+(w['fetch-depth'] || 1)),
+            all = depth === 0,
             branch = repo.branches.has(ref)
               ? ref
               : !w.ref && h.kind === 'push' && !h.tag
@@ -1140,6 +1141,7 @@ export function flow(before: string, code: string): Event[] {
                 : undefined
           const copy: Repo = clone(repo, sha, {
             deep: all,
+            depth: depth > 0 ? depth : 1,
             branch,
             tags: w['fetch-tags'] === 'true' || h.tag,
           })
@@ -1147,7 +1149,7 @@ export function flow(before: string, code: string): Event[] {
           m.repos.set(to, copy)
           for (const [p, t] of filesOf(copy)) sh.put(`${to}/${p}`, { text: t, owner: 'runner' })
           log(`Syncing repository: ${place}`)
-          log(all ? `Fetched all ${plural(copy.commits.size, 'commit')}` : 'Fetched 1 commit')
+          log(`Fetched ${all ? 'all ' : ''}${plural(copy.commits.size, 'commit')}`)
           log(`HEAD is now at ${sha.slice(0, 7)} ${repo.commits.get(sha)!.say.split('\n')[0]}`)
           out.commit = sha
           out.ref = w.ref || h.ref

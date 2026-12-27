@@ -402,12 +402,23 @@ export function stage(before: string, code: string, fallback = '.github/workflow
 export function clone(
   from: Repo,
   sha: string,
-  o: { deep?: boolean; branch?: string; tags?: boolean } = {},
+  o: { deep?: boolean; depth?: number; branch?: string; tags?: boolean } = {},
 ): Repo {
   const r = fresh()
   const c = from.commits.get(sha)!
   if (o.deep) for (const id of ancestors(from, sha)) r.commits.set(id, from.commits.get(id)!)
-  else r.commits.set(sha, { ...c, parents: [] })
+  else {
+    // The last few commits. The oldest of them don’t know their parents anymore.
+    let edge = [sha]
+    for (let n = o.depth ?? 1; n > 0; n--) {
+      const before = edge.flatMap((id) => from.commits.get(id)!.parents)
+      for (const id of edge) {
+        const x = from.commits.get(id)!
+        if (!r.commits.has(id)) r.commits.set(id, n > 1 ? x : { ...x, parents: [] })
+      }
+      edge = before
+    }
+  }
   if (o.deep) {
     for (const [k, id] of from.branches)
       for (const x of ancestors(from, id)) (r.commits.set(x, from.commits.get(x)!), void k)

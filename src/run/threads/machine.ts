@@ -915,6 +915,8 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
         v =
           T.errors.get(name) ??
           (natives[name] && !name.includes('.') ? { t: 'nat', id: name } : undefined)
+        if (name === 'open' && v === undefined && w.host)
+          throw new Wrong('This small Python doesn’t know “open”. Path("name").read_text() works.', line)
         if (v === undefined) T.raise('NameError', `name '${name}' is not defined`)
       }
       if (w.program.shared.has(id)) {

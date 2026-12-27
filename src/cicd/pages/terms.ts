@@ -19,4 +19,20 @@ export const terms: Record<string, string> = {
     'The number that a program leaves behind when it ends. Zero means that everything went well.',
   bisection:
     'Searching by looking at the middle and throwing away the half that can’t be it. Also called binary search.',
+  event: 'Something that happens in or around a repository and can start a pipeline, such as a push.',
+  cron: 'A program from Unix that starts things at fixed times, and the five fields that describe such a time.',
+  runner:
+    'The computer that works on a job. Usually, it’s created for this job and thrown away afterward.',
+  'self-hosted runner': 'A computer of your own that works on jobs. You look after it yourself.',
+  artifact: 'Files that a job keeps for later, for example a finished program or a report.',
+  output: 'A short text that one step or job hands to the next ones.',
+  'critical path':
+    'The slowest chain of jobs that wait for each other. It decides how long everything takes.',
+  skipped: 'Not started, because something before it failed or a condition didn’t hold.',
+  cache: 'A store of things that could be fetched again, but only slowly.',
+  fingerprint:
+    'A short number that is worked out from a file. If the file changes, so does the number. Also called a hash.',
+  matrix: 'A list of versions or systems. The robot runs the same job once for each combination.',
+  monorepo: 'One repository that holds several apps and libraries.',
+  'dependency graph': 'A map of which part uses which other parts.',
 }
