@@ -1876,4 +1876,12 @@ export const interviews = {
   'A helper for 6,000 nurses':
     'A free seat goes to the next one at once > Hand out memory page by page > Cards=2',
   'A thousand cards, and three hundred times faster': 'Around in a ring > Halls=8 > Step*14',
+  'One release a month, and a sleepless night':
+    'every day > A robot tests and packs > A way back, in 15 minutes',
+  'Fifty-two minutes for a comma': 'and whoever uses it > money',
+  'The tests that nobody believes': 'last cabin > map loads > free seats',
+  'Forty projects and one lost key':
+    'Which project?/arven/lift > the environment production > an hour > only the release',
+  'A new way to pay for nine million phones': 'Guests in the new=34 > How long=30',
+  'Two hundred teams, two hundred pipelines': 'Each change rides > An alarm > A button for',
 }
