@@ -32,7 +32,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Compiler Design                         | 102     | 714   | 43%                 | 29%   | 29%      | 102             | 102                    |
 | Concurrency                             | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 | GPU Architecture and Parallel Computing | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
-| CI/CD                                   | 48      | 336   | 43%                 | 29%   | 29%      | 48              | 49                     |
+| CI/CD                                   | 48      | 336   | 43%                 | 29%   | 29%      | 49              | 48                     |
 
 All twenty-five courses are complete: 1,980 lessons, 13,778 pages, 3,289 programs you can change and run, and 922 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
