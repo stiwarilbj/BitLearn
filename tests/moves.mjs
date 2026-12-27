@@ -1660,7 +1660,18 @@ export const moves = {
   '1954 Let them in': 'through a queue > Tested at the same time=4',
   '1955 The rules of the door':
     'Only through a pull > The tests must > Somebody else has > New commits need > It holds for > The robot answers',
-  '1956 Plan your gate': 'All 300 clicks/at night > A thousand guests at once/at night > A signature from the office/never',
+  '1956 Plan your gate':
+    'All 300 clicks/at night > A thousand guests at once/at night > A signature from the office/never',
+  '1957 Is it still the same cabin?': 'Days from station to station=14 > once, in the valley',
+  '1958 Packed twice, byte by byte': 'Sort the files > Write the same time > Leave out who > No clock',
+  '1959 Half a year with a library': 'Write down the exact > A robot tries out',
+  '1960 The label that moves':
+    'the fingerprint > A robot suggests > How long must a box have been there?=4',
+  '1961 One cabin, three signs': 'on a sign at the station > refuses to start > Sign: Summit',
+  '1962 The key under the mat': 'Make a new key > The old key is switched off after=10',
+  '1963 A letter in place of a key':
+    'Which project?/arven/lift > the environment production > an hour > only the release',
+  '1964 What’s in the cabin?': 'knot > a list of really all parts > The robot seals > The summit checks',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

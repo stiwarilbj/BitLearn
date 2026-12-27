@@ -217,10 +217,10 @@ export function base(r: Repo, a: string, b: string) {
   return shared.find((x) => !shared.some((y) => y !== x && ancestors(r, y).has(x)))
 }
 // Newest first. Commits of the same second come in the order in which they were found.
-function walk(r: Repo, from: string, without: Set<string> = new Set()): Commit[] {
+function walk(r: Repo, from: string | string[], without: Set<string> = new Set()): Commit[] {
   const out: Commit[] = [],
-    seen = new Set([from]),
-    line = [r.commits.get(from)!]
+    seen = new Set([from].flat()),
+    line = [...seen].map((id) => r.commits.get(id)!).sort((a, b) => b.at - a.at)
   while (line.length) {
     const c = line.shift()!
     if (without.has(c.id)) continue
@@ -632,7 +632,7 @@ export function gitTool(
         )
       const kept = seen(),
         old = treeOf(headOf(r))
-      if ('id' in r.head && r.head.id !== id)
+      if ('id' in r.head && r.head.id !== id && !quiet)
         err.push(`Previous HEAD position was ${short(r.head.id)} ${get(r.head.id).say.split('\n')[0]}`)
       r.before = 'branch' in r.head ? r.head.branch : r.head.id
       const mine = [...kept].filter(([p, t]) => old.has(p) && old.get(p) !== t)
@@ -769,16 +769,72 @@ export function gitTool(
             rest.map((a) => a.match(/^-(?:n|-max-count=)?(\d+)$/)?.[1]).find(Boolean) ??
             Infinity
           ),
-          { from, to } = range(plain(['-n', '--max-count'])[0] ?? 'HEAD')
-        const all = walk(r, to, from ? ancestors(r, from) : new Set())
+          { from, to } = range(plain(['-n', '--max-count', '-S'])[0] ?? 'HEAD')
+        const all = walk(
+          r,
+          flag('--all') ? [to, ...r.branches.values(), ...[...r.tags.values()].map((t) => t.id)] : to,
+          from ? ancestors(r, from) : new Set(),
+        )
         if (flag('--graph') && all.length) {
           const one = (c: Commit) =>
             `${short(c.id)}${flag('--decorate') ? refs(r, c.id) : ''} ${c.say.split('\n')[0]}`
           say.push(...graph(all, one))
-        } else all.slice(0, n).forEach(log)
+        } else {
+          // With -S, only the commits that changed how often a text occurs
+          const word = rest
+              .map((a, i) => (a === '-S' ? rest[i + 1] : a.startsWith('-S') ? a.slice(2) : ''))
+              .find(Boolean),
+            often = (t: Tree, p: string) => (t.get(p) ?? '').split(word!).length
+          const some = !word
+            ? all
+            : all.filter((c) => {
+                const a = treeOf(c.parents[0])
+                return (
+                  c.parents.length < 2 &&
+                  changed(a, c.tree).some((p) => often(a, p) !== often(c.tree, p))
+                )
+              })
+          for (const c of some.slice(0, n)) {
+            log(c)
+            if (flag('-p', '--patch') && c.parents.length < 2) {
+              const a = treeOf(c.parents[0])
+              if (!flag('--oneline')) say.push('')
+              say.push(...changed(a, c.tree).flatMap((p) => patch(p, a.get(p), c.tree.get(p))))
+            }
+          }
+        }
         return done()
       }
+      case 'grep': {
+        const [word, name] = plain(),
+          tree = name ? treeOf(need(name, lost(name))) : seen(),
+          found = [...tree].flatMap(([p, t]) =>
+            lines(t).flatMap((l, i) =>
+              l.includes(word)
+                ? [(name ? name + ':' : '') + p + ':' + (flag('-n') ? i + 1 + ':' : '') + l]
+                : [],
+            ),
+          )
+        say.push(...found.sort((a, b) => (a.split(':')[0] < b.split(':')[0] ? -1 : 0)))
+        return done(found.length ? 0 : 1)
+      }
       case 'show': {
+        // One file as it was at some point: git show HEAD~1:prices.py
+        const [, at, file] = plain()[0]?.match(/^([^:]*):(.+)$/) ?? []
+        if (file) {
+          const tree = treeOf(need(at || 'HEAD', `fatal: invalid object name '${at}'.`))
+          say.push(
+            ...lines(
+              tree.get(file) ??
+                stop(
+                  seen().has(file)
+                    ? `fatal: path '${file}' exists on disk, but not in '${at}'`
+                    : `fatal: path '${file}' does not exist in '${at}'`,
+                ),
+            ),
+          )
+          return done()
+        }
         const c = get(need(plain()[0] ?? 'HEAD', lost(plain()[0]))),
           a = treeOf(c.parents[0])
         full(c)
@@ -1017,7 +1073,9 @@ export function gitTool(
           return done()
         }
         if (r.tags.has(name) && !flag('-f')) stop(`fatal: tag '${name}' already exists`)
+        const was = r.tags.get(name)?.id
         r.tags.set(name, { id: need(at), note: value('-m') })
+        if (was && was !== need(at)) say.push(`Updated tag '${name}' (was ${short(was)})`)
         return done()
       }
       case 'describe': {

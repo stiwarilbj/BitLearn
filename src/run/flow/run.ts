@@ -164,6 +164,15 @@ export function flow(before: string, code: string): Event[] {
     return session([...files, ...scene.world].join('\n'), h.plug)
   }
   const boss = sea ? world() : undefined
+  // Settings of the repository, and on top of them those of the environment
+  const settings = (room?: string) => {
+    const all: Record<string, string> = {}
+    for (const [k, v] of Object.entries(scene.vars)) if (!k.includes('/')) all[k] = v
+    if (room)
+      for (const [k, v] of Object.entries(scene.vars))
+        if (k.startsWith(room + '/')) all[k.slice(room.length + 1)] = v
+    return all
+  }
   const secrets = (room?: string) => {
     const all: Record<string, string> = {}
     for (const [k, v] of scene.secrets) if (!k.includes('/')) all[k] = v
@@ -270,7 +279,7 @@ export function flow(before: string, code: string): Event[] {
       next(run)
     }
     if (c === undefined) return go()
-    const names = { github: github(run), vars: scene.vars, inputs: h.inputs ?? {} }
+    const names = { github: github(run), vars: settings(), inputs: h.inputs ?? {} }
     const [key, cut] = wish(c, names)
     run.key = 'run ' + key
     take(run.key, run, cut, go)
@@ -427,7 +436,7 @@ export function flow(before: string, code: string): Event[] {
     g.begun = true
     const names: Names = {
       github: github(run, id),
-      vars: scene.vars,
+      vars: settings(),
       inputs: run.why.inputs ?? {},
       needs: needs(run, id),
     }
@@ -554,7 +563,7 @@ export function flow(before: string, code: string): Event[] {
   })
   const known = (l: Life): Names => ({
     github: github(l.run, l.id),
-    vars: scene.vars,
+    vars: settings(l.view.room),
     inputs: l.run.why.inputs ?? {},
     needs: needs(l.run, l.id),
     matrix: l.matrix ?? {},
@@ -1130,6 +1139,7 @@ export function flow(before: string, code: string): Event[] {
           const sha = repo.commits.has(ref)
             ? ref
             : (repo.branches.get(ref.replace('refs/heads/', '')) ??
+              h.tags?.get(ref.replace('refs/tags/', '')) ??
               repo.tags.get(ref.replace('refs/tags/', ''))?.id)
           if (!sha) return no(`A branch or tag with the name '${ref}' could not be found`)
           const depth = Math.floor(+(w['fetch-depth'] || 1)),

@@ -46,4 +46,18 @@ export const terms: Record<string, string> = {
     'A line of approved changes. Each one is tested on top of all those in front of it before it gets into main.',
   'branch protection':
     'Rules of a repository that say who may change a branch, and what has to be green first.',
+  registry:
+    'A store for finished packages or container images. Each one has a name, a version and a fingerprint.',
+  'reproducible build':
+    'A build that turns the same code into exactly the same bytes, whoever runs it and whenever.',
+  'semantic versioning':
+    'An agreement about version numbers: breaking change, new feature, repair, separated by dots.',
+  'lock file':
+    'A list of the exact versions of all libraries, also of those that came along with others.',
+  'key rotation': 'Making a new key, giving it to everyone who needs it, and switching the old one off.',
+  oidc: 'OpenID Connect. A way to prove who you are with a signed letter from somebody that the other side trusts.',
+  'least privilege': 'Everybody and everything gets only the rights that the task needs, and no more.',
+  sbom: 'Software bill of materials: a list of all the parts in a program that a machine can read.',
+  provenance: 'A note about where a package comes from: which code, which recipe, which machine.',
+  slsa: 'Supply-chain Levels for Software Artifacts. A ladder of steps that make a build harder to fake.',
 }

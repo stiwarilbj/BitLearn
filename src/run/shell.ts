@@ -15,12 +15,15 @@ type Node = {
   group: string
   // What a tar file holds
   pack?: [string, Node][]
-  // The time written into it. The same files packed a minute later are different bytes.
+  // The times and owners written into it. The same files with another date are different bytes.
   stamp?: string
   // Large files only have a size. Nobody needs two gigabytes of text.
   bulk?: number
   // Days since the last change
   days: number
+  // The moment of the last change, and the one that a tar file has written down for it
+  at: number
+  noted?: string
 }
 export type Result = { out: string; err: string; code: number }
 // A file on its way from one machine to another
@@ -289,6 +292,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
     owner: live ? (boss ? 'root' : me) : 'ann',
     group: live ? (boss ? 'root' : me) : 'ann',
     days: live ? -++ticks / 1e6 : 1,
+    at: live ? clock : clock - 864e5,
   })
   let live = false,
     // What sudo turns on for the length of one command
@@ -418,7 +422,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
     if (!n) add(path, (n = node('file', 0o666 & ~mask)))
     n.text = more ? n.text + text : text
     n.bulk = more && n.bulk ? n.bulk + text.length : undefined
-    if (live) n.days = -++ticks / 1e6
+    if (live) Object.assign(n, { days: -++ticks / 1e6, at: clock })
     if (n.text.length > 1e6) throw sys('No space left on device')
   }
   const drop = (p: string) => {
@@ -1645,7 +1649,10 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
             if (!n) write(p, env.cwd, '')
             else if (!may(n, 2)) throw denied()
             const ago = value.d?.match(/^(\d+) days? ago$/)
-            look(path(p))!.days = ago ? +ago[1] : -++ticks / 1e6
+            Object.assign(look(path(p))!, {
+              days: ago ? +ago[1] : -++ticks / 1e6,
+              at: clock - (ago ? +ago[1] : 0) * 864e5,
+            })
           },
           (p) => `cannot touch '${p}'`,
         )
@@ -2525,7 +2532,16 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
             (p) => {
               const n = look(absolute(p, into), false)
               if (!n) throw missing()
-              list.push([p.replace(/^\/|\/$/g, ''), clone(n)])
+              const kept = clone(n)
+              const note = (k: Node) => {
+                const set = (o: string) => args.find((a) => a.startsWith(o))?.slice(o.length)
+                k.noted = set('--mtime=') ?? new Date(k.at).toISOString()
+                k.owner = set('--owner=')?.replace(/^0$/, 'root') ?? k.owner
+                k.group = set('--group=')?.replace(/^0$/, 'root') ?? k.group
+                k.kids.forEach(note)
+              }
+              note(kept)
+              list.push([p.replace(/^\/|\/$/g, ''), kept])
             },
             (p) => p + ': Cannot stat',
           )
@@ -2533,11 +2549,13 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
           const sum = list
             .flatMap(([, n]) => all(n))
             .reduce((s, n) => s + (n.kind === 'file' ? size(n) + 512 : 512), 0)
-          const when = args.find((a) => a.startsWith('--mtime='))?.slice(8) ?? String(clock)
+          // What tar writes next to each file: its time and its owner
+          const notes = (n: Node): string =>
+            [n.noted, n.owner, n.group, ...[...n.kids.values()].map(notes)].join(' ')
           Object.assign(look(path(at))!, {
             pack: list,
             bulk: Math.ceil(has('z') ? sum / 8 : sum),
-            stamp: when,
+            stamp: list.map(([, n]) => notes(n)).join('\n'),
           })
         } else {
           const n = look(path(at))
@@ -2553,6 +2571,15 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
           if (has('t'))
             for (const [p, x] of n.pack) {
               const go = (p: string, n: Node) => {
+                const who = n.owner + '/' + n.group,
+                  size = n.kind === 'file' ? raw(n).length : 0
+                if (has('v'))
+                  out += `${letters(n)} ${who} ${String(size).padStart(Math.max(1, 18 - who.length))} ${(
+                    n.noted ?? ''
+                  )
+                    .replace('T', ' ')
+                    .padEnd(19, ' 00:00:00')
+                    .slice(0, args.includes('--full-time') ? 19 : 16)} `
                 out += p + (n.kind === 'dir' ? '/' : '') + '\n'
                 ;[...n.kids].forEach(([k, kid]) => go(p + '/' + k, kid))
               }
@@ -3141,7 +3168,11 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
         if (f.size && f.size > f.text.length) n.bulk = f.size
         if (f.pack) Object.assign(n, { pack: f.pack, stamp: f.stamp })
         n.owner = f.owner ?? 'root'
-        n.mode = 0o755
+        // Texts and tables aren’t programs
+        n.mode =
+          /\.(txt|md|csv|json|ya?ml|toml|sql|html|css|py)$/.test(p) && !f.text.startsWith('#!')
+            ? 0o644
+            : 0o755
       }
       const dir = look(p.endsWith('/') ? path : split(path)[0])
       if (dir && dir.kind === 'dir' && f.owner) dir.owner = f.owner

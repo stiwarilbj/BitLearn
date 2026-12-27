@@ -903,6 +903,14 @@ const views: { [K in SimName]: View<K> } = {
   lineup: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.LineupSim }))),
   gatekeeper: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.GatekeeperSim }))),
   gateplan: lazy(() => import('./Gates.tsx').then((m) => ({ default: m.GateplanSim }))),
+  threestations: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.ThreestationsSim }))),
+  samebytes: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.SamebytesSim }))),
+  threenumbers: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.ThreenumbersSim }))),
+  movinglabel: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.MovinglabelSim }))),
+  stationsigns: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.StationsignsSim }))),
+  matkey: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.MatkeySim }))),
+  meltingkey: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.MeltingkeySim }))),
+  partslist: lazy(() => import('./Cargo.tsx').then((m) => ({ default: m.PartslistSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {

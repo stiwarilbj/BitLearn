@@ -1013,6 +1013,14 @@ export type Sims = {
   lineup: {}
   gatekeeper: {}
   gateplan: {}
+  threestations: {}
+  samebytes: {}
+  threenumbers: {}
+  movinglabel: {}
+  stationsigns: {}
+  matkey: {}
+  meltingkey: {}
+  partslist: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6451,6 +6459,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Before the merge, after it, or at night: find a place for six checks',
     course: 'CI/CD',
     numbers: 'wait alarms guests',
+  },
+  threestations: {
+    name: 'Is it still the same cabin?',
+    about: 'Build at each station or only once, and compare the fingerprints',
+    course: 'CI/CD',
+    numbers: 'same days once fixed',
+  },
+  samebytes: {
+    name: 'Packed twice, byte by byte',
+    about: 'Pack three files two times until both packages are the same',
+    course: 'CI/CD',
+    numbers: 'differ',
+  },
+  threenumbers: {
+    name: 'Half a year with a library',
+    about: 'Decide which new versions may come in, and who tries them out',
+    course: 'CI/CD',
+    numbers: 'broken open updates',
+  },
+  movinglabel: {
+    name: 'The label that moves',
+    about: 'Name what you use by its label or by its fingerprint, and watch a month go by',
+    course: 'CI/CD',
+    numbers: 'bad late',
+  },
+  stationsigns: {
+    name: 'One cabin, three signs',
+    about: 'Decide where the address of the database stands',
+    course: 'CI/CD',
+    numbers: 'right builds silent careful',
+  },
+  matkey: {
+    name: 'The key under the mat',
+    about: 'A key has slipped into the repository. Find out what helps and what only looks tidy',
+    course: 'CI/CD',
+    numbers: 'use copies after before',
+  },
+  meltingkey: {
+    name: 'A letter in place of a key',
+    about: 'Write the rule that decides which robot gets a key for an hour',
+    course: 'CI/CD',
+    numbers: 'wrong harm',
+  },
+  partslist: {
+    name: 'What’s in the cabin?',
+    about: 'Look for a broken part in 24 cabins, with a list and without one',
+    course: 'CI/CD',
+    numbers: 'missed hours fake knot',
   },
 }
 export type Sim<K extends SimName = SimName> = {

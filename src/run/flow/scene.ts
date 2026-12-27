@@ -31,6 +31,8 @@ export type Happening = {
   say: string
   changed: string[]
   inputs?: Record<string, string>
+  // Where the tags pointed at that moment. Somebody can move them later.
+  tags?: Map<string, string>
   // Why nothing can start at all
   stuck?: string
   only?: string
@@ -166,7 +168,13 @@ export function stage(before: string, code: string, fallback = '.github/workflow
   }
   const add = (h: Omit<Happening, 'say' | 'by' | 'changed'> & Partial<Happening>) => {
     const c = get(h.sha)
-    scene.list.push({ say: c.say.split('\n')[0], by: c.who, changed: [], ...h })
+    scene.list.push({
+      say: c.say.split('\n')[0],
+      by: c.who,
+      changed: [],
+      tags: new Map([...r.tags].map(([k, t]) => [k, t.id])),
+      ...h,
+    })
   }
   const fromBefore = (branch: string, id: string) => {
     const was = pushed.get(branch) ?? get(id).parents[0]
@@ -388,7 +396,11 @@ export function stage(before: string, code: string, fallback = '.github/workflow
         scene.trust.push({ role: plain[0], sub: plain[1] })
         break
       case '@open':
-        scene.open = { job: plain[0], step: plain.slice(1).join(' ') || undefined }
+        {
+          // A job of a matrix has its value in parentheses: @open start (summit)
+          const [, job, step] = text.match(/^(\S+(?: \(.*?\))?)(?: (.+))?$/)!
+          scene.open = { job, step }
+        }
         break
       default:
         scene.world.push(l)
