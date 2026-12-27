@@ -840,6 +840,14 @@ const views: { [K in SimName]: View<K> } = {
   wideroad: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.WideroadSim }))),
   forgets: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.ForgetsSim }))),
   turnit: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.TurnitSim }))),
+  tablewait: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.TablewaitSim }))),
+  onebowl: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.OnebowlSim }))),
+  linebowl: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.LinebowlSim }))),
+  whisper: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.WhisperSim }))),
+  nokey: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.NokeySim }))),
+  nochat: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.NochatSim }))),
+  othersum: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.OthersumSim }))),
+  colorcount: lazy(() => import('./Bowl.tsx').then((m) => ({ default: m.ColorcountSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

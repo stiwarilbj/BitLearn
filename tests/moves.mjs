@@ -1568,6 +1568,17 @@ export const moves = {
   '1890 An empty highway': 'Threads that wait for a number=18',
   '1891 Four coats of paint': 'Trolleys in one piece=8 > Moment=60',
   '1892 Lay it on its side': 'Size of a tile=3',
+  '1893 Somebody reaches too early': 'Before putting > After taking > Between putting and taking',
+  '1894 Eight stones, one counted':
+    'read the bowl > add 1 in your head > write it down > Bowls on the table=8 > read the bowl > add 1 in your head > write it down',
+  '1895 Shorter lines': 'Bowls for the same color=5',
+  '1896 Three words are enough':
+    'Add the number 4 to the right > Add the number 2 to the right > Add the number 1 to the right',
+  '1897 Who has the key?': 'With a key, on a new card > Everybody has a bowl',
+  '1898 Six blocks, three rooms': 'the very last block > Make two kernels out of it',
+  '1899 Same numbers, other order': 'Shuffle > In pairs > Small ones first',
+  '1900 The bill for the supplier':
+    'Atomic, one set of bowls for all > Atomic, a set of bowls in each room',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

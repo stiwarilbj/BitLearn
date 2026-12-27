@@ -69,4 +69,15 @@ export const terms: Record<string, string> = {
   blocking:
     'Cutting the work into pieces that fit into the cache and finishing one before starting the next.',
   transpose: 'Swapping the rows and columns of a table.',
+  barrier: 'A line in the program where everybody of a group waits until the last one has arrived.',
+  'race condition':
+    'The result depends on who’s quicker, because several threads use the same place and at least one writes.',
+  atomic: 'An operation that reads, changes and writes a value in one step that nobody can interrupt.',
+  contention: 'Many threads want the same place at the same time and have to stand in line.',
+  shuffle: 'A command that lets the threads of a warp read each other’s variables directly.',
+  lock: 'A kind of key: only the thread that has it may continue, and all others wait.',
+  'compare and swap':
+    'An atomic command that writes a new value only if the old one is still what you expect.',
+  float: 'A number with a decimal point that takes 4 bytes and keeps about seven digits.',
+  histogram: 'A count of how many things belong to each kind, such as pixels per brightness.',
 }

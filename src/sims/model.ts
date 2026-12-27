@@ -949,6 +949,14 @@ export type Sims = {
   wideroad: {}
   forgets: {}
   turnit: {}
+  tablewait: {}
+  onebowl: {}
+  linebowl: {}
+  whisper: {}
+  nokey: {}
+  nochat: {}
+  othersum: {}
+  colorcount: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5992,6 +6000,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Rows become columns. Find the smallest tile that wastes nothing.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'waste tile',
+  },
+  tablewait: {
+    name: 'Wait at the right moment',
+    about: 'Eight people put something on a shelf and take what the neighbor has put there. Find the right place to wait.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'wrong spread',
+  },
+  onebowl: {
+    name: 'Eight hands in one bowl',
+    about: 'A crew counts at the same call, and stones vanish. Give everybody a bowl, or use one command that can’t be split.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'total atomic ran',
+  },
+  linebowl: {
+    name: 'How many bowls?',
+    about: 'One counter means a long line, and a thousand mean a lot of adding up. Find the best number.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'beats',
+  },
+  whisper: {
+    name: 'Ask the person next to you',
+    about: 'Three calls inside the crew, and all eight people know the total.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'done calls',
+  },
+  nokey: {
+    name: 'A lock in a crew',
+    about: 'One voice, one key, four people. See why it gets stuck, and what works in its place.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'calls stuck',
+  },
+  nochat: {
+    name: 'Blocks that wait for each other',
+    about: 'Few rooms, and a block that waits for one that isn’t even in yet.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'stuck solved',
+  },
+  othersum: {
+    name: 'The order changes the sum',
+    about: 'Sixteen numbers with four digits each, added in different ways.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'sums off',
+  },
+  colorcount: {
+    name: 'Count the colors with a crowd',
+    about: 'Three ways to fill six bowls: one is wrong, one is slow, and one is what everybody uses.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'right beats',
   },
 }
 export type Sim<K extends SimName = SimName> = {
