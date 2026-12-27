@@ -1420,6 +1420,17 @@ export const moves = {
     'Minnow code~count(3)~count(5) > To the highest pile > Put cups away > To the end',
   '1791 Your turn, by hand':
     'Machine code~  less r0, r2, 6\n  ifnot r0 jump done\n  mul r0, r2, 2~  shift r0, r2, 1 > Machine code~  jump again\ndone:~  less r0, r2, 6\n  if r0 jump again',
+  '1792 Put it together': 'lamp > fog > clock > Leave out what nobody calls',
+  '1793 Invent a word': 'Glue get and push > Glue add and put > Glue get · push and less',
+  '1794 Follow the strings': 'Cut the string from plan to old > Step*12',
+  '1795 Build a nursery': 'Places in the nursery=32 > Moves out after/2 cleanings',
+  '1796 Hands on boxes':
+    'Lines with boxes~lamp = none~plan.lamp = lamp\nlamp = none > To the end > Lines with boxes~plan.lamp = lamp~plan.lamp = weak lamp > To the end',
+  '1797 A note on the line':
+    'At this line, remember/the last kind > Sort them > At this line, remember/up to four kinds > Animal 1*3 > Animal 2*4',
+  '1798 Is it worth it?':
+    'Compile quickly after/10 calls > Compile thoroughly after/100 calls > Look at/a game',
+  '1799 What’s your bet?': 'Bet that it’s always/any number',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

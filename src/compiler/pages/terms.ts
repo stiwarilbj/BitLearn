@@ -164,4 +164,39 @@ export const terms: Record<string, string> = {
     'A call that’s the very last thing in a function. It can be turned into a jump, so the stack doesn’t grow.',
   'peephole optimization':
     'Looking at two or three instructions at a time and replacing known patterns with shorter ones.',
+  'object file':
+    'Machine code of a single source file. Calls to other files are still holes, with a list of the names that belong there.',
+  linker:
+    'The program that puts object files together, gives each function an address and fills in all the holes.',
+  'dynamic linking':
+    'Filling in the addresses of a library only when the program starts, so that many programs can share one copy.',
+  bytecode:
+    'Instructions for a machine that only exists as a program. The same code runs wherever that program runs.',
+  'virtual machine':
+    'A program that imitates a machine: it fetches one word after the other and does what it says.',
+  'garbage collector':
+    'The part of a language that finds values nobody can reach anymore, and gives their memory back.',
+  'mark and sweep':
+    'Following everything that can be reached and marking it, and then throwing away whatever has no mark.',
+  'generational collection':
+    'Keeping new objects apart from old ones and mostly cleaning among the new ones, since most of them are useless soon.',
+  fragmentation:
+    'Free memory that’s split into many small holes, so that nothing large fits in anymore.',
+  'reference counting':
+    'Each object counts how many others hold on to it. At zero, it’s thrown away right away.',
+  'weak reference': 'It points at an object without being counted, so it doesn’t keep it alive.',
+  ownership:
+    'Each value has exactly one owner. When the owner is done, the value goes, and the compiler checks that nobody uses it later.',
+  'dynamic dispatch':
+    'Finding out while the program is running which function a call means, depending on the object.',
+  vtable:
+    'A table for each class with the addresses of its functions. A call only needs to know the place in it.',
+  'inline cache':
+    'A note at a line of code: which kind of object came by last time, and which function it needed.',
+  'just-in-time compilation':
+    'Compiling parts of a program while it’s running, usually the ones that turn out to be busy.',
+  speculation:
+    'Fast code for the case that nearly always happens, with a check in front of it and a way back.',
+  deoptimization:
+    'Going from fast code back to the slow version in the middle of a function, because an assumption was wrong.',
 }

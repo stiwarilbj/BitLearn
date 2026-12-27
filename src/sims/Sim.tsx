@@ -739,6 +739,14 @@ const views: { [K in SimName]: View<K> } = {
   dontwait: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.DontwaitSim }))),
   beatit: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.BeatitSim }))),
   pileup: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.PileupSim }))),
+  puttogether: lazy(() => import('./Working.tsx').then((m) => ({ default: m.PuttogetherSim }))),
+  gluewords: lazy(() => import('./Working.tsx').then((m) => ({ default: m.GluewordsSim }))),
+  stringpull: lazy(() => import('./Working.tsx').then((m) => ({ default: m.StringpullSim }))),
+  nurserysize: lazy(() => import('./Working.tsx').then((m) => ({ default: m.NurserysizeSim }))),
+  holdingon: lazy(() => import('./Working.tsx').then((m) => ({ default: m.HoldingonSim }))),
+  barknote: lazy(() => import('./Working.tsx').then((m) => ({ default: m.BarknoteSim }))),
+  busyones: lazy(() => import('./Working.tsx').then((m) => ({ default: m.BusyonesSim }))),
+  bethouse: lazy(() => import('./Working.tsx').then((m) => ({ default: m.BethouseSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

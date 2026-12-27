@@ -848,6 +848,14 @@ export type Sims = {
   dontwait: {}
   beatit: {}
   pileup: {}
+  puttogether: {}
+  gluewords: {}
+  stringpull: {}
+  nurserysize: {}
+  holdingon: {}
+  barknote: {}
+  busyones: {}
+  bethouse: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5282,6 +5290,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Watch the pile grow while a function calls itself, and forget to put a register away',
     course: 'Compiler Design',
     numbers: 'deep wrong',
+  },
+  puttogether: {
+    name: 'Somebody else has that one',
+    about: 'Put files together into one program, and fill in all the addresses that are missing',
+    course: 'Compiler Design',
+    numbers: 'missing twice size',
+  },
+  gluewords: {
+    name: 'A machine that doesn’t exist',
+    about: 'Invent new words for a bytecode machine, so that it has to fetch fewer of them',
+    course: 'Compiler Design',
+    numbers: 'fresh beats',
+  },
+  stringpull: {
+    name: 'What nobody can reach',
+    about: 'Cut strings between boxes, follow the rest from the door, and throw away what’s left',
+    course: 'Compiler Design',
+    numbers: 'room cuts plan',
+  },
+  nurserysize: {
+    name: 'The young ones don’t stay long',
+    about: 'Build a nursery for new objects, and compare its pauses with those of one big room',
+    course: 'Compiler Design',
+    numbers: 'beats longest young',
+  },
+  holdingon: {
+    name: 'Count who’s holding on',
+    about: 'Write a few lines, and watch boxes count the hands that hold them',
+    course: 'Compiler Design',
+    numbers: 'leak rescued',
+  },
+  barknote: {
+    name: 'Which bark is it?',
+    about: 'Give a line a memory for the kinds of animals it has seen, and sort the animals',
+    course: 'Compiler Design',
+    numbers: 'sorted crowded',
+  },
+  busyones: {
+    name: 'Only the busy parts',
+    about: 'Decide after how many calls a function is worth compiling, for a page and for a game',
+    course: 'Compiler Design',
+    numbers: 'page game',
+  },
+  bethouse: {
+    name: 'A bet you can lose',
+    about: 'Bet on what kind of value comes next, and see what a lost bet costs',
+    course: 'Compiler Design',
+    numbers: 'right beats',
   },
 }
 export type Sim<K extends SimName = SimName> = {

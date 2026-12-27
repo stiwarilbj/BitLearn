@@ -1414,3 +1414,340 @@
   background: #cfe0ff;
   color: #15171b;
 }
+
+/* Unit 13: files, boxes with strings, nurseries and bets */
+.rf-shelf {
+  display: flex;
+  gap: 2px;
+}
+.sim .rf-shelf button {
+  display: grid;
+  flex: 1 1 0;
+  align-content: center;
+  justify-content: start;
+  justify-items: start;
+  min-width: 0;
+  min-height: 3.4em;
+  padding: 0.2em 0.35em;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  color: #15171b;
+  font-size: 0.82em;
+  text-align: left;
+}
+.sim .rf-shelf button.on {
+  border-color: var(--ink);
+}
+.rf-shelf small {
+  font:
+    600 0.8em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-shelf .warm {
+  background: #ffd97a;
+}
+.rf-shelf .cool {
+  background: #a9c9ff;
+}
+.rf-shelf .good {
+  background: #9fe6c3;
+}
+.rf-shelf .violet {
+  background: #d5c3ff;
+}
+.rf-shelf .bad {
+  background: #ffb3a1;
+}
+.rf-glue {
+  display: grid;
+  gap: 6px;
+}
+.rf-glue button {
+  justify-content: flex-start;
+  font:
+    600 0.82em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: left;
+}
+.rf-glue i {
+  color: #e4572e;
+  font-style: normal;
+}
+.rf-glue small {
+  margin-left: auto;
+  color: var(--dim);
+}
+.rf-strings,
+.rf-hold,
+.rf-naps,
+.rf-bets {
+  display: block;
+  width: min(100%, 34em);
+  margin: 0 auto;
+}
+.rf-strings text,
+.rf-hold text {
+  fill: var(--ink);
+  font: 700 11.5px var(--text, sans-serif);
+  text-anchor: middle;
+}
+.rf-strings .tie path,
+.rf-hold path {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 2;
+}
+.rf-strings .tie > circle {
+  fill: var(--dim);
+}
+.rf-strings .lit path {
+  stroke: #12a66a;
+  stroke-width: 3;
+}
+.rf-strings .lit > circle {
+  fill: #12a66a;
+}
+.rf-strings .off path {
+  stroke-dasharray: 2 7;
+  opacity: 0.6;
+}
+.rf-strings .off > circle:not(.knife) {
+  display: none;
+}
+.rf-strings .tie .knife {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.rf-strings .box rect,
+.rf-hold .box rect {
+  fill: var(--shade);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.rf-strings .box.todo rect {
+  fill: #ffe9ac;
+}
+.rf-strings .box.good rect {
+  fill: #9fe6c3;
+}
+.rf-strings .box.now rect {
+  fill: #ffc21f;
+}
+.rf-strings .box.gone rect {
+  fill: var(--bg);
+  stroke-dasharray: 3 4;
+  opacity: 0.55;
+}
+.rf-strings .box:is(.todo, .good, .now) text {
+  fill: #15171b;
+}
+.rf-strings .size {
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.rf-hold .name rect {
+  fill: #cfe0ff;
+  stroke: #15171b;
+  stroke-width: 1.5;
+}
+.rf-hold .name text {
+  fill: #15171b;
+}
+.rf-hold .name path {
+  stroke: #4e8df5;
+}
+.rf-hold .tie path {
+  stroke: #e0a100;
+  stroke-width: 2.5;
+}
+.rf-hold .tie circle {
+  fill: #e0a100;
+}
+.rf-hold .weak path {
+  stroke-dasharray: 3 5;
+}
+.rf-hold .tie text {
+  font-size: 10.5px;
+}
+.rf-hold .count {
+  font-size: 17px;
+}
+.rf-hold .box.gone rect {
+  fill: var(--bg);
+  stroke-dasharray: 3 4;
+  opacity: 0.5;
+}
+.rf-hold .box.bad rect {
+  fill: #ffb3a1;
+}
+.rf-hold .box.bad text {
+  fill: #15171b;
+}
+.rf-beds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0;
+}
+.rf-beds i {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+}
+.rf-beds .good {
+  border-color: transparent;
+  background: #37c98b;
+}
+.rf-beds .bad {
+  border-color: transparent;
+  background: #ffb3a1;
+}
+.rf-naps {
+  width: 100%;
+}
+.rf-naps .floor {
+  stroke: var(--line);
+}
+.rf-naps .small {
+  fill: #4e8df5;
+}
+.rf-naps .large {
+  fill: #e0532f;
+}
+.rf-naps .now {
+  stroke: #e0a100;
+  stroke-width: 1.5;
+}
+.rf-herd {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6em, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sim .rf-herd button {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  width: 100%;
+  min-height: 3.9em;
+  padding: 0.3em 0.2em;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #ffe9ac;
+  color: #15171b;
+  font-size: 0.88em;
+}
+.sim .rf-herd .hit button {
+  background: #b9f0d6;
+}
+.rf-herd small {
+  font-size: 0.8em;
+}
+.rf-herd em {
+  font:
+    700 0.85em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-tiers {
+  display: grid;
+  gap: 5px;
+}
+.rf-tiers p {
+  display: grid;
+  grid-template-columns: 6.8em minmax(0, 1fr) 6em;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  font-size: 0.86em;
+}
+.rf-tiers p > span {
+  display: grid;
+}
+.rf-tiers code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.rf-tiers small {
+  color: var(--dim);
+}
+.rf-tiers p > i {
+  display: flex;
+  height: 1.3em;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--shade);
+}
+.rf-tiers em {
+  font-style: normal;
+  font-weight: 600;
+  text-align: right;
+}
+.rf-tiers .make,
+.rf-key .make::before {
+  background: #e0532f;
+}
+.rf-tiers .dim,
+.rf-key .dim::before {
+  background: #9aa1ad;
+}
+.rf-tiers .cool,
+.rf-key .cool::before {
+  background: #4e8df5;
+}
+.rf-tiers .good,
+.rf-key .good::before {
+  background: #37c98b;
+}
+.rf-key .warm::before {
+  background: #ffc21f;
+}
+.rf-key .bad::before {
+  background: #e0532f;
+}
+.rf-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3em 1em;
+  margin: 0;
+  font-size: 0.82em;
+}
+.sim .rf-key span {
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+.rf-key span::before {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  content: '';
+}
+.rf-bets .slow {
+  fill: #ffc21f;
+}
+.rf-bets .fast {
+  fill: #37c98b;
+}
+.rf-bets .decimal {
+  fill: #4e8df5;
+}
+.rf-bets .text {
+  fill: #e0532f;
+  stroke: #e0532f;
+  stroke-width: 1.5;
+}
