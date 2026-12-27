@@ -787,6 +787,13 @@ const views: { [K in SimName]: View<K> } = {
   lateanswer: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.LateanswerSim }))),
   fewatatime: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.FewatatimeSim }))),
   nostrings: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.NostringsSim }))),
+  passiton: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.PassitonSim }))),
+  handover: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.HandoverSim }))),
+  firstcome: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.FirstcomeSim }))),
+  mailboxes: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.MailboxesSim }))),
+  assembly: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.AssemblySim }))),
+  snapshots: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.SnapshotsSim }))),
+  ticketoffice: lazy(() => import('./Posts.tsx').then((m) => ({ default: m.TicketofficeSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

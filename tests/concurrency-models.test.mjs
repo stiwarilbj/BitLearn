@@ -5,6 +5,7 @@ import * as crowns from '../src/sims/crowns.ts'
 import * as tangle from '../src/sims/tangle.ts'
 import * as cues from '../src/sims/cues.ts'
 import * as solo from '../src/sims/solo.ts'
+import * as posts from '../src/sims/posts.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
 
@@ -513,4 +514,98 @@ test('loose tasks go on alone, and tied ones never do', () => {
     assert.ok(h.heard && h.mood.every((m) => m !== 'runs'))
     assert.ok(!solo.trip(solo.hang(false), i).heard)
   }
+})
+
+// Unit 6: letters, not a shared table
+test('three hand-overs need one copy, and only one combination gets by with that', () => {
+  const good = []
+  for (let k = 0; k < 27; k++) {
+    const how = [0, 1, 2].map((i) => ['share', 'move', 'copy'][Math.floor(k / 3 ** i) % 3])
+    const out = how.map((h, i) => posts.pass(posts.desks[i], h))
+    if (!out.some((r) => r === 'mixed' || r === 'gone')) good.push(how)
+  }
+  assert.ok(good.every((h) => h.includes('copy')))
+  const few = good.filter((h) => h.filter((x) => x === 'copy').length === 1)
+  assert.deepEqual(few, [
+    ['share', 'copy', 'share'],
+    ['move', 'copy', 'share'],
+  ])
+})
+test('letters are never lost hand to hand, and all of them are somewhere', () => {
+  let x = 5
+  const roll = (n) => (x = (x * 48271) % 2147483647) % n
+  for (const size of [0, 1, 3]) {
+    let p = posts.post(size)
+    for (let k = 0; k < 4000; k++) {
+      p = roll(20) === 0 ? posts.dark(p) : roll(2) ? posts.send(p) : posts.take(p)
+      assert.equal(p.sent, p.got + p.lost + p.shelf.length)
+      assert.ok(p.shelf.length <= size)
+      assert.ok(!(p.waiting && (p.shelf.length || p.held !== null)))
+    }
+    assert.equal(p.lost > 0, size > 0)
+  }
+})
+test('only a fair wait keeps the back door from starving', () => {
+  for (const rate of [10, 12]) {
+    assert.ok(posts.doors(rate, 'front', true).worst > 30)
+    assert.ok(posts.doors(rate, 'coin', true).worst <= 3)
+  }
+  assert.ok(posts.doors(2, 'front', true).worst < 1)
+  // Whoever goes from door to door is held up by the quieter one.
+  for (const rate of posts.rates) assert.ok(posts.doors(rate, 'turns', true).done <= 17)
+})
+test('actors lose no letters, even when one of them falls over', () => {
+  let h = posts.house()
+  for (let k = 0; k < 5; k++) h = posts.drop(h, 3, { from: k % 2 ? 'Mara' : 'Ivo', text: 'Hello!' })
+  h = posts.drop(h, 2, { from: 'a stranger', text: '%&$', bad: true })
+  let rounds = 0
+  while (posts.waiting(h)) {
+    h = posts.all(h)
+    rounds++
+  }
+  // Every message goes to the two others, and the broken one is thrown away.
+  assert.equal(h.read, 10)
+  assert.equal(h.fell, 1)
+  assert.ok(rounds < 10)
+})
+test('six people make a puppet every two minutes only as 2, 1 and 3', () => {
+  const good = []
+  for (let a = 1; a < 5; a++)
+    for (let b = 1; b < 5; b++)
+      for (let c = 1; c < 5; c++) {
+        const l = posts.line([a, b, c])
+        if (l.pace <= 2 && l.people <= 6) good.push([a, b, c])
+        assert.equal(l.first, 12)
+        // From the first to the last one, the line keeps to the pace of its slowest station.
+        assert.ok(l.time >= l.first + (posts.order - 1) * l.pace - posts.stations[l.slow].min)
+      }
+  assert.deepEqual(good, [[2, 1, 3]])
+})
+test('copying the way to a seat takes four pieces, and old versions never change', () => {
+  let path = posts.album(),
+    whole = posts.album()
+  for (const seat of [0, 3, 7]) {
+    path = posts.change(path, seat, 'path')
+    whole = posts.change(whole, seat, 'whole')
+  }
+  assert.deepEqual([path.made, posts.kept(path)], [12, 27])
+  assert.deepEqual([whole.made, posts.kept(whole)], [45, 60])
+  assert.equal(path.versions[0].seats.join(''), 'ABCDEFGH')
+  assert.equal(path.versions[3].seats.join(''), 'A’BCD’EFGH’')
+  assert.ok(posts.change(posts.album(), 2, 'inside').torn)
+})
+test('the ticket office needs an address, a number, quick letters and four windows', () => {
+  const good = []
+  for (const pays of ['plan', 'window'])
+    for (const reply of [true, false])
+      for (const number of [true, false])
+        for (let windows = 1; windows <= 8; windows++) {
+          const r = posts.office({ pays, reply, number, windows })
+          assert.equal(r.sold, posts.seats)
+          assert.equal(r.served + r.twice, posts.seats)
+          if (!r.twice && !r.lost && r.worst <= 2 && r.time <= 15)
+            good.push([pays, reply, number, windows])
+        }
+  assert.deepEqual(good[0], ['window', true, true, 4])
+  assert.ok(good.every(([pays, reply, number, n]) => pays === 'window' && reply && number && n >= 4))
 })

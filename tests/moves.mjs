@@ -1493,6 +1493,18 @@ export const moves = {
   '1837 Typing “fox”': 'Answer for “f” takes=1200 > Ignores old ones',
   '1838 The printer has ten slots': 'At the same time=10 > As soon as one is done',
   '1839 Who’s still running?': 'Show falls over > Tied to whoever started them > Show falls over',
+  '1840 Three hand-overs, no lock':
+    'How does it get from the carver to the painter?/Give it away > How does it get from the painter to the photographer?/Give a copy > How does it get from the photographer to the printer?/Both use it',
+  '1841 Letters on a shelf':
+    'Mara’s move*3 > The shelf falls over > Places on the shelf=0 > Mara’s move > Ivo’s move > Ivo’s move > Mara’s move',
+  '1842 Two doors and a closing bell':
+    'Letters at the front door=4 > Either one, front first > Either one, or toss a coin > Also listen for the closing bell',
+  '1843 Four rooms, four mailboxes':
+    'Ivo writes to the group > Broken letter for Pim > Mara writes to the group > Group opens a letter > Everyone opens one*4',
+  '1844 One puppet every two minutes': 'One more for Dress*2 > One more for Carve',
+  '1845 Eight seats, many versions':
+    'Change seat C > Copy only the way to it > Change seat A > Change seat D > Change seat H > Look at version=1',
+  '1846 Design the ticket office': 'Say where the answer goes > Give every wish a number > The window',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

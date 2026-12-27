@@ -896,6 +896,13 @@ export type Sims = {
   lateanswer: {}
   fewatatime: {}
   nostrings: {}
+  passiton: {}
+  handover: {}
+  firstcome: {}
+  mailboxes: {}
+  assembly: {}
+  snapshots: {}
+  ticketoffice: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5619,6 +5626,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Let somebody fall over and see who goes on without them.',
     course: 'Concurrency',
     numbers: 'six tasks that started each other',
+  },
+  passiton: {
+    name: 'Three things change hands',
+    about: 'Choose whether to share, give away or copy, so that nobody gets in anybody’s way.',
+    course: 'Concurrency',
+    numbers: 'what happens for each of the 27 combinations',
+  },
+  handover: {
+    name: 'A shelf, or only hands',
+    about: 'Send letters over a shelf or hand to hand, and let the shelf fall over.',
+    course: 'Concurrency',
+    numbers: 'a queue with the number of places you choose',
+  },
+  firstcome: {
+    name: 'Two doors and a bell',
+    about: 'Decide how one person waits for two doors and closing time.',
+    course: 'Concurrency',
+    numbers: 'an hour of letters with times drawn at random',
+  },
+  mailboxes: {
+    name: 'Rooms with a mailbox',
+    about: 'Write to a group, let everyone open their letters, and watch somebody fall over.',
+    course: 'Concurrency',
+    numbers: 'four actors that handle one letter at a time',
+  },
+  assembly: {
+    name: 'Three stations in a row',
+    about: 'Put people at three stations until a puppet is ready every two minutes.',
+    course: 'Concurrency',
+    numbers: 'start and end times of eight puppets',
+  },
+  snapshots: {
+    name: 'Versions of a seating plan',
+    about: 'Change seats in three different ways and see which pieces are shared.',
+    course: 'Concurrency',
+    numbers: 'a tree with 15 pieces and all of its versions',
+  },
+  ticketoffice: {
+    name: 'One slot for every wish',
+    about: 'Design the letters and the office so that every seat is sold exactly once.',
+    course: 'Concurrency',
+    numbers: '230 wishes with delays drawn at random',
   },
 }
 export type Sim<K extends SimName = SimName> = {

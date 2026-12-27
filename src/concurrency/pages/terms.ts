@@ -72,4 +72,13 @@ export const terms: Record<string, string> = {
     'Whoever runs keeps the thread until they give it back on their own. Nobody interrupts them.',
   'structured concurrency':
     'Whatever starts inside a block has to end inside it. Errors go up, and nothing is left running.',
+  ownership:
+    'At any time, exactly one part of the program is responsible for a thing, and only that part may change it.',
+  channel:
+    'A queue between threads that’s built into a language. With no places, sender and receiver have to meet.',
+  select: 'One wait for several things at once. The first one that happens decides what comes next.',
+  actor: 'A part of a program with a mailbox and memory of its own. It handles one message at a time.',
+  pipeline: 'Several stations in a row, each with its own worker, with queues in between.',
+  immutable:
+    'Never changed after it’s been made. If you want something different, you make a new version.',
 }
