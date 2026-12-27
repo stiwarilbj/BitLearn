@@ -127,7 +127,7 @@ The plan has few signs. A plus is something new. A wave is something that’s ch
 
 The tool didn’t ask about the name. It saw a bucket that was no longer in the recipe, and one that didn’t exist yet. So it deleted the first and created the second. Two terabytes, in eleven seconds. Fortunately, there was a copy. Since then, two people read every plan, and they begin with the lines that have a minus.`,
         table(
-          'Sign,What,Read it/~,38 small changes,quickly/+,bucket pictures,yes/-,bucket photos,twice!',
+          'Sign,What,Read it/~,38 small changes,quickly/+,bucket pictures,yes/-,bucket photos,twice!!',
         ),
       ),
       page(
@@ -313,7 +313,7 @@ With software, that sounds like this: “It worked on the test system.” Of cou
 
 You know this from code: whatever exists twice drifts apart. So there’s one recipe for “a shop”, as a building block with inputs, a [[module]]. Whoever improves the block improves it everywhere. And the three sheets of values are so short that you can lay them next to each other and see every difference.`,
         table(
-          'Backups,Copied,One recipe/Test,encrypted,encrypted/Rehearsal,encrypted,encrypted/Live,open!,encrypted',
+          'Backups,Copied,One recipe/Test,encrypted,encrypted/Rehearsal,encrypted,encrypted/Live,open!!,encrypted',
         ),
       ),
       page(

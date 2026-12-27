@@ -637,6 +637,11 @@ td {
   border-top: 1px solid var(--line);
 }
 td + td,
+td.loud {
+  background: #ffe28a;
+  color: #15171b;
+  font-weight: 740;
+}
 th + th {
   border-left: 1px solid var(--line);
 }

@@ -233,7 +233,10 @@ export function Example({ lesson }: { lesson: Lesson }) {
                 onClick={() => set(i === focus ? -1 : i)}
               >
                 {row.map((t, j) => (
-                  <td key={j}>{t}</td>
+                  // “like this!!” stands out
+                  <td key={j} className={t.endsWith('!!') ? 'loud' : undefined}>
+                    {t.replace(/!!$/, '')}
+                  </td>
                 ))}
               </tr>
             ))}

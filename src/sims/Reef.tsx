@@ -228,6 +228,79 @@ export const TapBoxes = ({
     )}
   />
 )
+// A line of text to type
+export const Field = (p: { label: string; value: string; set: (s: string) => void; max?: number }) => (
+  <label className="rf-field">
+    <span>{p.label}</span>
+    <input
+      value={p.value}
+      aria-label={p.label}
+      spellCheck={false}
+      autoCapitalize="off"
+      maxLength={p.max ?? 40}
+      onChange={(e) => p.set(e.target.value)}
+    />
+  </label>
+)
+// Words in a row, with a mark on the next one
+export const Tape = (p: { label: string; list: string[]; at: number }) => (
+  <div className="rf-tape still" aria-label={p.label}>
+    {p.list.map((c, i) => (
+      <span key={i} className={i < p.at ? 'read' : i === p.at ? 'next' : undefined}>
+        <b>{c}</b>
+      </span>
+    ))}
+  </div>
+)
+// A table with text in its cells
+export type Cell = { say?: ReactNode; hue?: Hue; name?: string }
+export function Board(p: {
+  label: string
+  rows: ReactNode[]
+  cols: ReactNode[]
+  cell: (row: number, col: number) => Cell | undefined
+  hot?: [number, number]
+  tap?: (row: number, col: number) => void
+}) {
+  return (
+    <div className="rf-board">
+      <table aria-label={p.label}>
+        <thead>
+          <tr>
+            <td />
+            {p.cols.map((c, i) => (
+              <th key={i} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {p.rows.map((r, i) => (
+            <tr key={i}>
+              <th scope="row">{r}</th>
+              {p.cols.map((_, j) => {
+                const x = p.cell(i, j),
+                  hot = p.hot?.[0] === i && p.hot[1] === j
+                return (
+                  <td key={j} className={(x?.hue ?? '') + (hot ? ' hot' : '')}>
+                    {p.tap ? (
+                      <button aria-label={x?.name} onClick={() => p.tap!(i, j)}>
+                        {x?.say ?? '\u00a0'}
+                      </button>
+                    ) : (
+                      x?.say
+                    )}
+                  </td>
+                )
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
 // A tree as lines, for whole programs
 export function Outline({ t, hot }: { t: Knot; hot?: (k: Knot) => boolean }) {
   const rows: [Knot, number][] = []

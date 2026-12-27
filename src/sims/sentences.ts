@@ -199,12 +199,6 @@ export const doubles = {
   },
 }
 export type Double = keyof typeof doubles
-export const played = (k: Knot): [boolean, number][] => {
-  if (k.name === 'then') return k.kids.flatMap(played)
-  if (k.name === 'order') return [...played(k.kids[1]), ...played(k.kids[1])]
-  return [[k.name === 'flash', 1]]
-}
-// For orders, the tree keeps the word that says what to do.
 export const orderly = (t: Leafy): Knot => {
   if (t.kids.length === 1) return orderly(t.kids[0])
   if (t.kids.length === 2) return { name: 'twice', kids: [orderly(t.kids[1])], kind: 'op' }

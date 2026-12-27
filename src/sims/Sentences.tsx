@@ -15,24 +15,9 @@ import {
   useClock,
 } from './kit'
 import { Grid } from './Rig'
-import { Lamp, Lines, Part, Pile, Side, Source, States, Tree } from './Reef'
+import { Field, Lamp, Lines, Part, Pile, Side, Source, States, Tree } from './Reef'
 import type { Sims } from './model'
 import * as m from './sentences'
-
-// A line of text to type
-const Field = (p: { label: string; value: string; set: (s: string) => void; max?: number }) => (
-  <label className="rf-field">
-    <span>{p.label}</span>
-    <input
-      value={p.value}
-      aria-label={p.label}
-      spellCheck={false}
-      autoCapitalize="off"
-      maxLength={p.max ?? 40}
-      onChange={(e) => p.set(e.target.value)}
-    />
-  </label>
-)
 
 // ——— A rule that mentions itself
 export function SelfruleSim({ set: _ }: { set: Sims['selfrule'] }) {

@@ -62,7 +62,7 @@ A computer opens Nel’s program and sees the same thing: a long row of characte
 
 So a lexer asks something else: could the next character still belong to this piece? As long as the answer is yes, it keeps going. A bracket can’t be part of a name, so \`flash\` ends there. A space can’t either. That’s all a space does here: it ends a word, like many other characters do.`,
         table(
-          'Text,At spaces,With labels/flash(12),1 piece,4 pieces/a+b,1 piece,3 pieces/a + b,3 pieces,3 pieces/“good night”,2 pieces!,1 piece',
+          'Text,At spaces,With labels/flash(12),1 piece,4 pieces/a+b,1 piece,3 pieces/a + b,3 pieces,3 pieces/“good night”,2 pieces!!,1 piece',
         ),
       ),
       page(
@@ -411,10 +411,10 @@ Of course not. But “of course” isn’t a rule. The rule that nearly all lang
           (i) =>
             table(
               [
-                'Rule,takes/the word if,2/a name,4!',
-                'Rule,takes/the word if,2!/a name,2',
-                'Rule,takes/the word if,2/a name,3!',
-                'Rule,takes/less,1/less or equal,2!',
+                'Rule,takes/the word if,2/a name,4!!',
+                'Rule,takes/the word if,2!!/a name,2',
+                'Rule,takes/the word if,2/a name,3!!',
+                'Rule,takes/less,1/less or equal,2!!',
               ][i],
             ),
         ),
@@ -487,7 +487,7 @@ For a lexer, it’s a strange wish. Spaces were the one thing it could always th
 
 And if the line lands between two depths, say with six spaces when only 0, 4 and 8 are open? Then nobody knows which block it belongs to. Python refuses, and it’s right to.`,
         table(
-          'Line,Spaces,Pile before,Sent/1,0,0,–/2,4,0,INDENT/3,8,4 on 0,INDENT/4,0,8 on 4 on 0,DEDENT DEDENT!',
+          'Line,Spaces,Pile before,Sent/1,0,0,–/2,4,0,INDENT/3,8,4 on 0,INDENT/4,0,8 on 4 on 0,DEDENT DEDENT!!',
         ),
       ),
       page(

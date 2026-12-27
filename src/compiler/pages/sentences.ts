@@ -295,8 +295,8 @@ This little puzzle is old. It turned up around 1960 with the language ALGOL, and
             table(
               [
                 'Else belongs to,The lamp/the ship,flash/the fog,flash',
-                'Else belongs to,The lamp/the ship,dark!/the fog,nothing',
-                'Else belongs to,The lamp/the ship,nothing/the fog,dark!',
+                'Else belongs to,The lamp/the ship,dark!!/the fog,nothing',
+                'Else belongs to,The lamp/the ship,nothing/the fog,dark!!',
               ][i],
             ),
         ),

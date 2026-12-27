@@ -781,6 +781,13 @@ export type Sims = {
   whoseelse: {}
   pilecount: {}
   rulebench: {}
+  descent: {}
+  peekwords: {}
+  firstafter: {}
+  tablewalk: {}
+  whofirst: {}
+  tugofwar: {}
+  trynotes: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4805,6 +4812,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Write the rules of a small language, and try them on eleven sentences',
     course: 'Compiler Design',
     numbers: 'right',
+  },
+  descent: {
+    name: 'One function for every rule',
+    about: 'Watch functions call each other, wait on a pile, and hand their trees back',
+    course: 'Compiler Design',
+    numbers: 'deep done',
+  },
+  peekwords: {
+    name: 'How far ahead?',
+    about: 'Change how four kinds of lines are written, and see how many words a parser has to peek at',
+    course: 'Compiler Design',
+    numbers: 'both need',
+  },
+  firstafter: {
+    name: 'What can come first?',
+    about: 'Write rules, and watch two lists grow in rounds until nothing new turns up',
+    course: 'Compiler Design',
+    numbers: 'minus done',
+  },
+  tablewalk: {
+    name: 'A table that parses',
+    about: 'Follow a sentence through a table with a pile next to it, cell by cell',
+    course: 'Compiler Design',
+    numbers: 'late stuck sums',
+  },
+  whofirst: {
+    name: 'Who asks whom first?',
+    about: 'Rewrite rules that go in circles, without losing a single sentence',
+    course: 'Compiler Design',
+    numbers: 'loops right',
+  },
+  tugofwar: {
+    name: 'A tug-of-war for numbers',
+    about: 'Give a new sign two numbers, and decide who gets what’s in the middle',
+    course: 'Compiler Design',
+    numbers: 'result same',
+  },
+  trynotes: {
+    name: 'Try, go back, remember',
+    about: 'Count how often each rule is tried, with notes and without',
+    course: 'Compiler Design',
+    numbers: 'fits deep tries',
   },
 }
 export type Sim<K extends SimName = SimName> = {

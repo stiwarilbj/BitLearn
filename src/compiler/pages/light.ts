@@ -294,7 +294,7 @@ That’s the deal between you and a compiler. It must keep everything that can b
         `In the simulator, it’s tempting to replace the whole loop with \`turns * 2\`. With 5 turns, that’s right. With 20 as well. Then somebody enters minus 3, and the original says 0, because the loop never starts. The clever version says minus 6.
 
 This is what makes the job hard. “It works for the numbers I tried” isn’t enough. A change is only allowed if it’s right for every number that can possibly turn up, including the silly ones.`,
-        table('turns,The loop,turns × 2/−3,0,−6!/0,0,0/1,2,2/5,10,10/20,40,40'),
+        table('turns,The loop,turns × 2/−3,0,−6!!/0,0,0/1,2,2/5,10,10/20,40,40'),
       ),
       page(
         'When the rules say “anything goes”',

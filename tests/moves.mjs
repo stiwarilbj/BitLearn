@@ -1313,6 +1313,16 @@ export const moves = {
   '1723 Get the map lost': 'Brackets=(((())))',
   '1724 Write the rules':
     'Rules=program → lines\nlines → line | line lines\nline → name = value | name ( value ) | repeat number { lines }\nvalue → value + one | one\none → name | number',
+  '1725 Watch the functions wait': 'Sentence=((2)) > Step=40',
+  '1726 Peek as little as you can':
+    'Name a value: starts with “let” > Do something: starts with “do” > Name a value: starts with “let” > Do something: starts with “do” > Read the shared beginning first, then decide',
+  '1727 Fill the two lists': 'Rules~part → number~part → - part | number > Step*9',
+  '1728 Follow the table': 'Sentence=2 + ( 3 ) ) > Step*20',
+  '1729 Break both circles':
+    'Rules=line → value + line | value\nvalue → one tail | one\ntail → [ number ] tail | [ number ]\none → number | name',
+  '1730 Pull a new sign into place': 'Pull to its right=0',
+  '1731 Try less often':
+    'Rules~number | name | name ( sum )~number | name ( sum ) | name > Sentence=(((((2))))) > Write down every result, and look it up next time',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

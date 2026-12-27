@@ -46,4 +46,19 @@ export const terms: Record<string, string> = {
     'Which of several equal signs goes first. 10 - 4 - 3 is grouped from the left, powers from the right.',
   'dangling else':
     'An else that could belong to two different ifs. Most languages give it to the nearest one.',
+  'recursive descent':
+    'A way of parsing with one function for every rule. The functions call each other just as the rules mention each other.',
+  lookahead:
+    'The next word, or the next few, which a parser looks at without taking them. It decides from them what to do.',
+  'first set':
+    'All words that a part of the language can begin with. A parser needs it to choose a rule by looking at one word.',
+  'follow set': 'All words that can come right after a part. It’s needed when a part may be empty.',
+  ll: 'Said of a parser that reads from the left and always expands the leftmost open name, going from the top down.',
+  'left recursion':
+    'A rule that begins with itself, such as sum → sum + part. A function for it would call itself before reading a word.',
+  'binding power':
+    'A number for how hard a sign pulls at what’s next to it. Pratt parsers use one for each side.',
+  peg: 'A kind of grammar in which the ways of a rule are tried in order, and the first one that fits wins.',
+  packrat:
+    'Parsing with a note for every rule at every place, so that nothing is ever worked out twice.',
 }

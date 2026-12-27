@@ -672,6 +672,13 @@ const views: { [K in SimName]: View<K> } = {
   whoseelse: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.WhoseelseSim }))),
   pilecount: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.PilecountSim }))),
   rulebench: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.RulebenchSim }))),
+  descent: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.DescentSim }))),
+  peekwords: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.PeekwordsSim }))),
+  firstafter: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.FirstafterSim }))),
+  tablewalk: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.TablewalkSim }))),
+  whofirst: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.WhofirstSim }))),
+  tugofwar: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.TugofwarSim }))),
+  trynotes: lazy(() => import('./Downward.tsx').then((m) => ({ default: m.TrynotesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

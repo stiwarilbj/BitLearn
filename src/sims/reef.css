@@ -211,6 +211,9 @@
 .rf-pile .cool {
   background: #b9d3ff;
 }
+.rf-pile .bad {
+  background: #ff9a86;
+}
 .rf-pile .warm {
   background: #ffe08a;
 }
@@ -375,7 +378,9 @@
 }
 .rf-tape b {
   display: grid;
-  width: 1.55em;
+  box-sizing: border-box;
+  min-width: 1.75em;
+  padding: 0 0.3em;
   height: 1.9em;
   place-items: center;
   border: 2px solid #15171b;
@@ -539,4 +544,151 @@
 }
 .rf-holds .sim-count > span {
   display: none;
+}
+
+.rf-board {
+  overflow-x: auto;
+}
+.rf-board table {
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+.rf-board table {
+  overflow: visible;
+  min-width: 0;
+  border: 0;
+}
+.rf-board th {
+  border: 0;
+  background: none;
+  padding: 0.2em 0.5em;
+  color: var(--dim);
+  font:
+    700 0.8em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: center;
+  white-space: nowrap;
+}
+.rf-board th[scope='row'] {
+  color: var(--ink);
+  text-align: right;
+}
+.rf-board tbody td {
+  min-width: 2.6em;
+  height: 2em;
+  padding: 0.15em 0.45em;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  font:
+    600 0.8em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: center;
+  white-space: nowrap;
+}
+.rf-board td:has(> button) {
+  padding: 0;
+}
+.rf-board button {
+  width: 100%;
+  min-height: 2.6em;
+  padding: 0.15em 0.45em;
+  color: inherit;
+  font: inherit;
+}
+.rf-board .good {
+  background: #b9f0d6;
+  color: #15171b;
+}
+.rf-board .bad {
+  background: #ffc1b1;
+  color: #15171b;
+}
+.rf-board .cool {
+  background: #cfe0ff;
+  color: #15171b;
+}
+.rf-board .warm {
+  background: #ffe9ac;
+  color: #15171b;
+}
+.rf-board .violet {
+  background: #e4d8ff;
+  color: #15171b;
+}
+.rf-board .dim {
+  color: var(--dim);
+}
+.rf-board tbody .hot {
+  outline: 3px solid #e4572e;
+}
+.rf-tug {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+.rf-tug text {
+  fill: var(--ink);
+  font:
+    700 17px ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-anchor: middle;
+}
+.rf-tug .num {
+  font-size: 11.5px;
+}
+.rf-tug rect {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.rf-tug .on {
+  fill: #15171b;
+}
+.rf-tug path {
+  fill: none;
+  stroke: #12a66a;
+  stroke-width: 3.5;
+}
+.rf-tug path.weak {
+  stroke: var(--dim);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 4;
+}
+.rf-field-mark {
+  opacity: 0.35;
+  text-decoration: line-through;
+}
+.rf-sets {
+  display: grid;
+  gap: 0.6em;
+}
+.rf-sets > div {
+  display: grid;
+  gap: 0.2em 0.9em;
+  padding: 0.5em 0.7em;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  grid-template-columns: 5em 1fr;
+}
+.rf-sets > div > b {
+  align-self: center;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  grid-row: span 2;
+}
+.rf-sets > div > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 0.7em;
+  align-items: center;
+  min-height: 2em;
+}
+.rf-sets small {
+  width: 9.5em;
+  color: var(--dim);
 }
