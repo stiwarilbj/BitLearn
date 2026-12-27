@@ -919,6 +919,14 @@ const views: { [K in SimName]: View<K> } = {
   tworooms: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.TworoomsSim }))),
   waydown: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.WaydownSim }))),
   fridayplan: lazy(() => import('./Ascent.tsx').then((m) => ({ default: m.FridayplanSim }))),
+  fivenumbers: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.FivenumbersSim }))),
+  littleslaw: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.LittleslawSim }))),
+  driftwatch: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.DriftwatchSim }))),
+  previews: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.PreviewsSim }))),
+  firsterror: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.FirsterrorSim }))),
+  sickrobot: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.SickrobotSim }))),
+  signature: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.SignatureSim }))),
+  wholeline: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.WholelineSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {

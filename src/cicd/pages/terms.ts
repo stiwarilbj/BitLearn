@@ -79,4 +79,11 @@ export const terms: Record<string, string> = {
   'roll forward': 'Repairing a mistake with another new version, and not by going back.',
   environment:
     'A place that a job can deploy to, with rules of its own: who has to agree, from which branch, with which keys.',
+  dora: 'A research group that has studied since 2014 how teams bring software to their users.',
+  'little’s law':
+    'How many are in a line, divided by how many get through per day, is how many days each one takes.',
+  drift: 'What’s really running is no longer what’s written down, because somebody changed it by hand.',
+  gitops: 'The wanted state is a file in Git, and a robot keeps making the real system match it.',
+  'preview environment':
+    'A small copy of the whole app for one single change. It goes when the change is merged.',
 }

@@ -1108,7 +1108,7 @@ export function kubectl(c: Cluster) {
   const flags = {
     value:
       'f|filename n|namespace o|output l|selector c|container tail since replicas image port type target-port name for timeout to-revision as from-literal from-file from-env-file from verb resource serviceaccount role clusterrole user schedule restart env p|patch k|kustomize cpu cpu-percent min max grace-period wait field-selector sort-by node-selector requests limits overrides labels context to-latest dry-run revision subresource',
-    yes: 'A|all-namespaces w|watch all i|stdin t|tty rm previous follow show-labels no-headers ignore-daemonsets delete-emptydir-data force overwrite current it now recursive local command expose',
+    yes: 'A|all-namespaces w|watch all i|stdin t|tty rm previous follow show-labels no-headers ignore-daemonsets delete-emptydir-data force overwrite current it now recursive local command expose ignore-not-found',
   }
   function run(args: string[], s: Hands): Result {
     if (!c.parts.api)
@@ -1572,7 +1572,7 @@ export function kubectl(c: Cluster) {
           guard('delete', a.k, a.name)
           const t = c.get(a.k, a.ns, a.name)
           if (!t) {
-            err += missing(a.k, a.name).message + '\n'
+            if (!o.on('ignore-not-found')) err += missing(a.k, a.name).message + '\n'
             continue
           }
           if (t.kind === 'Pod') {

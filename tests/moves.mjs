@@ -1682,6 +1682,16 @@ export const moves = {
   '1970 How far can you go back?': 'Drop the old=6 > Stop writing=4 > Read the new=2',
   '1971 Back or forward?': 'An alarm > Yesterday > Everybody may > The table still',
   '1972 Twelve weeks and five rules': 'The first cabin > If the count',
+  '1973 The diary of a month': 'Each change rides > An alarm > A button for',
+  '1974 What’s lying on the table?': 'Open at the same=4 > Ride together=1 > The robot does',
+  '1975 Somebody has turned a screw':
+    'it follows > Summit: more Cabins > Three minutes > Plan: more Cabins*2 > Three minutes*3',
+  '1976 Thirty changes and their mountains': 'one for each > as soon as > A small one',
+  '1977 Find the line': '“FAILED” > First hit > A bit up > 487',
+  '1978 The robot is ill': 'by hand > The robot’s recipe > A sealed > By hand only',
+  '1979 The pile in front of the committee': 'a colleague, plus',
+  '1980 Build the whole line':
+    'Wait for a > Style and > Small tests > Click through > Test station > First cabin > Comes down > Big tests > Send twenty',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

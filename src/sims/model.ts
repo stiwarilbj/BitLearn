@@ -1029,6 +1029,14 @@ export type Sims = {
   tworooms: {}
   waydown: {}
   fridayplan: {}
+  fivenumbers: {}
+  littleslaw: {}
+  driftwatch: {}
+  previews: {}
+  firsterror: {}
+  sickrobot: {}
+  signature: {}
+  wholeline: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6563,6 +6571,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find out which rules save the weekend and which only move the trouble',
     course: 'CI/CD',
     numbers: 'ruined bad wait',
+  },
+  fivenumbers: {
+    name: 'The diary of a month',
+    about: 'Try out habits and see what the five numbers make of them',
+    course: 'CI/CD',
+    numbers: 'often wait hours habits',
+  },
+  littleslaw: {
+    name: 'What’s lying on the table?',
+    about: 'Limit how much is open at once and watch changes get through quicker',
+    course: 'CI/CD',
+    numbers: 'week wait',
+  },
+  driftwatch: {
+    name: 'Somebody has turned a screw',
+    about: 'Turn the plan or the summit, and see which of them the robot believes',
+    course: 'CI/CD',
+    numbers: 'undone lasting',
+  },
+  previews: {
+    name: 'Thirty changes and their mountains',
+    about: 'Give each change its own test mountain without ruining yourself',
+    course: 'CI/CD',
+    numbers: 'wait cost',
+  },
+  firsterror: {
+    name: 'Find the line',
+    about: 'Look through 900 lines of log for the one that explains everything',
+    course: 'CI/CD',
+    numbers: 'found looks',
+  },
+  sickrobot: {
+    name: 'The robot is ill',
+    about: 'Prepare a way up that works without the pipeline',
+    course: 'CI/CD',
+    numbers: 'worst kept',
+  },
+  signature: {
+    name: 'The pile in front of the committee',
+    about: 'Decide who has to agree to a change, and what that finds',
+    course: 'CI/CD',
+    numbers: 'wait risky proof',
+  },
+  wholeline: {
+    name: 'Build the whole line',
+    about: 'Put a pipeline together and send twenty changes through it',
+    course: 'CI/CD',
+    numbers: 'minutes hurt sent',
   },
 }
 export type Sim<K extends SimName = SimName> = {
