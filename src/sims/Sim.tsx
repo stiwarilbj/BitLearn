@@ -832,6 +832,14 @@ const views: { [K in SimName]: View<K> } = {
   nextcrew: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.NextcrewSim }))),
   roomfor: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.RoomforSim }))),
   sortfirst: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.SortfirstSim }))),
+  placeit: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.PlaceitSim }))),
+  trolleys: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.TrolleysSim }))),
+  boxup: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.BoxupSim }))),
+  rowcolumn: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.RowcolumnSim }))),
+  shelfonce: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.ShelfonceSim }))),
+  wideroad: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.WideroadSim }))),
+  forgets: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.ForgetsSim }))),
+  turnit: lazy(() => import('./Haul.tsx').then((m) => ({ default: m.TurnitSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

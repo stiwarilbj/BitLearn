@@ -1559,6 +1559,15 @@ export const moves = {
   '1882 Never a silent moment': 'Crews in the room=6',
   '1883 Fill the room': 'Registers per thread=32',
   '1884 Three ways to hand out work': 'Sorted first > All alike',
+  '1885 Where does it belong?':
+    'My running total, 4 bytes, used 200 times/In the pocket > A list of 256 weights, 1 KB, used 40 times/On the shelf > A tile of the wall, 16 KB, used 25 times/On the shelf',
+  '1886 Send for the trolleys': 'Size of a step=1 > First stone=0',
+  '1887 What do you want to know?': 'One box per fact > green > One box per stone > One box per fact',
+  '1888 One person or thirty-two?': 'Along the row > Step > A crew of 32 > Down the column > Step',
+  '1889 Share what you’ve fetched': '32 × 32 > Bring everything onto the shelf first',
+  '1890 An empty highway': 'Threads that wait for a number=18',
+  '1891 Four coats of paint': 'Trolleys in one piece=8 > Moment=60',
+  '1892 Lay it on its side': 'Size of a tile=3',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

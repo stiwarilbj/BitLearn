@@ -941,6 +941,14 @@ export type Sims = {
   nextcrew: {}
   roomfor: {}
   sortfirst: {}
+  placeit: {}
+  trolleys: {}
+  boxup: {}
+  rowcolumn: {}
+  shelfonce: {}
+  wideroad: {}
+  forgets: {}
+  turnit: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5936,6 +5944,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Sort the work, or hand out the next piece as soon as somebody is free.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'much none',
+  },
+  placeit: {
+    name: 'Pocket, shelf or warehouse?',
+    about: 'Four things, three places. Put what’s used often close to the crew, as long as it fits.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'fits beats',
+  },
+  trolleys: {
+    name: 'What rides along for nothing',
+    about: '32 people each take a stone. See how many trolleys have to come, and how much on them nobody wants.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'used trips',
+  },
+  boxup: {
+    name: 'One box per stone, or per fact?',
+    about: 'Pack the same data in two ways and see what the crew really needs from each tray.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'one all facts',
+  },
+  rowcolumn: {
+    name: 'Alone or as a crew',
+    about: 'The best way through a table for one quick person, and the best way for 32 people at once.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'one crew',
+  },
+  shelfonce: {
+    name: 'Fetch once, use often',
+    about: 'Bring a tile with its neighbors onto the shelf and count how many trips that saves.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'reach per',
+  },
+  wideroad: {
+    name: 'How much has to be on the road?',
+    about: 'A wide road stays empty if only a few people order. Find out how many it takes.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'road full',
+  },
+  forgets: {
+    name: 'A shelf that forgets',
+    about: 'Four coats of paint and a shelf that’s too small. Cut the work into pieces that fit.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'hits piece',
+  },
+  turnit: {
+    name: 'Turn a wall, tile by tile',
+    about: 'Rows become columns. Find the smallest tile that wastes nothing.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'waste tile',
   },
 }
 export type Sim<K extends SimName = SimName> = {

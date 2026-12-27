@@ -54,4 +54,19 @@ export const terms: Record<string, string> = {
   register:
     'The smallest and quickest memory of a chip. A calculation takes its numbers from there and puts the result back.',
   occupancy: 'How many warps are in a core, compared with the largest possible number.',
+  'shared memory':
+    'A small, quick memory inside a core that all threads of a block can use together. In OpenCL, it’s called local memory.',
+  'global memory':
+    'The large memory next to the chip. All threads can use it, and the CPU can copy into it.',
+  'cache line': 'The amount that’s always moved together, 128 bytes on an NVIDIA GPU.',
+  coalescing: 'The memory requests of a warp are combined into as few transfers as possible.',
+  aos: 'Array of structures: all facts about one thing lie together, then the next thing follows.',
+  soa: 'Structure of arrays: one long list for each fact, so that equal facts lie side by side.',
+  halo: 'The edge around a tile that belongs to the neighbors but is needed for the calculation.',
+  bandwidth: 'How much data can arrive per second.',
+  hbm: 'High-bandwidth memory: stacked memory chips right next to the processor, with thousands of wires.',
+  cache: 'A small, quick memory that keeps what was used lately, without your doing.',
+  blocking:
+    'Cutting the work into pieces that fit into the cache and finishing one before starting the next.',
+  transpose: 'Swapping the rows and columns of a table.',
 }
