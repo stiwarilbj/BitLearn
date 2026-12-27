@@ -1,8 +1,8 @@
-import { read, Wrong, type Arg, type Ex, type Loop, type St } from './read.ts'
+import { read, Wrong, type Arg, type Cols, type Ex, type Loop, type St } from './read.ts'
 
 // Turns a program into small steps for the machine in machine.ts. A line such as `sold = sold + 1`
 // becomes: get sold, push 1, add, put sold. Between any two of them, another thread can cut in.
-export type Step = [op: string, a: unknown, line: number]
+export type Step = [op: string, a: unknown, line: number, cols?: Cols]
 // A function never changes while a program runs, so copies of a running program share it.
 export class Code {
   name: string
@@ -14,7 +14,10 @@ export class Code {
   lent = new Set<string>()
   // How many of its arguments have a value to fall back on
   spare: string[]
-  constructor(name: string, args: Arg[], later: boolean, line: number) {
+  // The file it comes from, if the program has several
+  file: string
+  constructor(name: string, args: Arg[], later: boolean, line: number, file = '') {
+    this.file = file
     this.name = name
     this.args = args
     this.later = later
@@ -30,6 +33,15 @@ export type Program = {
   // Global names that functions use. Whatever belongs to other names stays with the main thread.
   inside: Set<string>
   changing: Set<string>
+  // Modules from files of the project
+  own: Map<string, Code>
+}
+// A program can bring files along: import cable. `explain` names the files whose asserts are written down
+// piece by piece, so that a failed one can say what it saw.
+export type Extra = {
+  files?: Map<string, { file: string; text: string }>
+  explain?: (file: string) => boolean
+  file?: string
 }
 type Scope = {
   code: Code
@@ -86,12 +98,13 @@ const assigned = (body: St[], out = new Set<string>()): Set<string> => {
   return out
 }
 
-export function build(text: string, before = ''): Program {
+export function build(text: string, before = '', extra: Extra = {}): Program {
   // Hidden lines count backward from 0, so that line 1 is the first one the reader sees.
   const src = before ? before + '\n' + text : text,
     first = before ? 1 - before.split('\n').length : 1
   const tree = read(src, first)
-  const main = new Code('main', [], false, 1)
+  const main = new Code('main', [], false, 1, extra.file)
+  const own = new Map<string, Code>()
   const shared = new Set<string>(),
     inside = new Set<string>(),
     changing = new Set<string>(),
@@ -99,12 +112,32 @@ export function build(text: string, before = ''): Program {
   let made = 0
 
   const top: Scope = { code: main, names: null, global: new Set(), outer: new Set(), up: null, aka: [] }
-  function gen(scope: Scope, method: string | null) {
+  // Every module has names of its own. In the machine, `price` of cable.py is called cable::price.
+  const module = (name: string) => {
+    const found = extra.files?.get(name)
+    if (!found || own.has(name)) return own.has(name)
+    const { file, text } = found,
+      code = new Code('<module>', [], false, 1, file)
+    own.set(name, code)
+    let tree: St[]
+    try {
+      tree = read(text)
+    } catch (e) {
+      if (e instanceof Wrong) e.file = file
+      throw e
+    }
+    gen({ ...top, code, aka: [] }, null, name + '::').block(tree)
+    code.body.push(['module', name, 0], ['return', null, 0])
+    return true
+  }
+  function gen(scope: Scope, method: string | null, pre = '') {
     const { code } = scope,
       { body } = code
+    let seen: St | null = null
     const undo: Undo[] = [],
       caught: string[] = []
-    const put = (op: string, a: unknown, line: number) => body.push([op, a, line]) - 1
+    const put = (op: string, a: unknown, line: number, cols?: Cols) =>
+      body.push(cols ? [op, a, line, cols] : [op, a, line]) - 1
     const here = () => body.length
     const land = (at: number) => (body[at][1] = body.length)
     const real = (id: string) => {
@@ -128,17 +161,19 @@ export function build(text: string, before = ''): Program {
       }
       return ['all', 0]
     }
-    const load = (name: string, line: number) => {
-      const id = real(name),
-        [kind, n] = find(id)
+    const load = (name: string, line: number, cols?: Cols) => {
+      const plain = real(name),
+        [kind, n] = find(plain),
+        id = kind === 'all' ? pre + plain : plain
       if (kind === 'all') {
-        put('get', id, line)
+        put('get', id, line, cols)
         if (scope.names) inside.add(id)
-      } else put('own', [id, n], line)
+      } else put('own', [id, n], line, cols)
     }
     const store = (name: string, line: number) => {
-      const id = real(name),
-        [kind, n] = find(id)
+      const plain = real(name),
+        [kind, n] = find(plain),
+        id = kind === 'all' ? pre + plain : plain
       if (kind === 'all') {
         put('put', id, line)
         if (scope.names) {
@@ -193,13 +228,17 @@ export function build(text: string, before = ''): Program {
       scope.aka.pop()
     }
     function ex(x: Ex): void {
-      const { line } = x
+      value(x)
+      if (seen && x.e !== 'const' && x.e !== 'slice') put('peek', x, x.line)
+    }
+    function value(x: Ex): void {
+      const { line, cols } = x
       switch (x.e) {
         case 'const':
           put('push', x.real ? { t: 'real', n: x.v } : x.v, line)
           break
         case 'name':
-          load(x.id, line)
+          load(x.id, line, cols)
           break
         case 'list':
         case 'tuple':
@@ -221,7 +260,7 @@ export function build(text: string, before = ''): Program {
         case 'bin':
           ex(x.a)
           ex(x.b)
-          put('math', x.op, line)
+          put('math', x.op, line, cols)
           break
         case 'un':
           ex(x.a)
@@ -236,10 +275,10 @@ export function build(text: string, before = ''): Program {
               const t = temp('mid')
               store(t, line)
               load(t, line)
-              put('test', op, line)
+              put('test', op, line, cols)
               ends.push(put('and', 0, line))
               load(t, line)
-            } else put('test', op, line)
+            } else put('test', op, line, cols)
           })
           ends.forEach(land)
           break
@@ -266,12 +305,12 @@ export function build(text: string, before = ''): Program {
           x.args.forEach(ex)
           if (x.star) ex(x.star)
           x.keys.forEach(([, v]) => ex(v))
-          put('call', [x.args.length, x.keys.map(([k]) => k), !!x.star], line)
+          put('call', [x.args.length, x.keys.map(([k]) => k), !!x.star], line, cols)
           break
         case 'at':
           ex(x.of)
           ex(x.key)
-          put('at', null, line)
+          put('at', null, line, cols)
           break
         case 'slice':
           for (const p of [x.from, x.to, x.by])
@@ -281,7 +320,7 @@ export function build(text: string, before = ''): Program {
           break
         case 'attr':
           ex(x.of)
-          put('attr', x.id, line)
+          put('attr', x.id, line, cols)
           break
         case 'lambda':
           fn('lambda', x.args, [{ s: 'return', line: x.body.line, x: x.body }], false, line)
@@ -330,7 +369,7 @@ export function build(text: string, before = ''): Program {
       line: number,
       own: string | null = null,
     ) {
-      const c = new Code(id, args, later, line),
+      const c = new Code(id, args, later, line, code.file),
         names = assigned(inner)
       args.forEach((a) => names.add(a.id))
       const globals = new Set<string>(),
@@ -357,7 +396,7 @@ export function build(text: string, before = ''): Program {
         aka: scope.aka.map((m) => new Map([...m].filter(([k]) => !names.has(k)))),
       }
       // Names of a list in the making belong to the function around it.
-      gen(s, own).block(inner)
+      gen(s, own, pre).block(inner)
       c.body.push(['push', null, line], ['return', null, line])
       put('def', c, line)
     }
@@ -531,18 +570,18 @@ export function build(text: string, before = ''): Program {
             ex(it.x)
             put('dup', null, line)
             store(held, line)
-            put('enter', null, line)
+            put('enter', null, line, it.x.cols)
             if (it.to) place(it.to)
             else put('drop', 0, line)
             guarded(
               () => one(i + 1),
               () => {
                 load(held, line)
-                put('exit', false, line)
+                put('exit', false, line, it.x.cols)
               },
               () => {
                 load(held, line)
-                put('exit', true, line)
+                put('exit', true, line, it.x.cols)
               },
               line,
             )
@@ -610,7 +649,13 @@ export function build(text: string, before = ''): Program {
           put('raise', s.x || caught.length ? 'new' : 'last', line)
           break
         case 'assert': {
+          const tell = extra.explain?.(code.file)
+          if (tell) {
+            put('blame', s, line)
+            seen = s
+          }
           ex(s.x)
+          seen = null
           const ok = put('if', 0, line)
           if (s.say) ex(s.say)
           else put('push', null, line)
@@ -631,14 +676,16 @@ export function build(text: string, before = ''): Program {
           })
           break
         case 'import':
-          if (s.ids.length)
+          if (s.ids.length) {
+            const mine = module(s.of)
             for (const [id, as] of s.ids) {
               put('module', s.of, line)
-              put('attr', id, line)
+              put(mine ? 'from' : 'attr', id, line)
               store(as, line)
             }
-          else {
+          } else {
             for (const [of, as] of [[s.of, s.as] as const, ...(s.more ?? [])]) {
+              module(of)
               put('module', as ? of : of.split('.')[0], line)
               store(as ?? of.split('.')[0], line)
             }
@@ -653,5 +700,5 @@ export function build(text: string, before = ''): Program {
   main.body.push(['push', null, 0], ['return', null, 0])
   // A name that’s set only once at the start never changes under anybody’s hands.
   for (const [id, n] of sets) if (n > 1 && inside.has(id)) shared.add(id)
-  return { main, text, shared, inside, changing }
+  return { main, text, shared, inside, changing, own }
 }

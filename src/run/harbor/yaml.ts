@@ -4,11 +4,17 @@ export type Yaml = string | number | boolean | null | Yaml[] | { [key: string]: 
 export type Dict = { [key: string]: Yaml }
 export class YamlError extends Error {
   line: number
-  constructor(line: number, text: string) {
+  // kubectl names the line before the wrong one for some mistakes. This is the wrong one.
+  real: number
+  constructor(line: number, text: string, real = line) {
     super(`yaml: line ${line}: ${text}`)
     this.line = line
+    this.real = real
   }
 }
+// Where the keys and values of a map or list stand, as line and column, for messages that point at them
+export type Spot = [line: number, col: number]
+export type Spots = Map<object, Map<string | number, { key: Spot; value: Spot }>>
 type Line = { no: number; pad: number; text: string; raw: string }
 
 export const scalar = (s: string): Yaml => {
@@ -32,7 +38,8 @@ const bare = (s: string) => {
   return s.trimEnd()
 }
 // Values in one line: ["a", "b"], { app: web } and quoted text
-function flow(s: string, no: number): Yaml {
+type Mark = (of: object, name: string | number, key: Spot, value: Spot) => void
+function flow(s: string, no: number, col = 1, mark?: Mark): Yaml {
   let i = 0
   const space = () => {
     while (/\s/.test(s[i] ?? '')) i++
@@ -44,6 +51,7 @@ function flow(s: string, no: number): Yaml {
       const list: Yaml[] = []
       for (i++, space(); s[i] !== ']'; space()) {
         if (i >= s.length) throw new YamlError(no, "did not find expected ',' or ']'")
+        mark?.(list, list.length, [no, col + i], [no, col + i])
         list.push(value(',]'))
         space()
         if (s[i] === ',') i++
@@ -55,9 +63,12 @@ function flow(s: string, no: number): Yaml {
       const map: Dict = {}
       for (i++, space(); s[i] !== '}'; space()) {
         if (i >= s.length) throw new YamlError(no, "did not find expected ',' or '}'")
-        const key = String(value(':,}'))
+        const from: Spot = [no, col + i],
+          key = String(value(':,}'))
         space()
         if (s[i] === ':') i++
+        space()
+        mark?.(map, key, from, [no, col + i])
         map[key] = value(',}')
         space()
         if (s[i] === ',') i++
@@ -95,8 +106,18 @@ const colon = (s: string) => {
   return m ? { key: m[1].replace(/^(["'])(.*)\1$/, '$2'), rest: s.slice(m[0].length).trim() } : undefined
 }
 
-function one(all: Line[]): Yaml {
+function one(all: Line[], spots?: Spots): Yaml {
   let at = 0
+  const mark: Mark = (of, name, key, value) => {
+    if (!spots) return
+    if (!spots.has(of)) spots.set(of, new Map())
+    spots.get(of)!.set(name, { key, value })
+  }
+  // Where the value of a key begins: behind it, or on the next line
+  const start = (l: Line, rest: string): Spot =>
+    rest || !lines[at]
+      ? [l.no, l.raw.replace(/\s+$/, '').lastIndexOf(rest) + 1 || l.pad + 1]
+      : [lines[at].no, lines[at].pad + 1]
   const lines = all.filter((l) => l.text)
   const block = (l: Line, style: string, pad: number) => {
     // A | keeps the lines, a > folds them into one.
@@ -119,7 +140,7 @@ function one(all: Line[]): Yaml {
     if (rest) {
       if (/^[^"'[{].*:\s/.test(rest) || /^[^"'[{].*:$/.test(rest))
         throw new YamlError(l.no, 'mapping values are not allowed in this context')
-      return flow(rest, l.no)
+      return flow(rest, l.no, start(l, rest)[1], mark)
     }
     const next = lines[at]
     // A list may start right below its key, without more spaces.
@@ -133,7 +154,9 @@ function one(all: Line[]): Yaml {
       const list: Yaml[] = []
       while (at < lines.length && lines[at].pad === pad && /^-(\s|$)/.test(lines[at].text)) {
         const l = lines[at],
-          rest = l.text.slice(1).trimStart()
+          rest = l.text.slice(1).trimStart(),
+          col = pad + l.text.length - rest.length + 1
+        mark(list, list.length, [l.no, col], [l.no, col])
         if (!rest) {
           at++
           const next = lines[at]
@@ -149,7 +172,7 @@ function one(all: Line[]): Yaml {
         }
       }
       if (at < lines.length && lines[at].pad > pad)
-        throw new YamlError(lines[at].no - 1, "did not find expected '-' indicator")
+        throw new YamlError(lines[at].no - 1, "did not find expected '-' indicator", lines[at].no)
       return list
     }
     if (!colon(first.text)) {
@@ -163,19 +186,20 @@ function one(all: Line[]): Yaml {
       if (!c) throw new YamlError(l.no, "could not find expected ':'")
       if (c.key in map) throw new YamlError(l.no, `key "${c.key}" already set in map`)
       at++
+      mark(map, c.key, [l.no, pad + 1], start(l, c.rest))
       map[c.key] = after(l, c.rest, pad)
     }
     if (at < lines.length && lines[at].pad > pad)
-      throw new YamlError(lines[at].no - 1, 'did not find expected key')
+      throw new YamlError(lines[at].no - 1, 'did not find expected key', lines[at].no)
     return map
   }
   if (!lines.length) return null
   const v = node(lines[0].pad)
-  if (at < lines.length) throw new YamlError(lines[at].no - 1, 'did not find expected key')
+  if (at < lines.length) throw new YamlError(lines[at].no - 1, 'did not find expected key', lines[at].no)
   return v
 }
 // One value for each document. They're separated by ---.
-export function parseYaml(text: string): Yaml[] {
+export function parseYaml(text: string, spots?: Spots): Yaml[] {
   const parts: Line[][] = [[]]
   text.split('\n').forEach((raw, i) => {
     if (/^---(\s|$)/.test(raw)) return void parts.push([])
@@ -183,7 +207,7 @@ export function parseYaml(text: string): Yaml[] {
     if (tab && raw.trim()) throw new YamlError(i + 1, 'found a tab character that violates indentation')
     parts.at(-1)!.push({ no: i + 1, pad: Math.max(0, raw.search(/\S/)), text: bare(raw.trim()), raw })
   })
-  return parts.map(one).filter((v) => v !== null)
+  return parts.map((p) => one(p, spots)).filter((v) => v !== null)
 }
 
 const plain = (v: Yaml) => {

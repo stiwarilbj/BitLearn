@@ -229,6 +229,9 @@ export type Hands = {
   // Files, as this shell sees them
   text: (path: string) => string | undefined
   write: (path: string, text: string) => void
+  remove: (path: string) => void
+  // Names of the variables that programs get to see
+  exported: string[]
   list: (path: string) => [string, { text: string; size: number }][]
   shell: (code: string) => Result
   // Lets time pass while a command waits
@@ -1263,6 +1266,17 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
       program(['mkdir', '-p', split(path)[0]], env, '')
       write(path, '/', text)
     },
+    // Folders that are empty then go, too.
+    remove(p) {
+      const parts = absolute(p, env.cwd).split('/').slice(1)
+      for (let n = parts.length; n; n--) {
+        const dir = look('/' + parts.slice(0, n - 1).join('/')),
+          kid = dir?.kids.get(parts[n - 1])
+        if (!kid || (n < parts.length && kid.kids.size)) return
+        dir!.kids.delete(parts[n - 1])
+      }
+    },
+    exported: [...env.exported],
     list(p) {
       const from = absolute(p, env.cwd),
         n = look(from)

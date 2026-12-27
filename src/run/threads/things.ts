@@ -12,11 +12,32 @@ export type Cls = {
   parts: Map<string, Val>
   native?: boolean
 }
-export type Obj = { t: 'obj'; cls: Cls; parts: Map<string, Val>; label?: string; shared?: boolean }
+export type Obj = {
+  t: 'obj'
+  cls: Cls
+  parts: Map<string, Val>
+  label?: string
+  shared?: boolean
+  // The way an error took through the functions, innermost first. Only kept for programs with a host.
+  trail?: Stop[]
+  // The function that caught it last
+  last?: Frame
+  half?: boolean
+}
+export type Stop = {
+  file: string
+  fn: string
+  line: number
+  cols?: [from: number, to: number, mid?: number, end?: number]
+  op: string
+  args: [string, string][]
+}
 export type Bound = { t: 'bound'; self: Val; fn: Val }
 // A function of the machine itself. With an owner, it's a method: crown.acquire
 export type Nat = { t: 'nat'; id: string; of?: Thing }
 export type List = {
+  // Named arguments that travel along with a pytest mark
+  kept?: Map<string, Val>
   t: 'list' | 'tuple' | 'set' | 'deque'
   v: Val[]
   shared?: boolean
@@ -33,7 +54,8 @@ export type Dict = {
 export type Span = { t: 'range'; from: number; to: number; by: number }
 export type Slice = { t: 'slice'; v: Val[] }
 export type Iter = { t: 'iter'; of: Val; i: number; keys?: Val[] }
-export type Module = { t: 'module'; name: string }
+// `own` is a module from a file of the project.
+export type Module = { t: 'module'; name: string; own?: boolean }
 // Things that threads wait for each other with
 export type Lock = {
   t: 'lock'
@@ -150,6 +172,8 @@ export type Thread = {
   last?: number
   label?: string
   daemon?: boolean
+  // How many functions were open when a single step started one of its own
+  floor?: number
   // Writes that nobody else can see yet, and the helper that carries them to the table
   pad?: [string, Val][]
   flush?: { of: number; id?: string }
@@ -218,6 +242,10 @@ family('Full', 'Exception')
 family('ShutDown', 'Exception')
 family('ExceptionGroup', 'Exception')
 family('CancelledError', 'BaseException')
+family('SystemExit', 'BaseException')
+family('ImportError', 'Exception')
+family('ModuleNotFoundError', 'ImportError')
+family('FileNotFoundError', 'OSError')
 family('KeyboardInterrupt', 'BaseException')
 export const isKind = (c: Cls | null, of: Cls): boolean => {
   for (; c; c = c.base) if (c === of || (c.native && c.name === of.name)) return true

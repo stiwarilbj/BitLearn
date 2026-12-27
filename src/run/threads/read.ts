@@ -2,12 +2,15 @@
 // Whatever it doesn’t know gets a clear message with a line number.
 export class Wrong extends Error {
   line: number
+  file?: string
   constructor(text: string, line: number) {
     super(text)
     this.line = line
   }
 }
-export type Ex = { line: number } & (
+// Where something stands in its line: from, to, and the part in the middle that Python underlines with ^
+export type Cols = [from: number, to: number, mid?: number, end?: number]
+export type Ex = { line: number; cols?: Cols } & (
   | { e: 'const'; v: number | string | boolean | null; real?: boolean }
   | { e: 'name'; id: string }
   | { e: 'list' | 'tuple' | 'set'; items: Ex[] }
@@ -66,6 +69,9 @@ type Token = {
   s: string
   line: number
   f?: boolean
+  // The columns of the first letter and of the one behind the last
+  col?: number
+  end?: number
 }
 
 const keywords = new Set(
@@ -81,6 +87,7 @@ export function tokens(text: string, first = 1): Token[] {
     pads = [0]
   let at = 0,
     line = first,
+    start = 0,
     deep = 0,
     fresh = true
   const rule =
@@ -116,8 +123,10 @@ export function tokens(text: string, first = 1): Token[] {
         line,
       )
     }
+    const place = { col: at - start, end: at - start + m[0].length }
     at += m[0].length
     if (m[2]) {
+      start = at
       if (!deep && out.length && out.at(-1)!.k !== 'new') out.push({ k: 'new', s: '\n', line })
       line++
       fresh = true
@@ -132,17 +141,22 @@ export function tokens(text: string, first = 1): Token[] {
         s: how.includes('r') ? body : how.includes('f') ? body : plain(body),
         line,
         f: how.includes('f'),
+        ...place,
       })
       line += m[0].split('\n').length - 1
+      if (m[0].includes('\n')) start = at - m[0].length + m[0].lastIndexOf('\n') + 1
       continue
     }
-    if (m[5]) out.push({ k: 'num', s: m[5].replaceAll('_', ''), line })
-    else if (m[6]) out.push({ k: 'name', s: m[6], line })
+    if (m[5]) out.push({ k: 'num', s: m[5].replaceAll('_', ''), line, ...place })
+    else if (m[6]) out.push({ k: 'name', s: m[6], line, ...place })
     else if (m[7]) {
       if ('([{'.includes(m[7])) deep++
       if (')]}'.includes(m[7])) deep--
-      out.push({ k: 'op', s: m[7], line })
-    } else if (m[0] === '\\\n') line++
+      out.push({ k: 'op', s: m[7], line, ...place })
+    } else if (m[0] === '\\\n') {
+      line++
+      start = at
+    }
   }
   if (deep > 0) throw new Wrong('A bracket was opened, but it’s never closed.', line)
   if (out.length && out.at(-1)!.k !== 'new') out.push({ k: 'new', s: '\n', line })
@@ -168,6 +182,13 @@ class Reader {
     return this.list[this.at]
   }
   kind = () => this.now.k
+  // Notes where a value stands, if it fits in one line
+  spot(x: Ex, from: Token, mid?: Token, end?: Token): Ex {
+    const last = this.list[this.at - 1]
+    if (from.col !== undefined && last.end !== undefined && from.line === last.line)
+      x.cols = mid ? [from.col, last.end, mid.col, (end ?? mid).end] : [from.col, last.end]
+    return x
+  }
   is(s: string) {
     const t = this.now
     return (t.k === 'op' || t.k === 'name') && t.s === s
@@ -460,7 +481,8 @@ class Reader {
     return this.take('not') ? { e: 'un', op: 'not', line, a: this.not() } : this.compare()
   }
   compare(): Ex {
-    const { line } = this.now,
+    const from = this.now,
+      { line } = from,
       a = this.math(0),
       rest: [string, Ex][] = []
     for (;;) {
@@ -477,15 +499,17 @@ class Reader {
       if (op === 'is' && this.take('not')) op = 'is not'
       rest.push([op, this.math(0)])
     }
-    return rest.length ? { e: 'cmp', line, a, rest } : a
+    return rest.length ? this.spot({ e: 'cmp', line, a, rest }, from) : a
   }
   math(n: number): Ex {
     if (n === levels.length) return this.sign()
+    const from = this.now
     let a = this.math(n + 1)
     while (this.now.k === 'op' && levels[n].includes(this.now.s)) {
-      const { line, s } = this.now
+      const sign = this.now,
+        { line, s } = sign
       this.at++
-      a = { e: 'bin', op: s, line, a, b: this.math(n + 1) }
+      a = this.spot({ e: 'bin', op: s, line, a, b: this.math(n + 1) }, from, sign)
     }
     return a
   }
@@ -500,10 +524,12 @@ class Reader {
   }
   // A name or a value with everything that hangs on it: shelf.items[0].take(2)
   unit(): Ex {
+    const from = this.now
     let x = this.atom()
     for (;;) {
-      const { line } = this.now
-      if (this.take('.')) x = { e: 'attr', line, of: x, id: this.name() }
+      const mid = this.now,
+        { line } = mid
+      if (this.take('.')) x = this.spot({ e: 'attr', line, of: x, id: this.name() }, from)
       else if (this.take('(')) {
         const args: Ex[] = [],
           keys: [string, Ex][] = []
@@ -525,20 +551,21 @@ class Reader {
           if (!this.take(',')) break
         }
         this.need(')')
-        x = { e: 'call', line, fn: x, args, keys, star }
+        x = this.spot({ e: 'call', line, fn: x, args, keys, star }, from, mid, this.list[this.at - 1])
       } else if (this.take('[')) {
         const part = () => (this.is(':') || this.is(']') ? undefined : this.ex())
-        const from = this.is(':') ? undefined : this.many()
+        const key = this.is(':') ? undefined : this.many()
         if (this.take(':')) {
           const to = part()
           x = {
             e: 'at',
             line,
             of: x,
-            key: { e: 'slice', line, from, to, by: this.take(':') ? part() : undefined },
+            key: { e: 'slice', line, from: key, to, by: this.take(':') ? part() : undefined },
           }
-        } else x = { e: 'at', line, of: x, key: from! }
+        } else x = { e: 'at', line, of: x, key: key! }
         this.need(']')
+        this.spot(x, from, mid, this.list[this.at - 1])
       } else return x
     }
   }
@@ -579,7 +606,7 @@ class Reader {
         this.at++
         return { e: 'const', line, v: t.s === 'None' ? null : t.s === 'True' }
       }
-      return { e: 'name', line, id: this.name() }
+      return this.spot({ e: 'name', line, id: this.name() }, t)
     }
     if (this.take('(')) {
       if (this.take(')')) return { e: 'tuple', line, items: [] }
@@ -668,7 +695,9 @@ function filled(s: string, line: number) {
       }
       if (text) out.push(plain(text))
       text = ''
-      const r = new Reader(tokens(what.trim(), line))
+      // Columns would count from the start of the bracket, so they're left out.
+      const inside = tokens(what.trim(), line).map((t) => ({ ...t, col: undefined }))
+      const r = new Reader(inside)
       out.push({ x: r.many(), how: s[j] === ':' ? s.slice(j + 1, end) : '', repr })
       i = end + 1
     } else text += s[i++]

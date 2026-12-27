@@ -1,5 +1,5 @@
 import type { Code, Program, Step } from './steps.ts'
-import { Wrong } from './read.ts'
+import { Wrong, type Ex, type St } from './read.ts'
 import * as T from './things.ts'
 import type { Cls, Coro, Env, Frame, Hold, List, Lock, Nat, Obj, Thing, Thread, Val } from './things.ts'
 import { gates, natives, modules, type Tools } from './natives.ts'
@@ -35,6 +35,23 @@ export type World = {
   _tick: number
   _said: Said[] | null
   _watch: Watch | null
+  // The computer around the program: files, variables, arguments
+  host?: Host
+}
+export type Host = {
+  modules: Set<string>
+  // Constants such as os.environ and sys.argv
+  values: Map<string, Val>
+  read: (path: string) => string | undefined
+  write: (path: string, text: string) => void
+  // What the parts of an assert were worth, and which assert came last
+  seen: Map<St, Map<Ex, { v: Val; say: string }>>
+  blame: St | null
+  // Lines that were reached, by file
+  lines?: Map<string, Set<number>>
+  member?: (w: World, of: string, id: string) => Val | undefined
+  // Anything a tool such as pytest keeps for itself
+  desk?: unknown
 }
 // Who has touched what, and whether anything put the two in order
 export type Clash = {
@@ -57,6 +74,7 @@ export type Wish = {
   watch?: boolean
   jumpy?: boolean
   pads?: 'line' | 'loose'
+  host?: Host
 }
 
 const quietSteps = 60000
@@ -81,6 +99,7 @@ export function boot(program: Program, wish: Wish = {}): World {
       ? { clashes: [], seen: new Map(), marks: new WeakMap(), things: new WeakMap(), next: 0 }
       : null,
   }
+  if (wish.host) w.host = wish.host
   const t = thread(w, 'MainThread', null, [])
   t.state = 'on'
   t.frames.push(frame(program.main, null))
@@ -422,15 +441,21 @@ export function said(w: World, t: Thread, line: number, kind: Kind, text: string
 // that for small helpers such as the key of a sort.
 function now(w: World, t: Thread, fn: Val, args: Val[]): Val {
   const deep = t.frames.length,
-    mute = w._said
+    mute = w._said,
+    { floor } = t
   w._said = null
+  t.floor = deep
   const got = enter(w, t, fn, args, new Map(), 0)
   let n = 0
-  while (t.frames.length > deep) {
-    if (++n > quietSteps) throw new Wrong('This function doesn’t come to an end.', 0)
-    once(w, t)
+  try {
+    while (t.frames.length > deep) {
+      if (++n > quietSteps) throw new Wrong('This function doesn’t come to an end.', 0)
+      once(w, t)
+    }
+  } finally {
+    w._said = mute
+    t.floor = floor
   }
-  w._said = mute
   return got === later ? top(t).pile.pop()! : got
 }
 const later = Symbol('later')
@@ -785,10 +810,32 @@ function touch(
 
 // Unwinds to whoever catches this error.
 function fall(w: World, t: Thread, e: Obj, line: number) {
+  // An error that's caught and passed on in the same function keeps the way it came.
+  let back = !e.half && !!e.trail && e.last === top(t)
+  if (!back && !e.half) e.trail = []
+  e.half = false
   while (t.frames.length) {
+    // A function that runs inside of a single step, such as __exit__, hands its error to that step.
+    if (t.frames.length === t.floor) {
+      e.half = true
+      throw new T.Raised(e)
+    }
     const f = top(t),
       c = f.tries.pop()
+    if (back) back = false
+    else if (w.host) {
+      const [op, , at, cols] = f.code.body[Math.max(0, f.at - 1)]
+      e.trail!.push({
+        file: f.code.file,
+        fn: f.code.name,
+        line: at,
+        cols,
+        op,
+        args: f.code.args.map((a) => [a.id, T.repr(f.env.vars.get(a.id) ?? null)]),
+      })
+    }
     if (c) {
+      e.last = f
       f.pile.length = c.deep
       f.pile.push(e)
       f.at = c.to
@@ -828,6 +875,10 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
   const { pile } = f,
     pop = () => pile.pop()!
   f.at++
+  if (w.host?.lines) {
+    if (!w.host.lines.has(f.code.file)) w.host.lines.set(f.code.file, new Set())
+    w.host.lines.get(f.code.file)!.add(line)
+  }
   switch (op) {
     case 'push':
       pile.push(a as Val)
@@ -860,8 +911,11 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
       // Your own notes come first: you always see what you’ve written yourself.
       let v = t.pad?.findLast((n) => n[0] === id)?.[1] ?? w.vars.get(id)
       if (v === undefined) {
-        v = T.errors.get(id) ?? (natives[id] && !id.includes('.') ? { t: 'nat', id } : undefined)
-        if (v === undefined) T.raise('NameError', `name '${id}' is not defined`)
+        const name = id.slice(id.indexOf('::') + 1 && id.indexOf('::') + 2)
+        v =
+          T.errors.get(name) ??
+          (natives[name] && !name.includes('.') ? { t: 'nat', id: name } : undefined)
+        if (v === undefined) T.raise('NameError', `name '${name}' is not defined`)
       }
       if (w.program.shared.has(id)) {
         touch(w, t, null, id, id, false, line)
@@ -1153,7 +1207,8 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
         }
         o.parts.set(id, v)
         label(v, id)
-      } else if (T.isThing(o) && o.t === 'local') {
+      } else if (T.isThing(o) && o.t === 'module' && o.own) w.vars.set(o.name + '::' + id, v)
+      else if (T.isThing(o) && o.t === 'local') {
         if (!o.by.has(t.id)) o.by.set(t.id, new Map())
         o.by.get(t.id)!.set(id, v)
       } else if (T.isThing(o) && o.t === 'thread' && (id === 'name' || id === 'daemon')) {
@@ -1188,8 +1243,42 @@ function act(w: World, t: Thread, f: Frame, op: string, a: unknown, line: number
       return
     }
     case 'module': {
-      if (!modules.has(a as string)) throw new Wrong(`This small Python doesn’t have “${a}”.`, line)
+      const own = w.program.own.get(a as string)
+      if (own) {
+        // The first import runs the whole file. Its last step comes back here and hands the module over.
+        const me = a + '::__name__'
+        if (w.vars.has(me)) pile.push({ t: 'module', name: a as string, own: true })
+        else {
+          w.vars.set(me, a as string)
+          t.frames.push(frame(own, null))
+        }
+        return
+      }
+      if (w.host && !modules.has(a as string) && !w.host.modules.has(a as string))
+        T.raise('ModuleNotFoundError', `No module named '${a}'`)
+      if (!w.host?.modules.has(a as string))
+        if (!modules.has(a as string)) throw new Wrong(`This small Python doesn’t have “${a}”.`, line)
       pile.push({ t: 'module', name: a as string })
+      return
+    }
+    case 'from': {
+      const m = pop() as T.Module,
+        v = w.vars.get(m.name + '::' + a)
+      if (v === undefined)
+        T.raise(
+          'ImportError',
+          `cannot import name '${a}' from '${m.name}' (${w.host?.values.get('cwd') ?? '.'}/${w.program.own.get(m.name)!.file})`,
+        )
+      pile.push(v!)
+      return
+    }
+    case 'blame':
+      w.host!.blame = a as St
+      w.host!.seen.set(a as St, new Map())
+      return
+    case 'peek': {
+      const v = pile[pile.length - 1]
+      w.host!.seen.get(w.host!.blame!)?.set(a as Ex, { v, say: T.repr(v) })
       return
     }
     case 'call': {
@@ -1402,8 +1491,15 @@ export function member(w: World, t: Thread, o: Val, id: string): Val {
       ? ({ t: 'nat', id: 'str.' + id, of: { t: 'tuple', v: [o] } } as Nat)
       : none()
   if (!T.isThing(o)) return none()
+  if (o.t === 'module' && o.own)
+    return (
+      w.vars.get(o.name + '::' + id) ??
+      T.raise('AttributeError', `module '${o.name}' has no attribute '${id}'`)
+    )
   if (o.t === 'module') {
-    const full = o.name + '.' + id
+    const full = o.name + '.' + id,
+      given = w.host?.values.get(full) ?? w.host?.member?.(w, o.name, id)
+    if (given !== undefined) return given
     if (T.errors.has(id) && /^(queue|asyncio|threading|concurrent\.futures)$/.test(o.name))
       return T.errors.get(id)!
     if (modules.has(full)) return { t: 'module', name: full }
@@ -1411,7 +1507,7 @@ export function member(w: World, t: Thread, o: Val, id: string): Val {
     throw new Wrong(`This small Python doesn’t know “${full}”.`, 0)
   }
   if (o.t === 'obj') {
-    const v = o.parts.get(id) ?? part(o.cls, id)
+    const v = o.parts.has(id) ? o.parts.get(id) : part(o.cls, id)
     if (v === undefined) return none()
     return !o.parts.has(id) && T.isThing(v) && v.t === 'fn' ? { t: 'bound', self: o, fn: v } : v
   }
