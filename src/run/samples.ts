@@ -1,4 +1,4 @@
-import { c, docker, html, js, minnow, python, shell, sql, yaml, type Run } from './model.ts'
+import { c, docker, html, js, minnow, python, shell, sql, threads, yaml, type Run } from './model.ts'
 
 // Starting points for the playground. The lessons have their own examples.
 export const samples: [title: string, run: Run][] = [
@@ -217,6 +217,31 @@ repeat 4 {
       'beats = beats - 1  // try beats - 2 ~> beats = beats - 2',
       '/sub (r\\d), \\1, 2/',
       '@see machine cost',
+    ),
+  ],
+  [
+    'Two threads, every order',
+    threads(
+      `
+import threading
+visitors = 0
+
+def count_one():
+    global visitors
+    seen = visitors
+    visitors = seen + 1  # try visitors + 1
+
+left = threading.Thread(target=count_one, name="Left door")
+right = threading.Thread(target=count_one, name="Right door")
+left.start()
+right.start()
+left.join()
+right.join()
+print("Visitors:", visitors)`,
+      'Two people come in, but often only one is counted. Does `visitors + 1` help?',
+      'seen + 1  # try visitors + 1 ~> visitors + 1',
+      'Visitors: 1: 12 of 20',
+      '@orders\n@good Visitors: 2',
     ),
   ],
 ]

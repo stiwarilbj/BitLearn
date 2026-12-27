@@ -142,6 +142,19 @@ export function start(
     })
     return end
   }
+  if (lang === 'threads') {
+    import('./threads/run').then(async ({ threads }) => {
+      if (over) return
+      await threads(
+        code,
+        before,
+        (e) => !over && tell(e),
+        () => over,
+      )
+      if (!over) end()
+    })
+    return end
+  }
   if (lang === 'minnow') {
     import('./minnow/run').then(({ fish }) => {
       if (over) return

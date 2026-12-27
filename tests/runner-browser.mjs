@@ -60,6 +60,10 @@ const jobs = {
       c: ['#include <stdio.h>\nint main() {\n  printf("%d", 6 * 7);\n  return 0;\n}', '42'],
       shell: ['echo one two three | wc -w', /3$/],
       sql: ['SELECT 40 + 2 AS answer;', /42/],
+      threads: [
+        'import threading\nt = threading.Thread(target=lambda: print(6 * 7))\nt.start()\nt.join()',
+        '42',
+      ],
     }
     for (const [lang, [code, want]] of Object.entries(checks)) {
       await pick(lang)
@@ -70,6 +74,15 @@ const jobs = {
       ).trim()
       assert.notEqual(next, got, lang + ' prints the same after a change')
     }
+    await end()
+  },
+  async 'threads show every order and who did what'() {
+    const { page, pick, run, end } = await open()
+    await pick('threads')
+    const got = await run()
+    assert.match(got, /All 6 possible orders/)
+    assert.match(got, /Visitors: 1[^]*4 of 6[^]*Visitors: 2[^]*2 of 6/)
+    assert.equal(await page.locator('.run-orders [data-bad]').count(), 1)
     await end()
   },
   async 'endless loops can be stopped, and errors name their line'() {

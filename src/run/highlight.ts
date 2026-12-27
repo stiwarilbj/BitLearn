@@ -3,7 +3,7 @@ import type { Lang } from './model'
 // Splits code into colored pieces, line by line.
 export type Piece = [kind: '' | 'c' | 's' | 'n' | 'k' | 'f' | 'v', text: string]
 const words = (s: string) => new Set(s.split(' '))
-const keys: Record<Lang, Set<string>> = {
+const keys: Record<Exclude<Lang, 'threads'>, Set<string>> = {
   python: words(
     'and as assert async await break class continue def del elif else except finally for from global if import in is lambda None nonlocal not or pass raise return True False try while with yield',
   ),
@@ -24,7 +24,7 @@ const keys: Record<Lang, Set<string>> = {
   ),
   yaml: words('true false null yes no'),
 }
-const rules: Record<Lang, RegExp> = {
+const rules: Record<Exclude<Lang, 'threads'>, RegExp> = {
   docker:
     /(^\s*#.*)|("(?:\\.|[^"\\\n])*"?|'[^'\n]*'?)|((?<![\w.:/@-])\d+(?![\w.-]))|([A-Za-z_][\w-]*)/gm,
   yaml: /((?<=^|\s)#.*)|("(?:\\.|[^"\\\n])*"?|(?<![\w])'[^'\n]*'?)|((?<![\w.:/-])\d[\d.]*(?:m|Ki|Mi|Gi|%|s)?(?![\w.:-]))|([A-Za-z_][\w./-]*)/gm,
@@ -38,7 +38,8 @@ const rules: Record<Lang, RegExp> = {
   minnow: /(\/\/.*)|("[^"\n]*"?)|(\b\d+\b)|([A-Za-z_]\w*)/g,
   html: /(<!--[^]*?(?:-->|$)|\/\*[^]*?(?:\*\/|$)|(?<=^|\s)\/\/.*)|("[^"\n]*"?|'[^'\n]*'?)|((?<![\w-])\d[\d.]*(?:px|em|rem|%|fr|ms|s|vw|vh)?(?![\w-]))|(<\/?[\w-]+|\/?>|[A-Za-z][\w-]*(?=\s*[:=]))/gm,
 }
-export function pieces(code: string, lang: Lang): Piece[][] {
+export function pieces(code: string, of: Lang): Piece[][] {
+  const lang = of === 'threads' ? 'python' : of
   const out: Piece[][] = [[]]
   const push = (kind: Piece[0], text: string) =>
     text.split('\n').forEach((s, i) => {

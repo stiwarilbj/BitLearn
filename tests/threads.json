@@ -1,0 +1,95 @@
+{
+ "python": "Python 3.13.18",
+ "programs": [
+  {
+   "name": "numbers",
+   "code": "print(7 / 2, 7 // 2, -7 // 2, 7 % 3, -7 % 3, 2 ** 10, 2 ** -1, 10 / 5)\nprint(1_000_000, 3.0, 1e20, 0.1 + 0.2, 1 / 3, round(2.5), round(3.14159, 2), abs(-4.5))\nprint(5 & 3, 5 | 3, 5 ^ 3, 1 << 4, 100 >> 2, ~5, True + True)\nprint(min(3, 1, 2), max([4, 9, 2]), sum([1, 2.5]), divmod(17, 5), int(\"42\") + int(3.9), float(\"2.5\"))\nprint(1 < 2 < 3, 1 < 3 < 2, not 0, 3 == 3.0, \"a\" < \"b\", [1, 2] < [1, 3])",
+   "out": "3.5 3 -4 1 2 1024 0.5 2.0\n1000000 3.0 1e+20 0.30000000000000004 0.3333333333333333 2 3.14 4.5\n1 7 6 16 25 -6 2\n1 9 3.5 (3, 2) 45 2.5\nTrue False True True True True"
+  },
+  {
+   "name": "texts",
+   "code": "name = 'Mara'\nprint(f\"{name:>8}|{name:<8}|{name:^8}|{name!r}|{3.14159:.2f}|{1234567:,}|{7:03d}|{0.256:.1%}|{name=}\")\nprint(\"a,b,c\".split(\",\"), \"-\".join([\"x\", \"y\"]), \"  hi \".strip(), \"Fox\".upper(), \"Fox\".lower(), \"fox king\".title())\nprint(\"fox\" in \"the fox\", name[0], name[-1], name[1:3], name[::-1], len(name), \"ab\" * 3)\nprint('it\\'s', \"tab\\there\", \"\"\"two\nlines\"\"\", 'a' 'b')\nprint(\"banana\".count(\"a\"), \"banana\".find(\"n\"), \"banana\".replace(\"a\", \"o\"), \"7\".isdigit(), \"x\".rjust(4, \".\"), \"x\".ljust(3) + \"|\", \"ab\".center(7) + \"|\")",
+   "out": "    Mara|Mara    |  Mara  |'Mara'|3.14|1,234,567|007|25.6%|name='Mara'\n['a', 'b', 'c'] x-y hi FOX fox Fox King\nTrue M a ar araM 4 ababab\nit's tab\there two\nlines ab\n3 2 bonono True ...x x  |    ab  |"
+  },
+  {
+   "name": "lists",
+   "code": "a = [3, 1, 2]\na.append(5)\na.sort()\nprint(a, sorted(a, reverse=True), sorted([\"bb\", \"a\", \"ccc\"], key=len), a[1:], a[:-1], a[-2])\nb, *rest = a\nfirst, (x, y) = 1, (2, 3)\nprint(b, rest, first, x, y, [n * n for n in a if n % 2], {n: n + 1 for n in range(3)}, {1, 2, 2})\na[0] = 10\na += [7]\ndel a[1]\nprint(a, a.index(3), a.count(7), 3 in a, a.pop(), a.pop(0), a, list(range(5, 0, -2)), list(reversed(a)))\nprint(list(zip([1, 2], \"ab\")), list(enumerate(\"xy\", 1)), any([0, 1]), all([]), [0] * 3, (1,), ())\nprint([[i, j] for i in range(2) for j in range(2) if i != j], list(map(lambda v: v * 2, [1, 2])))",
+   "out": "[1, 2, 3, 5] [5, 3, 2, 1] ['a', 'bb', 'ccc'] [2, 3, 5] [1, 2, 3] 3\n1 [2, 3, 5] 1 2 3 [1, 9, 25] {0: 1, 1: 2, 2: 3} {1, 2}\n[3, 5] 1 1 True 7 10 [3, 5] [5, 3, 1] [5, 3]\n[(1, 'a'), (2, 'b')] [(1, 'x'), (2, 'y')] True True [0, 0, 0] (1,) ()\n[[0, 1], [1, 0]] [2, 4]"
+  },
+  {
+   "name": "dicts",
+   "code": "from collections import Counter, defaultdict, deque\nd = {\"fox\": 2, \"king\": 5}\nd[\"owl\"] = d.get(\"owl\", 0) + 1\nprint(d, len(d), \"fox\" in d, list(d), list(d.values()), sorted(d.items(), key=lambda p: -p[1]), d.pop(\"fox\"), d)\nfor name, count in d.items():\n    print(name, count)\nc = Counter(\"banana\")\nprint(c[\"a\"], c[\"z\"], c.most_common(1))\ng = defaultdict(list)\ng[\"a\"].append(1)\nprint(dict(g), {\"a\": [1, None, True, 2.0, \"x\"]})\nq = deque([1, 2, 3], maxlen=3)\nq.append(4)\nprint(q.popleft(), q, len(q))",
+   "out": "{'king': 5, 'owl': 1} 3 True ['fox', 'king', 'owl'] [2, 5, 1] [('king', 5), ('fox', 2), ('owl', 1)] 2 {'king': 5, 'owl': 1}\nking 5\nowl 1\n3 0 [('a', 3)]\n{'a': [1]} {'a': [1, None, True, 2.0, 'x']}\n2 deque([3, 4], maxlen=3) 2"
+  },
+  {
+   "name": "flow",
+   "code": "def fizz(n, other=\"-\", *more):\n    if n % 3 == 0:\n        return \"fizz\"\n    elif n % 5 == 0:\n        return \"buzz\"\n    return other\nprint([fizz(n) for n in range(1, 7)], fizz(1, other=\"x\"), fizz(7, \"y\", 1, 2))\nn = 0\nwhile True:\n    n += 1\n    if n == 2:\n        continue\n    if n > 4:\n        break\n    print(\"n\", n)\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)\nelse:\n    print(\"whole\")\nwhile n > 100:\n    pass\nelse:\n    print(\"not once\")",
+   "out": "['-', '-', 'fizz', '-', 'buzz', 'fizz'] x y\nn 1\nn 3\nn 4\n0 0\n1 0\n2 0\nwhole\nnot once"
+  },
+  {
+   "name": "errors",
+   "code": "def risky(kind):\n    try:\n        if kind == 0:\n            raise ValueError(\"bad value\")\n        if kind == 1:\n            return [][3]\n        if kind == 2:\n            return {}[\"x\"]\n        if kind == 3:\n            return 1 / 0\n        return \"fine\"\n    except (ValueError, IndexError) as e:\n        return f\"{type(e).__name__}: {e}\"\n    except KeyError as e:\n        return repr(e)\n    finally:\n        print(\"finally\", kind)\nfor k in range(3):\n    print(risky(k))\ntry:\n    risky(3)\nexcept ZeroDivisionError as problem:\n    print(\"outer\", problem)\nprint(risky(4))\nclass Empty(Exception):\n    pass\ntry:\n    try:\n        raise Empty(\"shelf\")\n    except Empty:\n        raise\nexcept Exception as e:\n    print(type(e).__name__, e, isinstance(e, Empty), isinstance(e, ValueError))\ndef loop():\n    for i in range(5):\n        try:\n            if i == 1:\n                continue\n            if i == 3:\n                return i\n        finally:\n            print(\"end of\", i)\nprint(loop())",
+   "out": "finally 0\nValueError: bad value\nfinally 1\nIndexError: list index out of range\nfinally 2\nKeyError('x')\nfinally 3\nouter division by zero\nfinally 4\nfine\nEmpty shelf True False\nend of 0\nend of 1\nend of 2\nend of 3\n3"
+  },
+  {
+   "name": "classes",
+   "code": "class Puppet:\n    strings = 4\n    def __init__(self, name, height=30):\n        self.name = name\n        self.height = height\n    def grow(self, by=1):\n        self.height += by\n        return self\n    def __str__(self):\n        return f\"{self.name} ({self.height})\"\nclass Dragon(Puppet):\n    strings = 9\n    def grow(self, by=1):\n        self.height = self.height * 2\n        return self\nfox = Puppet(\"Fox\")\nfox.grow().grow(5)\nfire = Dragon(\"Fire\", height=50)\nprint(fox, fire.grow(), fox.strings, fire.strings, Puppet.strings, isinstance(fire, Puppet), str(fox))\ngrow = fox.grow\ngrow(100)\nprint(fox.height)\nclass Note:\n    def __enter__(self):\n        print(\"in\")\n        return 5\n    def __exit__(self, kind, error, trace):\n        print(\"out\", kind is None)\n        return kind is ValueError\nwith Note() as n:\n    print(n)\nwith Note():\n    raise ValueError(\"swallowed\")\ndef deep():\n    with Note():\n        return \"from inside\"\nprint(deep())",
+   "out": "Fox (36) Fire (100) 4 9 4 True Fox (36)\n136\nin\n5\nout True\nin\nout False\nin\nout True\nfrom inside"
+  },
+  {
+   "name": "closures",
+   "code": "def counter():\n    n = 0\n    def up():\n        nonlocal n\n        n += 1\n        return n\n    return up\na, b = counter(), counter()\nprint(a(), a(), b())\nadders = [lambda x, k=k: x + k for k in range(3)]\nprint([f(10) for f in adders])\nlate = [lambda: k for k in range(3)]\nprint([f() for f in late])\ntotal = 0\ndef add(n):\n    global total\n    total += n\nadd(3)\nadd(4)\nprint(total, sum(x * x for x in range(4)), max((len(w), w) for w in [\"ab\", \"c\"]))",
+   "out": "1 2 1\n[10, 11, 12]\n[2, 2, 2]\n7 14 (2, 'ab')"
+  },
+  {
+   "name": "semaphore and event",
+   "code": "import threading, time\nlanterns = threading.Semaphore(2)\nprint(lanterns.acquire(), lanterns.acquire(blocking=False), lanterns.acquire(blocking=False), lanterns.acquire(timeout=0.01))\nlanterns.release()\nprint(lanterns.acquire(timeout=1))\nready = threading.Event()\nprint(ready.is_set(), ready.wait(timeout=0.01))\ndef light():\n    time.sleep(0.05)\n    ready.set()\nt = threading.Thread(target=light)\nt.start()\nprint(ready.wait(), ready.is_set(), t.name)\nt.join()\nprint(t.is_alive(), threading.current_thread().name == \"MainThread\")\nlock = threading.Lock()\nprint(lock.locked(), lock.acquire(), lock.locked(), lock.acquire(False))\nlock.release()\nagain = threading.RLock()\nwith again:\n    with again:\n        print(\"twice\")\ntry:\n    lock.release()\nexcept RuntimeError as e:\n    print(e)",
+   "out": "True True False False\nTrue\nFalse False\nTrue True Thread-1 (light)\nFalse True\nFalse True True False\ntwice\nrelease unlocked lock"
+  },
+  {
+   "name": "barrier and condition",
+   "code": "import threading, time\ngate = threading.Barrier(3)\nseen = []\ndef come(n):\n    time.sleep(n * 0.03)\n    seen.append((\"before\", n))\n    gate.wait()\n    time.sleep(n * 0.03)\n    seen.append((\"after\", n))\ncrew = [threading.Thread(target=come, args=(n,)) for n in range(3)]\nfor t in crew: t.start()\nfor t in crew: t.join()\nprint(seen)\ncue = threading.Condition()\nstage = []\ndef wait():\n    with cue:\n        cue.wait_for(lambda: len(stage) == 2)\n        print(\"go\", stage)\ndef bring(what, nap):\n    time.sleep(nap)\n    with cue:\n        stage.append(what)\n        cue.notify_all()\nall = [threading.Thread(target=wait), threading.Thread(target=bring, args=(\"moon\", 0.02)), threading.Thread(target=bring, args=(\"tree\", 0.06))]\nfor t in all: t.start()\nfor t in all: t.join()\nwith cue:\n    print(cue.wait(timeout=0.01))",
+   "out": "[('before', 0), ('before', 1), ('before', 2), ('after', 0), ('after', 1), ('after', 2)]\ngo ['moon', 'tree']\nFalse"
+  },
+  {
+   "name": "queue",
+   "code": "import threading, queue, time\nshelf = queue.Queue(maxsize=2)\ndef make():\n    for n in range(4):\n        shelf.put(n)\n    shelf.put(None)\ndef use():\n    while True:\n        item = shelf.get()\n        if item is None:\n            break\n        print(\"got\", item)\n        shelf.task_done()\na = threading.Thread(target=make)\nb = threading.Thread(target=use)\na.start(); b.start()\na.join(); b.join()\nprint(shelf.empty(), shelf.qsize())\ntry:\n    shelf.get(timeout=0.01)\nexcept queue.Empty:\n    print(\"nothing there\")\ntry:\n    for n in range(3): shelf.put_nowait(n)\nexcept queue.Full:\n    print(\"full\")\np = queue.PriorityQueue()\nfor x in [(3, \"c\"), (1, \"a\"), (2, \"b\")]: p.put(x)\nprint(p.get(), p.get()[1])",
+   "out": "got 0\ngot 1\ngot 2\ngot 3\nTrue 0\nnothing there\nfull\n(1, 'a') b"
+  },
+  {
+   "name": "pool",
+   "code": "from concurrent.futures import ThreadPoolExecutor, wait\nimport time\ndef work(n):\n    time.sleep(0.02 * n)\n    if n == 3:\n        raise ValueError(\"three\")\n    return n * 10\nwith ThreadPoolExecutor(max_workers=2) as pool:\n    jobs = [pool.submit(work, n) for n in range(5)]\n    print(jobs[2].result(), jobs[0].done())\n    try:\n        jobs[3].result()\n    except ValueError as e:\n        print(\"failed:\", e)\n    done, rest = wait(jobs)\n    print(len(done), len(rest))\nprint(list(ThreadPoolExecutor(3).map(work, [2, 1])))",
+   "out": "20 True\nfailed: three\n5 0\n[20, 10]"
+  },
+  {
+   "name": "async order",
+   "code": "import asyncio\nasync def say(name, times):\n    for i in range(times):\n        print(name, i)\n        await asyncio.sleep(0)\n    return name\nasync def main():\n    a = asyncio.create_task(say(\"a\", 3))\n    b = asyncio.create_task(say(\"b\", 2))\n    print(\"made\")\n    print(await say(\"c\", 1))\n    print(await a, await b)\n    print(await asyncio.gather(say(\"d\", 2), say(\"e\", 1), return_exceptions=True))\nasyncio.run(main())",
+   "out": "made\nc 0\na 0\nb 0\nc\na 1\nb 1\na 2\na b\nd 0\ne 0\nd 1\n['d', 'e']"
+  },
+  {
+   "name": "async sleep and queue",
+   "code": "import asyncio\nasync def cook(shelf):\n    for n in range(3):\n        await asyncio.sleep(0.02)\n        await shelf.put(n)\n        print(\"cooked\", n)\n    await shelf.put(None)\nasync def eat(shelf):\n    while (dish := await shelf.get()) is not None:\n        print(\"ate\", dish)\nasync def main():\n    shelf = asyncio.Queue(maxsize=1)\n    await asyncio.gather(cook(shelf), eat(shelf))\n    print(\"done\")\nasyncio.run(main())",
+   "out": "cooked 0\nate 0\ncooked 1\nate 1\ncooked 2\nate 2\ndone"
+  },
+  {
+   "name": "async lock and semaphore",
+   "code": "import asyncio\ncrown = asyncio.Lock()\ntwo = asyncio.Semaphore(2)\nasync def act(name):\n    async with crown:\n        print(name, \"in\")\n        await asyncio.sleep(0.01)\n        print(name, \"out\")\nasync def fetch(n):\n    async with two:\n        print(\"start\", n)\n        await asyncio.sleep(0.02)\n        print(\"end\", n)\nasync def main():\n    await asyncio.gather(act(\"a\"), act(\"b\"))\n    await asyncio.gather(*[fetch(n) for n in range(4)])\nasyncio.run(main())",
+   "out": "a in\na out\nb in\nb out\nstart 0\nstart 1\nend 0\nend 1\nstart 2\nstart 3\nend 2\nend 3"
+  },
+  {
+   "name": "async errors",
+   "code": "import asyncio\nasync def fail(after):\n    await asyncio.sleep(after)\n    raise ValueError(f\"after {after}\")\nasync def long(name):\n    try:\n        await asyncio.sleep(10)\n    except asyncio.CancelledError:\n        print(name, \"is stopped\")\n        raise\n    finally:\n        print(name, \"cleans up\")\nasync def main():\n    try:\n        await asyncio.gather(fail(0.01), long(\"one\"))\n    except ValueError as e:\n        print(\"gather:\", e)\n    try:\n        async with asyncio.TaskGroup() as group:\n            group.create_task(long(\"two\"))\n            group.create_task(fail(0.01))\n        print(\"never\")\n    except ExceptionGroup as e:\n        print(\"group:\", [str(x) for x in e.exceptions])\n    try:\n        async with asyncio.timeout(0.01):\n            await long(\"three\")\n    except TimeoutError:\n        print(\"too long\")\n    try:\n        await asyncio.wait_for(long(\"four\"), 0.01)\n    except TimeoutError:\n        print(\"too long again\")\n    t = asyncio.create_task(long(\"five\"))\n    await asyncio.sleep(0)\n    t.cancel()\n    try:\n        await t\n    except asyncio.CancelledError:\n        print(\"five is gone\", t.cancelled())\n    print(await asyncio.gather(fail(0), return_exceptions=True))\nasyncio.run(main())",
+   "out": "gather: after 0.01\ntwo is stopped\ntwo cleans up\ngroup: ['after 0.01']\nthree is stopped\nthree cleans up\ntoo long\nfour is stopped\nfour cleans up\ntoo long again\nfive is stopped\nfive cleans up\nfive is gone True\n[ValueError('after 0')]\none is stopped\none cleans up"
+  },
+  {
+   "name": "async events",
+   "code": "import asyncio\nasync def waiter(name, ready):\n    print(name, \"waits\")\n    await ready.wait()\n    print(name, \"goes\")\nasync def main():\n    ready = asyncio.Event()\n    tasks = [asyncio.create_task(waiter(n, ready)) for n in \"xy\"]\n    await asyncio.sleep(0.01)\n    ready.set()\n    print(\"set\")\n    await asyncio.gather(*tasks)\n    async def slow(n):\n        await asyncio.sleep(n / 100)\n        return n\n    for first in asyncio.as_completed([slow(3), slow(1), slow(2)]):\n        print(await first)\nasyncio.run(main())",
+   "out": "x waits\ny waits\nset\nx goes\ny goes\n1\n2\n3"
+  },
+  {
+   "name": "local",
+   "code": "import threading\nmine = threading.local()\nmine.name = \"main\"\ndef work(n):\n    mine.name = f\"worker {n}\"\n    print(mine.name)\nfor n in range(2):\n    t = threading.Thread(target=work, args=[n], daemon=True)\n    t.start()\n    t.join()\nprint(mine.name)",
+   "out": "worker 0\nworker 1\nmain"
+  }
+ ]
+}

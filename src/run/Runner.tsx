@@ -28,6 +28,7 @@ import {
 } from './model'
 import { start, webpage } from './engine'
 import { pieces } from './highlight'
+import { LaneView, OrderView } from './Threads'
 import './run.css'
 
 const colors = ['#3f7de8', '#e0702f', '#12a66a', '#a35be0', '#d9a514', '#e0528b']
@@ -35,6 +36,8 @@ const tidy = (n: number) =>
   Math.abs(n) >= 1e6 || (n && Math.abs(n) < 0.001)
     ? n.toExponential(1)
     : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
+
+const isPython = (l: Lang) => l === 'python' || l === 'threads'
 
 // The simulators of the compiler course use it as well, with lines that light up.
 export function Editor({
@@ -103,7 +106,7 @@ export function Editor({
             out()
           } else if (e.key === 'Tab') {
             e.preventDefault()
-            const step = lang === 'python' ? 4 : 2
+            const step = isPython(lang) ? 4 : 2
             if (!e.shiftKey) insert(' '.repeat(step - (line.length % step)))
             else {
               const from = a - line.length,
@@ -117,7 +120,7 @@ export function Editor({
             const pad = line.match(/^ */)![0]
             if (!pad && !/[:{([]\s*$/.test(line)) return
             e.preventDefault()
-            insert('\n' + pad + (/[:{([]\s*$/.test(line) ? (lang === 'python' ? '    ' : '  ') : ''))
+            insert('\n' + pad + (/[:{([]\s*$/.test(line) ? (isPython(lang) ? '    ' : '  ') : ''))
           }
         }}
       />
@@ -403,6 +406,9 @@ function Ahead({ r }: { r: Run }) {
       </p>
     )
   }
+  // Lines with @ are notes for the machine, not code.
+  const code = isPython(r.lang) ? r.before.replace(/^@[a-z]+( .*)?\n?/gm, '').trimEnd() : r.before
+  if (!code) return null
   return (
     <details className="run-ahead">
       <summary>
@@ -410,7 +416,7 @@ function Ahead({ r }: { r: Run }) {
         Code that runs first
       </summary>
       <pre>
-        {pieces(r.before, r.lang).map((l, i) => (
+        {pieces(code, r.lang).map((l, i) => (
           <span key={i}>
             {l.map(([k, s], j) => (k ? <i key={j} className={'run-' + k} children={s} /> : s))}
             {'\n'}
@@ -518,6 +524,10 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <Board key={i} g={e.grid} />
     ) : e.lamp ? (
       <Lamp key={i} film={e.lamp} />
+    ) : e.lanes ? (
+      <LaneView key={i} l={e.lanes} />
+    ) : e.orders ? (
+      <OrderView key={i} o={e.orders} />
     ) : e.out !== undefined ? (
       <span
         key={i}

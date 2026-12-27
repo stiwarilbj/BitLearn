@@ -3,8 +3,10 @@ import { curly } from '../read/quotes.ts'
 // Programs that run inside a lesson. Python is MicroPython, SQL is SQLite, JavaScript and web pages
 // use the browser's own engine, and C and the shell are small versions from this folder. A Dockerfile
 // or a YAML file goes to the practice Docker and Kubernetes in harbor/. Minnow, the language of the
-// compiler course, has a compiler of its own in minnow/.
-export type Lang = 'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml' | 'minnow'
+// compiler course, has a compiler of its own in minnow/. Python with threads runs on the machine in
+// threads/, which can also try every order of steps.
+export type Lang =
+  'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml' | 'minnow' | 'threads'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -22,6 +24,23 @@ export type Run = {
 export type Table = { columns: string[]; rows: (string | number | null)[][]; more?: number }
 export type Chart = { kind: 'line' | 'bars'; title: string; rows: [string, number | number[]][] }
 export type Cells = { title: string; rows: (string | number)[][] }
+// Who did what, one step per row
+export type Lanes = {
+  title?: string
+  names: string[]
+  steps: { who: number; say: string; line?: number; kind: string }[]
+  more?: number
+}
+// How a program can end, counted over all orders of its steps or over many runs
+export type Orders = {
+  total?: string
+  runs?: string
+  states?: number
+  endless?: boolean
+  cut?: boolean
+  rows: { say: string; count?: string; share?: number; bad?: boolean }[]
+  more?: number
+}
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
@@ -31,6 +50,8 @@ export type Event = {
   grid?: Cells
   // How long a lamp is on and off
   lamp?: [on: boolean, beats: number][]
+  lanes?: Lanes
+  orders?: Orders
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -47,6 +68,7 @@ export const languages: Record<Lang, string> = {
   docker: 'Dockerfile',
   yaml: 'YAML',
   minnow: 'Minnow',
+  threads: 'Python with threads',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -78,6 +100,7 @@ export const shell = make('shell')
 export const docker = make('docker')
 export const yaml = make('yaml')
 export const minnow = make('minnow')
+export const threads = make('threads')
 
 // The lines in front of a Dockerfile or a YAML file: its name, the setup and the commands
 export function manifest({ lang, before }: { lang: Lang; before: string }) {
@@ -94,6 +117,19 @@ export function manifest({ lang, before }: { lang: Lang; before: string }) {
 export const repaired = (r: Run) => r.fix.reduce((s, [from, to]) => s.replace(from, () => to), r.code)
 export const lit = (l: NonNullable<Event['lamp']>) =>
   'Lamp: ' + l.map(([on, n]) => (on ? 'light ' : 'dark ') + n).join(', ')
+// Every order: 6
+// Sold: 2: 2 of 6
+export const tally = (o: Orders) => [
+  o.runs
+    ? `Runs: ${o.runs}`
+    : o.total
+      ? `Every order: ${o.total}`
+      : o.cut
+        ? 'Many orders'
+        : 'Orders without end',
+  ...o.rows.map((r) => r.say + (r.count ? `: ${r.count} of ${o.runs ?? o.total}` : ': possible')),
+  ...(o.endless ? ['It can go on forever.'] : []),
+]
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list
@@ -110,9 +146,13 @@ export const printed = (list: Event[]) =>
             ? e.grid.rows.map((r) => r.join(' '))
             : e.lamp
               ? [lit(e.lamp)]
-              : e.error
-                ? ['Error: ' + e.error.text]
-                : [],
+              : e.lanes
+                ? e.lanes.steps.map((s) => `${e.lanes!.names[s.who]} ${s.say}`)
+                : e.orders
+                  ? tally(e.orders)
+                  : e.error
+                    ? ['Error: ' + e.error.text]
+                    : [],
     )
     .join('\n')
 export function reached(want: string, list: Event[]) {

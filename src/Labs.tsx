@@ -137,7 +137,7 @@ const labs = [
   [
     'Code playground',
     'code',
-    'Run Python, JavaScript, SQL, HTML, C, shell commands, a Dockerfile or a Kubernetes manifest, change anything you like and see what happens.',
+    'Run Python, JavaScript and Python with threads, SQL, HTML, C, shell commands, a Dockerfile or a Kubernetes manifest, change anything you like and see what happens.',
     8,
   ],
 ] as const

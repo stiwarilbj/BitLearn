@@ -613,3 +613,108 @@
 .run-line.lit {
   background: color-mix(in srgb, #ffd257 32%, transparent);
 }
+
+/* Threads: a rail with one track each, and a dot on the track of whoever moves */
+.run-lanes ol,
+.run-orders ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.run-lanes li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 10px;
+  align-items: baseline;
+  line-height: 1.35;
+}
+.run-lanes li > span:nth-child(2) {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.run-lanes b {
+  color: color-mix(in srgb, var(--who) 72%, var(--ink));
+}
+.run-lanes [data-kind='write'],
+.run-lanes [data-kind='say'] {
+  font-weight: 600;
+}
+.run-lanes [data-kind='bad'],
+.run-lanes [data-kind='bad'] b {
+  color: #b3261e;
+}
+.dark .run-lanes [data-kind='bad'],
+.dark .run-lanes [data-kind='bad'] b {
+  color: #ff9d8c;
+}
+.run-lanes small,
+.run-orders small {
+  color: var(--soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.run-rail {
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(var(--lanes), 14px);
+}
+.run-rail i {
+  justify-self: center;
+  width: 2px;
+  background: var(--line);
+}
+.run-rail::after {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--at) * 14px + 2px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--who);
+  content: '';
+}
+[data-kind='wait'] .run-rail::after,
+[data-kind='sleep'] .run-rail::after {
+  box-sizing: border-box;
+  border: 2px solid var(--who);
+  background: var(--bg);
+}
+.run-orders li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 5px 0;
+}
+.run-orders li > span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  overflow-wrap: anywhere;
+}
+.run-orders li > i {
+  --good: #12a66a;
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--good) var(--share), var(--line) var(--share));
+}
+.run-orders [data-bad] > span {
+  color: #b3261e;
+}
+.dark .run-orders [data-bad] > span {
+  color: #ff9d8c;
+}
+.run-orders [data-bad] > i {
+  --good: #d8493c;
+}
+.run .run-more {
+  padding-top: 4px;
+  color: var(--soft);
+  font-size: 15px;
+}
+.run .run-more.bad {
+  color: #b3261e;
+}
+.dark .run .run-more.bad {
+  color: #ff9d8c;
+}
