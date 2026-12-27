@@ -1,17 +1,79 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { Cloud, Download, Upload, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronDown, Download, Settings, Upload, UserRound } from 'lucide-react'
 import { loadIdentity, authorize, clientPattern, synchronize } from './drive'
 import { merge, validate, type Progress } from './progress'
-type Props = { p: Progress; add: (incoming: Progress) => void }
+type Props = { page: string; p: Progress; add: (incoming: Progress) => void }
 const buildId = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
-function isBackdrop({ target, currentTarget, clientX, clientY }: MouseEvent<HTMLDialogElement>) {
-  if (target !== currentTarget) return false
-  const { left, right, top, bottom } = currentTarget.getBoundingClientRect()
-  return clientX < left || clientX >= right || clientY < top || clientY >= bottom
+const profileLinks = [
+  ['profile', 'Profile', UserRound],
+  ['settings', 'Settings', Settings],
+] as const
+
+export function ProfileMenu({ page }: { page: string }) {
+  const [open, setOpen] = useState(false)
+  const menu = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    const outside = (e: PointerEvent) => {
+      if (e.target instanceof Node && !menu.current?.contains(e.target)) close()
+    }
+    document.addEventListener('pointerdown', outside)
+    window.addEventListener('hashchange', close)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      window.removeEventListener('hashchange', close)
+    }
+  }, [open])
+  return (
+    <div
+      className="profile-menu"
+      ref={menu}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(e) => {
+        if (open && e.key === 'Escape') {
+          setOpen(false)
+          trigger.current?.focus()
+        }
+      }}
+    >
+      <button
+        className="profile-trigger"
+        ref={trigger}
+        aria-expanded={open}
+        aria-controls="profile-links"
+        onClick={() => setOpen(!open)}
+      >
+        <UserRound size={18} />
+        Profile
+        <ChevronDown size={16} />
+      </button>
+      <div className="profile-links" id="profile-links" hidden={!open}>
+        {profileLinks.map(([path, label, Icon]) => (
+          <a
+            key={path}
+            href={'#' + path}
+            aria-current={page === path ? 'page' : undefined}
+            onClick={() => {
+              setOpen(false)
+              if (page === path) trigger.current?.focus()
+            }}
+          >
+            <Icon size={18} />
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
+  )
 }
-export function Account({ p, add }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const pressedBackdrop = useRef(false)
+
+export function Account({ page, p, add }: Props) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  const restore = useRef<HTMLInputElement>(null)
   const [id, client] = useState(() => {
     try {
       return buildId || localStorage.getItem('bitlearn.client') || ''
@@ -25,24 +87,27 @@ export function Account({ p, add }: Props) {
   const [message, notify] = useState('')
   // Loading Google Identity can finish after an offline import.
   const [backupMessage, reportBackup] = useState('')
-  const [open, setOpen] = useState(false)
   const [retry, repeat] = useState(0)
   const syncing = useRef(false)
   const latest = useRef(p)
   const synced = useRef('')
   const valid = clientPattern.test(id)
+  const settings = page === 'settings'
+  useEffect(() => {
+    heading.current?.focus()
+  }, [page])
   useEffect(() => {
     latest.current = p
   }, [p])
   useEffect(() => {
-    if (open && valid && !ready)
+    if (settings && valid && !ready)
       loadIdentity()
         .then(() => {
           prepare(true)
           notify('')
         })
         .catch((e) => notify(e.message))
-  }, [open, valid, ready, retry])
+  }, [settings, valid, ready, retry])
   async function sync(key: string) {
     if (syncing.current) return
     syncing.current = true
@@ -96,48 +161,43 @@ export function Account({ p, add }: Props) {
     a.click()
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
+  if (page === 'profile')
+    return (
+      <main className="page account-page">
+        <h1 ref={heading} tabIndex={-1}>
+          Profile
+        </h1>
+        <section className="account-panel" aria-labelledby="profile-progress">
+          <h2 id="profile-progress">Your learning progress</h2>
+          <dl className="profile-stats">
+            <div>
+              <dt>Lessons completed</dt>
+              <dd>{Object.values(p.work).filter((lesson) => lesson.finished).length}</dd>
+            </div>
+            <div>
+              <dt>Bookmarks</dt>
+              <dd>{Object.values(p.stars).filter((star) => star > 0).length}</dd>
+            </div>
+          </dl>
+        </section>
+        <section className="account-panel" aria-labelledby="profile-drive">
+          <h2 id="profile-drive">Google Drive</h2>
+          <p>{token ? 'Connected to Google Drive.' : 'Google Drive is not connected.'}</p>
+          <a className="account-link" href="#settings">
+            Manage settings
+          </a>
+        </section>
+      </main>
+    )
+  if (!settings) return null
   return (
-    <>
-      <button
-        className="sign"
-        onClick={() => {
-          setOpen(true)
-          dialog.current?.showModal()
-        }}
-      >
-        {token ? (
-          <>
-            <Cloud size={18} />
-            Sync
-          </>
-        ) : (
-          'Sign in'
-        )}
-      </button>
-      <dialog
-        ref={dialog}
-        onPointerDown={(e) => {
-          pressedBackdrop.current = e.isPrimary && e.button === 0 && isBackdrop(e)
-        }}
-        onClick={(e) => {
-          if (pressedBackdrop.current && isBackdrop(e)) e.currentTarget.close()
-          pressedBackdrop.current = false
-        }}
-        onClose={() => {
-          pressedBackdrop.current = false
-          setOpen(false)
-          reportBackup('')
-        }}
-        aria-labelledby="save"
-      >
-        <button className="close" aria-label="Close" onClick={() => dialog.current?.close()}>
-          <X />
-        </button>
-        <h2 id="save">Keep your progress</h2>
-        <p>
-          Lessons save on this browser. Connect Google to merge this device’s progress and bookmarks with
-          BitLearn’s private folder in your Drive.
-        </p>
+    <main className="page account-page">
+      <h1 ref={heading} tabIndex={-1}>
+        Settings
+      </h1>
+      <section className="account-panel" aria-labelledby="settings-drive">
+        <h2 id="settings-drive">Google Drive sync</h2>
+        <p>Sync your lesson progress and bookmarks through BitLearn’s private folder in Google Drive.</p>
         {!token ? (
           <>
             {!buildId && (
@@ -166,13 +226,11 @@ export function Account({ p, add }: Props) {
                 />
               </details>
             )}
-            <button
-              className="pill"
-              disabled={!valid}
-              onClick={() => (ready ? connect() : repeat((n) => n + 1))}
-            >
-              {valid && !ready ? 'Load Google sign-in' : 'Continue with Google'}
-            </button>
+            <div className="actions">
+              <button disabled={!valid} onClick={() => (ready ? connect() : repeat((n) => n + 1))}>
+                {valid && !ready ? 'Load Google sign-in' : 'Continue with Google'}
+              </button>
+            </div>
           </>
         ) : (
           <div className="actions">
@@ -193,15 +251,16 @@ export function Account({ p, add }: Props) {
         <div className="small" role="status">
           {message}
         </div>
-        <hr />
-        <h3>Offline backup</h3>
+      </section>
+      <section className="account-panel" aria-labelledby="settings-backup">
+        <h2 id="settings-backup">Offline backup</h2>
         <p>Move a copy between computers. Importing keeps your completed lessons.</p>
         <div className="actions">
           <button onClick={backup}>
             <Download />
             Export
           </button>
-          <button onClick={() => document.getElementById('restore')?.click()}>
+          <button onClick={() => restore.current?.click()}>
             <Upload />
             Import
           </button>
@@ -211,6 +270,7 @@ export function Account({ p, add }: Props) {
         </div>
         <input
           hidden
+          ref={restore}
           type="file"
           accept="application/json,.json"
           id="restore"
@@ -227,7 +287,7 @@ export function Account({ p, add }: Props) {
             }
           }}
         />
-      </dialog>
-    </>
+      </section>
+    </main>
   )
 }

@@ -168,7 +168,10 @@ try {
   await context.route('https://accounts.google.com/**', (route) =>
     route.fulfill({ contentType: 'text/javascript', body: '' }),
   )
-  await button('Sign in').click()
+  await button('Profile').click()
+  await page.getByRole('link', { name: 'Profile', exact: true }).click()
+  await page.getByRole('heading', { name: 'Your learning progress', exact: true }).waitFor()
+  await page.getByRole('link', { name: 'Manage settings', exact: true }).click()
   const download = page.waitForEvent('download')
   await button('Export').click()
   const path = await (await download).path()
@@ -177,10 +180,10 @@ try {
     route.fulfill({ contentType: 'text/javascript', body: '' }),
   )
   await page2.goto(url)
-  await page2.getByRole('button', { name: 'Sign in' }).click()
+  await page2.getByRole('button', { name: 'Profile', exact: true }).click()
+  await page2.getByRole('link', { name: 'Settings', exact: true }).click()
   await page2.locator('#restore').setInputFiles(path)
   await page2.getByText('Backup merged with local progress.').waitFor()
-  await page2.getByRole('button', { name: 'Close', exact: true }).click()
   await page2.getByRole('link', { name: 'Learn', exact: true }).click()
   await page2.getByRole('button', { name: 'Review course' }).waitFor()
   console.log('PASS map, authoring, fresh browser progress transfer')

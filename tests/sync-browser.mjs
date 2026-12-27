@@ -49,13 +49,22 @@ try {
     return page
   }
   const click = (page, name) => page.getByRole('button', { name, exact: true }).click()
+  async function openSettings(page) {
+    await click(page, 'Profile')
+    await page.getByRole('link', { name: 'Settings', exact: true }).click()
+    await page.getByRole('heading', { name: 'Settings', exact: true }).waitFor()
+  }
+  async function leaveSettings(page) {
+    await page.goBack()
+    await page.getByRole('heading', { name: 'Settings', exact: true }).waitFor({ state: 'hidden' })
+  }
   async function sign(page) {
-    await click(page, 'Sign in')
+    await openSettings(page)
     if (await page.getByLabel('Google web client ID').count())
       await page.getByLabel('Google web client ID').fill('1234-test.apps.googleusercontent.com')
     await click(page, 'Continue with Google')
     await page.getByText(/Synced with Google Drive/).waitFor()
-    await click(page, 'Close')
+    await leaveSettings(page)
   }
   const a = await openDevice()
   // Read up to a question of a lesson, wherever its pages are.
@@ -69,7 +78,7 @@ try {
     await click(device, 'Exit lesson')
   }
   async function save(device) {
-    await click(device, 'Sync')
+    await openSettings(device)
     await click(device, 'Sync now')
     await device.getByText(/Synced with Google Drive/).waitFor()
   }
@@ -96,24 +105,24 @@ try {
   await b.waitForURL(url + '#lesson/2')
   await click(b, 'Bookmark lesson')
   await click(b, 'Exit lesson')
-  await click(b, 'Sync')
+  await openSettings(b)
   await click(b, 'Sync now')
   await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(a, 'Sync')
+  await openSettings(a)
   await click(a, 'Sync now')
   await a.getByText(/Synced with Google Drive/).waitFor()
-  await click(a, 'Close')
+  await leaveSettings(a)
   await a.getByRole('link', { name: 'Practice' }).click()
   await click(a, 'Bookmarks')
   assert.equal(await a.locator('.row').count(), 2)
   // Read half of a lesson on one device and the rest on the other, then merge it back.
-  await click(b, 'Close')
+  await leaveSettings(b)
   await start(b, 108)
   await save(b)
-  await click(a, 'Sync')
+  await openSettings(a)
   await click(a, 'Sync now')
   await a.getByText(/Synced with Google Drive/).waitFor()
-  await click(a, 'Close')
+  await leaveSettings(a)
   await finish(a, 108, 'distributed-systems')
   // The automatic save follows the last edit after the debounce.
   await new Promise((resolve, reject) => {
@@ -140,7 +149,6 @@ try {
   await save(a)
   await click(b, 'Sync now')
   await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Close')
   await b.goto(url + '#lesson/227')
   await click(b, 'Explore Python')
   assert.match(await b.locator('.python').getByLabel('Python code').inputValue(), /^def solve/)
@@ -149,26 +157,23 @@ try {
   await click(b, 'Exit lesson')
   await save(b)
   // Transfer the last language lesson in progress, then finish it on the other device.
-  await click(a, 'Close')
   await a.goto(url + '#lesson/400')
   // First stop halfway through its explanation, and carry on reading on the other device.
   const [opened, following] = pagesOf(taught[400])
   await read(a, [opened])
   await a.getByRole('heading', { name: following.title, exact: true }).waitFor()
   await click(a, 'Exit lesson')
-  await click(a, 'Sync')
+  await openSettings(a)
   await click(a, 'Sync now')
   await a.getByText(/Synced with Google Drive/).waitFor()
   await click(b, 'Sync now')
   await b.getByText(/Synced with Google Drive/).waitFor()
-  await click(b, 'Close')
   await b.goto(url + '#lesson/400')
   await b.getByRole('heading', { name: following.title, exact: true }).waitFor()
   await click(b, 'Previous page')
   await b.getByRole('heading', { name: opened.title, exact: true }).waitFor()
   await click(b, 'Exit lesson')
-  await click(b, 'Sync')
-  await click(a, 'Close')
+  await openSettings(b)
   await a.goto(url + '#lesson/400')
   await click(a, 'Previous page')
   // Start the last lesson of each course on one device and finish it on the other.
@@ -199,18 +204,15 @@ try {
     await save(a)
     await click(b, 'Sync now')
     await b.getByText(/Synced with Google Drive/).waitFor()
-    await click(b, 'Close')
     await finish(b, id, course)
     await b.waitForURL(url + '#' + course)
     await save(b)
-    await click(a, 'Close')
   }
   const download = b.waitForEvent('download')
   await click(b, 'Export')
   const path = await (await download).path()
   await click(b, 'Sign out')
   await b.getByText(/Signed out/).waitFor()
-  await click(b, 'Close')
   await b.goto(url + '#practice/distributed-systems')
   await b.getByText(/1 of 96/).waitFor()
   // Reproduce a late Google Identity load while importing a backup in a fresh profile.
@@ -219,7 +221,7 @@ try {
     release = resolve
   })
   const third = await openDevice(pending)
-  await click(third, 'Sign in')
+  await openSettings(third)
   const input = third.getByLabel('Google web client ID')
   if (await input.count()) await input.fill('1234-test.apps.googleusercontent.com')
   await third.locator('#restore').setInputFiles(path)
@@ -227,7 +229,6 @@ try {
   release()
   await third.getByRole('button', { name: 'Continue with Google', exact: true }).waitFor()
   assert.equal(await third.getByText(/Backup merged/).isVisible(), true)
-  await click(third, 'Close')
   await third.goto(url + '#practice/distributed-systems')
   await third.getByText(/1 of 96/).waitFor()
   await click(third, 'Bookmarks')

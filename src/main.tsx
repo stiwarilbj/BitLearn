@@ -40,7 +40,7 @@ import {
 } from './courses'
 import { systemLabs } from './SystemLabs'
 import { ThemeSwitch } from './Theme'
-import { Account } from './Account'
+import { Account, ProfileMenu } from './Account'
 import { Learn, Courses, Practice } from './Library'
 import { Labs, ConceptMap } from './Labs'
 import { Studio } from './Studio'
@@ -193,7 +193,7 @@ function App() {
     <>
       {failed && (
         <div className="warning">
-          This browser could not save your work. Export a backup from the sign-in menu.
+          This browser could not save your work. <a href="#settings">Export a backup in Settings.</a>
         </div>
       )}
       <header hidden={!!lesson}>
@@ -229,10 +229,11 @@ function App() {
           </nav>
           <div className="tools">
             <ThemeSwitch />
-            <Account p={p} add={(incoming) => update((old) => merge(old, incoming))} />
+            <ProfileMenu page={page} />
           </div>
         </div>
       </header>
+      <Account page={page} p={p} add={(incoming) => update((old) => merge(old, incoming))} />
       {lesson ? (
         <Suspense fallback={<main className="player" aria-busy="true" />}>
           <Player
@@ -260,7 +261,7 @@ function App() {
             }
           />
         </Suspense>
-      ) : (
+      ) : page === 'profile' || page === 'settings' ? null : (
         <main>
           {page === 'courses' ? (
             <Courses p={p} begin={begin} />

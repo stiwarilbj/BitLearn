@@ -189,7 +189,8 @@ nav svg,
   border-radius: 50%;
 }
 .theme:hover,
-.sign:hover,
+.profile-trigger:hover,
+.profile-trigger[aria-expanded='true'],
 .row:hover,
 .listitem:is(button):hover,
 .actions button:hover:not(:disabled),
@@ -197,12 +198,40 @@ nav svg,
 button.disclose:hover {
   background: var(--shade);
 }
-.sign {
+.profile-menu {
+  position: relative;
+}
+.profile-trigger {
   border: 2px solid currentColor;
   border-radius: 100px;
   white-space: nowrap;
   font-weight: 780;
   padding: 0.31em 0.94em;
+}
+.profile-links {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px #0002;
+  font-size: 17px;
+}
+.profile-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-decoration: none;
+}
+.profile-links a:hover,
+.profile-links a[aria-current='page'] {
+  background: var(--shade);
 }
 .overview {
   width: min(93vw, calc(1388 * var(--s)));
@@ -740,8 +769,7 @@ tr:hover {
   line-height: 1.1;
 }
 /* Simulators bring their own colors, in the labs as in a lesson. */
-.page p:where(:not(.sim p)),
-dialog p {
+.page p:where(:not(.sim p)) {
   color: var(--soft);
   font-weight: 510;
   margin: 0.8em 0 1.2em;
@@ -756,7 +784,7 @@ dialog p {
 }
 .search,
 select,
-dialog input,
+.account-panel input:not([type='file']),
 textarea {
   font: inherit;
   font-size: 18px;
@@ -927,51 +955,51 @@ textarea {
 .studio select {
   margin-top: 0.6em;
 }
-dialog {
-  width: min(92%, 480px);
-  padding: 32px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
+.account-page {
+  max-width: 720px;
+}
+.account-page h1:focus {
   outline: none;
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.42;
 }
-dialog::backdrop {
-  background: #10142360;
+.account-panel {
+  margin-top: 20px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
 }
-dialog h2 {
-  font-size: 26px;
-  padding-right: 26px;
+.account-panel h2 {
+  margin: 0;
 }
-dialog .close {
-  position: absolute;
-  right: 20px;
-  top: 20px;
-}
-.close svg {
-  width: 26px;
-}
-dialog .pill {
-  width: 100%;
-  margin: 1em 0;
-}
-dialog summary {
+.account-panel summary {
   cursor: pointer;
   font-weight: 680;
 }
-dialog a {
-  text-decoration: underline !important;
+.account-link,
+.account-panel details a {
   color: var(--accent);
+  text-decoration: underline;
 }
-dialog hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 1em 0;
+.account-panel .actions {
+  justify-content: flex-start;
+  margin: 1em 0 0;
 }
-dialog .actions {
-  margin-bottom: 0;
+.account-panel [role='status']:not(:empty) {
+  margin-top: 0.6em;
+}
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 1em 0 0;
+}
+.profile-stats dt {
+  color: var(--soft);
+  font-size: 0.85em;
+}
+.profile-stats dd {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: 780;
 }
 .warning {
   background: #ffedaa;
@@ -1147,9 +1175,6 @@ dialog .actions {
   .tabs button {
     font-size: 15px;
     padding: 0.5em 0.75em;
-  }
-  dialog {
-    padding: 24px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
