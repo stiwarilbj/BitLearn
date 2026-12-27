@@ -925,6 +925,14 @@ export type Sims = {
   wheretime: {}
   truckride: {}
   sixorders: {}
+  onesheet: {}
+  whereami: {}
+  cutcrews: {}
+  twohouses: {}
+  orderslip: {}
+  shear: {}
+  phrasebook: {}
+  softedges: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5823,6 +5831,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Six orders, one quick office and one large crew. Decide who does what.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'time',
+  },
+  onesheet: {
+    name: 'The same line for everybody',
+    about: '128 threads get one line of code. Change it until they lay the pattern on the plan.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'plans',
+  },
+  whereami: {
+    name: 'Which thread is it?',
+    about: 'Tap a stone and see which thread of which block takes care of it.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'size bx by tx ty',
+  },
+  cutcrews: {
+    name: 'Crews that don’t come out even',
+    about: '200 stones, crews of 64. Round up, check the edge, and nobody is forgotten or too many.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'stones missing outside',
+  },
+  twohouses: {
+    name: 'Two memories, one road',
+    about: 'Bring four numbers to the GPU, have them doubled, and get them back, in the right order.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'right steps',
+  },
+  orderslip: {
+    name: 'The office doesn’t wait',
+    about: 'A kernel starts, and the CPU goes on at once. Find the right moment to wait.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'right time',
+  },
+  shear: {
+    name: 'A picture with the wrong width',
+    about: 'One wrong number in the formula, and the whole picture tips over.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'off',
+  },
+  phrasebook: {
+    name: 'One idea, six languages',
+    about: 'The same kernel in CUDA, HIP, OpenCL, Metal, WebGPU and SYCL.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'words tongues',
+  },
+  softedges: {
+    name: 'Ask your eight neighbors',
+    about:
+      'Set how much the neighbors count, and make a picture softer, sharper, or see only its edges.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'rounds dark soft',
   },
 }
 export type Sim<K extends SimName = SimName> = {

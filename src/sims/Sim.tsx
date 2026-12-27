@@ -816,6 +816,14 @@ const views: { [K in SimName]: View<K> } = {
   wheretime: lazy(() => import('./Office.tsx').then((m) => ({ default: m.WheretimeSim }))),
   truckride: lazy(() => import('./Office.tsx').then((m) => ({ default: m.TruckrideSim }))),
   sixorders: lazy(() => import('./Office.tsx').then((m) => ({ default: m.SixordersSim }))),
+  onesheet: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.OnesheetSim }))),
+  whereami: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.WhereamiSim }))),
+  cutcrews: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.CutcrewsSim }))),
+  twohouses: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.TwohousesSim }))),
+  orderslip: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.OrderslipSim }))),
+  shear: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.ShearSim }))),
+  phrasebook: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.PhrasebookSim }))),
+  softedges: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.SoftedgesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

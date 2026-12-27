@@ -20,4 +20,28 @@ export const terms: Record<string, string> = {
   pcie: 'The connection between the processor and cards such as a GPU. Generation 5 carries up to 63 GB per second in one direction.',
   'unified memory':
     'CPU and GPU use the same memory, or it looks to the program as if they did, so nothing has to be copied by hand.',
+  kernel:
+    'The function that every thread of a GPU runs. In CUDA, it has __global__ in front of it, and the CPU starts it.',
+  'gpu thread':
+    'One worker on the GPU: it follows the kernel with its own number and its own variables.',
+  block:
+    'A group of up to 1,024 threads that work in one room: they share a small, quick memory and can wait for each other.',
+  grid: 'All blocks of one kernel start together.',
+  'out of bounds':
+    'A place before the beginning or behind the end of an array. Whoever writes there changes something that belongs to somebody else.',
+  'host memory': 'The memory of the CPU, which is called the host in CUDA.',
+  'device memory': 'The memory on the graphics card, which is called the device in CUDA.',
+  pointer: 'A variable that holds an address in memory instead of a value.',
+  'segmentation fault':
+    'The operating system stops a program because it has used an address that doesn’t belong to it.',
+  'managed memory':
+    'Memory with one address for CPU and GPU. The system moves the pieces to wherever they’re used.',
+  asynchronous: 'Something is started, and the program goes on without waiting for the end.',
+  'row-major order':
+    'A table is stored row by row, so neighbors in a row are next to each other in memory.',
+  pitch:
+    'The length of a row in memory, including the empty places at its end. It’s also called stride.',
+  blur: 'Every point becomes an average of itself and its neighbors, so that hard edges get soft.',
+  'convolution kernel':
+    'A small table of weights that says how much each neighbor counts. It’s used in image filters and neural networks.',
 }

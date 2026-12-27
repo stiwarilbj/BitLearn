@@ -46,6 +46,7 @@ export type Ex = { line: number } & (
   | { e: 'num'; v: number; t: Type }
   | { e: 'text'; v: string }
   | { e: 'name'; name: string }
+  | { e: 'size'; x: Ex }
   | { e: 'two'; op: string; a: Ex; b: Ex }
   | { e: 'one'; op: string; a: Ex }
   | { e: 'set'; op: string; a: Ex; b: Ex }
@@ -406,7 +407,11 @@ export function read(text: string, before = ''): Program {
     if (s === 'sizeof') {
       at++
       need('(')
-      if (!isType()) fail('sizeof needs a type here, such as sizeof(int)')
+      if (!isType()) {
+        const x = expr()
+        need(')')
+        return { e: 'size', x, line }
+      }
       const t = stars(kind().t)
       need(')')
       return { e: 'num', v: t.size, t: num('long'), line }

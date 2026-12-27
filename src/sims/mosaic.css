@@ -139,3 +139,85 @@
   background: #ffcf4a;
   color: #15171b;
 }
+.mo-seats.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.mo-seats.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: center;
+  width: 100%;
+  max-width: 200px;
+}
+.mo-seats .none {
+  border-color: var(--line);
+  background: none;
+  color: var(--soft);
+}
+.mo-none {
+  margin: 0;
+  padding: 12px 0;
+  color: var(--soft);
+  text-align: center;
+}
+.mo-crews {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.mo-crews p {
+  display: grid;
+  grid-template-columns: repeat(var(--wide), minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 5px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+}
+.mo-crews i {
+  height: 9px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.mo-crews .good {
+  background: #3f7de8;
+}
+.mo-crews .bad {
+  background: #e2583c;
+}
+.mo-crews .idle {
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.mo-crews .miss {
+  background: #ffcf4a;
+}
+.mo-crews .none {
+  background: none;
+}
+.mo-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.mo-tasks button {
+  display: grid;
+  gap: 3px;
+  justify-content: start;
+  justify-items: start;
+  padding: 9px 12px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mo-tasks button:hover {
+  border-color: var(--ink);
+}
+.mo-tasks code {
+  color: var(--soft);
+  font-size: 0.78em;
+  overflow-wrap: anywhere;
+}

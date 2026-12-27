@@ -147,13 +147,20 @@ export const teamsOf = (s: string, wide: number): Team[] =>
       [, tone, name] = head.match(/^(?:(\w+)# )?(.*)$/)!
     return { name, on: places(on, wide), tone: tone ?? 'blue', say }
   })
-export type Side = { name: string; rows: number; cols: number; hot: string[]; cell?: string }
-// 'A:4x4:row 1|B:4x4:col 2|C:4x4:cell 1 2'
+export type Side = { name: string; rows: number; cols: number; hot: string[]; cells?: string[] }
+// 'A:4x4:row 1|B:4x4:col 2|C:4x4:cell 1 2|Weights:3x3:=1 1 1 1 2 1 1 1 1'
 export const sidesOf = (s: string): Side[] =>
   s.split('|').map((x) => {
-    const [name, size, ...hot] = x.split(':'),
-      [rows, cols] = size.split('x').map(Number)
-    return { name, rows, cols, hot }
+    const [name, size, ...rest] = x.split(':'),
+      [rows, cols] = size.split('x').map(Number),
+      cells = rest.find((r) => r[0] === '=')
+    return {
+      name,
+      rows,
+      cols,
+      hot: rest.filter((r) => r !== cells),
+      cells: cells?.slice(1).split(' '),
+    }
   })
 export const glows = (hot: string[], y: number, x: number) =>
   hot.some((h) => {

@@ -564,6 +564,8 @@ export class Maker {
         return this.constant(x.v, x.t)
       case 'text':
         return this.fail('Text can only be printed', line)
+      case 'size':
+        return this.constant(this.ex(x.x).t.size, num('long'))
       case 'name': {
         const v = this.look(x.name)
         if (!v) {

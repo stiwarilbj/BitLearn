@@ -1538,6 +1538,17 @@ export const moves = {
     'The GPU computes=6 > Unpack on the GPU as well > Load the next one in the meantime',
   '1867 Load the truck': 'Stones=5 > Rounds before they come back=4',
   '1868 Six orders on the desk': 'Brighten: Crew > Soften: Crew > Tables: Crew',
+  '1869 One line, 128 people':
+    'Divide i by=2 > Divide i by=16 > Divide i by=1 > Start again after=5 > Slants',
+  '1870 Whose stone is this?': 'Stone: x=29 > Stone: y=10',
+  '1871 Cut 200 stones into crews':
+    'Round the number of crews up > Everybody checks i < 200',
+  '1872 Four numbers on a trip':
+    'Get a room > Truck there > Start the crew > Truck back > Read it in the office',
+  '1873 When should the office look?': 'Its other work > Just before it looks',
+  '1874 Which number is wrong?': 'Width in the formula=48',
+  '1875 The same kernel six times': 'OpenCL > Block > Metal > Warp > WebGPU > Barrier > Shared memory',
+  '1876 Soften the edges': 'Rounds=3 > At the edge, only count neighbors that exist',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

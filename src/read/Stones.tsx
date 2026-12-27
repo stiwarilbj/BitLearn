@@ -29,14 +29,15 @@ export function Wall(p: {
       key = c && p.hot?.length && !p.hot.includes(of(x, y)) ? c + ' dim' : c
     by.set(key, (by.get(key) ?? '') + `M${x + gap} ${y + gap}h${w}v${w}h${-w}z`)
   })
-  const thick = wide / 150
+  const thick = wide / 150,
+    line = Math.min(thick, Math.min(bw, bh) / 14)
   return (
     <svg
       className="sn-wall"
       viewBox={`${-thick} ${-thick} ${wide + 2 * thick} ${high + 2 * thick}`}
       role="img"
       aria-label={p.label}
-      style={{ maxWidth: p.most, '--thick': thick } as CSSProperties}
+      style={{ maxWidth: p.most, '--thick': thick, '--rule': line } as CSSProperties}
     >
       <rect className="mortar" width={wide} height={high} />
       {[...by].map(([c, d]) => (
@@ -335,7 +336,7 @@ export const TablesArt = ({ a }: { a: Of<'tables'> }) => (
         <div key={i}>
           {i > 0 && <b>{a.signs[i - 1] ?? ''}</b>}
           <span style={{ '--cols': s.cols } as CSSProperties}>
-            <Table s={s} />
+            <Table s={s} cells={s.cells} />
             <small>{s.name}</small>
           </span>
         </div>

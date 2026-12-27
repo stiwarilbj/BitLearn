@@ -50,13 +50,13 @@
 .sn-wall .block {
   fill: none;
   stroke: #15171b;
-  stroke-width: calc(var(--thick) * 1.6px);
+  stroke-width: calc(var(--rule) * 1.6px);
 }
 .dark .sn-wall .block {
   stroke: #fff;
 }
 .sn-wall .block.hot {
-  stroke-width: calc(var(--thick) * 3.4px);
+  stroke-width: calc(var(--rule) * 3.4px);
 }
 .sn-wall text {
   fill: #15171b;
@@ -280,6 +280,7 @@
   display: grid;
   gap: 4px;
   width: calc(var(--cols) * clamp(12px, 3.6cqw, 22px));
+  max-width: 100%;
 }
 .sn-tables small {
   font-size: 0.86em;
@@ -316,4 +317,7 @@
   .sn-trolleys small {
     grid-column: 1;
   }
+}
+.sn-tables > div:only-child > span {
+  width: calc(var(--cols) * clamp(20px, 8cqw, 40px));
 }
