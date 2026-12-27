@@ -282,3 +282,44 @@ asyncio.run(main())`
     new Set(['1']),
   )
 })
+
+test('whoever waits without await holds up the whole event loop, as in Python', async () => {
+  const code = (nap) => `import asyncio, time
+async def puppet(name):
+    print(round(time.perf_counter() - begin), "glue", name)
+    ${nap}
+    print(round(time.perf_counter() - begin), "paint", name)
+async def main():
+    await asyncio.gather(puppet("fox"), puppet("king"))
+begin = time.perf_counter()
+asyncio.run(main())`
+  assert.equal(
+    await text(code('time.sleep(10)')),
+    '0 glue fox\n10 paint fox\n10 glue king\n20 paint king',
+  )
+  assert.equal(
+    await text(code('await asyncio.sleep(10)')),
+    '0 glue fox\n0 glue king\n10 paint fox\n10 paint king',
+  )
+  // A lock from the world of threads, held over an await: nobody can ever go on.
+  const door = `import asyncio, threading
+door = threading.Lock()
+async def visit(name):
+    with door:
+        print(name, "is in")
+        await asyncio.sleep(1)
+async def main():
+    await asyncio.gather(visit("Ivo"), visit("Mara"))
+asyncio.run(main())`
+  assert.match(await text(door), /^Ivo is in\n.*Nobody can go on/s)
+  assert.deepEqual(
+    explore(door).outcomes.map((o) => o.kind),
+    ['stuck'],
+  )
+  assert.match(
+    await text(
+      door.replaceAll('threading.Lock', 'asyncio.Lock').replace('with door', 'async with door'),
+    ),
+    /Mara is in/,
+  )
+})

@@ -62,4 +62,14 @@ export const terms: Record<string, string> = {
     'A queue with a limited number of places. If it’s full, whoever adds has to wait, and if it’s empty, whoever takes.',
   'back pressure': 'A full queue makes the sender wait or slow down, so that work doesn’t pile up.',
   barrier: 'A point where everyone waits until the last one has arrived. Then all go on together.',
+  coroutine:
+    'A function that can stop in the middle, let others go on, and continue later at the same place.',
+  'event loop':
+    'One thread that goes around: it picks the next piece of work that can go on, runs it, and picks again.',
+  microtask:
+    'Work that comes right after the current script, before clicks, timers and everything else.',
+  'cooperative scheduling':
+    'Whoever runs keeps the thread until they give it back on their own. Nobody interrupts them.',
+  'structured concurrency':
+    'Whatever starts inside a block has to end inside it. Errors go up, and nothing is left running.',
 }

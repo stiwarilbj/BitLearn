@@ -123,6 +123,8 @@ export type Hold = {
   test?: Val
   // Where in line it stands. Not a part of the state that matters.
   _turn?: number
+  // Sleeps without letting go: time.sleep in the middle of an async function
+  hard?: boolean
 }
 export type Thread = {
   t: 'thread'

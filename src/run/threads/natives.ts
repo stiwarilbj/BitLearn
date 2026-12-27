@@ -483,7 +483,7 @@ for (const id of ['time', 'monotonic', 'perf_counter'])
 def(
   'time.sleep',
   (x) => {
-    x.t.hold = { why: 'sleep', until: x.w.now + n(x.args[0]), _turn: ++x.w._tick }
+    x.t.hold = { why: 'sleep', until: x.w.now + n(x.args[0]), _turn: ++x.w._tick, hard: true }
     x.say('sleep', `sleeps for ${T.str(x.args[0])} s`)
   },
   { loud: true },

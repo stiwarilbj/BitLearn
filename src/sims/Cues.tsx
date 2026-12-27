@@ -66,9 +66,6 @@ export function CueSim({ set: _ }: { set: Sims['cue'] }) {
         <text x={64} y={186} fontSize={12.5}>
           one
         </text>
-        <text x={X(12000)} y={186} textAnchor="middle" fontSize={12.5} style={{ display: 'none' }}>
-          12,000
-        </text>
       </Stage>
       <Slide
         label="Look at the curtain every"

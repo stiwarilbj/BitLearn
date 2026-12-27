@@ -192,6 +192,8 @@ function loud(w: World, t: Thread): boolean {
         const kind = fn.of.t
         if (kind === 'list' || kind === 'dict' || kind === 'set' || kind === 'deque')
           return !!(fn.of as List).shared
+        // A task that hasn’t had its turn yet can’t know what time it will be.
+        if (fn.id.startsWith('time.') && t.loop && w.busy !== t.id && !w.loose) return true
         if (kind === 'module') return !!natives[fn.id]?.loud || waitsFor(f, n)
         return natives[fn.id]?.quiet !== true && !('loop' in fn.of && fn.of.loop)
       }
@@ -246,15 +248,31 @@ export function settle(w: World) {
   if (!w.threads.some((t) => t.loop)) return
   const b = w.busy === null ? null : w.threads[w.busy]
   // The loop is free as soon as the task that has it waits for something.
-  if (b && !(b.state === 'on' && !b.hold && can(w, b))) {
+  if (b && !(b.state === 'on' && ((!b.hold && can(w, b)) || rude(b)))) {
     w.busy = null
     b._turn = ++w._tick
   }
-  const on = w.threads.filter((t) => t.loop && t.state === 'on' && t.id !== w.busy && can(w, t))
+  const on = w.threads.filter(
+    (t) => t.loop && t.state === 'on' && t.id !== w.busy && (can(w, t) || (!t.hold && rude(t))),
+  )
   w.line = w.line.filter((id) => on.some((t) => t.id === id))
   on.filter((t) => !w.line.includes(t.id))
     .sort((a, c) => when(w, a) - when(w, c) || (a._turn ?? 0) - (c._turn ?? 0))
     .forEach((t) => w.line.push(t.id))
+  // Whoever is first and has to wait without “await” keeps everybody else from having a turn.
+  if (w.busy === null && w.line.length && !can(w, w.threads[w.line[0]])) w.busy = w.line.shift()!
+}
+// Waits the way a thread does, without “await”: nobody else on the loop gets a turn.
+function rude(t: Thread): boolean {
+  const h = t.hold,
+    own = (v: Val) => T.isThing(v) && 'loop' in v && !!v.loop
+  if (h) return !!h.hard || ((h.why === 'cue' || h.why === 'gate') && !own(h.of as Val))
+  if (t.thrown || !t.frames.length || t.late) return false
+  const f = top(t),
+    [op] = next(t),
+    v = f.pile[f.pile.length - 1]
+  if (op === 'call') return true
+  return op === 'enter' && T.isThing(v) && /^(lock|cond|sem)/.test(v.t) && !own(v)
 }
 const when = (w: World, t: Thread) => (w.loose ? 0 : (t.hold?.until ?? w.now))
 // Waiting for something that stays true once it’s true: nobody can tell when exactly it goes on.
@@ -336,6 +354,10 @@ export const alarm = (t: Thread): number | null => {
   if (own !== undefined) all.push(own)
   return all.length ? Math.min(...all) : null
 }
+
+// An alarm that has already rung doesn’t help when somebody else keeps the event loop.
+export const rung = (w: World, t: Thread) =>
+  !!t.late || (t.hold?.why === 'sleep' && alarm(t) === t.hold.until && awake(w, t, t.hold))
 
 function parts(f: Frame, [n, names, star]: [number, string[], boolean]) {
   const all = f.pile.slice(f.pile.length - n - names.length - (star ? 1 : 0)),
@@ -546,7 +568,10 @@ export function step(w: World, t: Thread) {
 }
 // Nobody can move, but somebody waits for a certain time: the clock jumps ahead.
 export function advance(w: World): boolean {
-  const due = w.threads.map(alarm).filter((n): n is number => n !== null)
+  const due = w.threads
+    .filter((t) => !rung(w, t))
+    .map(alarm)
+    .filter((n): n is number => n !== null)
   if (!due.length) return false
   w.now = Math.max(w.now, Math.min(...due))
   for (const t of w.threads) {

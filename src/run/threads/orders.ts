@@ -3,6 +3,7 @@ import * as T from './things.ts'
 import type { Thread, Val } from './things.ts'
 import {
   alarm,
+  rung,
   boot,
   called,
   describe,
@@ -268,7 +269,7 @@ export function* search(
     todo[i] = null!
     let who = w.threads.filter((t) => ready(w, t)).map((t) => t.id)
     const late = !who.length
-    if (late) who = w.threads.filter((t) => alarm(t) !== null).map((t) => t.id)
+    if (late) who = w.threads.filter((t) => alarm(t) !== null && !rung(w, t)).map((t) => t.id)
     if (!who.length) {
       node.end = ending(w)
       continue

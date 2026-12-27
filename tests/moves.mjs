@@ -1483,6 +1483,16 @@ export const moves = {
   '1831 The last one opens the curtain': 'Sew > Carve*2 > Oil*2',
   '1832 Thirty seconds of darkness':
     'Forest is away > Castle is down > Throne is in → the king > Costume is on > Lanterns are lit*2',
+  '1833 Five puppets, one Pim':
+    'Fox’s move > King’s move > Dragon’s move > Bear’s move > Owl’s move > Fox’s move > King’s move > Dragon’s move > Bear’s move > Owl’s move',
+  '1834 Spell it with three words':
+    'Line 1: now > Line 1: next > Line 3: now > Line 4: now > Line 4: next > Line 6: now > Run it > wait 5600',
+  '1835 Four lines and three seconds':
+    'weather: waits here > Move weather up > Move weather up > photo: waits here > seats: waits here',
+  '1836 A speech with little breaks': 'Stop for a moment every=3 > Watch in slow motion',
+  '1837 Typing “fox”': 'Answer for “f” takes=1200 > Ignores old ones',
+  '1838 The printer has ten slots': 'At the same time=10 > As soon as one is done',
+  '1839 Who’s still running?': 'Show falls over > Tied to whoever started them > Show falls over',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

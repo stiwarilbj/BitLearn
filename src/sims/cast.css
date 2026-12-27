@@ -371,3 +371,165 @@
   width: 100%;
   text-align: left;
 }
+/* A script, two waiting rooms, and what’s been printed */
+.ct-loop {
+  display: grid;
+  gap: 0.8em;
+}
+.ct-loop ol,
+.ct-lines {
+  display: grid;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-loop li button {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  gap: 0.7em;
+  align-items: center;
+  width: 100%;
+  padding: 0.3em 0.6em 0.3em 0.35em;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-loop li.at button {
+  border-color: #d9a514;
+  box-shadow: 0 0 0 2px #ffcf4a;
+}
+.ct-loop li b {
+  padding: 0.15em 0;
+  border: 2px solid #15171b;
+  border-radius: 7px;
+  color: #15171b;
+  font-size: 0.88em;
+  text-align: center;
+}
+.ct-loop b.now {
+  background: #ffcf4a;
+}
+.ct-loop b.next,
+.ct-loop .next i {
+  background: #8db8ff;
+}
+.ct-loop b.later,
+.ct-loop .later i {
+  background: #c9b6ff;
+}
+.ct-loop code,
+.ct-lines code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+.ct-loop .rooms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6em;
+}
+.ct-loop .rooms > div {
+  min-width: 0;
+  padding: 0.45em 0.7em 0.6em;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+}
+.ct-loop small {
+  color: var(--soft);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+.ct-loop .rooms p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  min-height: 2em;
+  margin: 0.3em 0 0;
+}
+.ct-loop .rooms i,
+.ct-loop .out i {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 800;
+}
+.ct-loop .out {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  margin: 0;
+  font-size: 1.15em;
+}
+.ct-loop .out i {
+  background: #ffa593;
+}
+.ct-loop .out i.good {
+  background: #7fe5b4;
+}
+.ct-loop .out i.none {
+  border: 2px dashed var(--line);
+  background: none;
+  color: var(--dim);
+}
+/* Lines of code that can be moved up, with or without a wait */
+.ct-lines li {
+  display: grid;
+  grid-template-columns: 2.5em 1fr;
+  gap: 0.4em;
+}
+.ct-lines button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+  padding: 0.45em 0.8em;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-lines button[aria-pressed='true'] {
+  border-color: #d9a514;
+}
+.ct-lines .up {
+  justify-content: center;
+  padding: 0.45em 0;
+}
+.ct-lines .up svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.ct-lines .up:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.ct-lines b {
+  padding: 0.05em 0.3em;
+  border-radius: 5px;
+  background: #ffcf4a;
+  color: #15171b;
+}
+.ct-lines .bad button {
+  border-color: #e2583c;
+}
+.ct-lines small {
+  color: var(--soft);
+  white-space: nowrap;
+}

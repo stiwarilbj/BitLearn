@@ -4,6 +4,7 @@ import * as weave from '../src/sims/weave.ts'
 import * as crowns from '../src/sims/crowns.ts'
 import * as tangle from '../src/sims/tangle.ts'
 import * as cues from '../src/sims/cues.ts'
+import * as solo from '../src/sims/solo.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
 
@@ -412,4 +413,104 @@ test('the scenery needs exactly four cues', () => {
   const lucky = [true, true, true, false, false, false, false]
   assert.equal(cues.change(lucky).crashes.length, 0)
   assert.ok(cues.season(lucky).crashed > 0)
+})
+
+// Unit 5: one person, many puppets
+test('one person finishes five puppets in 27 minutes, and in 75 one after the other', () => {
+  const all = [0, 1, 2, 3, 4]
+  assert.equal(solo.bench([...all, ...all]).now, 27)
+  assert.equal(solo.bench(all.flatMap((i) => [i, i])).now, solo.apart)
+  assert.equal(solo.apart, 75)
+  // No order is better: try many random ones.
+  let x = 7
+  const roll = (n) => (x = (x * 48271) % 2147483647) % n
+  for (let k = 0; k < 4000; k++) {
+    const left = [...all, ...all],
+      way = []
+    while (left.length) way.push(left.splice(roll(left.length), 1)[0])
+    const b = solo.bench(way)
+    assert.ok(b.now >= 27)
+    assert.equal(b.now, 5 * (solo.glue + solo.paint) + b.idle)
+  }
+})
+test('the model of the event loop prints in the same order as the real one', async () => {
+  const real = async (kinds) => {
+    let out = ''
+    const print = (l) => (out += l)
+    kinds.forEach((k, i) => {
+      const l = solo.letters[i]
+      if (k === 'now') print(l)
+      else if (k === 'next') Promise.resolve().then(() => print(l))
+      else setTimeout(() => print(l), 0)
+    })
+    await new Promise((done) => setTimeout(done, 12))
+    return out
+  }
+  let right = 0
+  for (let k = 0; k < 729; k++) {
+    const kinds = Array.from({ length: 6 }, (_, i) => solo.whens[Math.floor(k / 3 ** i) % 3])
+    const out = solo.order(kinds).at(-1).out
+    assert.equal([...out].sort().join(''), [...solo.letters].sort().join(''))
+    if (out === solo.word) right++
+    if (k % 24 === 0) assert.equal(await real(kinds), out)
+  }
+  assert.equal(right, 1)
+})
+test('a page with four errands needs eight seconds, or three', () => {
+  const keys = solo.errands.map((e) => e.key),
+    all = Object.fromEntries(keys.map((k) => [k, true]))
+  assert.equal(solo.page(keys, all).time, 8)
+  const orders = (a) =>
+    a.length < 2 ? [a] : a.flatMap((x, i) => orders(a.toSpliced(i, 1)).map((o) => [x, ...o]))
+  let best = Infinity
+  for (const o of orders(keys))
+    for (let k = 0; k < 16; k++) {
+      const p = solo.page(o, Object.fromEntries(keys.map((key, i) => [key, !!((k >> i) & 1)])))
+      if (!p.broken.length) best = Math.min(best, p.time)
+    }
+  assert.equal(best, 3)
+  assert.deepEqual(solo.page(keys, { ...all, king: false }).broken, ['photo'])
+})
+test('only pieces of 50 milliseconds are quick to answer and cheap', () => {
+  const good = solo.pieces.filter((p) => solo.speech(p).worst <= 50 && solo.speech(p).extra <= 5)
+  assert.deepEqual(good, [50])
+  for (const p of solo.pieces) {
+    const s = solo.speech(p)
+    assert.ok(s.answered.every((a) => a.wait >= 0 && a.wait <= p + solo.pause))
+    assert.ok(s.frames.length <= s.all + 1)
+  }
+})
+test('an old answer covers up the new one only if nobody checks', () => {
+  let wrong = 0
+  for (let a = 100; a <= 1500; a += 200)
+    for (let b = 100; b <= 1500; b += 200)
+      for (let c = 100; c <= 1500; c += 200) {
+        if (!solo.search([a, b, c], 'any').right) wrong++
+        assert.ok(solo.search([a, b, c], 'newest').right)
+        assert.ok(solo.search([a, b, c], 'pause').right)
+      }
+  assert.ok(wrong > 0)
+  assert.ok(solo.search([300, 300, 300], 'any').right)
+})
+test('ten posters at a time from one pile is the quickest way without a refusal', () => {
+  const all = []
+  for (let n = 1; n <= solo.posters; n++)
+    for (const way of ['pool', 'groups']) all.push({ n, way, ...solo.printer(n, way) })
+  const good = all.filter((r) => !r.refused && r.time <= 14)
+  assert.deepEqual(
+    good.map((r) => [r.n, r.way]),
+    [[10, 'pool']],
+  )
+  assert.equal(solo.printer(10, 'groups').time, 24)
+  for (const r of all) if (r.n > solo.room) assert.ok(r.refused > 0)
+})
+test('loose tasks go on alone, and tied ones never do', () => {
+  assert.equal(solo.loose(solo.trip(solo.hang(false), 0)), 5)
+  assert.equal(solo.loose(solo.trip(solo.hang(false), 2)), 2)
+  for (let i = 0; i < 6; i++) {
+    const h = solo.trip(solo.hang(true), i)
+    assert.equal(solo.loose(h), 0)
+    assert.ok(h.heard && h.mood.every((m) => m !== 'runs'))
+    assert.ok(!solo.trip(solo.hang(false), i).heard)
+  }
 })

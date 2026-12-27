@@ -780,6 +780,13 @@ const views: { [K in SimName]: View<K> } = {
   betweenrooms: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.BetweenroomsSim }))),
   curtain: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.CurtainSim }))),
   scenechange: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.ScenechangeSim }))),
+  onepair: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.OnepairSim }))),
+  whatfirst: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.WhatfirstSim }))),
+  together: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.TogetherSim }))),
+  holdup: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.HoldupSim }))),
+  lateanswer: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.LateanswerSim }))),
+  fewatatime: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.FewatatimeSim }))),
+  nostrings: lazy(() => import('./Solo.tsx').then((m) => ({ default: m.NostringsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

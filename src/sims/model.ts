@@ -889,6 +889,13 @@ export type Sims = {
   betweenrooms: {}
   curtain: {}
   scenechange: {}
+  onepair: {}
+  whatfirst: {}
+  together: {}
+  holdup: {}
+  lateanswer: {}
+  fewatatime: {}
+  nostrings: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5570,6 +5577,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose who gives whom a cue so that the scenery changes without a crash.',
     course: 'Concurrency',
     numbers: '100 evenings with slightly different times',
+  },
+  onepair: {
+    name: 'Five puppets and wet glue',
+    about: 'Decide what Pim does next, and never stare at glue.',
+    course: 'Concurrency',
+    numbers: 'minutes added up for every order you choose',
+  },
+  whatfirst: {
+    name: 'Now, next or later',
+    about: 'Change when each line prints until the letters spell a word.',
+    course: 'Concurrency',
+    numbers: 'the order of a JavaScript event loop, step by step',
+  },
+  together: {
+    name: 'Four things for one page',
+    about: 'Move lines and take away waits until the page is ready in three seconds.',
+    course: 'Concurrency',
+    numbers: 'start and end times calculated from the lines',
+  },
+  holdup: {
+    name: 'A speech in pieces',
+    about: 'Cut a long speech into pieces and watch the dragon move smoothly again.',
+    course: 'Concurrency',
+    numbers: 'pauses, pictures and taps calculated to the millisecond',
+  },
+  lateanswer: {
+    name: 'Typing “fox”',
+    about: 'Slow down single answers, and stop an old one from covering up the new one.',
+    course: 'Concurrency',
+    numbers: 'three requests with the delays you set',
+  },
+  fewatatime: {
+    name: 'Forty posters, one printer',
+    about: 'Find out how many posters to send at the same time.',
+    course: 'Concurrency',
+    numbers: '40 printing times drawn at random',
+  },
+  nostrings: {
+    name: 'Who’s still running?',
+    about: 'Let somebody fall over and see who goes on without them.',
+    course: 'Concurrency',
+    numbers: 'six tasks that started each other',
   },
 }
 export type Sim<K extends SimName = SimName> = {
