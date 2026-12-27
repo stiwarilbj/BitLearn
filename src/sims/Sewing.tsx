@@ -1,17 +1,5 @@
 import { useState } from 'react'
-import {
-  ArrowRight,
-  Bug,
-  Check,
-  ListChecks,
-  Moon,
-  Repeat,
-  Scissors,
-  Search,
-  Shuffle,
-  Waypoints,
-  X,
-} from 'lucide-react'
+import { ListChecks, Moon, Repeat, Scissors, Search, Shuffle, Waypoints } from 'lucide-react'
 import { Do, Goal, listed, Pick, plural, Reset, Row, Say, Slide, Stage, Stats, Toggle } from './kit'
 import { Beads, Facts, Scripts } from './Cast'
 import { Plot } from './Rig'
@@ -58,14 +46,14 @@ export function CostumesSim({ set: _ }: { set: Sims['costumes'] }) {
           { name: 'times as quick', at: m.curve(cut, pairs), hue: 'cool', fill: true },
         ]}
         now={(people - 1) / 29}
-        top={24}
+        top={30}
         from="1 person"
         to="30 people"
         h={150}
       />
       <Shifts
         small
-        label={`The first ${Math.min(people, 6)} of ${people}. Red is cutting, dashed is waiting for the scissors.`}
+        label={`The first ${Math.min(people, 6)} of ${people}. Yellow is cutting, dashed is waiting for the scissors.`}
         rows={r.tracks.slice(0, 6).map((t) => ({ ...t, name: t.name, tone: '#9fc3ff' }))}
         end={Math.max(r.time, 60)}
         unit="min"
@@ -74,7 +62,7 @@ export function CostumesSim({ set: _ }: { set: Sims['costumes'] }) {
         items={[
           ['30 costumes take', hours(r.time)],
           ['Times as quick', r.speedup],
-          ['Waiting for scissors', hours(r.waits)],
+          ['Waiting (dashed)', hours(r.waits)],
         ]}
       />
       <Say>
@@ -90,7 +78,7 @@ export function CostumesSim({ set: _ }: { set: Sims['costumes'] }) {
           </>
         ) : (
           <>
-            Nobody waits for long.{' '}
+            Yellow is cutting. Nobody waits for long.{' '}
             {people === 1 ? 'But one person needs 30 hours.' : 'More people still help.'}
           </>
         )}
@@ -753,23 +741,19 @@ export function OpeningnightSim({ set: _ }: { set: Sims['openingnight'] }) {
       />
       <Say>
         {proof && proof.good === proof.total ? (
-          <b>
-            <Check /> Not a single night goes wrong anymore. That’s not luck, you’ve tried them all.
-          </b>
+          <b>Not a single night goes wrong anymore. That’s not luck, you’ve tried them all.</b>
         ) : proof ? (
           <>
-            <Bug /> There are still {(proof.total - proof.good).toLocaleString('en-US')} bad nights. For
-            example: {proof.say}.
+            There are still {(proof.total - proof.good).toLocaleString('en-US')} bad nights. For example:{' '}
+            {proof.say}.
           </>
         ) : stop && !fine ? (
           <>
-            <X /> {short(end)}. There are three puppets, so the curtain can’t go up. Write this night
-            down, and change the rule.
+            {short(end)}. There are three puppets, so the curtain can’t go up. Write this night down, and
+            change the rule.
           </>
         ) : stop ? (
-          <>
-            <ArrowRight /> Three puppets, curtain up. But was that the rule, or luck?
-          </>
+          <>Three puppets, curtain up. But was that the rule, or luck?</>
         ) : (
           <>
             Ivo carries a puppet to the right, Mara one to the left, and Pim counts. There are always

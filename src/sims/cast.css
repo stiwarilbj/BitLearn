@@ -991,9 +991,3 @@
 .ct-hunt .miss {
   border-color: #d9a514;
 }
-.sim-say > svg,
-.sim-say b > svg {
-  width: 1.1em;
-  height: 1.1em;
-  vertical-align: -0.15em;
-}
