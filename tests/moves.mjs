@@ -1460,6 +1460,18 @@ export const moves = {
   '1817 Let them look, but let them paint': 'Lookers always > Nobody passes a painter',
   '1818 Hand out the keys':
     'Key 2 > Sword > Key 3 > Fox mask > Lantern > Map > Key 4 > Rope > Bell > Rose > Fish > Cup',
+  '1819 The map with a trap':
+    'Ivo’s move*2 > Mara’s move > Show the trap > Mara’s move > Start over > Ivo’s move*5 > Mara’s move*5',
+  '1820 Kick out a leg':
+    'Buy a second sword*2 > Take both or none*2 > Bo takes something away*2 > Crown first, always',
+  '1821 Who takes what first?': 'Mara: swap the order*2 > Ivo: swap the order',
+  '1822 Find the circles': 'Bo: send home*2 > Pim: send home > Ben: send home',
+  '1823 Two polite people in a corridor':
+    'Let them meet > wait 700 > Ivo steps aside=50 > Mara steps aside=50 > Mara steps aside=0 > Ivo steps aside=100',
+  '1824 The watchdog barks at 20':
+    'The radio talks for=30 > Whoever holds the list borrows the importance of whoever waits for it',
+  '1825 Soup for everyone':
+    'How many may sit down at once?=4 > Ivo: start with the other hand > How many may sit down at once?=5',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

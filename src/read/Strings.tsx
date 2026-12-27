@@ -249,7 +249,11 @@ export function Plane(p: {
             rx={8}
           />
           {r.say && (
-            <text className="wallname" x={X((r.x[0] + r.x[1]) / 2)} y={Y((r.y[0] + r.y[1]) / 2) + 5}>
+            <text
+              className="wallname"
+              x={X(r.x[1] - r.x[0] > r.y[1] - r.y[0] ? r.x[0] + 0.5 : (r.x[0] + r.x[1]) / 2)}
+              y={Y(r.y[1] - r.y[0] > r.x[1] - r.x[0] ? r.y[0] + 0.5 : (r.y[0] + r.y[1]) / 2) + 5}
+            >
               {r.say}
             </text>
           )}
@@ -417,7 +421,7 @@ export function Shifts(p: {
       {p.now !== undefined && <path className="now" d={`M${X(p.now)} 2V${bottom + 6}`} />}
       {p.mark && (
         <g className="mark">
-          <path d={`M${X(p.mark.at)} 2V${bottom + 24}`} />
+          <path d={`M${X(p.mark.at)} 2V${bottom + 7}`} />
           <text
             x={Math.min(W - 4, Math.max(side, X(p.mark.at)))}
             y={bottom + 38}

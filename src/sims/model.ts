@@ -875,6 +875,13 @@ export type Sims = {
   biglock: {}
   readwrite: {}
   stripes: {}
+  doomed: {}
+  fourlegs: {}
+  ordering: {}
+  waitgraph: {}
+  afteryou: {}
+  boost: {}
+  fivespoons: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5472,6 +5479,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Hang keys on drawers until no key is much busier than the others.',
     course: 'Concurrency',
     numbers: 'shares added up from how often each drawer is needed',
+  },
+  doomed: {
+    name: 'The map with a trap',
+    about: 'Walk two people through a map of all situations and find the corner without a way out.',
+    course: 'Concurrency',
+    numbers: 'every way through the map counted',
+  },
+  fourlegs: {
+    name: 'A table with four legs',
+    about: 'Kick out one of the four conditions and see that no evening gets stuck anymore.',
+    course: 'Concurrency',
+    numbers: '1,000 evenings with random pauses',
+  },
+  ordering: {
+    name: 'Who takes what first?',
+    about: 'Swap the order in which people take things until the arrows no longer make a circle.',
+    course: 'Concurrency',
+    numbers: 'a complete search through every order',
+  },
+  waitgraph: {
+    name: 'Send somebody home',
+    about: 'Read who waits for whom, find the circles, and break them as cheaply as possible.',
+    course: 'Concurrency',
+    numbers: 'a list of seven people who wait',
+  },
+  afteryou: {
+    name: 'Two polite people in a corridor',
+    about: 'Choose how often each one steps aside and see how long they block each other.',
+    course: 'Concurrency',
+    numbers: '1,000 random meetings',
+  },
+  boost: {
+    name: 'A watchdog on Mars',
+    about: 'Let a long radio message hold up the most important job, and then lend some importance.',
+    course: 'Concurrency',
+    numbers: 'a scheduler with three jobs, millisecond by millisecond',
+  },
+  fivespoons: {
+    name: 'Soup for five',
+    about: 'Choose which hand everyone starts with and how many may sit down.',
+    course: 'Concurrency',
+    numbers: '60 random evenings with four hours each',
   },
 }
 export type Sim<K extends SimName = SimName> = {

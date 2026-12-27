@@ -841,7 +841,7 @@ export const shifts = (s: string, unit = '', mark = '', say = '', end?: number):
     const [name, bars] = head(r)
     return {
       name,
-      bars: bars.split(';').map((b) => {
+      bars: (bars ? bars.split(';') : []).map((b) => {
         const [, from, to, sign, text] = b.trim().match(/^([\d.]+)-([\d.]+)([?!*])?\s*(.*)$/)!
         const kind = ({ '?': 'wait', '!': 'bad', '*': 'hot' } as const)[sign as '?']
         return { from: +from, to: +to, kind, say: text ? curly(text) : undefined }

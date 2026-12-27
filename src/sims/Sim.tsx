@@ -766,6 +766,13 @@ const views: { [K in SimName]: View<K> } = {
   biglock: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.BiglockSim }))),
   readwrite: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.ReadwriteSim }))),
   stripes: lazy(() => import('./Crowns.tsx').then((m) => ({ default: m.StripesSim }))),
+  doomed: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.DoomedSim }))),
+  fourlegs: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.FourlegsSim }))),
+  ordering: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.OrderingSim }))),
+  waitgraph: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.WaitgraphSim }))),
+  afteryou: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.AfteryouSim }))),
+  boost: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.BoostSim }))),
+  fivespoons: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.FivespoonsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

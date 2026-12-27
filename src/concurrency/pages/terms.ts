@@ -37,4 +37,15 @@ export const terms: Record<string, string> = {
     'A thread waits forever because others keep getting ahead of it, although nothing is stuck.',
   'lock striping':
     'A few locks share many things among them, for example by the remainder of a division.',
+  deadlock:
+    'Everybody in a group waits for something that another one in the group holds, so nobody can ever go on.',
+  'lock ordering':
+    'The rule that everybody who needs several locks takes them in the same order. Then the waiting can’t make a circle.',
+  'thread dump':
+    'A list of all threads of a running program, with the line each one is at and often the locks it holds and wants.',
+  livelock: 'Threads keep reacting to each other and stay busy, but none of them gets anywhere.',
+  'exponential backoff':
+    'Wait before you try again, and double the possible wait after every failure. A random part keeps everyone from coming back at once.',
+  'priority inversion':
+    'Something important has to wait for something unimportant, because that holds a lock and doesn’t get its turn.',
 }

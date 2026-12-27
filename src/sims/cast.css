@@ -280,3 +280,65 @@
   width: 1em;
   height: 1em;
 }
+.ct-glide {
+  transition: transform 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-glide {
+    transition: none;
+  }
+}
+/* What everyone takes first and second. A tap swaps the two. */
+.ct-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.2em, 1fr));
+  gap: 0.5em;
+}
+.ct-pairs button {
+  display: grid;
+  gap: 0.2em;
+  padding: 0.6em 0.8em;
+  border: 2.5px solid #15171b;
+  border-radius: 10px;
+  color: #15171b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-pairs span {
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+/* A list of everyone who waits, like a thread dump */
+.ct-dump {
+  display: grid;
+  gap: 0.35em;
+}
+.ct-dump button {
+  display: grid;
+  grid-template-columns: 3.4em 1fr auto;
+  gap: 0.6em;
+  align-items: center;
+  padding: 0.4em 0.75em;
+  border: 2px solid var(--line);
+  border-left: 7px solid var(--who);
+  border-radius: 9px;
+  background: var(--card, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.94em;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-dump em {
+  color: var(--soft);
+  font-size: 0.9em;
+  font-style: normal;
+}
+.ct-dump button[aria-pressed='true'] {
+  border-style: dashed;
+  opacity: 0.6;
+}
+.ct-dump button[aria-pressed='true'] span {
+  text-decoration: line-through;
+}

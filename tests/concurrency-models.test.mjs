@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as weave from '../src/sims/weave.ts'
 import * as crowns from '../src/sims/crowns.ts'
+import * as tangle from '../src/sims/tangle.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
 
@@ -197,4 +198,101 @@ test('the drawers add up, and 28 percent for the busiest key is possible, but no
   assert.equal(crowns.load(crowns.byRow).busiest, 62)
   assert.equal(crowns.load(crowns.byTurn).busiest, 36)
   assert.equal(crowns.load([0, 1, 2, 2, 3, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3]).busiest, 26)
+})
+
+// Unit 3: tangled strings
+test('the map has a trap only if the two take things in a different order', () => {
+  assert.deepEqual(tangle.ways(tangle.trip(false)), { through: 2, stuck: 6 })
+  assert.deepEqual(tangle.ways(tangle.trip(true)), { through: 2, stuck: 0 })
+  // A program with two locks agrees: some orders get stuck, and with the same order none do.
+  const program = (mara) => `import threading
+crown = threading.Lock()
+sword = threading.Lock()
+def play(first, second):
+    with first:
+        with second:
+            pass
+crew = [threading.Thread(target=play, args=(crown, sword)), threading.Thread(target=play, args=(${mara}))]
+for person in crew:
+    person.start()
+for person in crew:
+    person.join()`
+  const kinds = (mara) => explore(build(program(mara))).outcomes.map((o) => o.kind)
+  assert.deepEqual(kinds('sword, crown').sort(), ['end', 'stuck'])
+  assert.deepEqual(kinds('crown, sword'), ['end'])
+  // Walls can’t be walked through.
+  const t = tangle.trip(false)
+  assert.equal(tangle.go(t, 'RU', 'R'), 'RUR')
+  assert.equal(tangle.go(t, 'RUR', 'R'), 'RUR')
+})
+test('without any one of the four conditions, no evening gets stuck', () => {
+  assert.ok(tangle.season([false, false, false, false]).frozen > 500)
+  for (let k = 0; k < 4; k++) assert.equal(tangle.season([0, 1, 2, 3].map((i) => i === k)).frozen, 0)
+})
+test('orders get stuck exactly when the arrows make a circle', () => {
+  const good = []
+  for (let k = 0; k < 16; k++) {
+    const flips = [0, 1, 2, 3].map((i) => !!((k >> i) & 1)),
+      list = tangle.turned(flips),
+      hot = tangle.circle(list.map((p) => p.takes))
+    assert.equal(tangle.orders(list).stuck > 0n, hot.length > 0)
+    if (!hot.length && flips.filter(Boolean).length === 1) good.push(flips.indexOf(true))
+  }
+  // Swapping one person is enough, but only if it’s Ivo.
+  assert.deepEqual(good, [0])
+})
+test('the cheapest way to free everyone costs 14 minutes', () => {
+  const names = tangle.dump.map((l) => l.name)
+  let best = Infinity
+  for (let k = 0; k < 2 ** names.length; k++) {
+    const r = tangle.rescue(names.filter((_, i) => (k >> i) & 1))
+    if (!r.circles) best = Math.min(best, r.lost)
+  }
+  assert.equal(best, 14)
+  assert.equal(tangle.rescue([]).circles, 2)
+  assert.equal(tangle.rescue(['Bo', 'Cleo']).circles, 2)
+})
+test('in the corridor, the average matches the formula', () => {
+  let x = 7
+  const roll = () => (x = (x * 48271) % 2147483647) / 2147483647
+  for (const [p, q] of [
+    [0.5, 0.5],
+    [1, 0],
+    [0.9, 0.2],
+    [0.3, 0.3],
+  ]) {
+    let sum = 0
+    for (let i = 0; i < 4000; i++) sum += tangle.corridor(p, q, roll).steps
+    assert.ok(Math.abs(sum / 4000 - 1 / tangle.chance(p, q)) < 0.15, `${p} ${q}`)
+  }
+  assert.equal(tangle.corridor(1, 1, roll).steps, 0)
+})
+test('the bus job waits for the radio unless importance is lent', () => {
+  for (const radio of [0, 5, 10, 20, 30]) {
+    assert.equal(tangle.rover(false, radio).done, 10 + radio)
+    assert.equal(tangle.rover(true, radio).done, 10)
+    // One processor: never two jobs at once, and everybody gets all of their work done.
+    for (const boost of [true, false]) {
+      const bars = tangle
+        .rover(boost, radio)
+        .rows.flatMap((r) => r.bars.filter((b) => b.kind !== 'wait'))
+      bars.sort((a, b) => a.from - b.from)
+      bars.forEach((b, i) => assert.ok(!i || b.from >= bars[i - 1].to))
+      assert.equal(
+        bars.reduce((n, b) => n + b.to - b.from, 0),
+        4 + 6 + radio,
+      )
+    }
+  }
+})
+test('five spoons freeze only if everyone starts on the same side and sits down', () => {
+  for (let k = 0; k < 32; k++) {
+    const hands = [0, 1, 2, 3, 4].map((i) => !!((k >> i) & 1))
+    for (const seats of [2, 4, 5]) {
+      const s = tangle.suppers(hands, seats, 25)
+      assert.equal(s.frozen > 0, tangle.canFreeze(hands, seats), `${hands} ${seats}`)
+    }
+  }
+  const bowls = tangle.suppers([true, false, false, false, false], 5).meals.map(Math.round)
+  assert.deepEqual(bowls, [24, 24, 32, 34, 36])
 })
