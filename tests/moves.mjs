@@ -1304,6 +1304,15 @@ export const moves = {
   '1715 Merge what’s the same': 'Circle A > Circle C > Circle B > Circle D > Circle E > Circle F',
   '1716 Who gets the next letters?': 'Whoever can take the longest piece gets it > Move up: the word if',
   '1717 Push lines around': 'Line 5=0 > Line 5=6',
+  '1718 Grow a signal':
+    '( signal ) signal > ( signal ) signal > ( signal ) signal > flash signal > flash*5',
+  '1719 Let a sentence grow': 'Sentence=(2 + 3) * 4 > Step*11 > the rightmost > Step*11',
+  '1720 Leaf through the trees': 'Sentence=1 - 2 - 3 - 4 - 5',
+  '1721 Set the strengths': 'More: Strength of +*2',
+  '1722 Hang up the else': 'only around the inner if',
+  '1723 Get the map lost': 'Brackets=(((())))',
+  '1724 Write the rules':
+    'Rules=program → lines\nlines → line | line lines\nline → name = value | name ( value ) | repeat number { lines }\nvalue → value + one | one\none → name | number',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

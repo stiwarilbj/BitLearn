@@ -505,3 +505,38 @@
     Consolas,
     monospace;
 }
+.rf-turn {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: center;
+}
+.rf-holds {
+  display: grid;
+  gap: 0.35em;
+}
+.rf-holds > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1em;
+  align-items: center;
+  justify-content: center;
+}
+.rf-holds > div > b {
+  display: grid;
+  width: 2em;
+  height: 2em;
+  place-items: center;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  background: #ffe08a;
+  color: #15171b;
+  font:
+    700 1.05em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-holds .sim-count > span {
+  display: none;
+}

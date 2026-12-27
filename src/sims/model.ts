@@ -774,6 +774,13 @@ export type Sims = {
   munch: {}
   indents: {}
   twolights: {}
+  selfrule: {}
+  derive: {}
+  twotrees: {}
+  tighter: {}
+  whoseelse: {}
+  pilecount: {}
+  rulebench: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4755,6 +4762,49 @@ export const sims: Record<SimName, { name: string; about: string; course: string
       'Read a text while several circles are lit, and compare that with trying one road after the other',
     course: 'Compiler Design',
     numbers: 'tries looks length',
+  },
+  selfrule: {
+    name: 'A rule that mentions itself',
+    about: 'Replace one word again and again, and grow a whole light show out of four short rules',
+    course: 'Compiler Design',
+    numbers: 'beats used',
+  },
+  derive: {
+    name: 'How a sentence came to be',
+    about: 'Grow a sentence from its rules, from the left or from the right, and compare the trees',
+    course: 'Compiler Design',
+    numbers: 'both brackets steps',
+  },
+  twotrees: {
+    name: 'One sentence, many trees',
+    about: 'Type a sentence, and leaf through every tree that the rules allow',
+    course: 'Compiler Design',
+    numbers: 'trees results',
+  },
+  tighter: {
+    name: 'Who holds on tighter?',
+    about: 'Set the strength of every sign, and watch the tree and the result change',
+    course: 'Compiler Design',
+    numbers: 'result same',
+  },
+  whoseelse: {
+    name: 'Whose else is it?',
+    about:
+      'Hang an else on one if or the other, and compare what the lamp does in four kinds of weather',
+    course: 'Compiler Design',
+    numbers: 'right near',
+  },
+  pilecount: {
+    name: 'Counting needs a pile',
+    about: 'Read brackets with a map and with a pile, and find a text that only one of them understands',
+    course: 'Compiler Design',
+    numbers: 'pile map circles length mixed deep',
+  },
+  rulebench: {
+    name: 'A workbench for rules',
+    about: 'Write the rules of a small language, and try them on eleven sentences',
+    course: 'Compiler Design',
+    numbers: 'right',
   },
 }
 export type Sim<K extends SimName = SimName> = {

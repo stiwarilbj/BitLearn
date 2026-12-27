@@ -46,6 +46,7 @@ export function Editor({
   run,
   out,
   lit,
+  name,
 }: {
   lang: Lang
   code: string
@@ -55,6 +56,7 @@ export function Editor({
   run: () => void
   out: () => void
   lit?: Set<number>
+  name?: string
 }) {
   const help = useId()
   const lines = useMemo(() => pieces(code, lang), [code, lang]),
@@ -81,7 +83,7 @@ export function Editor({
         ))}
       </pre>
       <textarea
-        aria-label={languages[lang] + ' code'}
+        aria-label={name ?? languages[lang] + ' code'}
         aria-describedby={help}
         value={code}
         spellCheck={false}

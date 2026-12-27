@@ -665,6 +665,13 @@ const views: { [K in SimName]: View<K> } = {
   munch: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.MunchSim }))),
   indents: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.IndentsSim }))),
   twolights: lazy(() => import('./Spelling.tsx').then((m) => ({ default: m.TwolightsSim }))),
+  selfrule: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.SelfruleSim }))),
+  derive: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.DeriveSim }))),
+  twotrees: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.TwotreesSim }))),
+  tighter: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.TighterSim }))),
+  whoseelse: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.WhoseelseSim }))),
+  pilecount: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.PilecountSim }))),
+  rulebench: lazy(() => import('./Sentences.tsx').then((m) => ({ default: m.RulebenchSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

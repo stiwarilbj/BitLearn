@@ -19,11 +19,13 @@ export function Source(p: {
   lit?: number[]
   wrong?: number
   was?: string
+  name?: string
 }) {
   return (
     <div className="rf-source">
       <Editor
         lang={p.lang ?? 'minnow'}
+        name={p.name}
         code={p.code}
         original={p.was ?? p.code}
         wrong={p.wrong}

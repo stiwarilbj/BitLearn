@@ -20,12 +20,14 @@ export function Tree(p: {
   look?: (d: Dot, i: number) => string | undefined
   wrap?: Wrap<Dot>
 }) {
-  const { dots, w, h } = layTree(p.t)
+  const { dots, w, h } = layTree(p.t),
+    // A single circle shouldn’t fill the whole page.
+    wide = Math.max(w, 150)
   return (
     <svg
       className="tw-tree"
-      viewBox={`0 0 ${w} ${h}`}
-      style={fit(Math.max(w, 150), h)}
+      viewBox={`${(w - wide) / 2} 0 ${wide} ${h}`}
+      style={fit(wide, h)}
       role={p.wrap ? 'group' : p.label ? 'img' : undefined}
       aria-label={p.label}
       aria-hidden={!p.label || undefined}

@@ -33,4 +33,17 @@ export const terms: Record<string, string> = {
     'The rule that a lexer always cuts as late as possible, so that iffy is one name and not an if with something behind it.',
   'offside rule':
     'The idea that a block ends where a line starts further to the left. Python, Haskell and others work that way.',
+  grammar:
+    'A list of rules that says which rows of words are sentences of a language. Each rule says what a part may be made of.',
+  'context-free':
+    'A kind of grammar in which every rule replaces a single name, no matter what stands to its left or right. Programming languages mostly use this kind.',
+  derivation:
+    'The way from the first name of a grammar to a finished sentence, one replacement at a time.',
+  'parse tree': 'A tree that shows how a sentence is made of its parts, with every rule that was used.',
+  ambiguous: 'Said of a grammar that allows two different trees for the same sentence.',
+  precedence: 'How strongly a sign holds on to its neighbors. In 2 + 3 * 4, the times is stronger.',
+  associativity:
+    'Which of several equal signs goes first. 10 - 4 - 3 is grouped from the left, powers from the right.',
+  'dangling else':
+    'An else that could belong to two different ifs. Most languages give it to the nearest one.',
 }

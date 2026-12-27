@@ -32,10 +32,15 @@ export function forest(r: Rules, words: string[], most = 60, start = r.start): L
   for (let round = 0; round < r.names.length + 1; round++)
     for (const k of r.names)
       for (const w of r.ways[k])
-        least[k] = Math.min(least[k], w.reduce((s, x) => s + (least[x] ?? 1), 0))
+        least[k] = Math.min(
+          least[k],
+          w.reduce((s, x) => s + (least[x] ?? 1), 0),
+        )
   const one = (name: string, from: number, to: number): Leafy[] => {
     if (!(name in r.ways))
-      return to === from + 1 && fitsWord(name, words[from]) ? [{ name: words[from], kids: [], from, to }] : []
+      return to === from + 1 && fitsWord(name, words[from])
+        ? [{ name: words[from], kids: [], from, to }]
+        : []
     if (to - from < least[name]) return []
     const key = `${name} ${from} ${to}`
     if (memo.has(key)) return memo.get(key)!
@@ -59,7 +64,8 @@ export function forest(r: Rules, words: string[], most = 60, start = r.start): L
     for (let cut = from + (least[w[i]] ?? 1); cut <= to - rest; cut++) {
       const left = one(w[i], from, cut)
       if (!left.length) continue
-      for (const b of many(w, i + 1, cut, to)) for (const a of left) if (out.length < most) out.push([a, ...b])
+      for (const b of many(w, i + 1, cut, to))
+        for (const a of left) if (out.length < most) out.push([a, ...b])
     }
     return out
   }
@@ -77,7 +83,12 @@ export const cut = (text: string) => text.match(/[a-zA-Z_]\w*|\d+|<=|>=|==|!=|\S
 export const knotOf = (t: Leafy, r: Rules): Knot => ({
   name: t.name,
   kids: t.kids.map((k) => knotOf(k, r)),
-  kind: isRule(r, t.name) && (t.kids.length || t.from === t.to) ? 'part' : /^\d/.test(t.name) ? 'leaf' : 'op',
+  kind:
+    isRule(r, t.name) && (t.kids.length || t.from === t.to)
+      ? 'part'
+      : /^\d/.test(t.name)
+        ? 'leaf'
+        : 'op',
 })
 // Without the names of the rules: only what counts
 export const lean = (t: Leafy): Knot => {
@@ -91,7 +102,15 @@ export const lean = (t: Leafy): Knot => {
 export const value = (k: Knot): number => {
   if (!k.kids.length) return +k.name
   const [a, b] = k.kids.map(value)
-  return k.name === '+' ? a + b : k.name === '-' ? a - b : k.name === '*' ? a * b : k.name === '/' ? a / b : a ** b
+  return k.name === '+'
+    ? a + b
+    : k.name === '-'
+      ? a - b
+      : k.name === '*'
+        ? a * b
+        : k.name === '/'
+          ? a / b
+          : a ** b
 }
 
 // ——— A rule that mentions itself: grow a pattern of light
@@ -143,7 +162,10 @@ export function derive(t: Leafy, r: Rules, side: 'left' | 'right'): { steps: Ste
     steps.push({
       line: line.map((x) => ({ text: x.name, id: id(x) })),
       hot: at,
-      rule: at < 0 ? '' : `${line[at].name} → ${line[at].kids.map((k) => (isRule(r, k.name) && k.kids.length ? k.name : /^\d+$/.test(k.name) ? 'number' : k.name)).join(' ')}`,
+      rule:
+        at < 0
+          ? ''
+          : `${line[at].name} → ${line[at].kids.map((k) => (isRule(r, k.name) && k.kids.length ? k.name : /^\d+$/.test(k.name) ? 'number' : k.name)).join(' ')}`,
     })
     if (at < 0) break
     order.push(line[at])
@@ -154,7 +176,12 @@ export function derive(t: Leafy, r: Rules, side: 'left' | 'right'): { steps: Ste
 // The part of the tree that exists after some steps
 export const grown = (t: Leafy, r: Rules, done: Leafy[]): Knot => ({
   name: t.name,
-  kind: isRule(r, t.name) && (t.kids.length || t.from === t.to) ? 'part' : /^\d/.test(t.name) ? 'leaf' : 'op',
+  kind:
+    isRule(r, t.name) && (t.kids.length || t.from === t.to)
+      ? 'part'
+      : /^\d/.test(t.name)
+        ? 'leaf'
+        : 'op',
   kids: done.includes(t) ? t.kids.map((k) => grown(k, r, done)) : [],
 })
 
@@ -205,7 +232,8 @@ export function grow(text: string, hold: Hold): Knot | string {
       if (words[i++] !== ')') wrong ||= 'A bracket is still open.'
       return k
     }
-    if (!w || !/^\w+$/.test(w)) wrong ||= w ? `Something is missing before ${w}.` : 'The end came too soon.'
+    if (!w || !/^\w+$/.test(w))
+      wrong ||= w ? `Something is missing before ${w}.` : 'The end came too soon.'
     return { name: w ?? '?', kids: [], kind: /^\d/.test(w ?? '') ? 'leaf' : 'name' }
   }
   const sum = (least: number): Knot => {
@@ -236,7 +264,17 @@ export const weather = [
   { fog: false, ship: false },
 ]
 export const lamp = (how: Else, w: (typeof weather)[number]) =>
-  how === 'near' ? (w.fog ? (w.ship ? 'flash' : 'dark') : 'nothing') : w.fog ? (w.ship ? 'flash' : 'nothing') : 'dark'
+  how === 'near'
+    ? w.fog
+      ? w.ship
+        ? 'flash'
+        : 'dark'
+      : 'nothing'
+    : w.fog
+      ? w.ship
+        ? 'flash'
+        : 'nothing'
+      : 'dark'
 
 // ——— Counting needs a pile
 export const pairs: Record<string, string> = { ')': '(', ']': '[', '}': '{' }
