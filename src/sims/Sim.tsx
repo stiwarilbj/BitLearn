@@ -872,6 +872,14 @@ const views: { [K in SimName]: View<K> } = {
   smallsteps: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.SmallstepsSim }))),
   fillbus: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.FillbusSim }))),
   chathall: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.ChathallSim }))),
+  threelines: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.ThreelinesSim }))),
+  neighborhall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.NeighborhallSim }))),
+  splitwall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.SplitwallSim }))),
+  ringsum: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.RingsumSim }))),
+  cutmodel: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.CutmodelSim }))),
+  shareshop: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.ShareshopSim }))),
+  darkhall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.DarkhallSim }))),
+  bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

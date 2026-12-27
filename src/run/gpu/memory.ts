@@ -17,6 +17,8 @@ export type Room = {
   f64: Float64Array
   i8: Int8Array
   gone?: boolean
+  // Which of the GPUs it belongs to
+  gpu?: number
 }
 const places: Record<Where, string> = {
   gpu: 'in the memory of the GPU',
@@ -31,6 +33,8 @@ export class Memory {
   rooms: Room[] = []
   used = 0
   limit = 256 * 1024 * 1024
+  // The GPU that the program is talking to
+  gpu = 0
   make(name: string, size: number, where: Where, of: Type): Room {
     if (!(size >= 0) || size > 64 * 1024 * 1024)
       throw new Wrong(
@@ -82,6 +86,11 @@ export class Memory {
         host
           ? `The CPU can’t ${write ? 'write to' : 'read'} ${r.name} directly, because it’s ${places[r.where]}. Copy it with cudaMemcpy.`
           : `The kernel can’t ${write ? 'write to' : 'read'} ${r.name}, because it’s ${places[r.where]}. Copy it with cudaMemcpy first.`,
+        line,
+      )
+    if (!host && r.gpu !== undefined && r.gpu !== this.gpu)
+      throw new Wrong(
+        `${r.name} lies in the memory of GPU ${r.gpu}, but the kernel runs on GPU ${this.gpu}. Copy it over with cudaMemcpyPeer first.`,
         line,
       )
     if (off < 0 || off + size > r.size) {

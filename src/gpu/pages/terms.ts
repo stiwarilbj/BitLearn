@@ -118,4 +118,14 @@ export const terms: Record<string, string> = {
   token: 'A piece of text that a language model works with, often a word or a part of one.',
   'continuous batching':
     'A new question gets a seat as soon as one is free, while the other answers are still being written.',
+  stream:
+    'A line of jobs for the GPU. Within a line, everything stays in order. Different lines may overlap.',
+  'pinned memory':
+    'Memory of the CPU whose pages stay in one place, so that the GPU can fetch from there on its own.',
+  event: 'A flag in a stream. Others can wait for it, and it remembers when it was reached.',
+  nvlink: 'A direct connection between GPUs, several times as wide as the way through the CPU.',
+  'all-reduce': 'Everybody has a list of numbers, and in the end, everybody has the sum of all lists.',
+  mps: 'Multi-Process Service: lets the kernels of several programs run on one GPU at the same time.',
+  mig: 'Multi-Instance GPU: divides one large GPU into up to seven small ones with fixed walls.',
+  checkpoint: 'A saved copy of everything that a training run would need to go on from this point.',
 }

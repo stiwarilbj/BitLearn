@@ -617,7 +617,8 @@ export function read(text: string, before = ''): Program {
     if (!take('(')) {
       at = from
       const all = vars(false)
-      for (const v of all) if (v.place === 'auto') v.place = 'const'
+      if (seen.has('const') || seen.has('constexpr'))
+        for (const v of all) if (v.place === 'auto') v.place = 'const'
       globals.push(...all)
       continue
     }

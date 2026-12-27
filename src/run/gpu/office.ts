@@ -33,7 +33,10 @@ export type Bar = { from: number; to: number; say: string; kind: 'copy' | 'work'
 export type Track = { name: string; bars: Bar[] }
 const setup = 10, // microseconds until a copy gets going
   speed = 25_000, // bytes per microsecond, which is 25 GB/s
-  start = 5 // microseconds until a kernel is on its way
+  start = 5, // microseconds until a kernel is on its way
+  hop = 3, // microseconds until a copy to the neighbor gets going
+  across = 100_000 // 100 GB/s from one GPU to the next
+export const gpus = 4
 const tick = 0.00025 // microseconds for one instruction of the CPU
 
 export class Office {
@@ -45,8 +48,12 @@ export class Office {
   now = 0
   seen = 0
   warp!: Warp
-  free = { in: 0, out: 0, run: 0 }
-  streams = new Map<number, number>([[0, 0]])
+  free = new Map<string, number>()
+  // When each stream is done. The default stream of GPU 2 has the number -2.
+  streams = new Map<number, number>(Array.from({ length: gpus }, (_, i) => [-i, 0]))
+  home = new Map<number, number>()
+  // When the last copy from or to another GPU is done
+  links: number[] = Array(gpus).fill(0)
   events = new Map<number, number>()
   late: { at: number; do: () => void }[] = []
   bars: { row: string; bar: Bar }[] = []
@@ -95,17 +102,43 @@ export class Office {
     this.settle()
   }
   // Everything in one stream happens in order. The default stream waits for all others, and they for it.
-  queue(stream: number, unit: 'in' | 'out' | 'run', time: number) {
-    if (!this.streams.has(stream))
+  queue(id: number, unit: 'in' | 'out' | 'run', time: number, gpu = this.world.memory.gpu) {
+    if (!this.streams.has(id))
       throw new Wrong('This stream doesn’t exist. Create it with cudaStreamCreate.', 0)
-    const before = stream
-      ? [this.streams.get(stream)!, this.streams.get(0)!]
-      : [...this.streams.values()]
-    const from = Math.max(this.clock(), this.free[unit], ...before),
+    const of = this.home.get(id) ?? gpu
+    if (of !== gpu)
+      throw new Wrong(`This stream belongs to GPU ${of}, but the program is talking to GPU ${gpu}`, 0)
+    const stream = id || -gpu,
+      before = id ? [this.streams.get(id)!, this.streams.get(-gpu)!] : [this.ready(gpu)],
+      key = unit + gpu,
+      from = Math.max(this.clock(), this.free.get(key) ?? 0, this.links[gpu], ...before),
       to = from + time
-    this.free[unit] = to
+    this.free.set(key, to)
     this.streams.set(stream, to)
     return { from, to }
+  }
+  // When everything that one GPU has been told is done
+  ready(gpu: number) {
+    let end = this.streams.get(-gpu)!
+    for (const [id, of] of this.home) if (of === gpu) end = Math.max(end, this.streams.get(id) ?? 0)
+    return end
+  }
+  // From one GPU to another. Each of them can send and receive at the same time.
+  pass(from: number, to: number, bytes: number) {
+    const out = `send${from}`,
+      into = `get${to}`,
+      t0 = Math.max(
+        this.clock(),
+        this.free.get(out) ?? 0,
+        this.free.get(into) ?? 0,
+        this.ready(from),
+        this.ready(to),
+      ),
+      t1 = t0 + hop + bytes / across
+    for (const k of [out, into]) this.free.set(k, t1)
+    for (const g of [from, to]) this.links[g] = Math.max(this.links[g], t1)
+    this.bars.push({ row: `${from} sends`, bar: { from: t0, to: t1, say: `to ${to}`, kind: 'copy' } })
+    this.now += 1
   }
   global(name: string, room: Room, t: Type) {
     this.outer.set(name, { is: 'room', room, t })
@@ -265,7 +298,7 @@ export class Office {
     this.clock()
     this.now += start
     const { from, to } = this.queue(stream, 'run', time / 1000)
-    this.bars.push({ row: 'Kernels', bar: { from, to, say: name, kind: 'work' } })
+    this.bars.push({ row: `GPU ${world.memory.gpu}`, bar: { from, to, say: name, kind: 'work' } })
   }
   copy(k: Maker, args: Ex[], line: number, async: boolean): Val {
     const name = async ? 'cudaMemcpyAsync' : 'cudaMemcpy'
@@ -319,15 +352,18 @@ export class Office {
           data = src.r.bytes.slice(src.off, src.off + bytes),
           write = () => dst.r.bytes.set(data, dst.off)
         if (src.side === 'o' && dst.side === 'o') return (write(), zero)
+        const [g0, g1] = [src.r.gpu ?? 0, dst.r.gpu ?? 0]
+        if (src.side === dst.side && g0 !== g1) return (write(), this.pass(g0, g1, bytes), zero)
         const inward = src.side === 'o',
           host = inward ? src.r : dst.r,
           { from: t0, to: t1 } = this.queue(
             s,
             inward ? 'in' : src.side === dst.side ? 'run' : 'out',
             setup + bytes / speed,
+            s ? undefined : inward ? g1 : g0,
           )
         this.bars.push({
-          row: inward ? 'Copies to the GPU' : 'Copies back',
+          row: inward ? `To GPU ${g1}` : `Back from ${g0}`,
           bar: { from: t0, to: t1, say: inward ? dst.r.name : src.r.name, kind: 'copy' },
         })
         // Without pinned memory, even the async copy makes the CPU wait.
@@ -348,17 +384,18 @@ export class Office {
     while (x?.e === 'cast') x = x.a
     if (x?.e !== 'one' || x.op !== '&')
       return k.fail(`${name} needs the address of a variable, such as &stones`, line)
-    const at = k.place(x.a)
-    return { at, name: x.a.e === 'name' ? x.a.name : 'this memory' }
+    const at = k.place(x.a),
+      of = x.a.e === 'at' ? x.a.a : x.a
+    return { at, name: of.e === 'name' ? of.name : 'this memory' }
   }
   functions(): Record<string, Native> {
     const cpu = (make: Native['make']): Native => ({ only: 'cpu', make })
-    const wait = (f: (id: number) => void, takes = 1): Native =>
+    const wait = (f: (id: number, line: number) => void, takes = 1): Native =>
       cpu((k, args, line) => {
         if (args.length < takes) return k.fail(`This needs ${takes} value`, line)
         const v = args.map((a) => k.ex(a)),
           zero = k.row()
-        return { t: none, run: (w, m) => (f(v[0]?.run(w, m)[0] ?? 0), zero) }
+        return { t: none, run: (w, m) => (f(v[0]?.run(w, m)[0] ?? 0, line), zero) }
       })
     const memory = (name: string, where: 'gpu' | 'pinned') =>
       cpu((k, args, line) => {
@@ -376,7 +413,11 @@ export class Office {
               { rooms } = this.world.memory
             // A program that asks gets an error code. All others stop with a message.
             if (this.program.asks && where === 'gpu') {
-              const used = rooms.reduce((n, r) => n + (r.where === 'gpu' && !r.gone ? r.size : 0), 0)
+              const used = rooms.reduce(
+                (n, r) =>
+                  n + (r.where === 'gpu' && !r.gone && r.gpu === this.world.memory.gpu ? r.size : 0),
+                0,
+              )
               if (used + bytes > 64 * 1024 * 1024) {
                 out[0] = 0
                 keep(w, m)
@@ -384,6 +425,7 @@ export class Office {
               }
             }
             const r = this.world.memory.make(room, bytes, where, of)
+            if (where === 'gpu') r.gpu = this.world.memory.gpu
             this.world.memory.litter(r)
             out[0] = r.id * GB4
             keep(w, m)
@@ -482,8 +524,68 @@ export class Office {
         while (many.length < 3) many.push(k.constant(1, num('int')).run)
         return { t: dim3, run: many[0], many }
       }),
-      cudaDeviceSynchronize: wait(() => this.until(Math.max(...this.streams.values())), 0),
-      cudaStreamCreate: thing('cudaStreamCreate', (id) => this.streams.set(id, 0)),
+      cudaDeviceSynchronize: wait(() => {
+        const { gpu } = this.world.memory
+        this.until(Math.max(this.ready(gpu), this.links[gpu]))
+      }, 0),
+      cudaSetDevice: wait((g, line) => {
+        if (!Number.isInteger(g) || g < 0 || g >= gpus)
+          throw new Wrong(
+            `There’s no GPU ${g}. The practice computer has four, from 0 to ${gpus - 1}`,
+            line,
+          )
+        this.world.memory.gpu = g
+      }),
+      cudaGetDeviceCount: cpu((k, args, line) => {
+        const { at } = this.into(k, args[0], 'cudaGetDeviceCount', line),
+          out = k.row().fill(gpus),
+          zero = k.row(),
+          keep = k.store(at, { t: at.t, run: () => out }, line)
+        return { t: none, run: (w, m) => (keep(w, m), zero) }
+      }),
+      // A target and its GPU, a source and its GPU, and the number of bytes
+      cudaMemcpyPeer: cpu((k, args, line) => {
+        if (args.length !== 5)
+          return k.fail(
+            'cudaMemcpyPeer takes a target, its GPU, a source, its GPU, and the number of bytes',
+            line,
+          )
+        const [to, , from] = args.map((a, i) => (i % 2 ? undefined : k.decay(k.ex(a)))),
+          [there, here] = [args[1], args[3]].map((a) => k.number(a)),
+          n = k.number(args[4]),
+          zero = k.row()
+        return {
+          t: none,
+          run: (w, m) => {
+            const bytes = n.run(w, m)[0],
+              [b, a] = [
+                { at: from!.run(w, m)[0], gpu: here.run(w, m)[0], say: 'source' },
+                { at: to!.run(w, m)[0], gpu: there.run(w, m)[0], say: 'target' },
+              ].map(({ at, gpu, say }) => {
+                const r = this.world.memory.rooms[Math.floor(at / GB4) - 1]
+                if (!r || r.gone) throw new Wrong(`The ${say} of this copy doesn’t exist`, line)
+                if (r.where !== 'gpu') throw new Wrong(`${r.name} isn’t on a GPU`, line)
+                if (r.gpu !== gpu)
+                  throw new Wrong(`${r.name} lies on GPU ${r.gpu}, and not on GPU ${gpu}`, line)
+                const off = at - r.id * GB4
+                if (off + bytes > r.size)
+                  throw new Wrong(
+                    `${r.name} has ${(r.size - off).toLocaleString('en-US')} bytes, but this copies ${bytes.toLocaleString('en-US')}`,
+                    line,
+                  )
+                return { r, off, gpu }
+              })
+            a.r.bytes.set(b.r.bytes.slice(b.off, b.off + bytes), a.off)
+            if (a.gpu !== b.gpu) this.pass(b.gpu, a.gpu, bytes)
+            else this.queue(0, 'run', bytes / speed, a.gpu)
+            return zero
+          },
+        }
+      }),
+      cudaStreamCreate: thing('cudaStreamCreate', (id) => {
+        this.streams.set(id, 0)
+        this.home.set(id, this.world.memory.gpu)
+      }),
       cudaStreamSynchronize: wait((s) => this.until(this.streams.get(s) ?? 0)),
       cudaStreamDestroy: wait(() => {}),
       cudaEventCreate: thing('cudaEventCreate', (id) => this.events.set(id, -1)),
@@ -499,7 +601,10 @@ export class Office {
             const id = s?.run(w, m)[0] ?? 0
             this.events.set(
               e.run(w, m)[0],
-              Math.max(this.clock(), id ? this.streams.get(id)! : Math.max(...this.streams.values())),
+              Math.max(
+                this.clock(),
+                id ? (this.streams.get(id) ?? 0) : this.ready(this.world.memory.gpu),
+              ),
             )
             return zero
           },

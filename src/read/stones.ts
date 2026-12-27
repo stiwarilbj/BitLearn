@@ -43,6 +43,8 @@ export type Mosaic = {
   wide: number
   high: number
   laid: number
+  // The first stones that are missing, in percent
+  from: number
   loose: boolean
   blocks?: [number, number]
   hot: number[]
@@ -60,6 +62,7 @@ export function mosaicOf(what: string, how = ''): Mosaic {
       wide,
       high,
       laid: 100,
+      from: 0,
       loose: false,
       hot: [],
       coarse: 1,
@@ -70,6 +73,7 @@ export function mosaicOf(what: string, how = ''): Mosaic {
   for (const w of how.split('|').filter(Boolean)) {
     const [k, v = ''] = w.split(/ (.*)/)
     if (k === 'laid') m.laid = +v
+    else if (k === 'from') m.from = +v
     else if (k === 'dots') {
       m.laid = +v
       m.loose = true
@@ -108,12 +112,13 @@ export function gridOf(m: Mosaic): Grid {
     ;[wide, high] = [high, wide]
   }
   const n = Math.round((colors.length * m.laid) / 100),
+    from = (colors.length * m.from) / 100,
     order = m.loose ? scatter(colors.length) : undefined,
     done = new Set(order?.slice(0, n))
   return {
     wide,
     high,
-    cells: colors.map((c, i) => ((order ? done.has(i) : i < n) ? css(c) : null)),
+    cells: colors.map((c, i) => ((order ? done.has(i) : i < n && i >= from) ? css(c) : null)),
   }
 }
 // Every stone becomes the average of itself and its neighbors.

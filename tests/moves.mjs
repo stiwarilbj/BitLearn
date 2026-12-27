@@ -1617,6 +1617,15 @@ export const moves = {
   '1923 When does the bus leave?': 'Seats on the bus=5 > Leave after at most=50',
   '1924 Who gets the next seat?':
     'A free seat goes to the next one at once > Hand out memory page by page > Cards=2',
+  '1925 Six walls, one ramp': 'The office reserves fixed shelves > Lines=3',
+  '1926 Which way do the stones go?': 'Direct roads between the halls > Hall A > Hall B',
+  '1927 Watch the seam': 'Mark wrong stones > Rows from each neighbor=4 > Fetch them=4',
+  '1928 Around in a circle': 'Around in a ring > Halls=8 > Step*14',
+  '1929 Copy, floor, or slice?': 'Space for the training=240 > a slice of each',
+  '1930 The loud customer':
+    'The loud one’s jobs=12 > All at once > Put up walls > Let the loud one crash',
+  '1931 How often should you save?': 'The hall next door, 20 s > Save=2',
+  '1932 Plan the big hall': 'Cards=3 > Fast, $2.40 per card and hour > Save=1',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

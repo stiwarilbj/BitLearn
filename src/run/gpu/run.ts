@@ -1,7 +1,7 @@
 import { dice } from '../../sims/goal.ts'
 import { read, Wrong } from './read.ts'
 import { World, type Launched } from './machine.ts'
-import { Office } from './office.ts'
+import { gpus, Office } from './office.ts'
 import { practice } from './time.ts'
 import type { Event } from '../model.ts'
 
@@ -132,13 +132,25 @@ export function kernel(code: string, before = ''): Event[] {
     }
   }
   if (wants.has('timeline')) {
-    const rows = ['CPU', 'Copies to the GPU', 'Kernels', 'Copies back'],
+    const one = office.bars.every((b) => ['CPU', 'To GPU 0', 'GPU 0', 'Back from 0'].includes(b.row)),
+      rows = [
+        ['CPU', 'CPU'],
+        ...Array.from({ length: gpus }, (_, g) => [
+          [`To GPU ${g}`, one ? 'Copies to the GPU' : `To GPU ${g}`],
+          [`GPU ${g}`, one ? 'Kernels' : `GPU ${g}`],
+          [`${g} sends`, `${g} sends`],
+          [`Back from ${g}`, one ? 'Copies back' : `Back from ${g}`],
+        ]).flat(),
+      ],
       end = Math.max(office.now, ...office.bars.map((b) => b.bar.to))
     tell({
       tracks: {
         end,
         rows: rows
-          .map((name) => ({ name, bars: office.bars.filter((b) => b.row === name).map((b) => b.bar) }))
+          .map(([row, name]) => ({
+            name,
+            bars: office.bars.filter((b) => b.row === row).map((b) => b.bar),
+          }))
           .filter((r) => r.bars.length || r.name === 'CPU'),
       },
     })

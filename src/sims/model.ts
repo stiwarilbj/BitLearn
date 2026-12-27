@@ -981,6 +981,14 @@ export type Sims = {
   smallsteps: {}
   fillbus: {}
   chathall: {}
+  threelines: {}
+  neighborhall: {}
+  splitwall: {}
+  ringsum: {}
+  cutmodel: {}
+  shareshop: {}
+  darkhall: {}
+  bighall: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6216,6 +6224,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: '24 questions, answers of all lengths, and three ways to give out seats and memory.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'wait cards',
+  },
+  threelines: {
+    name: 'One ramp, three lines',
+    about: 'Unload, lay and load six walls. See what happens if they don’t wait for each other.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'time',
+  },
+  neighborhall: {
+    name: 'From hall to hall',
+    about: 'Two buildings with four halls each. Pick a start and a target, and compare the roads.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'ms gb',
+  },
+  splitwall: {
+    name: 'Watch the seam',
+    about: 'Several halls soften one picture. Without rows from the neighbors, the seams go wrong.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'wrong trips',
+  },
+  ringsum: {
+    name: 'Everybody needs the sum',
+    about: 'Send lists to one hall or around in a ring, step by step.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'done most',
+  },
+  cutmodel: {
+    name: 'Copy, floor or slice',
+    about: 'Three ways to spread a large model over several cards, and what each of them costs.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'fits size busy',
+  },
+  shareshop: {
+    name: 'One loud customer',
+    about: 'Seven customers on one GPU: take turns, work at the same time, or put up walls.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'loud quiet down',
+  },
+  darkhall: {
+    name: 'When a hall goes dark',
+    about: 'Thousands of cards, a breakdown every few hours. Find out how often you should save.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'halls useful',
+  },
+  bighall: {
+    name: 'Plan the big hall',
+    about: 'Weights, words, cards, roads and saves. The time and the bill follow.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'billions words days cost',
   },
 }
 export type Sim<K extends SimName = SimName> = {
