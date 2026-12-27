@@ -234,6 +234,22 @@ test('hidden lines ask for more than one plain run', async () => {
   const [good] = out.find((e) => e.orders?.runs).orders.rows
   assert(good.say === 'Sold: 2' && good.share > 85)
 })
+test('several endings can be right, and they may have several lines', async () => {
+  const code = crew('def a(): print("one")\ndef b(): print("two")\ndef c(): print("three")', 'a, b, c')
+  const good = async (marks) =>
+    (await run(code, '@orders\n@quiet\n' + marks))
+      .find((e) => e.orders)
+      .orders.rows.filter((r) => !r.bad)
+      .map((r) => r.say.replace(/\s*·\s*/g, ' '))
+      .sort()
+  assert.equal((await good('')).length, 6)
+  assert.deepEqual(await good('@good one\\ntwo\\nthree'), ['one two three'])
+  assert.deepEqual(await good('@good one\\ntwo\\nthree\n@good three\\ntwo\\none'), [
+    'one two three',
+    'three two one',
+  ])
+  assert.deepEqual(await good('@good /^one\\n(two|three)/'), ['one three two', 'one two three'])
+})
 test('notepads show what real processors allow: a laptop keeps notes in order, and a phone doesn’t', () => {
   const seen = (a, b, pads) => {
     const code = crew(

@@ -30,8 +30,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Docker and Kubernetes                 | 18      | 126   | 43%                 | 29%   | 29%      | 18              | 18                     |
 | Cloud-Native Architecture             | 52      | 364   | 43%                 | 29%   | 29%      | 52              | 52                     |
 | Compiler Design                       | 102     | 714   | 43%                 | 29%   | 29%      | 102             | 102                    |
+| Concurrency                           | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 
-All twenty-two courses are complete: 1,804 lessons, 12,546 pages, 3,112 programs you can change and run, and 746 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-three courses are complete: 1,860 lessons, 12,938 pages, 3,168 programs you can change and run, and 802 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -40,11 +41,12 @@ All twenty-two courses are complete: 1,804 lessons, 12,546 pages, 3,112 programs
 
 ## Log
 
+Newest first.
+
 ### 2026-12-27
 
+- **Concurrency, a new course.** Part 23 has 56 lessons in eight units about programs in which several things happen at once: orders that go wrong, locks, deadlocks, cues, async code, messages, memory, and sharing work. It’s told in a small puppet theater. It comes with a practice Python that tries every possible order of its threads, 56 new simulators, 56 programs to change, and eight interview cases. [Details](changes/2026-12-27-concurrency-course.md)
 - **Compiler Design, a new course.** Part 22 has 102 lessons in 14 units. You build the compiler for a lighthouse, from the letters to the machine code, and decide which shortcuts are allowed. It comes with a real small compiler that runs in the browser, 102 new simulators, 102 programs to change, and 14 interview cases. [Details](changes/2026-12-27-compiler-design-course.md)
-
-Newest first.
 
 ### 2026-12-26
 

@@ -154,7 +154,7 @@ print("Seats left:", seats)`,
         '/^Every order: 1\\nAda gets a seat · Ben gets a seat · Seats left: 0: 1 of 1$/',
         `@orders
 @quiet
-@good Ada gets a seat\\nBen gets a seat\\nSeats left: 0
+@good /^(\\w+ gets a seat\\n){2}Seats left: 0$/
 @switches 2
 import queue
 import threading

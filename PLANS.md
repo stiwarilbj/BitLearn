@@ -2,6 +2,44 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 23 · Concurrency
+
+[Start the course](README.md#concurrency) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/concurrency-0). A unit takes about an hour, and its last lesson puts the others together. Each unit prepares you for one interview case.
+
+### Five sentences before you reach for a lock
+
+“Put a lock around it” is the first answer everybody gives, and sometimes it’s the right one. Finish these sentences first, out loud. If one of them stays empty, that’s your next question.
+
+| Sentence | An example from the course | Lesson |
+| --- | --- | --- |
+| “Two of them can touch the same thing, and that’s …” | The list of guests that was handed in, and none of the names inside the function | 1810 |
+| “Between looking and taking, somebody else could …” | Take the last free seat, although both of them saw it free | 1809 |
+| “If everybody stands still, then because …” | Ivo has the crown and wants the sword, and Mara has it the other way around | 1819 |
+| “I don’t hold on to anything while I wait for …” | Files, the network, or a stranger’s function that may want a lock of its own | 1812 |
+| “I’d show that it can’t happen by …” | Trying every order of a small program, and not by running a big one all night | 1859 |
+
+The last one is worth the most. “I ran it a thousand times” sounds like proof, and the first unit shows why it isn’t.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what’s shared, how long somebody holds on to it, and how many want it at once. | A question whose answer changes the plan. |
+| 5–10 | Calculate: how full the lock is, how long the line gets, how often two of them meet. | A rough number with its unit, and what it means. |
+| 10–25 | Draw it in three steps. Say at each arrow who waits for whom. | One order of events that goes wrong, told step by step. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What you’d look at before you change anything. |
+| 35–45 | Last questions. Say how you’d test it. | A test that fails with the old version. |
+
+### Page balance and scope
+
+The 56 lessons have **392 pages**: 168 with text and a graphic (42.9%), 112 that mix text with something to try (28.6%) and 112 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal had 36 lessons and ended with this challenge: find a failing schedule, repair the shared-state rule and verify a second schedule. Lesson 1860 is that challenge now. You find a bad night, change the rule, play the same night again, and then try every night there is.
+
+Some neighbors are in other courses, and this one only points to them: how a system switches between threads is in [Operating Systems](README.md#operating-systems), locks and leaders across several computers in [Distributed Systems](README.md#distributed-systems), and transactions in [Databases & Management](README.md#databases--management). Programs for graphics cards aren’t part of it.
+
 ## Part 22 · Compiler Design
 
 [Start the course](README.md#compiler-design) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/compiler-0). A unit takes about an hour and a quarter, and its last lesson puts the others together. Each unit prepares you for one interview case.
@@ -560,7 +598,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-122) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -705,7 +743,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-122) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -927,7 +965,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-122) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -1105,7 +1143,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-122) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-123) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

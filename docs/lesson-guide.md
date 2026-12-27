@@ -64,7 +64,7 @@ About four in ten explanation pages hold an interactive part. It sits between tw
 
 ### Programs to run
 
-A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, and Minnow in its own compiler in `src/run/minnow/`.
+A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, Minnow in its own compiler in `src/run/minnow/`, and Python with threads on a machine in `src/run/threads/` that can stop after every step.
 
 ```ts
 python(
@@ -92,6 +92,9 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **`docker` is a Dockerfile, and `yaml` a manifest or a Compose file.** Both run in the practice harbor in `src/run/harbor/`. The last argument sets the scene, one line each: `@docker` or `@kube workers=3` starts the machines, `server.js=…` writes a file (a line break inside is `\\n` in a template), `@image bees/web:1 server.js` puts a finished image on the shelf, `@save web.yaml` names the edited file, and `> kubectl apply -f web.yaml` is a command that runs and shows its answer. The small programs in there use words such as `page`, `listen`, `sleep` and `connect`.
 - **What the harbor says comes from the real tools.** If you add a command or a field, record what Docker or a real cluster answers, and put it into `tests/harbor.test.mjs`.
 - **`minnow` shows its work.** Lines in the last argument say what to print: `@see words tree names draft versions better blocks needed machine pile cost` picks the desks to look at, `@passes fold drop` the improvements, `@registers 3` the number of cups, and `@quiet` leaves out what the program itself does. A change to the compiler has to survive the 300 random programs in `tests/minnow.test.mjs`.
+- **`threads` is Python with threads, and it can try every order.** It knows `threading`, `queue`, `asyncio`, `concurrent.futures`, `random` and `time`. Lines in the last argument say what to do: `@orders` plays every possible order, `@good Sold: 2` names a result that’s right so that all others turn red (there can be several, `\n` stands for a new line, and `/…/` is a pattern), `@runs 1000` rolls dice again and again, `@switch 0.01` sets how often somebody cuts in, `@switches 1` allows only that many interruptions, `@seed 7` repeats the same run, `@lanes` shows who did what, `@races` reports uses that nothing puts in order, `@whole Atomic` makes the functions of a class one single move, `@jumpy` wakes sleepers for no reason, `@pads` (or `@pads loose`) sends what’s written through a notepad that only `fence()` or a lock empties, and `@quiet` leaves out the output of a single run. Everything else in there is Python that runs first.
+- **Keep a program with `@orders` tiny.** Two threads with a few shared steps are enough. More than 15,000 situations are cut off, and the reader is told so. A program that starts broken on purpose goes into the list `broken` in `tests/run.test.mjs`.
+- **What the practice Python prints comes from the real one.** If you add something, put a program with one possible output into `tests/threads.json`.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -136,6 +139,10 @@ Use a picture where an interactive part would only hide text.
 | `states` | Circles with arrows. `*` marks an end | `states('start:0:0\|digits:1:0*', 'start>digits digit\|digits>digits digit')` |
 | `boxes` | Blocks of a program and the roads between them | `boxes('B0: x = 3; y = 4\|B1: show(x)', 'B0>B1 yes')` |
 | `film` | The lamp over time. A minus means darkness | `film('slow:6 -2 6\|quick:1 -1 1')` |
+| `stage` | The puppet theater. A star means the puppet is missing. The curtain closes from 0 to 1, and the last argument switches off the light | `stage('fox:Ivo:Boo!\|king:Mara:Help!', '', 0.3)` |
+| `plane` | All orders of two threads as a map. Walls are places where both can’t be at once | `plane('Ivo:crown\|bow', 'Mara:crown\|bow', '1-2:1-2:both', 'RRUU')` |
+| `knots` | Who has what, and who wants what. Things start with `#`, and `?` means wanting | `knots('Ivo\|#Sword\|Mara', 'Mara>Sword has\|Ivo>Sword? wants')` |
+| `shifts` | Who works when. `?` is waiting, `!` is bad news, `*` is the bar to look at | `shifts('Ivo:0-3 Carve;3-5? waits\|Mara:0-2 Paint', 'h', '5 Done')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 In a `table`, two exclamation marks at the end of a cell highlight it. A bar inside a text is written `¦`, because the usual one separates the parts.
@@ -148,7 +155,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 746 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 802 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -175,7 +182,7 @@ hands(
 
 | Use | When |
 | --- | --- |
-| A program in one of the nine languages | One changed line makes the idea visible. This is the usual choice |
+| A program in one of the ten languages | One changed line makes the idea visible. This is the usual choice |
 | `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
 | `sim(…)` | One of the simulators shows it better than either |
 
@@ -194,7 +201,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, and compilers have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, and concurrency have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

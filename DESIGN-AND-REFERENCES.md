@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Concurrency review](#concurrency-review)
 - [Compiler Design review](#compiler-design-review)
 - [Cloud-Native Architecture review](#cloud-native-architecture-review)
 - [Docker and Kubernetes review](#docker-and-kubernetes-review)
@@ -48,6 +49,86 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Concurrency review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-course.png) shows a small puppet theater. A fox and a king hang on strings, and two hands hold them from above. Whatever happens on this stage depends on which hand moves first.
+
+| Visual | What to inspect |
+| --- | --- |
+| [You decide who’s next](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-shows.png) | All six shows that two scripts with two lines each can turn into. |
+| [The map of all shows](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-map.png) | Every situation that a small program can get into. With the crown, only the good ending is left. |
+| [How long do you wear it?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-crown.png) | Four people and one crown. The bars show who’s working and who’s waiting. |
+| [Hand out the keys](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-keys.png) | Sixteen drawers and four keys. A few drawers are opened far more often than the rest. |
+| [The map with a trap](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-trap.png) | All orders of two people who need two things. In the red fields, both would hold the same one. |
+| [Find the circles](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-circles.png) | Who waits for whom, and what it costs to send somebody home. |
+| [Soup for everyone](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-spoons.png) | Five puppets around a table with five spoons, and what each of them ate in 60 evenings. |
+| [How big should the shelf be?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-shelf.png) | A shelf between two rooms, and how the pace grows with its size. |
+| [Thirty seconds of darkness](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-scenery.png) | Jobs on stage with arrows for the cues. Every arrow makes somebody wait. |
+| [Spell it with three words](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-words.png) | A script, its waiting rooms, and the letters in the order in which they appear. |
+| [Design the ticket office](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-office.png) | Letters go in, answers come out, and no seat is sold twice. |
+| [Two signs on their way](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-notepads.png) | Whatever somebody writes lies on their own notepad first. Everybody else only sees the board in the middle. |
+| [A test bench for two threads](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-bench.png) | Tiny programs on three kinds of computers, with all results that each one allows. |
+| [Thirty costumes, one pair of scissors](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-costumes.png) | The part that can be shared and the part that can’t. |
+| [Two shelves, three puppets](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-opening.png) | The last lesson. The same bad night, played again with a new rule. |
+| [A program to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-editor.png) | Python with threads in the editor. It has tried every order, and the wrong endings are red. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-interview.png) | The plan with its numbered ways, and a sketch below it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Concurrency-dark.png) | One person takes care of five puppets and never stands around. |
+
+### What’s real, and what’s a model
+
+**Python with threads is an interpreter of its own.** The usual Python in the browser has no threads, and even a real one wouldn’t show you a mistake that happens once in a million runs. So `src/run/threads/` reads the program, cuts it into steps that others could notice, and can go back to any of them.
+
+- **“Every order” means every order.** It goes through all situations a program can get into and counts the ways that lead there. Situations that are the same are only looked at once. If there are more than 15,000, it stops and says so.
+- **A step is one look at something shared, or one change of it.** Real Python has other places where it can switch, and the usual version protects some lines by accident. The programs in the course show what the language allows, and not what one version happens to do.
+- **It’s compared with real Python.** `tests/threads.test.mjs` runs programs with one possible result against what Python 3 printed. Orders are compared with formulas, such as 184,756 for two threads with ten steps each.
+- **Time is invented.** `sleep(2)` takes no time at all. The clock jumps to whatever is due next, so results are exact.
+- **Notepads stand for store buffers.** With `@pads`, what one thread writes reaches the others later, in order as on a laptop or in any order as on a phone. `fence()` isn’t part of Python. On the test bench in lesson 1853, a separate model finds the same results.
+- **The other simulators** are small models of their own, in `weave.ts`, `crowns.ts`, `tangle.ts`, `cues.ts`, `solo.ts`, `posts.ts`, `below.ts`, `litmus.ts` and `sewing.ts` in `src/sims/`. Where one claims that something is the best possible plan, a test has tried the others.
+- **What a processor may do is simplified.** The model of a phone lets lines trade places unless something keeps them in order. Real manuals have more rules, for example about values that depend on each other.
+
+### Whose claim is it?
+
+- **Three million hours without a problem** (lesson 1808) is what the maker of the software said. The company never agreed that its program caused the blackout. The official reports name several causes, and the silent alarm is one of them.
+- **92 percent** (lesson 1859) comes from one study of 105 bugs in four large programs. All of them had been found and repaired, so bugs that nobody ever found aren’t in there.
+- **42 races** (lesson 1849) were counted by the Go team itself.
+- **More than two million connections** (lesson 1843) is from WhatsApp’s own blog.
+- **44 percent longer** (interview 8) was measured by the authors of MapReduce, with one sort on their own computers.
+- **The restarts on Mars** (lesson 1824) are told by people who were there or knew them. The timing in the simulator is made up.
+- **Money and server numbers in the interviews** are invented. Their math comes from the functions in `src/concurrency/cases.ts`.
+
+### Sources for rules and numbers
+
+- **A blackout and a gap of a few milliseconds:** [The Register, 2004](https://www.theregister.com/2004/04/08/blackout_bug_report/)
+- **Three gift cards:** [Egor Homakov, 2015](https://sakurity.com/blog/2015/05/21/starbucks.html)
+- **Good manners that work:** [Dijkstra, Dekker, Lamport and Peterson](https://en.wikipedia.org/wiki/Mutual_exclusion), and [Peterson’s two pages](https://en.wikipedia.org/wiki/Peterson%27s_algorithm)
+- **Ask the system only if you have to:** [the futex of 2002](https://en.wikipedia.org/wiki/Futex)
+- **Four conditions:** [Coffman, Elphick and Shoshani, 1971](https://en.wikipedia.org/wiki/Deadlock_(computer_science))
+- **Databases that look for circles:** [PostgreSQL waits a second first](https://www.postgresql.org/docs/18/runtime-config-locks.html), and [MySQL sends home whoever has changed the least](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html)
+- **19 minutes behind:** [the order against Nasdaq, 2013](https://www.sec.gov/files/litigation/admin/2013/34-69655.pdf)
+- **A restart on Mars:** [what happened to Pathfinder](https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html)
+- **Five philosophers:** [from an exam in 1965](https://en.wikipedia.org/wiki/Dining_philosophers_problem)
+- **A waiting room, and a call that’s only a hint:** [Tony Hoare, 1974](https://www.seas.upenn.edu/~cis5050/hoare-monitors.pdf), [Mesa, 1980](https://en.wikipedia.org/wiki/Monitor_(synchronization)), and [the rule to look again](https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3p.html)
+- **Lanterns:** [semaphores](https://en.wikipedia.org/wiki/Semaphore_(programming))
+- **No loose ends:** [Nathaniel Smith, 2018](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/), and [tasks in Python](https://docs.python.org/3/library/asyncio-task.html)
+- **Threads that weigh nothing:** [virtual threads in Java](https://openjdk.org/jeps/444)
+- **Python without its big lock:** [supported since 3.14](https://peps.python.org/pep-0779/)
+- **Pass it on instead of sharing it:** [the sentence from the Go team](https://go.dev/blog/codelab-share), [Hoare’s processes](https://en.wikipedia.org/wiki/Communicating_sequential_processes), and [actors since 1973](https://en.wikipedia.org/wiki/Actor_model)
+- **Two million in one house:** [WhatsApp, January 2012](https://blog.whatsapp.com/1-million-is-so-2011)
+- **What everybody assumes about memory:** [sequential consistency](https://en.wikipedia.org/wiki/Sequential_consistency). **What laptops do:** [x86-TSO](https://www.cl.cam.ac.uk/~pes20/weakmemory/). **What phones do:** [the model for ARMv8](https://www.cl.cam.ac.uk/~pes20/armv8-mca)
+- **If there are no races, the simple picture holds:** [Adve and Hill, 1990](https://ftp1.cs.wisc.edu/markhill/Papers/isca90_drf0.pdf), and [the rules of Go](https://go.dev/ref/mem)
+- **It’s there, but it isn’t finished:** [the declaration about Java](https://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html)
+- **42 races in one library:** [the race detector of Go](https://go.dev/blog/race-detector). Another company found [more than 2,000 in half a year](https://arxiv.org/abs/2204.00764).
+- **The same name, another puppet:** [the ABA problem](https://en.wikipedia.org/wiki/ABA_problem), and [a queue without locks](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
+- **Counters with room between them:** [LongAdder in Java](https://docs.oracle.com/javase/9/docs/api/java/util/concurrent/atomic/LongAdder.html), and [128 bytes on Apple’s chips](https://go.googlesource.com/sys/+/20c2bfdbfe249b02ea905477d7cff52673dadfa2)
+- **The part you can’t share:** [Gene Amdahl, 1967](https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf), and [John Gustafson’s answer](https://users.cs.utah.edu/~hari/teaching/paralg/Gustafson88.pdf)
+- **Half of your neighbor’s pile:** [how Go shares work](https://about.sourcegraph.com/go/gos-work-stealing-scheduler)
+- **How many threads:** [cores, waiting and working](https://engineering.zalando.com/posts/2019/04/how-to-set-an-ideal-thread-pool-size.html)
+- **Thousands of computers that count:** [MapReduce, 2004](https://courses.cs.washington.edu/courses/cse444/25wi/papers/mapreduce-osdi04.pdf)
+- **105 bugs under the microscope:** [learning from mistakes, 2008](https://www.cs.columbia.edu/~junfeng/08fa-e6998/sched/readings/concurrency-bugs.pdf). **Try the likely orders first:** [CHESS](https://www.usenix.org/legacy/event/osdi08/tech/full_papers/musuvathi/musuvathi_html/index.html). **Dice with a promise:** [PCT, 2010](https://people.cs.rutgers.edu/~sn349/papers/asplos2010.pdf)
+- **For the interviews:** [one question for everybody](https://pkg.go.dev/golang.org/x/sync/singleflight), and [the file that tells robots what they may read](https://www.rfc-editor.org/info/rfc9309)
+
+Many of these sites can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. A few remarks in passing have no source of their own here, such as the ones on Rust, on the watcher in the Linux kernel, on ready-made tables in Java, and on estimates that fit into 12 KB.
 
 ## Compiler Design review
 

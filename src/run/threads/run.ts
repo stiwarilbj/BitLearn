@@ -19,7 +19,8 @@ import { ending, replay, search, waiting, type Orders } from './orders.ts'
 
 // Runs a Python program with threads in the code editor. The hidden lines in front can ask for more:
 //   @orders                 try every order in which the threads can take their steps
-//   @good Sold: 2           the result that’s right, so that the others turn red
+//   @good Sold: 2           a result that’s right, so that all others turn red. There can be several,
+//                           \n stands for a new line, and /…/ is a pattern
 //   @switches 1             only orders with this many interruptions
 //   @runs 1000              run it again and again, and count the results
 //   @switch 0.01            how likely it is that another thread cuts in after a step
@@ -31,11 +32,19 @@ import { ending, replay, search, waiting, type Orders } from './orders.ts'
 //   @pads [loose]           writes go through a notepad (a store buffer) and reach the others later
 //   @quiet                  don’t show what one single run prints
 // All other hidden lines are Python code that runs first.
-export type Asked = { front: string; say: (key: string) => string | undefined }
+export type Asked = {
+  front: string
+  say: (key: string) => string | undefined
+  right: (text: string) => boolean
+}
 export function asked(before: string): Asked {
   const lines = before
     .split('\n')
     .filter((l) => l[0] === '@' && /^@[a-z]+( |$)/.test(l) && !/^@(dataclass)/.test(l))
+  const good = lines
+    .filter((l) => l.startsWith('@good '))
+    .map((l) => l.slice(6).trim())
+    .map((g) => (/^\/.+\/$/.test(g) ? new RegExp(g.slice(1, -1)) : g.replaceAll('\\n', '\n')))
   return {
     front: before
       .split('\n')
@@ -47,6 +56,8 @@ export function asked(before: string): Asked {
         .find((l) => l === '@' + key || l.startsWith('@' + key + ' '))
         ?.slice(key.length + 1)
         .trim(),
+    right: (text) =>
+      !good.length || good.some((g) => (typeof g === 'string' ? text.includes(g) : g.test(text))),
   }
 }
 const mulberry = (seed: number) => () => {
@@ -99,7 +110,7 @@ export function lanes(w: World, said: Said[], most = 60): Lanes {
   }
 }
 const flat = (s: string) => s.replaceAll('\n', ' · ')
-export const told = (o: Orders, good?: string): Shown => ({
+export const told = (o: Orders, right: (text: string) => boolean): Shown => ({
   total: o.total === null ? undefined : o.total.toLocaleString('en-US'),
   states: o.states,
   endless: o.endless || undefined,
@@ -108,7 +119,7 @@ export const told = (o: Orders, good?: string): Shown => ({
     say: flat(x.text),
     count: x.count === null ? undefined : x.count.toLocaleString('en-US'),
     share: x.count === null || !o.total ? undefined : Number((x.count * 100000n) / o.total) / 1000,
-    bad: x.kind !== 'end' || (good !== undefined && !x.text.includes(good)) || undefined,
+    bad: x.kind !== 'end' || !right(x.text) || undefined,
   })),
   more: Math.max(0, o.outcomes.length - 12) || undefined,
 })
@@ -122,7 +133,7 @@ export async function threads(
   tell: (e: Event) => void,
   stopped: () => boolean = () => false,
 ) {
-  const { front, say } = asked(before),
+  const { front, say, right } = asked(before),
     fail = (e: unknown) => {
       if (e instanceof Wrong) tell({ error: { text: e.message, line: e.line > 0 ? e.line : undefined } })
       else if (e instanceof RangeError || (e as Error).message === 'too much text')
@@ -173,15 +184,14 @@ export async function threads(
     }
     const runs = +(say('runs') ?? 0)
     if (runs) {
-      const seen = new Map<string, { n: number; bad: boolean }>(),
-        good = say('good')
+      const seen = new Map<string, { n: number; bad: boolean }>()
       let from = performance.now()
       for (let i = 0; i < runs; i++) {
         const { w, long } = once(program, { ...wish, seed: seed + i * 7919, cut })
         const end = long ? { text: 'goes on and on', kind: 'stuck' } : ending(w)
         const was = seen.get(end.text) ?? {
           n: 0,
-          bad: end.kind !== 'end' || (good !== undefined && !end.text.includes(good)),
+          bad: end.kind !== 'end' || !right(end.text),
         }
         was.n++
         seen.set(end.text, was)
@@ -213,10 +223,8 @@ export async function threads(
       for (let from = performance.now(); ;) {
         const { done, value } = it.next()
         if (done) {
-          tell({ orders: told(value, say('good')) })
-          const worst = value.outcomes.find(
-            (o) => o.kind !== 'end' || (say('good') !== undefined && !o.text.includes(say('good')!)),
-          )
+          tell({ orders: told(value, right) })
+          const worst = value.outcomes.find((o) => o.kind !== 'end' || !right(o.text))
           if (worst && say('lanes') !== undefined) {
             const { w, said } = replay(program, worst.way, wish)
             tell({ lanes: { ...lanes(w, said), title: 'One order that goes wrong' } })

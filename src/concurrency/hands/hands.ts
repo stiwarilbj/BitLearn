@@ -51,18 +51,21 @@ together(ivo, mara)`,
       'The most famous line in this course',
       'This is the wall as a program. `visitors = visitors + 1` looks like one move, but it’s two: read the old number, then write the new one.',
       threads(
-        `visitors = 0
+        `doors = 2                # open a third one
+visitors = 0
 
-def door():
+def come_in():
     global visitors
     visitors = visitors + 1
 
-together(door, door)     # add a third door
-print("On the wall:", visitors)`,
+at_every_door(come_in, doors)
+print("Missing on the wall:", doors - visitors)`,
         'Open a third door, so that three visitors come in at once.',
-        'together(door, door)     # add a third door ~> together(door, door, door)',
-        'On the wall: 3: 6 of 90',
-        '@orders\n@quiet\n@good On the wall: 3\n' + together,
+        'doors = 2                # open a third one ~> doors = 3',
+        'Missing on the wall: 0: 6 of 90',
+        '@orders\n@quiet\n@good wall: 0\n' +
+          together +
+          'def at_every_door(job, doors):\n    together(*[job for door in range(doors)])\n',
       ),
       'With two doors, 2 of 6 orders are right. With three, it’s 6 of 90. The only good ones are those where nobody gets interrupted.',
     ),

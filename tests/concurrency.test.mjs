@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs'
 import { pagesOf } from '../src/read/screens.ts'
 import { sims } from '../src/sims/model.ts'
 import { rules } from '../src/sims/goal.ts'
+import { repaired } from '../src/run/model.ts'
+import { threads } from '../src/run/threads/run.ts'
 
 const { lessons } = concurrency
 const texts = (x) =>
@@ -253,4 +255,33 @@ test('drawn screens only use parts and symbols that exist', () => {
       if (view) (stops ?? values).forEach((v, i) => look(view(i, v)))
     }
   assert(drawn >= 2, drawn + ' screens')
+})
+test('programs that try every order show a wrong ending in red, and never a right one', async () => {
+  const rows = async (code, before) => {
+    const all = []
+    await threads(code, before, (e) => all.push(e))
+    return all.find((e) => e.orders).orders.rows
+  }
+  let count = 0
+  for (const l of lessons)
+    for (const { act } of pagesOf(taught[l.id])) {
+      if (act?.lang !== 'threads' || !/^@orders/m.test(act.before) || !/^@good/m.test(act.before))
+        continue
+      const first = await rows(act.code, act.before),
+        then = await rows(repaired(act), act.before)
+      assert(
+        first.some((r) => r.bad),
+        l.id + ' has nothing to repair',
+      )
+      assert(
+        first.some((r) => !r.bad),
+        l.id + ' starts without a right ending',
+      )
+      assert(
+        then.some((r) => !r.bad),
+        l.id + ' ends without a right ending',
+      )
+      count++
+    }
+  assert(count >= 18, count + ' programs')
 })
