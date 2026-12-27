@@ -108,4 +108,15 @@ export const terms: Record<string, string> = {
     'A line at a place where roads meet. It takes the version of a value that belongs to the road you came on. Written as φ.',
   'dominance frontier':
     'The blocks where the power of a block ends, because other roads come in. That’s where a φ is needed.',
+  liveness:
+    'Whether the value of a name will still be read later. A value that nobody will read anymore is dead.',
+  'fixed point':
+    'A state that stays the same if you go through the rules once more. An analysis is finished when it gets there.',
+  'abstract interpretation':
+    'Running a program with rough values, such as plus, minus and zero, that stand for all possible numbers at once.',
+  soundness:
+    'An analysis is sound if it never misses anything. It may be too careful, but what it promises is true.',
+  aliasing:
+    'Two names that lead to the same place in memory. If one of them writes there, the other one sees it.',
+  'static analyzer': 'A program that looks for mistakes in other programs without running them.',
 }

@@ -1374,6 +1374,19 @@ export const moves = {
     'Your value=fog + (gap + (turns + boats)) > Step*8 > Your value=fog + gap + turns + boats',
   '1762 Map first, program second':
     'Minnow code~flash(fog)~if fog == 4 {\n  flash(1)\n}\nflash(2) > Two ways, one road > Minnow code~}~} else {\n  dark(1)\n} > Round and round > Minnow code~if fog == 4~while fog == 4 > Minnow code~ else {\n  dark(1)\n}~',
+  '1763 Read it backwards':
+    'Minnow code~let spare = fog * 8\nlet light = fog + gap\nflash(light)\ndark(gap)~let light = fog + gap\nflash(light)\nlet rest = 4\ndark(rest) > Step*12',
+  '1764 Where does it come from?':
+    'Minnow code~  light = 9~  light = 9\n} else {\n  light = 2\n}\nif fog == 6 {\n  light = 4 > Line 11',
+  '1765 Ask around until it’s calm':
+    'Visit B3 > Visit B2 > Visit B6 > Visit B1 > Visit B5 > Visit B3 > Visit B2 > Visit B4',
+  '1766 May it be used again?': 'Change B2',
+  '1767 Only plus, minus and zero':
+    'All we know about fog/nothing at all > Your value=fog - fog > Your value=fog * 0',
+  '1768 Who points where?':
+    'q points to/box A > Step*4 > q points to/box C > r points to/box C > Step*4',
+  '1769 Collect warnings':
+    'Minnow code~dark(gap)~let spare = 5\nfog = fog\nif 1 == 2 {\n  flash(gap)\n}\ndark(fog + 1)',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

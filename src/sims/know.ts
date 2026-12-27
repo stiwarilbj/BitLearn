@@ -290,7 +290,7 @@ export const warnKinds: [string, string][] = [
   ['nothing', 'A line that does nothing'],
   ['alike', 'Two ways that are the same'],
 ]
-export const quietText = 'let fog = 3\nif fog > 2 {\n  flash(fog)\n} else {\n  dark(1)\n}'
+export const quietText = 'let fog = 3\nlet gap = fog + 1\nflash(fog)\ndark(gap)'
 export function warnings(code: string): Warning[] | string {
   const m = main(code)
   if (typeof m === 'string') return m

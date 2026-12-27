@@ -819,6 +819,13 @@ export type Sims = {
   wheremeet: {}
   pileorcups: {}
   drawmap: {}
+  stillneeded: {}
+  whicharrives: {}
+  roundandround: {}
+  everyroad: {}
+  maybesign: {}
+  samebox: {}
+  sevenwarnings: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5077,6 +5084,49 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Write a program whose map looks exactly like the one you’re given',
     course: 'Compiler Design',
     numbers: 'maps',
+  },
+  stillneeded: {
+    name: 'Is this still needed?',
+    about: 'Walk through a program backwards, and see for each value how long somebody still needs it',
+    course: 'Compiler Design',
+    numbers: 'dead names width',
+  },
+  whicharrives: {
+    name: 'Which value arrives?',
+    about: 'Tap a line, and see all the lines its values may come from',
+    course: 'Compiler Design',
+    numbers: 'from',
+  },
+  roundandround: {
+    name: 'Round and round, until nothing moves',
+    about:
+      'Visit the blocks of a program until they agree on what’s needed, with as few visits as possible',
+    course: 'Compiler Design',
+    numbers: 'calm visits',
+  },
+  everyroad: {
+    name: 'On every road, or on some?',
+    about: 'Decide what three blocks do, and find out when an old result can be used again',
+    course: 'Compiler Design',
+    numbers: 'risky sure',
+  },
+  maybesign: {
+    name: 'When in doubt, say maybe',
+    about: 'Calculate with nothing but plus, minus and zero, and compare it with the truth',
+    course: 'Compiler Design',
+    numbers: 'sharp vague',
+  },
+  samebox: {
+    name: 'Two names, one box',
+    about: 'Let pointers share a box, and see when a clever shortcut goes wrong',
+    course: 'Compiler Design',
+    numbers: 'luck wrong',
+  },
+  sevenwarnings: {
+    name: 'A warning before it happens',
+    about: 'Write a program that runs, and still gets as many different warnings as possible',
+    course: 'Compiler Design',
+    numbers: 'kinds',
   },
 }
 export type Sim<K extends SimName = SimName> = {

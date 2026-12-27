@@ -235,6 +235,69 @@ export const TapBoxes = ({
     )}
   />
 )
+// Flat code with arrows on its left side, from line to line
+export type Way = { from: number; to: number; hot?: boolean }
+export function Jumps(p: {
+  list: { say: string; label?: string; to?: number; hue?: Hue }[]
+  ways?: Way[]
+  at?: number
+  cuts?: number[]
+  cut?: (i: number) => void
+  tap?: (i: number) => void
+}) {
+  const h = 24,
+    { list, at, cuts, cut } = p,
+    ways = p.ways ?? list.flatMap((l, i): Way[] => (l.to === undefined ? [] : [{ from: i, to: l.to }])),
+    y = (i: number) => i * h + h / 2,
+    deep = (w: Way) => 54 - Math.min(46, 12 + Math.abs(w.from - w.to) * 6) * 1.3
+  return (
+    <div className="rf-jumps">
+      <svg viewBox={`0 0 56 ${list.length * h}`} width={56} height={list.length * h} aria-hidden="true">
+        {ways.map((w, i) => (
+          <g
+            key={i}
+            className={
+              (w.to <= w.from ? 'back' : '') + (w.hot || (w.from === at && !p.ways) ? ' hot' : '')
+            }
+          >
+            <path d={`M54 ${y(w.from)}C${deep(w)} ${y(w.from)} ${deep(w)} ${y(w.to)} 49 ${y(w.to)}`} />
+            <path className="tip" d={`M55 ${y(w.to)}l-7 -4v8z`} />
+          </g>
+        ))}
+      </svg>
+      <ol>
+        {list.map((l, i) => (
+          <li
+            key={i}
+            className={(l.hue ?? '') + (i === at ? ' hot' : '') + (cuts?.includes(i) ? ' cut' : '')}
+          >
+            {cut && i > 0 && (
+              <button
+                aria-label={`Cut above line ${i + 1}`}
+                aria-pressed={cuts?.includes(i)}
+                onClick={() => cut(i)}
+              />
+            )}
+            <span>{i + 1}</span>
+            <b>{l.label}</b>
+            {p.tap ? (
+              <button
+                className="line"
+                aria-label={`Line ${i + 1}`}
+                aria-pressed={i === at}
+                onClick={() => p.tap!(i)}
+              >
+                <code>{l.say}</code>
+              </button>
+            ) : (
+              <code>{l.say}</code>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
 // A line of text to type
 export const Field = (p: { label: string; value: string; set: (s: string) => void; max?: number }) => (
   <label className="rf-field">

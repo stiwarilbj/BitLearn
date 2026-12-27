@@ -884,6 +884,7 @@
     monospace;
 }
 .rf-jumps li {
+  grid-template-rows: 24px;
   position: relative;
   display: grid;
   grid-template-columns: 1.6em 1.9em auto;
@@ -896,6 +897,12 @@
   border-radius: 5px;
   background: #ffcf4a55;
 }
+.rf-jumps li code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
 .rf-jumps li > span {
   color: var(--dim);
   font-size: 0.8em;
@@ -903,7 +910,7 @@
 .rf-jumps li > b {
   color: #7c5cd6;
 }
-.rf-jumps li > button {
+.rf-jumps li > button:not(.line) {
   position: absolute;
   z-index: 1;
   inset: -12px 0 auto;
@@ -913,16 +920,39 @@
   background: none;
   cursor: pointer;
 }
-.rf-jumps li > button::after {
+.rf-jumps li > button:not(.line)::after {
   content: '';
   position: absolute;
   inset: 11px 0 auto;
   border-top: 1.5px dashed var(--line);
 }
-.rf-jumps li > button:hover::after,
-.rf-jumps li > button:focus-visible::after {
+.rf-jumps li > button:not(.line):hover::after,
+.rf-jumps li > button:not(.line):focus-visible::after {
   border-top: 3px dashed var(--dim);
 }
-.rf-jumps li.cut > button::after {
+.rf-jumps li.cut > button:not(.line)::after {
   border-top: 3.5px solid #e0532f;
+}
+.rf-jumps li > .line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rf-jumps li.good {
+  background: #2ea04333;
+}
+.rf-jumps li.warm {
+  background: #ffcf4a55;
+}
+.rf-jumps li.bad {
+  background: #e0532f33;
 }

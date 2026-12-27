@@ -710,6 +710,13 @@ const views: { [K in SimName]: View<K> } = {
   wheremeet: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.WheremeetSim }))),
   pileorcups: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.PileorcupsSim }))),
   drawmap: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.DrawmapSim }))),
+  stillneeded: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.StillneededSim }))),
+  whicharrives: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.WhicharrivesSim }))),
+  roundandround: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.RoundandroundSim }))),
+  everyroad: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.EveryroadSim }))),
+  maybesign: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.MaybesignSim }))),
+  samebox: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.SameboxSim }))),
+  sevenwarnings: lazy(() => import('./Facts.tsx').then((m) => ({ default: m.SevenwarningsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

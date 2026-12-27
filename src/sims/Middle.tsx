@@ -1,6 +1,19 @@
 import { useMemo, useState } from 'react'
 import { Goal, Pick, plural, Reset, Row, Say, Stats, Toggle, Transport, useClock } from './kit'
-import { Boxes, Field, Lines, Part, Pile, Result, Side, Source, TapBoxes, TapTree, Tree } from './Reef'
+import {
+  Boxes,
+  Field,
+  Jumps,
+  Lines,
+  Part,
+  Pile,
+  Result,
+  Side,
+  Source,
+  TapBoxes,
+  TapTree,
+  Tree,
+} from './Reef'
 import type { Sims } from './model'
 import * as m from './drafts'
 
@@ -89,54 +102,6 @@ export function ThreenamesSim({ set: _ }: { set: Sims['threenames'] }) {
         )}
       </Say>
     </>
-  )
-}
-
-// Flat code with its jumps drawn as arcs on the left
-function Jumps({
-  list,
-  at,
-  cuts,
-  cut,
-}: {
-  list: m.Flat[]
-  at?: number
-  cuts?: number[]
-  cut?: (i: number) => void
-}) {
-  const h = 24,
-    ways = list.flatMap((l, i) => (l.to === undefined ? [] : [{ from: i, to: l.to }])),
-    y = (i: number) => i * h + h / 2,
-    deep = (w: { from: number; to: number }) => Math.min(46, 12 + Math.abs(w.from - w.to) * 6)
-  return (
-    <div className="rf-jumps">
-      <svg viewBox={`0 0 56 ${list.length * h}`} width={56} height={list.length * h} aria-hidden="true">
-        {ways.map((w) => (
-          <g key={w.from} className={(w.to <= w.from ? 'back' : '') + (w.from === at ? ' hot' : '')}>
-            <path
-              d={`M54 ${y(w.from)}C${54 - deep(w) * 1.3} ${y(w.from)} ${54 - deep(w) * 1.3} ${y(w.to)} 49 ${y(w.to)}`}
-            />
-            <path className="tip" d={`M55 ${y(w.to)}l-7 -4v8z`} />
-          </g>
-        ))}
-      </svg>
-      <ol>
-        {list.map((l, i) => (
-          <li key={i} className={(i === at ? 'hot ' : '') + (cuts?.includes(i) ? 'cut' : '')}>
-            {cut && i > 0 && (
-              <button
-                aria-label={`Cut above line ${i + 1}`}
-                aria-pressed={cuts?.includes(i)}
-                onClick={() => cut(i)}
-              />
-            )}
-            <span>{i + 1}</span>
-            <b>{l.label}</b>
-            <code>{l.say}</code>
-          </li>
-        ))}
-      </ol>
-    </div>
   )
 }
 
