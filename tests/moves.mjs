@@ -1690,4 +1690,14 @@ export const interviews = {
   'Standing still at eight': 'Places in the nursery=36 > Moves out after/3 cleanings',
   'Nine percent for free':
     'Minus > Negative numbers > Divisions > Huge numbers > “if” > Loops > Roll 100 programs > Repair it and go on > Roll 100 programs > Repair it and go on > Roll 100 programs',
+  'A gift card that paid twice': 'Gap between reading and writing=0 > Shows in a season=7',
+  'Faster computer and slower shop':
+    'Key 1 > Wig > Key 2 > Sword > Key 3 > Fox mask > Lantern > Key 4 > Rope > Cape > Bell > Fish > Cup',
+  'It freezes every other Tuesday': 'Ivo’s move*5 > Mara’s move*5',
+  'The photo lab before Christmas': 'Places on the shelf=3',
+  'Nine thousand prices before breakfast': 'At the same time=8 > As soon as one is done',
+  'Three, two, one, sold':
+    'Say where the answer goes > Give every wish a number > The window > Windows=8',
+  'The counter that stopped the traffic': 'Everyone on their own > From one note to the next=4',
+  'Four million bills before six': 'People who sew=10 > Two > Cut with a stencil',
 }

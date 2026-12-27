@@ -134,27 +134,23 @@ test('the numbers of a case hold for every position of its sliders', () => {
   const at = (n, ...v) => cases[n].math(v).map((r) => r[1])
   // Calculated by hand from the numbers that each interview starts with
   const starts = [
-    ['60,000', '2.4', '0.2', '1.2 ms'],
-    ['2.7 s', '5.4 s', '1.7 µs', '2,000'],
-    ['2', '4,800', '292,800', '24 million'],
-    ['24 GB', '192 GB', '8 MB', '40 s'],
-    ['300 ms', '600 µs', '167 ms', '27'],
-    ['7,544', '1,656', '248', '5.2'],
-    ['667', '127', '33', '6'],
-    ['36', '36', '45', '15'],
-    ['12', '32', '27 h', '40'],
-    ['38 GB', '384 MB', '32 MB', '1,200 times'],
-    ['3.8 billion', '14 min', '78 ns', '256 MB'],
-    ['54.2 KB', '63.2 KB', '0.8 KB', '600'],
-    ['6 GB', '333 ms', '1,000', '1.8 s'],
-    ['200 days', '15', '3 h', '396'],
+    ['600', '4%', '24', '$131,400'],
+    ['80%', '500,000/s', '1 of 64 cores', '8,000'],
+    ['19 days', '5 days', '37 days', '6.7 min'],
+    ['240', '60 a minute', '346 GB', '10'],
+    ['5 h', '10 min', '30', '1.5'],
+    ['20%', '10,000', '113 µs', '188'],
+    ['10 million/s', '1.6 µs', '4.1 KB', '102 MB'],
+    ['3 days', '2.1 h', '2.1 h', '2.8 h'],
   ]
   for (const [n, want] of starts.entries())
     assert.deepEqual(at(n, ...cases[n].dials.map((d) => d.start)), want, cases[n].title)
-  // One letter more, and one road at a time takes twice as long. All roads at once hardly notice.
-  assert.deepEqual(at(1, 29, 40, 50, 100).slice(0, 2), ['5.4 s', '11 s'])
-  // Twice as many files only need one more round of halving.
-  assert.equal(at(13, 48000, 12, 4400, 9)[1], '16')
+  // Twice as many moves make two of them meet four times as often. Half the gap makes it half as often.
+  assert.equal(at(2, 1000, 1000, 20000, 40)[0], at(2, 500, 1000, 20000, 40)[1])
+  assert.equal(at(2, 500, 500, 20000, 40)[0], at(2, 500, 1000, 20000, 40)[2])
+  // The largest customer sets a limit that no number of cores can beat.
+  assert.equal(at(7, 4, 60, 320, 45)[2], '45 min')
+  assert.equal(at(7, 4, 60, 320, 0)[2], '13 min')
 })
 test('every case ends with a simulator and a goal that can be measured', () => {
   for (const { title, model } of cases) {
@@ -211,6 +207,8 @@ test('every step and every change of an interview comes with a sketch', () => {
             'twig',
             'states',
             'strip',
+            'shifts',
+            'knots',
           ].includes(a.art),
         c.title + ': ' + a.art,
       )
