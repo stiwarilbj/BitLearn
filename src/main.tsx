@@ -51,13 +51,14 @@ import { type Progress, type Attempt, merge, storageKey, read } from './progress
 // Explanation text loads with the first lesson, not with the home page.
 const Player = lazy(() => import('./Player').then((m) => ({ default: m.Player })))
 const navigation = [
-  ['Learn', BookOpen],
   ['Courses', Layers],
+  ['Learn', BookOpen],
   ['Practice', Pencil],
   ['Labs', FlaskConical],
 ] as const
 function route() {
-  return location.hash.slice(1) || 'home'
+  const path = location.hash.slice(1)
+  return !path || path === 'home' ? 'courses' : path
 }
 function App() {
   const [url, navigate] = useState(route)
@@ -128,7 +129,7 @@ function App() {
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path
-  const onCourse = page === 'home' || !!direct
+  const onCourse = !!direct
   useEffect(() => {
     const onHash = () => {
       navigate(route())
@@ -197,7 +198,7 @@ function App() {
       )}
       <header hidden={!!lesson}>
         <div className="bar">
-          <a className="brand" href={'#' + course.path}>
+          <a className="brand" href="#courses">
             <Box />
             BitLearn
           </a>

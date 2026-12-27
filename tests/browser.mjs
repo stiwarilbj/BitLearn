@@ -26,6 +26,11 @@ try {
       await page.screenshot({ path: process.env.BITLEARN_SCREENSHOTS + '/' + name + '.png' })
   }
   await page.goto(url)
+  await page.getByRole('heading', { name: 'Courses', exact: true }).waitFor()
+  assert.equal(await page.title(), 'Courses · BitLearn')
+  assert.deepEqual(await find('nav a').allTextContents(), ['Courses', 'Learn', 'Practice', 'Labs'])
+  assert.equal(await find('nav a[aria-current="page"]').textContent(), 'Courses')
+  await page.getByRole('link', { name: 'Learn', exact: true }).click()
   await button('Start course').waitFor()
   assert.equal(await page.title(), 'Machine Learning · BitLearn')
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0))
@@ -176,6 +181,7 @@ try {
   await page2.locator('#restore').setInputFiles(path)
   await page2.getByText('Backup merged with local progress.').waitFor()
   await page2.getByRole('button', { name: 'Close', exact: true }).click()
+  await page2.getByRole('link', { name: 'Learn', exact: true }).click()
   await page2.getByRole('button', { name: 'Review course' }).waitFor()
   console.log('PASS map, authoring, fresh browser progress transfer')
   // Lesson styles load later, so a list must look right without them.

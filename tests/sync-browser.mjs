@@ -82,6 +82,7 @@ try {
     await device.getByRole('heading', { name: rest[0].title, exact: true }).waitFor()
     await read(device, rest)
   }
+  await a.getByRole('link', { name: 'Learn', exact: true }).click()
   await click(a, 'Start course')
   await click(a, 'Bookmark lesson')
   await read(a, pagesOf(taught[1]))
@@ -90,6 +91,7 @@ try {
   await sign(a)
   const b = await openDevice()
   await sign(b)
+  await b.getByRole('link', { name: 'Learn', exact: true }).click()
   await click(b, 'Continue course')
   await b.waitForURL(url + '#lesson/2')
   await click(b, 'Bookmark lesson')
