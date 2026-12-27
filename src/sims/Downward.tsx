@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import {
   Do,
   Goal,
+  listed,
   Pick,
   plural,
   Reset,
@@ -470,8 +471,8 @@ export function WhofirstSim({ set: _ }: { set: Sims['whofirst'] }) {
       <Say>
         {a.round.length ? (
           <>
-            As a description, these rules are fine. As functions, {a.round.join(', ')} would call each
-            other until the memory is full, without reading a single word.
+            As a description, these rules are fine. As functions, {listed(a.round)} would call each other
+            until the memory is full, without reading a single word.
           </>
         ) : right === tests.length ? (
           <b>

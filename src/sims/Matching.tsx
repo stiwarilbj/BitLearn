@@ -177,7 +177,7 @@ export function ClimbtypesSim({ set: _ }: { set: Sims['climbtypes'] }) {
         ) : done ? (
           <b>
             The whole thing is {top === 'int' ? 'an int' : `a ${top}`}. It uses{' '}
-            {plural(x.names.length, 'of the four names', 'of the four names')}.
+            {x.names.length === 4 ? 'all four names' : `${x.names.length} of the four names`}.
           </b>
         ) : at ? (
           <>A part gets its type as soon as its children have theirs.</>

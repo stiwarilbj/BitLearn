@@ -86,6 +86,10 @@
 .tw-tree text.sub {
   fill: var(--ink);
   font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 .tw-states .way path,
 .tw-boxes .way path {

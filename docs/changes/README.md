@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-27 | [Compiler Design, a new course](2026-12-27-compiler-design-course.md) | Part 22 with 102 lessons on 714 pages, a small compiler that runs in the browser, 102 new simulators, 102 programs to change, and 14 interview cases |
 | 2026-12-26 | [Cloud-Native Architecture, a new course](2026-12-26-cloud-native-architecture-course.md) | Part 21 with 52 lessons on 364 pages, 52 new simulators, 52 programs to change, and seven interview cases |
 | 2026-12-26 | [Docker and Kubernetes, a new course](2026-12-26-docker-and-kubernetes-course.md) | Part 20 with 18 lessons on 126 pages, a practice Docker and a practice cluster, 18 new simulators, and six interview cases |
 | 2026-12-26 | [Cloud Computing, a new course](2026-12-26-cloud-computing-course.md) | Part 19 with 76 lessons on 532 pages, 76 new simulators, 76 programs, and ten interview cases |

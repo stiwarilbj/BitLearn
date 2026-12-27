@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Compiler Design review](#compiler-design-review)
 - [Cloud-Native Architecture review](#cloud-native-architecture-review)
 - [Docker and Kubernetes review](#docker-and-kubernetes-review)
 - [Cloud Computing review](#cloud-computing-review)
@@ -47,6 +48,84 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Compiler Design review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-course.png) shows a friendly lighthouse. A small tree of code goes in on one side, and light comes out on the other. The lanterns in the lesson list wear their topic on the front.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Repair the map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-letters.png) | Four circles that read a number letter by letter. A second ring means “ok to stop here”. |
+| [Leaf through the trees](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-trees.png) | One of 14 trees for the same five numbers, with the result it would have. |
+| [Draw the whole map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-map.png) | All situations that a parser for sums with brackets can be in. It takes nine circles. |
+| [Search four drawers deep](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-drawers.png) | Blocks as drawers. A name is looked up from the top one down. |
+| [Build something true](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-types.png) | A tree whose types climb from the leaves to the top. |
+| [Lock one door](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-doors.png) | Blocks of a program with one of them closed. Beside it is the tree of who stands above whom, and the same blocks turn gray. |
+| [Five desks, five visits](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-passes.png) | Five improvements in a row. The line marks the goal, and the bars show what each visit brought. |
+| [Eight by eight](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-shelf.png) | A map of numbers in memory. Green rows lie on the desk, and everything else costs a trip. |
+| [Before the fog comes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-sea.png) | The sea floor as a grid of 64 by 64. The yellow part shows in which order the program reads it. |
+| [Paint the names](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-colors.png) | A line means “needed at the same time”, and the dashed one is a copy that disappears if both get the same color. |
+| [Sort the lines](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-order.png) | Beat by beat: green is work, and blue is an answer on its way. |
+| [Follow the strings](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-heap.png) | Boxes that hold other boxes. Two of them only hold each other, and nobody else needs them. |
+| [Five suggestions, one signature](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-last.png) | The last lesson. Two suggestions were caught with a number that proves them wrong. |
+| [A program to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-editor.png) | Minnow in the editor, with the tree that the compiler makes of it. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-interview.png) | The plan with its numbered ways, and a sketch below it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Compiler-dark.png) | A program that collects warnings on purpose. |
+
+### What’s real, and what’s a model
+
+**Minnow is a real compiler, only a small one.** It lives in `src/run/minnow/` and has no other code in it: `words.ts` cuts the text, `tree.ts` reads it, `check.ts` looks at names and types, `draft.ts` and `flow.ts` make the draft and its map, `better.ts` improves it, `machine.ts` picks the machine’s words, `stack.ts` has the version with a pile, and `wasm.ts` writes real WebAssembly.
+
+- **It’s tested against itself.** `tests/minnow.test.mjs` invents 300 programs and runs each of them in 18 ways: from the tree, on a pile, as a draft before and after each improvement, and as machine code with three to eight registers. All have to give the same light. `tests/compiler-models.test.mjs` compares its WebAssembly with the interpreter.
+- **And against others.** The patterns are compared with the regular expressions of JavaScript, and the sums with what JavaScript calculates. Where a simulator claims that something is the best possible answer, the test tries all of them if there are few enough.
+- **Lantern isn’t a real machine.** It has about twenty words. An addition takes one beat, a division twelve, and a trip to memory three, or 100 in the unit about loops, where the row isn’t on the desk yet. These prices are chosen so that you can count along. Real processors do many things at once, and their times depend on what happened before.
+- **Speeds in the text about real compilers** come from the sources below, not from Lantern.
+- **The other simulators** are small models of their own, in `light.ts`, `spelling.ts`, `sentences.ts`, `top.ts`, `bottom.ts`, `meaning.ts`, `kinds.ts`, `drafts.ts`, `know.ts`, `less.ts`, `hurry.ts`, `cups.ts`, `heap.ts` and `proof.ts` in `src/sims/`.
+
+### Whose claim is it?
+
+- **350 circles for C** (lessons 1734 and 1736) was measured for this course: GNU Bison makes 351 states from the grammar of the C standard of 1989. With the careful method, it’s 1,575.
+- **15 of 100 bugs** (lesson 1747) comes from one study of 400 bugs in public projects. All of them had already slipped through testing, so this says nothing about the ones that types catch while you type.
+- **About 12 percent** (lesson 1788) is the result of the two authors who invented the quick method, compared with a careful one, on their own programs.
+- **Null as a mistake worth a billion dollars** (lesson 1753) is Tony Hoare’s own estimate, and it was never calculated.
+- **“Every compiler we tested”** (lesson 1800) is a sentence from the study itself, and it’s about the C compilers of that time.
+- **Money and server numbers in the interviews** are made up. Their math comes from the functions in `src/compiler/cases.ts`.
+
+### Sources for rules and numbers
+
+- **The first ones:** [Grace Hopper’s A-0](https://cacm.acm.org/blogcacm/did-grace-hopper-create-the-first-compiler/), [FORTRAN, 1957](https://www.i-programmer.info/history/people/326.html), and [the dream of one draft for all, 1958](https://en.wikipedia.org/wiki/UNCOL)
+- **A pattern that stopped a large part of the web:** [Cloudflare, July 2, 2019](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/). An engine that can’t do that: [RE2](https://code.googlesource.com/re2/+show/refs/heads/main/README.md)
+- **Two signs or one:** [`>>` in C++11](https://wg21.link/N1757)
+- **Spaces that mean something:** [Peter Landin, 1966](https://www.cs.cmu.edu/~crary/819-f09/Landin66.pdf)
+- **A line that was there twice:** [Apple’s `goto fail`, 2014](https://www.imperialviolet.org/2014/02/22/applebug.html)
+- **Signs that pull:** [Vaughan Pratt, 1973](https://bibtex.github.io/POPL-1973-Pratt.html). **By hand after all:** [GCC’s own parser](https://gcc.gnu.org/gcc-4.1/changes.html). **Try, go back, remember:** [Python since 3.9](https://peps.python.org/pep-0617/)
+- **Reading from the bottom:** [Yacc](https://en.wikipedia.org/wiki/Yacc), [LALR and its inventor](https://en.wikipedia.org/wiki/LALR_parser_generator), and [the grammar of PostgreSQL](https://www.postgresql.org/docs/current/parser-stage.html)
+- **Read only what changed:** [Tree-sitter](https://en.wikipedia.org/wiki/Tree-sitter_(parser_generator))
+- **One variable per round:** [Go 1.22](https://go.dev/doc/go1.22)
+- **Friendlier messages:** [Elm, 2015](https://elm-lang.org/news/compiler-errors-for-humans), [Python 3.10](https://docs.python.org/3/whatsnew/3.10.html), and [80% of all typos are a single slip](https://en.wikipedia.org/wiki/Damerau–Levenshtein_distance)
+- **Editors and languages that understand each other:** [the Language Server Protocol, 2016](https://code.visualstudio.com/blogs/2016/06/27/common-language-protocol)
+- **Two units, one lost probe:** [NASA on the Mars Climate Orbiter](https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf)
+- **What types catch:** [To Type or Not to Type, 2017](https://discovery-pp.ucl.ac.uk/id/eprint/10064729/1/typestudy.pdf)
+- **Solve for the question mark:** [Hindley and Milner](https://en.wikipedia.org/wiki/Hindley–Milner_type_system)
+- **There’s nothing here:** [Tony Hoare’s talk](https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/)
+- **Count the ways:** [Thomas McCabe, 1976](https://www.cs.mtsu.edu/~untch/6050/private/McCabe1976.pdf). **Loops are enough:** [Böhm and Jacopini, 1966](https://en.wikipedia.org/wiki/Structured_program_theorem)
+- **Nobody gets past this one:** [the short method of 2001](https://www.cs.tufts.edu/comp/150FP/archive/keith-cooper/dom14.pdf). **A new name for every value:** [the paper of 1991](https://www.cs.utexas.edu/~pingali/CS380C/2007fa/papers/ssa.pdf)
+- **Questions about a program:** [Gary Kildall, 1973](https://courses.cs.washington.edu/courses/cse501/15sp/papers/kildall.pdf), [Astrée and the 132,000 lines](https://www.astree.ens.fr/), and [Rice’s theorem](https://en.wikipedia.org/wiki/Rice%27s_theorem)
+- **A game that counted its own text again and again:** [six minutes down to two](https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/)
+- **A check that was thrown away:** [Linux, 2009](https://nvd.nist.gov/vuln/detail/CVE-2009-1897). **Ideas under test:** [Alive2, 2021](https://www.microsoft.com/en-us/research/publication/alive2-bounded-translation-validation-for-llvm/)
+- **Dividing by multiplying:** [Granlund and Montgomery, 1994](https://gmplib.org/~tege/divcnst-pldi94.pdf)
+- **What to do, and in which order:** [Halide](https://en.wikipedia.org/wiki/Halide_(programming_language)). **Four rounds in one:** [Duff’s device](https://en.wikipedia.org/wiki/Duff%27s_device). **The part you don’t improve:** [Gene Amdahl, 1967](https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf)
+- **Painting maps:** [the four color theorem](https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/), and [Gregory Chaitin’s registers](https://web.eecs.umich.edu/~mahlke/courses/583f18/reading/chaitin82.pdf)
+- **Once from top to bottom:** [Poletto and Sarkar, 1999](https://www.cse.iitm.ac.in/~krishna/cs3300/linearscan.pdf). **Whoever is needed last goes first:** [László Bélády](https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_B%C3%A9l%C3%A1dy)
+- **Through a small window:** [William McKeeman, 1965](https://cacm.acm.org/research/peephole-optimization). **Let the compiler do the sorting:** [Itanium](https://en.wikipedia.org/wiki/Itanium)
+- **Remember the address:** [caches with several entries](https://bibliography.selflanguage.org/pics.html), and [Python 3.11](https://peps.python.org/pep-0659/). **Only the busy parts:** [the four stages in V8](https://v8.dev/blog/maglev)
+- **Programs nobody wrote:** [Csmith, 2011](https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf). **Make it smaller:** [C-Reduce](https://blog.regehr.org/?p=1678)
+- **Only what has changed:** [Make and the lost morning](https://en.wikipedia.org/wiki/Make_(software)). **Three rounds:** [how GCC builds itself](https://gcc.gnu.org/install/build.html)
+- **Can you trust it?** [Ken Thompson, 1984](https://www.cl.cam.ac.uk/teaching/2223/R209/Reflections-Trusting-Trust.pdf), [an answer to it](https://dwheeler.com/trusting-trust/), and [the same bits from three compilers](https://lwn.net/Articles/841797/)
+- **The giants next door:** [LLVM](https://en.wikipedia.org/wiki/LLVM) and [WebAssembly, a standard since December 2019](https://www.w3.org/press-releases/2019/wasm)
+- **For the interviews:** [JSON and names that come twice](https://www.rfc-editor.org/rfc/rfc8259.txt), [promises that a PostgreSQL function can make](https://www.postgresql.org/docs/current/xfunc-volatility.html), [short pauses in Java](https://openjdk.org/jeps/439), and [rounding once or twice](https://discourse.llvm.org/t/fp-contraction-fma-on-by-default/64975)
+
+Many of these sites can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full.
 
 ## Cloud-Native Architecture review
 

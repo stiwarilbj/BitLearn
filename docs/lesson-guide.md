@@ -64,7 +64,7 @@ About four in ten explanation pages hold an interactive part. It sits between tw
 
 ### Programs to run
 
-A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, and C and the shell in small versions from `src/run/`.
+A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, and Minnow in its own compiler in `src/run/minnow/`.
 
 ```ts
 python(
@@ -79,7 +79,7 @@ print("per server:", visitors // servers)`,
 );
 ```
 
-The arguments are the program, the task, one way to do it (`old ~> new`, one per line) and what the output has to contain afterward. Between slashes, that last one is a pattern. For SQL and the shell, a fifth argument holds the tables or files.
+The arguments are the program, the task, one way to do it (`old ~> new`, one per line) and what the output has to contain afterward. Between slashes, that last one is a pattern. For SQL and the shell, a fifth argument holds the tables or files. For C, it holds code that comes first.
 
 - **Keep it to a snippet.** 5 to 15 lines is typical, 22 is the limit, and no line is longer than 66 characters. If more code is needed, put it in the fifth argument. It runs first and stays folded.
 - **Names say what they are.** `servers`, `price` and `retry_after` need no comment. `n`, `tmp` and `arr2` do.
@@ -91,6 +91,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **The internet in a program is invented.** `online(servers, code, …)` in `src/net/web.ts` gives JavaScript a `fetch`, and each server is a small function: `server('tea.example', 40, (ask) => 'Hello')`. The clock jumps to whatever is due next, so `now()` is exact and two requests that start together end together. For the shell, lines such as `@name shop.example A 203.0.113.10 300` and `@web https://shop.example/ 200 Lamps` describe what `dig`, `ping`, `traceroute`, `whois` and `curl` find. All kinds are listed in `src/run/net.ts`. Addresses always come from the ranges reserved for examples.
 - **`docker` is a Dockerfile, and `yaml` a manifest or a Compose file.** Both run in the practice harbor in `src/run/harbor/`. The last argument sets the scene, one line each: `@docker` or `@kube workers=3` starts the machines, `server.js=…` writes a file (a line break inside is `\\n` in a template), `@image bees/web:1 server.js` puts a finished image on the shelf, `@save web.yaml` names the edited file, and `> kubectl apply -f web.yaml` is a command that runs and shows its answer. The small programs in there use words such as `page`, `listen`, `sleep` and `connect`.
 - **What the harbor says comes from the real tools.** If you add a command or a field, record what Docker or a real cluster answers, and put it into `tests/harbor.test.mjs`.
+- **`minnow` shows its work.** Lines in the last argument say what to print: `@see words tree names draft versions better blocks needed machine pile cost` picks the desks to look at, `@passes fold drop` the improvements, `@registers 3` the number of cups, and `@quiet` leaves out what the program itself does. A change to the compiler has to survive the 300 random programs in `tests/minnow.test.mjs`.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -131,7 +132,13 @@ Use a picture where an interactive part would only hide text.
 | `hills` | Two bell curves and a line between them, on a scale from 0 to 10 | `hills('Fine:3:1.1\|Trouble:7:1.1', 'low\|high', 5)` |
 | `strokes` | Drawn gestures, with or without points along the line | `strokes('circle:A circle\|check:A check', 16)` |
 | `trio` | Three things that only matter together | `trio('Private data\|Strangers\|A way out', 'Danger')` |
+| `twig` | A tree, or two next to each other. Brackets hold a node and its children, `_` is a space, and `\(` a bracket that’s drawn | `twig('(+ 2 (* 3 4))::right\|(* (+ 2 3) 4)::wrong')` |
+| `states` | Circles with arrows. `*` marks an end | `states('start:0:0\|digits:1:0*', 'start>digits digit\|digits>digits digit')` |
+| `boxes` | Blocks of a program and the roads between them | `boxes('B0: x = 3; y = 4\|B1: show(x)', 'B0>B1 yes')` |
+| `film` | The lamp over time. A minus means darkness | `film('slow:6 -2 6\|quick:1 -1 1')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
+
+In a `table`, two exclamation marks at the end of a cell highlight it. A bar inside a text is written `¦`, because the usual one separates the parts.
 
 Commands go into backticks, in the text and in labels. Whatever stands between backticks keeps its straight quotes and stars, so `rm "my notes.txt"` can be copied as it is.
 
@@ -141,7 +148,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 644 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 746 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -168,7 +175,7 @@ hands(
 
 | Use | When |
 | --- | --- |
-| A program in one of the eight languages | One changed line makes the idea visible. This is the usual choice |
+| A program in one of the nine languages | One changed line makes the idea visible. This is the usual choice |
 | `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
 | `sim(…)` | One of the simulators shows it better than either |
 
@@ -187,7 +194,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, and cloud-native architecture have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, and compilers have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

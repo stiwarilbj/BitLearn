@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Goal, Pick, plural, Reset, Row, Say, Stats, Toggle, Transport, useClock } from './kit'
+import { Goal, listed, Pick, plural, Reset, Row, Say, Stats, Toggle, Transport, useClock } from './kit'
 import {
   Boxes,
   Field,
@@ -318,7 +318,8 @@ export function NowayaroundSim({ set: _ }: { set: Sims['nowayaround'] }) {
           <>Everything can be reached. What if one block were locked?</>
         ) : dark.length ? (
           <b>
-            Without {shut}, nobody gets to {dark.join(', ')} anymore. In the tree, they’re all below it.
+            Without {shut}, nobody gets to {listed(dark, 'or')} anymore. In the tree,{' '}
+            {dark.length > 1 ? 'they’re all' : 'it’s'} below it.
           </b>
         ) : (
           <b>{shut} is closed, and everybody finds another way. Nobody depends on it.</b>
@@ -469,8 +470,8 @@ export function WheremeetSim({ set: _ }: { set: Sims['wheremeet'] }) {
           </b>
         ) : wave ? (
           <>
-            {last.map((l) => l.at).join(' and ')} makes a new version, too. So that one can meet others
-            again.
+            {listed(last.map((l) => l.at))} {last.length > 1 ? 'make' : 'makes'} a new version, too.{' '}
+            {last.length > 1 ? 'Those' : 'That one'} can meet others again.
           </>
         ) : (
           <>There are two versions now. Step, and see where they run into each other.</>

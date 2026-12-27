@@ -3,6 +3,7 @@ import {
   Do,
   Goal,
   Hit,
+  listed,
   Pick,
   plural,
   Reset,
@@ -411,7 +412,7 @@ export function WhogoesSim({ set: _ }: { set: Sims['whogoes'] }) {
         {!fits ? (
           <>
             {goes.length ? 'That’s not enough yet. ' : ''}In some lines, more than four values need a
-            cup. The compiler would have to send away <b>{x.extra.join(' and ')}</b> as well.
+            cup. The compiler would have to send away <b>{listed(x.extra)}</b> as well.
           </>
         ) : x.beats <= 160 ? (
           <b>It fits, with only {plural(x.trips, 'trip')}. The loop never has to take the stairs.</b>
@@ -575,7 +576,7 @@ export function OnewalkSim({ set: _ }: { set: Sims['onewalk'] }) {
           <b>Through, and nobody had to go to the cellar.</b>
         ) : done ? (
           <>
-            Through. {plural(x.out.length, 'value')} had to go: {x.out.join(', ')}.
+            Through. {plural(x.out.length, 'value')} had to go: {listed(x.out)}.
           </>
         ) : (
           <>
@@ -687,8 +688,8 @@ export function DontwaitSim({ set: _ }: { set: Sims['dontwait'] }) {
           <b>First dark and then flash. If you swap them, the ship reads something else.</b>
         ) : x.idle ? (
           <>
-            {plural(x.idle, 'beat')} are spent on waiting. What else could be done in the meantime,
-            without needing the answer?
+            {plural(x.idle, 'beat')} {x.idle === 1 ? 'is' : 'are'} spent on waiting. What else could be
+            done in the meantime, without needing the answer?
           </>
         ) : (
           <b>

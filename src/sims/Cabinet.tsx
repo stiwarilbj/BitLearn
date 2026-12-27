@@ -412,7 +412,10 @@ export function TwopassesSim({ set: _ }: { set: Sims['twopasses'] }) {
             them always comes too early.
           </b>
         ) : (
-          <>It works, but {plural(noted.length, 'announcement')} are more than you need.</>
+          <>
+            It works, but {plural(noted.length, 'announcement')} {noted.length === 1 ? 'is' : 'are'} more
+            than you need.
+          </>
         )}
       </Say>
     </>

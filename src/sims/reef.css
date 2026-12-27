@@ -1200,17 +1200,17 @@
   stroke-width: 1.5;
   opacity: 0.6;
 }
-.rf-map .near {
+.rf-map path.near {
   stroke: #4e8df5;
   stroke-width: 3;
   opacity: 1;
 }
-.rf-map .bad {
+.rf-map path.bad {
   stroke: #e0532f;
   stroke-width: 4;
   opacity: 1;
 }
-.rf-map .wish {
+.rf-map path.wish {
   stroke: #12a66a;
   stroke-width: 2.5;
   stroke-dasharray: 3 5;

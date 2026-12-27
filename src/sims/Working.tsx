@@ -4,6 +4,7 @@ import {
   Do,
   Goal,
   Hit,
+  listed,
   Pick,
   plural,
   Reset,
@@ -346,7 +347,7 @@ export function StringpullSim({ set: _ }: { set: Sims['stringpull'] }) {
           <b>The list is empty. Whoever has no mark now can’t be reached by anyone.</b>
         ) : x.room ? (
           <b>
-            {x.gone.join(', ')}: gone, and that’s {x.room} places free.
+            {listed(x.gone)}: gone, and that’s {x.room} places free.
             {x.gone.includes('old') &&
               x.gone.includes('copy') &&
               ' “old” and “copy” still held each other, but it didn’t help them.'}

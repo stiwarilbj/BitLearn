@@ -25,6 +25,9 @@ export const paints = [
 export const paint = (i: number) => paints[((i % paints.length) + paints.length) % paints.length]
 export const plural = (n: number, one: string, many = one + 's') =>
   n.toLocaleString('en-US') + ' ' + (n === 1 ? one : many)
+// a, b, and c
+export const listed = (all: string[], word = 'and') =>
+  all.length < 3 ? all.join(` ${word} `) : `${all.slice(0, -1).join(', ')}, ${word} ${all.at(-1)}`
 export const range = (n: number) => Array.from({ length: Math.max(0, n) }, (_, i) => i)
 
 export function Slide(p: {
