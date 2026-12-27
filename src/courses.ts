@@ -16,7 +16,7 @@ export const machine = {
   units,
   art: './machine.webp',
   alt: 'A machine sorting blue spheres, golden cubes and coral pyramids',
-  intro: 'Learn how machines find patterns in data and make predictions.',
+  intro: 'Learn how machines find patterns in data and make predictions',
 }
 export const systems = {
   path: 'distributed-systems',
@@ -25,7 +25,7 @@ export const systems = {
   units: systemsUnits,
   art: './servers.webp',
   alt: 'Three colorful servers exchanging messages over a network',
-  intro: 'Explore how computers work together when messages arrive late or go missing.',
+  intro: 'Explore how computers work together when messages arrive late or go missing',
 }
 export const dsa = {
   path: 'dsa-to-pass-interviews',
@@ -35,7 +35,7 @@ export const dsa = {
   art: './interviews.webp',
   alt: 'A magnifying glass inspecting a colorful binary search tree',
   intro:
-    'Solve interview problems visually, trace Python step by step and explain why your solution works.',
+    'Solve interview problems visually, trace Python step by step and explain why your solution works',
 }
 export const language = {
   path: 'large-language-models',
@@ -45,7 +45,7 @@ export const language = {
   art: './language.webp',
   alt: 'A purple speech bubble with connected neural layers and colorful tokens',
   intro:
-    'Follow a token through a transformer, train a tiny model and see how a prompt becomes an answer.',
+    'Follow a token through a transformer, train a tiny model and see how a prompt becomes an answer',
 }
 export const operating = {
   path: 'operating-systems',
@@ -55,7 +55,7 @@ export const operating = {
   art: './operating.webp',
   alt: 'A mint desktop computer with two open windows and a golden gear',
   intro:
-    'Follow a keystroke through the kernel. Schedule tasks, map memory and recover files after a crash.',
+    'Follow a keystroke through the kernel, schedule tasks, map memory and recover files after a crash',
 }
 export const architecture = {
   path: 'computer-architecture',
@@ -64,7 +64,7 @@ export const architecture = {
   units: archUnits,
   art: './architecture.webp',
   alt: 'A blue processor with four colorful cores and golden pins',
-  intro: 'Flip bits, build an adder and step through a processor. Find out what makes a computer fast.',
+  intro: 'Flip bits, build an adder and step through a processor to see what makes a computer fast',
 }
 export const concepts = {
   path: 'cs-concepts-for-technical-interviews',
@@ -74,7 +74,7 @@ export const concepts = {
   art: './concepts.webp',
   alt: 'A golden question bubble and a mint bubble with a branching diagram',
   intro:
-    'See how software works, from threads to security, and how to explain it when somebody asks in an interview.',
+    'See how software works, from threads to security, and how to explain it when somebody asks in an interview',
 }
 export function isConcept(l: Lesson): l is ConceptLesson {
   return 'followup' in l
@@ -87,7 +87,7 @@ export const design = {
   art: './design.webp',
   alt: 'A system diagram on a whiteboard with a database and pencil',
   intro:
-    'Design eight real-world systems. Trace requests, estimate capacity and defend your choices when requirements change.',
+    'Design eight real-world systems by tracing requests, estimating capacity and defending your choices as requirements change',
 }
 export function isDesign(l: Lesson): l is DesignLesson {
   return 'design' in l
@@ -101,7 +101,7 @@ export const agents = {
   art: './agents.webp',
   alt: 'A mint robot with a gold wrench and a purple checklist',
   intro:
-    'Run an agent loop, give it tools and memory, break it on purpose and design twelve real systems like in an interview.',
+    'Run an agent loop, give it tools and memory, break it on purpose and design twelve real systems like in an interview',
 }
 export function isAgent(l: Lesson): l is AgentLesson {
   return 'agent' in l
@@ -115,7 +115,7 @@ export const databases = {
   art: './database.webp',
   alt: 'Three blue and mint database pages with a golden key and a violet table',
   intro:
-    'Query a real shop database. Follow a lookup through an index, race two buyers and restore a ledger after a crash.',
+    'Query a real shop database as you trace an index lookup, race two buyers and restore a ledger after a crash',
 }
 export function isDatabase(l: Lesson): l is DatabaseLesson {
   return 'database' in l
@@ -129,7 +129,7 @@ export const intelligence = {
   art: './ai.webp',
   alt: 'A violet chess knight on a board with a glowing path through a maze',
   intro:
-    'Find ways, win games, fit timetables, weigh clues and learn from rewards. Build each method, then find out where it fails.',
+    'Build methods that find routes, win games, fit timetables, weigh clues and learn from rewards, then see where they fail',
 }
 export function isAi(l: Lesson): l is AiLesson {
   return 'ai' in l
@@ -143,7 +143,7 @@ export const interfaces = {
   art: './ux.webp',
   alt: 'A tilted orange phone with floating buttons, a slider and a large blue cursor',
   intro:
-    'See where the eye lands, watch buyers give up on a form, listen to a page, and repair screens until they work for everyone.',
+    'See where the eye lands, watch buyers give up on a form, listen to a page, and repair screens until they work for everyone',
 }
 export function isUx(l: Lesson): l is UxLesson {
   return 'ux' in l
@@ -157,7 +157,7 @@ export const commands = {
   art: './terminal.webp',
   alt: 'A dark terminal window with a glowing prompt, next to a yellow folder and a green pipe',
   intro:
-    'Type real commands into a Linux shell that can’t break anything. Walk through folders, join small tools with pipes, and write scripts that work for you.',
+    'Type real commands in a safe Linux shell to explore folders, connect tools with pipes and write scripts',
 }
 export function isTerminal(l: Lesson): l is TerminalLesson {
   return 'terminal' in l
@@ -171,7 +171,7 @@ export const people = {
   art: './hci.webp',
   alt: 'A head in profile with a glowing brain, an eye that looks at a button, and a hand that presses it',
   intro:
-    'Test your own eyes, attention and memory, predict how long a task takes, make a drug pump safe, and run studies you can trust.',
+    'Test your own eyes, attention and memory, predict how long a task takes, make a drug pump safe, and run studies you can trust',
 }
 export function isHci(l: Lesson): l is HciLesson {
   return 'hci' in l
@@ -185,7 +185,7 @@ export const internet = {
   art: './internet.webp',
   alt: 'A globe with glowing cables between cities, a small router, and an envelope on its way',
   intro:
-    'Follow one click through cables, addresses, names and locks, talk to servers by hand, and make a page that opens in a tunnel.',
+    'Follow one click through cables, addresses, names and locks, talk to servers by hand, and make a page that opens in a tunnel',
 }
 export function isNet(l: Lesson): l is NetLesson {
   return 'net' in l
@@ -199,7 +199,7 @@ export const networks = {
   art: './networking.webp',
   alt: 'Two network switches with colorful cables, and small parcels traveling along them',
   intro:
-    'Look inside the network: signals, switches, routes, queues and data centers. Build each one, break it, and find the fault.',
+    'Build and break parts of a network to see how signals, switches, routes, queues and data centers work together',
 }
 export function isNetwork(l: Lesson): l is NetworkLesson {
   return 'network' in l
@@ -214,7 +214,7 @@ export const scale = {
   art: './scale.webp',
   alt: 'Three growing towers of servers, a purple shield with a keyhole and an orange life ring',
   intro:
-    'Stay fast in a crowd, keep burglars out, and keep going when something breaks. Three skills that every running service needs.',
+    'Learn to keep services fast under load, protect them from attackers and recover when they break',
 }
 export function isScale(l: Lesson): l is ScaleLesson {
   return 'scale' in l
@@ -228,7 +228,7 @@ export const webapps = {
   art: './webapp.webp',
   alt: 'A browser window with a small table set for dinner, a mouse pointer and a stack of colored boxes',
   intro:
-    'See what happens between a click and a picture. Build pages that listen, remember, talk to a server, and stay quick on an old phone.',
+    'Build pages that respond to clicks, remember your choices and talk to a server while staying quick on an old phone',
 }
 export function isWebApp(l: Lesson): l is WebLesson {
   return 'webapp' in l
@@ -247,7 +247,7 @@ export const clouds = {
   art: './cloud.webp',
   alt: 'A friendly cloud with three small houses full of servers, a price tag and a key',
   intro:
-    'Rent a computer by the second, keep files where nothing gets lost, and read the bill. Learn what the cloud does for you, and what it leaves to you.',
+    'Rent compute by the second, store files safely and read the bill to see what the cloud handles and what you still need to manage',
 }
 export const harbor = {
   path: 'docker-and-kubernetes',
@@ -257,7 +257,7 @@ export const harbor = {
   art: './docker.webp',
   alt: 'A small harbor with colorful shipping containers, a friendly crane and a beehive on the dock',
   intro:
-    'Pack a program into a box that runs anywhere, then let a crew of machines keep it alive. You’ll type the real commands and read the real errors.',
+    'Type real commands and read real errors as you pack a program into a container and keep it running across machines',
 }
 export const native = {
   path: 'cloud-native-architecture',
@@ -267,7 +267,7 @@ export const native = {
   art: './native.webp',
   alt: 'A flower stand whose colorful pots are connected by one green vine, with a small cloud watering them',
   intro:
-    'Split a flower shop into parts that can fail, grow and change on their own. Draw the borders, let the parts talk, and keep the bouquets moving on the busiest night of the year.',
+    'Keep bouquets moving on a flower shop’s busiest night by splitting it into parts that can fail, grow and communicate independently',
 }
 export function isNative(l: Lesson): l is NativeLesson {
   return 'native' in l
@@ -280,7 +280,7 @@ export const compiler = {
   art: './compiler.webp',
   alt: 'A friendly lighthouse whose beam turns a small tree of code into light, with a fish jumping out of the sea',
   intro:
-    'Build a compiler for a lighthouse. Cut letters into words, words into trees and trees into machine code, make it all faster without changing a single flash, and watch every step while it happens.',
+    'Build a lighthouse compiler that turns letters into words, words into trees and trees into machine code, then watch the code speed up without changing a single flash',
 }
 export function isCompiler(l: Lesson): l is CompilerLesson {
   return 'compiler' in l
@@ -293,7 +293,7 @@ export const concurrency = {
   art: './concurrency.webp',
   alt: 'A small puppet theater with a fox and a king on strings, held by two hands from above',
   intro:
-    'Two hands, one stage, and nobody has said who goes first. Play every possible show of a small puppet theater, find the ones that go wrong, and fix them with locks, cues, letters and one person with many puppets.',
+    'Run a puppet show in every possible order to find what goes wrong and fix it with locks, cues, messages and a performer juggling several roles',
 }
 export function isConcurrency(l: Lesson): l is ConcurrencyLesson {
   return 'concurrency' in l
@@ -306,7 +306,7 @@ export const gpu = {
   art: './gpu.webp',
   alt: 'A fish made of colorful mosaic stones, and small robot arms that lay the last ones together',
   intro:
-    'Eight million stones for the wall of a new station, and a crew of thousands that all follow the same recipe. Write real kernels, watch every lane of a warp, fill the trolleys from the warehouse, and find out why a GPU is quick, and when it isn’t.',
+    'Write CUDA C kernels and watch warps and memory in action as a crew of thousands assembles a mosaic of eight million stones',
 }
 export function isGpu(l: Lesson): l is GpuLesson {
   return 'gpu' in l

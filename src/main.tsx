@@ -193,7 +193,7 @@ function App() {
     <>
       {failed && (
         <div className="warning">
-          This browser could not save your work. <a href="#settings">Export a backup in Settings.</a>
+          This browser could not save your work, so <a href="#settings">export a backup in Settings</a>
         </div>
       )}
       <header hidden={!!lesson}>

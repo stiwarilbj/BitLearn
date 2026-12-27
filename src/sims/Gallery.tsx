@@ -6,6 +6,14 @@ import { starts } from './starts'
 
 export const isSim = (slug?: string): slug is string =>
   !!slug?.startsWith('sim-') && Object.hasOwn(sims, slug.slice(4))
+const sentences =
+  typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('en', { granularity: 'sentence' }) : null
+
+function previewLines(text: string) {
+  const lines = sentences ? Array.from(sentences.segment(text), ({ segment }) => segment) : text.split(/\.\s+/)
+  return lines.map((line) => line.trim().replace(/([^.]|^)\.$/, '$1'))
+}
+
 // The simulators on their own: a list, and one page for each.
 export function Gallery({ slug }: { slug?: string }) {
   const name = slug?.slice(4) as SimName
@@ -17,7 +25,7 @@ export function Gallery({ slug }: { slug?: string }) {
           All labs
         </a>
         <h1>Simulators</h1>
-        <p>Build it, break it and see what happens. Nothing here affects your progress.</p>
+        <p>Build, break and explore simulations without affecting your course progress</p>
         {courses.map((c) => (
           <section key={c.path}>
             <h2>{c.title}</h2>
@@ -27,7 +35,9 @@ export function Gallery({ slug }: { slug?: string }) {
                 .map((k) => (
                   <a key={k} href={'#labs/sim-' + k}>
                     <b>{sims[k].name}</b>
-                    <span>{sims[k].about}</span>
+                    {previewLines(sims[k].about).map((line, index) => (
+                      <span key={index}>{line}</span>
+                    ))}
                   </a>
                 ))}
             </div>

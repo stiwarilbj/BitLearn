@@ -35,7 +35,7 @@ export function loadIdentity() {
     script.onload = () => resolve()
     script.onerror = () => {
       script.remove()
-      reject(Error('Connect to the internet to sign in. Local progress is safe.'))
+      reject(Error('Connect to the internet to sign in and sync the progress saved on this device'))
     }
     document.head.appendChild(script)
   })
@@ -43,8 +43,8 @@ export function loadIdentity() {
 export function authorize(client_id: string) {
   return new Promise<Authorization>((resolve, reject) => {
     if (!window.google || !clientPattern.test(client_id))
-      return reject(Error('Check the OAuth web client ID.'))
-    const fail = () => reject(Error('Sign-in was canceled or blocked. You can continue offline.'))
+      return reject(Error('Check the OAuth web client ID'))
+    const fail = () => reject(Error('Sign-in was canceled or blocked, but you can continue offline'))
     const client = window.google.accounts.oauth2.initTokenClient({
       client_id,
       scope,
@@ -65,8 +65,8 @@ export async function synchronize(token: string, progress: Progress, device: str
     if (!response.ok)
       throw Error(
         response.status === 401
-          ? 'Session expired. Sign in again to sync.'
-          : 'Sync failed. Check your connection, Drive access and API configuration. Your work remains on this device.',
+          ? 'Session expired, so sign in again to sync'
+          : 'Sync failed, and your progress stays on this device while you check your connection, Drive access and API configuration',
       )
     return response.json()
   }

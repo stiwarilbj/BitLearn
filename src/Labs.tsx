@@ -145,7 +145,7 @@ const labs = [
   [
     'Code playground',
     'code',
-    'Run Python, JavaScript and Python with threads, SQL, HTML, C, shell commands, a kernel for a graphics card, a Dockerfile or a Kubernetes manifest, change anything you like and see what happens.',
+    'Edit and run examples in Python, JavaScript, SQL, HTML, C, the shell and CUDA, or experiment with a Dockerfile or Kubernetes manifest',
     8,
   ],
 ] as const
@@ -356,10 +356,7 @@ export function Labs({ slug }: { slug?: string }) {
   return (
     <section className="page">
       <h1>Labs</h1>
-      <p>
-        Try a different input, inspect the result and rewind. Experiments leave course progress
-        unchanged.
-      </p>
+      <p>Try different inputs, inspect the results and rewind without affecting your course progress</p>
       <button className="listitem" onClick={() => (location.hash = 'labs/simulators')}>
         <SystemIcon index={2} icon={SlidersHorizontal} />
         Explore all {Object.keys(sims).length} simulators
@@ -685,7 +682,7 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   return (
     <section className="page">
       <h1>Concept map</h1>
-      <p>Follow the connections between {course.title} units.</p>
+      <p>Follow the connections between {course.title} units</p>
       <select aria-label="Choose a concept" value={focus} onChange={(e) => pick(+e.target.value)}>
         {units.map((u, i) => (
           <option value={i} key={u}>

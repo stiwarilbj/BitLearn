@@ -235,9 +235,9 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         <p>
           {next
             ? course.intro
-            : 'Course complete! You finished all ' +
+            : 'You’ve finished all ' +
               lessons.length +
-              ' lessons. In Practice, you can run their programs and models again.'}
+              ' lessons and can run their programs and models again in Practice'}
         </p>
         <div className="meta">
           <span>
@@ -487,7 +487,7 @@ export function Courses({ p, begin }: Props) {
         </div>
       ))}
       {!ready.length && !hits.some((h) => h.items.length) && !groups.length && (
-        <p>No matches. Try “trees” or “gradient”.</p>
+        <p>Your search returned no matches, so try “trees” or “gradient”</p>
       )}
     </section>
   )
@@ -514,8 +514,8 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
         ))}
       </div>
       <p>
-        {completed.length} of {lessons.length} lessons complete. Here you get only the programs and
-        models of a lesson, to run and change again.
+        You’ve completed {completed.length} of {lessons.length} lessons, and you can rerun or change
+        lesson programs and models here
       </p>
       <div className="tabs">
         {['Review', 'Bookmarks', 'Completed'].map((t) => (
@@ -527,10 +527,10 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       {list.length === 0 ? (
         <p>
           {tab === 'Bookmarks'
-            ? 'Use the bookmark in a lesson to save it here.'
+            ? 'Bookmark a lesson to save it here'
             : tab === 'Review'
-              ? 'You’re up to date. Completed lessons return for review after a delay.'
-              : 'Your completed lessons will appear here.'}
+              ? 'You’re up to date until completed lessons are due for review'
+              : 'Your completed lessons will appear here'}
         </p>
       ) : (
         list.map((l) => <Row key={l.id} l={l} p={p} run={() => begin(l.id, true)} />)

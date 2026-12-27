@@ -183,7 +183,7 @@ try {
   await page2.getByRole('button', { name: 'Profile', exact: true }).click()
   await page2.getByRole('link', { name: 'Settings', exact: true }).click()
   await page2.locator('#restore').setInputFiles(path)
-  await page2.getByText('Backup merged with local progress.').waitFor()
+  await page2.getByText('Backup merged with local progress', { exact: true }).waitFor()
   await page2.getByRole('link', { name: 'Learn', exact: true }).click()
   await page2.getByRole('button', { name: 'Review course' }).waitFor()
   console.log('PASS map, authoring, fresh browser progress transfer')

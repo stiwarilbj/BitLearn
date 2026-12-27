@@ -23,7 +23,7 @@ export type Progress = {
 export const empty = (): Progress => ({ v: 1, work: {}, stars: {} })
 export function validate(data: unknown): Progress {
   const invalid = () => {
-    throw Error('This is not a BitLearn progress file.')
+    throw Error('This is not a BitLearn progress file')
   }
   const record = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v)
   const validId = (n: number) => Number.isInteger(n) && n > 0 && n <= lessons.length

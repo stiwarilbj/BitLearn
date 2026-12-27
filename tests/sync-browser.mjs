@@ -212,7 +212,7 @@ try {
   await click(b, 'Export')
   const path = await (await download).path()
   await click(b, 'Sign out')
-  await b.getByText(/Signed out/).waitFor()
+  await b.getByText('You signed out and your progress stays in this browser', { exact: true }).waitFor()
   await b.goto(url + '#practice/distributed-systems')
   await b.getByText(/1 of 96/).waitFor()
   // Reproduce a late Google Identity load while importing a backup in a fresh profile.

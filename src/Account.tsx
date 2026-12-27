@@ -182,7 +182,7 @@ export function Account({ page, p, add }: Props) {
         </section>
         <section className="account-panel" aria-labelledby="profile-drive">
           <h2 id="profile-drive">Google Drive</h2>
-          <p>{token ? 'Connected to Google Drive.' : 'Google Drive is not connected.'}</p>
+          <p>{token ? 'Your Google Drive is connected' : 'Your Google Drive is not connected'}</p>
           <a className="account-link" href="#settings">
             Manage settings
           </a>
@@ -197,7 +197,7 @@ export function Account({ page, p, add }: Props) {
       </h1>
       <section className="account-panel" aria-labelledby="settings-drive">
         <h2 id="settings-drive">Google Drive sync</h2>
-        <p>Sync your lesson progress and bookmarks through BitLearn’s private folder in Google Drive.</p>
+        <p>Sync your lesson progress and bookmarks through BitLearn’s private folder in Google Drive</p>
         {!token ? (
           <>
             {!buildId && (
@@ -209,7 +209,7 @@ export function Account({ page, p, add }: Props) {
               >
                 <summary>Google setup</summary>
                 <p className="small">
-                  Add your public web client ID for this site. Never enter a client secret.{' '}
+                  Use the public web client ID for this site and keep your client secret private{' '}
                   <a
                     href="https://github.com/stiwarilbj/BitLearn#google-sync"
                     target="_blank"
@@ -241,7 +241,7 @@ export function Account({ page, p, add }: Props) {
               disabled={busy}
               onClick={() => {
                 auth('')
-                notify('Signed out. Progress stays on this browser.')
+                notify('You signed out and your progress stays in this browser')
               }}
             >
               Sign out
@@ -254,7 +254,7 @@ export function Account({ page, p, add }: Props) {
       </section>
       <section className="account-panel" aria-labelledby="settings-backup">
         <h2 id="settings-backup">Offline backup</h2>
-        <p>Move a copy between computers. Importing keeps your completed lessons.</p>
+        <p>Transfer a backup between computers to merge your progress and keep your completed lessons</p>
         <div className="actions">
           <button onClick={backup}>
             <Download />
@@ -281,9 +281,9 @@ export function Account({ page, p, add }: Props) {
             try {
               if (file.size > 500000) throw Error()
               add(validate(JSON.parse(await file.text())))
-              reportBackup('Backup merged with local progress.')
+              reportBackup('Backup merged with local progress')
             } catch {
-              reportBackup('Choose a valid BitLearn progress file.')
+              reportBackup('Choose a valid BitLearn progress file')
             }
           }}
         />

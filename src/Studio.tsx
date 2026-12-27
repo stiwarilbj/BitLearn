@@ -79,8 +79,7 @@ export function Studio() {
       ) : (
         <>
           <p>
-            Write a few sentences and add a program or a model to go with them. Your pages stay in this
-            browser.
+            Write a few sentences and add a program or model to make a page that stays in this browser
           </p>
           <form
             onSubmit={(e) => {
