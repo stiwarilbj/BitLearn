@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [CI/CD review](#cicd-review)
 - [GPU Architecture review](#gpu-architecture-review)
 - [Concurrency review](#concurrency-review)
 - [Compiler Design review](#compiler-design-review)
@@ -50,6 +51,79 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## CI/CD review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-course.png) shows three cabins on their way up a snowy mountain. One of them carries a package. All of them hang on the same cable, and none of them is full.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Hand the note to a robot](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-note.png) | Eleven steps for 52 releases. Each red dot is a slip, and the robot has taken over five of the steps. |
+| [Hunt it down](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-bisect.png) | Sixty-four changes, and the bad one is found after six tests. |
+| [Cut the arrows](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-arrows.png) | Six jobs on a timeline. Only the arrows that somebody really needs are left. |
+| [Twelve kitchens and four mistakes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-kitchens.png) | A table of versions and systems, with the cells that found something. |
+| [Follow the ripple](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-ripple.png) | Nine parts of one repository. A change to the money part reaches everybody above it. |
+| [Forty-one minutes, eight ideas](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-ten.png) | Five ideas that bring the wait down to less than nine minutes. |
+| [Hang up the nets](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-nets.png) | Twenty-four mistakes fall, and three nets with different meshes hold them. |
+| [Three runs of the same commit](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-moody.png) | Eight tests on six commits. The ones that change their mind are on the bench. |
+| [Seven little changes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-mutants.png) | A program with seven mutants, and the four tests that notice all of them. |
+| [Packed twice, byte by byte](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-bytes.png) | Two packages with the same files, and not one byte differs anymore. |
+| [The label that moves](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-label.png) | Thirty days with somebody else’s tool. The recipe asks for its fingerprint, so the bad box never runs. |
+| [What’s in the cabin?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-parts.png) | Twenty-four cabins and a part with a hole that nobody has ordered. |
+| [Swap twelve cabins](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-swap.png) | A broken version has come and gone. No guest has seen it, and all twelve old cabins are back. |
+| [How much do two guests tell you?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-first.png) | A good and a sick version, and the place where the bell rings. |
+| [How far can you go back?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-rooms.png) | Each release and the ones that it can return to, without a crash and without a lost ticket. |
+| [What’s lying on the table?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-table.png) | A board for four people. One thing each and one change per ride, and ten changes arrive every week. |
+| [Find the line](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-log.png) | Nine hundred lines of log, and the one that explains everything red below it. |
+| [Build the whole line](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-line.png) | The last lesson: 20 changes, six mistakes, and where each of them had to get off. |
+| [A workflow to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-editor.png) | A workflow in the editor, its jobs on a timeline, and an open log. |
+| [Now it’s your turn to ride](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-last.png) | The last program. The pipeline is ready, and it tells Jonna what’s wrong with her code. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-interview.png) | The plan with its numbered ways, and a chart next to it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/CICD-dark.png) | Two cables, a lever, and what happened minute by minute. |
+
+### What’s real, and what’s a model
+
+**The practice pipeline is an interpreter.** A browser can’t start machines at GitHub, and nobody should need an account to learn this. So `src/run/flow/` reads the workflow file, and a small machine with a clock of its own carries it out.
+
+- **It understands files like GitHub does.** Expressions, conditions and error messages in `tests/flow-real.json` were recorded with GitHub’s own packages, `@actions/expressions` and `@actions/workflow-parser`. `tests/flow.test.mjs` compares 442 expressions and 58 broken files.
+- **The steps are carried out.** Python, pytest and git are small versions of the real ones, and they were compared with Python 3.13, pytest 9.1.1 and git 2.43, line by line. A failing test fails because the code is wrong. Commits have the same hashes that git would give them.
+- **Its times are invented.** A machine needs two seconds to get ready, and `sleep` takes as long as it says, only that nobody has to wait for it. That’s enough to compare two plans. Real machines are slower and moodier.
+- **It knows six actions**: checkout, the setup of Python, the cache, upload and download, and one that signs in to a cloud that doesn’t exist. For all others, it says honestly that it doesn’t know them.
+- **The mountain’s cloud, its registry and all secrets are made up.** The way of the letter in lesson 1963 follows GitHub’s rules for OpenID Connect, with the subject in the form that it had before July 2026.
+- **The other simulators** are small models of their own, in `cabins.ts`, `robot.ts`, `gates.ts`, `cargo.ts`, `ascent.ts` and `summit.ts` in `src/sims/`. Where one claims that an order or a rule is the best one, a test has tried the others.
+
+### Whose claim is it?
+
+- **The five numbers** (lesson 1973) come from DORA, a research group at Google. Their reports are surveys: teams describe themselves. That small and frequent changes go along with fewer failures is a connection in the answers, and not a proof for every team.
+- **Outside approval didn’t go along with fewer failures** (lesson 1979) in the same surveys.
+- **Almost 16 percent of tests are flaky to some degree** (lesson 1951) is what Google counted in its own code in 2016.
+- **60, 75 and 90 percent** (lesson 1952) are Google’s words for its own teams, and it says itself that there’s no ideal number.
+- **Seventy percent of outages come from a change** (lesson 1971) is an estimate from Google’s book on reliability.
+- **70, 20 and 10 percent** (lesson 1949) is a rule of thumb. The pyramid itself doesn’t name any numbers.
+- **64 percent of the keys from 2022 still worked** (lesson 1962) was counted by GitGuardian, a company that sells protection against it.
+- **Knight Capital** (lessons 1933 and 1966) is told after the order of the SEC, the American stock market authority. **Cloudflare, 2019**, and **CrowdStrike, 2024**, (lesson 1968) are told after the reports of the two companies.
+- **The chances in the simulators**, such as how often a step on the note goes wrong, are made up. So are all companies in the interviews. Their math comes from the functions in `src/cicd/cases.ts`.
+
+### Sources for rules and numbers
+
+- **What wakes a workflow, and what its lines mean:** [workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [limits](https://docs.github.com/en/actions/reference/limits)
+- **Checks that wait forever:** [required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks). **A line in front of main:** [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue)
+- **A letter in place of a key:** [OpenID Connect](https://docs.github.com/en/actions/reference/security/oidc). **Strangers and their pull requests:** [pull_request_target](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+- **A release without a check of its servers:** [the SEC on Knight Capital, 2013](https://www.sec.gov/news/press-release/2013-222)
+- **Everywhere at once:** [Cloudflare, July 2019](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019) and [CrowdStrike, July 2024](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
+- **A label that moved:** [the warning about tj-actions, March 2025](https://cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066), and [what GitHub added afterward](https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/)
+- **Five numbers:** [their history](https://dora.dev/guides/dora-metrics/history/). **Who has to sign?** [Streamlining change approval](https://dora.dev/capabilities/streamlining-change-approval/)
+- **Many small ones, a few big ones:** [the test pyramid](https://www.martinfowler.com/bliki/TestPyramid.html)
+- **Moody tests:** [Google, 2016](https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html). **What a percentage can’t see:** [coverage at Google, 2020](https://testing.googleblog.com/2020/08/code-coverage-best-practices.html) and [mutants at Google](https://research.google/pubs/state-of-mutation-testing-at-google/)
+- **The same bytes again:** [packages](https://reproducible-builds.org/docs/archives/) and [the time inside](https://reproducible-builds.org/docs/timestamps/)
+- **Keys in public:** [the count for 2025](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/), and [how quickly somebody finds them](https://unit42.paloaltonetworks.com/malicious-operations-of-exposed-iam-keys-cryptojacking)
+- **Signed by whom, built where?** [SLSA](https://slsa.dev/spec/v1.2/build-track-basics). **A list of parts:** [Log4Shell](https://en.wikipedia.org/wiki/Log4Shell) and [the duty in the EU](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)
+- **Up there, but the doors are closed:** [Facebook’s chat, 2008](https://engineering.fb.com/2008/05/13/web/facebook-chat/)
+- **Two cables:** [blue and green](https://martinfowler.com/bliki/BlueGreenDeployment.html). **Old and new side by side:** [parallel change](https://martinfowler.com/bliki/ParallelChange.html). **One cabin at a time:** [deployments in Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+- **Most outages begin with a change:** [Google’s book on reliability](https://sre.google/sre-book/introduction/)
+- **What’s lying on the table?** [Little’s law](https://en.wikipedia.org/wiki/Little%27s_law). **The plan on the wall:** [four rules of GitOps](https://opengitops.dev/)
+
+Most of these pages can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full. A few remarks in passing have no source of their own here, such as the cord along the line in Toyota’s factories, and the 72 hours that a company in the EU has to report a leak.
 
 ## GPU Architecture review
 

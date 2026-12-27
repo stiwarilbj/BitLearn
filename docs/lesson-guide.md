@@ -64,7 +64,7 @@ About four in ten explanation pages hold an interactive part. It sits between tw
 
 ### Programs to run
 
-A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, Minnow in its own compiler in `src/run/minnow/`, Python with threads on a machine in `src/run/threads/` that can stop after every step, and CUDA C on a practice GPU in `src/run/gpu/`.
+A program is worth adding when one small change makes the idea visible. The reader sees working code, changes a line and gets the real output. Nothing is prepared: Python runs in MicroPython, SQL in SQLite, JavaScript and HTML in the browser’s own engine, C and the shell in small versions from `src/run/`, Minnow in its own compiler in `src/run/minnow/`, Python with threads on a machine in `src/run/threads/` that can stop after every step, CUDA C on a practice GPU in `src/run/gpu/`, and workflow files for GitHub Actions in a practice pipeline in `src/run/flow/`.
 
 ```ts
 python(
@@ -97,6 +97,9 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **What the practice Python prints comes from the real one.** If you add something, put a program with one possible output into `tests/threads.json`.
 - **`gpu` is CUDA C on a practice GPU.** It knows kernels, blocks and warps, shared memory, barriers, atomics, shuffles, streams, events and four cards. `look(wall, wide, high, 'title')` draws an array as a wall of stones, and `on_gpu(n)` makes one. Both are in `src/gpu/made.ts`. Lines in the last argument say what else to show: `@meter lanes lines time` is a table of all kernels, `@lanes 0` follows warp 0 line by line, `@trays stones` draws the lines of memory that it fetched, `@races` reports places that two threads use at once, and `@timeline` shows what the CPU, the copies and the kernels did when. `@shuffle 3` runs the blocks in a random order, `@warp 64` changes the width of a crew, and `@cores 2` and `@slots 4` make the GPU smaller. Everything else in there is C that comes first.
 - **Its results come from a real compiler.** If you add something, put a program into `tests/gpu-real.json` with what g++ makes of it. Its times come from the few rules in `src/run/gpu/time.ts`, so compare two kernels and don’t quote a time as if a real card had measured it.
+- **`flow` is a workflow file on a practice pipeline.** The last argument sets the scene, one line each: files as `name=text\nmore`, then what happens: `@push main`, `@on prices by=Emre say=New prices` with the files of that commit below it, `@pull prices`, `@merge prices`, `@tag v2`, `@cron`, `@start`, and `+20s` for how much later. `@secret KEY=…`, `@var`, `@environment production reviewers=Wim`, `@approve`, `@require test`, `@runners 2` and `@trust` are the settings of the repository. `@tag v1 before` is a tag from long ago that starts nothing. `@docker` and `@kube` add the practice containers and a cluster, `$` lines run there first, and `>` lines at the end. `@open deploy` says which job’s log is open at the start. Pieces that many programs share are in `src/cicd/made.ts`.
+- **`shell` with `@laptop` is Jonna’s laptop**, with git, Python and pytest. The setup is the same as above, and `@laptop cloud` means that somebody has signed in.
+- **What the pipeline says comes from the real tools.** If you add something, record what GitHub’s packages, pytest or git answer in `tests/flow-real.json`. Its times are made up, so compare two plans and don’t quote a time.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -151,6 +154,11 @@ Use a picture where an interactive part would only hide text.
 | `die` | A chip seen from above | `die('cpu\|gpu')` |
 | `roof` | How fast a kernel can get, from billions of sums and GB per second | `roof(82600, 1008, 'Add two pictures:0.17:120!')` |
 | `tables` | Tables of numbers with glowing rows, columns or tiles | `tables('A:4x4:row 1\|B:4x4:col 2\|C:4x4:cell 1 2', '×\|=')` |
+| `ride` | Cabins on a cable, from 0 to 1 on their way. The word after the number is the color, and `!` means trouble | `ride('Valley:laptop\|Summit:guests', '0.3 coral New prices\|0.7 coral Emre!')` |
+| `jobs` | A pipeline. `+` is done, `!` failed, `~` runs, `-` was skipped, `?` waits, and `<` names what it needs. At most four in a row | `jobs('lint+\|test!:3 min<lint\|deploy-<test')` |
+| `trunk` | Branches that meet, with commits by number | `trunk('main:0,1,4+=Merge\|prices:1>2,3>4')` |
+| `fleet` | Two or more groups of cabins with their versions | `fleet('Blue:v1 v1 v1:all guests\|Green:v2')` |
+| `crate` | A sealed package with a note | `crate('app.tar', 'Built from=9f3c\|Signed by=nobody!')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 In a `table`, two exclamation marks at the end of a cell highlight it. A bar inside a text is written `¦`, because the usual one separates the parts.
@@ -163,7 +171,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 874 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 922 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -190,7 +198,7 @@ hands(
 
 | Use | When |
 | --- | --- |
-| A program in one of the eleven languages | One changed line makes the idea visible. This is the usual choice |
+| A program in one of the twelve languages | One changed line makes the idea visible. This is the usual choice |
 | `lab(goal, done)` | The lesson has a model of its own, and reaching the goal needs the idea |
 | `sim(…)` | One of the simulators shows it better than either |
 
@@ -209,7 +217,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, and GPUs have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, and CI/CD have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

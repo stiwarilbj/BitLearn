@@ -2,6 +2,44 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 25 · CI/CD
+
+[Start the course](README.md#cicd) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/cicd-0). A unit takes a little more than an hour, and its last lesson puts the others together. Each unit prepares you for one interview case.
+
+### Five sentences before you draw a pipeline
+
+“Build, test, deploy” is three boxes and no answer. Finish these sentences first, out loud. If one of them stays empty, that’s your next question.
+
+| Sentence | An example from the course | Lesson |
+| --- | --- | --- |
+| “If it goes wrong, we’re back in … minutes, because …” | Yesterday’s package still lies on the shelf, and one button is enough | 1971 |
+| “Somebody waits … minutes for the light, and most of it is …” | Forty-one minutes, and 14 of them are the tests in a browser | 1948 |
+| “A red light means …, and I know that from …” | Something’s broken, because the moody ones are on a bench of their own | 1951 |
+| “What we test is what we ship, because …” | It’s packed once, and its fingerprint is the same at all three stations | 1957 |
+| “We notice it after …, from …” | The first cabin counts troubles, and the bell rings at the fifth one | 1968 |
+
+Begin with the first one. A team that can go back within minutes may try nearly everything else out.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what hurts today, how often it happens, and what’s done by hand. | A question whose answer changes the plan. |
+| 5–10 | Calculate: how many changes per ride, how long the wait, how often it goes wrong. | One number that surprises both of you. |
+| 10–25 | Draw it in three or four steps, from the change to the user. | The way back, before the way up gets faster. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What you’d look at first, and whom you’d tell. |
+| 35–45 | Last questions. Say how you’d see that it works. | Two numbers, before and after, and nobody’s name next to them. |
+
+### Page balance and scope
+
+The 48 lessons have **336 pages**: 144 with text and a graphic (42.9%), 96 that mix text with something to try (28.6%) and 96 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal had 12 lessons, from build artifacts to rollback, and ended with this problem: repair a pipeline and select a safe rollback after a failed release. The pipeline is repaired in lessons 1943 to 1948 now, and the way back is in 1967, 1970 and 1971.
+
+Some neighbors are in other courses, and this one only points to them: containers and clusters are in [Docker and Kubernetes](README.md#docker-and-kubernetes), servers from a recipe are in [Cloud Computing](README.md#cloud-computing), and alarms and on-call duty are in [Scalability, Security and Reliability](README.md#scalability-security-and-reliability). Git from the inside stays a course of its own in the catalog.
+
 ## Part 24 · GPU Architecture and Parallel Computing
 
 [Start the course](README.md#gpu-architecture-and-parallel-computing) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/gpu-0). A unit takes a little more than an hour, and its last lesson puts the others together. Each unit prepares you for one interview case.
@@ -636,7 +674,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -781,7 +819,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -1003,7 +1041,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -1181,7 +1219,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-124) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

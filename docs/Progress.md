@@ -32,8 +32,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Compiler Design                         | 102     | 714   | 43%                 | 29%   | 29%      | 102             | 102                    |
 | Concurrency                             | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 | GPU Architecture and Parallel Computing | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
+| CI/CD                                   | 48      | 336   | 43%                 | 29%   | 29%      | 48              | 49                     |
 
-All twenty-four courses are complete: 1,932 lessons, 13,442 pages, 3,240 programs you can change and run, and 874 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-five courses are complete: 1,980 lessons, 13,778 pages, 3,289 programs you can change and run, and 922 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -46,6 +47,7 @@ Newest first.
 
 ### 2026-12-27
 
+- **CI/CD, a new course.** Part 25 has 48 lessons in six units about bringing small changes safely to the people who use them: workflow files, tests that people believe, one package for every station, releases that can come down again, and five numbers. It’s told at a cable car. It comes with a practice pipeline that runs workflow files in the browser, 48 new simulators, 49 programs to change, and six interview cases. [Details](changes/2026-12-27-cicd-course.md)
 - **GPU Architecture and Parallel Computing, a new course.** Part 24 has 72 lessons in nine units about chips with thousands of slow hands: kernels, crews that follow one voice, the long way to the memory, atomics, sums and sorting, finding the brake, matrices, and more than one card. It’s told in a workshop that lays mosaics. It comes with a practice GPU that runs CUDA C in the browser, 72 new simulators, 72 programs to change, and nine interview cases. [Details](changes/2026-12-27-gpu-course.md)
 - **Concurrency, a new course.** Part 23 has 56 lessons in eight units about programs in which several things happen at once: orders that go wrong, locks, deadlocks, cues, async code, messages, memory, and sharing work. It’s told in a small puppet theater. It comes with a practice Python that tries every possible order of its threads, 56 new simulators, 56 programs to change, and eight interview cases. [Details](changes/2026-12-27-concurrency-course.md)
 - **Compiler Design, a new course.** Part 22 has 102 lessons in 14 units. You build the compiler for a lighthouse, from the letters to the machine code, and decide which shortcuts are allowed. It comes with a real small compiler that runs in the browser, 102 new simulators, 102 programs to change, and 14 interview cases. [Details](changes/2026-12-27-compiler-design-course.md)
