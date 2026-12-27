@@ -1,4 +1,4 @@
-import { css, lay, type Motif } from '../run/gpu/pictures.ts'
+import { css, lay, motifs, stones, type Motif } from '../run/gpu/pictures.ts'
 
 // What the drawings of the GPU course are made of, without any drawing, so that Node can test it.
 export type Grid = { wide: number; high: number; cells: (string | null)[] }
@@ -19,9 +19,27 @@ export const places = (s: string, all = 32): number[] =>
 // The same order every time, in which nobody lays next to the last stone
 const scatter = (n: number) =>
   Array.from({ length: n }, (_, i) => i).sort((a, b) => hash(a) - hash(b) || a - b)
-const hash = (i: number) => (Math.imul(i + 11, 0x9e3779b1) >>> 0) % 100003
+const hash = (i: number) => {
+  let h = Math.imul(i + 11, 0x9e3779b1)
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b)
+  return (h ^ (h >>> 13)) >>> 0
+}
+// Pictures that come from one question to every stone
+const rules: Record<string, (x: number, y: number, wide: number, high: number) => boolean> = {
+  half: (x, y, wide) => x < wide / 2,
+  checks: (x, y) => (x + y) % 2 === 0,
+  disk: (x, y, wide, high) => (x + 0.5 - wide / 2) ** 2 + (y + 0.5 - high / 2) ** 2 < (high * 0.38) ** 2,
+  triangles: (x, y) => (x & y) !== 0,
+  rows: (x, y) => y % 2 === 0,
+}
+const draw = (m: Mosaic) =>
+  m.motif in motifs
+    ? lay(m.motif as Motif, m.wide, m.high)
+    : Array.from({ length: m.wide * m.high }, (_, i) =>
+        rules[m.motif](i % m.wide, Math.floor(i / m.wide), m.wide, m.high) ? stones.sea : stones.sand,
+      )
 export type Mosaic = {
-  motif: Motif
+  motif: string
   wide: number
   high: number
   laid: number
@@ -38,7 +56,7 @@ export function mosaicOf(what: string, how = ''): Mosaic {
   const [motif, size] = what.split(' '),
     [wide, high] = size.split('x').map(Number),
     m: Mosaic = {
-      motif: motif as Motif,
+      motif,
       wide,
       high,
       laid: 100,
@@ -68,7 +86,7 @@ export function mosaicOf(what: string, how = ''): Mosaic {
 const parts = (c: number) => [(c >> 16) & 255, (c >> 8) & 255, c & 255]
 export function gridOf(m: Mosaic): Grid {
   let { wide, high } = m
-  let colors = lay(m.motif, wide, high)
+  let colors = draw(m)
   if (m.coarse > 1)
     colors = colors.map((_, i) => {
       const x = Math.floor((i % wide) / m.coarse) * m.coarse + (m.coarse >> 1),

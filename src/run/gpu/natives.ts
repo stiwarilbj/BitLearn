@@ -253,7 +253,8 @@ const spoken = (
   k: Maker,
   x: Ex,
 ): ((w: Warp, m: Mask) => ArrayLike<number | string> & Iterable<number | string>) => {
-  if (x.e === 'text') return () => Array(k.wide).fill(x.v)
+  const word = k.words(x)
+  if (word !== undefined) return () => Array(k.wide).fill(word)
   if (x.e === 'if' && x.a.e === 'text' && x.b.e === 'text') {
     const c = k.truth(x.c),
       { v: yes } = x.a,

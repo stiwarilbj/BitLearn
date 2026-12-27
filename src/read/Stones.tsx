@@ -125,7 +125,7 @@ const Under = ({ children, say }: { children: ReactNode; say: string }) => (
     {say && <figcaption>{say}</figcaption>}
   </figure>
 )
-const titles = { fish: 'A fish', sun: 'The sun over the sea', bird: 'A bird' }
+const titles: Record<string, string> = { fish: 'A fish', sun: 'The sun over the sea', bird: 'A bird' }
 export const MosaicArt = ({ a }: { a: Of<'mosaic'> }) => (
   <Under say={a.say}>
     <div className="sn-row">
@@ -135,7 +135,7 @@ export const MosaicArt = ({ a }: { a: Of<'mosaic'> }) => (
             g={gridOf(m)}
             blocks={m.blocks}
             hot={m.hot}
-            label={`${titles[m.motif]} made of ${m.wide} by ${m.high} stones${m.laid < 100 ? `, ${m.laid}% laid` : ''}`}
+            label={`${titles[m.motif] ?? 'A pattern'} made of ${m.wide} by ${m.high} stones${m.laid < 100 ? `, ${m.laid}% laid` : ''}`}
           />
           {a.names[i] && <span>{a.names[i]}</span>}
         </div>

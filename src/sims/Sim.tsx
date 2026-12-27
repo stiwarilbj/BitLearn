@@ -808,6 +808,14 @@ const views: { [K in SimName]: View<K> } = {
   poolsize: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.PoolsizeSim }))),
   badnight: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.BadnightSim }))),
   openingnight: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.OpeningnightSim }))),
+  stonelaying: lazy(() => import('./Office.tsx').then((m) => ({ default: m.StonelayingSim }))),
+  carsorbuses: lazy(() => import('./Office.tsx').then((m) => ({ default: m.CarsorbusesSim }))),
+  pictureadd: lazy(() => import('./Office.tsx').then((m) => ({ default: m.PictureaddSim }))),
+  oneformula: lazy(() => import('./Office.tsx').then((m) => ({ default: m.OneformulaSim }))),
+  anyorder: lazy(() => import('./Office.tsx').then((m) => ({ default: m.AnyorderSim }))),
+  wheretime: lazy(() => import('./Office.tsx').then((m) => ({ default: m.WheretimeSim }))),
+  truckride: lazy(() => import('./Office.tsx').then((m) => ({ default: m.TruckrideSim }))),
+  sixorders: lazy(() => import('./Office.tsx').then((m) => ({ default: m.SixordersSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

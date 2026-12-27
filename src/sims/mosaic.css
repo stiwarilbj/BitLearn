@@ -1,0 +1,141 @@
+/* The simulators of the GPU course */
+.mo-road {
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.mo-road .lane {
+  fill: color-mix(in srgb, var(--ink) 12%, transparent);
+  stroke: none;
+}
+.mo-road text {
+  fill: var(--ink);
+  stroke: none;
+  font-size: 13px;
+  font-weight: 650;
+}
+.mo-road .soft {
+  fill: var(--soft);
+  font-weight: 500;
+}
+.mo-canvas {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+}
+.mo-canvas canvas,
+.mo-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mo-line {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  font-size: 0.92em;
+}
+.mo-line textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: #1f222b;
+  color: #f1f3f8;
+  font:
+    500 0.95em/1.5 ui-monospace,
+    monospace;
+  resize: none;
+}
+.mo-line textarea:focus-visible {
+  outline: 3px solid #6f9dff;
+}
+.mo-seats {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 460px;
+  margin: 4px auto 12px;
+  text-align: center;
+}
+.mo-seats > * {
+  box-sizing: border-box;
+  padding: 7px 0;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ink) 8%, var(--bg));
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mo-seats .good {
+  background: #7fe5b4;
+  color: #15171b;
+}
+.mo-seats .bad {
+  background: #ff9d86;
+  color: #15171b;
+}
+.mo-seats .warm {
+  background: #ffcf4a;
+  color: #15171b;
+}
+.mo-seats .cool {
+  background: #9fc3ff;
+  color: #15171b;
+}
+.mo-seats small {
+  padding: 0;
+  background: none;
+  color: var(--soft);
+  font-weight: 550;
+}
+.mo-orders {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.mo-orders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--line);
+}
+.mo-orders li > span {
+  flex: 1 1 230px;
+  font-weight: 600;
+}
+.mo-orders small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.85em;
+  font-weight: 450;
+  line-height: 1.35;
+}
+.mo-orders li > div {
+  display: flex;
+  gap: 6px;
+}
+.mo-orders button {
+  padding: 7px 14px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9em;
+  font-weight: 650;
+  cursor: pointer;
+}
+.mo-orders button[aria-pressed='true'] {
+  border-color: #15171b;
+  background: #ffcf4a;
+  color: #15171b;
+}

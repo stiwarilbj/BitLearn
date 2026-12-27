@@ -237,6 +237,7 @@ type Seen =
   | { is: 'shared'; i: number; t: Type }
   | { is: 'room'; room: Room; t: Type }
   | { is: 'const'; k: number; t: Type }
+  | { is: 'text'; v: string }
 
 // Turns the tree of one kernel, or of main, into functions
 export class Maker {
@@ -571,6 +572,7 @@ export class Maker {
           if (/^cuda[A-Z]/.test(x.name)) return { t: none, run: () => this.row() }
           return this.fail(`There’s no “${x.name}” here`, line)
         }
+        if (v.is === 'text') return this.fail('Text can only be printed', line)
         if (v.is === 'const') return this.constant(v.k, v.t)
         if (v.is === 'slot') return this.load({ slot: v.slot, t: v.t }, line)
         const out = this.row()
@@ -847,6 +849,12 @@ export class Maker {
       },
     }
   }
+  // A text in quotes, or a name that stands for one
+  words(x: Ex): string | undefined {
+    if (x.e === 'text') return x.v
+    const v = x.e === 'name' ? this.look(x.name) : undefined
+    return v?.is === 'text' ? v.v : undefined
+  }
   call(x: Extract<Ex, { e: 'call' }>): Val {
     const { line, name } = x,
       f = this.program.fns.get(name)
@@ -868,16 +876,25 @@ export class Maker {
     if (f.args.length !== x.args.length)
       return this.fail(`${name} takes ${f.args.length} values, not ${x.args.length}`, line)
     // Small functions are copied into the place that calls them, as the real compiler does it.
-    const args = x.args.map((a, i) => this.turn(this.ex(a), f.args[i].t, line)),
+    const words = x.args.map((a) => this.words(a)),
+      args = x.args.map((a, i) =>
+        words[i] === undefined ? this.turn(this.ex(a), f.args[i].t, line) : undefined,
+      ),
       kept = [this.scopes, this.ret, this.loops] as const,
       scope = new Map<string, Seen>()
     this.scopes = [this.scopes[0], scope]
     this.loops = 0
     const puts = f.args.map((a, i) => {
-      const slot = this.slots
+      const v = words[i],
+        given = args[i],
+        slot = this.slots
+      if (v !== undefined || !given) {
+        scope.set(a.name, { is: 'text', v: v ?? '' })
+        return () => {}
+      }
       this.slots += leaves(a.t).length
       scope.set(a.name, { is: 'slot', slot, t: a.t })
-      return this.store({ slot, t: a.t }, args[i], line)
+      return this.store({ slot, t: a.t }, given, line)
     })
     const parts = f.ret.k === 'void' ? 0 : leaves(f.ret).length,
       from = this.slots

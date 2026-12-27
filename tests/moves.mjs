@@ -1528,6 +1528,16 @@ export const moves = {
     'Run it 100 times > Shake it 100 times > Look for missing knots > Look, then take > Look for missing knots > Try orders with few switches > Two keys, two hands > Try orders with few switches',
   '1860 Two shelves, three puppets':
     'Ivo’s move*2 > Pim’s move*3 > Ivo’s move*2 > Mara’s move*4 > One crown for everything > The bad night again > Try every night > Pim keeps to the rule > The bad night again > Try every night',
+  '1861 How many people for one day?': 'People=11 > Seconds for one stone=20',
+  '1862 Who gets there first?': 'People who go to work=6 > Minute=30',
+  '1863 Calculate with a triangle': 'Triangle: how wide=16 > Triangle: how high=12',
+  '1864 Write a line for your own GPU': 'Pulse > Stones in the picture=4 > Let the time t run',
+  '1865 Shake up the order':
+    'Another order > Neighbors > Another order > Turn around > Another order > Running total > Another order > Move over > Another order',
+  '1866 Get ten times as quick':
+    'The GPU computes=6 > Unpack on the GPU as well > Load the next one in the meantime',
+  '1867 Load the truck': 'Stones=5 > Rounds before they come back=4',
+  '1868 Six orders on the desk': 'Brighten: Crew > Soften: Crew > Tables: Crew',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -917,6 +917,14 @@ export type Sims = {
   poolsize: {}
   badnight: {}
   openingnight: {}
+  stonelaying: {}
+  carsorbuses: {}
+  pictureadd: {}
+  oneformula: {}
+  anyorder: {}
+  wheretime: {}
+  truckride: {}
+  sixorders: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5766,6 +5774,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find a bad night, change one rule, and try every possible night.',
     course: 'Concurrency',
     numbers: 'found replayed wrong',
+  },
+  stonelaying: {
+    name: 'Eight million stones',
+    about: 'Many people lay a huge mosaic. Set how many there are and how slow each of them is.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'days slow',
+  },
+  carsorbuses: {
+    name: 'Sports cars or buses',
+    about: 'Quick cars with one seat, slow buses with fifty. Who brings everybody to work first?',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'win people',
+  },
+  pictureadd: {
+    name: 'Sums under a triangle',
+    about:
+      'Two tables are hidden in pictures. A triangle decides which numbers the graphics chip adds up.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'places triangles',
+  },
+  oneformula: {
+    name: 'One formula for every stone',
+    about: 'Write one line, and your own graphics chip works it out for millions of points.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'stones moves',
+  },
+  anyorder: {
+    name: 'In any order',
+    about: 'Let a loop run in another order and see whether the result stays the same.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'safe broken',
+  },
+  wheretime: {
+    name: 'Where the time goes',
+    about: 'A GPU makes one part of a program much quicker. Find out what holds up the rest.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'times changes',
+  },
+  truckride: {
+    name: 'Is it worth the trip?',
+    about: 'Numbers go to the GPU and back. See when the way takes longer than the work.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'win sums',
+  },
+  sixorders: {
+    name: 'Office or crew?',
+    about: 'Six orders, one quick office and one large crew. Decide who does what.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'time',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -1,4 +1,15 @@
-import { dim3, none, num, ptr, spell, Wrong, type Ex, type Num, type Program, type Type } from './read.ts'
+import {
+  dim3,
+  none,
+  num,
+  ptr,
+  spell,
+  Wrong,
+  type Ex,
+  type Num,
+  type Program,
+  type Type,
+} from './read.ts'
 import { fetch, GB4, isOffice, put, type Room } from './memory.ts'
 import {
   code,
@@ -523,11 +534,11 @@ export class Office {
       load_picture: cpu((k, args, line) => {
         const p = list(k, args, 4, line, 'load_picture(wall, wide, high, "fish")'),
           [, wide, high, name] = args
-        if (name.e !== 'text' || !(name.v in motifs))
-          return k.fail('The pictures are called fish, sun and bird', line)
+        const word = k.words(name) ?? ''
+        if (!(word in motifs)) return k.fail('The pictures are called fish, sun and bird', line)
         const w0 = k.number(wide),
           h0 = k.number(high),
-          motif = name.v as Motif,
+          motif = word as Motif,
           zero = k.row()
         return {
           t: none,
@@ -543,10 +554,10 @@ export class Office {
       }),
       show: cpu((k, args, line) => {
         const p = list(k, args, 4, line, 'show(wall, wide, high, "title")')
-        if (args[3].e !== 'text') return k.fail('The title is a text in quotes', line)
+        const title = k.words(args[3])
+        if (title === undefined) return k.fail('The title is a text in quotes', line)
         const w0 = k.number(args[1]),
           h0 = k.number(args[2]),
-          title = args[3].v,
           gray = p.t.name === 'float' || p.t.name === 'double',
           zero = k.row()
         return {
@@ -571,9 +582,9 @@ export class Office {
       }),
       bars: cpu((k, args, line) => {
         const p = list(k, args, 3, line, 'bars(counts, n, "title")')
-        if (args[2].e !== 'text') return k.fail('The title is a text in quotes', line)
+        const title = k.words(args[2])
+        if (title === undefined) return k.fail('The title is a text in quotes', line)
         const n = k.number(args[1]),
-          title = args[2].v,
           zero = k.row()
         return {
           t: none,
