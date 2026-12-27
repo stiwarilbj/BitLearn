@@ -741,3 +741,64 @@
   border-radius: 2px;
   background: color-mix(in srgb, var(--ink) 9%, transparent);
 }
+.mo-four {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 18px;
+  width: 100%;
+}
+.mo-sum {
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.mo-sum p {
+  margin: 3px 0;
+}
+.mo-sum b {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #9fc3ff;
+  color: #15171b;
+}
+.mo-sum em {
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #ffcf4a;
+  color: #15171b;
+  font-style: normal;
+  font-weight: 700;
+}
+.sim-stage .mo-wait {
+  font-size: 15px;
+  font-weight: 700;
+}
+.sim-stage .big {
+  font-size: 16px;
+}
+.sim-stage .tiny {
+  font-size: 9px;
+}
+.mo-bus {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  max-width: 360px;
+  min-height: 34px;
+  margin: 12px auto;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 14px 14px 6px 6px;
+}
+.mo-bus i {
+  width: 16px;
+  height: 14px;
+  border-radius: 4px 4px 2px 2px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+@media (max-width: 620px) {
+  .mo-four {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

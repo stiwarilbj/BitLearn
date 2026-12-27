@@ -280,6 +280,11 @@ export const functions: Record<string, Native> = Object.fromEntries<Native>([
   ...smooth('floor', 1, 1, Math.floor),
   ...smooth('ceil', 1, 1, Math.ceil),
   ...smooth('round', 1, 1, (v) => Math.sign(v) * Math.round(Math.abs(v))),
+  // Exactly in the middle, it goes to the even one.
+  ...smooth('rint', 1, 1, (v) => {
+    const r = Math.round(v)
+    return r - v === 0.5 && r % 2 ? r - 1 : r
+  }),
   ...smooth('fmin', 2, 1, Math.min),
   ...smooth('fmax', 2, 1, Math.max),
   // One instruction and one rounding: a × b + c

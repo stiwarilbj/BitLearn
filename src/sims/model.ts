@@ -973,6 +973,14 @@ export type Sims = {
   busylight: {}
   warmhall: {}
   findbrake: {}
+  tablefish: {}
+  tiled: {}
+  pulse: {}
+  layerlists: {}
+  modelfits: {}
+  smallsteps: {}
+  fillbus: {}
+  chathall: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6160,6 +6168,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Four suspects and a table with numbers. Every repair costs a day.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'faster repairs',
+  },
+  tablefish: {
+    name: 'Four numbers move a fish',
+    about: 'Turn, stretch or mirror a picture with a table of two by two, and watch the sum for a single stone.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'off',
+  },
+  tiled: {
+    name: 'Tiles for two tables',
+    about: 'The same sums in another order. Find the largest tile that still fits on the shelf.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'fetch shelf',
+  },
+  pulse: {
+    name: 'Numbers in step',
+    about: 'A field of small machines multiplies two tables. Every number is fetched only once.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'done size',
+  },
+  layerlists: {
+    name: 'Draw something',
+    about: 'Three lists with 25 numbers each decide whether it’s a plus, a ring or a cross.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'shapes',
+  },
+  modelfits: {
+    name: 'Does it fit?',
+    about: 'Weights, slopes, notes: see what takes up the memory when you ask a model and when you train it.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'fits billions room',
+  },
+  smallsteps: {
+    name: 'Tiny steps with few digits',
+    about: 'Train one weight with 16 bits, and find out why it won’t move.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'off',
+  },
+  fillbus: {
+    name: 'A bus for questions',
+    about: 'More seats, longer waits, more answers per second. Find the point where everybody’s happy.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'slowest rate',
+  },
+  chathall: {
+    name: 'A hall full of chats',
+    about: '24 questions, answers of all lengths, and three ways to give out seats and memory.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'wait cards',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -864,6 +864,14 @@ const views: { [K in SimName]: View<K> } = {
   busylight: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.BusylightSim }))),
   warmhall: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.WarmhallSim }))),
   findbrake: lazy(() => import('./Clock.tsx').then((m) => ({ default: m.FindbrakeSim }))),
+  tablefish: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.TablefishSim }))),
+  tiled: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.TiledSim }))),
+  pulse: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.PulseSim }))),
+  layerlists: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.LayerlistsSim }))),
+  modelfits: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.ModelfitsSim }))),
+  smallsteps: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.SmallstepsSim }))),
+  fillbus: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.FillbusSim }))),
+  chathall: lazy(() => import('./Tables.tsx').then((m) => ({ default: m.ChathallSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

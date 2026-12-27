@@ -370,9 +370,20 @@ export class Office {
           out = k.row(),
           keep = k.store(at, { t: at.t, run: () => out }, line)
         return {
-          t: none,
+          t: num('int'),
           run: (w, m) => {
-            const r = this.world.memory.make(room, size.run(w, m)[0], where, of)
+            const bytes = size.run(w, m)[0],
+              { rooms } = this.world.memory
+            // A program that asks gets an error code. All others stop with a message.
+            if (this.program.asks && where === 'gpu') {
+              const used = rooms.reduce((n, r) => n + (r.where === 'gpu' && !r.gone ? r.size : 0), 0)
+              if (used + bytes > 64 * 1024 * 1024) {
+                out[0] = 0
+                keep(w, m)
+                return k.row().fill(2)
+              }
+            }
+            const r = this.world.memory.make(room, bytes, where, of)
             this.world.memory.litter(r)
             out[0] = r.id * GB4
             keep(w, m)

@@ -1605,6 +1605,18 @@ export const moves = {
   '1915 Slower, and no later': 'Mostly fetching > Beats per second=1000',
   '1916 Four suspects':
     'Sort by path > Start over > Leave the wall in the hall > Put neighbors side by side > Sort by path',
+  '1917 Four numbers and a fish': 'New across, from across=-1',
+  '1918 How large may a tile be?': 'Side of a tile=3 > Room on the shelf=2',
+  '1919 Numbers that march': 'Machines per side=4 > Step*10',
+  '1920 Is it a plus?':
+    'Draw a plus > Draw a ring > Empty > Row 1, column 1 > Row 2, column 2 > Row 3, column 3 > Row 4, column 4 > Row 5, column 5 > Row 1, column 5 > Row 2, column 4',
+  '1921 What’s taking up all the space?':
+    'Train it > Only train a small add-on > Work some of it out again',
+  '1922 The weight that won’t move':
+    'Keep an exact copy of the weight in 32 bits > Multiply all slopes by=8',
+  '1923 When does the bus leave?': 'Seats on the bus=5 > Leave after at most=50',
+  '1924 Who gets the next seat?':
+    'A free seat goes to the next one at once > Hand out memory page by page > Cards=2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

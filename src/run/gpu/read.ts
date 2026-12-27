@@ -79,7 +79,8 @@ export type Fn = {
   kind: 'kernel' | 'device' | 'host' | 'both'
   line: number
 }
-export type Program = { fns: Map<string, Fn>; globals: Var[] }
+// `asks` is set if the program looks at whether a function of CUDA has worked.
+export type Program = { fns: Map<string, Fn>; globals: Var[]; asks: boolean }
 
 type Token = { s: string; k: 'id' | 'num' | 'str' | 'chr' | 'op' | 'end'; line: number }
 const rule =
@@ -158,7 +159,8 @@ export function read(text: string, before = ''): Program {
     consts = new Map<string, number>(),
     fns = new Map<string, Fn>(),
     globals: Var[] = []
-  let at = 0
+  let at = 0,
+    asks = false
   const now = () => list[at],
     is = (s: string) => list[at].s === s && list[at].k !== 'str' && list[at].k !== 'chr',
     fail = (say: string, line = now().line): never => {
@@ -399,6 +401,11 @@ export function read(text: string, before = ''): Program {
     if (s === 'true' || s === 'false') {
       at++
       return { e: 'num', v: +(s === 'true'), t: num('bool'), line }
+    }
+    if (s === 'cudaSuccess' || s === 'cudaErrorMemoryAllocation') {
+      at++
+      asks = true
+      return { e: 'num', v: s === 'cudaSuccess' ? 0 : 2, t: num('int'), line }
     }
     if (s === 'nullptr' || s === 'NULL') {
       at++
@@ -646,5 +653,5 @@ export function read(text: string, before = ''): Program {
       body: body(),
     })
   }
-  return { fns, globals }
+  return { fns, globals, asks }
 }

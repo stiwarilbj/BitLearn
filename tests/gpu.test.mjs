@@ -197,3 +197,31 @@ test('The clock follows its rules', () => {
   ]
   assert.equal(cycles([[wait(1), wait(100)]]) >= 400 + practice.near, true)
 })
+test('Types with a new name, the size of an array, and a no from cudaMalloc', () => {
+  const says = (code) => printed(kernel(code))
+  assert.match(
+    says(`typedef unsigned char stone_t;
+int main() {
+  stone_t wall[12];
+  wall[0] = 257;
+  float here[5];
+  printf("%d %d %d", (int)sizeof(wall), wall[0], (int)sizeof(here));
+}`),
+    /12 1 20/,
+  )
+  // Who asks gets an answer. Who doesn’t ask gets a message and no memory.
+  const ask = (n) => `int main() {
+  float *a, *b;
+  int one = cudaMalloc(&a, 40000000), two = cudaMalloc(&b, ${n});
+  printf("%d %d %d", one, two${n > 3e7 ? ' == cudaErrorMemoryAllocation' : ' == cudaSuccess'}, b == NULL);
+}`
+  assert.match(says(ask(20000000)), /0 1 0/)
+  assert.match(says(ask(40000000)), /0 1 1/)
+  // rintf goes to the even number if it’s exactly in the middle, roundf away from zero.
+  assert.match(
+    says(`int main() {
+  printf("%.0f %.0f %.0f %.0f", rintf(2.5f), rintf(3.5f), rintf(-2.5f), roundf(2.5f));
+}`),
+    /2 4 -2 3/,
+  )
+})

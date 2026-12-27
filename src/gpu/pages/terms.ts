@@ -95,4 +95,27 @@ export const terms: Record<string, string> = {
   roofline:
     'A drawing that shows the best speed a kernel can reach: either the memory or the sums set the limit.',
   fusion: 'Joining several small kernels into one, so that the data is only fetched once.',
+  'matrix multiplication':
+    'Two tables become a third one: each of its fields is a row of the first times a column of the second.',
+  'systolic array':
+    'A square of small calculators that pass numbers on to their neighbors in every beat.',
+  'tensor core': 'A unit in a GPU that multiplies two small tables in one step.',
+  weight: 'A number in a network that says how much one input counts. Learning means changing these.',
+  relu: 'A step between two layers: everything below zero becomes zero, and the rest stays as it is.',
+  attention:
+    'A part of language models that works out how much each word should listen to each of the others.',
+  'gradient checkpointing':
+    'Keeping only some of the results in between and working the others out again when they’re needed.',
+  lora: 'Low-rank adaptation: the large tables stay fixed, and only small extra ones are trained.',
+  quantization: 'Storing numbers with fewer bits, for example 4 instead of 16.',
+  'loss scaling':
+    'Multiplying the error by a large factor, so that tiny slopes don’t become zero with 16 bits.',
+  'mixed precision':
+    'Short numbers for the large multiplications, and exact ones where small steps are added up.',
+  batch: 'Several inputs that go through the model together.',
+  padding: 'Filling short inputs up with nothing, so that all of them have the same length.',
+  'kv cache': 'The notes that a language model keeps about all earlier words of a conversation.',
+  token: 'A piece of text that a language model works with, often a word or a part of one.',
+  'continuous batching':
+    'A new question gets a seat as soon as one is free, while the other answers are still being written.',
 }
