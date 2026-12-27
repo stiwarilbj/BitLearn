@@ -44,4 +44,14 @@ export const terms: Record<string, string> = {
   blur: 'Every point becomes an average of itself and its neighbors, so that hard edges get soft.',
   'convolution kernel':
     'A small table of weights that says how much each neighbor counts. It’s used in image filters and neural networks.',
+  warp: 'A crew of 32 threads that get their instructions together. On AMD cards, it’s called a wavefront and often has 64.',
+  simd: 'Single instruction, multiple data: one command works on several numbers at once.',
+  simt: 'Single instruction, multiple threads: you write for one thread, and the hardware runs 32 of them in step.',
+  divergence:
+    'Threads of the same warp take different branches, so the branches have to run one after the other.',
+  'vector instruction': 'A command of a normal processor that works on 4, 8 or 16 numbers at once.',
+  mask: 'A list of ones and zeros that says for which places a result counts.',
+  register:
+    'The smallest and quickest memory of a chip. A calculation takes its numbers from there and puts the result back.',
+  occupancy: 'How many warps are in a core, compared with the largest possible number.',
 }

@@ -1541,14 +1541,24 @@ export const moves = {
   '1869 One line, 128 people':
     'Divide i by=2 > Divide i by=16 > Divide i by=1 > Start again after=5 > Slants',
   '1870 Whose stone is this?': 'Stone: x=29 > Stone: y=10',
-  '1871 Cut 200 stones into crews':
-    'Round the number of crews up > Everybody checks i < 200',
+  '1871 Cut 200 stones into crews': 'Round the number of crews up > Everybody checks i < 200',
   '1872 Four numbers on a trip':
     'Get a room > Truck there > Start the crew > Truck back > Read it in the office',
   '1873 When should the office look?': 'Its other work > Just before it looks',
   '1874 Which number is wrong?': 'Width in the formula=48',
   '1875 The same kernel six times': 'OpenCL > Block > Metal > Warp > WebGPU > Barrier > Shared memory',
   '1876 Soften the edges': 'Rounds=3 > At the edge, only count neighbors that exist',
+  '1877 Nuri has one voice':
+    '× 2 > + 1 > Two, in 2 calls > rest of ÷ 4 > × 2 > Three, in 3 calls > ÷ 4 > × 4 > + 5',
+  '1878 Sort out the colors':
+    'Crew 0, place 1: blue > Crew 1, place 1: red > Crew 0, place 4: blue > Crew 1, place 4: red > Crew 0, place 6: blue > Crew 1, place 6: red > Crew 0, place 7: blue > Crew 1, place 7: red',
+  '1879 The hardest stone sets the pace': '4 × 8',
+  '1880 Tidy up the two branches':
+    'Measuring takes 4 calls/Before the if > Mixing glue takes 12 calls/Before the if > Pressing takes 8 calls/After the if',
+  '1881 A crew inside the processor': '16 (AVX-512) > Use a mask for the rest',
+  '1882 Never a silent moment': 'Crews in the room=6',
+  '1883 Fill the room': 'Registers per thread=32',
+  '1884 Three ways to hand out work': 'Sorted first > All alike',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

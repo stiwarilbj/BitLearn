@@ -824,6 +824,14 @@ const views: { [K in SimName]: View<K> } = {
   shear: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.ShearSim }))),
   phrasebook: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.PhrasebookSim }))),
   softedges: lazy(() => import('./Slips.tsx').then((m) => ({ default: m.SoftedgesSim }))),
+  caller: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.CallerSim }))),
+  halfwait: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.HalfwaitSim }))),
+  fractal: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.FractalSim }))),
+  meetagain: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.MeetagainSim }))),
+  cpuvectors: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.CpuvectorsSim }))),
+  nextcrew: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.NextcrewSim }))),
+  roomfor: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.RoomforSim }))),
+  sortfirst: lazy(() => import('./Caller.tsx').then((m) => ({ default: m.SortfirstSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

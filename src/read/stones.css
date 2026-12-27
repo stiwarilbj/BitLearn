@@ -265,6 +265,7 @@
   font-weight: 650;
 }
 .sn-tables {
+  --tile: clamp(16px, 4cqw, 26px);
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -278,9 +279,8 @@
 }
 .sn-tables > div > span {
   display: grid;
-  gap: 4px;
-  width: calc(var(--cols) * clamp(12px, 3.6cqw, 22px));
-  max-width: 100%;
+  gap: 5px;
+  justify-items: center;
 }
 .sn-tables small {
   font-size: 0.86em;
@@ -291,7 +291,8 @@
 }
 .sn-table {
   display: block;
-  width: 100%;
+  width: calc(var(--cols) * var(--tile, 24px));
+  max-width: 100%;
 }
 .sn-table rect {
   fill: color-mix(in srgb, var(--ink) 10%, var(--bg));
@@ -318,6 +319,6 @@
     grid-column: 1;
   }
 }
-.sn-tables > div:only-child > span {
-  width: calc(var(--cols) * clamp(20px, 8cqw, 40px));
+.sn-tables > div:only-child {
+  --tile: clamp(20px, 8cqw, 40px);
 }

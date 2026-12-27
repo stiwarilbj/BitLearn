@@ -933,6 +933,14 @@ export type Sims = {
   shear: {}
   phrasebook: {}
   softedges: {}
+  caller: {}
+  halfwait: {}
+  fractal: {}
+  meetagain: {}
+  cpuvectors: {}
+  nextcrew: {}
+  roomfor: {}
+  sortfirst: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5880,6 +5888,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
       'Set how much the neighbors count, and make a picture softer, sharper, or see only its edges.',
     course: 'GPU Architecture and Parallel Computing',
     numbers: 'rounds dark soft',
+  },
+  caller: {
+    name: 'One voice, eight pairs of hands',
+    about: 'Every call changes all eight numbers at once. Reach the row that’s wanted with as few calls as you can.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'rows',
+  },
+  halfwait: {
+    name: 'Red and blue in one crew',
+    about: 'Mixed crews hear both recipes. Swap stones until nobody has to wait.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'calls',
+  },
+  fractal: {
+    name: 'The longest loop decides',
+    about: 'A famous picture where some stones need 1 round and others 64. Cut it into crews and see who waits.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'whole calls',
+  },
+  meetagain: {
+    name: 'Pull it out of the if',
+    about: 'Move the lines that both branches share, and watch the crew come together sooner.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'beats right',
+  },
+  cpuvectors: {
+    name: 'Four, eight or sixteen at once',
+    about: 'The same idea in a processor, with a mask for the numbers that are left over.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'numbers commands',
+  },
+  nextcrew: {
+    name: 'Somebody else’s turn',
+    about: 'Add crews until the caller is never silent, although every trip to the memory takes long.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'busy crews wait',
+  },
+  roomfor: {
+    name: 'How many crews fit?',
+    about: 'Registers, shared memory, seats: find out what fills the room first.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'crews shelf',
+  },
+  sortfirst: {
+    name: 'Hard ones and easy ones',
+    about: 'Sort the work, or hand out the next piece as soon as somebody is free.',
+    course: 'GPU Architecture and Parallel Computing',
+    numbers: 'much none',
   },
 }
 export type Sim<K extends SimName = SimName> = {
