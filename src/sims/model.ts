@@ -910,6 +910,13 @@ export type Sims = {
   aba: {}
   closetogether: {}
   litmus: {}
+  costumes: {}
+  workspan: {}
+  stealing: {}
+  tournament: {}
+  poolsize: {}
+  badnight: {}
+  openingnight: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5717,6 +5724,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Build tiny programs and see what three kinds of computers can show.',
     course: 'Concurrency',
     numbers: 'every order that three memory models allow',
+  },
+  costumes: {
+    name: 'Thirty costumes and one pair of scissors',
+    about: 'Add people, scissors and a stencil until thirty costumes are done in time.',
+    course: 'Concurrency',
+    numbers: 'the times of all thirty costumes, one by one',
+  },
+  workspan: {
+    name: 'A costume with six jobs',
+    about: 'Cut the right jobs in half until three people are done in time.',
+    course: 'Concurrency',
+    numbers: 'a plan that always takes the job with the longest way to go',
+  },
+  stealing: {
+    name: 'Four piles of work',
+    about: 'Choose who takes work from where, and look at every single minute.',
+    course: 'Concurrency',
+    numbers: 'four people with 88 minutes of work, minute by minute',
+  },
+  tournament: {
+    name: 'Sixteen numbers in four rounds',
+    about: 'Let numbers meet in pairs, with five rules and up to eight people.',
+    course: 'Concurrency',
+    numbers: 'every round for the rule you choose',
+  },
+  poolsize: {
+    name: 'Threads for eight cores',
+    about: 'Find the number of threads that keeps eight cores busy without a long line.',
+    course: 'Concurrency',
+    numbers: 'exact mean values for threads that compute and wait',
+  },
+  badnight: {
+    name: 'Three shows with a mistake',
+    about: 'Hunt three bugs with four tools and see which one finds what.',
+    course: 'Concurrency',
+    numbers: 'real runs of three small programs',
+  },
+  openingnight: {
+    name: 'Two shelves and a count',
+    about: 'Find a bad night, change one rule, and try every possible night.',
+    course: 'Concurrency',
+    numbers: 'the program itself, step by step and in every order',
   },
 }
 export type Sim<K extends SimName = SimName> = {

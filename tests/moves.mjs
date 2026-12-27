@@ -1517,6 +1517,17 @@ export const moves = {
   '1852 Four counters in a row':
     'Everyone on their own > From one note to the next=2 > From one note to the next=4 > From one note to the next=3',
   '1853 A test bench for two threads': 'Two orders > Letter and flag > Ivo, line 2 > Mara, line 2',
+  '1854 Thirty costumes, one pair of scissors': 'People who sew=8 > Two > One > Cut with a stencil',
+  '1855 Cut the right job in half': 'People=6 > People=3 > Shoes > Beard > Hat > Coat > Shoes > Beard',
+  '1856 Whose pile is it?':
+    'Look at minute=20 > One pile for all > Help others, take from the top > Help others, take from the bottom > Look at minute=9',
+  '1857 Sixteen numbers, four rounds': 'People=1 > People=3 > Subtract > Average > Join letters',
+  '1858 How many threads for eight cores?':
+    'Threads=8 > Ask another service > The other side > The other side > Threads=11 > Threads=16 > Threads=12',
+  '1859 Three shows, three mistakes':
+    'Run it 100 times > Shake it 100 times > Look for missing knots > Look, then take > Look for missing knots > Try orders with few switches > Two keys, two hands > Try orders with few switches',
+  '1860 Two shelves, three puppets':
+    'Ivo’s move*2 > Pim’s move*3 > Ivo’s move*2 > Mara’s move*4 > One crown for everything > The bad night again > Try every night > Pim keeps to the rule > The bad night again > Try every night',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

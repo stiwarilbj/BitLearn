@@ -895,3 +895,105 @@
 .ct-results .laptop td {
   background: color-mix(in srgb, #ffcf4a 26%, transparent);
 }
+/* Many hands: jobs on a string, and four ways to look for a mistake */
+.ct-chain {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5em;
+}
+.ct-chain > * {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1em;
+  min-width: 0;
+  padding: 0.5em 0.3em;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--shade);
+  color: inherit;
+  font: inherit;
+}
+.ct-chain > .first,
+.ct-chain > .last {
+  grid-column: 1 / -1;
+}
+.ct-chain > .last {
+  order: 1;
+}
+.ct-chain button {
+  cursor: pointer;
+}
+.ct-chain button svg {
+  width: 1em;
+  height: 1em;
+  opacity: 0.5;
+}
+.ct-chain button[aria-pressed='true'] {
+  border-style: dashed;
+}
+.ct-chain .hot {
+  border-color: #e2583c;
+  background: color-mix(in srgb, #e2583c 16%, var(--bg));
+}
+.ct-chain small {
+  color: var(--soft);
+  font-size: 0.82em;
+  text-align: center;
+}
+.ct-code {
+  margin: 0;
+  padding: 0.7em 0.9em;
+  border-radius: 12px;
+  background: #1c1f24;
+  color: #f4f4f2;
+  overflow-x: auto;
+}
+.ct-code code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.84em;
+  line-height: 1.45;
+}
+.ct-hunt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5em), 1fr));
+  gap: 0.55em;
+}
+.ct-hunt button {
+  display: grid;
+  grid-template-columns: 1.6em 1fr;
+  gap: 0 0.6em;
+  align-items: center;
+  padding: 0.55em 0.8em;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ct-hunt svg {
+  grid-row: span 2;
+  width: 1.4em;
+  height: 1.4em;
+}
+.ct-hunt span {
+  color: var(--soft);
+  font-size: 0.88em;
+}
+.ct-hunt .hit {
+  border-color: #12a66a;
+}
+.ct-hunt .miss {
+  border-color: #d9a514;
+}
+.sim-say > svg,
+.sim-say b > svg {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}

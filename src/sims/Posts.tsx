@@ -346,13 +346,14 @@ export function MailboxesSim({ set: _ }: { set: Sims['mailboxes'] }) {
 // ——— Down the line
 export function AssemblySim({ set: _ }: { set: Sims['assembly'] }) {
   const [crew, set] = useState([1, 1, 1])
-  const l = m.line(crew)
+  const l = m.line(crew),
+    even = m.stations.every((s, i) => s.min / crew[i] === l.pace)
   return (
     <>
       <Goal now={{ pace: l.pace, people: l.people }} />
       <div className="ct-crew">
         {m.stations.map((s, i) => (
-          <div key={s.name} className={i === l.slow ? 'slow' : ''}>
+          <div key={s.name} className={i === l.slow && !even ? 'slow' : ''}>
             <b>{s.name}</b>
             <small>{s.min} min</small>
             <p>
@@ -391,7 +392,7 @@ export function AssemblySim({ set: _ }: { set: Sims['assembly'] }) {
         ]}
       />
       <Say>
-        {l.pace <= 2 && l.people <= 6 ? (
+        {even ? (
           <b>
             Every station needs two minutes per puppet, so nobody waits for anybody. The first one still
             takes twelve minutes.

@@ -801,6 +801,13 @@ const views: { [K in SimName]: View<K> } = {
   aba: lazy(() => import('./Below.tsx').then((m) => ({ default: m.AbaSim }))),
   closetogether: lazy(() => import('./Below.tsx').then((m) => ({ default: m.ClosetogetherSim }))),
   litmus: lazy(() => import('./Below.tsx').then((m) => ({ default: m.LitmusSim }))),
+  costumes: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.CostumesSim }))),
+  workspan: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.WorkspanSim }))),
+  stealing: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.StealingSim }))),
+  tournament: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.TournamentSim }))),
+  poolsize: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.PoolsizeSim }))),
+  badnight: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.BadnightSim }))),
+  openingnight: lazy(() => import('./Sewing.tsx').then((m) => ({ default: m.OpeningnightSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

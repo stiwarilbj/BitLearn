@@ -103,4 +103,18 @@ export const terms: Record<string, string> = {
     'A number that’s split up into several counters, so that many can count at once. For the total, you add them up.',
   'litmus test':
     'A tiny program with a few lines per thread that shows what a computer’s memory may and may not do.',
+  'amdahl’s law':
+    'The part of a job that only one can do at a time limits how much quicker it gets, no matter how many people help.',
+  work: 'All minutes of all jobs added up. It’s the time that one single person would need.',
+  span: 'The longest string of jobs that have to come one after another. Nobody can be quicker than that.',
+  'fork and join':
+    'Split the work in two, do both halves at the same time, wait for both, and put the results together.',
+  'work stealing':
+    'Everybody works on their own pile. Whoever has nothing left takes a piece from the other end of somebody else’s.',
+  reduction:
+    'Many values become one, in pairs and in rounds. It works if the brackets don’t change the result.',
+  'prefix sum':
+    'For each place, the sum of everything up to there. It can be worked out in rounds, by everybody at once.',
+  'little’s law':
+    'The number of people inside is the number that arrive per second, times the seconds that each one stays.',
 }

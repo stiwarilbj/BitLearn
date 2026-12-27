@@ -7,6 +7,8 @@ import * as cues from '../src/sims/cues.ts'
 import * as solo from '../src/sims/solo.ts'
 import * as posts from '../src/sims/posts.ts'
 import * as below from '../src/sims/below.ts'
+import * as sewing from '../src/sims/sewing.ts'
+import { dice } from '../src/sims/goal.ts'
 import * as litmus from '../src/sims/litmus.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
@@ -785,4 +787,171 @@ test('four counters need a block each, and not a byte more', () => {
   assert.deepEqual(full, [64, 128])
   assert.equal(below.cache(64, true).bytes, 256)
   assert.ok(below.cache(8, false).pace < 1 && below.cache(32, true).pace <= 1)
+})
+
+// Unit 8: many hands
+test('more people never sew slower, and never beat the scissors', () => {
+  for (const cut of [0, 5, 10])
+    for (const pairs of [1, 2, 3]) {
+      let last = Infinity
+      for (let people = 1; people <= 30; people++) {
+        const r = sewing.sew(people, cut, pairs)
+        assert.ok(r.time <= last)
+        last = r.time
+        assert.ok(r.time >= Math.max((30 * 60) / people, (30 * cut) / pairs))
+        // The scissors set a limit, no matter how many people there are.
+        assert.ok(r.speedup <= Math.min(people, (60 * pairs) / Math.max(cut, 1e-9)) + 0.05)
+        const all = r.tracks.flatMap((t) => t.bars.filter((b) => b.kind !== 'wait'))
+        assert.equal(Math.round(all.reduce((s, b) => s + b.to - b.from, 0)), 1800)
+        const cutting = r.tracks.flatMap((t) => t.bars.filter((b) => b.kind === 'hot'))
+        for (const a of cutting)
+          assert.ok(cutting.filter((b) => b.from <= a.from && a.from < b.to).length <= pairs)
+      }
+    }
+  assert.equal(sewing.sew(1, 10, 1).time, 1800)
+})
+test('a plan without idle hands stays below work ÷ people + span', () => {
+  const keys = sewing.jobs.filter((j) => j.split).map((j) => j.key)
+  for (let bits = 0; bits < 16; bits++) {
+    const split = keys.filter((_, i) => (bits >> i) & 1)
+    for (let people = 1; people <= 6; people++) {
+      const r = sewing.dress(split, people)
+      assert.equal(r.work, 180)
+      assert.ok(r.time >= Math.max(r.span, r.work / people) && r.time <= r.work / people + r.span)
+      const by = new Map(r.tracks.flatMap((t) => t.bars).map((b) => [b.say, b]))
+      for (const j of sewing.plan(split))
+        for (const a of j.after) assert.ok(by.get(a).to <= by.get(j.key).from)
+    }
+  }
+  assert.deepEqual(
+    [1, 2, 3, 6].map((p) => sewing.dress([], p).time),
+    [180, 110, 90, 90],
+  )
+  // Nobody else can measure or dress, so three people need 10 + 150 ÷ 3 + 20 minutes at least.
+  assert.equal(sewing.dress(['Hat', 'Coat'], 3).time, 80)
+  for (const s of [[], ['Hat'], ['Coat'], ['Hat', 'Shoes'], ['Hat', 'Beard'], ['Coat', 'Shoes']])
+    assert.ok(sewing.dress(s, 3).time > 80)
+  // More pieces can make a greedy plan worse.
+  assert.equal(sewing.dress(['Hat', 'Coat', 'Shoes'], 3).time, 85)
+})
+test('every way to share the piles does all the work, and the bottom is the best end', () => {
+  const all = Object.fromEntries(['own', 'shared', 'top', 'bottom'].map((w) => [w, sewing.share(w)]))
+  for (const r of Object.values(all)) {
+    const sewn = r.film.flatMap((f) => f.doing).filter((d) => d === 'sew').length
+    assert.equal(sewn, r.total)
+    assert.equal(r.film.at(-1).piles.flat().length, 0)
+    assert.ok(r.time >= r.total / 4)
+  }
+  assert.ok(all.bottom.time < all.top.time && all.bottom.fetched < all.top.fetched)
+  assert.ok(all.top.time < all.own.time)
+  const good = Object.keys(all).filter((w) => all[w].time <= 30 && all[w].fetched <= 15)
+  assert.deepEqual(good, ['bottom'])
+})
+test('a tournament gives the same result exactly when the brackets don’t matter', () => {
+  const same = ['plus', 'most', 'minus', 'mean', 'join'].map((o) => sewing.tournament(o, 8).same)
+  assert.deepEqual(same, [true, true, false, false, true])
+  assert.equal(sewing.tournament('plus', 1).result, String(sewing.numbers.reduce((a, b) => a + b)))
+  assert.deepEqual(
+    [1, 2, 4, 8].map((p) => sewing.tournament('plus', p).time),
+    [15, 8, 5, 4],
+  )
+})
+test('the mean values for threads and cores agree with a formula for the same circle', () => {
+  // With k threads at the cores, one arrives at the rate (n − k) ÷ wait and one leaves at min(k, 8) ÷ compute.
+  for (const [n, compute, wait] of [
+    [1, 10, 90],
+    [16, 10, 10],
+    [64, 10, 90],
+    [88, 10, 90],
+    [128, 10, 90],
+  ]) {
+    const p = [1]
+    for (let k = 1; k <= n; k++) p[k] = (p[k - 1] * ((n - k + 1) / wait)) / (Math.min(k, 8) / compute)
+    const all = p.reduce((a, b) => a + b, 0),
+      rate = p.reduce((s, x, k) => s + (x / all) * (Math.min(k, 8) / compute), 0) * 1000
+    const got = sewing.pool(n, compute, wait)
+    assert.ok(Math.abs(got.rate - rate) < 0.2, `${n}: ${got.rate} and ${rate}`)
+  }
+  // And with 64 threads that really go around, with random times
+  const roll = dice(7),
+    long = (mean) => -Math.log(1 - roll()) * mean
+  let now = 0,
+    done = 0
+  const back = Array.from({ length: 64 }, () => long(90)),
+    busy = [],
+    line = []
+  while (done < 60000) {
+    const a = Math.min(...back),
+      b = Math.min(Infinity, ...busy)
+    now = Math.min(a, b)
+    if (a <= b) {
+      back.splice(back.indexOf(a), 1)
+      line.push(1)
+    } else {
+      busy.splice(busy.indexOf(b), 1)
+      back.push(now + long(90))
+      done++
+    }
+    while (line.length && busy.length < 8) {
+      line.pop()
+      busy.push(now + long(10))
+    }
+  }
+  assert.ok(Math.abs((done / now) * 1000 - sewing.pool(64, 10, 90).rate) < 10)
+  const fits = sewing.sizes.filter((n) => {
+    const r = sewing.pool(n, 10, 90)
+    return r.busy >= 95 && r.line <= 15
+  })
+  assert.deepEqual(fits, [88])
+  assert.equal(sewing.pool(88, 10, 90).guess, 80)
+  assert.equal(sewing.pool(200, 10, 90, 40).rate, sewing.pool(80, 10, 90, 40).rate)
+})
+test('each tool finds what it’s made for, and only trying the orders finds all three', () => {
+  const runs = Object.fromEntries(
+    ['count', 'seat', 'keys'].map((b) => [
+      b,
+      Object.fromEntries(['orders', 'knots'].map((h) => [h, sewing.hunt(b, h)])),
+    ]),
+  )
+  assert.deepEqual(
+    Object.values(runs).map((r) => [r.orders.hit, r.knots.hit]),
+    [
+      [1, 1],
+      [1, 0],
+      [1, 0],
+    ],
+  )
+  const best = runs.count.knots.first + runs.seat.orders.first + runs.keys.orders.first
+  const only = runs.count.orders.first + runs.seat.orders.first + runs.keys.orders.first
+  assert.ok(best <= 100 && only > 100, `${best} and ${only}`)
+  // Shaking finds them too, but it takes a lot longer than on a quiet night, when hardly anything happens.
+  const shaken = sewing.hunt('count', 'shake', 0, 600),
+    quiet = sewing.hunt('count', 'run', 0, 600)
+  assert.ok(shaken.hit > quiet.hit)
+})
+test('one crown for all three makes every night a good one, and nothing less does', () => {
+  const fine = []
+  for (const [movers] of sewing.rules)
+    for (const pim of [false, true]) {
+      const o = sewing.nights({ movers, pim })
+      const good = o.outcomes.find((x) => x.text === sewing.goodNight)?.count ?? 0n
+      if (good === o.total) fine.push(movers + pim)
+      if (movers === 'one' && pim) assert.equal(o.total, 6n)
+      if (movers === 'own' && pim) assert.deepEqual([o.total, o.total - good], [26n, 10n])
+    }
+  assert.deepEqual(fine, ['onetrue', 'sametrue'])
+  // Pim looks while Ivo is carrying a puppet.
+  const bare = { movers: 'none', pim: false }
+  let w = sewing.open(bare)
+  const way = [0, 0, 2, 2, 2]
+  for (const i of way) w = sewing.move(w, i)
+  while (!sewing.stopped(w)) {
+    const i = [0, 1, 2].find((k) => sewing.may(w, k))
+    way.push(i)
+    w = sewing.move(w, i)
+  }
+  assert.equal(sewing.verdict(w), 'Pim counted 2')
+  assert.equal(sewing.verdict(sewing.again({ movers: 'one', pim: true }, way)), sewing.goodNight)
+  const l = sewing.look(sewing.open(bare), bare)
+  assert.deepEqual([l.left, l.right, l.at.join()], [2, 1, '0,0,0'])
 })
