@@ -1,11 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Cloud, Download, Upload, X } from 'lucide-react'
 import { loadIdentity, authorize, clientPattern, synchronize } from './drive'
 import { merge, validate, type Progress } from './progress'
 type Props = { p: Progress; add: (incoming: Progress) => void }
 const buildId = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+function isBackdrop({ target, currentTarget, clientX, clientY }: MouseEvent<HTMLDialogElement>) {
+  if (target !== currentTarget) return false
+  const { left, right, top, bottom } = currentTarget.getBoundingClientRect()
+  return clientX < left || clientX >= right || clientY < top || clientY >= bottom
+}
 export function Account({ p, add }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const pressedBackdrop = useRef(false)
   const [id, client] = useState(() => {
     try {
       return buildId || localStorage.getItem('bitlearn.client') || ''
@@ -110,7 +116,15 @@ export function Account({ p, add }: Props) {
       </button>
       <dialog
         ref={dialog}
+        onPointerDown={(e) => {
+          pressedBackdrop.current = e.isPrimary && e.button === 0 && isBackdrop(e)
+        }}
+        onClick={(e) => {
+          if (pressedBackdrop.current && isBackdrop(e)) e.currentTarget.close()
+          pressedBackdrop.current = false
+        }}
         onClose={() => {
+          pressedBackdrop.current = false
           setOpen(false)
           reportBackup('')
         }}
