@@ -1472,6 +1472,17 @@ export const moves = {
     'The radio talks for=30 > Whoever holds the list borrows the importance of whoever waits for it',
   '1825 Soup for everyone':
     'How many may sit down at once?=4 > Ivo: start with the other hand > How many may sit down at once?=5',
+  '1826 Ask, or be told':
+    'Look at the curtain every=0 > Look at the curtain every=11 > Let Bo ring a bell instead',
+  '1827 Who reaches into an empty box?':
+    'Ivo’s move > Bo’s move > Mara’s move > Ivo’s move > while the box is empty: sleep > Ivo’s move > Bo’s move > Mara’s move > Ivo’s move > Bo’s move > Ivo’s move',
+  '1828 81 evenings with Ivo': 'Reads the board first > Reads with the crown on',
+  '1829 Take one, put one back':
+    'Ivo’s move > Mara’s move > Pim’s move > Bo’s move > Put in a lantern that nobody took > Ivo’s move > Bo counts along > Ivo’s move > Mara’s move > Put in a lantern that nobody took',
+  '1830 How big should the shelf be?': 'Places on the shelf=5 > Look at minute=40',
+  '1831 The last one opens the curtain': 'Sew > Carve*2 > Oil*2',
+  '1832 Thirty seconds of darkness':
+    'Forest is away > Castle is down > Throne is in → the king > Costume is on > Lanterns are lit*2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

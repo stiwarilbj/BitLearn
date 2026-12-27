@@ -882,6 +882,13 @@ export type Sims = {
   afteryou: {}
   boost: {}
   fivespoons: {}
+  cue: {}
+  wakeup: {}
+  lostcall: {}
+  lanterns: {}
+  betweenrooms: {}
+  curtain: {}
+  scenechange: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5521,6 +5528,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose which hand everyone starts with and how many may sit down.',
     course: 'Concurrency',
     numbers: '60 random evenings with four hours each',
+  },
+  cue: {
+    name: 'Ask, or be told',
+    about: 'Choose how often to look at the curtain, and compare it with a bell.',
+    course: 'Concurrency',
+    numbers: 'looks and delays calculated for a wait of 20 minutes',
+  },
+  wakeup: {
+    name: 'Two moons in a box',
+    about: 'Send two people to sleep, wake them up, and see who reaches into an empty box.',
+    course: 'Concurrency',
+    numbers: 'a model of a box, a crown and a call',
+  },
+  lostcall: {
+    name: '81 ways to call Ivo',
+    about: 'See on a map at which moments a call gets lost, and close the gap.',
+    course: 'Concurrency',
+    numbers: 'every combination of nine times two times',
+  },
+  lanterns: {
+    name: 'A bowl of lanterns',
+    about: 'Take lanterns, put them back, and sneak one in that nobody took.',
+    course: 'Concurrency',
+    numbers: 'a counter with a line',
+  },
+  betweenrooms: {
+    name: 'A shelf between two rooms',
+    about: 'Change the size of the shelf and how much the times vary.',
+    course: 'Concurrency',
+    numbers: '3,000 puppets on their way from room to room',
+  },
+  curtain: {
+    name: 'The last one opens the curtain',
+    about: 'Hand jobs from one person to the next until everyone finishes together.',
+    course: 'Concurrency',
+    numbers: 'sums of minutes',
+  },
+  scenechange: {
+    name: 'Thirty seconds of darkness',
+    about: 'Choose who gives whom a cue so that the scenery changes without a crash.',
+    course: 'Concurrency',
+    numbers: '100 evenings with slightly different times',
   },
 }
 export type Sim<K extends SimName = SimName> = {

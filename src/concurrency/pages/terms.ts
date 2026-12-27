@@ -48,4 +48,18 @@ export const terms: Record<string, string> = {
     'Wait before you try again, and double the possible wait after every failure. A random part keeps everyone from coming back at once.',
   'priority inversion':
     'Something important has to wait for something unimportant, because that holds a lock and doesn’t get its turn.',
+  polling: 'Asking again and again whether something has happened, instead of being told.',
+  event: 'A flag that’s down at first. Threads can sleep until somebody raises it, and it stays up.',
+  'condition variable':
+    'A waiting room that belongs to a lock. You sleep there until somebody calls, and then you look again for yourself.',
+  'spurious wakeup':
+    'A thread wakes up from a wait although nobody has called. A loop around the wait takes care of it.',
+  'lost wakeup':
+    'A call that comes before anybody is asleep. It has no effect, and whoever lies down afterward sleeps on.',
+  semaphore:
+    'A number that you can take from and add to. If it’s zero, whoever wants to take something has to wait.',
+  'bounded buffer':
+    'A queue with a limited number of places. If it’s full, whoever adds has to wait, and if it’s empty, whoever takes.',
+  'back pressure': 'A full queue makes the sender wait or slow down, so that work doesn’t pile up.',
+  barrier: 'A point where everyone waits until the last one has arrived. Then all go on together.',
 }

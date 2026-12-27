@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import * as weave from '../src/sims/weave.ts'
 import * as crowns from '../src/sims/crowns.ts'
 import * as tangle from '../src/sims/tangle.ts'
+import * as cues from '../src/sims/cues.ts'
 import { build } from '../src/run/threads/steps.ts'
 import { explore } from '../src/run/threads/orders.ts'
 
@@ -295,4 +296,120 @@ test('five spoons freeze only if everyone starts on the same side and sits down'
   }
   const bowls = tangle.suppers([true, false, false, false, false], 5).meals.map(Math.round)
   assert.deepEqual(bowls, [24, 24, 32, 34, 36])
+})
+
+// Unit 4: wait for the cue
+test('asking is late or wasteful, being told is neither', () => {
+  for (const gap of cues.gaps) {
+    const { looks, late } = cues.asking(gap)
+    assert.equal(looks, Math.round(1200 / gap))
+    // Half a gap late: the same as the average over all moments between two looks
+    let sum = 0
+    for (let k = 0; k < 1000; k++) sum += gap - ((k + 0.5) / 1000) * gap
+    assert.ok(Math.abs(sum / 1000 - late) < 1e-6)
+    assert.ok(looks > 10 || late >= 1)
+  }
+  assert.ok(cues.called.looks === 1 && cues.called.late < 1)
+})
+test('with if, somebody can reach into an empty box, and with while, nobody ever does', () => {
+  const walk = (loop) => {
+    const seen = new Set(),
+      ends = { empty: 0, fine: 0, stuck: 0 }
+    const go = (b) => {
+      const key = JSON.stringify([b.moons, b.who, b.put, b.empty])
+      if (seen.has(key)) return
+      seen.add(key)
+      const can = [0, 1, 2].filter((i) => cues.canGo(b, i))
+      if (!can.length)
+        ends[b.empty.length ? 'empty' : b.who.every((w) => w === 'done') ? 'fine' : 'stuck']++
+      for (const i of can) go(cues.play(b, i, loop))
+    }
+    go(cues.box())
+    return ends
+  }
+  assert.ok(walk(false).empty > 0)
+  assert.deepEqual([walk(true).empty, walk(true).stuck], [0, 0])
+  assert.ok(walk(true).fine > 0)
+})
+test('a call gets lost without the board, and in the gap without the crown', () => {
+  const red = (care) =>
+    cues
+      .night(care)
+      .flat()
+      .filter((x) => !x).length
+  // Calls at 0:30 to 8:30 and Ivo asleep from minute 1 to 9: everything on and below the diagonal is lost.
+  assert.deepEqual(['call', 'board', 'both'].map(red), [45, 9, 0])
+  const program = (wait, first = 'with bell:\n        ') =>
+    explore(
+      build(`import threading
+bell = threading.Condition()
+ready = False
+def ivo():
+    ${first}${wait}
+def bo():
+    global ready
+    with bell:
+        ready = True
+        bell.notify()
+crew = [threading.Thread(target=ivo), threading.Thread(target=bo)]
+for person in crew:
+    person.start()
+for person in crew:
+    person.join()`),
+    ).outcomes.map((o) => o.kind)
+  assert.ok(program('bell.wait()').includes('stuck'))
+  assert.ok(!program('while not ready:\n            bell.wait()').includes('stuck'))
+  // Reading the board before taking the crown leaves the gap open.
+  const gap = 'if not ready:\n        with bell:\n            bell.wait()'
+  assert.ok(program(gap, '').includes('stuck'))
+})
+test('lanterns are never lost, and only an uncounted one lets in a fourth', () => {
+  let x = 3
+  const roll = (n) => (x = (x * 48271) % 2147483647) % n
+  let b = cues.bowl()
+  for (let k = 0; k < 3000; k++) {
+    const i = roll(5)
+    b = roll(9) === 0 ? cues.extra(b, true) : b.on.includes(i) ? cues.back(b, i) : cues.take(b, i)
+    assert.equal(b.left + b.on.length, 3)
+    assert.ok(!b.line.length || !b.left)
+  }
+  let c = [0, 1, 2, 3].reduce(cues.take, cues.bowl())
+  assert.deepEqual([c.on.length, c.line.length], [3, 1])
+  c = cues.extra(c, false)
+  assert.deepEqual([c.on.length, c.line.length], [4, 0])
+})
+test('a longer shelf never slows anybody down, and eight places reach 95 percent', () => {
+  for (const spread of [0, 25, 50, 75, 100]) {
+    const all = cues.sizes.map((s) => cues.pace(s, spread))
+    all.forEach((p, i) => assert.ok(!i || p >= all[i - 1]))
+    if (!spread) assert.ok(all.every((p) => p === 100))
+  }
+  const wild = cues.sizes.filter((s) => cues.pace(s, 100) >= 95)
+  assert.equal(wild[0], 8)
+  // Nothing is lost on the way, and the shelf never holds more than it can.
+  for (const size of [1, 3, 8])
+    assert.ok(cues.rooms(size, 100).film.every((n) => n >= 0 && n <= size + 1))
+})
+test('the curtain opens after ten minutes at best', () => {
+  let best = Infinity
+  for (let k = 0; k < 3 ** 7; k++) {
+    const who = Array.from({ length: 7 }, (_, i) => Math.floor(k / 3 ** i) % 3)
+    best = Math.min(best, cues.act(who).open)
+  }
+  assert.equal(best, 10)
+  assert.equal(cues.act(cues.chores.map((c) => c.who)).open, 18)
+})
+test('the scenery needs exactly four cues', () => {
+  const good = []
+  for (let k = 0; k < 128; k++) {
+    const on = cues.signals.map((_, i) => !!((k >> i) & 1)),
+      s = cues.season(on)
+    if (!s.crashed && !s.late) good.push(on)
+  }
+  const few = good.filter((on) => on.filter(Boolean).length <= 4)
+  assert.deepEqual(few, [cues.signals.map((s) => s.needed)])
+  // Three of them look fine without any delays: that’s the trap.
+  const lucky = [true, true, true, false, false, false, false]
+  assert.equal(cues.change(lucky).crashes.length, 0)
+  assert.ok(cues.season(lucky).crashed > 0)
 })

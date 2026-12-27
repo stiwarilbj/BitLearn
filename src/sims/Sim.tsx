@@ -773,6 +773,13 @@ const views: { [K in SimName]: View<K> } = {
   afteryou: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.AfteryouSim }))),
   boost: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.BoostSim }))),
   fivespoons: lazy(() => import('./Tangle.tsx').then((m) => ({ default: m.FivespoonsSim }))),
+  cue: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.CueSim }))),
+  wakeup: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.WakeupSim }))),
+  lostcall: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.LostcallSim }))),
+  lanterns: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.LanternsSim }))),
+  betweenrooms: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.BetweenroomsSim }))),
+  curtain: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.CurtainSim }))),
+  scenechange: lazy(() => import('./Cues.tsx').then((m) => ({ default: m.ScenechangeSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -342,3 +342,32 @@
 .ct-dump button[aria-pressed='true'] span {
   text-decoration: line-through;
 }
+/* Jobs that are handed from one person to the next with a tap */
+.ct-chores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  justify-content: center;
+}
+.ct-chores button {
+  display: grid;
+  justify-items: center;
+  padding: 0.45em 0.85em;
+  border: 2.5px solid #15171b;
+  border-radius: 9px;
+  color: #15171b;
+  font: inherit;
+  cursor: pointer;
+}
+.ct-chores small {
+  font-size: 0.82em;
+}
+.ct-cues {
+  display: grid;
+  gap: 0.4em;
+}
+.ct-cues .sim-toggle {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
