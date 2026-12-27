@@ -173,6 +173,8 @@ type Desk = {
   // Named on the command line, and chosen by -k or -m
   ask: (c: Case) => boolean
   pick: (c: Case) => boolean
+  // What's left of them for one of several machines
+  share: (all: Case[]) => Case[]
   from: number
   began: number
   found: number
@@ -258,7 +260,7 @@ natives.__cases = {
     for (const c of all) c.id = `${c.file}::${c.name}`
     const asked = all.filter(d.ask)
     d.found = asked.length
-    d.cases = asked.filter(d.pick)
+    d.cases = d.share(asked.filter(d.pick))
     return T.list(d.cases.map((_, i) => i))
   },
 }
@@ -662,6 +664,52 @@ const ranges = (all: number[], known: number[]) => {
   })
   return out.join(', ')
 }
+// The plugin pytest-split gives every machine its share, either in the order of the files or by filling the
+// emptiest one with the longest test that's left.
+function divide(ids: string[], n: number, group: number, file?: string, how = 'duration_based_chunks') {
+  const known: Record<string, number> = file ? JSON.parse(file) : {},
+    times = ids.map((i) => known[i]).filter((x) => x !== undefined),
+    usual = times.length ? times.reduce((a, b) => a + b, 0) / times.length : 1,
+    took = ids.map((i) => known[i] ?? usual),
+    each = took.reduce((a, b) => a + b, 0) / n,
+    full = Array.from({ length: n }, () => 0),
+    home: number[] = []
+  if (how === 'least_duration') {
+    const by = ids.map((_, i) => i).sort((a, b) => took[b] - took[a] || (ids[a] < ids[b] ? -1 : 1))
+    for (const i of by) {
+      home[i] = full.indexOf(Math.min(...full))
+      full[home[i]] += took[i]
+    }
+  } else {
+    let k = 0
+    ids.forEach((_, i) => {
+      if (full[k] >= each) k++
+      home[i] = k
+      full[k] += took[i]
+    })
+  }
+  const P = '[pytest-split] '
+  return {
+    mine: new Set(home.flatMap((k, i) => (k === group - 1 ? [i] : []))),
+    first: file
+      ? []
+      : [
+          '',
+          P +
+            'No test durations found. Pytest-split will split tests evenly when no durations are found. ',
+          P +
+            'You can expect better results in consequent runs, when test timings have been documented.',
+          '',
+        ],
+    say: [
+      '',
+      '',
+      `${P}Splitting tests with algorithm: ${how}`,
+      `${P}Running group ${group}/${n} (estimated duration: ${full[group - 1].toFixed(2)}s)`,
+      '',
+    ],
+  }
+}
 const flags: Record<string, string> = { '-x': '--maxfail=1', '--exitfirst': '--maxfail=1' }
 export function pytest(p: Place, all: string[]): Out {
   onCi = !!p.env.CI
@@ -674,13 +722,25 @@ export function pytest(p: Place, all: string[]): Out {
     const a = args[i]
     if (/^-v+$/.test(a)) loud += a.length - 1
     else if (/^-q+$/.test(a)) loud -= a.length - 1
-    else if (['-k', '-m', '--reruns', '--splits', '--group', '--maxfail'].includes(a))
+    else if (
+      [
+        '-k',
+        '-m',
+        '--reruns',
+        '--splits',
+        '--group',
+        '--maxfail',
+        '--splitting-algorithm',
+        '--durations-path',
+      ].includes(a)
+    )
       o[a.replace(/^-+/, '')] = args[++i] ?? ''
     else if (a.startsWith('--')) {
       const [, k, v = 'yes'] = a.match(/^--([^=]+)(?:=(.*))?$/)!
       o[k] = k === 'cov' && o.cov ? o.cov + ',' + v : v
     } else if (a[0] !== '-') paths.push(a)
   }
+  const split: string[] = []
   const out: string[] = [],
     ms = 350,
     end = (code: number, more = 0, err = ''): Out => ({
@@ -692,7 +752,7 @@ export function pytest(p: Place, all: string[]): Out {
   const known = p.list().filter((f) => f.endsWith('.py')),
     isTest = (f: string) => /(^|\/)(test_[^/]*|[^/]*_test)\.py$/.test(f)
   const head = (n: string) => {
-    if (loud < 0) return
+    if (loud < 0) return void out.push(...split)
     out.push(middle('=', 'test session starts'))
     out.push(
       `platform ${p.os === 'macOS' ? 'darwin' : p.os === 'Windows' ? 'win32' : 'linux'} -- Python ${full(p.version ?? newest)}, pytest-${pytestVersion}, pluggy-1.6.0${loud > 0 ? ' -- /usr/bin/python3' : ''}`,
@@ -700,7 +760,8 @@ export function pytest(p: Place, all: string[]): Out {
     if (loud > 0) out.push('cachedir: .pytest_cache')
     out.push(`rootdir: ${p.cwd}`)
     if (p.read('pytest.ini') !== undefined) out.push('configfile: pytest.ini')
-    out.push((loud > 0 ? 'collecting ... ' : '') + n, '')
+    if (split.length) out.push(...(loud > 0 ? ['collecting ... ', ...split.slice(1)] : split), n, '')
+    else out.push((loud > 0 ? 'collecting ... ' : '') + n, '')
   }
   const wanted = paths.map((a) => a.split('::')),
     files: string[] = []
@@ -761,7 +822,22 @@ export function pytest(p: Place, all: string[]): Out {
       if (o.k && !says(o.k, (w) => c.id.toLowerCase().includes(w.toLowerCase()))) return false
       return !o.m || says(o.m, (w) => c.marks.some((m) => m.name === w))
     },
+    share(all) {
+      if (!o.splits) return all
+      const r = divide(
+        all.map((c) => c.id),
+        +o.splits,
+        +o.group,
+        p.read(o['durations-path'] ?? '.test_durations'),
+        o['splitting-algorithm'],
+      )
+      split.push(...r.say)
+      out.push(...r.first)
+      return all.filter((_, i) => r.mine.has(i))
+    },
   }
+  if (o.splits && !o.group) return end(4, 0, 'ERROR: argument `--group` is required\n\n')
+  if (o.group && !o.splits) return end(4, 0, 'ERROR: argument `--splits` is required\n\n')
   const reached = o.cov ? new Map<string, Set<number>>() : undefined
   const host = computer(p, ['pytest', ...all], {
     modules: new Set(['pytest']),

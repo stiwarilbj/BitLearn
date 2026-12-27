@@ -7,11 +7,17 @@ import { kubectl } from './kubectl.ts'
 
 // Docker and Kubernetes for one shell. Both use the same registry: what `docker push` sends there, the
 // cluster can pull. The commands only exist if the setup asks for them with @docker or @kube.
-export function harbor() {
-  const registry = new Map<string, Image>(),
+export type Port = {
+  registry: Map<string, Image>
+  crew: ReturnType<typeof cluster>
+  kube: ReturnType<typeof kubectl>
+}
+// Every computer has a Docker of its own. The machines of a pipeline share the registry and the cluster.
+export function harbor(shared?: Port) {
+  const registry = shared?.registry ?? new Map<string, Image>(),
     docks = dock(registry),
-    crew = cluster({}, registry),
-    kube = kubectl(crew)
+    crew = shared?.crew ?? cluster({}, registry),
+    kube = shared?.kube ?? kubectl(crew)
   const plug: Plug = (now): Tools => {
     const a = docks.plug(now),
       b = kube.tools(now),

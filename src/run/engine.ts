@@ -155,6 +155,14 @@ export function start(
     })
     return end
   }
+  if (lang === 'flow') {
+    import('./flow/run').then(({ flow }) => {
+      if (over) return
+      flow(before, code).forEach(tell)
+      end()
+    })
+    return end
+  }
   if (lang === 'gpu') {
     import('./gpu/run').then(({ kernel }) => {
       if (over) return

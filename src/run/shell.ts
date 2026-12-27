@@ -15,12 +15,23 @@ type Node = {
   group: string
   // What a tar file holds
   pack?: [string, Node][]
+  // The time written into it. The same files packed a minute later are different bytes.
+  stamp?: string
   // Large files only have a size. Nobody needs two gigabytes of text.
   bulk?: number
   // Days since the last change
   days: number
 }
 export type Result = { out: string; err: string; code: number }
+// A file on its way from one machine to another
+export type Parcel = {
+  text: string
+  raw: string
+  size: number
+  owner: string
+  pack?: [string, Node][]
+  stamp?: string
+}
 type Env = {
   cwd: string
   vars: Map<string, string>
@@ -230,6 +241,8 @@ export type Hands = {
   text: (path: string) => string | undefined
   write: (path: string, text: string) => void
   remove: (path: string) => void
+  // The bytes, which differ from the text for a tar file
+  raw: (path: string) => string | undefined
   // Names of the variables that programs get to see
   exported: string[]
   list: (path: string) => [string, { text: string; size: number }][]
@@ -273,8 +286,8 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
     links: kind === 'dir' ? 2 : 1,
     text: '',
     kids: new Map(),
-    owner: boss && live ? 'root' : 'ann',
-    group: boss && live ? 'root' : 'ann',
+    owner: live ? (boss ? 'root' : me) : 'ann',
+    group: live ? (boss ? 'root' : me) : 'ann',
     days: live ? -++ticks / 1e6 : 1,
   })
   let live = false,
@@ -349,6 +362,20 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
                 ? 3
                 : 0))
         )
+  // The bytes of a file. For a tar file, that's a list of everything in it.
+  const raw = (n: Node): string =>
+    n.pack
+      ? `tar ${n.stamp}\n` +
+        n.pack
+          .map(([p, x]) => {
+            const go = (at: string, k: Node): string =>
+              k.kind === 'dir'
+                ? [...k.kids].map(([name, kid]) => go(at + '/' + name, kid)).join('')
+                : `${at}\n${raw(k)}\n`
+            return go(p, x)
+          })
+          .join('')
+      : n.text
   const size = (n: Node) =>
     n.kind === 'dir' ? 4096 : (n.bulk ?? new TextEncoder().encode(n.text).length)
   // Every folder on the way has to let you through, or you don't even get to see what's inside.
@@ -1276,6 +1303,10 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
         dir!.kids.delete(parts[n - 1])
       }
     },
+    raw(p) {
+      const n = look(absolute(p.replace(/^~/, home), env.cwd))
+      return n?.kind === 'file' ? raw(n) : undefined
+    },
     exported: [...env.exported],
     list(p) {
       const from = absolute(p, env.cwd),
@@ -1445,6 +1476,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
       m.text = n.text
       m.bulk = n.bulk
       m.pack = n.pack
+      m.stamp = n.stamp
       n.kids.forEach((k, s) => m.kids.set(s, clone(k)))
       m.links = n.kind === 'dir' ? 2 + [...m.kids.values()].filter((k) => k.kind === 'dir').length : 1
       return m
@@ -1661,7 +1693,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
             if (old && !may(old, 2)) throw denied()
             if (full() + (n.bulk ?? 0) > disk.size) throw sys('No space left on device')
             if (!old) write(goal, '/', '')
-            Object.assign(look(goal)!, { text: n.text, bulk: n.bulk, pack: n.pack })
+            Object.assign(look(goal)!, { text: n.text, bulk: n.bulk, pack: n.pack, stamp: n.stamp })
             if (!old) look(goal)!.mode = n.mode & ~mask
           },
           (p) => `cannot stat '${p}'`,
@@ -2501,7 +2533,12 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
           const sum = list
             .flatMap(([, n]) => all(n))
             .reduce((s, n) => s + (n.kind === 'file' ? size(n) + 512 : 512), 0)
-          Object.assign(look(path(at))!, { pack: list, bulk: Math.ceil(has('z') ? sum / 8 : sum) })
+          const when = args.find((a) => a.startsWith('--mtime='))?.slice(8) ?? String(clock)
+          Object.assign(look(path(at))!, {
+            pack: list,
+            bulk: Math.ceil(has('z') ? sum / 8 : sum),
+            stamp: when,
+          })
         } else {
           const n = look(path(at))
           if (!n?.pack) {
@@ -3023,6 +3060,33 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
   }
   return {
     run,
+    // A script with a process of its own, the way a pipeline starts one. After each command, `hear` gets
+    // what it printed.
+    script(
+      text: string,
+      o: { cwd: string; vars: Record<string, string>; opts: string[] },
+      hear: (r: Result, source: string) => void,
+    ): number {
+      if (broken) return 2
+      work = 0
+      depth = 0
+      aside = ''
+      const vars = new Map(Object.entries(o.vars)),
+        own: Env = {
+          cwd: o.cwd,
+          code: 0,
+          vars,
+          exported: new Set(vars.keys()),
+          args: [],
+          opts: new Set(o.opts),
+        }
+      try {
+        return list(parse(text), own, '', (s, r) => hear(r, s.source)).code
+      } catch (e) {
+        hear({ out: '', err: failed(e).error!.text.replace(/^Shell: /, '') + '\n', code: 2 }, '')
+        return 2
+      }
+    },
     // One line at the prompt. !! stands for the line before.
     type(line: string) {
       const full = line.replace(/!!/g, () => typed.at(-1) ?? '')
@@ -3063,15 +3127,19 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
       }
     },
     // Files that come from outside, such as those of an image
-    put(p: string, f: { text: string; size?: number; owner?: string }) {
+    put(p: string, f: Partial<Parcel> & { text: string }) {
       const was = boss
       boss = true
-      const path = absolute(p, '/')
+      const path = absolute(p, '/'),
+        parts = path.split('/').slice(1),
+        above = parts.map((_, i) => '/' + parts.slice(0, i + 1).join('/')).filter((d) => !look(d))
       program(['mkdir', '-p', p.endsWith('/') ? path : split(path)[0]], env, '')
+      if (f.owner) for (const d of above) if (look(d)) look(d)!.owner = f.owner
       if (!p.endsWith('/')) {
         write(path, '/', f.text)
         const n = look(path)!
         if (f.size && f.size > f.text.length) n.bulk = f.size
+        if (f.pack) Object.assign(n, { pack: f.pack, stamp: f.stamp })
         n.owner = f.owner ?? 'root'
         n.mode = 0o755
       }
@@ -3079,11 +3147,23 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
       if (dir && dir.kind === 'dir' && f.owner) dir.owner = f.owner
       boss = was
     },
-    dump(): [string, { text: string; size: number; owner: string }][] {
-      const go = (path: string, n: Node): [string, { text: string; size: number; owner: string }][] =>
+    dump(): [string, Parcel][] {
+      const go = (path: string, n: Node): [string, Parcel][] =>
         n.kind === 'dir'
           ? [...n.kids].flatMap(([k, kid]) => go(path + '/' + k, kid))
-          : [[path, { text: n.text, size: size(n), owner: n.owner }]]
+          : [
+              [
+                path,
+                {
+                  text: n.text,
+                  raw: raw(n),
+                  size: size(n),
+                  owner: n.owner,
+                  pack: n.pack,
+                  stamp: n.stamp,
+                },
+              ],
+            ]
       return go('', root)
     },
     clock: () => clock,

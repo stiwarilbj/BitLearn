@@ -5,8 +5,20 @@ import { curly } from '../read/quotes.ts'
 // or a YAML file goes to the practice Docker and Kubernetes in harbor/. Minnow, the language of the
 // compiler course, has a compiler of its own in minnow/. Python with threads runs on the machine in
 // threads/, which can also try every order of steps. Kernels in CUDA C run on the practice GPU in gpu/.
+// Workflow files run on the practice pipeline in flow/.
 export type Lang =
-  'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml' | 'minnow' | 'threads' | 'gpu'
+  | 'python'
+  | 'js'
+  | 'sql'
+  | 'html'
+  | 'c'
+  | 'shell'
+  | 'docker'
+  | 'yaml'
+  | 'minnow'
+  | 'threads'
+  | 'gpu'
+  | 'flow'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -64,6 +76,46 @@ export type Tracks = {
   end: number
   rows: { name: string; bars: { from: number; to: number; say: string; kind: string }[] }[]
 }
+// One run of a workflow, with its jobs, their steps and what they printed. Times are seconds since the
+// run began.
+export type Mark = 'ok' | 'bad' | 'soft' | 'skip' | 'stop' | 'wait'
+export type Said = { text: string; tone?: 'bad' | 'note' | 'warn' }
+export type Stepped = { name: string; state: Mark; from: number; to: number; log: Said[]; why?: string }
+export type Job = {
+  id: string
+  name: string
+  needs: string[]
+  state: Mark
+  // Asked for, started and ended
+  ready: number
+  from: number
+  to: number
+  steps: Stepped[]
+  why?: string
+  room?: string
+  kept?: boolean
+}
+export type Flow = {
+  no?: number
+  again?: number
+  name: string
+  file: string
+  cause: string
+  say: string
+  by: string
+  sha: string
+  state: Mark
+  at: number
+  took: number
+  jobs: Job[]
+  // Why there is nothing to see
+  why?: string
+  // What `$GITHUB_STEP_SUMMARY` collected
+  summary?: string[]
+  // Whether a pull request may be merged
+  checks?: { open: boolean; rows: { name: string; state: Mark; say: string }[] }
+  show?: { job: string; step?: string }
+}
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
@@ -80,6 +132,7 @@ export type Event = {
   strands?: Strands
   trays?: Trays
   tracks?: Tracks
+  flow?: Flow
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -98,6 +151,7 @@ export const languages: Record<Lang, string> = {
   minnow: 'Minnow',
   threads: 'Python with threads',
   gpu: 'CUDA C',
+  flow: 'Workflow',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -131,6 +185,9 @@ export const yaml = make('yaml')
 export const minnow = make('minnow')
 export const threads = make('threads')
 export const gpu = make('gpu')
+// The edited file is .github/workflows/ci.yml unless `@save` names another one. The lines in front of it
+// tell what happened in the repository, and flow/scene.ts lists them.
+export const flow = make('flow')
 
 // The lines in front of a Dockerfile or a YAML file: its name, the setup and the commands
 export function manifest({ lang, before }: { lang: Lang; before: string }) {
@@ -138,7 +195,7 @@ export function manifest({ lang, before }: { lang: Lang; before: string }) {
   return {
     name:
       lines.find((l) => l.startsWith('@save '))?.slice(6) ??
-      (lang === 'docker' ? 'Dockerfile' : 'app.yaml'),
+      (lang === 'docker' ? 'Dockerfile' : lang === 'flow' ? '.github/workflows/ci.yml' : 'app.yaml'),
     setup: lines.filter((l) => !/^(@save |> )/.test(l)).join('\n'),
     commands: lines.filter((l) => l.startsWith('> ')).map((l) => l.slice(2)),
   }
@@ -170,23 +227,63 @@ const colors = (cells: Pic['cells']) => {
     .map(([c, n]) => `${n} ${c}`)
     .join(', ')
 }
-// What the practice GPU shows, as text
+// Seconds the way a pipeline shows them: 48s, 2m 5s, 1h 3m
+export const lasted = (s: number) => {
+  const n = Math.round(s)
+  return n >= 3600
+    ? `${Math.floor(n / 3600)}h ${Math.floor((n % 3600) / 60)}m`
+    : n >= 60
+      ? `${Math.floor(n / 60)}m ${n % 60}s`
+      : `${n}s`
+}
+export const ended: Record<Mark, string> = {
+  ok: 'success',
+  bad: 'failure',
+  soft: 'failure that was allowed',
+  skip: 'skipped',
+  stop: 'canceled',
+  wait: 'waiting',
+}
+const sign: Record<Mark, string> = { ok: '✓', bad: '✗', soft: '!', skip: '–', stop: '■', wait: '…' }
+const told = (f: Flow) => [
+  f.jobs.length
+    ? `${f.name} #${f.no}${f.again ? ` (attempt ${f.again})` : ''} · ${f.cause}: ${ended[f.state]} in ${lasted(f.took)}`
+    : `${f.name} · ${f.cause}: no run`,
+  ...(f.why ? [f.why] : []),
+  ...f.jobs.flatMap((j) => [
+    `${sign[j.state]} ${j.name} ${lasted(j.to - j.from)}${j.why ? ' · ' + j.why : ''}`,
+    ...j.steps.flatMap((s) => [
+      `  ${sign[s.state]} ${s.name} ${lasted(s.to - s.from)}`,
+      ...s.log.map((l) => '    ' + l.text),
+    ]),
+  ]),
+  ...(f.summary ?? []),
+  ...(f.checks
+    ? [
+        ...f.checks.rows.map((r) => `${sign[r.state]} ${r.name}: ${r.say}`),
+        f.checks.open ? 'Merging is possible.' : 'Merging is blocked.',
+      ]
+    : []),
+]
+// What the practice GPU and the practice pipeline show, as text
 const drawn = (e: Event): string[] | undefined =>
-  e.pic
-    ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
-    : e.meter
-      ? e.meter.rows.map(
-          (r) => `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
-        )
-      : e.strands
-        ? e.strands.rows.map((r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`)
-        : e.trays
-          ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
-          : e.tracks
-            ? e.tracks.rows.flatMap((r) =>
-                r.bars.map((b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`),
-              )
-            : undefined
+  e.flow
+    ? told(e.flow)
+    : e.pic
+      ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
+      : e.meter
+        ? e.meter.rows.map(
+            (r) => `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
+          )
+        : e.strands
+          ? e.strands.rows.map((r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`)
+          : e.trays
+            ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+            : e.tracks
+              ? e.tracks.rows.flatMap((r) =>
+                  r.bars.map((b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`),
+                )
+              : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list

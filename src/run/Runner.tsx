@@ -29,6 +29,7 @@ import {
 import { start, webpage } from './engine'
 import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
+import { clocks, FlowView, Shelves, tongue } from './Pipeline'
 import { MeterView, PicView, StrandView, TrackView, TrayView } from './Kernel'
 import './run.css'
 
@@ -386,6 +387,7 @@ function Ahead({ r }: { r: Run }) {
       </details>
     )
   }
+  if (r.lang === 'flow') return <Shelves r={r} />
   if (inHarbor(r)) return <Shelf r={r} />
   if (r.lang === 'shell') {
     // "@file path size days" is a file with a size, and "path=text" one with contents.
@@ -433,7 +435,8 @@ function Ahead({ r }: { r: Run }) {
 
 // Docker and kubectl answer with wide tables. They get the full width, and their columns stay in line.
 const inHarbor = (r: Run) =>
-  /^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? '')
+  r.lang === 'flow' ||
+  (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? ''))
 const columns = (text: string) => /^[A-Z][A-Z-]+( ID|\([A-Z]\))? {2,}[A-Z]/.test(text)
 
 const flat = (list: Event[]) => new Set(list.flatMap((e) => e.out?.split('\n') ?? []))
@@ -518,7 +521,9 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     repeat = ran === code && state !== 'idle'
   const seen = useMemo(() => flat(past), [past])
   const old = past.filter((e) => e.chart)
-  let charts = 0
+  let charts = 0,
+    flows = 0
+  const times = clocks(events.flatMap((e) => (e.flow ? [e.flow] : [])))
   const body: ReactNode[] = events.map((e, i) =>
     e.table ? (
       <Grid key={i} t={e.table} />
@@ -542,6 +547,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <TrayView key={i} t={e.trays} />
     ) : e.tracks ? (
       <TrackView key={i} t={e.tracks} />
+    ) : e.flow ? (
+      <FlowView key={ran + ':' + i} f={e.flow} clock={times[flows++]} />
     ) : e.out !== undefined ? (
       <span
         key={i}
@@ -566,7 +573,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <div className="run-panes">
         <div className="run-code">
           <div className="run-bar-top">
-            <b>{r.lang === 'yaml' ? manifest(r).name : languages[r.lang]}</b>
+            <b>{r.lang === 'yaml' || r.lang === 'flow' ? manifest(r).name : languages[r.lang]}</b>
             {code !== r.code && (
               <button
                 onClick={() => {
@@ -580,7 +587,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
             )}
           </div>
           <Editor
-            lang={r.lang}
+            lang={r.lang === 'flow' ? tongue(manifest(r).name) : r.lang}
             code={code}
             original={r.code}
             wrong={stale ? undefined : (fault?.line ?? events.find((e) => e.at)?.at)}

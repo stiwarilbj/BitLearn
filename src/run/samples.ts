@@ -1,6 +1,7 @@
 import {
   c,
   docker,
+  flow,
   gpu,
   html,
   js,
@@ -282,6 +283,33 @@ int main() {
       '100) color = 0xffcf4a;  // try 200 ~> 200) color = 0xffcf4a;',
       '621 #ffcf4a',
       '@meter threads lanes time',
+    ),
+  ],
+  [
+    'A robot that tests every push',
+    flow(
+      `
+name: CI
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -q pytest
+      - run: pytest
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Up it goes"
+      - run: sleep 5  # try sleep 30`,
+      'A push starts a fresh machine that runs the tests, and only then the deployment. Let the last step take 30 seconds.',
+      'sleep 5  # try sleep 30 ~> sleep 30',
+      '✓ Run sleep 30 30s',
+      `cable.py=def may_run(wind):\\n    return wind <= 60
+test_cable.py=from cable import may_run\\n\\ndef test_calm():\\n    assert may_run(20)\\n\\ndef test_storm():\\n    assert not may_run(90)
+@push main`,
     ),
   ],
 ]
