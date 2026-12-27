@@ -91,6 +91,8 @@ export type Road = {
   d: string
   at: [number, number]
   turn: number
+  // Where its word stands, if that isn’t next to the arrow
+  tag?: [number, number]
 }
 export function layBoxes(
   boxes: Box[],
@@ -184,6 +186,7 @@ export function layBoxes(
           d: `M${x1} ${y1}C${x1} ${y1 + 22} ${right} ${y1 + 6} ${right} ${y1 + 34}V${y2 - 34}C${right} ${y2 - 6} ${x2} ${y2 - 22} ${x2} ${y2}`,
           at: [x2, y2],
           turn: 90,
+          tag: [x1 + 11, y1 + 13],
         })
         return
       }

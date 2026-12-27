@@ -248,7 +248,11 @@ export function Boxes(p: {
             transform={`translate(${r.at[0]} ${r.at[1]}) rotate(${r.turn})`}
           />
           {r.say && (
-            <text x={r.at[0] + (r.turn ? 7 : -4)} y={r.at[1] - 6} className={r.turn ? '' : 'left'}>
+            <text
+              x={r.tag?.[0] ?? r.at[0] + (r.turn ? 7 : -4)}
+              y={r.tag?.[1] ?? r.at[1] - 6}
+              className={r.turn ? '' : 'left'}
+            >
               {r.say}
             </text>
           )}

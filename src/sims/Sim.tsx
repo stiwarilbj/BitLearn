@@ -702,6 +702,14 @@ const views: { [K in SimName]: View<K> } = {
   whofits: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.WhofitsSim }))),
   maybenothing: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.MaybenothingSim }))),
   typerules: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.TyperulesSim }))),
+  threenames: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.ThreenamesSim }))),
+  onlyjumps: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.OnlyjumpsSim }))),
+  cutblocks: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.CutblocksSim }))),
+  nowayaround: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.NowayaroundSim }))),
+  newnames: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.NewnamesSim }))),
+  wheremeet: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.WheremeetSim }))),
+  pileorcups: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.PileorcupsSim }))),
+  drawmap: lazy(() => import('./Middle.tsx').then((m) => ({ default: m.DrawmapSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

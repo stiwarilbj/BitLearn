@@ -841,3 +841,88 @@
   text-align: center;
   overflow-wrap: anywhere;
 }
+.rf-jumps {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+.rf-jumps svg {
+  flex: none;
+}
+.rf-jumps svg path {
+  fill: none;
+  stroke: var(--dim);
+  stroke-width: 1.8;
+}
+.rf-jumps svg .tip {
+  fill: var(--dim);
+  stroke: none;
+}
+.rf-jumps svg .back path {
+  stroke: #7c5cd6;
+}
+.rf-jumps svg .back .tip {
+  fill: #7c5cd6;
+  stroke: none;
+}
+.rf-jumps svg .hot path {
+  stroke: #e0532f;
+  stroke-width: 3;
+}
+.rf-jumps svg .hot .tip {
+  fill: #e0532f;
+  stroke: none;
+}
+.rf-jumps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font:
+    0.86rem ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-jumps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6em 1.9em auto;
+  align-items: center;
+  height: 24px;
+  padding: 0 0.7em 0 0.2em;
+  white-space: pre;
+}
+.rf-jumps li.hot {
+  border-radius: 5px;
+  background: #ffcf4a55;
+}
+.rf-jumps li > span {
+  color: var(--dim);
+  font-size: 0.8em;
+}
+.rf-jumps li > b {
+  color: #7c5cd6;
+}
+.rf-jumps li > button {
+  position: absolute;
+  z-index: 1;
+  inset: -12px 0 auto;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.rf-jumps li > button::after {
+  content: '';
+  position: absolute;
+  inset: 11px 0 auto;
+  border-top: 1.5px dashed var(--line);
+}
+.rf-jumps li > button:hover::after,
+.rf-jumps li > button:focus-visible::after {
+  border-top: 3px dashed var(--dim);
+}
+.rf-jumps li.cut > button::after {
+  border-top: 3.5px solid #e0532f;
+}

@@ -578,15 +578,30 @@ export function compile(text: string, before = ''): string {
     need(';')
     return out.join(';') + ';'
   }
-  function block(): string {
+  // Labels stand between the statements of a function. If it has any, its body becomes one big switch.
+  let marks = new Map<string, { n: number; line: number; here?: boolean }>()
+  const mark = (s: string) => {
+    if (!marks.has(s)) marks.set(s, { n: marks.size + 1, line: list[at].line })
+    return marks.get(s)!
+  }
+  function block(whole = false): string {
     scopes.push(new Map())
     let out = ''
     while (!take('}')) {
       if (list[at].k === 'end') wrong('a “}” is missing')
-      out += statement() + '\n'
+      if (list[at].k === 'id' && list[at + 1].s === ':') {
+        if (!whole) wrong('labels inside of other blocks don’t work here')
+        const m = mark(name())
+        if (m.here) wrong('this label exists already')
+        m.here = true
+        need(':')
+        out += `case ${m.n}:\n`
+      } else out += statement() + '\n'
     }
     scopes.pop()
-    return `{${out}}`
+    if (!whole || !marks.size) return `{${out}}`
+    for (const [s, m] of marks) if (!m.here) throw new Wrong(`there’s no label “${s}”`, m.line)
+    return `{let G=0;J:for(;;){switch(G){case 0:\n${out}}break}}`
   }
   const test = () => {
     need('(')
@@ -641,6 +656,11 @@ export function compile(text: string, before = ''): string {
       }
       scopes.pop()
       return out + '}'
+    }
+    if (take('goto')) {
+      const { n } = mark(name())
+      need(';')
+      return `${here}{G=${n};continue J}`
     }
     if (is('break') || is('continue')) {
       const s = next().s
@@ -713,7 +733,8 @@ export function compile(text: string, before = ''): string {
           scopes.at(-1)!.set(s, { t: u, a })
           return u.k === 'struct' ? `copy(${a},A${i},${u.size});` : `st.${suffix(u)}(${a},A${i});`
         })
-        const body = block()
+        marks = new Map()
+        const body = block(true)
         scopes.pop()
         const space = round(frame, 16) + 16
         code.push(

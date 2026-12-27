@@ -95,4 +95,17 @@ export const terms: Record<string, string> = {
     'How a container behaves when its contents are related. Things that only give follow their contents, and things that only take turn it around.',
   narrowing:
     'After a check, the compiler knows more about a value than before, for example that it isn’t nothing.',
+  'three-address code':
+    'A draft in which every line has at most one sign, and so at most three names: two that go in and one that comes out.',
+  'basic block':
+    'A piece of code that’s always run from its first line to its last. One way in, one way out.',
+  'control flow graph':
+    'The map of a program. Its blocks are the places, and an arrow leads to every block that can come next.',
+  dominates: 'Block A dominates block B if every way to B leads through A.',
+  'static single assignment':
+    'A form of the draft in which every name gets its value in exactly one line. Short: SSA.',
+  'phi function':
+    'A line at a place where roads meet. It takes the version of a value that belongs to the road you came on. Written as φ.',
+  'dominance frontier':
+    'The blocks where the power of a block ends, because other roads come in. That’s where a φ is needed.',
 }

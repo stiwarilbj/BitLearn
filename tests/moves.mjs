@@ -1361,6 +1361,19 @@ export const moves = {
     'Minnow code~flash(boat)~if boat != nothing {\n  flash(boat)\n} else {\n  flash(1)\n}',
   '1754 Six rules, ten programs':
     'the same kind twice > two of the same kind > only a bool > number and types > keeps its type > on every way through',
+  '1755 One sign, one line': 'Your value=(fog + gap) * (turns - 1) - (boats - gap) * (fog + 1) > Step*9',
+  '1756 Follow the arrows':
+    'Minnow code~  flash(turns)~  if turns == 2 {\n    flash(2)\n  } else {\n    flash(1)\n  } > Step*60',
+  '1757 Cut it into blocks':
+    'Cut above line 2 > Cut above line 4 > Cut above line 8 > Fog or not > Cut above line 4 > Cut above line 6 > Cut above line 7',
+  '1758 Lock one door': 'Close B1 > Secret passage > Close B2',
+  '1759 Which fog do you mean?':
+    'line 3 > Minnow code~fog * 3~fog + fog\nfog = fog - 1\nfog = fog * 2 > Minnow code~let fog = 2~let fog = 2\nif fog == 2 {\n  fog = 9\n}',
+  '1760 Where do they meet?': 'Write fog in B3 > Step*3 > Take back fog in B3 > Write fog in B6',
+  '1761 Two machines, one calculation':
+    'Your value=fog + (gap + (turns + boats)) > Step*8 > Your value=fog + gap + turns + boats',
+  '1762 Map first, program second':
+    'Minnow code~flash(fog)~if fog == 4 {\n  flash(1)\n}\nflash(2) > Two ways, one road > Minnow code~}~} else {\n  dark(1)\n} > Round and round > Minnow code~if fog == 4~while fog == 4 > Minnow code~ else {\n  dark(1)\n}~',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

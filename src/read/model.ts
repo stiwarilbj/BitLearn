@@ -751,11 +751,12 @@ export const states = (s: string, paths: string, hot = '', say = ''): Art => ({
 export const boxes = (s: string, paths: string, hot = '', say = ''): Art => ({
   art: 'boxes',
   boxes: list(s).map((x) => {
-    const [, name, lines] = x.match(/^(.+?):\s*([^]*)$/)!
+    const [, name, lines] = x.match(/^(.+?)(?::\s*([^]*))?$/)!
     return {
       name,
       lines: lines ? lines.split(';').map((l) => l.trim()) : [],
       to: list(paths)
+        .filter(Boolean)
         .map((p) => p.match(/^(.+?)>(\S+)\s*(.*)$/)!)
         .filter((m) => m[1] === name)
         .map((m) => ({ to: m[2], say: m[3] || undefined })),

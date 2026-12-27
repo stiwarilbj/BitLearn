@@ -811,6 +811,14 @@ export type Sims = {
   whofits: {}
   maybenothing: {}
   typerules: {}
+  threenames: {}
+  onlyjumps: {}
+  cutblocks: {}
+  nowayaround: {}
+  newnames: {}
+  wheremeet: {}
+  pileorcups: {}
+  drawmap: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5020,6 +5028,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
       'Choose the rules of a language so that six mistakes are caught and four good programs get in',
     course: 'Compiler Design',
     numbers: 'caught kept',
+  },
+  threenames: {
+    name: 'Three names per line',
+    about:
+      'Turn a value into lines with one sign each, and see how many notes are needed at the same time',
+    course: 'Compiler Design',
+    numbers: 'wide',
+  },
+  onlyjumps: {
+    name: 'Jumps instead of brackets',
+    about: 'Watch a program run that has lost all its brackets and only knows jumps',
+    course: 'Compiler Design',
+    numbers: 'flashes jumps',
+  },
+  cutblocks: {
+    name: 'One way in, one way out',
+    about: 'Cut flat code into blocks, and see the map of the program appear',
+    course: 'Compiler Design',
+    numbers: 'right',
+  },
+  nowayaround: {
+    name: 'Nobody gets past this one',
+    about: 'Close a block on the map, and see who can’t be reached anymore',
+    course: 'Compiler Design',
+    numbers: 'cut weaker',
+  },
+  newnames: {
+    name: 'A new name for every value',
+    about: 'Give each value its own name, and see where it’s made and used',
+    course: 'Compiler Design',
+    numbers: 'meet straight',
+  },
+  wheremeet: {
+    name: 'Where two values meet',
+    about: 'Write new values into a map, and watch where their roads run into each other',
+    course: 'Compiler Design',
+    numbers: 'chain quiet',
+  },
+  pileorcups: {
+    name: 'A pile, or cups with names',
+    about: 'Run the same calculation on a machine with a pile and on one with cups',
+    course: 'Compiler Design',
+    numbers: 'flat tall',
+  },
+  drawmap: {
+    name: 'Draw this map',
+    about: 'Write a program whose map looks exactly like the one you’re given',
+    course: 'Compiler Design',
+    numbers: 'maps',
   },
 }
 export type Sim<K extends SimName = SimName> = {
