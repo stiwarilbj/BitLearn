@@ -1,4 +1,17 @@
-import { c, docker, html, js, minnow, python, shell, sql, threads, yaml, type Run } from './model.ts'
+import {
+  c,
+  docker,
+  gpu,
+  html,
+  js,
+  minnow,
+  python,
+  shell,
+  sql,
+  threads,
+  yaml,
+  type Run,
+} from './model.ts'
 
 // Starting points for the playground. The lessons have their own examples.
 export const samples: [title: string, run: Run][] = [
@@ -242,6 +255,33 @@ print("Visitors:", visitors)`,
       'seen + 1  # try visitors + 1 ~> visitors + 1',
       'Visitors: 1: 12 of 20',
       '@orders\n@good Visitors: 2',
+    ),
+  ],
+  [
+    'A kernel for a thousand threads',
+    gpu(
+      `
+__global__ void paint(int* wall, int wide, int high) {
+  int x = blockIdx.x * blockDim.x + threadIdx.x;
+  int y = blockIdx.y * blockDim.y + threadIdx.y;
+  float a = x - wide / 2, b = y - high / 2;
+
+  int color = 0x3f7de8;
+  if (a * a + b * b < 100) color = 0xffcf4a;  // try 200
+  wall[y * wide + x] = color;
+}
+
+int main() {
+  int *wall, here[40 * 32];
+  cudaMalloc(&wall, sizeof(int) * 40 * 32);
+  paint<<<dim3(5, 4), dim3(8, 8)>>>(wall, 40, 32);
+  cudaMemcpy(here, wall, sizeof(int) * 40 * 32, cudaMemcpyDeviceToHost);
+  show(here, 40, 32, "Sun over the sea");
+}`,
+      'Every thread works out the color of one stone. Make the sun larger.',
+      '100) color = 0xffcf4a;  // try 200 ~> 200) color = 0xffcf4a;',
+      '621 #ffcf4a',
+      '@meter threads lanes time',
     ),
   ],
 ]

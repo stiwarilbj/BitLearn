@@ -29,6 +29,7 @@ import {
 import { start, webpage } from './engine'
 import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
+import { MeterView, PicView, StrandView, TrackView, TrayView } from './Kernel'
 import './run.css'
 
 const colors = ['#3f7de8', '#e0702f', '#12a66a', '#a35be0', '#d9a514', '#e0528b']
@@ -407,7 +408,10 @@ function Ahead({ r }: { r: Run }) {
     )
   }
   // Lines with @ are notes for the machine, not code.
-  const code = isPython(r.lang) ? r.before.replace(/^@[a-z]+( .*)?\n?/gm, '').trimEnd() : r.before
+  const code =
+    isPython(r.lang) || r.lang === 'gpu'
+      ? r.before.replace(/^@[a-z]+( .*)?\n?/gm, '').trimEnd()
+      : r.before
   if (!code) return null
   return (
     <details className="run-ahead">
@@ -528,6 +532,16 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <LaneView key={i} l={e.lanes} />
     ) : e.orders ? (
       <OrderView key={i} o={e.orders} />
+    ) : e.pic ? (
+      <PicView key={i} p={e.pic} />
+    ) : e.meter ? (
+      <MeterView key={i} m={e.meter} />
+    ) : e.strands ? (
+      <StrandView key={i} s={e.strands} />
+    ) : e.trays ? (
+      <TrayView key={i} t={e.trays} />
+    ) : e.tracks ? (
+      <TrackView key={i} t={e.tracks} />
     ) : e.out !== undefined ? (
       <span
         key={i}

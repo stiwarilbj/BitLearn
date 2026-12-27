@@ -3,7 +3,7 @@ import type { Lang } from './model'
 // Splits code into colored pieces, line by line.
 export type Piece = [kind: '' | 'c' | 's' | 'n' | 'k' | 'f' | 'v', text: string]
 const words = (s: string) => new Set(s.split(' '))
-const keys: Record<Exclude<Lang, 'threads'>, Set<string>> = {
+const keys: Record<Exclude<Lang, 'threads' | 'gpu'>, Set<string>> = {
   python: words(
     'and as assert async await break class continue def del elif else except finally for from global if import in is lambda None nonlocal not or pass raise return True False try while with yield',
   ),
@@ -14,7 +14,7 @@ const keys: Record<Exclude<Lang, 'threads'>, Set<string>> = {
     'select from where and or not in is null join left right inner outer on group by order having limit offset as distinct insert into values update set delete create table index unique primary key references begin commit rollback transaction union all exists between like case when then else end asc desc with recursive over partition explain query plan check default view trigger savepoint to release integer text real',
   ),
   c: words(
-    'int char long short float double void unsigned signed struct const static bool size_t uint8_t uint16_t uint32_t uint64_t int8_t int16_t int32_t int64_t typedef enum if else for while do switch case default break continue return sizeof NULL true false',
+    'int char long short float double void unsigned signed struct const static bool size_t uint8_t uint16_t uint32_t uint64_t int8_t int16_t int32_t int64_t typedef enum if else for while do switch case default break continue return sizeof NULL true false __global__ __device__ __host__ __shared__ __constant__ nullptr new auto',
   ),
   shell: words('for in do done if then else fi while exit export cd'),
   html: words(''),
@@ -24,7 +24,7 @@ const keys: Record<Exclude<Lang, 'threads'>, Set<string>> = {
   ),
   yaml: words('true false null yes no'),
 }
-const rules: Record<Exclude<Lang, 'threads'>, RegExp> = {
+const rules: Record<Exclude<Lang, 'threads' | 'gpu'>, RegExp> = {
   docker:
     /(^\s*#.*)|("(?:\\.|[^"\\\n])*"?|'[^'\n]*'?)|((?<![\w.:/@-])\d+(?![\w.-]))|([A-Za-z_][\w-]*)/gm,
   yaml: /((?<=^|\s)#.*)|("(?:\\.|[^"\\\n])*"?|(?<![\w])'[^'\n]*'?)|((?<![\w.:/-])\d[\d.]*(?:m|Ki|Mi|Gi|%|s)?(?![\w.:-]))|([A-Za-z_][\w./-]*)/gm,
@@ -39,7 +39,7 @@ const rules: Record<Exclude<Lang, 'threads'>, RegExp> = {
   html: /(<!--[^]*?(?:-->|$)|\/\*[^]*?(?:\*\/|$)|(?<=^|\s)\/\/.*)|("[^"\n]*"?|'[^'\n]*'?)|((?<![\w-])\d[\d.]*(?:px|em|rem|%|fr|ms|s|vw|vh)?(?![\w-]))|(<\/?[\w-]+|\/?>|[A-Za-z][\w-]*(?=\s*[:=]))/gm,
 }
 export function pieces(code: string, of: Lang): Piece[][] {
-  const lang = of === 'threads' ? 'python' : of
+  const lang = of === 'threads' ? 'python' : of === 'gpu' ? 'c' : of
   const out: Piece[][] = [[]]
   const push = (kind: Piece[0], text: string) =>
     text.split('\n').forEach((s, i) => {

@@ -23,6 +23,7 @@ const starters: Record<Own, string> = {
   shell: 'echo "Hello" > note.txt\ncat note.txt',
   threads:
     'import threading\n\ndef greet(name):\n    print("Hello from", name)\n\nfor name in ["Ivo", "Mara"]:\n    threading.Thread(target=greet, args=[name], name=name).start()',
+  gpu: '__global__ void double_it(int* stones, int n) {\n  int i = blockIdx.x * blockDim.x + threadIdx.x;\n  if (i < n) stones[i] = 2 * i;\n}\n\nint main() {\n  int n = 100;\n  int here[100];\n  int* stones;\n  cudaMalloc(&stones, n * sizeof(int));\n  double_it<<<4, 32>>>(stones, n);\n  cudaMemcpy(here, stones, n * sizeof(int), cudaMemcpyDeviceToHost);\n  printf("The last one is %d\\n", here[99]);\n}',
   minnow: 'repeat 3 {\n  flash(2)\n  dark(1)\n}',
 }
 // `question` and `why` are the text above and below. Pages from an older version also have a list of

@@ -60,6 +60,7 @@ const jobs = {
       c: ['#include <stdio.h>\nint main() {\n  printf("%d", 6 * 7);\n  return 0;\n}', '42'],
       shell: ['echo one two three | wc -w', /3$/],
       sql: ['SELECT 40 + 2 AS answer;', /42/],
+      gpu: ['int main() {\n  printf("%d", 6 * 7);\n}', '42'],
       threads: [
         'import threading\nt = threading.Thread(target=lambda: print(6 * 7))\nt.start()\nt.join()',
         /^42\nThe only possible order/,

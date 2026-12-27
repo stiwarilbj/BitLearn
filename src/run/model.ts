@@ -4,9 +4,9 @@ import { curly } from '../read/quotes.ts'
 // use the browser's own engine, and C and the shell are small versions from this folder. A Dockerfile
 // or a YAML file goes to the practice Docker and Kubernetes in harbor/. Minnow, the language of the
 // compiler course, has a compiler of its own in minnow/. Python with threads runs on the machine in
-// threads/, which can also try every order of steps.
+// threads/, which can also try every order of steps. Kernels in CUDA C run on the practice GPU in gpu/.
 export type Lang =
-  'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml' | 'minnow' | 'threads'
+  'python' | 'js' | 'sql' | 'html' | 'c' | 'shell' | 'docker' | 'yaml' | 'minnow' | 'threads' | 'gpu'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -41,6 +41,29 @@ export type Orders = {
   rows: { say: string; count?: string; share?: number; bad?: boolean }[]
   more?: number
 }
+// A picture made of stones, row by row. `laid` counts the ones that aren’t black.
+export type Pic = { title: string; wide: number; cells: (string | null)[]; laid: number }
+// What each kernel needed
+export type Meter = {
+  columns: string[]
+  rows: { name: string; values: { say: string; share?: number }[] }[]
+}
+// Which lanes of a warp took part, one row per line of code
+export type Strands = {
+  title: string
+  rows: { line: number; on: number[]; n: number }[]
+  more?: number
+}
+// The lines of 128 bytes that a warp fetched, with the places it needed
+export type Trays = {
+  title: string
+  rows: { line: number; room: string; write: boolean; trays: { at: number; on: number[] }[] }[]
+  more?: number
+}
+export type Tracks = {
+  end: number
+  rows: { name: string; bars: { from: number; to: number; say: string; kind: string }[] }[]
+}
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
@@ -52,6 +75,11 @@ export type Event = {
   lamp?: [on: boolean, beats: number][]
   lanes?: Lanes
   orders?: Orders
+  pic?: Pic
+  meter?: Meter
+  strands?: Strands
+  trays?: Trays
+  tracks?: Tracks
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -69,6 +97,7 @@ export const languages: Record<Lang, string> = {
   yaml: 'YAML',
   minnow: 'Minnow',
   threads: 'Python with threads',
+  gpu: 'CUDA C',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -101,6 +130,7 @@ export const docker = make('docker')
 export const yaml = make('yaml')
 export const minnow = make('minnow')
 export const threads = make('threads')
+export const gpu = make('gpu')
 
 // The lines in front of a Dockerfile or a YAML file: its name, the setup and the commands
 export function manifest({ lang, before }: { lang: Lang; before: string }) {
@@ -130,29 +160,57 @@ export const tally = (o: Orders) => [
   ...o.rows.map((r) => r.say + (r.count ? `: ${r.count} of ${o.runs ?? o.total}` : ': possible')),
   ...(o.endless ? ['It can go on forever.'] : []),
 ]
+// The most common colors of a picture, with the number of stones
+const colors = (cells: Pic['cells']) => {
+  const by = new Map<string, number>()
+  for (const c of cells) by.set(c ?? 'leftovers', (by.get(c ?? 'leftovers') ?? 0) + 1)
+  const all = [...by].sort((a, b) => b[1] - a[1])
+  return all
+    .slice(0, 5)
+    .map(([c, n]) => `${n} ${c}`)
+    .join(', ')
+}
+// What the practice GPU shows, as text
+const drawn = (e: Event): string[] | undefined =>
+  e.pic
+    ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
+    : e.meter
+      ? e.meter.rows.map(
+          (r) => `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
+        )
+      : e.strands
+        ? e.strands.rows.map((r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`)
+        : e.trays
+          ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+          : e.tracks
+            ? e.tracks.rows.flatMap((r) =>
+                r.bars.map((b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`),
+              )
+            : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list
     .flatMap((e) =>
       e.out !== undefined
         ? [e.out]
-        : e.table
-          ? [
-              e.table.columns.join(' | '),
-              ...(e.table.rows.length ? [] : ['no rows']),
-              ...e.table.rows.map((r) => r.map((x) => x ?? 'NULL').join(' | ')),
-            ]
-          : e.grid
-            ? e.grid.rows.map((r) => r.join(' '))
-            : e.lamp
-              ? [lit(e.lamp)]
-              : e.lanes
-                ? e.lanes.steps.map((s) => `${e.lanes!.names[s.who]} ${s.say}`)
-                : e.orders
-                  ? tally(e.orders)
-                  : e.error
-                    ? ['Error: ' + e.error.text]
-                    : [],
+        : (drawn(e) ??
+          (e.table
+            ? [
+                e.table.columns.join(' | '),
+                ...(e.table.rows.length ? [] : ['no rows']),
+                ...e.table.rows.map((r) => r.map((x) => x ?? 'NULL').join(' | ')),
+              ]
+            : e.grid
+              ? e.grid.rows.map((r) => r.join(' '))
+              : e.lamp
+                ? [lit(e.lamp)]
+                : e.lanes
+                  ? e.lanes.steps.map((s) => `${e.lanes!.names[s.who]} ${s.say}`)
+                  : e.orders
+                    ? tally(e.orders)
+                    : e.error
+                      ? ['Error: ' + e.error.text]
+                      : [])),
     )
     .join('\n')
 export function reached(want: string, list: Event[]) {

@@ -155,6 +155,14 @@ export function start(
     })
     return end
   }
+  if (lang === 'gpu') {
+    import('./gpu/run').then(({ kernel }) => {
+      if (over) return
+      kernel(code, before).forEach(tell)
+      end()
+    })
+    return end
+  }
   if (lang === 'minnow') {
     import('./minnow/run').then(({ fish }) => {
       if (over) return
