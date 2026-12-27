@@ -236,6 +236,7 @@ export function isWebApp(l: Lesson): l is WebLesson {
 import { cloudLessons, cloudUnits, type CloudLesson } from './cloud/course.ts'
 import { harborLessons, harborUnits, type HarborLesson } from './docker/course.ts'
 import { nativeLessons, nativeUnits, type NativeLesson } from './native/course.ts'
+import { compilerLessons, compilerUnits, type CompilerLesson } from './compiler/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -269,6 +270,19 @@ export const native = {
 export function isNative(l: Lesson): l is NativeLesson {
   return 'native' in l
 }
+export const compiler = {
+  path: 'compiler-design',
+  title: 'Compiler Design',
+  lessons: compilerLessons,
+  units: compilerUnits,
+  art: './compiler.webp',
+  alt: 'A friendly lighthouse whose beam turns a small tree of code into light, with a fish jumping out of the sea',
+  intro:
+    'Build a compiler for a lighthouse. Cut letters into words, words into trees and trees into machine code, make it all faster without changing a single flash, and watch every step while it happens.',
+}
+export function isCompiler(l: Lesson): l is CompilerLesson {
+  return 'compiler' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -297,6 +311,7 @@ export const courses = [
   clouds,
   harbor,
   native,
+  compiler,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -321,6 +336,7 @@ export const allLessons = [
   ...cloudLessons,
   ...harborLessons,
   ...nativeLessons,
+  ...compilerLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -347,6 +363,7 @@ export function courseOf(id?: number) {
   if (isCloud(lesson)) return clouds
   if (isHarbor(lesson)) return harbor
   if (isNative(lesson)) return native
+  if (isCompiler(lesson)) return compiler
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

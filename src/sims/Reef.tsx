@@ -1,0 +1,251 @@
+import type { ReactNode } from 'react'
+import { Hit } from './kit'
+import type { Hue } from './Rig'
+import { Editor, Lamp } from '../run/Runner'
+import type { Lang } from '../run/model'
+import type { Did } from '../run/minnow/draft'
+import type { Token } from '../run/minnow/words'
+import { told } from '../run/minnow/run'
+import { Boxes, States, Tree } from '../read/Twigs'
+import type { Knot } from '../read/plan'
+import './reef.css'
+
+// Parts that many simulators of Compiler Design share.
+// A small code editor. Lines can light up, and one can be marked as wrong.
+export function Source(p: {
+  code: string
+  set: (s: string) => void
+  lang?: Lang
+  lit?: number[]
+  wrong?: number
+  was?: string
+}) {
+  return (
+    <div className="rf-source">
+      <Editor
+        lang={p.lang ?? 'minnow'}
+        code={p.code}
+        original={p.was ?? p.code}
+        wrong={p.wrong}
+        change={p.set}
+        run={() => {}}
+        out={() => (document.activeElement as HTMLElement | null)?.blur()}
+        lit={p.lit && new Set(p.lit)}
+      />
+    </div>
+  )
+}
+// What a program did: film strips, text and maybe an error
+export function Result({ did, name }: { did: Did[]; name?: string }) {
+  const list = told(did.slice(0, 60))
+  return (
+    <div className="rf-result">
+      {name && <b>{name}</b>}
+      {list.length === 0 && <p className="none">Nothing to see</p>}
+      {list.map((e, i) =>
+        e.lamp ? (
+          <Lamp key={i} film={e.lamp} />
+        ) : e.error ? (
+          <p key={i} className="bad">
+            {e.error.text}
+          </p>
+        ) : (
+          <pre key={i}>{e.out}</pre>
+        ),
+      )}
+      {did.length > 60 && <p className="none">and {did.length - 60} more</p>}
+    </div>
+  )
+}
+export const looks: Record<string, string> = {
+  word: 'violet',
+  name: 'cool',
+  number: 'good',
+  text: 'good',
+  sign: 'warm',
+  end: 'dim',
+}
+// Words as small cards, colored by their kind
+export function Words(p: {
+  label: string
+  list: Pick<Token, 'kind' | 'text'>[]
+  hot?: number
+  done?: number
+  tap?: (i: number) => void
+}) {
+  return (
+    <div className="rf-words" role="group" aria-label={p.label}>
+      {p.list.map((t, i) => {
+        const look = `${looks[t.kind] ?? 'dim'}${p.hot === i ? ' hot' : ''}${p.done !== undefined && i < p.done ? ' done' : ''}`
+        const text = t.kind === 'end' ? 'end' : t.text
+        return p.tap ? (
+          <button key={i} className={look} aria-pressed={p.hot === i} onClick={() => p.tap!(i)}>
+            {text}
+          </button>
+        ) : (
+          <span key={i} className={look}>
+            {text}
+          </span>
+        )
+      })}
+      {!p.list.length && <em>nothing yet</em>}
+    </div>
+  )
+}
+export type Text = { say: ReactNode; hue?: Hue; note?: ReactNode; pad?: number; key?: string }
+// Lines of a draft or of machine code
+export function Lines(p: {
+  label: string
+  list: Text[]
+  hot?: number | number[]
+  tap?: (i: number) => void
+  numbers?: boolean
+  short?: boolean
+}) {
+  const hot = [p.hot ?? -1].flat()
+  return (
+    <ol className={'rf-lines' + (p.short ? ' short' : '')} aria-label={p.label}>
+      {p.list.map((l, i) => {
+        const body = (
+          <>
+            {p.numbers && <small>{i}</small>}
+            <code style={l.pad ? { paddingLeft: l.pad * 1.1 + 'em' } : undefined}>{l.say}</code>
+            {l.note !== undefined && <em>{l.note}</em>}
+          </>
+        )
+        return (
+          <li key={l.key ?? i} className={(l.hue ?? '') + (hot.includes(i) ? ' hot' : '')}>
+            {p.tap ? (
+              <button aria-pressed={hot.includes(i)} onClick={() => p.tap!(i)}>
+                {body}
+              </button>
+            ) : (
+              body
+            )}
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+// Two or three things next to each other, and under each other on a phone
+export const Side = ({ children, wide }: { children: ReactNode; wide?: number }) => (
+  <div
+    className="rf-side"
+    style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${wide ?? 210}px), 1fr))` }}
+  >
+    {children}
+  </div>
+)
+export const Part = ({ name, children }: { name: string; children: ReactNode }) => (
+  <section className="rf-part">
+    <h4>{name}</h4>
+    {children}
+  </section>
+)
+// A pile, with its top at the top
+export function Pile(p: { label: string; list: ReactNode[]; hot?: number; hue?: Hue; empty?: string }) {
+  return (
+    <ol className="rf-pile" aria-label={p.label}>
+      {p.list.length === 0 && <li className="none">{p.empty ?? 'empty'}</li>}
+      {[...p.list].reverse().map((x, i) => (
+        <li
+          key={p.list.length - i}
+          className={(p.hue ?? '') + (p.hot === p.list.length - 1 - i ? ' hot' : '')}
+        >
+          {x}
+        </li>
+      ))}
+    </ol>
+  )
+}
+// Drawings whose parts are buttons
+type TreeProps = Parameters<typeof Tree>[0]
+export const TapTree = ({
+  tap,
+  name,
+  on,
+  ...p
+}: Omit<TreeProps, 'wrap'> & {
+  tap: (i: number, k: Knot) => void
+  name: (k: Knot) => string
+  on?: (k: Knot) => boolean
+}) => {
+  let n = -1
+  return (
+    <Tree
+      {...p}
+      wrap={(d, body) => {
+        const i = ++n
+        return (
+          <Hit key={i} label={name(d.knot)} run={() => tap(i, d.knot)} on={on?.(d.knot)}>
+            {body}
+          </Hit>
+        )
+      }}
+    />
+  )
+}
+type StatesProps = Parameters<typeof States>[0]
+export const TapStates = ({
+  tap,
+  name,
+  on,
+  ...p
+}: Omit<StatesProps, 'wrap'> & {
+  tap: (s: string) => void
+  name: (s: string) => string
+  on?: (s: string) => boolean
+}) => (
+  <States
+    {...p}
+    wrap={(s, body) => (
+      <Hit key={s.name} label={name(s.name)} run={() => tap(s.name)} on={on?.(s.name)}>
+        {body}
+      </Hit>
+    )}
+  />
+)
+type BoxesProps = Parameters<typeof Boxes>[0]
+export const TapBoxes = ({
+  tap,
+  name,
+  on,
+  ...p
+}: Omit<BoxesProps, 'wrap'> & {
+  tap: (s: string) => void
+  name: (s: string) => string
+  on?: (s: string) => boolean
+}) => (
+  <Boxes
+    {...p}
+    wrap={(b, body) => (
+      <Hit key={b.name} label={name(b.name)} run={() => tap(b.name)} on={on?.(b.name)}>
+        {body}
+      </Hit>
+    )}
+  />
+)
+// A tree as lines, for whole programs
+export function Outline({ t, hot }: { t: Knot; hot?: (k: Knot) => boolean }) {
+  const rows: [Knot, number][] = []
+  const walk = (k: Knot, deep: number) => {
+    rows.push([k, deep])
+    k.kids.forEach((c) => walk(c, deep + 1))
+  }
+  walk(t, 0)
+  return (
+    <ul className="rf-outline">
+      {rows.map(([k, deep], i) => (
+        <li
+          key={i}
+          style={{ paddingLeft: deep * 1.15 + 'em' }}
+          className={(k.kind ?? '') + (hot?.(k) ? ' hot' : '')}
+        >
+          <span>{k.name}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+export { Boxes, Lamp, States, Tree }

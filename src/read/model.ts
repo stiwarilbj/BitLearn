@@ -1,3 +1,4 @@
+import type { Box, Knot, Path, State } from './plan.ts'
 import { curly } from './quotes.ts'
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
@@ -71,6 +72,10 @@ export type Art =
     }
   | { art: 'beats'; rows: string[][] }
   | { art: 'strokes'; items: string[][]; dots: number }
+  | { art: 'twig'; trees: { knot: Knot; hot: string[]; say: string }[] }
+  | { art: 'states'; states: State[]; paths: Path[]; hot: string[]; say: string }
+  | { art: 'boxes'; boxes: Box[]; hot: string[]; say: string }
+  | { art: 'film'; rows: string[][] }
   | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
   | {
       art: 'mock'
@@ -681,6 +686,83 @@ export const keys = (s: string, who = 'Owner|Group|Everyone else', folder = fals
   folder,
   groups: list(who).map((w, i) => ({ who: w, on: s.slice(i * 3, i * 3 + 3) })),
 })
+// Syntax trees, written the way Lisp does it: twig('(+ 2 (* 3 4))'), or two of them side by side with a line
+// under each: twig('(+ 2 3)::brackets first|(* 2 3)::…'). A sign is an op, a number is a leaf, and names that
+// start with a colon are only words.
+export function knot(s: string): Knot {
+  const parts = s.match(/"[^"]*"|[()]|[^\s()"]+/g)!
+  let i = 0
+  const kind = (n: string, kids: number) =>
+    /^-?\d|^"|^(true|false)$/.test(n)
+      ? 'leaf'
+      : /^[-+*/%<>=!&|]+$|^\[/.test(n)
+        ? 'op'
+        : /\(\)$|^flash|^dark|^show/.test(n)
+          ? 'call'
+          : /^(let|if|while|repeat|fn|return|do|then|else)\b/.test(n)
+            ? 'stmt'
+            : /^[A-Z:]/.test(n)
+              ? 'part'
+              : kids
+                ? 'stmt'
+                : 'name'
+  const word = (n: string) => n.replace(/^:/, '').replaceAll('_', ' ')
+  const one = (): Knot => {
+    if (parts[i] !== '(') {
+      const n = parts[i++]
+      return { name: word(n), kids: [], kind: kind(n, 0) }
+    }
+    i++
+    const n = parts[i++],
+      kids: Knot[] = []
+    while (parts[i] !== ')') kids.push(one())
+    i++
+    return { name: word(n), kids, kind: kind(n, kids.length) }
+  }
+  return one()
+}
+export const twig = (s: string, hot = ''): Art => ({
+  art: 'twig',
+  trees: s.split('|').map((t) => {
+    const [tree, say = ''] = t.split('::')
+    return { knot: knot(tree.trim()), hot: hot ? hot.split(' ') : [], say: say.trim() }
+  }),
+})
+// Circles with arrows. The first one is the start, and a star marks an end:
+// states('start:0:0|digits:1:0*', 'start>digits digit|digits>digits digit', 'digits')
+export const states = (s: string, paths: string, hot = '', say = ''): Art => ({
+  art: 'states',
+  states: list(s).map((x) => {
+    const [name, a, b] = x.replace(/\*$/, '').split(':')
+    return { name, x: +a, y: +b, end: x.endsWith('*') }
+  }),
+  paths: list(paths).map((x) => {
+    const [, from, to, say] = x.match(/^(.+?)>(\S+)\s*(.*)$/)!
+    return { from, to, say }
+  }),
+  hot: hot ? hot.split(' ') : [],
+  say,
+})
+// Blocks of code with arrows: boxes('B0: x = 3; y = 4|B1: show(x)', 'B0>B1 yes|…')
+export const boxes = (s: string, paths: string, hot = '', say = ''): Art => ({
+  art: 'boxes',
+  boxes: list(s).map((x) => {
+    const [, name, lines] = x.match(/^(.+?):\s*([^]*)$/)!
+    return {
+      name,
+      lines: lines ? lines.split(';').map((l) => l.trim()) : [],
+      to: list(paths)
+        .map((p) => p.match(/^(.+?)>(\S+)\s*(.*)$/)!)
+        .filter((m) => m[1] === name)
+        .map((m) => ({ to: m[2], say: m[3] || undefined })),
+    }
+  }),
+  hot: hot ? hot.split(' ') : [],
+  say,
+})
+// The lamp of the lighthouse: film('slow:6 -2 6|quick:1 -1 1:a comment'). A minus means darkness.
+export const film = (s: string): Art => ({ art: 'film', rows: list(s).map((r) => r.split(':')) })
+
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }
 export const table = (s: string): Show => ({ table: s })

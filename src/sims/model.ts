@@ -759,6 +759,13 @@ export type Sims = {
   onebouquet: {}
   needany: {}
   mothersday: {}
+  lampwords: {}
+  readorwrite: {}
+  sixdesks: {}
+  samelight: {}
+  meetmiddle: {}
+  climbladder: {}
+  tinycompiler: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4649,6 +4656,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Spend ten days on getting ready, open the shop, and read what happened',
     course: 'Cloud-Native Architecture',
     numbers: 'share twice days open',
+  },
+  lampwords: {
+    name: 'Speak Lantern',
+    about: 'Make a lamp blink with five words, and let the machine do the counting',
+    course: 'Compiler Design',
+    numbers: 'same lines',
+  },
+  readorwrite: {
+    name: 'Read out or written down',
+    about: 'See after how many runs it pays off to translate a program',
+    course: 'Compiler Design',
+    numbers: 'runs win fresh fog',
+  },
+  sixdesks: {
+    name: 'Six desks in a row',
+    about: 'Change a program and follow one of its lines through all six stages of a compiler',
+    course: 'Compiler Design',
+    numbers: 'words machine desk',
+  },
+  samelight: {
+    name: 'Same light, other words',
+    about: 'Rewrite a program, and let nine different inputs check that nobody would notice',
+    course: 'Compiler Design',
+    numbers: 'same steps',
+  },
+  meetmiddle: {
+    name: 'Meet in the middle',
+    about: 'Connect languages and machines, directly or through one shared draft',
+    course: 'Compiler Design',
+    numbers: 'languages machines shared saved',
+  },
+  climbladder: {
+    name: 'A ladder of compilers',
+    about: 'Let a small, slow compiler build a big, quick one, and let that one build itself',
+    course: 'Compiler Design',
+    numbers: 'same fancy built',
+  },
+  tinycompiler: {
+    name: 'A compiler in your pocket',
+    about: 'Type a sum, watch four stages work, and take a wheel out of the clockwork',
+    course: 'Compiler Design',
+    numbers: 'result broken done first',
   },
 }
 export type Sim<K extends SimName = SimName> = {

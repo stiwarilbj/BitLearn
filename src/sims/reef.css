@@ -1,0 +1,366 @@
+/* Simulators of Compiler Design */
+.rf-source {
+  --run-gutter: 2.9em;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--shade);
+  overflow: hidden;
+}
+.rf-source .run-editor {
+  max-height: 19em;
+  overflow: auto;
+}
+.rf-side {
+  display: grid;
+  gap: 0.9em 1.1em;
+  align-items: start;
+}
+.rf-side > * {
+  min-width: 0;
+}
+.rf-part h4,
+.rf-result > b {
+  display: block;
+  margin: 0 0 0.35em;
+  color: var(--soft);
+  font-size: 0.84em;
+  font-weight: 700;
+}
+.rf-result pre,
+.rf-result p {
+  margin: 0.15em 0;
+  font-size: 0.95em;
+}
+.rf-result pre {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}
+.rf-result .none,
+.rf-words em {
+  color: var(--dim);
+}
+.rf-result .bad {
+  color: #c43d17;
+  font-weight: 700;
+}
+.dark .rf-result .bad {
+  color: #ff9a7d;
+}
+.rf-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+.rf-words > span,
+.rf-words > button {
+  min-width: 1.9em;
+  padding: 0.22em 0.55em;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  background: #e6eaf2;
+  color: #15171b;
+  font:
+    700 0.92em/1.35 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: center;
+}
+.rf-words .good {
+  background: #9ff0c8;
+}
+.rf-words .cool {
+  background: #b9d3ff;
+}
+.rf-words .warm {
+  background: #ffe08a;
+}
+.rf-words .violet {
+  background: #dccdff;
+}
+.rf-words .bad {
+  background: #ff9a86;
+}
+.rf-words .done {
+  opacity: 0.38;
+}
+.rf-words .hot {
+  outline: 3px solid #e4572e;
+  outline-offset: 1px;
+  opacity: 1;
+}
+.rf-words > button {
+  cursor: pointer;
+}
+.rf-lines {
+  max-height: 24em;
+  margin: 0;
+  padding: 0.35em 0;
+  overflow: auto;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--shade);
+  list-style: none;
+}
+.rf-lines.short {
+  max-height: 13em;
+}
+.rf-lines li,
+.rf-lines button {
+  display: flex;
+  gap: 0.7em;
+  align-items: baseline;
+  min-height: 1.5em;
+  padding: 0.06em 0.7em;
+  text-align: left;
+}
+.rf-lines button {
+  width: calc(100% + 1.4em);
+  margin: -0.06em -0.7em;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rf-lines code {
+  flex: 1;
+  font:
+    500 0.92em/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+}
+.rf-lines small {
+  min-width: 1.6em;
+  color: var(--dim);
+  font:
+    500 0.8em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: right;
+}
+.rf-lines em {
+  color: var(--soft);
+  font-size: 0.85em;
+  font-style: normal;
+  text-align: right;
+}
+.rf-lines .good {
+  background: color-mix(in srgb, #12a66a 20%, transparent);
+}
+.rf-lines .bad {
+  background: color-mix(in srgb, #ef5b3f 22%, transparent);
+}
+.rf-lines .warm {
+  background: color-mix(in srgb, #ffcf4a 32%, transparent);
+}
+.rf-lines .cool {
+  background: color-mix(in srgb, #4e8df5 20%, transparent);
+}
+.rf-lines .violet {
+  background: color-mix(in srgb, #8a5bf0 20%, transparent);
+}
+.rf-lines .dim {
+  opacity: 0.45;
+}
+.rf-lines .hot {
+  box-shadow: inset 4px 0 #e4572e;
+  background: color-mix(in srgb, #ffcf4a 40%, transparent);
+  opacity: 1;
+}
+.dark .rf-lines .hot {
+  background: color-mix(in srgb, #ffcf4a 24%, transparent);
+}
+.rf-pile {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 4px;
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  list-style: none;
+}
+.rf-pile li {
+  padding: 0.2em 0.6em;
+  border: 2px solid #15171b;
+  border-radius: 7px;
+  background: #e6eaf2;
+  color: #15171b;
+  font:
+    700 0.92em/1.4 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.rf-pile li.none {
+  border-color: transparent;
+  background: none;
+  color: var(--dim);
+  font-family: inherit;
+  font-weight: 500;
+}
+.rf-pile .good {
+  background: #9ff0c8;
+}
+.rf-pile .cool {
+  background: #b9d3ff;
+}
+.rf-pile .warm {
+  background: #ffe08a;
+}
+.rf-pile .violet {
+  background: #dccdff;
+}
+.rf-pile .hot {
+  background: #ffcf4a;
+}
+.rf-outline {
+  max-height: 22em;
+  margin: 0;
+  padding: 0.4em 0.6em;
+  overflow: auto;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--shade);
+  list-style: none;
+}
+.rf-outline li {
+  line-height: 1.75;
+}
+.rf-outline span {
+  padding: 0.05em 0.5em;
+  border: 1.6px solid #15171b;
+  border-radius: 7px;
+  background: #e6eaf2;
+  color: #15171b;
+  font:
+    700 0.86em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-outline .op span {
+  background: #ffe08a;
+}
+.rf-outline .leaf span {
+  background: #9ff0c8;
+}
+.rf-outline .name span {
+  background: #b9d3ff;
+}
+.rf-outline .call span {
+  background: #ffc1b1;
+}
+.rf-outline .stmt span {
+  background: #dccdff;
+}
+.rf-outline .hot span {
+  outline: 3px solid #e4572e;
+}
+.rf-tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+.rf-tries button {
+  min-width: 2.7em;
+  padding: 0.35em 0.4em;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  color: #15171b;
+  font:
+    700 0.95em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  cursor: pointer;
+}
+.rf-tries .good {
+  background: #9ff0c8;
+}
+.rf-tries .bad {
+  background: #ff9a86;
+}
+.rf-tries [aria-pressed='true'] {
+  outline: 3px solid #3f7de8;
+  outline-offset: 1px;
+}
+.rf-middle {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.rf-middle path {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  opacity: 0.55;
+}
+.rf-middle rect {
+  stroke: #15171b;
+  stroke-width: 2.4;
+}
+.rf-middle .cool rect {
+  fill: #b9d3ff;
+}
+.rf-middle .warm rect {
+  fill: #ffe08a;
+}
+.rf-middle .violet rect {
+  fill: #dccdff;
+}
+.rf-middle text {
+  fill: #15171b;
+  font:
+    700 12.5px system-ui,
+    sans-serif;
+  text-anchor: middle;
+}
+.rf-field {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+}
+.rf-field span {
+  color: var(--soft);
+  font-weight: 700;
+}
+.rf-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45em 0.7em;
+  border: 2.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    700 1.1em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-field input:focus-visible {
+  border-color: #3f7de8;
+  outline: none;
+}
+.rf-chain {
+  display: grid;
+  gap: 0.3em;
+}
+.rf-chain > svg {
+  width: 1.2em;
+  margin: 0 auto;
+  color: var(--dim);
+}
+.sim .rf-lines code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}

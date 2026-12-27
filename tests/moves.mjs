@@ -1284,6 +1284,17 @@ export const moves = {
     'Commit a new version > Wait three minutes > It repairs > At night > Wait three minutes > Take back > Wait three minutes',
   '1650 Twelve minutes of a Saturday':
     'More: Copies*2 > Add pods > Ask each > The door > Let Saturday begin > wait 7500',
+  '1703 Speak Lantern’s language':
+    'Add set count > More: start at*4 > Add flash > More: beats > Add dark > Add count − 1 > Add go back if … > More: to line',
+  '1704 When is it worth translating?': 'Runs per night=4',
+  '1705 Walk from desk to desk':
+    'Follow line=1 > 6 Machine > Follow line=0 > Minnow code~let pause~let spare = 3 * 3\nlet pause',
+  '1706 Would anybody notice?':
+    'Minnow code~while~if > Minnow code~total + 2\n  turns = turns - 1~turns * 2',
+  '1707 Draw the lines yourself':
+    'More: Languages*3 > More: Machines*3 > Everybody meets at one shared draft',
+  '1708 Climb the ladder': 'Translate > Translate > Version 2 > Translate > Translate',
+  '1709 Take a wheel out': 'Forget which signs are stronger > Step*5',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

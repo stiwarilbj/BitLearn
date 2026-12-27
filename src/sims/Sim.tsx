@@ -650,6 +650,13 @@ const views: { [K in SimName]: View<K> } = {
   onebouquet: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.OnebouquetSim }))),
   needany: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.NeedanySim }))),
   mothersday: lazy(() => import('./Seeing.tsx').then((m) => ({ default: m.MothersdaySim }))),
+  lampwords: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.LampwordsSim }))),
+  readorwrite: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.ReadorwriteSim }))),
+  sixdesks: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.SixdesksSim }))),
+  samelight: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.SamelightSim }))),
+  meetmiddle: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.MeetmiddleSim }))),
+  climbladder: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.ClimbladderSim }))),
+  tinycompiler: lazy(() => import('./Lantern.tsx').then((m) => ({ default: m.TinycompilerSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

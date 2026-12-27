@@ -10,6 +10,7 @@ import { WebIcon } from './webapp/Art'
 import { CloudIcon } from './cloud/Art'
 import { HarborIcon } from './docker/Art'
 import { NativeIcon } from './native/Art'
+import { CompilerIcon } from './compiler/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -56,12 +57,14 @@ import {
   isCloud,
   isHarbor,
   isNative,
+  isCompiler,
   networks,
   scale,
   webapps,
   clouds,
   harbor,
   native,
+  compiler,
   isTerminal,
   people,
   internet,
@@ -104,7 +107,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isNative(l) && !l.last ? (
+      {isCompiler(l) && !l.last ? (
+        <CompilerIcon unit={l.unit} step={l.step} />
+      ) : isNative(l) && !l.last ? (
         <NativeIcon unit={l.unit} step={l.step} />
       ) : isHarbor(l) && !l.last ? (
         <HarborIcon unit={l.unit} step={l.step} />
@@ -147,7 +152,13 @@ export function Row({
       ) : (
         <Art
           i={
-            isScale(l) || isWebApp(l) || isCloud(l) || isHarbor(l) || isNative(l) || l.id % 8 === 0
+            isScale(l) ||
+            isWebApp(l) ||
+            isCloud(l) ||
+            isHarbor(l) ||
+            isNative(l) ||
+            isCompiler(l) ||
+            l.id % 8 === 0
               ? 7
               : l.unit === 0
                 ? l.id - 1
@@ -195,6 +206,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             clouds,
             harbor,
             native,
+            compiler,
           ].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
@@ -248,6 +260,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === native && (
           <a className="mock-start" href="#labs/native-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === compiler && (
+          <a className="mock-start" href="#labs/compiler-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -516,6 +533,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === native && (
         <a className="mock-start" href="#labs/native-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === compiler && (
+        <a className="mock-start" href="#labs/compiler-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}
