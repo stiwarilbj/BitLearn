@@ -1065,3 +1065,352 @@
   fill: #e0532f;
   stroke: none;
 }
+
+/* Unit 12: tiles, cups, colors, spans and piles */
+.rf-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.6em;
+}
+.rf-press code,
+.rf-heat code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font:
+    500 1em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+.rf-hint {
+  margin: 0.6em auto;
+  max-width: 34em;
+  text-align: center;
+}
+.rf-tiles .bare rect {
+  stroke-dasharray: 4 3;
+}
+.rf-tiles .tile0 rect,
+.rf-mark.tile0 {
+  fill: #ffd97a;
+  background: #ffd97a;
+}
+.rf-tiles .tile1 rect,
+.rf-mark.tile1 {
+  fill: #a9c9ff;
+  background: #a9c9ff;
+}
+.rf-tiles .tile2 rect,
+.rf-mark.tile2 {
+  fill: #9fe6c3;
+  background: #9fe6c3;
+}
+.rf-tiles .tile3 rect,
+.rf-mark.tile3 {
+  fill: #ffb3a1;
+  background: #ffb3a1;
+}
+.rf-tiles .tile4 rect,
+.rf-mark.tile4 {
+  fill: #d5c3ff;
+  background: #d5c3ff;
+}
+.rf-tiles .tile5 rect,
+.rf-mark.tile5 {
+  fill: #a5e3ee;
+  background: #a5e3ee;
+}
+.rf-tiles [class*='tile'] text,
+.rf-mark {
+  fill: #15171b;
+  color: #15171b;
+}
+.rf-tiles .hot rect {
+  stroke: #e4572e;
+  stroke-width: 3.5;
+}
+.rf-mark {
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+}
+.rf-cups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rf-cups li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 2px solid var(--line);
+  border-radius: 6px 6px 16px 16px;
+  text-align: center;
+}
+.rf-cups .full {
+  border-color: #4e8df5;
+  background: color-mix(in srgb, #4e8df5 16%, transparent);
+}
+.rf-cups .busy {
+  border-color: #e0a100;
+  background: color-mix(in srgb, #ffcf40 28%, transparent);
+}
+.rf-cups small {
+  color: var(--dim);
+  font-size: 0.75em;
+}
+.sim .rf-cups button {
+  justify-content: center;
+  min-height: 2.75em;
+  padding: 0.15em;
+  border: 1.5px solid var(--line);
+  border-radius: 4px 4px 12px 12px;
+  font-size: 0.78em;
+  line-height: 1.1;
+}
+.rf-cups button:disabled {
+  opacity: 0.4;
+}
+.rf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+}
+.rf-chips span {
+  padding: 0.15em 0.6em;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.rf-map,
+.rf-spans,
+.rf-gantt {
+  display: block;
+  width: min(100%, 30em);
+  margin: 0 auto;
+}
+.rf-map path {
+  stroke: var(--dim);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.rf-map .near {
+  stroke: #4e8df5;
+  stroke-width: 3;
+  opacity: 1;
+}
+.rf-map .bad {
+  stroke: #e0532f;
+  stroke-width: 4;
+  opacity: 1;
+}
+.rf-map .wish {
+  stroke: #12a66a;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 5;
+  stroke-linecap: round;
+  opacity: 1;
+}
+.rf-map circle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.rf-map text {
+  fill: var(--ink);
+  font: 700 11.5px var(--text, sans-serif);
+  text-anchor: middle;
+}
+.rf-map .warm circle,
+.rf-spans .warm rect {
+  fill: #ffd97a;
+}
+.rf-map .cool circle,
+.rf-spans .cool rect {
+  fill: #a9c9ff;
+}
+.rf-map .good circle,
+.rf-spans .good rect {
+  fill: #9fe6c3;
+}
+.rf-map .bad circle,
+.rf-spans .bad rect {
+  fill: #ffb3a1;
+}
+.rf-map .bad.knot circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.rf-spans .violet rect {
+  fill: #d5c3ff;
+}
+.rf-map .knot:is(.warm, .cool, .good, .bad) text,
+.rf-spans .cup {
+  fill: #15171b;
+}
+.rf-spans text {
+  fill: var(--ink);
+  font: 600 11px var(--text, sans-serif);
+  text-anchor: middle;
+}
+.rf-spans .name {
+  font-weight: 700;
+  font-size: 12px;
+  text-anchor: end;
+}
+.rf-spans .tick path {
+  stroke: var(--grid);
+}
+.rf-spans .tick text {
+  fill: var(--dim);
+  font-size: 9.5px;
+}
+.rf-spans .span rect {
+  fill: var(--soft);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.rf-spans .span.warm rect {
+  fill: #ffd97a;
+}
+.rf-spans .span.cool rect {
+  fill: #a9c9ff;
+}
+.rf-spans .span.good rect {
+  fill: #9fe6c3;
+}
+.rf-spans .span.bad rect {
+  fill: #ffb3a1;
+}
+.rf-spans .span.violet rect {
+  fill: #d5c3ff;
+}
+.rf-spans .out rect {
+  stroke-dasharray: 4 3;
+}
+.rf-spans .out .cup {
+  fill: var(--ink);
+}
+.rf-spans .on .name {
+  text-decoration: underline;
+}
+.rf-spans .now {
+  stroke: #e4572e;
+  stroke-width: 2.5;
+}
+.rf-press,
+.rf-heat {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86em;
+}
+.rf-press li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.2em;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 1.7em;
+}
+.rf-press code {
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+}
+.rf-press span {
+  display: flex;
+  gap: 3px;
+}
+.rf-press i {
+  width: 0.95em;
+  height: 1.05em;
+  border-radius: 2px 2px 6px 6px;
+}
+.rf-press .good {
+  background: #37c98b;
+}
+.rf-press .bad {
+  background: #e0532f;
+}
+.rf-heat li {
+  display: grid;
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  height: 1.62em;
+  padding: 0 0.5em;
+}
+.rf-heat i {
+  position: absolute;
+  inset: 1px auto 1px 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, #e4572e 34%, transparent);
+}
+.rf-heat code,
+.rf-heat em {
+  position: relative;
+  font-style: normal;
+  white-space: pre;
+}
+.rf-gantt text {
+  fill: var(--dim);
+  font: 600 10px var(--text, sans-serif);
+}
+.rf-gantt .end {
+  text-anchor: end;
+}
+.rf-gantt .grid {
+  stroke: var(--grid);
+}
+.rf-gantt .job {
+  fill: #37c98b;
+}
+.rf-gantt .job.on {
+  fill: #ffc21f;
+  stroke: var(--ink);
+}
+.rf-gantt .job.bad {
+  fill: #e0532f;
+}
+.rf-gantt .wait {
+  fill: color-mix(in srgb, #4e8df5 40%, transparent);
+}
+.rf-back {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .rf-back .rf-lines {
+    font-size: 0.8em;
+  }
+}
+.rf-back .rf-pile {
+  max-height: 24em;
+  overflow-y: auto;
+}
+.rf-cell {
+  display: block;
+  font-size: 0.86em;
+}
+.rf-cell.odd {
+  opacity: 0.8;
+}
+.rf-pile li:has(> .rf-cell.warm) {
+  background: #ffe9ac;
+  color: #15171b;
+}
+.rf-pile li:has(> .rf-cell.good) {
+  background: #b9f0d6;
+  color: #15171b;
+}
+.rf-pile li:has(> .rf-cell.cool) {
+  background: #cfe0ff;
+  color: #15171b;
+}

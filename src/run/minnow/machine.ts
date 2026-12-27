@@ -23,6 +23,8 @@ export type Mi = {
   go?: string
   text?: string
   kind?: Type
+  // Part of putting something away around a call
+  keep?: true
   line: number
 }
 export const cost: Record<string, number> = {
@@ -181,6 +183,88 @@ export function select(f: Fn, all: Draft): Mi[] {
     else put({ w: 'back', ...(b.end.a !== undefined && { a: reg(b.end.a) }) })
   })
   return out
+}
+
+// ——— Machine code that somebody typed
+const three = new Set(Object.values(words))
+export function readCode(
+  text: string,
+  registers = 4,
+): { code: Mi[]; wrong?: { line: number; say: string } } {
+  const code: Mi[] = [{ w: 'at', go: 'main', line: 0 }],
+    asked: [string, number][] = []
+  let bad: { line: number; say: string } | undefined
+  text.split('\n').forEach((raw, i) => {
+    const line = i + 1,
+      s = raw.replace(/\/\/.*/, '').trim(),
+      stop = (say: string) => (bad ??= { line, say })
+    if (!s || bad) return
+    const label = /^([a-z]\w*):$/i.exec(s)
+    if (label) {
+      if (label[1] !== 'main' && code.some((m) => m.w === 'at' && m.go === label[1]))
+        return stop(`There are two places called “${label[1]}”.`)
+      if (label[1] !== 'main') code.push({ w: 'at', go: label[1], line })
+      return
+    }
+    const [, w, rest] = /^(\S+)\s*(.*)$/.exec(s)!,
+      parts = rest ? rest.split(/\s*,\s*/) : []
+    const cup = (x = '') => {
+        if (!new RegExp(`^r[0-${registers - 1}]$`).test(x))
+          stop(`“${x || 'nothing'}” isn’t one of the cups r0 to r${registers - 1}.`)
+        return x
+      },
+      number = (x = '') => {
+        if (!/^-?\d{1,9}$/.test(x)) stop(`“${x || 'nothing'}” isn’t a number.`)
+        return Number(x)
+      },
+      either = (x = '') => (/^r/.test(x) ? cup(x) : number(x)),
+      spot = (x = '') => {
+        const m = /^\[\s*(\w+)\s*(?:\+\s*(\d+)\s*)?\]$/.exec(x)
+        if (!m) {
+          stop('An address looks like this: [r1 + 2]')
+          return { a: 'r0', n: 0 }
+        }
+        return { a: m[1] === 'sp' ? 'sp' : cup(m[1]), n: Number(m[2] ?? 0) }
+      },
+      many = (n: number) =>
+        parts.length === n || !stop(`“${w}” needs ${n === 1 ? 'one thing' : n + ' things'} here.`)
+    if (three.has(w)) {
+      if (many(3)) code.push({ w, to: cup(parts[0]), a: cup(parts[1]), b: either(parts[2]), line })
+    } else if (w === 'set') {
+      if (many(2)) code.push({ w, to: cup(parts[0]), n: number(parts[1]), line })
+    } else if (w === 'copy') {
+      if (many(2)) code.push({ w, to: cup(parts[0]), a: cup(parts[1]), line })
+    } else if (w === 'load') {
+      if (many(2)) code.push({ w, to: cup(parts[0]), ...spot(parts[1]), line })
+    } else if (w === 'store') {
+      if (many(2)) code.push({ w, ...spot(parts[0]), b: cup(parts[1]), line })
+    } else if (w === 'room') {
+      if (many(2)) code.push({ w, to: cup(parts[0]), n: number(parts[1]), line })
+    } else if (w === 'check') {
+      if (many(2)) code.push({ w, a: cup(parts[0]), b: cup(parts[1]), line })
+    } else if (w === 'jump') {
+      if (many(1)) {
+        code.push({ w, go: parts[0], line })
+        asked.push([parts[0], line])
+      }
+    } else if (w === 'if' || w === 'ifnot') {
+      const m = /^(\w+)\s+jump\s+(\w+)$/.exec(rest)
+      if (!m) stop(`It should look like this: ${w} r0 jump again`)
+      else {
+        code.push({ w, a: cup(m[1]), go: m[2], line })
+        asked.push([m[2], line])
+      }
+    } else if (w === 'flash' || w === 'dark' || w === 'show') {
+      if (many(1))
+        code.push({ w, a: cup(parts[0]), ...(w === 'show' && { kind: 'int' as const }), line })
+    } else if (w === 'stop') code.push({ w, line })
+    else stop(`Lantern has no word called “${w}”.`)
+  })
+  for (const [go, line] of asked)
+    if (!code.some((m) => m.w === 'at' && m.go === go))
+      bad ??= { line, say: `There’s no place called “${go}”.` }
+  code.push({ w: 'stop', line: 0 })
+  return { code, wrong: bad }
 }
 
 // ——— Who is needed at the same time as whom?
@@ -353,7 +437,8 @@ export type Placed = {
   gone: number
   rounds: number
 }
-export function place(list: Mi[], k = 4, how: 'color' | 'scan' = 'color'): Placed {
+// Some names can be sent to memory from the start.
+export function place(list: Mi[], k = 4, how: 'color' | 'scan' = 'color', first: string[] = []): Placed {
   let loose = list,
     slots = 0,
     rounds = 0,
@@ -366,7 +451,12 @@ export function place(list: Mi[], k = 4, how: 'color' | 'scan' = 'color'): Place
   for (;;) {
     rounds++
     w = web(loose)
-    c = how === 'color' ? color(w, k, short) : scan(spans(loose, w), k)
+    c =
+      rounds === 1 && first.length
+        ? { of: new Map(), order: [], out: first }
+        : how === 'color'
+          ? color(w, k, short)
+          : scan(spans(loose, w), k)
     if (!c.out.length) break
     if (rounds > 12) throw Error(`Lantern can’t work with ${k} registers here`)
     const bad = c.out.filter((v) => !short.has(v)),
@@ -411,10 +501,12 @@ export function place(list: Mi[], k = 4, how: 'color' | 'scan' = 'color'): Place
     if (m.w === 'call') {
       const keep = [...w.after[i]].filter((v) => v !== m.to)
       for (const v of keep) if (!saved.has(v)) saved.set(v, slots++)
-      for (const v of keep) code.push({ w: 'store', a: 'sp', n: spot(saved.get(v)!), b: r(v), line })
+      for (const v of keep)
+        code.push({ w: 'store', a: 'sp', n: spot(saved.get(v)!), b: r(v), keep: true, line })
       code.push({ w: 'call', go: m.go, line })
       if (m.to && r(m.to) !== 'r0') code.push({ w: 'copy', to: r(m.to), a: 'r0', line })
-      for (const v of keep) code.push({ w: 'load', to: r(v), a: 'sp', n: spot(saved.get(v)!), line })
+      for (const v of keep)
+        code.push({ w: 'load', to: r(v), a: 'sp', n: spot(saved.get(v)!), keep: true, line })
       return
     }
     if (m.w === 'back') {

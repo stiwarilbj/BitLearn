@@ -143,4 +143,25 @@ export const terms: Record<string, string> = {
   simd: 'One instruction that does the same thing to several numbers at once. Each number has a lane of its own.',
   dependence:
     'A step needs something from an earlier one, or would get in its way. So their order has to stay.',
+  'instruction selection':
+    'Choosing which of the machine’s words do the work of a draft. Often, one word can cover several steps.',
+  'register allocation':
+    'Deciding which values are in registers at which moment, and which ones have to wait in memory.',
+  'live range':
+    'The part of a program where a value is still needed: from the line that makes it to the last one that reads it.',
+  'interference graph':
+    'A drawing with a dot for each value and a line between two of them if they’re needed at the same time.',
+  spilling: 'Keeping a value in memory because there’s no register for it. Each use then costs a trip.',
+  'linear scan':
+    'Handing out registers in one walk through the program, from top to bottom. It’s quick, and nearly as good as coloring.',
+  'instruction scheduling':
+    'Sorting instructions so that the machine has something to do while an answer is on its way.',
+  'stack frame':
+    'The piece of the stack that belongs to one call: the way back, saved registers, and values without a register.',
+  'calling convention':
+    'The agreement between functions about where values and answers go, and who saves which registers.',
+  'tail call':
+    'A call that’s the very last thing in a function. It can be turned into a jump, so the stack doesn’t grow.',
+  'peephole optimization':
+    'Looking at two or three instructions at a time and replacing known patterns with shorter ones.',
 }

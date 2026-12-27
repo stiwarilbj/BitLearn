@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Hit } from './kit'
 import type { Hue } from './Rig'
 import { Editor, Lamp } from '../run/Runner'
@@ -113,9 +113,20 @@ export function Lines(p: {
   numbers?: boolean
   short?: boolean
 }) {
-  const hot = [p.hot ?? -1].flat()
+  const hot = [p.hot ?? -1].flat(),
+    box = useRef<HTMLOListElement>(null)
+  // In a long list, the line that lights up stays in sight.
+  useEffect(() => {
+    const list = box.current,
+      line = list?.children[hot[0]]
+    if (!list || !line || list.scrollHeight <= list.clientHeight) return
+    const a = line.getBoundingClientRect(),
+      b = list.getBoundingClientRect()
+    if (a.top < b.top + 24) list.scrollTop -= b.top + 24 - a.top
+    else if (a.bottom > b.bottom - 24) list.scrollTop += a.bottom - b.bottom + 24
+  }, [hot[0]])
   return (
-    <ol className={'rf-lines' + (p.short ? ' short' : '')} aria-label={p.label}>
+    <ol ref={box} className={'rf-lines' + (p.short ? ' short' : '')} aria-label={p.label}>
       {p.list.map((l, i) => {
         const body = (
           <>

@@ -840,6 +840,14 @@ export type Sims = {
   fourlanes: {}
   dependsweb: {}
   seafloor: {}
+  treetiles: {}
+  cupjuggle: {}
+  colormap: {}
+  whogoes: {}
+  onewalk: {}
+  dontwait: {}
+  beatit: {}
+  pileup: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5226,6 +5234,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Rewrite a slow loop over 4,096 squares until it’s more than three times as fast',
     course: 'Compiler Design',
     numbers: 'beats right',
+  },
+  treetiles: {
+    name: 'Tiles on a tree',
+    about: 'Cover the tree of a sum with the machine’s words, and find the cheapest way',
+    course: 'Compiler Design',
+    numbers: 'best',
+  },
+  cupjuggle: {
+    name: 'Four cups on the table',
+    about: 'Work through nine lines with four registers, and decide who has to go to memory',
+    course: 'Compiler Design',
+    numbers: 'trips',
+  },
+  colormap: {
+    name: 'Neighbors never share a color',
+    about: 'Color the names of a program so that nobody who’s needed at the same time shares a register',
+    course: 'Compiler Design',
+    numbers: 'right colors gone',
+  },
+  whogoes: {
+    name: 'Somebody has to go',
+    about: 'Send values of a loop to memory, and see what that costs in each round',
+    course: 'Compiler Design',
+    numbers: 'fits beats',
+  },
+  onewalk: {
+    name: 'Once from top to bottom',
+    about: 'Hand out registers in a single walk, with a rule for when all of them are taken',
+    course: 'Compiler Design',
+    numbers: 'free three',
+  },
+  dontwait: {
+    name: 'Don’t just stand there',
+    about: 'Sort machine words so that the machine never waits for its memory',
+    course: 'Compiler Design',
+    numbers: 'right beats',
+  },
+  beatit: {
+    name: 'Beat the compiler',
+    about: 'Edit real machine code until it’s quicker than what the compiler has made',
+    course: 'Compiler Design',
+    numbers: 'right beats',
+  },
+  pileup: {
+    name: 'How do I get back?',
+    about: 'Watch the pile grow while a function calls itself, and forget to put a register away',
+    course: 'Compiler Design',
+    numbers: 'deep wrong',
   },
 }
 export type Sim<K extends SimName = SimName> = {

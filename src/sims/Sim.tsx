@@ -731,6 +731,14 @@ const views: { [K in SimName]: View<K> } = {
   fourlanes: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.FourlanesSim }))),
   dependsweb: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.DependswebSim }))),
   seafloor: lazy(() => import('./Sprint.tsx').then((m) => ({ default: m.SeafloorSim }))),
+  treetiles: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.TreetilesSim }))),
+  cupjuggle: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.CupjuggleSim }))),
+  colormap: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.ColormapSim }))),
+  whogoes: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.WhogoesSim }))),
+  onewalk: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.OnewalkSim }))),
+  dontwait: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.DontwaitSim }))),
+  beatit: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.BeatitSim }))),
+  pileup: lazy(() => import('./Bench.tsx').then((m) => ({ default: m.PileupSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

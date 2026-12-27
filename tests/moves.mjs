@@ -1407,6 +1407,19 @@ export const moves = {
   '1782 Arrows between rounds': 'Fewer: reads > Fewer: reads > More: reads*4',
   '1783 Before the fog comes':
     'Minnow code~row * 64 + col] * 10 / 5~col * 64 + row] > Minnow code~show(deepest)~show(deepest * 2)',
+  '1784 Tiles on a tree':
+    'Always the largest > Line/fog > Always the largest > Line/near > Knot times > Tiles that fit here/shift > Knot plus > Tiles that fit here/times and plus, right',
+  '1785 Nine lines, four cups': 'Next line*3 > Take moon away > Next line*7',
+  '1786 Paint the names':
+    'Color/cup 0 > Paint top > Paint mix > Paint tide > Paint t1 > Color/cup 1 > Paint sum > Paint same > Color/cup 2 > Paint gap > Paint wind > Color/cup 3 > Paint fog',
+  '1787 Off to the cellar': 'bright > pause',
+  '1788 Walk through the bars':
+    'Step*8 > Start over > If no cup is free, send away/who stays longest > Cups/3 > Step*8',
+  '1789 Sort the lines': 'load c > Move up > load e > Move up*2 > set g > Move up > dark g > Move up',
+  '1790 The pile grows':
+    'Minnow code~count(3)~count(5) > To the highest pile > Put cups away > To the end',
+  '1791 Your turn, by hand':
+    'Machine code~  less r0, r2, 6\n  ifnot r0 jump done\n  mul r0, r2, 2~  shift r0, r2, 1 > Machine code~  jump again\ndone:~  less r0, r2, 6\n  if r0 jump again',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
