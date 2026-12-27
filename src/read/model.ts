@@ -1,6 +1,8 @@
 import type { Box, Knot, Path, State } from './plan.ts'
 import type { Role, Shift, Tie, Wall } from './stage.ts'
 import { mosaicOf, sidesOf, teamsOf, type Mosaic, type Side, type Team } from './stones.ts'
+import { limbsOf, packsOf, ridesOf, stationsOf, tasksOf } from './cable.ts'
+import type { Limb, Pack, Ride, Station, Task } from './cable.ts'
 import { curly } from './quotes.ts'
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
@@ -110,6 +112,11 @@ export type Art =
       say: string
     }
   | { art: 'tables'; sides: Side[]; signs: string[]; say: string }
+  | { art: 'ride'; stations: Station[]; rides: Ride[]; say: string }
+  | { art: 'jobs'; tasks: Task[]; say: string }
+  | { art: 'trunk'; limbs: Limb[]; say: string }
+  | { art: 'fleet'; packs: Pack[]; say: string }
+  | { art: 'crate'; name: string; tags: [string, string, boolean][]; tone: string; say: string }
   | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
   | {
       art: 'mock'
@@ -910,6 +917,44 @@ export const tables = (s: string, signs = '', say = ''): Art => ({
   art: 'tables',
   sides: sidesOf(curly(s)),
   signs: list(signs),
+  say: curly(say),
+})
+// The mountain, with stations from the valley to the summit and cabins on their way:
+// ride('Valley:your laptop|Middle:the checks|Summit:2,000 guests', '0.3 coral New prices|0.7 green Map!')
+export const ride = (stations: string, cabins = '', say = ''): Art => ({
+  art: 'ride',
+  stations: stationsOf(curly(stations)),
+  rides: ridesOf(curly(cabins)),
+  say: curly(say),
+})
+// Jobs and what they wait for: jobs('lint+:12 s|test!:3 min<lint|deploy-:<test')
+export const jobs = (s: string, say = ''): Art => ({
+  art: 'jobs',
+  tasks: tasksOf(curly(s)),
+  say: curly(say),
+})
+// Branches: trunk('main:0,1,4+=Merge,6!|prices:1>2,3>4')
+export const trunk = (s: string, say = ''): Art => ({
+  art: 'trunk',
+  limbs: limbsOf(curly(s)),
+  say: curly(say),
+})
+// Machines and their versions: fleet('Blue:v1 v1 v1:all guests|Green:v2 v2~ -:nobody yet')
+export const fleet = (s: string, say = ''): Art => ({
+  art: 'fleet',
+  packs: packsOf(curly(s)),
+  say: curly(say),
+})
+// A package and what’s written on it. An exclamation mark at the end is a warning.
+export const crate = (name: string, tags: string, say = '', tone = 'sun'): Art => ({
+  art: 'crate',
+  name: curly(name),
+  tags: list(curly(tags)).map((t) => {
+    const cut = t.indexOf('='),
+      bad = t.endsWith('!')
+    return [t.slice(0, cut), t.slice(cut + 1, bad ? -1 : undefined), bad]
+  }),
+  tone,
   say: curly(say),
 })
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })

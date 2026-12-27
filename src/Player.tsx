@@ -22,6 +22,7 @@ import {
   isCompiler,
   isConcurrency,
   isGpu,
+  isCicd,
   isTerminal,
   isArchitecture,
   isConcept,
@@ -175,6 +176,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isCompiler(lesson) && to('compiler-' + unit, 'Open the interview for this unit')}
       {isConcurrency(lesson) && to('concurrency-' + unit, 'Open the interview for this unit')}
       {isGpu(lesson) && to('gpu-' + unit, 'Open the interview for this unit')}
+      {isCicd(lesson) && to('cicd-' + unit, 'Open the interview for this unit')}
       {isCloud(lesson) && to('cloud-' + unit, 'Open the interview for this unit')}
       {isWebApp(lesson) && to('web-' + unit, 'Open the interview for this unit')}
       {isScale(lesson) && to('scale-' + unit, 'Open the interview for this unit')}

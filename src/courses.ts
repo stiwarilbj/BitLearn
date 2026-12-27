@@ -239,6 +239,7 @@ import { nativeLessons, nativeUnits, type NativeLesson } from './native/course.t
 import { compilerLessons, compilerUnits, type CompilerLesson } from './compiler/course.ts'
 import { concurrencyLessons, concurrencyUnits, type ConcurrencyLesson } from './concurrency/course.ts'
 import { gpuLessons, gpuUnits, type GpuLesson } from './gpu/course.ts'
+import { cicdLessons, cicdUnits, type CicdLesson } from './cicd/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -311,6 +312,19 @@ export const gpu = {
 export function isGpu(l: Lesson): l is GpuLesson {
   return 'gpu' in l
 }
+export const pipelines = {
+  path: 'ci-cd',
+  title: 'CI/CD',
+  lessons: cicdLessons,
+  units: cicdUnits,
+  art: './cicd.webp',
+  alt: 'Three colorful cable car cabins on their way up a snowy mountain, one of them with a package',
+  intro:
+    'Write workflow files, watch every job run, and bring small changes safely up a mountain, from the first test to the last guest',
+}
+export function isCicd(l: Lesson): l is CicdLesson {
+  return 'cicd' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -342,6 +356,7 @@ export const courses = [
   compiler,
   concurrency,
   gpu,
+  pipelines,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -369,6 +384,7 @@ export const allLessons = [
   ...compilerLessons,
   ...concurrencyLessons,
   ...gpuLessons,
+  ...cicdLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -398,6 +414,7 @@ export function courseOf(id?: number) {
   if (isCompiler(lesson)) return compiler
   if (isConcurrency(lesson)) return concurrency
   if (isGpu(lesson)) return gpu
+  if (isCicd(lesson)) return pipelines
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks
