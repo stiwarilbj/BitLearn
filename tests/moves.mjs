@@ -1582,4 +1582,24 @@ export const interviews = {
   'Two banks become one':
     'No “latest” > Nobody runs as root > Everybody says how much memory > At least two copies > Exception > don’t let it in',
   'Ninety services, twelve people': 'A start-up > Tests and releases > Somebody else runs',
+  // Compiler Design
+  'The sales team writes its own rules': 'Program/Fog signal, all night > Runs per night=1',
+  'One pattern, and the site stood still': '(a|aa)*b > Text=aaaaaaaaaaaaaaa',
+  'Diesel or hybrid and under 20,000': 'More: Strength of +*2 > More: Strength of -*2',
+  'Files from 8,000 strangers':
+    'Sentence=(((((((((2))))))))) > Write down every result, and look it up next time',
+  'The colors come later': 'Minnow code~flash(9)~flash(8)',
+  'The price without the tax':
+    'fog in line 2, number 1 > fog in line 3, number 2 > fog in line 11, number 1',
+  'Types for 800,000 lines': 'Minnow code~flash(boat)~if boat != nothing {\n  flash(boat)\n}',
+  'One rule, three places':
+    'More: Machines*2 > Everybody meets at one shared draft > More: Improvements everybody wants*2',
+  'Four hundred warnings a day':
+    'Minnow code~dark(gap)~let spare = fog + 1\nfog = fog\nif 1 == 2 {\n  flash(gap)\n}\nif gap<fog {\n  dark(1)\n} else {\n  dark(1)\n}',
+  'Twelve minutes for a report': 'flash(deep) > dark(near)',
+  'Rain in five minutes': 'Rounds in one/2 > A second loop for the rest',
+  'The meter in the basement': 'Line 12 > Line 13',
+  'Standing still at eight': 'Places in the nursery=36 > Moves out after/3 cleanings',
+  'Nine percent for free':
+    'Minus > Negative numbers > Divisions > Huge numbers > “if” > Loops > Roll 100 programs > Repair it and go on > Roll 100 programs > Repair it and go on > Roll 100 programs',
 }

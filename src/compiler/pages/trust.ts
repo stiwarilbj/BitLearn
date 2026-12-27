@@ -205,8 +205,8 @@ The reason is a chain in which everyone has to wait for the one before: sizes, f
 
 It also helps with trust. In 1984, Ken Thompson showed that a compiler can hide something in every program it makes, even in the next compiler, and there’s no trace of it in any text. How would you notice? Build your compiler with two others that have nothing to do with each other. Then let both results build the same text once more. If the bytes are identical, neither has slipped anything in. That only works with [[reproducible builds]].`,
         boxes(
-          'A: one compiler|B: a stranger|A2: made by A|B2: made by B|compare: the same bytes?',
-          'A>A2|B>B2|A2>compare once more|B2>compare once more',
+          'A: one compiler|B: a stranger|A2: made by A, twice|B2: made by B, twice|compare: the same bytes?',
+          'A>A2|B>B2|A2>compare|B2>compare',
           'compare',
         ),
       ),
