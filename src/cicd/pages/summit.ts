@@ -287,7 +287,7 @@ By the way, for changes from strangers, the robot shouldn’t build a mountain r
     [
       page(
         'The last line is the worst one',
-        `The run is red. You open the log, and it jumps to the end: “Process completed with exit code 1.” That’s about as helpful as “It didn’t work.” Above it, there are 53 failed tests, all in the ticket office. So something must be wrong with the tickets, right?
+        `The run is red. You open the log, and it jumps to the end: “Process completed with exit code 1.” That’s about as helpful as “It didn’t work.” Above it, there are 52 failed tests, all in the ticket office. So something must be wrong with the tickets, right?
 
 A log is a story in the order in which it happened. The end only tells you how it turned out. What you’re looking for is the moment at which it went wrong for the first time, and that’s nearly always further up.`,
         shifts(
@@ -301,9 +301,9 @@ A log is a story in the order in which it happened. The end only tells you how i
         'One reason, many consequences',
         `The certificate of the price list has expired, and nobody has noticed it yet. Follow what comes from that, step by step, down the log.`,
         walk(
-          'Line 487=“ERROR: certificate has expired.” This is the only thing that has really happened.|Line 488=“No prices today, going on with an empty list.” Somebody meant well here. The program should have stopped.|Line 492=The first test wants the price for adults. There’s none. Red.|Line 898=53 tests have asked for a price. 53 are red, and none of them is wrong.',
+          'Line 487=“ERROR: certificate has expired.” This is the only thing that has really happened.|Line 488=“No prices today, going on with an empty list.” Somebody meant well here. The program should have stopped.|Line 492=The first test wants the price for adults. There’s none. Red.|Line 898=52 tests have asked for a price. 52 are red, and none of them is wrong.',
           (i) =>
-            strip('certificate|empty list|KeyError|53 red', [i], 'the reason|goes on|follows|follows'),
+            strip('certificate|empty list|KeyError|52 red', [i], 'the reason|goes on|follows|follows'),
         ),
       ),
     ],

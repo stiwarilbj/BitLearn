@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { flow } from '../src/run/flow/run.ts'
 import { check } from '../src/run/flow/check.ts'
 import { fill, parse, work } from '../src/run/flow/say.ts'
+import { desk } from '../src/run/flow/desk.ts'
 import { compare } from '../src/run/flow/diff.ts'
 import { digest, hex, sha1 } from '../src/run/flow/hash.ts'
 import { gitTool } from '../src/run/flow/git.ts'
@@ -123,7 +124,7 @@ test('git gives the same commits, names and messages as git 2.43', () => {
       n++
     }
   }
-  assert(n > 190)
+  assert(n > 220)
 })
 
 test('fingerprints are real SHA-1 and SHA-256', () => {
@@ -491,4 +492,107 @@ test('the workflow in the playground does its task', () => {
   const r = samples.find(([, x]) => x.lang === 'flow')[1]
   assert(!reached(r.want, flow(r.before, r.code)))
   assert(reached(r.want, flow(r.before, repaired(r))))
+})
+
+test('a clone brings as much of the past as it was told to', () => {
+  const scene =
+    'x=1\n@push main\n@on main say=Two\nx=2\n@push main\n@on main say=Three\nx=3\n@tag v1\n@push main'
+  const at = (more) =>
+    printed(
+      flow(
+        scene,
+        file(
+          '\n  push:\n    branches: [main]',
+          job('t', [
+            'uses: actions/checkout@v6' + more,
+            'run: git log --oneline | wc -l',
+            'run: git tag',
+          ]),
+        ),
+      ),
+    )
+  const lines = (t) => [...t.matchAll(/^ {4}(\d)$/gm)].map((m) => +m[1]).at(-1)
+  assert.equal(lines(at('')), 1)
+  assert.equal(lines(at('\n        with:\n          fetch-depth: 2')), 2)
+  assert.equal(lines(at('\n        with:\n          fetch-depth: 0')), 3)
+  assert.match(at('\n        with:\n          fetch-depth: 0'), /^ {4}v1$/m)
+})
+
+test('a tag from long ago starts nothing, and can be read', () => {
+  const { runs, text } = go(
+    'x=1\n@tag v41 before\n@on main say=Two\nx=2\n@push main',
+    file(
+      'push',
+      job('t', [
+        'uses: actions/checkout@v6\n        with:\n          fetch-depth: 0',
+        'run: git describe --tags && git show v41:x',
+      ]),
+    ),
+  )
+  assert.equal(runs.length, 1)
+  assert.match(text, /^ {4}v41-1-g[0-9a-f]{7}\n {4}1$/m)
+})
+
+test('each environment has its own settings', () => {
+  const { text, runs } = go(
+    `x=1
+@environment practice
+@environment summit
+@var DATABASE=everywhere.db
+@var summit/DATABASE=guests.db
+@push main`,
+    file(
+      'push',
+      job(
+        'up',
+        ['run: echo "into $DATABASE"\n        env:\n          DATABASE: ${{ vars.DATABASE }}'],
+        '    strategy:\n      matrix:\n        to: [practice, summit]\n    environment: ${{ matrix.to }}\n',
+      ),
+    ),
+  )
+  assert.equal(runs[0].state, 'ok')
+  assert.deepEqual(
+    [...text.matchAll(/^ {4}into (.*)$/gm)].map((m) => m[1]),
+    ['everywhere.db', 'guests.db'],
+  )
+})
+
+test('packages differ by the time inside, until it’s held still', () => {
+  const pack = (options) => {
+    const steps = [
+      'uses: actions/checkout@v6',
+      `run: tar ${options} -cf a.tar x.txt y.txt && tar --full-time -tvf a.tar && sha256sum a.tar`,
+    ]
+    const { text } = go(
+      'x.txt=1\ny.txt=22\n@push main',
+      file('push', job('one', steps) + job('two', steps, '    needs: one\n')),
+    )
+    return {
+      sums: [...text.matchAll(/^ {4}([0-9a-f]{64}) /gm)].map((m) => m[1]),
+      rows: [...text.matchAll(/^ {4}(-rw.*)$/gm)].map((m) => m[1]),
+    }
+  }
+  const loose = pack(''),
+    still = pack('--sort=name --mtime=2026-01-01')
+  assert.notEqual(loose.sums[0], loose.sums[1])
+  assert.equal(still.sums[0], still.sums[1])
+  assert.equal(still.rows.length, 4)
+  // Laid out like GNU tar does it
+  assert.match(still.rows[0], /^-rw-r--r-- runner\/runner +2 2026-01-01 00:00:00 x\.txt$/)
+})
+
+test('a laptop can sign in to the cloud, and a missing deployment can be ignored', () => {
+  const says = (before, code) => printed(desk({ before, code }))
+  assert.match(says('@laptop cloud\nx=1', 'cloud whoami'), /jonna/)
+  assert.doesNotMatch(says('@laptop\nx=1', 'cloud whoami'), /jonna/)
+  const { runs, text } = go(
+    'x=1\n@kube\n@push main',
+    file(
+      'push',
+      job('calm', ['run: kubectl delete deployment lift --ignore-not-found']) +
+        job('loud', ['run: kubectl delete deployment lift']),
+    ),
+  )
+  assert.deepEqual(states(runs[0]), { calm: 'ok', loud: 'bad' })
+  assert.match(text, /deployments\.apps "lift" not found/)
 })

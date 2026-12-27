@@ -30,7 +30,7 @@ export default {
     ),
     hands(
       'Ask the ride book',
-      'Each ride of the season is a row in this table. The query works out four of the five numbers for all of them together. \`hours\` is the way from the commit to the summit, \`bad\` the share of bad rides in percent, and \`down\` the minutes until it worked again. Is Arven getting better?',
+      'Each ride is a row in this table. The query works out four of the five numbers for the whole season. \`hours\` is the way from the commit to the summit, \`bad\` the share of bad rides in percent, and \`down\` the minutes until it worked again. Is Arven getting better?',
       sql(
         `SELECT
   'season'                    AS month,   -- try: month

@@ -263,8 +263,8 @@ export const logbook: readonly string[] = (() => {
         'tests/test_ticket.py: KeyError',
         '',
       ][n % 5]
-    if (n < 898) return `FAILED tests/test_ticket.py::test_price_${516 + (n - 890) * 4} - KeyError`
-    if (n === 898) return '====== 53 failed, 612 passed in 94.21s ======'
+    if (n < 898) return `FAILED tests/test_ticket.py::test_price_${668 + (n - 890) * 4} - KeyError`
+    if (n === 898) return '====== 52 failed, 576 passed in 94.21s ======'
     if (n === 899) return ''
     return 'Error: Process completed with exit code 1.'
   }

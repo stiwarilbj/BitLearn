@@ -164,7 +164,8 @@ test('no page asks for an answer', () => {
     }
 })
 test('spelling is American throughout', () => {
-  const text = JSON.stringify(taught)
+  // GitHub’s own function has two Ls: cancelled()
+  const text = JSON.stringify(taught).replaceAll('cancelled()', '')
   const british =
     /\b(backwards|afterwards|towards|colour\w*|behaviour\w*|favour\w*|neighbour\w*|centre\w*|grey|learnt|analyse\w*|cancell(ed|ing)|modell(ed|ing)|labell(ed|ing)|summaris(e|es|ed|ing|ation)|optimis(e|es|ed|ing|ation)|normalis(e|es|ed|ing|ation)|organis(e|es|ed|ing|ation)|recognis(e|es|ed|ing|ation))\b/i
   assert.equal(text.match(british)?.[0], undefined)

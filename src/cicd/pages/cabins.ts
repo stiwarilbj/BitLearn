@@ -526,7 +526,7 @@ And then there’s a hidden third one. Bisection finds the change, not the line.
 
 Look at what the size of a release does to the search. That’s a good part of the reason why small cabins are worth it.`,
         lengths(
-          'One change per release:0|Eight changes:3|Sixty-four changes:6|A thousand changes:10',
+          'Two changes per release:1|Eight changes:3|Sixty-four changes:6|A thousand changes:10',
           'tests',
           'Tests until you know which change it was',
         ),

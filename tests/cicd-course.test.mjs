@@ -11,22 +11,22 @@ import { pagesOf } from '../src/read/screens.ts'
 import { sims } from '../src/sims/model.ts'
 import { rules } from '../src/sims/goal.ts'
 import { repaired } from '../src/run/model.ts'
-import { kernel } from '../src/run/pipelines/run.ts'
+import { flow } from '../src/run/flow/run.ts'
 
 const { lessons } = pipelines
 const texts = (x) =>
   typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(texts) : []
 
-test('nine units with 72 lessons, with the IDs that saved work relies on', () => {
-  assert.equal(lessons.length, 72)
-  assert.equal(new Set(lessons.map((l) => l.title)).size, 72)
+test('six units with 48 lessons, with the IDs that saved work relies on', () => {
+  assert.equal(lessons.length, 48)
+  assert.equal(new Set(lessons.map((l) => l.title)).size, 48)
   assert.deepEqual(
     lessons.map((l) => l.id),
-    Array.from({ length: 72 }, (_, i) => i + 1861),
+    Array.from({ length: 48 }, (_, i) => i + 1933),
   )
   for (const l of lessons) {
     assert.equal(courseOf(l.id), pipelines)
-    assert.equal(isLast(l.id), l.id === 1932)
+    assert.equal(isLast(l.id), l.id === 1980)
     assert(taught[l.id], l.id + ' has no pages')
   }
   cicdUnits.forEach((_, unit) => {
@@ -39,7 +39,7 @@ test('nine units with 72 lessons, with the IDs that saved work relies on', () =>
 })
 test('progress in this course can be saved and read again', () => {
   const p = empty()
-  for (const id of [1861, 1890, 1932]) p.work[id] = { step: 1, answer: '', at: 1 }
+  for (const id of [1933, 1955, 1980]) p.work[id] = { step: 1, answer: '', at: 1 }
   assert.deepEqual(JSON.parse(JSON.stringify(validate(p))), p)
 })
 test('every special word is explained once and used', () => {
@@ -64,9 +64,9 @@ test('each lesson has its own opening, its own ending and its own programs', () 
   }
   assert.equal(new Set(starts).size, starts.length)
   assert.equal(new Set(codes).size, codes.length)
-  assert(codes.length >= 72)
+  assert(codes.length >= 48)
 })
-test('nine interviews that each fill 45 minutes, one for each unit', () => {
+test('six interviews that each fill 45 minutes, one for each unit', () => {
   assert.equal(cases.length, cicdUnits.length)
   assert.equal(new Set(cases.map((c) => c.title)).size, cases.length)
   assert.deepEqual([phases[0][1], phases.at(-1)[2]], [0, 45])
@@ -135,24 +135,25 @@ test('the numbers of a case hold for every position of its sliders', () => {
   const at = (n, ...v) => cases[n].math(v).map((r) => r[1])
   // Calculated by hand from the numbers that each interview starts with
   const starts = [
-    ['9 days', '4 h', '22 h', '10 times'],
-    ['1.2 ms', '39 ms', '8.6 ms', '16 ms'],
-    ['81%', '50', '655', '8%'],
-    ['4.8 TB', '1.6 s', '6.7 ms', '8.9 h'],
-    ['360 million', '360 ms', '659,184', '955 µs'],
-    ['120 million', '77 ms', '37 ms', '0.2%'],
-    ['22%', '741', '9', '$814,680'],
-    ['70 GB', '2 GB', '118 GB', '3'],
-    ['460 ms', '799 ms', '32%', '325'],
+    ['90', '36%', '15 days', '44 h'],
+    ['52 min', '5.7 min', '38 h', '11 h per day'],
+    ['33%', '26', '7.9 h', '5%'],
+    ['440', '40', '6.7 h', '29 h'],
+    ['1,250', '5,964', '4.8 h', '24'],
+    ['23 people', '9.5 people', '8 people, $960,000', '101 teams'],
   ]
   for (const [n, want] of starts.entries())
     assert.deepEqual(at(n, ...cases[n].dials.map((d) => d.start)), want, cases[n].title)
-  // A crew of one never waits for others. With 32, five long cases in a hundred reach four of five crews.
-  assert.equal(at(2, 5, 800, 10, 32)[0], Math.round(100 * (1 - 0.95 ** 32)) + '%')
-  // If nothing waits around the network, every card works all the time.
-  assert.deepEqual(at(6, 40, 3, 0, 12).slice(0, 3), ['100%', '3,333', '40'])
-  // Twice the network halves the time for the ring: the 476 of the last interview
-  assert.equal(at(8, 1024, 400, 10, 15)[3], '476')
+  // The table of the first twist: the same 90 changes, but more or fewer of them at a time
+  assert.deepEqual(
+    [0.5, 1, 4, 20].map((r) => at(0, 90, 5, r, 44)[1]),
+    [180, 90, 22.5, 4.5].map((n) => Math.round(100 * (1 - 0.995 ** n)) + '%'),
+  )
+  // A test that fails in one of four tries, and may be repeated
+  assert.deepEqual(
+    [1, 2, 4].map((n) => +(100 * (1 - 0.25 ** n)).toFixed(1)),
+    [75, 93.8, 99.6],
+  )
 })
 test('every case ends with a simulator and a goal that can be measured', () => {
   for (const { title, model } of cases) {
@@ -196,33 +197,32 @@ test('every step and every change of an interview comes with a sketch', () => {
     for (const a of [...c.looks, ...c.twists.map((t) => t.look)])
       assert(
         'table' in a ||
-          ['columns', 'code', 'strip', 'shifts', 'mosaic', 'crew', 'trolley', 'tables', 'roof'].includes(
-            a.art,
-          ),
+          ['columns', 'code', 'strip', 'shifts', 'jobs', 'fleet', 'waffle'].includes(a.art),
         c.title + ': ' + a.art,
       )
   }
 })
-test('every program for the GPU starts with something to change, and reaches its goal', () => {
-  const kinds = new Set()
-  const others = []
+test('every workflow starts with something to change, and does what it should afterward', () => {
   let count = 0
+  const others = new Set()
   for (const l of lessons)
     for (const { act } of pagesOf(taught[l.id])) {
       if (act?.touch !== 'run') continue
-      if (act.lang !== 'pipelines') {
-        others.push(l.id)
+      if (act.lang !== 'flow') {
+        others.add(act.lang)
         continue
       }
-      const all = kernel(act.code, act.before),
-        then = kernel(repaired(act), act.before)
-      for (const e of then) for (const k of Object.keys(e)) kinds.add(k)
+      const now = flow(act.before, act.code),
+        then = flow(act.before, repaired(act))
       assert(!then.some((e) => e.error), l.id + ': ' + JSON.stringify(then.find((e) => e.error)))
-      assert.notDeepEqual(all, then, l.id + ' changes nothing')
+      assert.notDeepEqual(now, then, l.id + ' changes nothing')
+      // There’s a picture of the runs, not only text.
+      assert(
+        then.some((e) => e.flow),
+        l.id + ' has no run to look at',
+      )
       count++
     }
-  assert.equal(count + others.length, 72)
-  assert(others.length <= 5, others.join())
-  // Pictures, numbers, timelines and printed lines: more than one kind of result
-  for (const k of ['pic', 'meter', 'tracks', 'out']) assert(kinds.has(k), k)
+  assert(count >= 24, String(count))
+  assert(others.size >= 3, [...others].join())
 })

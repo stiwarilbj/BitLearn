@@ -149,7 +149,7 @@ const labs = [
   [
     'Code playground',
     'code',
-    'Edit and run examples in Python, JavaScript, SQL, HTML, C, the shell and CUDA, or experiment with a Dockerfile or Kubernetes manifest',
+    'Edit and run examples in Python, JavaScript, SQL, HTML, C, the shell and CUDA, or experiment with a Dockerfile, a Kubernetes manifest or a GitHub Actions workflow',
     8,
   ],
 ] as const

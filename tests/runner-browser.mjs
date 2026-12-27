@@ -61,6 +61,10 @@ const jobs = {
       shell: ['echo one two three | wc -w', /3$/],
       sql: ['SELECT 40 + 2 AS answer;', /42/],
       gpu: ['int main() {\n  printf("%d", 6 * 7);\n}', '42'],
+      flow: [
+        'on: push\njobs:\n  sum:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo $((6 * 7))\n',
+        /^ *42$/m,
+      ],
       threads: [
         'import threading\nt = threading.Thread(target=lambda: print(6 * 7))\nt.start()\nt.join()',
         /^42\nThe only possible order/,

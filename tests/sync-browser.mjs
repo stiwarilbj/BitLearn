@@ -198,6 +198,7 @@ try {
     [1804, 'compiler-design'],
     [1860, 'concurrency'],
     [1932, 'gpu'],
+    [1980, 'ci-cd'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)
