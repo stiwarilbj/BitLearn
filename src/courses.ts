@@ -238,6 +238,7 @@ import { harborLessons, harborUnits, type HarborLesson } from './docker/course.t
 import { nativeLessons, nativeUnits, type NativeLesson } from './native/course.ts'
 import { compilerLessons, compilerUnits, type CompilerLesson } from './compiler/course.ts'
 import { concurrencyLessons, concurrencyUnits, type ConcurrencyLesson } from './concurrency/course.ts'
+import { gpuLessons, gpuUnits, type GpuLesson } from './gpu/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -297,6 +298,19 @@ export const concurrency = {
 export function isConcurrency(l: Lesson): l is ConcurrencyLesson {
   return 'concurrency' in l
 }
+export const gpu = {
+  path: 'gpu',
+  title: 'GPU Architecture and Parallel Computing',
+  lessons: gpuLessons,
+  units: gpuUnits,
+  art: './gpu.webp',
+  alt: 'A fish made of colorful mosaic stones, and small robot arms that lay the last ones together',
+  intro:
+    'Eight million stones for the wall of a new station, and a crew of thousands that all follow the same recipe. Write real kernels, watch every lane of a warp, fill the trolleys from the warehouse, and find out why a GPU is quick, and when it isn’t.',
+}
+export function isGpu(l: Lesson): l is GpuLesson {
+  return 'gpu' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -327,6 +341,7 @@ export const courses = [
   native,
   compiler,
   concurrency,
+  gpu,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -353,6 +368,7 @@ export const allLessons = [
   ...nativeLessons,
   ...compilerLessons,
   ...concurrencyLessons,
+  ...gpuLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -381,6 +397,7 @@ export function courseOf(id?: number) {
   if (isNative(lesson)) return native
   if (isCompiler(lesson)) return compiler
   if (isConcurrency(lesson)) return concurrency
+  if (isGpu(lesson)) return gpu
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

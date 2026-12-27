@@ -1,5 +1,6 @@
 import type { Box, Knot, Path, State } from './plan.ts'
 import type { Role, Shift, Tie, Wall } from './stage.ts'
+import { mosaicOf, sidesOf, teamsOf, type Mosaic, type Side, type Team } from './stones.ts'
 import { curly } from './quotes.ts'
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
@@ -97,6 +98,18 @@ export type Art =
       say: string
       end?: number
     }
+  | { art: 'mosaic'; walls: Mosaic[]; names: string[]; say: string }
+  | { art: 'crew'; rows: Team[]; wide: number; say: string }
+  | { art: 'trolley'; rows: Team[]; say: string }
+  | { art: 'die'; kinds: ('cpu' | 'gpu')[]; say: string }
+  | {
+      art: 'roof'
+      peak: number
+      wide: number
+      dots: { name: string; per: number; at?: number; hot?: boolean }[]
+      say: string
+    }
+  | { art: 'tables'; sides: Side[]; signs: string[]; say: string }
   | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
   | {
       art: 'mock'
@@ -851,6 +864,54 @@ export const shifts = (s: string, unit = '', mark = '', say = '', end?: number):
   say: curly(say),
 })
 
+// Walls made of stones: mosaic('fish 32x20', 'laid 40', 'After an hour'). Several walls stand between
+// semicolons, with an equals sign after their names: mosaic('Now=sun 24x16; Later=sun 24x16', 'laid 30;')
+export const mosaic = (s: string, how = '', say = ''): Art => {
+  const all = s.split(';').map((x) => x.trim().match(/^(?:(.*)=)?(.*)$/)!),
+    ways = how.split(';')
+  return {
+    art: 'mosaic',
+    walls: all.map((m, i) => mosaicOf(m[2], (ways[i] ?? ways[0]).trim())),
+    names: all.map((m) => curly(m[1] ?? '')),
+    say: curly(say),
+  }
+}
+// A crew that follows one voice: crew('Lift:all|coral# Polish:0-7:the others wait', 'Who works', 16)
+export const crew = (s: string, say = '', wide = 32): Art => ({
+  art: 'crew',
+  rows: teamsOf(curly(s), wide),
+  wide,
+  say: curly(say),
+})
+// Trolleys with 32 stones each: trolley('In a row:0-31|Every other:0-31/2')
+export const trolley = (s: string, say = ''): Art => ({
+  art: 'trolley',
+  rows: teamsOf(curly(s), 32),
+  say: curly(say),
+})
+export const die = (kinds: string, say = ''): Art => ({
+  art: 'die',
+  kinds: list(kinds) as ('cpu' | 'gpu')[],
+  say: curly(say),
+})
+// The roofline, in billions of sums and GB per second: roof(82600, 1008, 'Add two pictures:0.17:120!')
+export const roof = (peak: number, wide: number, dots: string, say = ''): Art => ({
+  art: 'roof',
+  peak,
+  wide,
+  dots: list(curly(dots)).map((d) => {
+    const [name, per, at] = d.replace(/!$/, '').split(':')
+    return { name, per: +per, at: at ? +at : undefined, hot: d.endsWith('!') }
+  }),
+  say: curly(say),
+})
+// Tables of numbers: tables('A:4x4:row 1|B:4x4:col 2|C:4x4:cell 1 2', '×|=')
+export const tables = (s: string, signs = '', say = ''): Art => ({
+  art: 'tables',
+  sides: sidesOf(curly(s)),
+  signs: list(signs),
+  say: curly(say),
+})
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }
 export const table = (s: string): Show => ({ table: s })

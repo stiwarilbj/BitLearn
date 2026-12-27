@@ -23,6 +23,7 @@ import { Anatomy, Belt, Folders, Keys, Term } from './Term'
 import { Buffer, Header, Panel, Pulse, Slants, Topo } from './Topo'
 import { BoxesArt, FilmArt, StatesArt, TwigArt } from './Twigs'
 import { KnotsArt, PlaneArt, ShiftsArt, StageArt } from './Strings'
+import { CrewArt, DieArt, MosaicArt, RoofArt, TablesArt, TrolleyArt } from './Stones'
 import { Atlas, Bits, Cascade, Letter, Nest } from './Net'
 import { Beats, Glimpse, Hills, React, Slices, Strokes } from './People'
 import { Wire } from './Wire'
@@ -617,6 +618,18 @@ export function Illustration({ a }: { a: Art }) {
       return <FilmArt a={a} />
     case 'stage':
       return <StageArt a={a} />
+    case 'mosaic':
+      return <MosaicArt a={a} />
+    case 'crew':
+      return <CrewArt a={a} />
+    case 'trolley':
+      return <TrolleyArt a={a} />
+    case 'die':
+      return <DieArt a={a} />
+    case 'roof':
+      return <RoofArt a={a} />
+    case 'tables':
+      return <TablesArt a={a} />
     case 'plane':
       return <PlaneArt a={a} />
     case 'knots':

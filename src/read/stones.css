@@ -1,0 +1,319 @@
+/* Pictures of the GPU course */
+.sn-art {
+  width: 100%;
+  margin: 0;
+}
+.sn-art figcaption {
+  margin-top: 0.5em;
+  color: var(--soft);
+  font-size: 0.86em;
+  text-align: center;
+}
+.sn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  justify-content: center;
+}
+.sn-row > div {
+  display: grid;
+  flex: 1 1 200px;
+  gap: 4px;
+  justify-items: center;
+  max-width: 420px;
+}
+.sn-row > div > span {
+  font-size: 0.9em;
+  font-weight: 650;
+  text-align: center;
+}
+.sn-wall {
+  display: block;
+  width: 100%;
+  max-height: 330px;
+}
+.sn-wall .mortar {
+  fill: #d8d3c6;
+}
+.dark .sn-wall .mortar {
+  fill: #35373e;
+}
+.sn-wall .open {
+  fill: color-mix(in srgb, #fffaf0 70%, #d8d3c6);
+}
+.dark .sn-wall .open {
+  fill: #24262c;
+}
+.sn-wall .dim {
+  opacity: 0.32;
+}
+.sn-wall .block {
+  fill: none;
+  stroke: #15171b;
+  stroke-width: calc(var(--thick) * 1.6px);
+}
+.dark .sn-wall .block {
+  stroke: #fff;
+}
+.sn-wall .block.hot {
+  stroke-width: calc(var(--thick) * 3.4px);
+}
+.sn-wall text {
+  fill: #15171b;
+  stroke: #fffaf0;
+  stroke-width: calc(var(--thick) * 4px);
+  paint-order: stroke;
+  font-weight: 750;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.sn-lanes {
+  display: grid;
+  grid-template-columns: repeat(var(--wide), minmax(0, 1fr));
+  gap: clamp(1px, 0.3cqw, 3px);
+  align-items: center;
+}
+.sn-lanes i {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  max-height: 22px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 50% 50% 30% 30%;
+}
+.sn-lanes .on {
+  border-color: #15171b;
+  background: var(--tone);
+}
+.dark .sn-lanes .on {
+  border-color: var(--tone);
+}
+.sn-crew,
+.sn-trolleys {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sn-crew li,
+.sn-trolleys li {
+  display: grid;
+  grid-template-columns: minmax(5.5em, 9.5em) minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: center;
+  line-height: 1.2;
+}
+.sn-crew li > span:first-child,
+.sn-trolleys li > span:first-child {
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.sn-crew small,
+.sn-trolleys small {
+  grid-column: 2;
+  color: var(--soft);
+  font-size: 0.82em;
+}
+.sn-crew small:empty,
+.sn-trolleys small:empty {
+  display: none;
+}
+.sn-trolley {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 7px;
+  padding: 4px;
+  border: 2px solid #15171b;
+  border-radius: 5px;
+  background: #fffaf0;
+}
+.dark .sn-trolley {
+  border-color: #b9bcc5;
+  background: #2a2c33;
+}
+.sn-trolley::before,
+.sn-trolley::after {
+  position: absolute;
+  bottom: -8px;
+  left: 9%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #15171b;
+  content: '';
+}
+.sn-trolley::after {
+  right: 9%;
+  left: auto;
+}
+.dark .sn-trolley::before,
+.dark .sn-trolley::after {
+  background: #b9bcc5;
+}
+.sn-trolley b {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+}
+.sn-trolley i {
+  height: clamp(9px, 2.2cqw, 15px);
+  border-radius: 2px;
+  background: color-mix(in srgb, #15171b 13%, #fffaf0);
+}
+.dark .sn-trolley i {
+  background: #474a54;
+}
+.sn-trolley i.on,
+.dark .sn-trolley i.on {
+  background: var(--tone);
+}
+.sn-die {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+}
+.sn-die .body {
+  fill: #fffaf0;
+  stroke: #15171b;
+  stroke-width: 3;
+}
+.dark .sn-die .body {
+  fill: #2a2c33;
+  stroke: #b9bcc5;
+}
+.sn-die .look {
+  fill: #ffcf4a;
+}
+.sn-die .sum {
+  fill: #4cc38a;
+}
+.sn-die .cache {
+  fill: #ffa58e;
+}
+.sn-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  justify-content: center;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 0.86em;
+  list-style: none;
+}
+.sn-key li::before {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  background: var(--dot);
+  content: '';
+}
+.sn-key .sum {
+  --dot: #4cc38a;
+}
+.sn-key .look {
+  --dot: #ffcf4a;
+}
+.sn-key .cache {
+  --dot: #ffa58e;
+}
+.sn-roof {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.sn-roof text {
+  fill: var(--ink);
+  font-size: 13px;
+  text-anchor: middle;
+}
+.sn-roof .top {
+  font-weight: 650;
+  text-anchor: end;
+}
+.sn-roof .rule {
+  stroke: var(--line);
+}
+.sn-roof .under {
+  fill: color-mix(in srgb, #6f9dff 14%, transparent);
+}
+.sn-roof .line {
+  fill: none;
+  stroke: #3f7de8;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.sn-roof .dot path {
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.sn-roof .dot circle {
+  fill: #ffcf4a;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.sn-roof .hot circle {
+  fill: #ff7f5c;
+}
+.sn-roof .dot text {
+  text-anchor: inherit;
+  font-weight: 650;
+}
+.sn-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+.sn-tables > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.sn-tables > div > span {
+  display: grid;
+  gap: 4px;
+  width: calc(var(--cols) * clamp(12px, 3.6cqw, 22px));
+}
+.sn-tables small {
+  font-size: 0.86em;
+  font-weight: 650;
+  text-align: center;
+  white-space: nowrap;
+  justify-self: center;
+}
+.sn-table {
+  display: block;
+  width: 100%;
+}
+.sn-table rect {
+  fill: color-mix(in srgb, var(--ink) 10%, var(--bg));
+}
+.sn-table .hot {
+  fill: #ff8f74;
+}
+.sn-table text {
+  fill: var(--ink);
+  font-size: 10px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+.sn-table .hot + text {
+  fill: #15171b;
+}
+@container (max-width: 520px) {
+  .sn-crew li,
+  .sn-trolleys li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sn-crew small,
+  .sn-trolleys small {
+    grid-column: 1;
+  }
+}

@@ -9,6 +9,7 @@ const shelves: Record<string, () => Promise<Shelf>> = {
   'cloud-native-architecture': () => import('../native/pages/index.ts'),
   'compiler-design': () => import('../compiler/pages/index.ts'),
   concurrency: () => import('../concurrency/pages/index.ts'),
+  gpu: () => import('../gpu/pages/index.ts'),
   'web-applications': () => import('../webapp/pages/index.ts'),
   'scalability-security-and-reliability': () => import('../scale/pages/index.ts'),
   networking: () => import('../networking/pages/index.ts'),

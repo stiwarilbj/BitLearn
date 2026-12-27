@@ -12,6 +12,7 @@ import { HarborIcon } from './docker/Art'
 import { NativeIcon } from './native/Art'
 import { CompilerIcon } from './compiler/Art'
 import { ConcurrencyIcon } from './concurrency/Art'
+import { GpuIcon } from './gpu/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -60,6 +61,7 @@ import {
   isNative,
   isCompiler,
   isConcurrency,
+  isGpu,
   networks,
   scale,
   webapps,
@@ -68,6 +70,7 @@ import {
   native,
   compiler,
   concurrency,
+  gpu,
   isTerminal,
   people,
   internet,
@@ -110,7 +113,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isConcurrency(l) && !l.last ? (
+      {isGpu(l) && !l.last ? (
+        <GpuIcon unit={l.unit} step={l.step} />
+      ) : isConcurrency(l) && !l.last ? (
         <ConcurrencyIcon unit={l.unit} step={l.step} />
       ) : isCompiler(l) && !l.last ? (
         <CompilerIcon unit={l.unit} step={l.step} />
@@ -164,6 +169,7 @@ export function Row({
             isNative(l) ||
             isCompiler(l) ||
             isConcurrency(l) ||
+            isGpu(l) ||
             l.id % 8 === 0
               ? 7
               : l.unit === 0
@@ -214,6 +220,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             native,
             compiler,
             concurrency,
+            gpu,
           ].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
@@ -277,6 +284,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === concurrency && (
           <a className="mock-start" href="#labs/concurrency-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === gpu && (
+          <a className="mock-start" href="#labs/gpu-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -555,6 +567,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === concurrency && (
         <a className="mock-start" href="#labs/concurrency-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === gpu && (
+        <a className="mock-start" href="#labs/gpu-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}
