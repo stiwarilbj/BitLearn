@@ -861,6 +861,13 @@ export type Sims = {
   rebuildit: {}
   bornagain: {}
   lastline: {}
+  weave: {}
+  doorcount: {}
+  howshows: {}
+  luckystreak: {}
+  gapfinder: {}
+  whoshares: {}
+  allshows: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5373,6 +5380,49 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Follow a line through all desks, and turn down the improvements that change its meaning',
     course: 'Compiler Design',
     numbers: 'good bad caught',
+  },
+  weave: {
+    name: 'Two hands, one stage',
+    about: 'Be the scheduler for two puppeteers and collect every show their scripts can turn into.',
+    course: 'Concurrency',
+    numbers: 'a tiny model with two scripts of two moves',
+  },
+  doorcount: {
+    name: 'Two doors, one wall',
+    about: 'Two people count visitors on the same wall, move by move, and you choose who’s next.',
+    course: 'Concurrency',
+    numbers: 'real results of every order of reads and writes',
+  },
+  howshows: {
+    name: 'How many shows?',
+    about: 'Set how many moves everyone has and watch the number of possible orders explode.',
+    course: 'Concurrency',
+    numbers: 'exact counts',
+  },
+  luckystreak: {
+    name: 'A thousand good rehearsals',
+    about: 'Change the size of a gap in the code and compare rehearsals with a whole season.',
+    course: 'Concurrency',
+    numbers: 'chances calculated from the size of the gap',
+  },
+  gapfinder: {
+    name: 'The gap between look and grab',
+    about: 'Slide one visitor into the other one’s gap, then close the gap.',
+    course: 'Concurrency',
+    numbers: 'a timeline of two visitors',
+  },
+  whoshares: {
+    name: 'Whose is it?',
+    about:
+      'Decide what two people share while they count, and see how many orders and results are left.',
+    course: 'Concurrency',
+    numbers: 'every order of the shown program',
+  },
+  allshows: {
+    name: 'The map of all shows',
+    about: 'See every situation that a small program can get into, and the way that leads to a bad one.',
+    course: 'Concurrency',
+    numbers: 'a complete search through the shown program',
   },
 }
 export type Sim<K extends SimName = SimName> = {

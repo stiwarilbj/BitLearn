@@ -752,6 +752,13 @@ const views: { [K in SimName]: View<K> } = {
   rebuildit: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.RebuilditSim }))),
   bornagain: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.BornagainSim }))),
   lastline: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.LastlineSim }))),
+  weave: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.WeaveSim }))),
+  doorcount: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.DoorcountSim }))),
+  howshows: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.HowshowsSim }))),
+  luckystreak: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.LuckystreakSim }))),
+  gapfinder: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.GapfinderSim }))),
+  whoshares: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.WhosharesSim }))),
+  allshows: lazy(() => import('./Weave.tsx').then((m) => ({ default: m.AllshowsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

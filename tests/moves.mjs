@@ -1440,6 +1440,15 @@ export const moves = {
   '1803 Minnow in your browser': 'Minnow code=repeat 3 { flash(2) }',
   '1804 Five suggestions, one signature':
     'Times 8 with a shift > Something minus itself > Plus nothing > Halve with a shift > Try −10 to 10 > Halve with a shift > Times 8 and back again > Try the extremes > Times 8 and back again',
+  '1805 You decide who’s next':
+    'Ivo’s move > Ivo’s move > Mara’s move > Mara’s move > Next show > Ivo’s move > Mara’s move > Ivo’s move > Mara’s move > Next show > Ivo’s move > Mara’s move > Mara’s move > Ivo’s move > Next show > Mara’s move > Ivo’s move > Ivo’s move > Mara’s move > Next show > Mara’s move > Ivo’s move > Mara’s move > Ivo’s move > Next show > Mara’s move > Mara’s move > Ivo’s move > Ivo’s move',
+  '1806 Lose somebody':
+    'Ivo’s move > Mara’s move*4 > Ivo’s move > Mara’s move > Ivo’s move*4 > Mara’s move',
+  '1807 Count without counting': 'Ivo’s moves=10 > Mara’s moves=10 > Moves tied together=5',
+  '1808 Rehearse a thousand times': 'Gap between reading and writing=1 > Rehearse another 1,000',
+  '1809 Find the gap': 'Mara comes at=3.5 > Both in one single move',
+  '1810 One for both, or one each?': 'One count for both > One person for both > Both write into total',
+  '1811 The map of all shows': 'Ending 1, wrong > Only with the crown on your head',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

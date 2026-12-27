@@ -237,6 +237,7 @@ import { cloudLessons, cloudUnits, type CloudLesson } from './cloud/course.ts'
 import { harborLessons, harborUnits, type HarborLesson } from './docker/course.ts'
 import { nativeLessons, nativeUnits, type NativeLesson } from './native/course.ts'
 import { compilerLessons, compilerUnits, type CompilerLesson } from './compiler/course.ts'
+import { concurrencyLessons, concurrencyUnits, type ConcurrencyLesson } from './concurrency/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -283,6 +284,19 @@ export const compiler = {
 export function isCompiler(l: Lesson): l is CompilerLesson {
   return 'compiler' in l
 }
+export const concurrency = {
+  path: 'concurrency',
+  title: 'Concurrency',
+  lessons: concurrencyLessons,
+  units: concurrencyUnits,
+  art: './concurrency.webp',
+  alt: 'A small puppet theater with a fox and a king on strings, held by two hands from above',
+  intro:
+    'Two hands, one stage, and nobody has said who goes first. Play every possible show of a small puppet theater, find the ones that go wrong, and fix them with locks, cues, letters and one person with many puppets.',
+}
+export function isConcurrency(l: Lesson): l is ConcurrencyLesson {
+  return 'concurrency' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -312,6 +326,7 @@ export const courses = [
   harbor,
   native,
   compiler,
+  concurrency,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -337,6 +352,7 @@ export const allLessons = [
   ...harborLessons,
   ...nativeLessons,
   ...compilerLessons,
+  ...concurrencyLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -364,6 +380,7 @@ export function courseOf(id?: number) {
   if (isHarbor(lesson)) return harbor
   if (isNative(lesson)) return native
   if (isCompiler(lesson)) return compiler
+  if (isConcurrency(lesson)) return concurrency
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

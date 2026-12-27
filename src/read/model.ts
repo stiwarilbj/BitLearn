@@ -1,4 +1,5 @@
 import type { Box, Knot, Path, State } from './plan.ts'
+import type { Role, Shift, Tie, Wall } from './stage.ts'
 import { curly } from './quotes.ts'
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
@@ -76,6 +77,19 @@ export type Art =
   | { art: 'states'; states: State[]; paths: Path[]; hot: string[]; say: string }
   | { art: 'boxes'; boxes: Box[]; hot: string[]; say: string }
   | { art: 'film'; rows: string[][] }
+  | { art: 'stage'; roles: Role[]; closed: number; dark: boolean; say: string }
+  | {
+      art: 'plane'
+      x: string[]
+      y: string[]
+      names: [string, string]
+      walls: Wall[]
+      path: string
+      doom: boolean
+      say: string
+    }
+  | { art: 'knots'; nodes: string[]; ties: Tie[]; say: string }
+  | { art: 'shifts'; rows: Shift[]; unit: string; mark?: { at: number; say: string }; say: string }
   | { art: 'keys'; groups: { who: string; on: string }[]; folder: boolean }
   | {
       art: 'mock'
@@ -767,6 +781,67 @@ export const boxes = (s: string, paths: string, hot = '', say = ''): Art => ({
 })
 // The lamp of the lighthouse: film('slow:6 -2 6|quick:1 -1 1:a comment'). A minus means darkness.
 export const film = (s: string): Art => ({ art: 'film', rows: list(s).map((r) => r.split(':')) })
+// The puppet theater: stage('fox:Ivo:Boo!|king:Mara:Who’s there?'). A star means that the puppet is missing.
+// The curtain closes from 0 to 1, and a minus in front of the number switches off the light.
+export const stage = (s: string, say = '', closed = 0, dark = false): Art => ({
+  art: 'stage',
+  roles: list(curly(s)).map((r) => {
+    const [who, hand = '', words = ''] = r.split(':')
+    return { who: who.replace('*', ''), hand, say: words, gone: who.endsWith('*') }
+  }),
+  closed,
+  dark,
+  say: curly(say),
+})
+// All orders of two threads as a map. Walls are ranges of finished steps in which both can’t be at once:
+// plane('Ivo:take crown|speak|give back', 'Mara:take crown|…', '1-2:1-2:both wear it', 'RRRUUU')
+export const plane = (x: string, y: string, walls = '', path = '', say = '', doom = false): Art => {
+  const [[one, a], [two, b]] = [head(x), head(y)],
+    pair = (s: string) => s.split('-').map(Number) as [number, number]
+  return {
+    art: 'plane',
+    names: [one, two],
+    x: list(a),
+    y: list(b),
+    walls: some(walls).map((w) => {
+      const [x, y, say] = w.split(':')
+      return { x: pair(x), y: pair(y), say }
+    }),
+    path,
+    doom,
+    say: curly(say),
+  }
+}
+// Who has what and who wants what. Things start with a #, and a question mark means wanting:
+// knots('Ivo|#Sword|Mara|#Crown', 'Ivo>Crown has|Ivo>Sword? wants')
+export const knots = (nodes: string, ties: string, say = ''): Art => ({
+  art: 'knots',
+  nodes: list(nodes),
+  ties: list(ties).map((t) => {
+    const [, from, to, wants, hot, text] = t.match(/^(.+?)>([^\s?!]+)(\?)?(!)?\s*(.*)$/)!
+    return { from, to, wants: !!wants, hot: !!hot, say: text || undefined }
+  }),
+  say: curly(say),
+})
+// Who works when: shifts('Ivo:0-3 Carve;3-5? waits|Mara:0-2 Paint', 'h'). A ? is waiting, a ! is bad news,
+// a * is the bar to look at. `mark` draws a line: '5 Done'.
+export const shifts = (s: string, unit = '', mark = '', say = ''): Art => ({
+  art: 'shifts',
+  unit,
+  mark: mark ? { at: parseFloat(mark), say: curly(mark.replace(/^\S+ /, '')) } : undefined,
+  rows: list(s).map((r) => {
+    const [name, bars] = head(r)
+    return {
+      name,
+      bars: bars.split(';').map((b) => {
+        const [, from, to, sign, text] = b.trim().match(/^([\d.]+)-([\d.]+)([?!*])?\s*(.*)$/)!
+        const kind = ({ '?': 'wait', '!': 'bad', '*': 'hot' } as const)[sign as '?']
+        return { from: +from, to: +to, kind, say: text ? curly(text) : undefined }
+      }),
+    }
+  }),
+  say: curly(say),
+})
 
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }

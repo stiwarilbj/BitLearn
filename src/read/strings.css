@@ -1,0 +1,176 @@
+/* The puppet theater of Concurrency */
+.st-art {
+  width: 100%;
+  margin: 0;
+}
+.st-art figcaption {
+  margin-top: 0.5em;
+  color: var(--soft);
+  font-size: 0.86em;
+  text-align: center;
+}
+.st-stage,
+.st-plane,
+.st-knots,
+.st-shifts {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+.st-stage {
+  stroke: #15171b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-stage text,
+.st-plane text,
+.st-knots text,
+.st-shifts text {
+  fill: #15171b;
+  stroke: none;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.st-puppet {
+  stroke: #15171b;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-puppet.gone {
+  opacity: 0.22;
+}
+.st-stage .string {
+  fill: none;
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+.st-stage .cloth {
+  fill: #ff8f7d;
+}
+.st-plane .grid,
+.st-shifts .grid {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.st-plane text,
+.st-shifts text.name,
+.st-shifts text.tick,
+.st-shifts .mark text {
+  fill: var(--ink);
+}
+.st-plane text {
+  font-size: 13.5px;
+}
+.st-plane text.side,
+.st-shifts text.name {
+  text-anchor: end;
+}
+.st-plane text.who {
+  font-size: 15px;
+}
+.st-plane .axis {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-plane .wall {
+  fill: #ff8f7d;
+  fill-opacity: 0.55;
+  stroke: #e2583c;
+  stroke-width: 2.5;
+}
+.st-plane text.wallname {
+  fill: #15171b;
+  font-size: 14px;
+}
+.dark .st-plane text.wallname {
+  fill: #fff;
+}
+.st-plane .doom {
+  fill: #ffcf4a;
+  opacity: 0.6;
+}
+.st-plane .way {
+  fill: none;
+  stroke: #3f7de8;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-plane .here {
+  fill: #3f7de8;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.st-plane .end {
+  fill: #12a66a;
+}
+.st-knots .tie path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-knots .tie.wants path:first-child {
+  stroke-dasharray: 3 8;
+}
+.st-knots .tie.hot path {
+  stroke: #e2583c;
+}
+.st-knots .tie text {
+  fill: var(--ink);
+  stroke: var(--bg);
+  stroke-width: 6px;
+  paint-order: stroke;
+  font-size: 13.5px;
+}
+.st-knots .knot rect {
+  stroke: #15171b;
+  stroke-width: 3;
+}
+.st-knots .knot.gone {
+  opacity: 0.3;
+}
+.st-shifts .bar rect {
+  fill: #9fc3ff;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.st-shifts .bar.wait rect {
+  fill: none;
+  stroke: var(--dim);
+  stroke-dasharray: 4 5;
+}
+.st-shifts .bar.wait text {
+  fill: var(--soft);
+}
+.st-shifts .bar.bad rect {
+  fill: #ff8f7d;
+}
+.st-shifts .bar.hot rect {
+  fill: #ffcf4a;
+}
+.st-shifts .bar.done rect {
+  opacity: 0.55;
+}
+.st-shifts text {
+  font-size: 13px;
+}
+.st-shifts .tick {
+  font-weight: 500;
+}
+.st-shifts .now {
+  stroke: #e2583c;
+  stroke-width: 3;
+}
+.st-shifts .mark path {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}

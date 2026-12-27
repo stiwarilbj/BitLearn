@@ -32,6 +32,7 @@ import {
   harbor,
   native,
   compiler,
+  concurrency,
   databases,
   type Course,
 } from './courses'
@@ -59,6 +60,8 @@ import { nativeLinks } from './native/course'
 import { NativeIcon } from './native/Art'
 import { compilerLinks } from './compiler/course'
 import { CompilerIcon } from './compiler/Art'
+import { concurrencyLinks } from './concurrency/course'
+import { ConcurrencyIcon } from './concurrency/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -80,6 +83,7 @@ const CloudStudio = lazy(() => import('./cloud/Studio'))
 const HarborStudio = lazy(() => import('./docker/Studio'))
 const NativeStudio = lazy(() => import('./native/Studio'))
 const CompilerStudio = lazy(() => import('./compiler/Studio'))
+const ConcurrencyStudio = lazy(() => import('./concurrency/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
 const NetStudio = lazy(() => import('./net/Studio'))
@@ -157,6 +161,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^concurrency-[0-7]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <ConcurrencyStudio key={slug} unit={Number(slug.slice(12))} />
       </Suspense>
     )
   if (slug && /^compiler-(\d|1[0-3])$/.test(slug))
@@ -351,6 +361,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + databases.path)}>
         <Network /> Database concept map <ArrowRight />
+      </button>
+      <h2>{concurrency.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/concurrency-0')}>
+        <ConcurrencyIcon unit={0} job /> Concurrency interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + concurrency.path)}>
+        <Network /> Concurrency concept map <ArrowRight />
       </button>
       <h2>{compiler.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/compiler-0')}>
@@ -597,47 +614,49 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
-      : course === compiler
-        ? compilerLinks
-        : course === native
-          ? nativeLinks
-          : course === harbor
-            ? harborLinks
-            : course === clouds
-              ? cloudLinks
-              : course === webapps
-                ? webLinks
-                : course === scale
-                  ? scaleLinks
-                  : course === networks
-                    ? networkLinks
-                    : course === internet
-                      ? netLinks
-                      : course === people
-                        ? hciLinks
-                        : course === commands
-                          ? terminalLinks
-                          : course === interfaces
-                            ? uxLinks
-                            : course === intelligence
-                              ? aiLinks
-                              : course === agents
-                                ? agentLinks
-                                : course === design
-                                  ? designLinks
-                                  : course === concepts
-                                    ? conceptLinks
-                                    : course === architecture
-                                      ? archLinks
-                                      : course === operating
-                                        ? osLinks
-                                        : course === language
-                                          ? languageLinks
-                                          : course === dsa
-                                            ? interviewLinks
-                                            : course === systems
-                                              ? systemsLinks
-                                              : machineLinks
+      : course === concurrency
+        ? concurrencyLinks
+        : course === compiler
+          ? compilerLinks
+          : course === native
+            ? nativeLinks
+            : course === harbor
+              ? harborLinks
+              : course === clouds
+                ? cloudLinks
+                : course === webapps
+                  ? webLinks
+                  : course === scale
+                    ? scaleLinks
+                    : course === networks
+                      ? networkLinks
+                      : course === internet
+                        ? netLinks
+                        : course === people
+                          ? hciLinks
+                          : course === commands
+                            ? terminalLinks
+                            : course === interfaces
+                              ? uxLinks
+                              : course === intelligence
+                                ? aiLinks
+                                : course === agents
+                                  ? agentLinks
+                                  : course === design
+                                    ? designLinks
+                                    : course === concepts
+                                      ? conceptLinks
+                                      : course === architecture
+                                        ? archLinks
+                                        : course === operating
+                                          ? osLinks
+                                          : course === language
+                                            ? languageLinks
+                                            : course === dsa
+                                              ? interviewLinks
+                                              : course === systems
+                                                ? systemsLinks
+                                                : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

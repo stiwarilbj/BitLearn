@@ -22,6 +22,7 @@ import { Coded } from './Text'
 import { Anatomy, Belt, Folders, Keys, Term } from './Term'
 import { Buffer, Header, Panel, Pulse, Slants, Topo } from './Topo'
 import { BoxesArt, FilmArt, StatesArt, TwigArt } from './Twigs'
+import { KnotsArt, PlaneArt, ShiftsArt, StageArt } from './Strings'
 import { Atlas, Bits, Cascade, Letter, Nest } from './Net'
 import { Beats, Glimpse, Hills, React, Slices, Strokes } from './People'
 import { Wire } from './Wire'
@@ -614,6 +615,14 @@ export function Illustration({ a }: { a: Art }) {
       return <BoxesArt a={a} />
     case 'film':
       return <FilmArt a={a} />
+    case 'stage':
+      return <StageArt a={a} />
+    case 'plane':
+      return <PlaneArt a={a} />
+    case 'knots':
+      return <KnotsArt a={a} />
+    case 'shifts':
+      return <ShiftsArt a={a} />
     case 'ladder':
       return <Slants a={a} />
     case 'buffer':
