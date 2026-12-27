@@ -84,4 +84,15 @@ export const terms: Record<string, string> = {
     'How many letters have to be added, removed or changed to get from one word to another.',
   'language server':
     'A program that knows a language and answers an editor’s questions about your code.',
+  'static typing': 'Types are checked before the program runs.',
+  'dynamic typing': 'Every value carries its type along, and it’s checked at the moment of use.',
+  'type inference': 'The compiler works out the types by itself, from how things are used.',
+  unification: 'Finding out what the unknown parts must be so that two types become equal.',
+  generic: 'Written once, for any type. The type is filled in where it’s used.',
+  subtype:
+    'A type whose values can be used wherever another type is asked for. A dog can stand in for an animal.',
+  variance:
+    'How a container behaves when its contents are related. Things that only give follow their contents, and things that only take turn it around.',
+  narrowing:
+    'After a check, the compiler knows more about a value than before, for example that it isn’t nothing.',
 }

@@ -1348,6 +1348,19 @@ export const moves = {
     'Slips that are allowed=3 > Two swapped letters are one slip > Longer words may have more',
   '1746 Rename it by hand':
     'fog in line 2, number 1 > fog in line 3, number 2 > fog in line 11, number 1 > New name for fog=gap',
+  '1747 Send it to sea': 'Nights at sea=10 > Minnow code~7~70',
+  '1748 Build something true': 'Your value=fog < size(gaps) && windy && boat == "Ada" > Step*12',
+  '1749 Collect the clues':
+    'Minnow code~a, b, c~a, b > Minnow code~if a~if b > Minnow code~b + 1~a == "ok" > Minnow code~size(c)~b > Step*8',
+  '1750 Solve it like a puzzle':
+    'equation 1 > equation 1 > equation 1 > equation 1 > A function that gets itself > equation 1',
+  '1751 Copies or boxes?': 'text > bool > real > text > list',
+  '1752 Who fits where?':
+    'a job that takes one > wants dog, has animal > a list you can also add to > Allow it, like arrays in Java > wants animal, has dog',
+  '1753 A silent radio':
+    'Minnow code~flash(boat)~if boat != nothing {\n  flash(boat)\n} else {\n  flash(1)\n}',
+  '1754 Six rules, ten programs':
+    'the same kind twice > two of the same kind > only a bool > number and types > keeps its type > on every way through',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

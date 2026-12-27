@@ -94,7 +94,14 @@ export function Words(p: {
     </div>
   )
 }
-export type Text = { say: ReactNode; hue?: Hue; note?: ReactNode; pad?: number; key?: string }
+export type Text = {
+  say: ReactNode
+  hue?: Hue
+  note?: ReactNode
+  pad?: number
+  key?: string
+  name?: string
+}
 // Lines of a draft or of machine code
 export function Lines(p: {
   label: string
@@ -118,7 +125,7 @@ export function Lines(p: {
         return (
           <li key={l.key ?? i} className={(l.hue ?? '') + (hot.includes(i) ? ' hot' : '')}>
             {p.tap ? (
-              <button aria-pressed={hot.includes(i)} onClick={() => p.tap!(i)}>
+              <button aria-label={l.name} aria-pressed={hot.includes(i)} onClick={() => p.tap!(i)}>
                 {body}
               </button>
             ) : (

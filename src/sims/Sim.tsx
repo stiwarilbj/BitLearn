@@ -694,6 +694,14 @@ const views: { [K in SimName]: View<K> } = {
   backpacks: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.BackpacksSim }))),
   didyoumean: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.DidyoumeanSim }))),
   renameall: lazy(() => import('./Cabinet.tsx').then((m) => ({ default: m.RenameallSim }))),
+  whenknown: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.WhenknownSim }))),
+  climbtypes: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.ClimbtypesSim }))),
+  guesstypes: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.GuesstypesSim }))),
+  solveunknown: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.SolveunknownSim }))),
+  onebox: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.OneboxSim }))),
+  whofits: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.WhofitsSim }))),
+  maybenothing: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.MaybenothingSim }))),
+  typerules: lazy(() => import('./Matching.tsx').then((m) => ({ default: m.TyperulesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

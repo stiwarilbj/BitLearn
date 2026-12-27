@@ -828,3 +828,16 @@
   color: #15171b;
   font-weight: 700;
 }
+.rf-type {
+  padding: 0.6em 1em;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font:
+    700 1.05em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: center;
+  overflow-wrap: anywhere;
+}

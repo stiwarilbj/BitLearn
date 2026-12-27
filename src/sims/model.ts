@@ -803,6 +803,14 @@ export type Sims = {
   backpacks: {}
   didyoumean: {}
   renameall: {}
+  whenknown: {}
+  climbtypes: {}
+  guesstypes: {}
+  solveunknown: {}
+  onebox: {}
+  whofits: {}
+  maybenothing: {}
+  typerules: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -4962,6 +4970,56 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Rename a variable in a program where the same three letters appear nine times',
     course: 'Compiler Design',
     numbers: 'caught right',
+  },
+  whenknown: {
+    name: 'Before it runs, or while it runs?',
+    about:
+      'Send a program with a hidden mistake to sea, and compare a check in advance with one on the way',
+    course: 'Compiler Design',
+    numbers: 'careful crash',
+  },
+  climbtypes: {
+    name: 'Types climb up the tree',
+    about: 'Write a value, and watch each part of its tree get a type from the leaves up',
+    course: 'Compiler Design',
+    numbers: 'bool names',
+  },
+  guesstypes: {
+    name: 'You don’t have to say it',
+    about: 'Write a function without types, and collect the clues that give them away',
+    course: 'Compiler Design',
+    numbers: 'match',
+  },
+  solveunknown: {
+    name: 'Solve for the question mark',
+    about: 'Turn a function into equations between types, and solve them one by one',
+    course: 'Compiler Design',
+    numbers: 'endless solved',
+  },
+  onebox: {
+    name: 'One box for everything',
+    about: 'Compare three ways to turn one general function into machine code',
+    course: 'Compiler Design',
+    numbers: 'big slow',
+  },
+  whofits: {
+    name: 'A dog is an animal',
+    about: 'Find out who fits where, for single animals, lists and jobs',
+    course: 'Compiler Design',
+    numbers: 'crash reversed',
+  },
+  maybenothing: {
+    name: 'Maybe there’s nothing',
+    about: 'Change a program until the compiler is sure that a silent radio can’t hurt it',
+    course: 'Compiler Design',
+    numbers: 'clean lit',
+  },
+  typerules: {
+    name: 'Rules that let good programs in',
+    about:
+      'Choose the rules of a language so that six mistakes are caught and four good programs get in',
+    course: 'Compiler Design',
+    numbers: 'caught kept',
   },
 }
 export type Sim<K extends SimName = SimName> = {
