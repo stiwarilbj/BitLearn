@@ -856,6 +856,11 @@ export type Sims = {
   barknote: {}
   busyones: {}
   bethouse: {}
+  dicehunt: {}
+  smallcase: {}
+  rebuildit: {}
+  bornagain: {}
+  lastline: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -5338,6 +5343,36 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Bet on what kind of value comes next, and see what a lost bet costs',
     course: 'Compiler Design',
     numbers: 'right beats',
+  },
+  dicehunt: {
+    name: 'Programs nobody wrote',
+    about: 'Let dice write programs, run each one twice, and catch the three mistakes in the compiler',
+    course: 'Compiler Design',
+    numbers: 'found rolled',
+  },
+  smallcase: {
+    name: 'Make it smaller',
+    about: 'Take lines out of a long program until only the ones that show the mistake are left',
+    course: 'Compiler Design',
+    numbers: 'lines tries',
+  },
+  rebuildit: {
+    name: 'Only what has changed',
+    about: 'Change a file, and decide what really has to be translated again',
+    course: 'Compiler Design',
+    numbers: 'comment inside full',
+  },
+  bornagain: {
+    name: 'The giants next door',
+    about: 'Write Minnow, see the WebAssembly bytes it turns into, and let your browser run them',
+    course: 'Compiler Design',
+    numbers: 'loop size',
+  },
+  lastline: {
+    name: 'The whole way, one last time',
+    about: 'Follow a line through all desks, and turn down the improvements that change its meaning',
+    course: 'Compiler Design',
+    numbers: 'good bad caught',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -199,4 +199,17 @@ export const terms: Record<string, string> = {
     'Fast code for the case that nearly always happens, with a check in front of it and a way back.',
   deoptimization:
     'Going from fast code back to the slow version in the middle of a function, because an assumption was wrong.',
+  fuzzing: 'Feeding a program with random input for hours and watching whether anything goes wrong.',
+  'differential testing':
+    'Doing the same thing in two ways and comparing the results. If they differ, at least one is wrong.',
+  'delta debugging':
+    'Taking pieces out of a failing input again and again, as long as it still fails, until nothing useless is left.',
+  fingerprint:
+    'A short number calculated from the content of a file. If the content changes, the number does, too.',
+  'critical path':
+    'The longest chain of steps that have to wait for each other. No number of helpers makes a project shorter than that.',
+  'reproducible builds':
+    'The same text always turns into exactly the same bytes, no matter who builds it, when or where.',
+  webassembly:
+    'Machine code for a made-up machine that every browser understands. It’s checked and compiled before it runs.',
 }

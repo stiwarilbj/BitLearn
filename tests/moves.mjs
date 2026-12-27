@@ -1431,6 +1431,15 @@ export const moves = {
   '1798 Is it worth it?':
     'Compile quickly after/10 calls > Compile thoroughly after/100 calls > Look at/a game',
   '1799 What’s your bet?': 'Bet that it’s always/any number',
+  '1800 Let the dice do it':
+    'Minus > Negative numbers > Divisions > Huge numbers > “if” > Loops > Roll 100 programs > Repair it and go on > Roll 100 programs > Repair it and go on > Roll 100 programs',
+  '1801 Prune it':
+    'let turns > show(turns) > Try without them > let fog > let wind > let steps > let bright > if bright > Try without them',
+  '1802 Who has to do it again?':
+    'if the content > something inside > if I’d notice > File lamp > everything is new > Helpers=3',
+  '1803 Minnow in your browser': 'Minnow code=repeat 3 { flash(2) }',
+  '1804 Five suggestions, one signature':
+    'Times 8 with a shift > Something minus itself > Plus nothing > Halve with a shift > Try −10 to 10 > Halve with a shift > Times 8 and back again > Try the extremes > Times 8 and back again',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

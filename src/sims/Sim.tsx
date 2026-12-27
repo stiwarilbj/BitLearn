@@ -747,6 +747,11 @@ const views: { [K in SimName]: View<K> } = {
   barknote: lazy(() => import('./Working.tsx').then((m) => ({ default: m.BarknoteSim }))),
   busyones: lazy(() => import('./Working.tsx').then((m) => ({ default: m.BusyonesSim }))),
   bethouse: lazy(() => import('./Working.tsx').then((m) => ({ default: m.BethouseSim }))),
+  dicehunt: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.DicehuntSim }))),
+  smallcase: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.SmallcaseSim }))),
+  rebuildit: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.RebuilditSim }))),
+  bornagain: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.BornagainSim }))),
+  lastline: lazy(() => import('./Proving.tsx').then((m) => ({ default: m.LastlineSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

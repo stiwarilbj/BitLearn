@@ -1751,3 +1751,183 @@
   stroke: #e0532f;
   stroke-width: 1.5;
 }
+
+/* Unit 14: dice, attempts, bytes and suggestions */
+.rf-rolls {
+  display: grid;
+  grid-template-columns: repeat(25, minmax(0, 1fr));
+  gap: 3px;
+  width: min(100%, 26em);
+  margin: 0 auto;
+}
+.rf-rolls i {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+}
+.rf-rolls .good {
+  border-color: transparent;
+  background: #37c98b;
+}
+.rf-rolls .bad {
+  border-color: transparent;
+  background: #e0532f;
+}
+.rf-prune {
+  margin: 0;
+  padding: 0.3em 0;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  list-style: none;
+}
+.sim .rf-prune button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.7em;
+  width: 100%;
+  min-height: 0;
+  padding: 0.22em 0.7em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9em;
+  text-align: left;
+  opacity: 1;
+}
+.rf-prune small {
+  width: 1.4em;
+  color: var(--dim);
+  text-align: right;
+}
+.rf-prune code,
+.rf-bytes code,
+.rf-ideas code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+}
+.sim .rf-prune .off {
+  background: #ffe9ac;
+  color: #15171b;
+}
+.rf-prune .off code,
+.rf-prune .gone code {
+  text-decoration: line-through;
+}
+.sim .rf-prune .gone {
+  opacity: 0.3;
+}
+.rf-tries {
+  display: grid;
+  gap: 2px;
+}
+.rf-tries p {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+}
+.rf-tries i {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--shade);
+}
+.rf-tries .bad .in {
+  background: #e0532f;
+}
+.rf-tries .cool .in {
+  background: #4e8df5;
+}
+.rf-tries .dim .in {
+  background: #9aa1ad;
+}
+.rf-gantt text.in {
+  fill: #15171b;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.rf-shelf .dim {
+  background: #c9ced8;
+}
+.rf-bytes {
+  max-height: 24em;
+  margin: 0;
+  padding: 0.2em 0;
+  overflow: auto;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  list-style: none;
+}
+.sim .rf-bytes button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.8em;
+  width: 100%;
+  min-height: 0;
+  padding: 0.18em 0.7em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font:
+    500 0.82em ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: left;
+}
+.sim .rf-bytes button.on {
+  background: #ffe9ac;
+  color: #15171b;
+}
+.rf-bytes em {
+  color: var(--dim);
+  font: 500 0.95em var(--text, sans-serif);
+}
+.rf-bytes code {
+  color: #12805a;
+  font-size: 1em;
+}
+.dark .rf-bytes button:not(.on) code {
+  color: #7fe3b6;
+}
+.rf-ideas {
+  display: grid;
+  gap: 6px;
+}
+.sim .rf-ideas button {
+  display: grid;
+  grid-template-columns: 6.6em 1.2em 5.6em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.45em 0.8em;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+}
+.sim .rf-ideas .on {
+  background: #b9f0d6;
+  color: #15171b;
+}
+.sim .rf-ideas .bad {
+  background: #ffb3a1;
+  color: #15171b;
+}
+.rf-ideas i {
+  font-style: normal;
+}
+.rf-ideas small {
+  font-weight: 500;
+}
+@media (max-width: 30em) {
+  .rf-ideas small {
+    grid-column: 1 / -1;
+  }
+}
