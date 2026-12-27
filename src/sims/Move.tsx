@@ -906,10 +906,12 @@ export function JitterSim({ set }: { set: Sims['jitter'] }) {
       <div
         className="hc-pad"
         onPointerMove={(e) => {
-          const box = e.currentTarget.getBoundingClientRect()
+          const pad = e.currentTarget
+          const box = pad.getBoundingClientRect()
+          const scale = box.width / pad.offsetWidth
           live.current ??= { x: smoother(f), y: smoother(f) }
           const noisy = [e.clientX - box.left, e.clientY - box.top].map(
-            (v) => v + (Math.random() - 0.5) * 16,
+            (v) => v / scale + (Math.random() - 0.5) * 16,
           )
           follow({ raw: noisy, soft: [live.current.x(noisy[0]), live.current.y(noisy[1])] })
         }}

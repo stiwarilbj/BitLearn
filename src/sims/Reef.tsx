@@ -121,9 +121,12 @@ export function Lines(p: {
       line = list?.children[hot[0]]
     if (!list || !line || list.scrollHeight <= list.clientHeight) return
     const a = line.getBoundingClientRect(),
-      b = list.getBoundingClientRect()
-    if (a.top < b.top + 24) list.scrollTop -= b.top + 24 - a.top
-    else if (a.bottom > b.bottom - 24) list.scrollTop += a.bottom - b.bottom + 24
+      b = list.getBoundingClientRect(),
+      scale = b.width / list.offsetWidth,
+      top = (a.top - b.top) / scale,
+      bottom = (b.bottom - a.bottom) / scale
+    if (top < 24) list.scrollTop -= 24 - top
+    else if (bottom < 24) list.scrollTop += 24 - bottom
   }, [hot[0]])
   return (
     <ol ref={box} className={'rf-lines' + (p.short ? ' short' : '')} aria-label={p.label}>

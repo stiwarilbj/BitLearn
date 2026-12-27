@@ -18,6 +18,11 @@
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 861px) {
+  :root {
+    zoom: 0.85;
+  }
+}
 .dark {
   --bg: #17181c;
   --ink: #fafafa;
