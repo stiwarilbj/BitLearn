@@ -353,7 +353,7 @@ And look at when it happens. If it’s right at the start, the model is too larg
 
 Why would you do that? Because you fetch half as much, twice as many fit into the memory, and the tensor cores are several times faster with short numbers.`,
         table(
-          'Kind,Bytes,Digits,Largest number/FP32,four,about seven,a 3 with 38 zeros/FP16,two,about three,!!65 thousand/BF16,two,two to three,a 3 with 38 zeros',
+          'Kind,Bytes,Digits,Largest number/FP32,four,about seven,a 3 with 38 zeros/FP16,two,about three,65 thousand!!/BF16,two,two to three,a 3 with 38 zeros',
         ),
       ),
       page(
