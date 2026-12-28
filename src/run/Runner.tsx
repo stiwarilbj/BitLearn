@@ -29,6 +29,7 @@ import {
 import { start, webpage } from './engine'
 import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
+import { NetView } from './Machines'
 import { clocks, FlowView, Shelves, tongue } from './Pipeline'
 import { FilmView } from './Film'
 import type { Film } from './flow/film'
@@ -41,7 +42,7 @@ const tidy = (n: number) =>
     ? n.toExponential(1)
     : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
 
-const isPython = (l: Lang) => l === 'python' || l === 'threads'
+const isPython = (l: Lang) => l === 'python' || l === 'threads' || l === 'cluster'
 
 // The simulators of the compiler course use it as well, with lines that light up.
 export function Editor({
@@ -443,6 +444,7 @@ const onLaptop = (r: Run) => r.lang === 'shell' && /^@laptop\b/m.test(r.before ?
 const inSongs = (r: Run) => r.lang === 'shell' && /^@(git|people)\b/m.test(r.before ?? '')
 const inHarbor = (r: Run) =>
   r.lang === 'flow' ||
+  r.lang === 'cluster' ||
   onLaptop(r) ||
   inSongs(r) ||
   (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? ''))
@@ -554,6 +556,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <Board key={i} g={e.grid} />
     ) : e.lamp ? (
       <Lamp key={i} film={e.lamp} />
+    ) : e.net ? (
+      <NetView key={i} n={e.net} />
     ) : e.lanes ? (
       <LaneView key={i} l={e.lanes} />
     ) : e.orders ? (

@@ -1,4 +1,5 @@
 import {
+  cluster,
   c,
   docker,
   flow,
@@ -310,6 +311,32 @@ jobs:
       `cable.py=def may_run(wind):\\n    return wind <= 60
 test_cable.py=from cable import may_run\\n\\ndef test_calm():\\n    assert may_run(20)\\n\\ndef test_storm():\\n    assert not may_run(90)
 @push main`,
+    ),
+  ],
+  [
+    'Three servers, and one goes down',
+    cluster(
+      `
+class Server(Node):
+    def start(self):
+        self.song = "none"
+
+    def save(self, song):
+        self.song = song
+        self.tell("copy", song)  # to both others
+
+    def on_copy(self, sender, song):
+        self.song = song
+
+machines(Server, "A B C")
+watch("song")
+at(0, "A", "save", "Blue Moon")
+at(100, "A", "save", "Moon River")
+crash("C", at=50)  # try at=200
+delay(20, 40)`,
+      'Server A saves two songs and sends a copy to the others. Let C crash only after 200 ms, when it has both.',
+      'crash("C", at=50)  # try at=200 ~> crash("C", at=200)',
+      'C: copy Moon River',
     ),
   ],
 ]

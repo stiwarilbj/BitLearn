@@ -1,5 +1,5 @@
 import type { Event, Lang } from './model'
-import { schema } from './model'
+import { onServers, schema } from './model'
 import { ordered } from './ordered'
 import glue from './glue.js?raw'
 
@@ -46,6 +46,7 @@ const pythonParts = keep(async () => {
     .replaceAll('import.meta.url', 'self.location.href')
   return { lib, wasm: ordered(await bytes(b.default)) }
 })
+const clusterParts = keep(async () => (await import('./cluster/cluster.py?raw')).default)
 const sqlParts = keep(async () => {
   const [a, b] = await Promise.all([
     import('sql.js/dist/sql-wasm-browser.js?raw'),
@@ -57,8 +58,9 @@ const count = (s: string) => s.split('\n').length - 1
 
 async function prepare(lang: Lang, code: string, before: string): Promise<Job> {
   const seed = 1 + Math.floor(Math.random() * 1e6)
-  if (lang === 'python') {
-    const { lib, wasm } = await pythonParts()
+  if (lang === 'python' || lang === 'cluster') {
+    const { lib, wasm } = await pythonParts(),
+      more = lang === 'cluster' ? onServers({ cluster: await clusterParts() }, before, seed) : { before }
     return {
       skip: 0,
       source: `${lib}
@@ -67,7 +69,7 @@ onmessage = ({ data }) => {
   const url = URL.createObjectURL(new Blob([data.wasm], { type: 'application/wasm' }))
   runPython((o) => loadMicroPython({ ...o, url }), data)
 }`,
-      start: { before, code, seed, wasm },
+      start: { ...more, code, seed, wasm },
     }
   }
   if (lang === 'sql') {

@@ -627,8 +627,11 @@ const short = (line) =>
       ? n + (n.includes('.') ? '' : '.0')
       : s
   })
-async function runPython(load, { before, code, seed }) {
+// `files` are modules that a program can import, and `after` runs at the end.
+async function runPython(load, { before, code, seed, files = {}, after = '' }) {
   const write = (line) => {
+    if (line[0] === '\x03') return post({ net: JSON.parse(line.slice(1)) })
+    if (line[0] === '\x04') return post({ orders: tallied(JSON.parse(line.slice(1))) })
     if (line[0] !== '\x01' && line[0] !== '\x02') return say(short(line))
     const [data, title] = JSON.parse(line.slice(1))
     ;(line[0] === '\x01' ? draw : cells)(data, title)
@@ -636,10 +639,12 @@ async function runPython(load, { before, code, seed }) {
   const mp = await load({ stdout: write, stderr: write, heapsize: 16 * 1024 * 1024 })
   mp.runPython(helpers.replace('SEED', seed))
   for (const name in extras) mp.FS.writeFile('/' + name + '.py', extras[name])
+  for (const name in files) mp.FS.writeFile('/' + name + '.py', files[name])
   post({ started: true })
   try {
     if (before) mp.runPython(before)
     mp.runPython(code)
+    if (after) mp.runPython(after)
   } catch (e) {
     const lines = String(e.message).trim().split('\n')
     // The deepest line that belongs to the editor.
@@ -653,6 +658,25 @@ async function runPython(load, { before, code, seed }) {
     post({ error: { text: lines.at(-1) + hint, line: Number(at?.[1]) } })
   }
   post({ done: true })
+}
+// How many runs of a cluster ended in the same way
+const tallied = ({ runs, orders, cut, rows }) => {
+  const all = runs || orders,
+    many = (n) => n.toLocaleString('en-US')
+  return {
+    runs: runs ? many(runs) : undefined,
+    total: !runs && !cut ? many(orders) : undefined,
+    cut,
+    rows: rows
+      .slice(0, 12)
+      .map(([say, n, bad]) => ({
+        say,
+        count: many(n),
+        share: (n / all) * 100,
+        bad: !!bad || undefined,
+      })),
+    more: Math.max(0, rows.length - 12) || undefined,
+  }
 }
 async function runSql(init, { before, code, bytes }) {
   const SQL = await init({ wasmBinary: bytes })

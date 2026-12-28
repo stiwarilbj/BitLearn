@@ -12,12 +12,13 @@ import { Worker } from 'node:worker_threads'
 import { createRequire } from 'node:module'
 import { loadMicroPython } from '@micropython/micropython-webassembly-pyscript/micropython.mjs'
 import { compile } from '../src/run/c.ts'
-import { schema } from '../src/run/model.ts'
+import { onServers, schema } from '../src/run/model.ts'
 import { ordered } from '../src/run/ordered.ts'
 import { sail } from '../src/run/harbor/index.ts'
 import { terminal } from '../src/run/shell.ts'
 
 const glue = readFileSync(new URL('../src/run/glue.js', import.meta.url), 'utf8')
+const cluster = readFileSync(new URL('../src/run/cluster/cluster.py', import.meta.url), 'utf8')
 const need = createRequire(import.meta.url)
 const init = need('sql.js')
 // The interpreter with ordered dictionaries, as in the browser
@@ -63,12 +64,13 @@ runJs(__main, ${glue.split('\n').length + 4 + ahead.split('\n').length - 1})`
     worker.on('error', (e) => end({ error: { text: e.name + ': ' + e.message } }))
   })
 export async function run({ lang, code, before = '' }) {
-  if (lang === 'python') {
-    const { list, runPython } = kit()
+  if (lang === 'python' || lang === 'cluster') {
+    const { list, runPython } = kit(),
+      seed = 1 + Math.floor(Math.random() * 1e6)
     await runPython((o) => loadMicroPython({ ...o, url: file }), {
-      before,
+      ...(lang === 'cluster' ? onServers({ cluster }, before, seed) : { before }),
       code,
-      seed: 1 + Math.floor(Math.random() * 1e6),
+      seed,
     })
     return list
   }

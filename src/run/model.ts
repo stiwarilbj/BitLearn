@@ -6,7 +6,8 @@ import { curly } from '../read/quotes.ts'
 // or a YAML file goes to the practice Docker and Kubernetes in harbor/. Minnow, the language of the
 // compiler course, has a compiler of its own in minnow/. Python with threads runs on the machine in
 // threads/, which can also try every order of steps. Kernels in CUDA C run on the practice GPU in gpu/.
-// Workflow files run on the practice pipeline in flow/.
+// Workflow files run on the practice pipeline in flow/. Python for servers runs on the practice cluster in
+// cluster/, which draws every message.
 export type Lang =
   | 'python'
   | 'js'
@@ -20,6 +21,7 @@ export type Lang =
   | 'threads'
   | 'gpu'
   | 'flow'
+  | 'cluster'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -117,6 +119,24 @@ export type Flow = {
   checks?: { open: boolean; rows: { name: string; state: Mark; say: string }[] }
   show?: { job: string; step?: string }
 }
+// What the machines of a practice cluster did: one row per moment, and the messages between the rows
+export type Net = {
+  names: string[]
+  // What each machine knew before anything happened
+  first: [who: number, name: string, value: string][]
+  rows: [
+    time: number,
+    who: number,
+    kind: string,
+    text: string,
+    say: string[],
+    state: [string, string][],
+    bad: string,
+  ][]
+  links: [from: number, row: number, to: number, end: number, text: string, lost: string][]
+  title: string
+  more: number
+}
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
@@ -135,6 +155,7 @@ export type Event = {
   tracks?: Tracks
   flow?: Flow
   film?: Film
+  net?: Net
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -154,6 +175,7 @@ export const languages: Record<Lang, string> = {
   threads: 'Python with threads',
   gpu: 'CUDA C',
   flow: 'Workflow',
+  cluster: 'Python on servers',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -190,6 +212,15 @@ export const gpu = make('gpu')
 // The edited file is .github/workflows/ci.yml unless `@save` names another one. The lines in front of it
 // tell what happened in the repository, and flow/scene.ts lists them.
 export const flow = make('flow')
+// A class says what one machine does. `on_save(self, sender, …)` runs when a message called “save” comes
+// in, `self.send`, `self.tell` and `self.after` send and wait. The scene around it, such as
+// `machines(Server, "A B C")`, `delay(20, 60)` and `crash("A", at=100)`, is explained in cluster/cluster.py.
+export const cluster = make('cluster')
+export const onServers = (files: Record<string, string>, before: string, seed: number) => ({
+  files,
+  before: 'from cluster import *\n' + before,
+  after: `__import__('cluster')._go(globals(), ${seed})`,
+})
 
 // The lines in front of a Dockerfile or a YAML file: its name, the setup and the commands
 export function manifest({ lang, before }: { lang: Lang; before: string }) {
@@ -279,31 +310,45 @@ const seen = (f: Film) =>
     ...(p.note ? [p.note] : []),
     ...(p.pulls ?? []).map((q) => `#${q.no} ${q.title}: ${q.state}`),
   ])
+// 120 B: save milk from Ana · value 5 · “Saved”
+const moments = (n: Net) => [
+  ...n.rows.map(
+    ([t, who, , text, say, state, bad]) =>
+      [
+        `${t} ${who < 0 ? '' : n.names[who] + ': '}${text}`,
+        ...say,
+        ...state.map((s) => s.join(' ')),
+      ].join(' · ') + (bad ? ' · ' + bad : ''),
+  ),
+  ...n.links.filter((l) => l[5]).map((l) => `lost: ${l[4]} from ${n.names[l[0]]} to ${n.names[l[2]]}`),
+]
 const drawn = (e: Event): string[] | undefined =>
-  e.film
-    ? seen(e.film)
-    : e.flow
-      ? told(e.flow)
-      : e.pic
-        ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
-        : e.meter
-          ? e.meter.rows.map(
-              (r) =>
-                `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
-            )
-          : e.strands
-            ? e.strands.rows.map(
-                (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+  e.net
+    ? moments(e.net)
+    : e.film
+      ? seen(e.film)
+      : e.flow
+        ? told(e.flow)
+        : e.pic
+          ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
+          : e.meter
+            ? e.meter.rows.map(
+                (r) =>
+                  `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
               )
-            : e.trays
-              ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
-              : e.tracks
-                ? e.tracks.rows.flatMap((r) =>
-                    r.bars.map(
-                      (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
-                    ),
-                  )
-                : undefined
+            : e.strands
+              ? e.strands.rows.map(
+                  (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+                )
+              : e.trays
+                ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+                : e.tracks
+                  ? e.tracks.rows.flatMap((r) =>
+                      r.bars.map(
+                        (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
+                      ),
+                    )
+                  : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list

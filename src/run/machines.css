@@ -1,0 +1,209 @@
+.net {
+  min-width: 0;
+  margin: 0;
+  font-family: 'Figtree Variable', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+}
+.net figcaption {
+  margin: 0 0 8px;
+  font-weight: 650;
+}
+.net-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.net-cards section {
+  display: flex;
+  flex: 1 1 96px;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--who);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.net-cards section[data-down] {
+  border-style: dashed;
+  border-top-style: solid;
+  opacity: 0.6;
+}
+.net-cards span {
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+.net-cards span[data-new] {
+  background: color-mix(in srgb, var(--who) 24%, transparent);
+  font-weight: 650;
+}
+.net-cards small,
+.net time {
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.net-cards em {
+  color: var(--soft);
+  font-size: 14px;
+  font-style: normal;
+}
+.net-names {
+  display: flex;
+  padding-bottom: 3px;
+}
+.net-names i {
+  flex: none;
+  width: 42px;
+}
+.net-names b {
+  flex: none;
+  width: var(--wide);
+  overflow: hidden;
+  color: color-mix(in srgb, var(--who) 72%, var(--ink));
+  font-size: 14px;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+.net ol {
+  position: relative;
+  max-height: 520px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+.net li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: calc(var(--rail) + 18px);
+  align-items: center;
+  min-height: 31px;
+  border-radius: 8px;
+}
+.net time {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.net li > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: baseline;
+  min-width: 0;
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.net li b {
+  color: color-mix(in srgb, var(--who) 72%, var(--ink));
+}
+.net li q {
+  padding: 0 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--who) 15%, transparent);
+}
+.net li code {
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+}
+.net li strong,
+.net li[data-kind='crash'] > span {
+  color: #b3261e;
+}
+.dark .net li strong,
+.dark .net li[data-kind='crash'] > span {
+  color: #ff9d8c;
+}
+.net li[data-kind='split'],
+.net li[data-kind='heal'] {
+  background: color-mix(in srgb, #e0a019 20%, transparent);
+  font-weight: 600;
+}
+.net li[data-on] {
+  background: color-mix(in srgb, var(--who, #e0a019) 13%, transparent);
+}
+.net li[data-off] {
+  opacity: 0.32;
+}
+.net-svg {
+  position: absolute;
+  top: 0;
+  left: 42px;
+  pointer-events: none;
+}
+.net-svg svg {
+  display: block;
+  overflow: visible;
+}
+.net-life {
+  fill: none;
+  stroke: color-mix(in srgb, var(--who) 38%, var(--line));
+  stroke-width: 2.5;
+}
+.net-down {
+  fill: none;
+  stroke: var(--panel, var(--bg));
+  stroke-width: 5;
+  stroke-dasharray: 5 6;
+}
+.net-ice {
+  fill: none;
+  stroke: #7fc4e8;
+  stroke-width: 7;
+  opacity: 0.7;
+}
+.net-way path {
+  fill: none;
+  stroke: var(--who);
+  stroke-width: 1.8;
+}
+.net-way .tip {
+  fill: var(--who);
+  stroke: none;
+}
+.net-way[data-lost] path {
+  stroke-dasharray: 4 3;
+}
+.net-way .cross {
+  stroke: #d8493c;
+  stroke-width: 2.4;
+  stroke-dasharray: none !important;
+}
+.net[data-walking] .net-way {
+  opacity: 0.35;
+}
+.net[data-walking] .net-way[data-on] {
+  opacity: 1;
+}
+.net[data-walking] .net-way[data-on] path:first-child {
+  stroke-width: 3;
+}
+.net .net-way[data-off],
+.net circle[data-off] {
+  opacity: 0.12 !important;
+}
+.net circle {
+  fill: var(--who);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.net circle[data-kind='crash'] {
+  fill: #d8493c;
+}
+.net circle[data-kind='timer'],
+.net circle[data-kind='start'] {
+  fill: var(--bg);
+  stroke: var(--who);
+  stroke-width: 2.5;
+}
+.net .film-steps {
+  margin-top: 10px;
+}
