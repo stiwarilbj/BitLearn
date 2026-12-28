@@ -2114,4 +2114,22 @@ export const interviews = {
   'Nine billion messages have to move':
     'Write to both > Copy the old things > Compare > Read from the new one > Stop writing to the old one',
   'Somebody else’s plan': 'Let through to the database at most=900',
+  'Did the door open?': 'A random time up to that',
+  'It was over before it began': 'Send a message*2',
+  'I changed it, and it’s back': 'Write > Read > Let them catch up > Read',
+  'One goal, three scoreboards': 'Kai saw/9.4 > Thabo saw/9.1',
+  'The customer who’s bigger than all the others': 'Places per server=40',
+  'Five buildings and one fire':
+    'A write waits for=3 > A read asks=3 > Write > Read > Write > Read > Write > Read',
+  'A new boss every evening': 'Cut the network > Run',
+  'A wedding in one click':
+    'Money > Palma > Andes > “Alert the world” is step=4 > Step 1 fails > Step 2 fails > Step 3 fails > Step 4 fails',
+  'The same email eleven times': 'right away, with a number',
+  'A packing list for thirty scouts': 'Left phone/milk > Right phone/milk*2 > Let them meet',
+  'Five thousand servers, and who’s still there?':
+    'asks one, chosen by chance > No answer? Let others ask, too=3 > Then only suspect it, for=4',
+  'Eight countries and one lake of fish': 'Servers=7 > Liars among them=2 > Votes needed=5',
+  'Slow, but only on Mondays at nine': 'Answer after at most=2 > After 45 ms, ask a second copy as well',
+  'A wallet for nine million people':
+    'Photo in Oslo at=80 > Photo in Cairo at=50 > Also count what was on its way',
 }

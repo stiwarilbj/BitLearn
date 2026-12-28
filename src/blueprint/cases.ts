@@ -436,8 +436,8 @@ const all: Case[] = [
     ],
     looks: [
       ring(
-        'A@6|B@17|C@29|D@40|E@52',
-        'Mira@20',
+        'A@5|B@25|C@45|D@65|E@85',
+        'Mira@36',
         'Mira’s cart belongs to C, and D and E have the copies',
       ),
       table('Write waits for,Read asks,Fresh?,One may fail?/1,1,no!!,yes/2,2,yes,yes/3,1,yes,no!!'),
