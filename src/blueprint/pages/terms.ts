@@ -131,4 +131,11 @@ export const terms: Record<string, string> = {
     'One event becomes many: each fan gets a note. Done when writing, or only when somebody reads.',
   cdn: 'Many small data centers all over the world that keep copies of pictures and pages close to people.',
   stampede: 'A cached value expires, and everybody asks for a new one at the same moment.',
+  // Long errands
+  'idempotency key':
+    'A name for one intention. If the same key comes again, the other side doesn’t do it a second time.',
+  'durable execution':
+    'A program whose steps are all noted. After a crash, it’s played again and goes on where it was.',
+  saga: 'A chain of steps in different systems. If one fails, the ones before it are taken back in the opposite order.',
+  'fair queueing': 'Everyone has a line of their own, and the helpers take turns between the lines.',
 }

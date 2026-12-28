@@ -1823,6 +1823,19 @@ export const moves = {
     'Helpers that read the log=4 > Keep the old view while the new one is being built > when it has caught up',
   '2093 One evening, one million people':
     'Cut the map into tiles beforehand > Keep the tiles near the visitors > Whoever asks for the same tile waits together > Smaller pictures',
+  '2094 Twenty-one nights, many restarts': 'Save the state after=2',
+  '2095 Turn off the power':
+    'Note the result of every step in a diary > Next step*2 > The power goes out > Turn it on again > Next step*2 > The power goes out > Turn it on again > Next step',
+  '2096 Find the ones that are due':
+    'in a table, sorted by time > Look every=1 > “At 22:00” may also be=5',
+  '2097 Let every step fail once':
+    'Money > Palma > Andes > “Alert the world” is step=4 > Step 1 fails > Step 2 fails > Step 3 fails > Step 4 fails',
+  '2098 A hundred questions to Elin': 'Remind Elin after=8 > Ask Kai in Elin’s place after=20',
+  '2099 Four thousand errands on the road':
+    'new ones. The old ones keep theirs > Delete the old recipe after=28',
+  '2100 Whose turn is it?': 'one line each, in turns > Helpers=100',
+  '2101 Pack for nine days':
+    'A diary > A key for every booking > Alarms in the database > A deputy > A way back for each step > Send it off',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -10,6 +10,7 @@ import thousand from './thousand.ts'
 import rivers from './rivers.ts'
 import mountains from './mountains.ts'
 import nearby from './nearby.ts'
+import errands from './errands.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
@@ -24,6 +25,7 @@ export const taught = withHands(
     ...rivers,
     ...mountains,
     ...nearby,
+    ...errands,
   },
   tries,
 )

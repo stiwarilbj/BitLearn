@@ -1130,6 +1130,14 @@ export type Sims = {
   rebuildview: {}
   millionmap: {}
   cachelayers: {}
+  stepdiary: {}
+  millionalarms: {}
+  stepfour: {}
+  humanreply: {}
+  midway: {}
+  tenthousand: {}
+  ninedays: {}
+  manyrestarts: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7264,6 +7272,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'The browser, the edge, and the store. Who answers?',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'home ms old',
+  },
+  stepdiary: {
+    name: 'The diary',
+    about: 'Turn off the power in the middle of an errand, and turn it on again',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'done crashes booked letters',
+  },
+  millionalarms: {
+    name: 'A million alarm clocks',
+    about: 'Find the two that are due without looking at all of them',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'count looked late lost peak',
+  },
+  stepfour: {
+    name: 'Step four says no',
+    about: 'Go back in order, and don’t do the final thing too early',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'tried worst news',
+  },
+  humanreply: {
+    name: 'Waiting for Elin',
+    about: 'A hundred questions to people: reminders, a deputy, and those who never answer',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'slow stuck mails deputy',
+  },
+  midway: {
+    name: 'A new recipe, midway',
+    about: '4,000 errands are on the road while you change the way',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'broken refused days',
+  },
+  tenthousand: {
+    name: 'Fair lines',
+    about: 'One customer with 9,000 jobs, and 99 with ten',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'small idle helpers all',
+  },
+  ninedays: {
+    name: 'Nine days',
+    about: 'Pack for an errand, send it off, and read what happened to it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'done twice left blocked tools',
+  },
+  manyrestarts: {
+    name: 'Three weeks, many restarts',
+    about: 'Save the state, or begin again at night one',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'every done saves',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

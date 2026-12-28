@@ -1020,6 +1020,14 @@ const views: { [K in SimName]: View<K> } = {
   rebuildview: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.RebuildviewSim }))),
   millionmap: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.MillionmapSim }))),
   cachelayers: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.CachelayersSim }))),
+  stepdiary: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.StepdiarySim }))),
+  millionalarms: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.MillionalarmsSim }))),
+  stepfour: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.StepfourSim }))),
+  humanreply: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.HumanreplySim }))),
+  midway: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.MidwaySim }))),
+  tenthousand: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.TenthousandSim }))),
+  ninedays: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.NinedaysSim }))),
+  manyrestarts: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.ManyrestartsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
