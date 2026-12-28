@@ -1748,6 +1748,14 @@ export const moves = {
   '2036 One of the three has a bad day':
     'Copy 3 has a bad day > A read waits for=2 > A write waits for=2 > Always ask all three',
   '2037 Switch it on, piece by piece': 'before every > Copies=3 > Tidy up > Filter bits per star=10',
+  '2038 Three bookmarks': 'Finder/Read all > Finder/Back to the start > Finder/Read all',
+  '2039 When may a file go?': 'A new file every=3',
+  '2040 Fill the lanes evenly': 'star > Lanes=12 > Helpers=12',
+  '2041 Count what was confirmed and lost':
+    'everyone who keeps up has it > At least so many have to keep up=2 > Copy C hardly gets anything > Send a flash*5 > The leader dies',
+  '2043 Send somebody to lunch': 'keep yours, share out the rest > Dee goes for lunch',
+  '2045 Let one of them die':
+    'Machines=5 > Copies=3 > Lanes=16 > Helpers who look for flashes=16 > Keep everything for=7 > One machine dies at midnight',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

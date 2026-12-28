@@ -1078,6 +1078,12 @@ export type Sims = {
   starhome: {}
   threeanswers: { read?: number; write?: number; slow?: boolean }
   ownstore: {}
+  closefiles: {}
+  manylanes: { lanes?: number; by?: 'site' | 'star' | 'any' }
+  uptodate: {}
+  teamread: {}
+  midnightlog: { dead?: boolean }
+  threemarks: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6900,6 +6906,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Log, filter, merging and copies. Switch them on one at a time',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'lost all write read disks',
+  },
+  closefiles: {
+    name: 'Files that close',
+    about: 'Cut the log into files, and see when an old one may go',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'oldest gb files keep',
+  },
+  manylanes: {
+    name: 'How many lanes?',
+    about: 'Spread the flashes over lanes, and the lanes over helpers',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'speed idle order lanes',
+  },
+  uptodate: {
+    name: 'Who’s up to date?',
+    about: 'Send flashes, let the leader die, and count what was confirmed and lost',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'told lost falls refused slow',
+  },
+  teamread: {
+    name: 'Lunch in the team',
+    about: 'Twelve lanes, and helpers who come and go',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'moved stopped times gap team',
+  },
+  midnightlog: {
+    name: 'A log for the whole night',
+    about: 'Machines, copies, lanes and helpers, and one of them dies',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'speed gb lost stands dead machines keep idle',
+  },
+  threemarks: {
+    name: 'One log, three bookmarks',
+    about: 'Three programs read the same log, each at its own pace',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'n finder back map most',
   },
 }
 export type Sim<K extends SimName = SimName> = {

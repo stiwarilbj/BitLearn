@@ -2,6 +2,7 @@ import type { Page } from '../../read/model.ts'
 import plan from './plan.ts'
 import shapes from './shapes.ts'
 import store from './store.ts'
+import log from './log.ts'
 
 // The two hands-on pages of every lesson
-export const tries: Record<number, [Page, Page]> = { ...plan, ...shapes, ...store }
+export const tries: Record<number, [Page, Page]> = { ...plan, ...shapes, ...store, ...log }

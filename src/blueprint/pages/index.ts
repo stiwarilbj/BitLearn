@@ -3,6 +3,7 @@ import { tries } from '../hands/index.ts'
 import plan from './plan.ts'
 import shapes from './shapes.ts'
 import store from './store.ts'
+import log from './log.ts'
 
 export { terms } from './terms.ts'
-export const taught = withHands({ ...plan, ...shapes, ...store }, tries)
+export const taught = withHands({ ...plan, ...shapes, ...store, ...log }, tries)

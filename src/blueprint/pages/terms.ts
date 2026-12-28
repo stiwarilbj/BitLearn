@@ -52,4 +52,17 @@ export const terms: Record<string, string> = {
   'consistent hashing':
     'Servers and keys sit on a ring. If a server joins, only the keys next to it have to move.',
   'hedged request': 'Asking one more copy than needed, so that a slow one doesn’t hold you up.',
+  // A log for everything
+  log: 'A list to which you only add at the end. Nothing in it is ever changed.',
+  offset: 'The number of a line in the log. A reader remembers it as its bookmark.',
+  segment: 'One file of a log. When it’s large or old enough, it’s closed and a new one begins.',
+  partition: 'One lane of a log. Order is only guaranteed within a lane.',
+  key: 'The part of a message that decides its lane, such as the star. The same key always gets the same lane.',
+  'in-sync replicas': 'The copies of a lane that keep up with the leader. Only these are waited for.',
+  'high watermark':
+    'The line up to which all copies that keep up have everything. Readers see no further.',
+  'consumer group': 'Several programs that share the lanes of a log. Each lane belongs to one of them.',
+  rebalance: 'Sharing out the lanes again because somebody left or joined the team.',
+  'consumer lag': 'How many lines a team is behind the end of the log.',
+  'compacted log': 'A log that only keeps the newest line of every key.',
 }

@@ -968,6 +968,12 @@ const views: { [K in SimName]: View<K> } = {
   starhome: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.StarhomeSim }))),
   threeanswers: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.ThreeanswersSim }))),
   ownstore: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.OwnstoreSim }))),
+  closefiles: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.ClosefilesSim }))),
+  manylanes: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.ManylanesSim }))),
+  uptodate: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.UptodateSim }))),
+  teamread: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.TeamreadSim }))),
+  midnightlog: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.MidnightlogSim }))),
+  threemarks: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.ThreemarksSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
