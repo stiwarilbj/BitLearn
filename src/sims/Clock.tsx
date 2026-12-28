@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Roof } from '../read/Stones'
+import { Roof } from '../read/Stones.tsx'
 import { Shifts } from '../read/Strings'
 import { Do, Goal, Pick, plural, range, Reset, Row, Say, Slide, Stats, Toggle } from './kit'
 import { Bars, flip, Picks } from './Rig'

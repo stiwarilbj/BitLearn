@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, Bot, Hand } from 'lucide-react'
-import { Cabin, Mountain, cable } from '../read/Cable'
+import { Cabin, Mountain, cable } from '../read/Cable.tsx'
 import { cabinTones } from '../read/cable'
 import { Inline } from '../read/Text'
 import { Do, Goal, Hit, Pick, plural, range, Reset, Row, Say, Slide, Stage, Stats, Toggle } from './kit'

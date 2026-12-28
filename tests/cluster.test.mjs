@@ -177,3 +177,26 @@ test('mistakes name the line of the reader’s code', async () => {
   const [g] = await play(post('at(10, "A", "go", "ho")'))
   assert.match(g.error?.text ?? '', /S has no function called on_ho/)
 })
+
+test('the trace clears erased values and keeps durable state across a restart', async () => {
+  const picture = await net(`
+class Store(Node):
+    def write(self):
+        self.pending = 3
+        self.temporary = 7
+        self.disk["saved"] = 9
+    def finish(self):
+        self.pending = None
+    def read(self):
+        print(self.disk["saved"])
+machines(Store, "A")
+watch("pending temporary disk.saved")
+at(1, "A", "write")
+at(2, "A", "finish")
+crash("A", 3)
+restart("A", 4)
+at(5, "A", "read")`)
+  assert.deepEqual(picture.rows.find(([t]) => t === 2)[5], [['pending', 'cleared']])
+  assert.deepEqual(picture.rows.find(([t]) => t === 4)[5], [['temporary', 'cleared']])
+  assert.deepEqual(said(picture), ['5 A 9'])
+})

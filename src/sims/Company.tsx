@@ -1,9 +1,9 @@
 import { Fragment, useState } from 'react'
 import { Check, Clock, FileText, KeyRound, Scissors, X } from 'lucide-react'
-import { Face } from '../read/Tape'
+import { Face } from '../read/Tape.tsx'
 import { Do, Goal, Pick, plural, Reset, Row, Say, Stats, Toggle } from './kit'
 import * as m from './company'
-import { Places } from './Takes'
+import { Places } from './Takes.tsx'
 import type { Sims } from './model'
 import './tapes.css'
 

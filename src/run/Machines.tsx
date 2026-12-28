@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
-import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import type { Net } from './model'
 import { threadColors } from './Threads'
 import './machines.css'
@@ -109,7 +109,58 @@ function Arrows({ n, mid, wide, at }: { n: Net; mid: number[]; wide: number; at:
     </svg>
   )
 }
-export function NetView({ n }: { n: Net }) {
+// Compare by machine name, since an edit may add or reorder the servers.
+// Network totals count only messages between different machines in the visible trace.
+function snapshot(n: Net) {
+  const links = n.links.filter(([a, , b]) => a !== b)
+  const rows = new Map<string, string>([
+    ['Delivered', String(links.filter((l) => l[3] >= 0).length)],
+    ['Lost', String(links.filter((l) => l[5]).length)],
+    ['Last event', n.rows.length ? n.rows.at(-1)![0] + ' ms' : 'None'],
+  ])
+  const pending = links.filter((l) => l[3] < 0 && !l[5]).length
+  if (pending) rows.set('No delivery shown', String(pending))
+  cards(n, n.rows.length - 1).forEach((card, i) => {
+    if (!card.up) rows.set(n.names[i] + ' · status', 'Down')
+    for (const [key, value] of card.values) rows.set(n.names[i] + ' · ' + key, value)
+  })
+  return rows
+}
+
+function Compare({ before, now }: { before: Net; now: Net }) {
+  const previous = snapshot(before)
+  const current = snapshot(now)
+  const labels = new Set([...previous.keys(), ...current.keys()])
+  return (
+    <details className="net-compare">
+      <summary>Compare with the previous run</summary>
+      <table>
+        <caption>
+          Last recorded values in each diagram. Timing can vary between runs.
+          {(before.more > 0 || now.more > 0) && ' Only the first 70 events are drawn.'}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">Previous</th>
+            <th scope="col">This run</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[...labels].map((label) => (
+            <tr key={label} data-changed={previous.get(label) !== current.get(label) || undefined}>
+              <th scope="row">{label}</th>
+              <td>{previous.get(label) ?? '–'}</td>
+              <td>{current.get(label) ?? '–'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  )
+}
+
+export function NetView({ n, previous }: { n: Net; previous?: Net }) {
   const list = useRef<HTMLOListElement>(null),
     last = n.rows.length - 1,
     [at, go] = useState(-1),
@@ -145,7 +196,8 @@ export function NetView({ n }: { n: Net }) {
   useEffect(() => {
     const ol = list.current!,
       li = ol.querySelectorAll('li')[at]
-    if (li) ol.scrollTop = Math.max(0, li.offsetTop - ol.clientHeight / 2)
+    if (at < 0) ol.scrollTop = 0
+    else if (li) ol.scrollTop = Math.max(0, li.offsetTop - ol.clientHeight / 2)
   }, [at])
   const step = (to: number) => {
     play(false)
@@ -155,6 +207,7 @@ export function NetView({ n }: { n: Net }) {
   return (
     <figure className="net" data-walking={at >= 0 || undefined}>
       {n.title && <figcaption>{n.title}</figcaption>}
+      {previous && <Compare before={previous} now={n} />}
       {known && (
         <div className="net-cards">
           {shown.map((c, i) => (
@@ -221,29 +274,53 @@ export function NetView({ n }: { n: Net }) {
       </ol>
       {n.more > 0 && <p className="run-more">and {n.more.toLocaleString('en-US')} more moments</p>}
       {last > 0 && (
-        <div className="film-steps">
-          <button aria-label="One moment back" disabled={at < 1} onClick={() => step(at - 1)}>
-            <ChevronLeft />
-          </button>
-          <p aria-live="polite">
-            <small>
-              {at < 0 ? 'Milliseconds, from top to bottom' : `Moment ${at + 1} of ${last + 1}`}
-            </small>
-            {at < 0 ? 'Walk through it step by step' : `After ${n.rows[at][0]} ms`}
-          </p>
-          <button aria-label="One moment forward" disabled={at === last} onClick={() => step(at + 1)}>
-            <ChevronRight />
-          </button>
-          <button
-            aria-label="Play from the beginning"
-            data-on={on || undefined}
-            onClick={() => {
-              go(0)
-              play(true)
-            }}
-          >
-            <Play />
-          </button>
+        <div className="net-controls">
+          <input
+            type="range"
+            min={0}
+            max={last + 1}
+            value={at + 1}
+            aria-label="Trace position"
+            aria-valuetext={at < 0 ? 'All events' : 'Event ' + (at + 1) + ' at ' + n.rows[at][0] + ' ms'}
+            onChange={(e) => step(+e.target.value - 1)}
+          />
+          <div className="film-steps">
+            <button aria-label="One moment back" disabled={at < 0} onClick={() => step(at - 1)}>
+              <ChevronLeft />
+            </button>
+            <p aria-live="polite">
+              <small>
+                {at < 0 ? 'Milliseconds, from top to bottom' : `Moment ${at + 1} of ${last + 1}`}
+              </small>
+              {at < 0 ? 'Walk through it step by step' : `After ${n.rows[at][0]} ms`}
+            </p>
+            <button aria-label="One moment forward" disabled={at === last} onClick={() => step(at + 1)}>
+              <ChevronRight />
+            </button>
+            <button
+              aria-label={
+                on
+                  ? 'Pause playback'
+                  : at < 0 || at === last
+                    ? 'Play from the beginning'
+                    : 'Play from here'
+              }
+              data-on={on || undefined}
+              onClick={() => {
+                if (!on && (at < 0 || at === last)) go(0)
+                play(!on)
+              }}
+            >
+              {on ? <Pause /> : <Play />}
+            </button>
+          </div>
+          <div className="net-key">
+            <span>Arrow = delivered</span>
+            <span>× = lost</span>
+            <button disabled={at < 0} onClick={() => step(-1)}>
+              Show all
+            </button>
+          </div>
         </div>
       )}
     </figure>

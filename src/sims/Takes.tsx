@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Archive, Cloud, FileText, Inbox, Laptop, PenLine } from 'lucide-react'
-import { Face, PastView, SheetView } from '../read/Tape'
+import { Face, PastView, SheetView } from '../read/Tape.tsx'
 import type { Line } from '../read/tape'
 import { History } from '../run/Film'
 import type { Place } from '../run/flow/film'

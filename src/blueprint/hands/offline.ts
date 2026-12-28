@@ -358,7 +358,7 @@ print("for Pilar: ", questions)`,
     ),
     hands(
       'Bring it all home, twice if you like',
-      'The mountain sends its new entries, the line hiccups, and two of them come twice. Now the catalog refuses the *whole* parcel, because each key may only exist once.',
+      'The mountain resends entries 88 and 89 after a lost reply. Run the insert to see SQLite reject the whole batch. Then skip duplicates and compare the two sites.',
       sql(
         `-- 88 and 89 were sent twice
 -- try INSERT OR IGNORE
@@ -378,7 +378,7 @@ INSERT INTO parcel VALUES ('andes', 87, 'a red one'), ('andes', 88, 'a blue one'
 CREATE TABLE catalog (site TEXT, number INTEGER, star TEXT, PRIMARY KEY (site, number));
 INSERT INTO catalog VALUES ('palma', 88, 'an old friend');`,
       ),
-      'Mountain and number together make the key. Then it doesn’t matter anymore how often something’s sent.',
+      'The key pairs a site with a number. Both sites keep their own 88. This works for identical retries. A correction would need a separate update.',
     ),
   ],
 } satisfies Record<number, [Page, Page]>

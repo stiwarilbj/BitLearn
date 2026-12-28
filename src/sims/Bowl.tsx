@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { css } from '../run/gpu/pictures'
-import { Wall } from '../read/Stones'
+import { Wall } from '../read/Stones.tsx'
 import { Shifts } from '../read/Strings'
 import { Do, Goal, paint, Pick, plural, range, Reset, Row, Say, Slide, Stats, Toggle } from './kit'
 import { Bars } from './Rig'

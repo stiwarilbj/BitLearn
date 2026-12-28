@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, GitMerge, Printer } from 'lucide-react'
 import { crew } from '../read/tape'
-import { Face, PastView } from '../read/Tape'
+import { Face, PastView } from '../read/Tape.tsx'
 import { Do, Goal, Pick, plural, Reset, Row, Say, Stats } from './kit'
 import * as m from './strands'
-import { Places } from './Takes'
+import { Places } from './Takes.tsx'
 import type { Sims } from './model'
 import './tapes.css'
 

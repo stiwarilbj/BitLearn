@@ -2,6 +2,401 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Two distributed systems courses
+
+[Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) follows a request through a failure. [Distributed Systems Architecture and Design](https://stiwarilbj.github.io/BitLearn/#distributed-systems-architecture-and-design) follows a system from its first diagram to a live migration. Each course has 14 units, 111 lessons and one optional interview per unit. Jump to the [foundations index](#distributed-systems-lesson-index) or the [architecture index](#architecture-lesson-index).
+
+| Course | Illustrated explanations | Mixed pages | Hands-on pages | Total pages | Editable programs |
+| --- | --- | --- | --- | --- | --- |
+| Distributed Systems | 325 (42.2%) | 224 (29.1%) | 222 (28.8%) | 771 | 252 |
+| Distributed Systems Architecture and Design | 334 (43.0%) | 221 (28.4%) | 222 (28.6%) | 777 | 161 |
+
+Each page counts once. The program column counts editors within those pages. Each lesson has two hands-on pages and at least one editable program. You can continue without solving an exercise. There are no graded questions.
+
+### Three experiments to pair across courses
+
+| Start with an observation | Apply it to a design | Keep this note |
+| --- | --- | --- |
+| [Lose a reply after the deposit](https://stiwarilbj.github.io/BitLearn/#lesson/89) | [Try to replay a batch](https://stiwarilbj.github.io/BitLearn/#lesson/160) and [finish an interrupted workflow](https://stiwarilbj.github.io/BitLearn/#lesson/2101) | Write down which event proves the effect happened. Keep the same operation ID when retrying it. |
+| [Count the coins in transit](https://stiwarilbj.github.io/BitLearn/#lesson/2004) | [Deliver a flash within a minute](https://stiwarilbj.github.io/BitLearn/#lesson/2077) | A number from each machine may describe a different instant. Track the work that is still between them. |
+| [Survive a split](https://stiwarilbj.github.io/BitLearn/#lesson/136) | [Give five mountains one catalog](https://stiwarilbj.github.io/BitLearn/#lesson/2085) | Mark which replicas can authorize a write. Check whether both sides of a split could claim the same name. |
+
+### Rehearse a 45-minute interview
+
+Use the brief before looking at the worked design. In minutes 0–5 agree on what must never go wrong. In minutes 5–10 move one estimate and explain which limit changes. In minutes 10–25 draw the request path, including the first durable write. In minutes 25–35 introduce a failure and trace one request through it. Spend the last ten minutes defending the trade-off and testing the design in the simulator.
+
+For a second attempt, change one assumption. In [Five buildings and one fire](https://stiwarilbj.github.io/BitLearn/#labs/systems-5), separate loss of a building from loss of a link. In [A million suitcases a day](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-0), distinguish the time of a scan from the time a delayed scan reaches the system. Say which observation would change your answer.
+
+### Distributed Systems lesson index
+
+The original lesson numbers are permanent. Units 11 and 12 come after lesson 168, followed by lesson 169. If you finished the original course, [resume at lesson 1999](https://stiwarilbj.github.io/BitLearn/#lesson/1999).
+
+#### 1. Partial Failure
+
+- [89 · A Missing Reply](https://stiwarilbj.github.io/BitLearn/#lesson/89)
+- [90 · One Broken Link](https://stiwarilbj.github.io/BitLearn/#lesson/90)
+- [91 · The Timeout Budget](https://stiwarilbj.github.io/BitLearn/#lesson/91)
+- [92 · When a Retry Hurts](https://stiwarilbj.github.io/BitLearn/#lesson/92)
+- [93 · Same Request, Same Effect](https://stiwarilbj.github.io/BitLearn/#lesson/93)
+- [94 · One ID per Intention](https://stiwarilbj.github.io/BitLearn/#lesson/94)
+- [95 · Back Off and Spread Out](https://stiwarilbj.github.io/BitLearn/#lesson/95)
+- [96 · Put it together · One Ticket](https://stiwarilbj.github.io/BitLearn/#lesson/96)
+
+Interview practice · [Did the door open?](https://stiwarilbj.github.io/BitLearn/#labs/systems-0)
+
+#### 2. Time and Causality
+
+- [97 · Two Clocks Disagree](https://stiwarilbj.github.io/BitLearn/#lesson/97)
+- [98 · Follow the Message](https://stiwarilbj.github.io/BitLearn/#lesson/98)
+- [99 · Independent Events](https://stiwarilbj.github.io/BitLearn/#lesson/99)
+- [100 · Lamport Clocks](https://stiwarilbj.github.io/BitLearn/#lesson/100)
+- [101 · A Number Is Not a Cause](https://stiwarilbj.github.io/BitLearn/#lesson/101)
+- [102 · Vector Clocks](https://stiwarilbj.github.io/BitLearn/#lesson/102)
+- [103 · Crossing Vectors](https://stiwarilbj.github.io/BitLearn/#lesson/103)
+- [104 · Put it together · The Late Reply](https://stiwarilbj.github.io/BitLearn/#lesson/104)
+
+Interview practice · [It was over before it began](https://stiwarilbj.github.io/BitLearn/#labs/systems-1)
+
+#### 3. Replication and Stale Reads
+
+- [105 · One Write, Three Copies](https://stiwarilbj.github.io/BitLearn/#lesson/105)
+- [106 · Received versus Applied](https://stiwarilbj.github.io/BitLearn/#lesson/106)
+- [107 · Which Value Comes Back?](https://stiwarilbj.github.io/BitLearn/#lesson/107)
+- [108 · I Just Saved That](https://stiwarilbj.github.io/BitLearn/#lesson/108)
+- [109 · Remember the Minimum](https://stiwarilbj.github.io/BitLearn/#lesson/109)
+- [110 · Read Twice, Go Backward](https://stiwarilbj.github.io/BitLearn/#lesson/110)
+- [111 · When the Leader Vanishes](https://stiwarilbj.github.io/BitLearn/#lesson/111)
+- [112 · Put it together · Keep the Promise](https://stiwarilbj.github.io/BitLearn/#lesson/112)
+
+Interview practice · [I changed it, and it’s back](https://stiwarilbj.github.io/BitLearn/#labs/systems-2)
+
+#### 4. Consistency Models
+
+- [113 · Reading a History](https://stiwarilbj.github.io/BitLearn/#lesson/113)
+- [114 · One Instant per Operation](https://stiwarilbj.github.io/BitLearn/#lesson/114)
+- [115 · Overlapping Reads and Writes](https://stiwarilbj.github.io/BitLearn/#lesson/115)
+- [116 · Sequential Consistency](https://stiwarilbj.github.io/BitLearn/#lesson/116)
+- [117 · Causes before Effects](https://stiwarilbj.github.io/BitLearn/#lesson/117)
+- [118 · Eventual Convergence](https://stiwarilbj.github.io/BitLearn/#lesson/118)
+- [119 · Bounding Staleness](https://stiwarilbj.github.io/BitLearn/#lesson/119)
+- [120 · Put it together · Two Witnesses](https://stiwarilbj.github.io/BitLearn/#lesson/120)
+
+Interview practice · [One goal, three scoreboards](https://stiwarilbj.github.io/BitLearn/#labs/systems-3)
+
+#### 5. Partitioning Data
+
+- [121 · Divide by Range](https://stiwarilbj.github.io/BitLearn/#lesson/121)
+- [122 · Hash to a Bucket](https://stiwarilbj.github.io/BitLearn/#lesson/122)
+- [123 · A Single Hot Key](https://stiwarilbj.github.io/BitLearn/#lesson/123)
+- [124 · Choose a Shard Key](https://stiwarilbj.github.io/BitLearn/#lesson/124)
+- [125 · Moving the Boundary](https://stiwarilbj.github.io/BitLearn/#lesson/125)
+- [126 · Consistent Hashing](https://stiwarilbj.github.io/BitLearn/#lesson/126)
+- [127 · Virtual Nodes](https://stiwarilbj.github.io/BitLearn/#lesson/127)
+- [128 · Put it together · A Live Migration](https://stiwarilbj.github.io/BitLearn/#lesson/128)
+
+Interview practice · [The customer who’s bigger than all the others](https://stiwarilbj.github.io/BitLearn/#labs/systems-4)
+
+#### 6. Quorums and Partitions
+
+- [129 · How Many Replies?](https://stiwarilbj.github.io/BitLearn/#lesson/129)
+- [130 · Force an Overlap](https://stiwarilbj.github.io/BitLearn/#lesson/130)
+- [131 · Which Copy Wins?](https://stiwarilbj.github.io/BitLearn/#lesson/131)
+- [132 · Split the Cluster](https://stiwarilbj.github.io/BitLearn/#lesson/132)
+- [133 · CAP during a Partition](https://stiwarilbj.github.io/BitLearn/#lesson/133)
+- [134 · Sloppy Quorums](https://stiwarilbj.github.io/BitLearn/#lesson/134)
+- [135 · Overlap Has Limits](https://stiwarilbj.github.io/BitLearn/#lesson/135)
+- [136 · Put it together · Survive Two](https://stiwarilbj.github.io/BitLearn/#lesson/136)
+
+Interview practice · [Five buildings and one fire](https://stiwarilbj.github.io/BitLearn/#labs/systems-5)
+
+#### 7. Consensus with Raft
+
+- [137 · A New Term](https://stiwarilbj.github.io/BitLearn/#lesson/137)
+- [138 · One Vote per Term](https://stiwarilbj.github.io/BitLearn/#lesson/138)
+- [139 · Who Can Lead?](https://stiwarilbj.github.io/BitLearn/#lesson/139)
+- [140 · A Split Vote](https://stiwarilbj.github.io/BitLearn/#lesson/140)
+- [141 · Matching a Log Prefix](https://stiwarilbj.github.io/BitLearn/#lesson/141)
+- [142 · Commit the Current Term](https://stiwarilbj.github.io/BitLearn/#lesson/142)
+- [143 · An Older Entry](https://stiwarilbj.github.io/BitLearn/#lesson/143)
+- [144 · Put it together · The Isolated Leader](https://stiwarilbj.github.io/BitLearn/#lesson/144)
+
+Interview practice · [A new boss every evening](https://stiwarilbj.github.io/BitLearn/#labs/systems-6)
+
+#### 8. Distributed Transactions
+
+- [145 · All or Nothing](https://stiwarilbj.github.io/BitLearn/#lesson/145)
+- [146 · The Prepare Promise](https://stiwarilbj.github.io/BitLearn/#lesson/146)
+- [147 · One Veto](https://stiwarilbj.github.io/BitLearn/#lesson/147)
+- [148 · The Decision Record](https://stiwarilbj.github.io/BitLearn/#lesson/148)
+- [149 · A Coordinator Disappears](https://stiwarilbj.github.io/BitLearn/#lesson/149)
+- [150 · Recovery after Restart](https://stiwarilbj.github.io/BitLearn/#lesson/150)
+- [151 · Undo with a Saga](https://stiwarilbj.github.io/BitLearn/#lesson/151)
+- [152 · Put it together · The Last Seat](https://stiwarilbj.github.io/BitLearn/#lesson/152)
+
+Interview practice · [A wedding in one click](https://stiwarilbj.github.io/BitLearn/#labs/systems-7)
+
+#### 9. Messaging and Streams
+
+- [153 · At Most Once](https://stiwarilbj.github.io/BitLearn/#lesson/153)
+- [154 · At Least Once](https://stiwarilbj.github.io/BitLearn/#lesson/154)
+- [155 · One Effect per Event](https://stiwarilbj.github.io/BitLearn/#lesson/155)
+- [156 · Order within a Partition](https://stiwarilbj.github.io/BitLearn/#lesson/156)
+- [157 · Save the Next Offset](https://stiwarilbj.github.io/BitLearn/#lesson/157)
+- [158 · The Restart Window](https://stiwarilbj.github.io/BitLearn/#lesson/158)
+- [159 · Slow Consumers](https://stiwarilbj.github.io/BitLearn/#lesson/159)
+- [160 · Put it together · Replay the Batch](https://stiwarilbj.github.io/BitLearn/#lesson/160)
+
+Interview practice · [The same email eleven times](https://stiwarilbj.github.io/BitLearn/#labs/systems-8)
+
+#### 10. Concurrent Updates
+
+- [161 · The Lost Update](https://stiwarilbj.github.io/BitLearn/#lesson/161)
+- [162 · Check the Version](https://stiwarilbj.github.io/BitLearn/#lesson/162)
+- [163 · Version Vectors in Conflict](https://stiwarilbj.github.io/BitLearn/#lesson/163)
+- [164 · Last Writer Wins](https://stiwarilbj.github.io/BitLearn/#lesson/164)
+- [165 · A Grow-Only Set](https://stiwarilbj.github.io/BitLearn/#lesson/165)
+- [166 · A Counter That Merges](https://stiwarilbj.github.io/BitLearn/#lesson/166)
+- [167 · Observed Removes](https://stiwarilbj.github.io/BitLearn/#lesson/167)
+- [168 · Put it together · Last Item in Stock](https://stiwarilbj.github.io/BitLearn/#lesson/168)
+
+Interview practice · [A packing list for thirty scouts](https://stiwarilbj.github.io/BitLearn/#labs/systems-9)
+
+#### 11. Nobody in Charge
+
+- [1999 · A Rumor Gets Around](https://stiwarilbj.github.io/BitLearn/#lesson/1999)
+- [2000 · Are You Still There?](https://stiwarilbj.github.io/BitLearn/#lesson/2000)
+- [2001 · Not Dead, Just Slow](https://stiwarilbj.github.io/BitLearn/#lesson/2001)
+- [2002 · Find the One That Differs](https://stiwarilbj.github.io/BitLearn/#lesson/2002)
+- [2003 · Ask the Neighbor’s Neighbor](https://stiwarilbj.github.io/BitLearn/#lesson/2003)
+- [2004 · A Photo While Everyone Moves](https://stiwarilbj.github.io/BitLearn/#lesson/2004)
+- [2005 · Count Without a Center](https://stiwarilbj.github.io/BitLearn/#lesson/2005)
+- [2006 · Put it together · Sensors in a Forest](https://stiwarilbj.github.io/BitLearn/#lesson/2006)
+
+Interview practice · [Five thousand servers, and who’s still there?](https://stiwarilbj.github.io/BitLearn/#labs/systems-10)
+
+#### 12. Limits, Liars and Proofs
+
+- [2007 · Two Generals](https://stiwarilbj.github.io/BitLearn/#lesson/2007)
+- [2008 · No Clock, No Promise](https://stiwarilbj.github.io/BitLearn/#lesson/2008)
+- [2009 · Promise First, Then Propose](https://stiwarilbj.github.io/BitLearn/#lesson/2009)
+- [2010 · One of Us Is Lying](https://stiwarilbj.github.io/BitLearn/#lesson/2010)
+- [2011 · Three Rounds Against a Traitor](https://stiwarilbj.github.io/BitLearn/#lesson/2011)
+- [2012 · A Chain That’s Hard to Rewrite](https://stiwarilbj.github.io/BitLearn/#lesson/2012)
+- [2013 · Put it together · Four Banks, One Ledger](https://stiwarilbj.github.io/BitLearn/#lesson/2013)
+
+Interview practice · [Eight countries and one lake of fish](https://stiwarilbj.github.io/BitLearn/#labs/systems-11)
+
+#### 13. Operating a Distributed Service
+
+- [169 · The Long Tail](https://stiwarilbj.github.io/BitLearn/#lesson/169)
+- [170 · Fan-Out Latency](https://stiwarilbj.github.io/BitLearn/#lesson/170)
+- [171 · Queue at Capacity](https://stiwarilbj.github.io/BitLearn/#lesson/171)
+- [172 · Retries Multiply](https://stiwarilbj.github.io/BitLearn/#lesson/172)
+- [173 · Spread the Retry Wave](https://stiwarilbj.github.io/BitLearn/#lesson/173)
+- [174 · Protect the Core](https://stiwarilbj.github.io/BitLearn/#lesson/174)
+- [175 · Trace the Bottleneck](https://stiwarilbj.github.io/BitLearn/#lesson/175)
+- [176 · Put it together · Recovery Spiral](https://stiwarilbj.github.io/BitLearn/#lesson/176)
+
+Interview practice · [Slow, but only on Mondays at nine](https://stiwarilbj.github.io/BitLearn/#labs/systems-12)
+
+#### 14. Designing a Whole System
+
+- [177 · Design · Define the Promise](https://stiwarilbj.github.io/BitLearn/#lesson/177)
+- [178 · Design · Own the Seat](https://stiwarilbj.github.io/BitLearn/#lesson/178)
+- [179 · Design · The Missing Receipt](https://stiwarilbj.github.io/BitLearn/#lesson/179)
+- [180 · Design · Cross a Region](https://stiwarilbj.github.io/BitLearn/#lesson/180)
+- [181 · Design · Split the Shard](https://stiwarilbj.github.io/BitLearn/#lesson/181)
+- [182 · Design · Publish the Sale](https://stiwarilbj.github.io/BitLearn/#lesson/182)
+- [183 · Design · Rejoin Safely](https://stiwarilbj.github.io/BitLearn/#lesson/183)
+- [184 · Put it together · Opening Night](https://stiwarilbj.github.io/BitLearn/#lesson/184)
+
+Interview practice · [A wallet for nine million people](https://stiwarilbj.github.io/BitLearn/#labs/systems-13)
+
+### Architecture lesson index
+
+Part 27 follows Night Watch from the first capacity estimate to the first night in service. Keep the same design sketch nearby as you work through each unit. Label each arrow with what it carries, how it can fail and what a retry costs.
+
+#### 1. Before the First Box
+
+- [2014 · Five mountains, one sky](https://stiwarilbj.github.io/BitLearn/#lesson/2014)
+- [2015 · What must never happen](https://stiwarilbj.github.io/BitLearn/#lesson/2015)
+- [2016 · Numbers on a napkin](https://stiwarilbj.github.io/BitLearn/#lesson/2016)
+- [2017 · Something is broken right now](https://stiwarilbj.github.io/BitLearn/#lesson/2017)
+- [2018 · How far is it?](https://stiwarilbj.github.io/BitLearn/#lesson/2018)
+- [2019 · Talk less](https://stiwarilbj.github.io/BitLearn/#lesson/2019)
+- [2020 · Write down why](https://stiwarilbj.github.io/BitLearn/#lesson/2020)
+- [2021 · Put it together · A plan for the first night](https://stiwarilbj.github.io/BitLearn/#lesson/2021)
+
+Interview practice · [A million suitcases a day](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-0)
+
+#### 2. Shapes of a System
+
+- [2022 · Who remembers?](https://stiwarilbj.github.io/BitLearn/#lesson/2022)
+- [2023 · One boss, many, or none](https://stiwarilbj.github.io/BitLearn/#lesson/2023)
+- [2024 · Share a disk, or share nothing](https://stiwarilbj.github.io/BitLearn/#lesson/2024)
+- [2025 · The brain and the hands](https://stiwarilbj.github.io/BitLearn/#lesson/2025)
+- [2026 · Many small copies](https://stiwarilbj.github.io/BitLearn/#lesson/2026)
+- [2027 · Ask, tell, or leave a note](https://stiwarilbj.github.io/BitLearn/#lesson/2027)
+- [2028 · Who holds up whom?](https://stiwarilbj.github.io/BitLearn/#lesson/2028)
+- [2029 · Put it together · Three sketches on a wall](https://stiwarilbj.github.io/BitLearn/#lesson/2029)
+
+Interview practice · [Nine hundred toll gates](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-1)
+
+#### 3. A Store for Small Things
+
+- [2030 · A key, a value, and a promise](https://stiwarilbj.github.io/BitLearn/#lesson/2030)
+- [2031 · Never look back](https://stiwarilbj.github.io/BitLearn/#lesson/2031)
+- [2032 · Sorted, sealed and stacked](https://stiwarilbj.github.io/BitLearn/#lesson/2032)
+- [2033 · Probably not in here](https://stiwarilbj.github.io/BitLearn/#lesson/2033)
+- [2034 · Tidy up at night](https://stiwarilbj.github.io/BitLearn/#lesson/2034)
+- [2035 · Who holds which star?](https://stiwarilbj.github.io/BitLearn/#lesson/2035)
+- [2036 · Three copies, two answers](https://stiwarilbj.github.io/BitLearn/#lesson/2036)
+- [2037 · Put it together · A store of your own](https://stiwarilbj.github.io/BitLearn/#lesson/2037)
+
+Interview practice · [Sixty million half-full carts](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-2)
+
+#### 4. A Log for Everything
+
+- [2038 · Only ever add at the end](https://stiwarilbj.github.io/BitLearn/#lesson/2038)
+- [2039 · Files that close](https://stiwarilbj.github.io/BitLearn/#lesson/2039)
+- [2040 · Lanes for the crowd](https://stiwarilbj.github.io/BitLearn/#lesson/2040)
+- [2041 · Who’s really up to date?](https://stiwarilbj.github.io/BitLearn/#lesson/2041)
+- [2042 · The leader goes, the log stays](https://stiwarilbj.github.io/BitLearn/#lesson/2042)
+- [2043 · Readers in a team](https://stiwarilbj.github.io/BitLearn/#lesson/2043)
+- [2044 · Keep only the newest](https://stiwarilbj.github.io/BitLearn/#lesson/2044)
+- [2045 · Put it together · Ten million flashes a night](https://stiwarilbj.github.io/BitLearn/#lesson/2045)
+
+Interview practice · [Forty scripts between twelve systems](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-3)
+
+#### 5. Somebody Has to Decide
+
+- [2046 · Two telescopes, one star](https://stiwarilbj.github.io/BitLearn/#lesson/2046)
+- [2047 · A small tree of truths](https://stiwarilbj.github.io/BitLearn/#lesson/2047)
+- [2048 · A lock with an end](https://stiwarilbj.github.io/BitLearn/#lesson/2048)
+- [2049 · The guard who fell asleep](https://stiwarilbj.github.io/BitLearn/#lesson/2049)
+- [2050 · Tell me when it changes](https://stiwarilbj.github.io/BitLearn/#lesson/2050)
+- [2051 · Stand in line](https://stiwarilbj.github.io/BitLearn/#lesson/2051)
+- [2052 · What doesn’t belong in there](https://stiwarilbj.github.io/BitLearn/#lesson/2052)
+- [2053 · Put it together · Who points the telescope?](https://stiwarilbj.github.io/BitLearn/#lesson/2053)
+
+Interview practice · [Who prints the paychecks?](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-4)
+
+#### 6. Room for Big Pictures
+
+- [2054 · Cut it into chunks](https://stiwarilbj.github.io/BitLearn/#lesson/2054)
+- [2055 · One who knows where](https://stiwarilbj.github.io/BitLearn/#lesson/2055)
+- [2056 · Where do the copies go?](https://stiwarilbj.github.io/BitLearn/#lesson/2056)
+- [2057 · Any six of nine](https://stiwarilbj.github.io/BitLearn/#lesson/2057)
+- [2058 · Always repairing](https://stiwarilbj.github.io/BitLearn/#lesson/2058)
+- [2059 · Small things, big boxes](https://stiwarilbj.github.io/BitLearn/#lesson/2059)
+- [2060 · Written once, never changed](https://stiwarilbj.github.io/BitLearn/#lesson/2060)
+- [2061 · Put it together · Twenty terabytes before breakfast](https://stiwarilbj.github.io/BitLearn/#lesson/2061)
+
+Interview practice · [The first steps of nine million children](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-5)
+
+#### 7. Work for a Thousand Machines
+
+- [2062 · Bring the work to the data](https://stiwarilbj.github.io/BitLearn/#lesson/2062)
+- [2063 · Map, shuffle, reduce](https://stiwarilbj.github.io/BitLearn/#lesson/2063)
+- [2064 · Waiting for the last one](https://stiwarilbj.github.io/BitLearn/#lesson/2064)
+- [2065 · Do it again, get the same](https://stiwarilbj.github.io/BitLearn/#lesson/2065)
+- [2066 · One very heavy key](https://stiwarilbj.github.io/BitLearn/#lesson/2066)
+- [2067 · A plan, not a list](https://stiwarilbj.github.io/BitLearn/#lesson/2067)
+- [2068 · Who gets which machine?](https://stiwarilbj.github.io/BitLearn/#lesson/2068)
+- [2069 · Put it together · The whole sky by Monday](https://stiwarilbj.github.io/BitLearn/#lesson/2069)
+
+Interview practice · [The playlist on Monday morning](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-6)
+
+#### 8. Answers While It Happens
+
+- [2070 · Two clocks on every flash](https://stiwarilbj.github.io/BitLearn/#lesson/2070)
+- [2071 · Count what, until when?](https://stiwarilbj.github.io/BitLearn/#lesson/2071)
+- [2072 · Is anybody still coming?](https://stiwarilbj.github.io/BitLearn/#lesson/2072)
+- [2073 · A memory that survives](https://stiwarilbj.github.io/BitLearn/#lesson/2073)
+- [2074 · Once, as seen from outside](https://stiwarilbj.github.io/BitLearn/#lesson/2074)
+- [2075 · Too fast for the last one](https://stiwarilbj.github.io/BitLearn/#lesson/2075)
+- [2076 · Two rivers meet](https://stiwarilbj.github.io/BitLearn/#lesson/2076)
+- [2077 · Put it together · A flash in sixty seconds](https://stiwarilbj.github.io/BitLearn/#lesson/2077)
+
+Interview practice · [Four hundred dollars in Lagos](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-7)
+
+#### 9. One Database, Five Mountains
+
+- [2078 · A thousand small kingdoms](https://stiwarilbj.github.io/BitLearn/#lesson/2078)
+- [2079 · Where does the leader live?](https://stiwarilbj.github.io/BitLearn/#lesson/2079)
+- [2080 · A clock that admits it](https://stiwarilbj.github.io/BitLearn/#lesson/2080)
+- [2081 · Clocks without atoms](https://stiwarilbj.github.io/BitLearn/#lesson/2081)
+- [2082 · Read the past](https://stiwarilbj.github.io/BitLearn/#lesson/2082)
+- [2083 · A change in two kingdoms](https://stiwarilbj.github.io/BitLearn/#lesson/2083)
+- [2084 · What are you waiting for?](https://stiwarilbj.github.io/BitLearn/#lesson/2084)
+- [2085 · Put it together · One catalog for five mountains](https://stiwarilbj.github.io/BitLearn/#lesson/2085)
+
+Interview practice · [There can only be one “luna”](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-8)
+
+#### 10. Close to the Reader
+
+- [2086 · The same data, turned around](https://stiwarilbj.github.io/BitLearn/#lesson/2086)
+- [2087 · Where does the index live?](https://stiwarilbj.github.io/BitLearn/#lesson/2087)
+- [2088 · Ask everyone, keep the best](https://stiwarilbj.github.io/BitLearn/#lesson/2088)
+- [2089 · The copy that lied](https://stiwarilbj.github.io/BitLearn/#lesson/2089)
+- [2090 · Now or when somebody asks?](https://stiwarilbj.github.io/BitLearn/#lesson/2090)
+- [2091 · Closer than the data center](https://stiwarilbj.github.io/BitLearn/#lesson/2091)
+- [2092 · Throw it away, build it again](https://stiwarilbj.github.io/BitLearn/#lesson/2092)
+- [2093 · Put it together · A sky map for a million visitors](https://stiwarilbj.github.io/BitLearn/#lesson/2093)
+
+Interview practice · [Eighty million fans and one goal](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-9)
+
+#### 11. Long Errands
+
+- [2094 · A job that takes three weeks](https://stiwarilbj.github.io/BitLearn/#lesson/2094)
+- [2095 · Write down every step](https://stiwarilbj.github.io/BitLearn/#lesson/2095)
+- [2096 · Wake me in nine days](https://stiwarilbj.github.io/BitLearn/#lesson/2096)
+- [2097 · When step four says no](https://stiwarilbj.github.io/BitLearn/#lesson/2097)
+- [2098 · Waiting for a person](https://stiwarilbj.github.io/BitLearn/#lesson/2098)
+- [2099 · Change the recipe midway](https://stiwarilbj.github.io/BitLearn/#lesson/2099)
+- [2100 · Ten thousand at once](https://stiwarilbj.github.io/BitLearn/#lesson/2100)
+- [2101 · Put it together · From a flash to a spectrum](https://stiwarilbj.github.io/BitLearn/#lesson/2101)
+
+Interview practice · [A house in sixty-one steps](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-10)
+
+#### 12. Often Offline
+
+- [2102 · The mountain without a line](https://stiwarilbj.github.io/BitLearn/#lesson/2102)
+- [2103 · What did I miss?](https://stiwarilbj.github.io/BitLearn/#lesson/2103)
+- [2104 · Three hours of satellite](https://stiwarilbj.github.io/BitLearn/#lesson/2104)
+- [2105 · Two notes about one night](https://stiwarilbj.github.io/BitLearn/#lesson/2105)
+- [2106 · Typing together](https://stiwarilbj.github.io/BitLearn/#lesson/2106)
+- [2107 · Numbers for the road](https://stiwarilbj.github.io/BitLearn/#lesson/2107)
+- [2108 · Trust, but check at home](https://stiwarilbj.github.io/BitLearn/#lesson/2108)
+- [2109 · Put it together · The snowed-in station](https://stiwarilbj.github.io/BitLearn/#lesson/2109)
+
+Interview practice · [Tickets in the tunnel](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-11)
+
+#### 13. Change It While It Runs
+
+- [2110 · Two versions at one table](https://stiwarilbj.github.io/BitLearn/#lesson/2110)
+- [2111 · Fields come and go](https://stiwarilbj.github.io/BitLearn/#lesson/2111)
+- [2112 · Move house without closing](https://stiwarilbj.github.io/BitLearn/#lesson/2112)
+- [2113 · Compare in the dark](https://stiwarilbj.github.io/BitLearn/#lesson/2113)
+- [2114 · One mountain first](https://stiwarilbj.github.io/BitLearn/#lesson/2114)
+- [2115 · Split while it’s full](https://stiwarilbj.github.io/BitLearn/#lesson/2115)
+- [2116 · Switch it off for good](https://stiwarilbj.github.io/BitLearn/#lesson/2116)
+- [2117 · Put it together · A new catalog by spring](https://stiwarilbj.github.io/BitLearn/#lesson/2117)
+
+Interview practice · [Nine billion messages have to move](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-12)
+
+#### 14. Would It Hold?
+
+- [2118 · Say it so a machine can check](https://stiwarilbj.github.io/BitLearn/#lesson/2118)
+- [2119 · A thousand nights in a minute](https://stiwarilbj.github.io/BitLearn/#lesson/2119)
+- [2120 · Break it for real](https://stiwarilbj.github.io/BitLearn/#lesson/2120)
+- [2121 · It won’t come back by itself](https://stiwarilbj.github.io/BitLearn/#lesson/2121)
+- [2122 · Ready before you need it](https://stiwarilbj.github.io/BitLearn/#lesson/2122)
+- [2123 · Explain it to a stranger](https://stiwarilbj.github.io/BitLearn/#lesson/2123)
+- [2124 · Put it together · First light](https://stiwarilbj.github.io/BitLearn/#lesson/2124)
+
+Interview practice · [Somebody else’s plan](https://stiwarilbj.github.io/BitLearn/#labs/blueprint-13)
+
 ## Part 26 · Version Control — Git and GitHub
 
 [Start the course](README.md#version-control--git-and-github) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/git-0). A unit takes a little more than an hour, and its last lesson puts the others together. Each unit prepares you for two interview cases.
@@ -711,7 +1106,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-127) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -856,7 +1251,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-127) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -1078,7 +1473,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-127) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -1256,7 +1651,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-127) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

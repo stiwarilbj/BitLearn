@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Crew, Wall } from '../read/Stones'
+import { Crew, Wall } from '../read/Stones.tsx'
 import { Shifts } from '../read/Strings'
 import { Do, Goal, Pick, plural, range, Reset, Row, Say, Slide, Stage, Stats, Toggle } from './kit'
 import { Bars } from './Rig'

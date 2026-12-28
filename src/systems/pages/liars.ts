@@ -100,24 +100,24 @@ If you wait, you might wait forever. If you don’t, the missing vote may turn u
       ),
       page(
         'Three wishes, and one too many',
-        `In 1985, Michael Fischer, Nancy Lynch, and Michael Paterson proved this: if messages can take *any* amount of time, and a single server may crash, no program can promise all three of these.
+        `Suppose a process can pause for any length of time, messages arrive eventually but have no deadline, and one process may crash. Can a deterministic program always finish with everyone agreeing on a proposed choice?
 
-It’s called FLP, after their names. It doesn’t say that agreement’s impossible. It says that there’s always some unlucky order of messages in which it isn’t finished yet.`,
+In 1985, Fischer, Lynch and Paterson proved that some allowed schedule can keep the group undecided forever. That’s FLP. Most runs might finish quickly. A guarantee would have to cover *every* run.`,
         tiles(
-          ':check: Never two answers=Nobody decides on pizza while somebody else decides on sushi|:clock: Always finished=At some point, everyone who’s still there has decided|:zap: One may crash=And the others go on without it',
+          ':check: Never two answers=Nobody decides on pizza while somebody else decides on sushi|:clock: Always finished=At some point, everyone who’s still there has decided|:zap: Valid choice=If everyone proposes pizza, the decision has to be pizza',
         ),
       ),
     ],
     [
       page(
         'What can you do about the fifth vote?',
-        `Try all three. Each of them gives up one of the wishes, and the proof says that it can’t be any other way.`,
+        `Try three ways to count the votes. The first four messages might come from different friends at each phone. Compare the decision rules when Eve’s vote arrives late. Assume everyone will pick a place that somebody proposed.`,
         choose(
           'Wait for all five|Go with four, whatever comes|Go with four, but only if it’s clear',
           [
             '{}: if one’s phone is broken, nobody ever eats.',
-            '{}: some hear 3 to 1, others 2 to 2. Half of you will be in the wrong restaurant.',
-            '{}: that’s never wrong. But it might be a tie again and again, and you go on voting.',
+            '{}: one person hears 3 to 1 for pizza. Another hears a tie and picks sushi. They disagree.',
+            '{}: two groups of four can’t have opposing majorities here. But a tie can keep coming back.',
           ],
           (i) =>
             table(
@@ -127,9 +127,9 @@ It’s called FLP, after their names. It doesn’t say that agreement’s imposs
       ),
       page(
         'Flip a coin',
-        `Everyone hears two against two and votes the same way again. If the network’s unlucky enough, that goes on forever. The way out was found in 1983: at a tie, everybody flips a coin.
+        `A delayed vote can leave everybody stuck at two against two. Random choices can break the tie. Move the slider to see how much uncertainty remains after a few independent rounds.
 
-The proof only covers programs that always do the same thing in the same situation. Bad luck can’t prepare for a coin.`,
+Here the chance of success is an example. A protocol still needs a rule that prevents conflicting decisions. The coins help it make progress.`,
         dial(
           'Rounds',
           [1, 12, 3],
@@ -150,12 +150,12 @@ The proof only covers programs that always do the same thing in the same situati
     [
       page(
         'What Raft gives up',
-        `Now you know why Raft waits a *random* time before an election. If all of them started at the same moment, they’d split the votes again and again. Chance breaks the tie.
+        `Random election timers give one candidate a head start. It still needs time to collect a majority before a competing election gets going. A long partition can prevent that for as long as it lasts.
 
-And you know what every honest system promises: it’s *never* wrong, whatever the network does. And it gets finished as soon as the network behaves for a moment. If someone promises you more than that, ask how they got around the proof.`,
+Raft protects committed entries during the delay. Progress needs a reachable majority and a stretch of reliable communication. Randomness alone gives you no deadline.`,
         cheat(
           'No clock, no promise',
-          'The proof: FLP, from 1985|It needs: No limit on delays, and one possible crash|Always kept: Never two different answers|Given up: A promise of when it’s done|The way out: Random waiting times, and timeouts that are only a guess',
+          'The proof: FLP, from 1985|Assumptions: Deterministic rules, unbounded delay, one possible crash|Safety: No conflicting decisions|Limit: Some schedules can prevent a decision forever|Raft: Stagger elections and allow time for a majority to reply',
         ),
       ),
     ],
@@ -183,9 +183,9 @@ If someone else has asked with a higher number in the meantime, the aunt says no
     [
       page(
         'The one clever rule',
-        `What if a name’s been chosen already, and Red doesn’t know? Red asks for promises with a higher number and gets them. If Red could now write “Pepper”, there’d be two final names.
+        `Red gets two promises for proposal 6. Each aunt reports the highest-numbered proposal she has accepted, if any. Flip the card to see why Red may have to give up “Pepper”.
 
-That’s why the aunts say what’s already in their notebooks. And whoever finds a name there has to propose *that one*, and give up their own.`,
+If several names come back, use the one with the *highest accepted number*. A promise alone has no name attached. Only when all the replies in this majority report empty notebooks can Red pick freely.`,
         flip(
           'All notebooks are empty=Red may propose “Pepper”. Nothing can have been chosen yet.',
           'One of them says “Momo”=Red proposes “Momo”, too, with the higher number. It may already be final.',
@@ -195,9 +195,9 @@ That’s why the aunts say what’s already in their notebooks. And whoever find
       ),
       page(
         'Why it can’t go wrong',
-        `Two of three have written “Momo”. For anything new, Red also needs promises from two. And two groups of two among three aunts always have one in common. That aunt knows about Momo and says so.
+        `Suppose Greta and Paula both accepted Momo at 5. Every later majority includes at least one of them. At 6, Red sees Momo from Greta, even if Ines still has Pepper from 3.
 
-So the name spreads by itself, as soon as somebody asks. It’s a majority again, as with quorums. Only that here, the value’s final.`,
+The same argument repeats at 7. If a newer acceptance has replaced Greta’s entry, that proposal also had to carry Momo forward. That’s why the largest accepted number matters.`,
         links('Greta|Ines|Paula', 'has Momo|asked by Red', '0>0|1>0|1>1|2>1', '', [1]),
       ),
     ],
@@ -209,7 +209,7 @@ So the name spreads by itself, as soon as somebody asks. It’s a majority again
 It agrees on *one* value. For a log, you do it again for each line, and skip the first call as long as the same one is leading. Raft does the same thing, but was designed to be easy to explain.`,
         cheat(
           'Paxos in five lines',
-          'Promise: “Nobody below 5 from now on”|Propose: Only with a majority of promises|The rule: If one has a value, propose that one|Chosen: As soon as a majority has it under one number|Danger: Two who keep overtaking each other. So let one of them lead.',
+          'Promise: “Nobody below 5 from now on”|Propose: Only with a majority of promises|The rule: Use the value with the highest accepted number reported by that majority|Chosen: As soon as a majority has it under one number|Danger: Two who keep overtaking each other. So let one of them lead.',
         ),
       ),
     ],
@@ -237,9 +237,9 @@ But this chief tells one of them “attack” and the other “stay”. Nobody n
     [
       page(
         'Two stories, one view',
-        `You’re number 2, and you hear two things. Switch between the two stories and look at the table each time. What do you see?
+        `You’re number 2. The chief tells you to attack, and number 3 tells you to stay. Switch between the stories. Your two messages are identical.
 
-Exactly the same. So with three, there’s no program in the world that can tell you who’s lying, however long you go on asking.`,
+An honest chief would require you to attack. But if the chief lied, number 3 could have the opposite view and the same reason to stay. With only these messages, no rule guarantees both obedience to an honest chief and agreement.`,
         flip(
           'The chief is lying=It told you “attack” and told number 3 “stay”. Number 3 is honest and says so.',
           'Number 3 is lying=The chief told both of you “attack”. Number 3 just claims that it was “stay”.',
@@ -249,9 +249,9 @@ Exactly the same. So with three, there’s no program in the world that can tell
       ),
       page(
         'The fourth one tips the scale',
-        `With four, each of the three helpers hears three things: what the chief said, and what the other two say it said. One liar can only spoil one of the three. Two are right, and that’s a majority.
+        `With four people and one liar, an honest chief has at least two honest helpers. Each hears the chief directly and gets a matching report from the other. If the chief lies, all three helpers are honest. They share what they heard and vote on the same three reports.
 
-In general, it takes *more than three times* as many as there are liars. Leslie Lamport, Robert Shostak, and Marshall Pease proved it, and in 1982, they called it the [[Byzantine generals|byzantine]] problem.`,
+The [[Byzantine generals|byzantine]] model here assumes timed rounds. You know who spoke to you, but you can’t prove to others what they said. Under these rules, tolerating *f* liars takes at least *3f + 1* participants.`,
         dial(
           'Liars',
           [1, 5, 1],
@@ -264,12 +264,12 @@ In general, it takes *more than three times* as many as there are liars. Leslie 
     [
       page(
         'Do you need this?',
-        `In your own data center, usually not. Your servers crash, but they don’t plot against you. There, checksums against flipped bits and a simple majority are enough.
+        `Think about the failures your service has to survive. A crash stops a server from talking. A faulty server might keep talking and give different answers to different peers. A software bug can do that even inside a single data center.
 
-It’s different when the servers belong to *different* people: several banks, or strangers on the internet. Or when a mistake costs lives, as in an airplane or a spacecraft.`,
+Ask which failures the protocol covers and what evidence a new leader can verify. Four replicas running the same faulty update can all fail together.`,
         cheat(
           'Crashing or lying',
-          'Crash: Says nothing. 3 servers survive one|Lie: Says something else to everyone. 4 survive one|Signatures: Prove who said it, so nobody can twist it|Your own servers: Majority and checksums|Other people’s: Plan for liars',
+          'Crash: A majority of two can still work in a group of three|Conflicting reports: Four can agree with one liar under these rules|Goal: Honest participants agree, even if they can’t name the liar|Shared risks: Count independent failures',
         ),
       ),
     ],
@@ -297,29 +297,31 @@ Are three also *safe*? Imagine that three say “pasta” and three say “fish�
     [
       page(
         'Three rounds',
-        `Here’s how a group decides on one order, with four servers and one possible liar. In every round, you wait until *three* say the same.`,
+        `Four replicas handle the same dinner orders. For each slot the leader sends a proposal. The backups compare notes, then everyone who has enough evidence sends a commitment.
+
+Follow order 17 through a normal round of PBFT, short for Practical Byzantine Fault Tolerance. One of the four replicas may lie.`,
         walk(
-          ':phone: Propose=The leader calls out, “Number 17 is pasta,” and signs it.|:users: Compare=Everyone tells everyone what they’ve heard. If three have heard pasta, nobody else can collect three for fish.|:check: Commit=Everyone tells everyone, “I’ve seen three.” Now you know that others know it, too.|:flag: Do it=With three of those, the order’s final. The guest waits for two equal answers, because one of two is surely honest.',
+          ':phone: Propose=The leader calls out, “Number 17 is pasta,” and signs it.|:users: Compare=Each backup sends a prepare. The proposal and two matching prepares suffice to mark order 17 prepared.|:check: Commit=Each prepared replica sends a commit. Wait for three matching commits, counting your own.|:flag: Do it=Once prepared and committed, serve order 17 after 16. The guest waits for two matching replies.',
         ),
       ),
       page(
         'Why isn’t the second round enough?',
-        `After the second round, you know that it’s pasta. But do the *others* know that you know? If the leader disappears now, the next one asks around, and might not hear of your three votes at all.
+        `Imagine you alone collected enough prepares for pasta when the leader failed. The replacement might collect three reports that leave you out. That’s why you wait before serving it.
 
-The third round makes sure of that. Once three have said, “I’ve seen it,” at least two of them are honest, and every new leader will hear it from one of them.`,
+Three matching commits mean at least two honest replicas prepared the order. Every set of three reports includes one of those two. The next leader must show the reports and follow the recovery rules, so the others can check its choice.`,
         steps('I heard “pasta”|Three of us heard “pasta”|Three of us know that|Cook it'),
       ),
     ],
     [
       page(
         'What the caution costs',
-        `Miguel Castro and Barbara Liskov published this in 1999, and it’s called PBFT. Before that, many thought it was only theory. Theirs was hardly slower than a normal server.
+        `Castro and Liskov described PBFT in 1999. The backups send prepares to their peers, and the replicas that become prepared send commits. Count each recipient separately and the cost grows roughly with the square of the group size.
 
-The price is the talking. In two of the rounds, everyone talks to everyone. With 4 servers, that’s nothing. With 100, each decision takes about 20,000 messages. That’s why these groups are small, or why they send the votes through the leader, as newer versions do.`,
+For a quick estimate, count two full exchanges. Each server sends to every other server once per exchange. With 4 servers that’s 24 messages. With 100 it’s 19,800. This estimate leaves out client traffic and recovery.`,
         columns(
           '4 servers:24|7 servers:84|10 servers:180|22 servers:924',
           '',
-          'Messages for one decision',
+          'Two full exchanges, estimated messages',
         ),
       ),
     ],

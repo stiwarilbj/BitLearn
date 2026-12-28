@@ -46,7 +46,7 @@ import {
   type NetName,
   type Node,
 } from './odds'
-import { RobotFace } from './Worlds'
+import { RobotFace } from './Worlds.tsx'
 
 export function ScreenSim({ set }: { set: Sims['screen'] }) {
   const [rare, some] = useState(set.rare ?? 10),

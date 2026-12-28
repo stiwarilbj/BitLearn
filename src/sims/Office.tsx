@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { kernel } from '../run/gpu/run'
 import { gridOf, mosaicOf } from '../read/stones'
-import { Table, Wall } from '../read/Stones'
+import { Table, Wall } from '../read/Stones.tsx'
 import { Shifts } from '../read/Strings'
 import { Count, Do, Goal, Pick, plural, range, Row, Say, Slide, Stage, Stats, Toggle } from './kit'
 import { Bars, flip, Picks } from './Rig'

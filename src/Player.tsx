@@ -126,6 +126,12 @@ function Walk({
           <OwnLab value={lesson}>
             <Reading page={page} />
           </OwnLab>
+          {isSystem(lesson) && lesson.replay && last && !practice && (
+            <details className="recap">
+              <summary>Replay the key steps</summary>
+              {diagram}
+            </details>
+          )}
           {page.hands && (
             <>
               <Tutor question={page.title} why={words(page.text) ? page.text : lesson.why} />

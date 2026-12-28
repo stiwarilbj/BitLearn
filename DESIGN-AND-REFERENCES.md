@@ -4,6 +4,23 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Distributed systems and architecture · 2026-12-28
+
+### Follow one change through the pictures
+
+1. In [the practice cluster](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Distributed-cluster.png), the crossed arrow marks the lost message. Drag the timeline to the deposit. The bank balance changes even though the phone never receives a receipt. The comparison table keeps the previous run for reference.
+2. In [the snapshot lab](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Distributed-snapshot.png), move the three clocks separately. A coin can leave the first photo before it enters the next. Count what crossed the line and check whether the total returns to 300.
+3. In [the gossip lab in dark mode](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Distributed-gossip-dark.png), change fan-out and message loss. Compare the number of rounds with the number of messages sent.
+4. [The course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Blueprint-course.png) leads to [a map of the five observatories](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Blueprint-mountains.png). The first map establishes why one database and one time zone are different design problems.
+5. In [the range splitter](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Blueprint-split.png), width represents storage and the dark bar represents writes. Move a boundary and look for the busiest server. Equal amounts of data can produce very different loads.
+6. Compare the [building failure interview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Distributed-interview.png) with the [baggage interview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Blueprint-interview.png). Draw the next connection before revealing it. A change to the assumptions should change a specific part of the drawing.
+
+### Research to read beside the simulations
+
+- For log repair and committed entries, trace the example in [Raft, sections 5.3 and 5.4](https://raft.github.io/raft.pdf). For a proposer’s choice after a previous acceptance, read [Paxos Made Simple, section 2.2](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf).
+- When a run appears to settle, compare that observation with the assumptions and termination requirement in [Impossibility of Distributed Consensus with One Faulty Process](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf). Repeated successful runs alone cannot establish that every allowed schedule terminates.
+- For conflicting orders, compare the oral-message model in [The Byzantine Generals Problem](https://lamport.azurewebsites.net/pubs/byz.pdf) with the replica protocol in [Practical Byzantine Fault Tolerance](https://pages.cs.wisc.edu/~remzi/Classes/739/Spring2004/Papers/p398-castro.pdf). The four-cook vote illustrates intersecting groups. A full service also has to order requests and recover from a failed primary.
+
 ## Contents
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { css, lay } from '../run/gpu/pictures'
-import { Trolley } from '../read/Stones'
+import { Trolley } from '../read/Stones.tsx'
 import {
   Goal,
   Pick,

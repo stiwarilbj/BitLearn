@@ -1,0 +1,38 @@
+// Start with a lost request and change both the network fault and the amount in the editor.
+// Verify the resulting diagram and output separately from the lesson's suggested edit.
+import assert from 'node:assert/strict'
+
+export async function checkCluster(page, url) {
+  const click = (name) => page.getByRole('button', { name, exact: true }).click()
+  await page.goto(url + '#lesson/89')
+  await click('Continue')
+  await click('Continue')
+  const code = page.getByLabel('Python on servers code')
+  const initial = await code.inputValue()
+  await click('Run')
+  const out = page.locator('.run-result')
+  await out.getByText('in the bank: 100 dollars', { exact: true }).waitFor()
+  await code.fill(initial.replace('request lost', 'reply lost').replace('"add", 5', '"add", 17'))
+  await click('Run')
+  await out.getByText('in the bank: 117 dollars', { exact: true }).waitFor()
+  await out.getByText(/you see: nothing/).waitFor()
+  await out.locator('.net-way[data-lost] .cross').waitFor()
+  await out.getByText('Compare with the previous run').click()
+  const changed = out.locator('.net-compare [data-changed]').filter({ hasText: 'Bank · balance' })
+  assert.deepEqual(await changed.locator('td').allTextContents(), ['100', '117'])
+  await page.getByRole('slider', { name: 'Trace position' }).fill('1')
+  const balance = out.locator('.net-cards section').first()
+  assert.match(await balance.innerText(), /100/)
+  await click('One moment forward')
+  assert.match(await balance.innerText(), /117/)
+  await click('One moment back')
+  assert.match(await balance.innerText(), /100/)
+  await click('Play from here')
+  await click('Pause playback')
+  await click('Show all')
+  assert.equal(await out.locator('[data-walking]').count(), 0)
+  await click('Reset')
+  assert.equal(await code.inputValue(), initial)
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+  console.log('PASS original and edited message traces, comparison, seeking, playback and reset')
+}

@@ -557,7 +557,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     ) : e.lamp ? (
       <Lamp key={i} film={e.lamp} />
     ) : e.net ? (
-      <NetView key={i} n={e.net} />
+      <NetView key={i} n={e.net} previous={past.find((event) => event.net)?.net} />
     ) : e.lanes ? (
       <LaneView key={i} l={e.lanes} />
     ) : e.orders ? (

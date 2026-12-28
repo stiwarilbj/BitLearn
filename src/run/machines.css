@@ -71,7 +71,7 @@
 }
 .net ol {
   position: relative;
-  max-height: 520px;
+  max-height: min(42vh, 370px);
   margin: 0;
   padding: 0;
   overflow: hidden auto;
@@ -206,4 +206,73 @@
 }
 .net .film-steps {
   margin-top: 10px;
+}
+
+/* Let the rows scroll independently while the timeline controls stay within reach. */
+.run[data-lang='cluster'] .run-screen:has(.net) {
+  max-height: none;
+}
+.net-controls {
+  margin: 12px 0 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.net-controls input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--ink);
+}
+.net-key {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.run .net-key button {
+  min-height: 32px;
+  margin-left: auto;
+  font-size: 14px;
+}
+.net-key button:disabled {
+  opacity: 0.5;
+}
+.net-compare {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.net-compare summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.net-compare table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.net-compare caption {
+  margin: 8px 0;
+  color: var(--soft);
+  font-size: 13.5px;
+  text-align: left;
+}
+.net-compare th,
+.net-compare td {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.net-compare tr[data-changed] td:last-child {
+  background: color-mix(in srgb, #2fba97 21%, transparent);
+  font-weight: 750;
 }

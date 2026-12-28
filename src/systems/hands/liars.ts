@@ -117,7 +117,7 @@ def end():
             return f"{n.name} leads after {n.won} ms"
     return f"still no leader after {max(n.round for n in nodes)} rounds"`,
       ),
-      'A bit of chance, and the endless tie is gone. That’s the one line in Raft that gets around a famous proof.',
+      'Staggered timers make another tie less likely. A candidate still needs a majority of replies.',
     ),
   ],
   2009: [
@@ -186,7 +186,7 @@ def end():
     final = {name for (_, name), who in wrote.items() if len(who) >= 2}
     return "one name" if len(final) == 1 else f"{len(final)} names"`,
       ),
-      'Four lines, and it holds with every delay. The original paper’s a lot longer, but then it also has a parliament in it.',
+      'Two hundred runs can expose a broken rule. The argument about overlapping majorities explains why the rule works beyond those runs.',
     ),
   ],
   2010: [
@@ -199,7 +199,7 @@ def end():
         '*Two liars* are at the table, and the honest ones never disagree, in all *400* tries. With as few people as possible.',
         'traitors>=2 broken=0 people<=7',
       ),
-      'Five or six still aren’t enough for two liars. It takes seven, and with that many, it takes two rounds of talking.',
+      'Seven participants can tolerate two liars here. After the initial order, the helpers relay reports for two more rounds.',
     ),
     hands(
       'What did it tell you?',
@@ -262,7 +262,7 @@ def end():
     ),
     hands(
       'The waiter lies, and so does a cook',
-      'The order for Ben was pasta, and for Cem and Dora, it was fish. Ana belongs to the waiter and tells everyone just what they want to hear. When may a cook begin?',
+      'The waiter tells Ben to cook pasta and tells Cem and Dora to cook fish. Ana backs both orders. Her vote reaches Ben before the others. Watch which cooks start work.',
       cluster(
         `needed = 2                           # try 3
 
@@ -295,15 +295,16 @@ class Waiter(Node):
 def scene():
     machines(Waiter, "Waiter")
     machines(Cook, "Ana Ben Cem Dora")
-    delay(10, 14, "Waiter>Ana Waiter>Ben Waiter>Cem Waiter>Dora")
+    delay(10, 14, "Waiter")
     delay(20, 40)
+    delay(6, 9, "Ana>Ben")
     watch("done")
     stop(200)
 def end():
     made = {n.done for n in nodes[2:]} - {"waits"}
     return "never two dishes" if len(made) < 2 else "two dishes for one table!"`,
       ),
-      'Ben gets nothing done now, but nothing wrong either. The other two have three votes, and in the next round, Ben finds out what’s been decided.',
+      'With three votes required, Cem and Dora can start. Ben waits. Any two groups of three share at least two cooks, so at least one honest cook would have to vote twice for the orders to conflict.',
     ),
   ],
   2012: [

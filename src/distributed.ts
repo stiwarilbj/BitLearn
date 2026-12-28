@@ -912,55 +912,91 @@ const scenes: Scene[] = [
 ]
 // Two units came later. Their lessons have IDs of their own, and they stand in front of the unit about
 // operating a service.
-const later: [title: string, brief: string][][] = [
+const later: [title: string, brief: string, events: string][][] = [
   [
-    ['A Rumor Gets Around', 'Nobody sends a message to everyone, and still everyone hears it.'],
-    ['Are You Still There?', 'A thousand servers watch each other without shouting all day.'],
-    ['Not Dead, Just Slow', 'Don’t ask whether it’s dead. Ask how surprised you should be.'],
+    [
+      'A Rumor Gets Around',
+      'Nobody sends a message to everyone, and still everyone hears it.',
+      'One listener|Tell two peers|Peers pass it on',
+    ],
+    [
+      'Are You Still There?',
+      'A thousand servers watch each other without shouting all day.',
+      'Ping times out|Ask two peers|Relay the reply',
+    ],
+    [
+      'Not Dead, Just Slow',
+      'Don’t ask whether it’s dead. Ask how surprised you should be.',
+      'Track gaps|Miss a beat|Suspicion rises',
+    ],
     [
       'Find the One That Differs',
       'A million rows, two copies, and one difference. Twenty questions find it.',
+      'Roots differ|Compare halves|Repair one row',
     ],
     [
       'Ask the Neighbor’s Neighbor',
       'Nobody has the whole phone book, and still every call gets through.',
+      'Look up a key|Jump closer|Reach its owner',
     ],
     [
       'A Photo While Everyone Moves',
       'Take a picture of a system that never holds still, without losing a coin.',
+      'Record balance|Send markers|Count in transit',
     ],
-    ['Count Without a Center', 'How many are we? Everybody shares half, and soon everybody knows.'],
+    [
+      'Count Without a Center',
+      'How many are we? Everybody shares half, and soon everybody knows.',
+      'Split the mass|Share half|Ratios converge',
+    ],
     [
       'Put it together · Sensors in a Forest',
       'A thousand small devices, no server, and one question: is it burning?',
+      'Detect heat|Relay alert|Discard repeat',
     ],
   ],
   [
-    ['Two Generals', 'However many messages they send, one of them can’t be sure.'],
+    [
+      'Two Generals',
+      'However many messages they send, one of them can’t be sure.',
+      'Send order|Send receipt|Receipt may vanish',
+    ],
     [
       'No Clock, No Promise',
       'A proof that agreement can take forever, and how everyone gets around it.',
+      'One silent peer|Delay or crash|No time bound',
     ],
-    ['Promise First, Then Propose', 'The smallest agreement there is: one value, picked for good.'],
-    ['One of Us Is Lying', 'With three, you can’t tell who. With four, you can.'],
+    [
+      'Promise First, Then Propose',
+      'The smallest agreement there is: one value, picked for good.',
+      'Prepare ballot|Read promises|Seek acceptance',
+    ],
+    [
+      'One of Us Is Lying',
+      'Four participants can agree even if one sends conflicting reports.',
+      'One liar|Conflicting reports|Compare accounts',
+    ],
     [
       'Three Rounds Against a Traitor',
       'Enough honest answers in every round, and the liar runs out of room.',
+      'Propose|Prepare|Commit',
     ],
     [
       'A Chain That’s Hard to Rewrite',
       'Every block holds the name of the one before, and a lot of work.',
+      'Edit a block|Links break|Redo the work',
     ],
     [
       'Put it together · Four Banks, One Ledger',
       'They share a book, and none of them trusts the other three.',
+      'Propose transfer|Collect votes|Record decision',
     ],
   ],
 ]
 // Existing progress files use IDs 1–88. Published IDs are stable across both courses.
 export const systemsOffset = 88
 const laterFirst = 1999
-export type SystemsLesson = Lesson & { drill?: Drill; step: number; last: boolean }
+export type SystemsLesson = Lesson & { drill?: Drill; step: number; last: boolean; replay?: boolean }
 const early: SystemsLesson[] = scenes.map(([title, display, prompt, why, drill], i) => {
   const unit = Math.floor(i / 8)
   return {
@@ -980,14 +1016,15 @@ const early: SystemsLesson[] = scenes.map(([title, display, prompt, why, drill],
 export const systemsLessons: SystemsLesson[] = [
   ...early.filter((l) => l.unit < 10),
   ...later.flatMap((lessons, u) =>
-    lessons.map(([title, brief], step) => ({
+    lessons.map(([title, brief, display], step) => ({
       id: laterFirst + u * 8 + step,
+      replay: true,
       unit: 10 + u,
       step,
       last: step === lessons.length - 1,
       minutes: step === lessons.length - 1 ? 13 : 11,
       title,
-      display: '',
+      display,
       prompt: brief,
       why: brief,
       drill: undefined,

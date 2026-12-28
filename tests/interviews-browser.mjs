@@ -86,7 +86,7 @@ try {
   await click('Bookmarks')
   assert.equal(await loc('.row').count(), 1)
   await click('Distributed Systems')
-  await page.getByText(/0 of 96/).waitFor()
+  await page.getByText(/0 of 111/).waitFor()
   await click(dsa.title)
   await click('Completed')
   assert.equal(await loc('.row').count(), 88)

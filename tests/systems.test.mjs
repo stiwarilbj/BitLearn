@@ -4,29 +4,29 @@ import { allLessons, systems, machine, isLast, courseOf } from '../src/courses.t
 import { validate, merge, empty } from '../src/progress.ts'
 import { destinations, fastest, snapshot } from '../src/drills.ts'
 
-test('independent courses, stable IDs, twelve complete systems units and distinct goals', () => {
-  assert.equal(systems.units.length, 12)
-  assert.equal(systems.lessons.length, 96)
+test('independent courses, stable IDs, fourteen complete systems units and distinct goals', () => {
+  assert.equal(systems.units.length, 14)
+  assert.equal(systems.lessons.length, 111)
   assert.deepEqual(
     allLessons.map((l) => l.id),
-    Array.from({ length: 1998 }, (_, i) => i + 1),
+    Array.from({ length: 2124 }, (_, i) => i + 1),
   )
   assert.deepEqual(
     allLessons.filter((l) => isLast(l.id)).map((l) => l.id),
     [
       88, 184, 272, 400, 544, 704, 816, 880, 1024, 1056, 1152, 1192, 1208, 1264, 1320, 1392, 1509, 1556,
-      1632, 1650, 1702, 1804, 1860, 1932, 1980, 1998,
+      1632, 1650, 1702, 1804, 1860, 1932, 1980, 1998, 2124,
     ],
   )
   assert.equal(courseOf(88), machine)
   for (const key of ['title', 'prompt', 'why', 'display'])
-    assert.equal(new Set(systems.lessons.map((l) => l[key])).size, 96, key)
+    assert.equal(new Set(systems.lessons.map((l) => l[key])).size, 111, key)
   const models = systems.lessons.filter((l) => l.drill)
   assert.equal(models.length, 35)
   assert.equal(new Set(models.map((l) => l.drill.goal)).size, 35)
   systems.units.forEach((_, unit) => {
     const group = systems.lessons.filter((l) => l.unit === unit)
-    assert.equal(group.length, 8)
+    assert.equal(group.length, unit === 11 ? 7 : 8)
     assert.match(group.at(-1).title, /^Put it together/)
   })
 })
@@ -57,7 +57,7 @@ test('every goal is reachable and saved work survives serialized backup validati
   }
   const previous = { ...empty(), work: { 88: { step: 1, at: 1, finished: 1 } } }
   const combined = validate(JSON.parse(JSON.stringify(merge(previous, p))))
-  assert.equal(Object.keys(combined.work).length, 97)
+  assert.equal(Object.keys(combined.work).length, 112)
   assert.equal(combined.work[88].finished, 1)
   assert.equal(combined.last.id, 184)
   assert.equal(combined.stars[184], 184)

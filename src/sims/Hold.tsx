@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Do, Goal, Pick, plural, Reset, Row, Say, Slide, Stats, Toggle } from './kit'
 import { flip, Grid, Picks, Plot } from './Rig'
-import { n0 } from './Plans'
+import { n0 } from './Plans.tsx'
 import * as m from './hold'
 import type { Sims } from './model'
 import './night.css'

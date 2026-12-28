@@ -68,7 +68,11 @@ for (const { course } of shelves.filter(({ course }) => !queries(course)))
     const one = async ({ id, r, at }) => {
       const [first, then] = await Promise.all([run(r), run({ ...r, code: repaired(r) })])
       const fault = first.find((e) => e.error)?.error
-      assert.equal(!!fault, broken.includes(id) && !!fault, at + ': ' + fault?.text)
+      if (id === 2109 && r.lang === 'sql') {
+        assert.match(fault?.text ?? '', /UNIQUE constraint failed: catalog.site, catalog.number/)
+        assert.match(printed(then), /palma \| 88 \| an old friend/)
+        assert.match(printed(then), /andes \| 88 \| a blue one/)
+      } else assert.equal(!!fault, broken.includes(id) && !!fault, at + ': ' + fault?.text)
       assert(!reached(r.want, first), at + ' reaches its goal without a change')
       assert(reached(r.want, then), at + ' misses its goal: ' + printed(then))
       assert(printed(first) !== printed(then), at + ' prints the same after a change')

@@ -291,10 +291,11 @@ class _World:
     def states(self, n):
         out = []
         for w in self.watch:
-            v = n.disk[w[5:]] if w[:5] == "disk." and w[5:] in n.disk else getattr(n, w, None)
-            if v is None:
+            v = n.disk.get(w[5:]) if w[:5] == "disk." else getattr(n, w, None)
+            # A restart or a write of None can erase a value shown on the previous card.
+            if v is None and (n.name, w) not in self.seen:
                 continue
-            s = _short(_say(v), 44)
+            s = "cleared" if v is None else _short(_say(v), 44)
             if self.seen.get((n.name, w)) != s:
                 self.seen[(n.name, w)] = s
                 out.append([w[5:] if w[:5] == "disk." else w, s])

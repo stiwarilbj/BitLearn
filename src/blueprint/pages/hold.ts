@@ -41,7 +41,7 @@ That’s honest, but it’s not much. You’ve looked at two or three stories. W
       ),
       page(
         'Say what must never happen',
-        `First, you need a sentence that’s either true or false: “At ten o’clock, there’s never more than one booking.” That’s an [[invariant]]. It has to be true at *every* moment, not only at the end.
+        `Start with a rule you can check after every change. “For the ten o’clock slot, at most one person has a confirmed booking.” That’s an [[invariant]]. Even a moment with two confirmations breaks the rule.
 
 And you need a second one, about what does have to happen: “Everyone who asks gets an answer at some point.” Without it, the best system would be one that never does anything. That would certainly never book twice.`,
         compare(

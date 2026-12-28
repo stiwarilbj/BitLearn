@@ -5,7 +5,7 @@ export default {
   89: [
     hands(
       'Three ways to hear nothing',
-      'You send “add $5” and wait. On the way, one of three things goes wrong. The picture shows what really happened, and the text shows what you get to see.',
+      'Send $5 and wait for a receipt. Run it once, then lose the reply. Open the comparison and watch the bank balance while the phone hears nothing both times.',
       cluster(
         `problem = "request lost"   # try "reply lost" or "crash"
 

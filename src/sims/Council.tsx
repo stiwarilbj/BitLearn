@@ -3,7 +3,7 @@ import { Do, Goal, Pick, plural, Reset, Row, Say, Slide, Stats, Toggle } from '.
 import { Bars, Crowd, flip, Grid, Mono, Picks } from './Rig'
 import { Timeline } from './Lift'
 import { place, World } from './Nets'
-import { n0, size } from './Plans'
+import { n0, size } from './Plans.tsx'
 import { between, sites } from './plans'
 import * as m from './council'
 import type { Sims } from './model'

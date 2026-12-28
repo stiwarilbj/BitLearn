@@ -4,9 +4,9 @@ import { catalog, short } from '../src/catalog.ts'
 import { lessons, units } from '../src/course.ts'
 import { scenario } from '../src/experiments.ts'
 
-test('the catalog has fifty distinct courses and marks the requested short courses', () => {
+test('the catalog has 51 distinct courses and marks the requested short courses', () => {
   const titles = Object.values(catalog).flat()
-  assert.equal(titles.length, 50)
+  assert.equal(titles.length, 51)
   assert.equal(new Set(titles).size, titles.length)
   for (const name of short) assert.ok(titles.includes(name))
   for (const name of ['Docker and Kubernetes', 'Terminal Commands', 'Cloud-Native Architecture'])

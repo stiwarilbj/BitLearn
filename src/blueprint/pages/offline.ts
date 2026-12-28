@@ -425,12 +425,12 @@ It’s unique, because no two machines have the same number. And it’s sorted b
     ],
     [
       page(
-        'Which one do you take?',
-        `If people have to read the number out loud, take short ones from a block. If anybody anywhere has to be able to create something, on a phone in a tunnel, roll the dice. If you want to sort by time, put the time in front.
+        'Choosing an ID while offline',
+        `If people have to read the number out loud, take short ones from a block. If anybody anywhere has to be able to create something, on a phone in a tunnel, roll the dice. Put the time first to sort by the clocks on the devices. If those clocks disagree, two entries can still appear out of order.
 
 And if someone asks you in an interview “why not simply count?”, the answer is: because then there has to be *one* place that counts, and I don’t want to depend on it.`,
         table(
-          'Way|Length|Without a line|Sorted\nCount in one place|short|no!!|yes\nBlock|short|yes, until it’s used up|roughly\nDice|long|always|no\nTime, place, counter|medium|always|yes',
+          'Way|Length|Without a line|Sorted\nCount in one place|short|no!!|yes\nBlock|short|yes, until it’s used up|roughly\nDice|long|always|no\nTime, place, counter|medium|with a site ID|by local clock',
         ),
       ),
     ],

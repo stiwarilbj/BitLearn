@@ -41,7 +41,7 @@ import {
   type Slots,
   type Style,
 } from './reward'
-import { RobotFace } from './Worlds'
+import { RobotFace } from './Worlds.tsx'
 
 const side = 66
 const at = (i: number) => [(i % span.wide) * side, Math.floor(i / span.wide) * side] as const

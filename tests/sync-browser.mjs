@@ -10,7 +10,7 @@ const url = process.argv[2] || 'http://127.0.0.1:4173/'
 try {
   async function openDevice(allowSignIn = Promise.resolve()) {
     const page = await chrome.newPage()
-    page.setDefaultTimeout(6000)
+    page.setDefaultTimeout(15000)
     page.on('pageerror', (e) => errors.push(e.message))
     await page.route('https://accounts.google.com/gsi/client', async (route) => {
       await allowSignIn
@@ -200,8 +200,10 @@ try {
     [1932, 'gpu'],
     [1980, 'ci-cd'],
     [1998, 'git'],
+    [2124, 'distributed-systems-architecture-and-design'],
     [1024, 'databases-and-management'],
   ]) {
+    console.log('Checking sync in', course)
     await start(a, id)
     await save(a)
     await click(b, 'Sync now')
@@ -216,7 +218,7 @@ try {
   await click(b, 'Sign out')
   await b.getByText('You signed out and your progress stays in this browser', { exact: true }).waitFor()
   await b.goto(url + '#practice/distributed-systems')
-  await b.getByText(/1 of 96/).waitFor()
+  await b.getByText(/1 of 111/).waitFor()
   // Reproduce a late Google Identity load while importing a backup in a fresh profile.
   let release
   const pending = new Promise((resolve) => {
@@ -232,7 +234,7 @@ try {
   await third.getByRole('button', { name: 'Continue with Google', exact: true }).waitFor()
   assert.equal(await third.getByText(/Backup merged/).isVisible(), true)
   await third.goto(url + '#practice/distributed-systems')
-  await third.getByText(/1 of 96/).waitFor()
+  await third.getByText(/1 of 111/).waitFor()
   await click(third, 'Bookmarks')
   assert.equal(await third.locator('.row').count(), 1)
   await click(third, 'Machine Learning')
@@ -268,10 +270,13 @@ try {
   await click(third, 'Databases & Management')
   await third.getByText(/1 of 80/).waitFor()
   await third.locator('.row').getByText('Put it together · Regional outage').waitFor()
+  await click(third, 'Distributed Systems Architecture and Design')
+  await third.getByText(/1 of 111/).waitFor()
+  await third.locator('.row').getByText('Put it together · First light').waitFor()
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all twenty-one courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 27 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

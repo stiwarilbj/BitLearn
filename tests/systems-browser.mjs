@@ -2,6 +2,7 @@ import { launch, read, walk } from './solve.mjs'
 import { taught } from './lessons.mjs'
 import { pagesOf } from '../src/read/screens.ts'
 import { systems } from '../src/courses.ts'
+import { storageKey } from '../src/progress.ts'
 import assert from 'node:assert/strict'
 const url = process.argv[2] || 'http://127.0.0.1:4173/'
 const browser = await launch()
@@ -22,10 +23,10 @@ try {
   }
   const tap = (item) => item.evaluate((e) => e.click())
   await go('courses')
-  await loc('.ready').getByText(systems.title).click()
+  await loc('.ready').getByText(systems.title, { exact: true }).click()
   await page.waitForURL(url + '#distributed-systems')
   await loc('.machine').evaluate((img) => img.decode())
-  assert.equal(await loc('.unit').count(), 12)
+  assert.equal(await loc('.unit').count(), 14)
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 30000 })
   await click('Start course')
   await click('Bookmark lesson')
@@ -49,7 +50,7 @@ try {
     try {
       await page.waitForURL(url + '#lesson/' + l.id)
       await walk(page, l, l.id === 108 ? lab : 0)
-      if (l.id % 8 === 0) console.log('PASS', systems.units[l.unit])
+      if (l.last) console.log('PASS', systems.units[l.unit])
     } catch (e) {
       console.log('FAIL', l.id, l.title, page.url(), (await loc('body').innerText()).slice(-450))
       throw e
@@ -57,16 +58,16 @@ try {
   }
   await page.waitForURL(url + '#distributed-systems')
   await page.getByText('Review course').waitFor()
-  console.log('PASS all 96 lessons offline, every program and model used, partial resume')
+  console.log('PASS all 111 lessons offline, every program and model used, partial resume')
   await page.getByRole('link', { name: 'Practice' }).click()
-  await page.getByText(/96 of 96/).waitFor()
+  await page.getByText(/111 of 111/).waitFor()
   await click('Bookmarks')
   assert.equal(await loc('.row').count(), 1)
   await click('Machine Learning')
   await page.getByText(/0 of 88/).waitFor()
   await click('Distributed Systems')
   await click('Completed')
-  assert.equal(await loc('.row').count(), 96)
+  assert.equal(await loc('.row').count(), 111)
   await loc('.row').last().click()
   await page.waitForURL(url + '#lesson/184/practice')
   await click('Exit lesson')
@@ -121,6 +122,29 @@ try {
   await click('Reset')
   await page.getByRole('link', { name: 'Learn', exact: true }).click()
   await page.waitForURL(url + '#distributed-systems')
+  // Simulate an upgrade on a device where the original 96 lessons were already completed.
+  await page.evaluate((key) => {
+    const old = JSON.parse(localStorage.getItem(key))
+    for (let id = 1999; id <= 2013; id++) delete old.work[id]
+    localStorage.setItem(key, JSON.stringify(old))
+  }, storageKey)
+  await page.reload()
+  await click('Continue course')
+  await page.waitForURL(url + '#lesson/1999')
+  // A reader may skip every activity, then replay the overview by keyboard.
+  for (const lesson of systems.lessons.filter((l) => l.replay)) {
+    const pages = pagesOf(taught[lesson.id])
+    for (const p of pages.slice(0, -1)) {
+      await page.getByRole('heading', { name: p.title, exact: true }).waitFor()
+      await tap(loc('.checkbar .pill'))
+    }
+    await page.getByText('Replay the key steps').press('Enter')
+    await click('Previous step')
+    assert.equal(await loc('.hops .here').innerText(), lesson.display.split('|')[1])
+    await click('Next lesson')
+  }
+  await page.waitForURL(url + '#lesson/169')
+  console.log('PASS original 96 completions, optional activities and all 15 new replays')
   assert.deepEqual(errors, [])
   console.log(
     'PASS both course boundaries, practice, maps, search, partitions, delay and recovery, no browser errors',

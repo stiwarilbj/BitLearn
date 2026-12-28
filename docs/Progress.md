@@ -9,7 +9,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Course                                  | Lessons | Pages | Text with a graphic | Mixed | Hands-on | Programs to run | Pages with a simulator |
 | --------------------------------------- | ------- | ----- | ------------------- | ----- | -------- | --------------- | ---------------------- |
 | Machine Learning                        | 88      | 632   | 41%                 | 31%   | 28%      | 209             | 75                     |
-| Distributed Systems                     | 96      | 666   | 41%                 | 30%   | 29%      | 232             | 57                     |
+| Distributed Systems                     | 111     | 771   | 42%                 | 29%   | 29%      | 252             | 72                     |
 | DSA to Pass Interviews                  | 88      | 640   | 42%                 | 31%   | 28%      | 262             | 45                     |
 | Large Language Models                   | 128     | 933   | 43%                 | 30%   | 27%      | 233             | 121                    |
 | Operating Systems                       | 144     | 962   | 43%                 | 28%   | 30%      | 329             | 130                    |
@@ -34,8 +34,9 @@ Where the project stands and what changed, updated with every change. For the de
 | GPU Architecture and Parallel Computing | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
 | CI/CD                                   | 48      | 336   | 43%                 | 29%   | 29%      | 49              | 48                     |
 | Version Control — Git and GitHub        | 18      | 126   | 43%                 | 29%   | 29%      | 35              | 18                     |
+| Distributed Systems Architecture and Design | 111 | 777 | 43% | 28% | 29% | 161 | 105 |
 
-All twenty-six courses are complete: 1,998 lessons, 13,904 pages, 3,324 programs you can change and run, and 940 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-seven courses are complete. There are 2,124 lessons, 14,786 pages, 3,505 programs you can change and run, and 1,060 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -47,6 +48,8 @@ All twenty-six courses are complete: 1,998 lessons, 13,904 pages, 3,324 programs
 Newest first.
 
 ### 2026-12-28
+
+- **Distributed Systems and Distributed Systems Architecture and Design.** Part 2 keeps the original 96 lessons and adds 15 on membership, snapshots and agreement. Part 27 follows five observatories through 111 design lessons. Each course has 14 units and 14 optional interviews. The shared practice cluster runs editable Python, draws the actual messages and compares consecutive runs. [Details](changes/2026-12-28-distributed-systems.md)
 
 - **Version Control — Git and GitHub, a new course.** Part 26 has 18 lessons in three units about keeping every version, working on several at once, and sharing them on GitHub. It’s told by a band that writes songs. It comes with a practice Git that answers like the real one and draws the history after every command, 18 new simulators, 35 programs to change, and six interview cases. Also repaired: a missing word in nine interview guides, and a goal in lesson 1969 that was sometimes reached too early. [Details](changes/2026-12-28-git-course.md)
 

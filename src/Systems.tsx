@@ -129,7 +129,6 @@ const groups = [
   [Database, FileCheck2, Database],
   [Mail, Layers, Inbox],
   [Database, Database, GitFork],
-  // The two later units have no such picture.
   [Server, Users, Server],
   [Server, Vote, Server],
   [Timer, Server, Timer],
