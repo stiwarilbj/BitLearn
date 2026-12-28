@@ -3,6 +3,7 @@ import {
   Archive,
   ArrowRight,
   Check,
+  Cloud,
   GitMerge,
   GitPullRequest,
   GitPullRequestClosed,
@@ -266,11 +267,11 @@ export function TraysView({ trays, steps = [] }: { trays: Tray[]; steps?: Of<'tr
   return (
     <div className="tp-trays" style={{ '--n': trays.length } as CSSProperties}>
       {trays.map((t, i) => {
-        const Icon = spots[i] ?? Archive
+        const Icon = t.name === 'GitHub' ? Cloud : (spots[i] ?? Archive)
         return (
           <section key={t.name}>
             <b>
-              <Icon />
+              {/^(Tilda|Kofi|June)$/.test(t.name) ? <Face who={t.name[0]} /> : <Icon />}
               {t.name}
             </b>
             <ul>

@@ -1709,6 +1709,16 @@ export const moves = {
   '1991 Nine steps, two commits':
     'Down: New set list*6 > Down: set list again*4 > wip/fixup > typo/fixup > fix/fixup > now really/fixup > set list again/fixup > just a test/drop > delete the test/drop',
   '1992 What goes to the print shop?': 'the tag > Doors open at eight > Eight on the poster',
+  '1993 Two laptops and a server':
+    'Tilda/commit > Kofi/commit > Tilda/push > Kofi/pull > Kofi/push > Tilda/pull',
+  '1994 Cut it so that June gets to it':
+    'Cut after: Put songs > Cut after: A better > Cut after: Chords for the chorus > Cut after: New poster',
+  '1995 Which button for which request?':
+    'Tilda’s “Second verse”: three commits, two called wip and typo/Squash > June’s “Softer drums”: two clean steps/Rebase',
+  '1996 Who gets asked?':
+    'CODEOWNERS~*-drums.txt  @june\nsongs/       @tilda\n*            @kofi~* @kofi\nsongs/ @tilda\n*-drums.txt @june\n.github/ @tilda',
+  '1997 The clock is running': 'Replace the key > Rewrite the history > Write to GitHub',
+  '1998 Ask why': 'Ask Kofi why > The line that goes~it twice~it, twice > Name both',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

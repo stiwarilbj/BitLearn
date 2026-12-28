@@ -940,6 +940,12 @@ const views: { [K in SimName]: View<K> } = {
   replay: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.ReplaySim }))),
   tidyup: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.TidyupSim }))),
   concert: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.ConcertSim }))),
+  threecopies: lazy(() => import('./Company.tsx').then((m) => ({ default: m.ThreecopiesSim }))),
+  cutrequest: lazy(() => import('./Company.tsx').then((m) => ({ default: m.CutrequestSim }))),
+  threehistories: lazy(() => import('./Company.tsx').then((m) => ({ default: m.ThreehistoriesSim }))),
+  whodecides: lazy(() => import('./Company.tsx').then((m) => ({ default: m.WhodecidesSim }))),
+  leakclock: lazy(() => import('./Company.tsx').then((m) => ({ default: m.LeakclockSim }))),
+  bothminds: lazy(() => import('./Company.tsx').then((m) => ({ default: m.BothmindsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

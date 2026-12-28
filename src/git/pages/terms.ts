@@ -24,4 +24,10 @@ export const terms: Record<string, string> = {
   tag: 'A name for one commit that never moves, usually for a version that was released.',
   'semantic versioning':
     'A habit for version numbers such as 2.4.1: incompatible changes, new features, corrections.',
+  'origin/main':
+    'A note on your own laptop: where main was on the server when you last looked. git fetch updates it.',
+  'pull request':
+    'A question on GitHub: may this branch go into that one? With all changes, a conversation, and a button.',
+  codeowners:
+    'A file that says who knows which files best. GitHub then asks these people about every change to them.',
 }

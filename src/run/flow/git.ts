@@ -6,6 +6,7 @@ import { graph } from './lanes.ts'
 import { digest, hex } from './hash.ts'
 import {
   ancestors,
+  blob,
   base,
   blend,
   changed,
@@ -509,9 +510,23 @@ const written = (r: Repo) => {
 }
 function keep(root: string, r: Repo, h: Hands) {
   const had = hand.get(r) ?? new Map<string, string>(),
-    all = written(r)
+    all = written(r),
+    heavy = new Map<string, number>()
+  // Huge files stay in .git as long as any version has them, so it gets as heavy as the real one.
+  const huge = [...r.sizes].filter(([, n]) => n > 1024 ** 2)
+  if (huge.length) {
+    const kept = new Set([...r.commits.values()].flatMap((c) => [...c.tree.values()]))
+    for (const t of r.stage.values()) kept.add(t)
+    for (const [text, n] of huge)
+      if (kept.has(text)) {
+        const id = blob(text),
+          p = `objects/${id.slice(0, 2)}/${id.slice(2)}`
+        all.set(p, '')
+        heavy.set(p, n)
+      }
+  }
   for (const p of had.keys()) if (!all.has(p)) h.remove(`${root}/.git/${p}`)
-  for (const [p, text] of all) if (had.get(p) !== text) h.write(`${root}/.git/${p}`, text)
+  for (const [p, text] of all) if (had.get(p) !== text) h.write(`${root}/.git/${p}`, text, heavy.get(p))
   hand.set(r, all)
 }
 function heed(root: string, r: Repo, h: Hands) {

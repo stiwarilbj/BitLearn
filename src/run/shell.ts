@@ -3256,7 +3256,8 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
         if (f.group) n.group = f.group
         // Texts and tables aren’t programs
         n.mode =
-          /\.(txt|md|csv|json|ya?ml|toml|sql|html|css|py)$/.test(p) && !f.text.startsWith('#!')
+          /\.(txt|md|csv|json|ya?ml|toml|sql|html|css|py|env|wav|mp3|png|jpe?g|pdf|zip)$/.test(p) &&
+          !f.text.startsWith('#!')
             ? 0o644
             : 0o755
       }

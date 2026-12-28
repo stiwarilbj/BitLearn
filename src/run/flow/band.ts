@@ -135,6 +135,12 @@ export function stage(before: string): Scene {
       if (guest)
         h = { ...h, env: { ...h.env, GIT_AUTHOR_NAME: cap(guest), GIT_AUTHOR_EMAIL: mail(guest) } }
       const q = name === 'gh' ? github.run(args, h) : git.run('git', args, h)
+      if (guest)
+        for (const [root, r] of git.repos)
+          if (root.startsWith(`${home}/${guest}/`) && !r.config.has('user.name')) {
+            r.config.set('user.name', cap(guest))
+            r.config.set('user.email', mail(guest))
+          }
       const word = [
         name,
         ...args.map((a) =>

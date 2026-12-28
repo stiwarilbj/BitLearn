@@ -1049,6 +1049,12 @@ export type Sims = {
   replay: {}
   tidyup: {}
   concert: {}
+  threecopies: {}
+  cutrequest: {}
+  threehistories: {}
+  whodecides: {}
+  leakclock: {}
+  bothminds: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6703,6 +6709,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Pick single commits and put them on top of an old version',
     course: 'Version Control — Git and GitHub',
     numbers: 'fixed strange clash',
+  },
+  threecopies: {
+    name: 'Two laptops and a server',
+    about: 'Let two people commit, push, fetch and pull, and see who knows what',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'same both refused',
+  },
+  cutrequest: {
+    name: 'Cut a week into requests',
+    about: 'Split eight changes into pull requests that fit into somebody’s day',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'breaks longest mixed',
+  },
+  threehistories: {
+    name: 'Merge, squash or rebase',
+    about: 'Bring in two pull requests and compare the histories that come out',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'ready knots noise steps',
+  },
+  whodecides: {
+    name: 'Who has to say yes?',
+    about: 'Edit a CODEOWNERS file and see at once which rule decides on which file',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'right',
+  },
+  leakclock: {
+    name: 'A key is out',
+    about: 'Choose what to do first after a leak, and see how long the key still works',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'usable history views steps',
+  },
+  bothminds: {
+    name: 'Two good ideas for one line',
+    about: 'Ask why, and write a line that keeps what everybody wanted',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'tilda kofi june named',
   },
 }
 export type Sim<K extends SimName = SimName> = {
