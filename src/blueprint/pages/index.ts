@@ -4,6 +4,7 @@ import plan from './plan.ts'
 import shapes from './shapes.ts'
 import store from './store.ts'
 import log from './log.ts'
+import decide from './decide.ts'
 
 export { terms } from './terms.ts'
-export const taught = withHands({ ...plan, ...shapes, ...store, ...log }, tries)
+export const taught = withHands({ ...plan, ...shapes, ...store, ...log, ...decide }, tries)

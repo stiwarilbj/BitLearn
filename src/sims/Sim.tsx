@@ -974,6 +974,14 @@ const views: { [K in SimName]: View<K> } = {
   teamread: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.TeamreadSim }))),
   midnightlog: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.MidnightlogSim }))),
   threemarks: lazy(() => import('./Lanes.tsx').then((m) => ({ default: m.ThreemarksSim }))),
+  councilmap: lazy(() => import('./Council.tsx').then((m) => ({ default: m.CouncilmapSim }))),
+  truthtree: lazy(() => import('./Council.tsx').then((m) => ({ default: m.TruthtreeSim }))),
+  leaseline: lazy(() => import('./Council.tsx').then((m) => ({ default: m.LeaselineSim }))),
+  sleepyguard: lazy(() => import('./Council.tsx').then((m) => ({ default: m.SleepyguardSim }))),
+  watchers: lazy(() => import('./Council.tsx').then((m) => ({ default: m.WatchersSim }))),
+  councilload: lazy(() => import('./Council.tsx').then((m) => ({ default: m.CouncilloadSim }))),
+  pointing: lazy(() => import('./Council.tsx').then((m) => ({ default: m.PointingSim }))),
+  waitline: lazy(() => import('./Council.tsx').then((m) => ({ default: m.WaitlineSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

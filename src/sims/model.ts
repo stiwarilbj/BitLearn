@@ -1084,6 +1084,14 @@ export type Sims = {
   teamread: {}
   midnightlog: { dead?: boolean }
   threemarks: {}
+  councilmap: {}
+  truthtree: {}
+  leaseline: {}
+  sleepyguard: {}
+  watchers: {}
+  councilload: {}
+  pointing: {}
+  waitline: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6942,6 +6950,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Three programs read the same log, each at its own pace',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'n finder back map most',
+  },
+  councilmap: {
+    name: 'Where does the council sit?',
+    about: 'Give seats to the mountains, and see how quickly they decide and what they survive',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'dark ms seats spare',
+  },
+  truthtree: {
+    name: 'Two people, one plan',
+    about: 'Pilar and Elin write to the same note, with and without a look at the version',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'entries refused lost check',
+  },
+  leaseline: {
+    name: 'How long is a lock?',
+    about: 'Choose when a lock runs out and how often it’s extended',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'gap wrong messages',
+  },
+  sleepyguard: {
+    name: 'The guard who fell asleep',
+    about: 'Let a program sleep at the worst moment, and protect the mirror',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wrong refused nap late ttl',
+  },
+  watchers: {
+    name: 'Ask or be told?',
+    about: 'A thousand programs want to know when a setting changes',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'load wrong missed n',
+  },
+  councilload: {
+    name: 'What belongs in the council?',
+    about: 'Load it with six kinds of data and watch how it copes',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'things ms mb seats back',
+  },
+  pointing: {
+    name: 'Who points the telescope?',
+    about: 'One mirror, two programs, and a night with four accidents',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wrong idle swaps seats',
+  },
+  waitline: {
+    name: 'A hundred in line',
+    about: 'The leader goes home, and somebody has to be woken',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'messages turns left',
   },
 }
 export type Sim<K extends SimName = SimName> = {

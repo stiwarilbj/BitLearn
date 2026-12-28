@@ -65,4 +65,13 @@ export const terms: Record<string, string> = {
   rebalance: 'Sharing out the lanes again because somebody left or joined the team.',
   'consumer lag': 'How many lines a team is behind the end of the log.',
   'compacted log': 'A log that only keeps the newest line of every key.',
+  // Somebody has to decide
+  consensus: 'A decision that more than half of a group have agreed on, and that stays decided.',
+  'ephemeral node':
+    'A note in the council that disappears by itself when the program that wrote it is gone.',
+  lease: 'A lock on loan. If nobody extends it, it runs out by itself.',
+  'fencing token':
+    'A number that goes up with every new lock. Whoever comes with an old number is refused.',
+  watch: 'A standing request: tell me when this changes.',
+  'thundering herd': 'Many programs wake up at the same moment, although only one of them is needed.',
 }

@@ -1,4 +1,5 @@
 import {
+  Umbrella,
   ChevronRight,
   KeyRound,
   CaseSensitive,
@@ -662,6 +663,16 @@ export const signs: Record<string, LucideIcon> = {
   wait: Hourglass,
   wrench: Wrench,
   x: X,
+  check: Check,
+  cut: Scissors,
+  sun: Sun,
+  zap: Zap,
+  mountain: Mountain,
+  truck: Truck,
+  bug: Bug,
+  table: Table2,
+  ticket: Ticket,
+  umbrella: Umbrella,
 }
 const shapes = [Circle, Square, Triangle, Diamond, Hexagon, Star]
 const bare = (s: string) => s.replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, '$1').replace(/[*`]/g, '')

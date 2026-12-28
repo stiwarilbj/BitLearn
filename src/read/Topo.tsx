@@ -36,6 +36,7 @@ import {
   Lock,
   Clock4,
   Archive,
+  Package,
   Mountain,
   type LucideIcon,
 } from 'lucide-react'
@@ -84,6 +85,11 @@ export const gear: Record<string, LucideIcon> = {
   clock: Clock4,
   chunks: Archive,
   mountain: Mountain,
+  telescope: Telescope,
+  crown: Crown,
+  shield: ShieldHalf,
+  user: UserRound,
+  box: Package,
 }
 
 // Noise that looks random and is the same every time

@@ -1756,6 +1756,17 @@ export const moves = {
   '2043 Send somebody to lunch': 'keep yours, share out the rest > Dee goes for lunch',
   '2045 Let one of them die':
     'Machines=5 > Copies=3 > Lanes=16 > Helpers who look for flashes=16 > Keep everything for=7 > One machine dies at midnight',
+  '2046 Give out the seats':
+    'One more seat in Andes > One more seat in Cape > One more seat in Hilo > One more seat in Alice',
+  '2047 Two people, one plan':
+    'Only write if the version is still the same > Pilar/Add a star > Elin/Add a star > Elin/Read > Elin/Add a star > Pilar/Read > Pilar/Add a star > Elin/Read > Elin/Add a star',
+  '2048 Set the length of the lock': 'The lock runs out after=12 > It’s extended every=3',
+  '2049 Find the worst moment for a nap':
+    'and sleeps for=14 > The mirror compares the numbers of the locks',
+  '2050 Ask or be told?': 'it gets told, and asks what it missed',
+  '2051 Wake up the right one': 'the one in front of it > The leader goes home*5',
+  '2052 Clean out the council': 'Signs of life > A counter for flashes > Small pictures > Seats=5',
+  '2053 Four accidents in one night': 'The lock runs out after=13 > checks, and sends its number along',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

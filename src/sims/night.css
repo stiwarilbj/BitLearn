@@ -620,3 +620,58 @@
 .nw-copies i[data-safe] {
   background: #7fe5b4;
 }
+.nw-readers.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .nw-readers.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.nw-link {
+  stroke: #e8a200;
+  stroke-width: 3;
+}
+.nw-link[data-far] {
+  stroke: var(--soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+.nw-seat circle {
+  fill: #9dc1fb;
+  stroke: #15171b;
+  stroke-width: 2;
+}
+.nw-seat[data-lead] circle {
+  fill: #ffcf4a;
+}
+.nw-seat text {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.nw-seat circle + text {
+  fill: #15171b;
+}
+.nw-seat circle + text:last-child {
+  fill: var(--ink);
+}
+.nw-chairs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+}
+.nw-chairs b {
+  min-width: 48px;
+  text-align: center;
+}
+.nw-seat text {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+}
+.nw-seat circle + text:not(:last-child) {
+  stroke: none;
+}
