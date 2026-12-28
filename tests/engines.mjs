@@ -1,6 +1,7 @@
 // Runs programs in Node with the same code that the site uses in its sandbox.
 import { fish } from '../src/run/minnow/run.ts'
 import { threads } from '../src/run/threads/run.ts'
+import { band } from '../src/run/flow/band.ts'
 import { desk } from '../src/run/flow/desk.ts'
 import { flow } from '../src/run/flow/run.ts'
 import { kernel } from '../src/run/gpu/run.ts'
@@ -82,6 +83,7 @@ export async function run({ lang, code, before = '' }) {
   if (lang === 'gpu') return kernel(code, before)
   if (lang === 'flow') return flow(before, code)
   if (lang === 'shell' && /^@laptop\b/m.test(before)) return desk({ code, before })
+  if (lang === 'shell' && /^@(git|people)\b/m.test(before)) return band({ code, before })
   if (lang === 'threads') {
     const list = []
     await threads(code, before, (e) => list.push(e))

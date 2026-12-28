@@ -32,6 +32,7 @@ export type Parcel = {
   raw: string
   size: number
   owner: string
+  group?: string
   pack?: [string, Node][]
   stamp?: string
 }
@@ -92,7 +93,8 @@ export type Entry = {
 }
 export type Stage = { source: string; out: string; err: string; code: number }
 
-export const home = '/home/ann'
+const ann = '/home/ann'
+export { ann as home }
 class Stop extends Error {}
 // Ends a script the way `set -u` and `${name:?}` do
 class Quit extends Error {}
@@ -242,7 +244,8 @@ export type Hands = {
   stdin: string
   // Files, as this shell sees them
   text: (path: string) => string | undefined
-  write: (path: string, text: string) => void
+  // `size` is for files that are too big to be written out
+  write: (path: string, text: string, size?: number) => void
   remove: (path: string) => void
   // The bytes, which differ from the text for a tar file
   raw: (path: string) => string | undefined
@@ -271,7 +274,13 @@ export type Tools = {
   fetch?: (url: string) => { status: number; body: string } | undefined
 }
 export type Plug = (now: () => number) => Tools
-type Seat = { user?: string; dir?: string; env?: Record<string, string>; host?: string }
+type Seat = {
+  user?: string
+  dir?: string
+  env?: Record<string, string>
+  host?: string
+  home?: string
+}
 export type Session = ReturnType<typeof session>
 export const terminal = (before: string, code: string, plug?: Plug): Event[] =>
   session(before, plug).run(code)
@@ -279,7 +288,8 @@ export const terminal = (before: string, code: string, plug?: Plug): Event[] =>
 // A shell that stays open. It remembers the folder, the variables and all files from one command
 // to the next.
 export function session(before: string, plug?: Plug, seat: Seat = {}) {
-  const lord = seat.user === 'root'
+  const lord = seat.user === 'root',
+    home = seat.home ?? ann
   let count = 1000,
     work = 0
   const node = (kind: Node['kind'], mode: number): Node => ({
@@ -562,7 +572,15 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
         const body = rest.slice(0, stop).join('\n') + '\n'
         into.push({
           op: '<<',
-          to: [{ s: to.some((p) => p.q) ? body.replaceAll('$', '\0') : body, q: true }],
+          to: [
+            {
+              // A quoted word leaves everything as it is. Otherwise, a backslash protects a $.
+              s: to.some((p) => p.q)
+                ? body.replaceAll('$', '\0')
+                : body.replace(/\\([$\\`])/g, (_, c) => (c === '$' ? '\0' : c)),
+              q: true,
+            },
+          ],
         })
         text = text.slice(0, from) + rest.slice(stop + 1).join('\n')
         return true
@@ -1292,10 +1310,11 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
       const n = look(absolute(p.replace(/^~/, home), env.cwd))
       return n?.kind === 'file' ? n.text : undefined
     },
-    write(p, text) {
+    write(p, text, big) {
       const path = absolute(p, env.cwd)
       program(['mkdir', '-p', split(path)[0]], env, '')
       write(path, '/', text)
+      if (big) look(path)!.bulk = big
     },
     // Folders that are empty then go, too.
     remove(p) {
@@ -1975,41 +1994,91 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
         break
       }
       case 'sed': {
-        const [all, ...files] = rest
-        let text = rows(input(files))
-        for (const how of (all ?? '').match(
-          /s(\W)(?:\\.|(?!\1).)*\1(?:\\.|(?!\1).)*\1[gi]*|[^;\s][^;]*/g,
-        ) ?? ['']) {
-          const m = how.match(/^s(.)(.*?[^\\]|)\1(.*?)\1([gi]*)$/),
-            p = how.match(/^(?:(\d+)(?:,(\d+|\$))?|\/(.+)\/)([dp])$/)
-          if (m) {
-            const rule = regex(m[2], m[4]),
-              to = m[3]
-                .replace(/\$/g, '$$$$')
-                .replace(/(^|[^\\])&/g, '$1$$&')
-                .replace(/\\(\d)/g, '$$$1')
-                .replace(/\\([/&])/g, '$1')
-            text = text.map((l) => l.replace(rule, to))
-          } else if (p) {
-            const hit = (l: string, i: number) =>
-              p[3]
-                ? regex(p[3]).test(l)
-                : i + 1 >= +p[1] && i + 1 <= (p[2] === '$' ? 1e9 : +(p[2] ?? p[1]))
-            text =
-              p[4] === 'd'
-                ? text.filter((l, i) => !hit(l, i))
-                : has('n')
-                  ? text.filter(hit)
-                  : text.flatMap((l, i) => (hit(l, i) ? [l, l] : [l]))
-          } else bad(`this small sed doesn’t know “${how}”. Try 's/old/new/'`)
+        const [all = '', ...files] = rest
+        // Every command may start with the lines it’s for: 3s/old/new/ or /word/d or 2,$p
+        type Spot = { n?: number; like?: RegExp }
+        type Order = { from?: Spot; to?: Spot; do: string; text: string; rule?: RegExp; print?: boolean }
+        const orders: Order[] = [],
+          spot = '(\\d+|\\$|/(?:\\\\.|[^/])+/)',
+          place = (t: string | undefined): Spot | undefined =>
+            !t
+              ? undefined
+              : t[0] === '/'
+                ? { like: regex(t.slice(1, -1)) }
+                : { n: t === '$' ? Infinity : +t }
+        for (let left = all.trim(); left || !orders.length; left = left.replace(/^[;\s]+/, '')) {
+          const [head, from, to] = left.match(new RegExp(`^(?:${spot}(?:,${spot})?)?\\s*`))!,
+            how = left.slice(head.length),
+            m =
+              how.match(/^s(\W)((?:\\.|(?!\1).)*)\1((?:\\.|(?!\1).)*)\1([giIp]*)(?=\s*(?:[;\n]|$))/) ??
+              how.match(/^([dp])(?=\s*(?:[;\n]|$))/) ??
+              (head.trim() ? how.match(/^([aic])(?:\\\n?|\s)\s*(.*)/) : null)
+          if (!m) {
+            bad(`this small sed doesn’t know “${left.split(';')[0]}”. Try 's/old/new/'`)
+            break
+          }
+          left = how.slice(m[0].length)
+          orders.push({
+            from: place(from),
+            to: place(to),
+            do: how[0] === 's' ? 's' : m[1],
+            text:
+              how[0] === 's'
+                ? m[3]
+                    .replace(/\$/g, '$$$$')
+                    .replace(/(^|[^\\])&/g, '$1$$&')
+                    .replace(/\\(\d)/g, '$$$1')
+                    .replace(/\\([/&])/g, '$1')
+                : (m[2] ?? ''),
+            rule: how[0] === 's' ? regex(m[2], m[4].replace('p', '').toLowerCase()) : undefined,
+            print: how[0] === 's' && m[4].includes('p'),
+          })
         }
         if (code) break
-        lines(text)
-        if (has('i')) {
-          if (value.i) write(files[0] + value.i, env.cwd, read(files[0], env.cwd))
-          write(files[0], env.cwd, out)
-          out = ''
+        const edit = (text: string[]) => {
+          const open = new Set<Order>(),
+            made: string[] = []
+          text.forEach((l, i) => {
+            const last = i === text.length - 1,
+              at = (x: Spot) => (x.like ? x.like.test(l) : x.n === i + 1 || (x.n === Infinity && last)),
+              below: string[] = []
+            let gone = false
+            for (const o of orders) {
+              let hit = !o.from || at(o.from)
+              if (o.from && o.to) {
+                if (open.has(o)) {
+                  hit = true
+                  if (at(o.to)) open.delete(o)
+                } else if (hit && !(o.to.n && o.to.n <= i + 1)) open.add(o)
+              }
+              if (!hit) continue
+              if (o.do === 's') {
+                const was = l
+                l = l.replace(o.rule!, o.text)
+                if (o.print && l !== was) made.push(l)
+              } else if (o.do === 'p') made.push(l)
+              else if (o.do === 'i') made.push(o.text)
+              else if (o.do === 'a') below.push(o.text)
+              else {
+                if (o.do === 'c') made.push(o.text)
+                gone = true
+                break
+              }
+            }
+            if (!gone && !has('n')) made.push(l)
+            made.push(...below)
+          })
+          return made
         }
+        if (has('i'))
+          for (const f of files) {
+            const was = input([f])
+            if (value.i) write(f + value.i, env.cwd, was)
+            lines(edit(rows(was)))
+            write(f, env.cwd, out)
+            out = ''
+          }
+        else lines(edit(rows(input(files))))
         break
       }
       case 'tee':
@@ -3037,8 +3106,15 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
   }
   let broken: Event | undefined
   try {
-    boss = lord
+    // The folders of the system are there before anybody signs in.
+    boss = lord || !!seat.user
     program(['mkdir', '-p', seat.dir ?? home, '/tmp', '/usr/bin', '/usr/local/bin'], env, '')
+    if (seat.user) {
+      look('/tmp')!.mode = 0o777
+      if (!lord)
+        for (const d of [home, seat.dir ?? home]) Object.assign(look(d) ?? {}, { owner: me, group: me })
+    }
+    boss = lord
     const list = before.split('\n').filter(Boolean)
     list.filter((l) => l !== '@system').forEach(setup)
     if (list.includes('@system')) system()
@@ -3071,8 +3147,16 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
           events.push({ out: fetched.trimEnd() })
           r = { ...r, err: r.err.slice(fetched.length) }
         }
-        if (r.out) events.push({ out: r.out.replace(/\n$/, '').slice(0, 6000) })
-        if (r.err && !chat) events.push({ out: r.err.replace(/\n$/, ''), tone: 'bad' })
+        const said: Event[] = []
+        if (r.out) said.push({ out: r.out.replace(/\n$/, '').slice(0, 6000) })
+        if (r.err && !chat) {
+          // Git also tells good news on the second channel, and what it fetched comes before the merge.
+          const git = notes && /^(git|gh) /.test(s.source),
+            fine = git && !/^(error|fatal|X |GraphQL|failed| ! \[)|\[rejected\]/m.test(r.err)
+          said.push({ out: r.err.replace(/\n$/, ''), ...(fine ? {} : { tone: 'bad' as const }) })
+          if (git && / (pull|push|fetch)\b/.test(s.source)) said.reverse()
+        }
+        events.push(...said)
       })
     } catch (e) {
       events.push(failed(e))
@@ -3168,6 +3252,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
         if (f.size && f.size > f.text.length) n.bulk = f.size
         if (f.pack) Object.assign(n, { pack: f.pack, stamp: f.stamp })
         n.owner = f.owner ?? 'root'
+        if (f.group) n.group = f.group
         // Texts and tables aren’t programs
         n.mode =
           /\.(txt|md|csv|json|ya?ml|toml|sql|html|css|py)$/.test(p) && !f.text.startsWith('#!')
@@ -3176,6 +3261,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
       }
       const dir = look(p.endsWith('/') ? path : split(path)[0])
       if (dir && dir.kind === 'dir' && f.owner) dir.owner = f.owner
+      if (dir && f.group) dir.group = f.group
       boss = was
     },
     dump(): [string, Parcel][] {

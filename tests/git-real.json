@@ -1,0 +1,3818 @@
+{
+ "files": {
+  "ferry.txt": "The last ferry leaves at ten\nI missed it once\nI miss it again\nSo I count the lights\nAcross the bay\n",
+  "set.txt": "Ferry\nPaper Boats\n"
+ },
+ "runs": {
+  "look": [
+   [
+    "git init",
+    "Initialized empty Git repository in /home/tilda/songs/.git/\n",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo \"Rain on Glass\" >> set.txt; git commit -qam \"Add a third song\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "sed -i \"s/at ten/at nine/\" ferry.txt; git commit -qam \"Ferry leaves earlier\"",
+    "",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git log",
+    "commit e3092e2d79caf020ac09bd35aad26cf282c9f0ff (HEAD -> main)\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 08:58:00 2026 +0000\n\n    Ferry leaves earlier\n\ncommit b2306f851cc28579c6ed71ed4b73b41001b22f82\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 08:57:00 2026 +0000\n\n    Add a third song\n\ncommit 2bbb8a77a6d5673781354cfbd973558647e5a6d3\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 08:56:00 2026 +0000\n\n    First two songs\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git log --oneline",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\nb2306f8 Add a third song\n2bbb8a7 First two songs\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git log --oneline -- set.txt",
+    "b2306f8 Add a third song\n2bbb8a7 First two songs\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git log --stat -1",
+    "commit e3092e2d79caf020ac09bd35aad26cf282c9f0ff (HEAD -> main)\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 08:58:00 2026 +0000\n\n    Ferry leaves earlier\n\n ferry.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git log --stat --oneline",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\n ferry.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nb2306f8 Add a third song\n set.txt | 1 +\n 1 file changed, 1 insertion(+)\n2bbb8a7 First two songs\n ferry.txt | 5 +++++\n set.txt   | 2 ++\n 2 files changed, 7 insertions(+)\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git log --author=Tilda --oneline",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\nb2306f8 Add a third song\n2bbb8a7 First two songs\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git log --author=Kofi --oneline",
+    "",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git log --grep=song --oneline",
+    "b2306f8 Add a third song\n2bbb8a7 First two songs\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git log --format=\"%h %an %s\"",
+    "e3092e2 Tilda Ferry leaves earlier\nb2306f8 Tilda Add a third song\n2bbb8a7 Tilda First two songs\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git log --pretty=format:\"%h|%ad|%s\" --date=short",
+    "e3092e2|2026-12-24|Ferry leaves earlier\nb2306f8|2026-12-24|Add a third song\n2bbb8a7|2026-12-24|First two songs",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git log --reverse --oneline",
+    "2bbb8a7 First two songs\nb2306f8 Add a third song\ne3092e2 (HEAD -> main) Ferry leaves earlier\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git log --oneline HEAD~1..HEAD",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\n",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "git log --oneline HEAD~2..",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\nb2306f8 Add a third song\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git shortlog -sn HEAD",
+    "     3\tTilda\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git shortlog HEAD",
+    "Tilda (3):\n      First two songs\n      Add a third song\n      Ferry leaves earlier\n\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git blame ferry.txt",
+    "e3092e2d (Tilda 2026-12-24 08:58:00 +0000 1) The last ferry leaves at nine\n^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 2) I missed it once\n^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 3) I miss it again\n^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 4) So I count the lights\n^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 5) Across the bay\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git blame -L 1,2 ferry.txt",
+    "e3092e2d (Tilda 2026-12-24 08:58:00 +0000 1) The last ferry leaves at nine\n^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 2) I missed it once\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "git blame set.txt",
+    "^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 1) Ferry\n^2bbb8a7 (Tilda 2026-12-24 08:56:00 +0000 2) Paper Boats\nb2306f85 (Tilda 2026-12-24 08:57:00 +0000 3) Rain on Glass\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git blame nope.txt",
+    "",
+    "fatal: no such path 'nope.txt' in HEAD\n",
+    128,
+    1798103820
+   ],
+   [
+    "git show",
+    "commit e3092e2d79caf020ac09bd35aad26cf282c9f0ff (HEAD -> main)\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 08:58:00 2026 +0000\n\n    Ferry leaves earlier\n\ndiff --git a/ferry.txt b/ferry.txt\nindex 41a7446..afeadcf 100644\n--- a/ferry.txt\n+++ b/ferry.txt\n@@ -1,4 +1,4 @@\n-The last ferry leaves at ten\n+The last ferry leaves at nine\n I missed it once\n I miss it again\n So I count the lights\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git show --stat",
+    "commit e3092e2d79caf020ac09bd35aad26cf282c9f0ff (HEAD -> main)\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 08:58:00 2026 +0000\n\n    Ferry leaves earlier\n\n ferry.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "",
+    0,
+    1798103940
+   ],
+   [
+    "git show HEAD~1 --oneline",
+    "b2306f8 Add a third song\ndiff --git a/set.txt b/set.txt\nindex 66ae095..45c333a 100644\n--- a/set.txt\n+++ b/set.txt\n@@ -1,2 +1,3 @@\n Ferry\n Paper Boats\n+Rain on Glass\n",
+    "",
+    0,
+    1798104000
+   ],
+   [
+    "git show --name-only --oneline",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\nferry.txt\n",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git log -1 -p --oneline",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\ndiff --git a/ferry.txt b/ferry.txt\nindex 41a7446..afeadcf 100644\n--- a/ferry.txt\n+++ b/ferry.txt\n@@ -1,4 +1,4 @@\n-The last ferry leaves at ten\n+The last ferry leaves at nine\n I missed it once\n I miss it again\n So I count the lights\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git rev-list --count HEAD",
+    "3\n",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "git rev-list HEAD",
+    "e3092e2d79caf020ac09bd35aad26cf282c9f0ff\nb2306f851cc28579c6ed71ed4b73b41001b22f82\n2bbb8a77a6d5673781354cfbd973558647e5a6d3\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "git diff HEAD~2",
+    "diff --git a/ferry.txt b/ferry.txt\nindex 41a7446..afeadcf 100644\n--- a/ferry.txt\n+++ b/ferry.txt\n@@ -1,4 +1,4 @@\n-The last ferry leaves at ten\n+The last ferry leaves at nine\n I missed it once\n I miss it again\n So I count the lights\ndiff --git a/set.txt b/set.txt\nindex 66ae095..45c333a 100644\n--- a/set.txt\n+++ b/set.txt\n@@ -1,2 +1,3 @@\n Ferry\n Paper Boats\n+Rain on Glass\n",
+    "",
+    0,
+    1798104300
+   ],
+   [
+    "git diff HEAD~2 HEAD -- set.txt",
+    "diff --git a/set.txt b/set.txt\nindex 66ae095..45c333a 100644\n--- a/set.txt\n+++ b/set.txt\n@@ -1,2 +1,3 @@\n Ferry\n Paper Boats\n+Rain on Glass\n",
+    "",
+    0,
+    1798104360
+   ],
+   [
+    "git diff HEAD~2 --stat",
+    " ferry.txt | 2 +-\n set.txt   | 1 +\n 2 files changed, 2 insertions(+), 1 deletion(-)\n",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "git log --oneline --all --graph",
+    "* e3092e2 (HEAD -> main) Ferry leaves earlier\n* b2306f8 Add a third song\n* 2bbb8a7 First two songs\n",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "git log -2 --format=%s",
+    "Ferry leaves earlier\nAdd a third song\n",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "git log -1 --format=%B",
+    "Ferry leaves earlier\n\n",
+    "",
+    0,
+    1798104600
+   ],
+   [
+    "git log -1 --format=%H%n%P%n%ae%n%cn",
+    "e3092e2d79caf020ac09bd35aad26cf282c9f0ff\nb2306f851cc28579c6ed71ed4b73b41001b22f82\ntilda@band.example\nTilda\n",
+    "",
+    0,
+    1798104660
+   ],
+   [
+    "git status -sb",
+    "## main\n",
+    "",
+    0,
+    1798104720
+   ],
+   [
+    "git log --oneline -i --grep=FERRY",
+    "e3092e2 (HEAD -> main) Ferry leaves earlier\n",
+    "",
+    0,
+    1798104780
+   ]
+  ],
+  "objects": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git hash-object ferry.txt",
+    "41a744667f1cf5a878313bcd417d83a41f946406\n",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "printf \"Ferry\\nPaper Boats\\n\" | git hash-object --stdin",
+    "66ae095f762dd7532c9625b285231eaec369c9a8\n",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git cat-file -t HEAD",
+    "commit\n",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git cat-file -p HEAD",
+    "tree a455a4e30b209d96b61c2ea89e3a15f0abdc9417\nauthor Tilda <tilda@band.example> 1798102500 +0000\ncommitter Tilda <tilda@band.example> 1798102500 +0000\n\nFirst two songs\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git cat-file -s HEAD:set.txt",
+    "18\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git rev-parse HEAD^{tree}",
+    "a455a4e30b209d96b61c2ea89e3a15f0abdc9417\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git cat-file -p HEAD^{tree}",
+    "100644 blob 41a744667f1cf5a878313bcd417d83a41f946406\tferry.txt\n100644 blob 66ae095f762dd7532c9625b285231eaec369c9a8\tset.txt\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git cat-file -t HEAD^{tree}",
+    "tree\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git cat-file -p HEAD:set.txt",
+    "Ferry\nPaper Boats\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git rev-parse HEAD:set.txt",
+    "66ae095f762dd7532c9625b285231eaec369c9a8\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git rev-parse --short HEAD:ferry.txt",
+    "41a7446\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git ls-tree HEAD",
+    "100644 blob 41a744667f1cf5a878313bcd417d83a41f946406\tferry.txt\n100644 blob 66ae095f762dd7532c9625b285231eaec369c9a8\tset.txt\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git ls-files",
+    "ferry.txt\nset.txt\n",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git ls-files -s",
+    "100644 41a744667f1cf5a878313bcd417d83a41f946406 0\tferry.txt\n100644 66ae095f762dd7532c9625b285231eaec369c9a8 0\tset.txt\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "mkdir -p old; cp set.txt old/copy.txt; git add -A; git commit -qm \"Keep a copy\"",
+    "",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "git ls-tree HEAD",
+    "100644 blob 41a744667f1cf5a878313bcd417d83a41f946406\tferry.txt\n040000 tree 27d0f8500648257e20a216fe9f8bdece46bb63c9\told\n100644 blob 66ae095f762dd7532c9625b285231eaec369c9a8\tset.txt\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git ls-tree -r HEAD",
+    "100644 blob 41a744667f1cf5a878313bcd417d83a41f946406\tferry.txt\n100644 blob 66ae095f762dd7532c9625b285231eaec369c9a8\told/copy.txt\n100644 blob 66ae095f762dd7532c9625b285231eaec369c9a8\tset.txt\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git ls-tree -r --name-only HEAD",
+    "ferry.txt\nold/copy.txt\nset.txt\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git cat-file -p HEAD",
+    "tree 88f19572ceaef26f4466f81c2bb58ec0b14f25f0\nparent 76eedb0f60e35e65fa0d55db0f2b1d4a30e13fe6\nauthor Tilda <tilda@band.example> 1798103400 +0000\ncommitter Tilda <tilda@band.example> 1798103400 +0000\n\nKeep a copy\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git cat-file -p nope",
+    "",
+    "fatal: Not a valid object name nope\n",
+    128,
+    1798103700
+   ],
+   [
+    "git merge-base HEAD HEAD~1",
+    "76eedb0f60e35e65fa0d55db0f2b1d4a30e13fe6\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git cat-file -p $(git rev-parse HEAD:old)",
+    "100644 blob 66ae095f762dd7532c9625b285231eaec369c9a8\tcopy.txt\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git rev-parse nope",
+    "nope\n",
+    "fatal: ambiguous argument 'nope': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+    128,
+    1798103880
+   ],
+   [
+    "git rev-parse --verify nope",
+    "",
+    "fatal: Needed a single revision\n",
+    128,
+    1798103940
+   ],
+   [
+    "git tag -a v1 -m \"First gig\"; git cat-file -t v1",
+    "tag\n",
+    "",
+    0,
+    1798104000
+   ],
+   [
+    "git show v1 --stat --oneline",
+    "tag v1\n\nFirst gig\ne45a19a (HEAD -> main, tag: v1) Keep a copy\n old/copy.txt | 2 ++\n 1 file changed, 2 insertions(+)\n",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git tag -n",
+    "v1              First gig\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git show-ref",
+    "e45a19a45de85ba7553644bebdfbb7df72f329ba refs/heads/main\n5db7d1312349540921c2f5bbde2c3d7f9220d935 refs/tags/v1\n",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "cat .git/HEAD",
+    "ref: refs/heads/main\n",
+    "",
+    0,
+    1798104240
+   ]
+  ],
+  "undo": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "echo \"Rain on Glass\" >> set.txt; git commit -qam \"Add a third song\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo \"Lost\" >> set.txt; git commit -qam \"Oops\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git reset HEAD~1",
+    "Unstaged changes after reset:\nM\tset.txt\n",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git status -s",
+    " M set.txt\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git add -A; git commit -qm \"Oops again\"",
+    "",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git reset --soft HEAD~1",
+    "",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git status -s",
+    "M  set.txt\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git reset --hard HEAD~1",
+    "HEAD is now at 76eedb0 First two songs\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git reflog",
+    "76eedb0 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1\n9d2b89a HEAD@{1}: reset: moving to HEAD~1\n424986f HEAD@{2}: commit: Oops again\n9d2b89a HEAD@{3}: reset: moving to HEAD~1\nb369c0c HEAD@{4}: commit: Oops\n9d2b89a HEAD@{5}: commit: Add a third song\n76eedb0 (HEAD -> main) HEAD@{6}: commit (initial): First two songs\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git reflog -3",
+    "76eedb0 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1\n9d2b89a HEAD@{1}: reset: moving to HEAD~1\n424986f HEAD@{2}: commit: Oops again\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git reflog show main",
+    "76eedb0 (HEAD -> main) main@{0}: reset: moving to HEAD~1\n9d2b89a main@{1}: reset: moving to HEAD~1\n424986f main@{2}: commit: Oops again\n9d2b89a main@{3}: reset: moving to HEAD~1\nb369c0c main@{4}: commit: Oops\n9d2b89a main@{5}: commit: Add a third song\n76eedb0 (HEAD -> main) main@{6}: commit (initial): First two songs\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git rev-parse HEAD@{1}",
+    "9d2b89a063197576781a4a140c5d06891188bcc4\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git show -s --oneline HEAD@{3}",
+    "9d2b89a Add a third song\n",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git reset --hard HEAD@{1}",
+    "HEAD is now at 9d2b89a Add a third song\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git log --oneline",
+    "9d2b89a (HEAD -> main) Add a third song\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "git log --oneline HEAD@{3}",
+    "424986f Oops again\n9d2b89a (HEAD -> main) Add a third song\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git restore --source=HEAD~1 set.txt",
+    "",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git status -s",
+    " M set.txt\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git restore set.txt",
+    "",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git restore --source HEAD~1 --staged --worktree set.txt",
+    "",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "git status -s",
+    "M  set.txt\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git reset -q --hard",
+    "",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git commit --amend -m \"Add a third song, really\"",
+    "[main 670e354] Add a third song, really\n Date: Thu Dec 24 08:56:00 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git log --oneline",
+    "670e354 (HEAD -> main) Add a third song, really\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103940
+   ],
+   [
+    "git reflog -2",
+    "670e354 (HEAD -> main) HEAD@{0}: commit (amend): Add a third song, really\n9d2b89a HEAD@{1}: reset: moving to HEAD\n",
+    "",
+    0,
+    1798104000
+   ],
+   [
+    "git revert --no-edit HEAD",
+    "[main 841b2ec] Revert \"Add a third song, really\"\n Date: Thu Dec 24 09:21:00 2026 +0000\n 1 file changed, 1 deletion(-)\n",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git revert --no-edit HEAD",
+    "[main 967c098] Reapply \"Add a third song, really\"\n Date: Thu Dec 24 09:22:00 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git log --oneline",
+    "967c098 (HEAD -> main) Reapply \"Add a third song, really\"\n841b2ec Revert \"Add a third song, really\"\n670e354 Add a third song, really\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "git revert --no-commit HEAD",
+    "",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "git status",
+    "On branch main\nYou are currently reverting commit 967c098.\n  (all conflicts fixed: run \"git revert --continue\")\n  (use \"git revert --skip\" to skip this patch)\n  (use \"git revert --abort\" to cancel the revert operation)\n\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   set.txt\n\n",
+    "",
+    0,
+    1798104300
+   ],
+   [
+    "git revert --abort",
+    "",
+    "",
+    0,
+    1798104360
+   ],
+   [
+    "git status -s",
+    "",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "echo x >> set.txt",
+    "",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "git reset --hard ORIG_HEAD",
+    "HEAD is now at 967c098 Reapply \"Add a third song, really\"\n",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "git reset nope",
+    "",
+    "fatal: ambiguous argument 'nope': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+    128,
+    1798104600
+   ],
+   [
+    "git restore nope.txt",
+    "",
+    "error: pathspec 'nope.txt' did not match any file(s) known to git\n",
+    1,
+    1798104660
+   ],
+   [
+    "git reset --hard HEAD~9",
+    "",
+    "fatal: ambiguous argument 'HEAD~9': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+    128,
+    1798104720
+   ],
+   [
+    "git checkout HEAD~1 -- set.txt",
+    "",
+    "",
+    0,
+    1798104780
+   ],
+   [
+    "git status -s",
+    "M  set.txt\n",
+    "",
+    0,
+    1798104840
+   ],
+   [
+    "git checkout HEAD~1 set.txt",
+    "",
+    "Updated 0 paths from a455a4e\n",
+    0,
+    1798104900
+   ],
+   [
+    "git commit --amend --no-edit -q; git log --oneline -1",
+    "On branch main\nNo changes\n967c098 (HEAD -> main) Reapply \"Add a third song, really\"\n",
+    "You asked to amend the most recent commit, but doing so would make\nit empty. You can repeat your command with --allow-empty, or you can\nremove the commit entirely with \"git reset HEAD^\".\n",
+    0,
+    1798104960
+   ],
+   [
+    "git log --oneline -1 HEAD@{99}",
+    "",
+    "fatal: log for 'HEAD' only has 14 entries\n",
+    128,
+    1798105020
+   ],
+   [
+    "git branch rescue HEAD@{2}",
+    "",
+    "",
+    0,
+    1798105080
+   ],
+   [
+    "git log --oneline -1 rescue",
+    "967c098 (HEAD -> main, rescue) Reapply \"Add a third song, really\"\n",
+    "",
+    0,
+    1798105140
+   ],
+   [
+    "git reflog rescue",
+    "967c098 (HEAD -> main, rescue) rescue@{0}: branch: Created from HEAD@{2}\n",
+    "",
+    0,
+    1798105200
+   ],
+   [
+    "git log -g --oneline -2",
+    "967c098 (HEAD -> main, rescue) HEAD@{0}: reset: moving to ORIG_HEAD\n967c098 (HEAD -> main, rescue) HEAD@{1}: reset: moving to 967c0982286b2616508d6898a2104edcae3ad10b\n",
+    "",
+    0,
+    1798105260
+   ],
+   [
+    "git rev-parse @",
+    "967c0982286b2616508d6898a2104edcae3ad10b\n",
+    "",
+    0,
+    1798105320
+   ],
+   [
+    "git reset --keep HEAD~1",
+    "",
+    "",
+    0,
+    1798105380
+   ],
+   [
+    "git log --oneline -1",
+    "841b2ec (HEAD -> main) Revert \"Add a third song, really\"\n",
+    "",
+    0,
+    1798105440
+   ]
+  ],
+  "branch": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git branch slow",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "git branch",
+    "* main\n  slow\n",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git switch slow",
+    "",
+    "Switched to branch 'slow'\n",
+    0,
+    1798102680
+   ],
+   [
+    "echo \"Slowly\" >> ferry.txt; git commit -am \"Slow version\"",
+    "[slow edb2408] Slow version\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git branch -v",
+    "  main 76eedb0 First two songs\n* slow edb2408 Slow version\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git switch main",
+    "",
+    "Switched to branch 'main'\n",
+    0,
+    1798102860
+   ],
+   [
+    "git branch -d slow",
+    "",
+    "error: the branch 'slow' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D slow'\n",
+    1,
+    1798102920
+   ],
+   [
+    "git branch --merged",
+    "* main\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git branch --no-merged",
+    "  slow\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git merge-base main slow",
+    "76eedb0f60e35e65fa0d55db0f2b1d4a30e13fe6\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git branch -m slow slower",
+    "",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git branch",
+    "* main\n  slower\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git branch -D slower",
+    "Deleted branch slower (was edb2408).\n",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git switch -c fast",
+    "",
+    "Switched to a new branch 'fast'\n",
+    0,
+    1798103340
+   ],
+   [
+    "git switch -c fast",
+    "",
+    "fatal: a branch named 'fast' already exists\n",
+    128,
+    1798103400
+   ],
+   [
+    "git switch --detach HEAD",
+    "",
+    "HEAD is now at 76eedb0 First two songs\n",
+    0,
+    1798103460
+   ],
+   [
+    "echo \"Loud\" >> set.txt; git commit -am \"Try it loud\"",
+    "[detached HEAD 53ea785] Try it loud\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git status",
+    "HEAD detached from 76eedb0\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git switch main",
+    "",
+    "Warning: you are leaving 1 commit behind, not connected to\nany of your branches:\n\n  53ea785 Try it loud\n\nIf you want to keep it by creating a new branch, this may be a good time\nto do so with:\n\n git branch <new-branch-name> 53ea785\n\nSwitched to branch 'main'\n",
+    0,
+    1798103640
+   ],
+   [
+    "git log --oneline",
+    "76eedb0 (HEAD -> main, fast) First two songs\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "git reflog -3",
+    "76eedb0 (HEAD -> main, fast) HEAD@{0}: checkout: moving from 53ea7859f645e906faecbc537a82d31b7780fd7d to main\n53ea785 HEAD@{1}: commit: Try it loud\n76eedb0 (HEAD -> main, fast) HEAD@{2}: checkout: moving from fast to HEAD\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git switch -c loud HEAD@{1}",
+    "",
+    "Switched to a new branch 'loud'\n",
+    0,
+    1798103820
+   ],
+   [
+    "git log --oneline",
+    "53ea785 (HEAD -> loud) Try it loud\n76eedb0 (main, fast) First two songs\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git switch -",
+    "",
+    "Switched to branch 'main'\n",
+    0,
+    1798103940
+   ],
+   [
+    "git switch -",
+    "",
+    "Switched to branch 'loud'\n",
+    0,
+    1798104000
+   ],
+   [
+    "git branch -f fast loud",
+    "",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git branch -v",
+    "  fast 53ea785 Try it loud\n* loud 53ea785 Try it loud\n  main 76eedb0 First two songs\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git checkout --detach -q",
+    "",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "git branch",
+    "* (HEAD detached at 53ea785)\n  fast\n  loud\n  main\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "git checkout -b other",
+    "",
+    "Switched to a new branch 'other'\n",
+    0,
+    1798104300
+   ],
+   [
+    "git branch quiet main",
+    "",
+    "",
+    0,
+    1798104360
+   ],
+   [
+    "git branch --contains loud",
+    "  fast\n  loud\n* other\n",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "git switch nope",
+    "",
+    "fatal: invalid reference: nope\n",
+    128,
+    1798104480
+   ],
+   [
+    "git switch -d loud~1",
+    "",
+    "HEAD is now at 76eedb0 First two songs\n",
+    0,
+    1798104540
+   ],
+   [
+    "git switch main",
+    "",
+    "Switched to branch 'main'\n",
+    0,
+    1798104600
+   ],
+   [
+    "git branch -d loud",
+    "",
+    "error: the branch 'loud' is not fully merged.\nIf you are sure you want to delete it, run 'git branch -D loud'\n",
+    1,
+    1798104660
+   ],
+   [
+    "git switch -C fast main",
+    "",
+    "Switched to and reset branch 'fast'\n",
+    0,
+    1798104720
+   ],
+   [
+    "git branch -v",
+    "* fast  76eedb0 First two songs\n  loud  53ea785 Try it loud\n  main  76eedb0 First two songs\n  other 53ea785 Try it loud\n  quiet 76eedb0 First two songs\n",
+    "",
+    0,
+    1798104780
+   ],
+   [
+    "git tag gig-1",
+    "",
+    "",
+    0,
+    1798104840
+   ],
+   [
+    "git switch gig-1",
+    "",
+    "fatal: a branch is expected, got tag 'gig-1'\nhint: If you want to detach HEAD at the commit, try again with the --detach option.\n",
+    128,
+    1798104900
+   ],
+   [
+    "git switch --detach gig-1",
+    "",
+    "HEAD is now at 76eedb0 First two songs\n",
+    0,
+    1798104960
+   ],
+   [
+    "git status",
+    "HEAD detached at gig-1\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798105020
+   ],
+   [
+    "git branch -m x y",
+    "",
+    "fatal: no branch named 'x'\n",
+    128,
+    1798105080
+   ],
+   [
+    "git branch main",
+    "",
+    "fatal: a branch named 'main' already exists\n",
+    128,
+    1798105140
+   ],
+   [
+    "git switch --orphan empty",
+    "",
+    "Previous HEAD position was 76eedb0 First two songs\nSwitched to a new branch 'empty'\n",
+    0,
+    1798105200
+   ],
+   [
+    "git branch --show-current",
+    "empty\n",
+    "",
+    0,
+    1798105260
+   ]
+  ],
+  "clash": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git switch -qc kofi; sed -i \"s/at ten/at nine/\" ferry.txt; git commit -qam \"Earlier\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "git switch -q main; sed -i \"s/leaves at ten/sails at ten/\" ferry.txt; git commit -qam \"Sails\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git merge kofi",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "",
+    1,
+    1798102680
+   ],
+   [
+    "git status",
+    "On branch main\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git status -s",
+    "UU ferry.txt\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "cat ferry.txt",
+    "<<<<<<< HEAD\nThe last ferry sails at ten\n=======\nThe last ferry leaves at nine\n>>>>>>> kofi\nI missed it once\nI miss it again\nSo I count the lights\nAcross the bay\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git diff",
+    "diff --cc ferry.txt\nindex 2c9f0e0,afeadcf..0000000\n--- a/ferry.txt\n+++ b/ferry.txt\n@@@ -1,4 -1,4 +1,8 @@@\n++<<<<<<< HEAD\n +The last ferry sails at ten\n++=======\n+ The last ferry leaves at nine\n++>>>>>>> kofi\n  I missed it once\n  I miss it again\n  So I count the lights\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git diff --name-only --diff-filter=U",
+    "ferry.txt\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git commit -m x",
+    "U\tferry.txt\n",
+    "error: Committing is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\n",
+    128,
+    1798103040
+   ],
+   [
+    "git merge kofi",
+    "",
+    "error: Merging is not possible because you have unmerged files.\nhint: Fix them up in the work tree, and then use 'git add/rm <file>'\nhint: as appropriate to mark resolution and make a commit.\nfatal: Exiting because of an unresolved conflict.\n",
+    128,
+    1798103100
+   ],
+   [
+    "git merge --abort",
+    "",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git status -s",
+    "",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git config merge.conflictStyle diff3; git merge kofi",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "",
+    1,
+    1798103280
+   ],
+   [
+    "cat ferry.txt",
+    "<<<<<<< HEAD\nThe last ferry sails at ten\n||||||| 76eedb0\nThe last ferry leaves at ten\n=======\nThe last ferry leaves at nine\n>>>>>>> kofi\nI missed it once\nI miss it again\nSo I count the lights\nAcross the bay\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git checkout --ours ferry.txt",
+    "",
+    "Updated 1 path from the index\n",
+    0,
+    1798103400
+   ],
+   [
+    "head -2 ferry.txt",
+    "The last ferry sails at ten\nI missed it once\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git checkout --theirs ferry.txt",
+    "",
+    "Updated 1 path from the index\n",
+    0,
+    1798103520
+   ],
+   [
+    "head -2 ferry.txt",
+    "The last ferry leaves at nine\nI missed it once\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git restore --ours ferry.txt; head -1 ferry.txt",
+    "The last ferry sails at ten\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git checkout --merge ferry.txt",
+    "",
+    "Recreated 1 merge conflict\n",
+    0,
+    1798103700
+   ],
+   [
+    "cat ferry.txt",
+    "<<<<<<< ours\nThe last ferry sails at ten\n||||||| base\nThe last ferry leaves at ten\n=======\nThe last ferry leaves at nine\n>>>>>>> theirs\nI missed it once\nI miss it again\nSo I count the lights\nAcross the bay\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "printf \"The last ferry sails at nine\\n\" > ferry.txt; git add ferry.txt",
+    "",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git status",
+    "On branch main\nAll conflicts fixed but you are still merging.\n  (use \"git commit\" to conclude merge)\n\nChanges to be committed:\n\tmodified:   ferry.txt\n\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git commit --no-edit",
+    "[main fb5b518] Merge branch 'kofi'\n",
+    "",
+    0,
+    1798103940
+   ],
+   [
+    "git log --oneline --graph",
+    "*   fb5b518 (HEAD -> main) Merge branch 'kofi'\n|\\  \n| * 5c50e14 (kofi) Earlier\n* | d2f3545 Sails\n|/  \n* 76eedb0 First two songs\n",
+    "",
+    0,
+    1798104000
+   ],
+   [
+    "git show",
+    "commit fb5b518c1678edd07896e8213fc2e7f3eed825d7 (HEAD -> main)\nMerge: d2f3545 5c50e14\nAuthor: Tilda <tilda@band.example>\nDate:   Thu Dec 24 09:19:00 2026 +0000\n\n    Merge branch 'kofi'\n    \n    # Conflicts:\n    #       ferry.txt\n\ndiff --cc ferry.txt\nindex 2c9f0e0,afeadcf..47fc90e\n--- a/ferry.txt\n+++ b/ferry.txt\n@@@ -1,5 -1,5 +1,1 @@@\n- The last ferry sails at ten\n -The last ferry leaves at nine\n--I missed it once\n--I miss it again\n--So I count the lights\n--Across the bay\n++The last ferry sails at nine\n",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git log --oneline --first-parent",
+    "fb5b518 (HEAD -> main) Merge branch 'kofi'\nd2f3545 Sails\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git log --oneline --merges",
+    "fb5b518 (HEAD -> main) Merge branch 'kofi'\n",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "git log --oneline --no-merges",
+    "d2f3545 Sails\n5c50e14 (kofi) Earlier\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "git show HEAD^2 --oneline --stat",
+    "5c50e14 (kofi) Earlier\n ferry.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "",
+    0,
+    1798104300
+   ],
+   [
+    "git rev-parse HEAD^2~1 HEAD^1 HEAD^2",
+    "76eedb0f60e35e65fa0d55db0f2b1d4a30e13fe6\nd2f3545b61d59af6f3ebc65fe0630374e70d2a91\n5c50e1425b8d3aa550ac3536d778aa9212b5c3eb\n",
+    "",
+    0,
+    1798104360
+   ],
+   [
+    "git reset -q --hard HEAD^1; git merge -X ours kofi",
+    "Auto-merging ferry.txt\nMerge made by the 'ort' strategy.\n",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "head -1 ferry.txt",
+    "The last ferry sails at ten\n",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "git reset -q --hard HEAD^1; git merge -X theirs -m \"Take theirs\" kofi",
+    "Auto-merging ferry.txt\nMerge made by the 'ort' strategy.\n ferry.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "head -1 ferry.txt",
+    "The last ferry leaves at nine\n",
+    "",
+    0,
+    1798104600
+   ],
+   [
+    "git reset -q --hard HEAD^1; git merge --squash kofi",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nSquash commit -- not updating HEAD\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "",
+    1,
+    1798104660
+   ],
+   [
+    "git reset -q --hard; git merge --ff-only kofi",
+    "",
+    "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint: \nhint: \tgit merge --no-ff\nhint: \nhint: or:\nhint: \nhint: \tgit rebase\nhint: \nhint: Disable this message with \"git config advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.\n",
+    128,
+    1798104720
+   ],
+   [
+    "git merge kofi -q; git add -A; git merge --continue",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n[main 10cb643] Merge branch 'kofi'\n",
+    "",
+    0,
+    1798104780
+   ],
+   [
+    "git reflog -4",
+    "10cb643 (HEAD -> main) HEAD@{0}: commit (merge): Merge branch 'kofi'\nd2f3545 HEAD@{1}: reset: moving to HEAD\nd2f3545 HEAD@{2}: reset: moving to HEAD^1\n0b2d491 HEAD@{3}: merge kofi: Merge made by the 'ort' strategy.\n",
+    "",
+    0,
+    1798104840
+   ],
+   [
+    "git merge --continue",
+    "",
+    "fatal: There is no merge in progress (MERGE_HEAD missing).\n",
+    128,
+    1798104900
+   ],
+   [
+    "git merge --abort",
+    "",
+    "fatal: There is no merge to abort (MERGE_HEAD missing).\n",
+    128,
+    1798104960
+   ],
+   [
+    "git branch -d kofi",
+    "Deleted branch kofi (was 5c50e14).\n",
+    "",
+    0,
+    1798105020
+   ],
+   [
+    "git merge nope",
+    "",
+    "merge: nope - not something we can merge\n",
+    1,
+    1798105080
+   ]
+  ],
+  "zdiff": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git config merge.conflictstyle zdiff3; git switch -qc kofi; printf \"One\\nTwo b\\nThree\\nSame\\n\" > new.txt; sed -i \"s/once/twice/; s/again/today/\" ferry.txt; git add -A; git commit -qm \"Kofi\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "git switch -q main; printf \"One\\nTwo a\\nThree\\nSame\\n\" > new.txt; sed -i \"s/once/twice/; s/miss it again/will miss it/\" ferry.txt; git add -A; git commit -qm \"Main\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git merge kofi",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nAuto-merging new.txt\nCONFLICT (add/add): Merge conflict in new.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "",
+    1,
+    1798102680
+   ],
+   [
+    "cat ferry.txt new.txt",
+    "The last ferry leaves at ten\nI missed it twice\n<<<<<<< HEAD\nI will miss it\n||||||| 76eedb0\nI missed it once\nI miss it again\n=======\nI miss it today\n>>>>>>> kofi\nSo I count the lights\nAcross the bay\nOne\n<<<<<<< HEAD\nTwo a\n||||||| 76eedb0\n=======\nTwo b\n>>>>>>> kofi\nThree\nSame\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git status",
+    "On branch main\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\tboth added:      new.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git status -s",
+    "UU ferry.txt\nAA new.txt\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git merge --abort",
+    "",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git rm -q ferry.txt; git commit -qm \"No ferry\"",
+    "",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git merge kofi",
+    "CONFLICT (modify/delete): ferry.txt deleted in HEAD and modified in kofi.  Version kofi of ferry.txt left in tree.\nAuto-merging new.txt\nCONFLICT (add/add): Merge conflict in new.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "",
+    1,
+    1798103040
+   ],
+   [
+    "git status",
+    "On branch main\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add/rm <file>...\" as appropriate to mark resolution)\n\tdeleted by us:   ferry.txt\n\tboth added:      new.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git status -s",
+    "DU ferry.txt\nAA new.txt\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git rm -q ferry.txt",
+    "",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git status -s",
+    "AA new.txt\n",
+    "",
+    0,
+    1798103280
+   ]
+  ],
+  "rebase": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git switch -qc idea; echo \"Bridge: hold the light\" >> ferry.txt; git commit -qam \"Bridge\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo \"Outro: fade\" >> ferry.txt; git commit -qam \"Outro\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git switch -q main; echo \"Rain on Glass\" >> set.txt; git commit -qam \"Third song\"",
+    "",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git switch idea",
+    "",
+    "Switched to branch 'idea'\n",
+    0,
+    1798102740
+   ],
+   [
+    "git rebase main",
+    "",
+    "Rebasing (1/2)\nRebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798102800
+   ],
+   [
+    "git log --oneline --graph --all",
+    "* fed2aff (HEAD -> idea) Outro\n* 1119d0e Bridge\n* c69c9ff (main) Third song\n* 76eedb0 First two songs\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git reflog",
+    "fed2aff (HEAD -> idea) HEAD@{0}: rebase (finish): returning to refs/heads/idea\nfed2aff (HEAD -> idea) HEAD@{1}: rebase (pick): Outro\n1119d0e HEAD@{2}: rebase (pick): Bridge\nc69c9ff (main) HEAD@{3}: rebase (start): checkout main\n046595f HEAD@{4}: checkout: moving from main to idea\nc69c9ff (main) HEAD@{5}: commit: Third song\n76eedb0 HEAD@{6}: checkout: moving from idea to main\n046595f HEAD@{7}: commit: Outro\nb05fb98 HEAD@{8}: commit: Bridge\n76eedb0 HEAD@{9}: checkout: moving from main to idea\n76eedb0 HEAD@{10}: commit (initial): First two songs\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git reflog idea",
+    "fed2aff (HEAD -> idea) idea@{0}: rebase (finish): refs/heads/idea onto c69c9ff94fcb7d79b50707db0bc3316b182c5641\n046595f idea@{1}: commit: Outro\nb05fb98 idea@{2}: commit: Bridge\n76eedb0 idea@{3}: branch: Created from HEAD\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git rebase main",
+    "Current branch idea is up to date.\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git log --format=\"%h %an %ad | %cn %cd %s\"",
+    "fed2aff Tilda Thu Dec 24 08:57:00 2026 +0000 | Tilda Thu Dec 24 09:00:00 2026 +0000 Outro\n1119d0e Tilda Thu Dec 24 08:56:00 2026 +0000 | Tilda Thu Dec 24 09:00:00 2026 +0000 Bridge\nc69c9ff Tilda Thu Dec 24 08:58:00 2026 +0000 | Tilda Thu Dec 24 08:58:00 2026 +0000 Third song\n76eedb0 Tilda Thu Dec 24 08:55:00 2026 +0000 | Tilda Thu Dec 24 08:55:00 2026 +0000 First two songs\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git reset --hard ORIG_HEAD",
+    "HEAD is now at 046595f Outro\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git rebase main idea",
+    "",
+    "Rebasing (1/2)\nRebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798103220
+   ],
+   [
+    "git switch main",
+    "",
+    "Switched to branch 'main'\n",
+    0,
+    1798103280
+   ],
+   [
+    "git merge idea",
+    "Updating c69c9ff..de7d062\nFast-forward\n ferry.txt | 2 ++\n 1 file changed, 2 insertions(+)\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git log --oneline",
+    "de7d062 (HEAD -> main, idea) Outro\na718206 Bridge\nc69c9ff Third song\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "git rebase nope",
+    "",
+    "fatal: invalid upstream 'nope'\n",
+    128,
+    1798103460
+   ],
+   [
+    "echo x >> set.txt; git rebase idea",
+    "",
+    "error: cannot rebase: You have unstaged changes.\nerror: Please commit or stash them.\n",
+    1,
+    1798103520
+   ],
+   [
+    "git rebase main",
+    "",
+    "error: cannot rebase: You have unstaged changes.\nerror: Please commit or stash them.\n",
+    1,
+    1798103580
+   ],
+   [
+    "git status -s",
+    " M set.txt\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git rebase --continue",
+    "",
+    "fatal: No rebase in progress?\n",
+    128,
+    1798103700
+   ],
+   [
+    "git rebase --abort",
+    "",
+    "fatal: No rebase in progress?\n",
+    128,
+    1798103760
+   ]
+  ],
+  "rebaseclash": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git switch -qc idea; sed -i \"s/at ten/at nine/\" ferry.txt; git commit -qam \"Earlier\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo \"Outro: fade\" >> ferry.txt; git commit -qam \"Outro\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git switch -q main; sed -i \"s/at ten/at eight/\" ferry.txt; git commit -qam \"Even earlier\"",
+    "",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git switch -q idea; git rebase main",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "Rebasing (1/2)\nerror: could not apply 5c50e14... Earlier\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply 5c50e14... Earlier\n",
+    1,
+    1798102740
+   ],
+   [
+    "git status",
+    "interactive rebase in progress; onto 5574088\nLast command done (1 command done):\n   pick 5c50e14 Earlier\nNext command to do (1 remaining command):\n   pick 6ee5885 Outro\n  (use \"git rebase --edit-todo\" to view and edit)\nYou are currently rebasing branch 'idea' on '5574088'.\n  (fix conflicts and then run \"git rebase --continue\")\n  (use \"git rebase --skip\" to skip this patch)\n  (use \"git rebase --abort\" to check out the original branch)\n\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git status -s",
+    "UU ferry.txt\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "cat ferry.txt",
+    "<<<<<<< HEAD\nThe last ferry leaves at eight\n=======\nThe last ferry leaves at nine\n>>>>>>> 5c50e14 (Earlier)\nI missed it once\nI miss it again\nSo I count the lights\nAcross the bay\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git log --oneline",
+    "5574088 (HEAD, main) Even earlier\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git branch",
+    "* (no branch, rebasing idea)\n  idea\n  main\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git rebase --continue",
+    "ferry.txt: needs merge\nYou must edit all merge conflicts and then\nmark them as resolved using git add\n",
+    "",
+    1,
+    1798103100
+   ],
+   [
+    "git rebase --abort",
+    "",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git status",
+    "On branch idea\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git log --oneline",
+    "6ee5885 (HEAD -> idea) Outro\n5c50e14 Earlier\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git rebase main",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "Rebasing (1/2)\nerror: could not apply 5c50e14... Earlier\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply 5c50e14... Earlier\n",
+    1,
+    1798103340
+   ],
+   [
+    "git rebase --skip",
+    "",
+    "Rebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798103400
+   ],
+   [
+    "git log --oneline",
+    "4a2b367 (HEAD -> idea) Outro\n5574088 (main) Even earlier\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git reset -q --hard ORIG_HEAD; git log --oneline",
+    "6ee5885 (HEAD -> idea) Outro\n5c50e14 Earlier\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git rebase main",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "Rebasing (1/2)\nerror: could not apply 5c50e14... Earlier\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply 5c50e14... Earlier\n",
+    1,
+    1798103580
+   ],
+   [
+    "sed -i \"/^[<=>]/d; /at eight/d\" ferry.txt; git add ferry.txt",
+    "",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git status",
+    "interactive rebase in progress; onto 5574088\nLast command done (1 command done):\n   pick 5c50e14 Earlier\nNext command to do (1 remaining command):\n   pick 6ee5885 Outro\n  (use \"git rebase --edit-todo\" to view and edit)\nYou are currently rebasing branch 'idea' on '5574088'.\n  (all conflicts fixed: run \"git rebase --continue\")\n\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tmodified:   ferry.txt\n\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "git rebase --continue",
+    "[detached HEAD b152f4b] Earlier\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+    "Rebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798103760
+   ],
+   [
+    "git log --oneline",
+    "6182023 (HEAD -> idea) Outro\nb152f4b Earlier\n5574088 (main) Even earlier\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git reflog -8",
+    "6182023 (HEAD -> idea) HEAD@{0}: rebase (finish): returning to refs/heads/idea\n6182023 (HEAD -> idea) HEAD@{1}: rebase (pick): Outro\nb152f4b HEAD@{2}: rebase (continue): Earlier\n5574088 (main) HEAD@{3}: rebase (start): checkout main\n6ee5885 HEAD@{4}: reset: moving to ORIG_HEAD\n4a2b367 HEAD@{5}: rebase (finish): returning to refs/heads/idea\n4a2b367 HEAD@{6}: rebase (pick): Outro\n5574088 (main) HEAD@{7}: rebase (start): checkout main\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git rebase main",
+    "Current branch idea is up to date.\n",
+    "",
+    0,
+    1798103940
+   ],
+   [
+    "git rebase --quit",
+    "",
+    "fatal: No rebase in progress?\n",
+    128,
+    1798104000
+   ]
+  ],
+  "polish": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git switch -qc idea; echo \"Bridge: hold the lihgt\" >> ferry.txt; git commit -qam \"Bridge\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo \"Rain on Glass\" >> set.txt; git commit -qam \"Third song\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "sed -i \"s/lihgt/light/\" ferry.txt; git commit -qam \"typo\"",
+    "",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "echo \"Outro: fade\" >> ferry.txt; git commit -qam \"Outro\"",
+    "",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git log --oneline",
+    "1232f75 (HEAD -> idea) Outro\n9c40928 typo\n9ea7fc5 Third song\n74bb31a Bridge\n76eedb0 (main) First two songs\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "cat > ~/plan <<E\npick HEAD~3\nfixup HEAD~1\npick HEAD~2\npick HEAD\nE",
+    "",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "cat > ~/todo.sh <<E\n#!/bin/bash\na=\\$(git rev-parse --short ORIG~3) b=\\$(git rev-parse --short ORIG~2) c=\\$(git rev-parse --short ORIG~1) d=\\$(git rev-parse --short ORIG)\nsed \"s/A/\\$a/; s/B/\\$b/; s/C/\\$c/; s/D/\\$d/\" ~/order > \"\\$1\"\nE\nchmod +x ~/todo.sh; git tag ORIG",
+    "",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "printf \"pick A Bridge\\nfixup C typo\\npick B Third song\\npick D Outro\\n\" > ~/order",
+    "",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "",
+    "Rebasing (2/4)\nRebasing (3/4)\nRebasing (4/4)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798103040
+   ],
+   [
+    "git log --oneline --stat",
+    "66f9bbc (HEAD -> idea) Outro\n ferry.txt | 1 +\n 1 file changed, 1 insertion(+)\nb435ea2 Third song\n set.txt | 1 +\n 1 file changed, 1 insertion(+)\nbf815fa Bridge\n ferry.txt | 1 +\n 1 file changed, 1 insertion(+)\n76eedb0 (main) First two songs\n ferry.txt | 5 +++++\n set.txt   | 2 ++\n 2 files changed, 7 insertions(+)\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git reflog -6",
+    "66f9bbc (HEAD -> idea) HEAD@{0}: rebase (finish): returning to refs/heads/idea\n66f9bbc (HEAD -> idea) HEAD@{1}: rebase (pick): Outro\nb435ea2 HEAD@{2}: rebase (pick): Third song\nbf815fa HEAD@{3}: rebase (fixup): Bridge\n74bb31a HEAD@{4}: rebase (start): checkout main\n1232f75 (tag: ORIG) HEAD@{5}: commit: Outro\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git reset -q --hard ORIG; printf \"pick A\\nsquash C\\nsquash D\\npick B\\n\" > ~/order",
+    "",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "GIT_SEQUENCE_EDITOR=~/todo.sh GIT_EDITOR=true git rebase -i main",
+    "[detached HEAD 774776e] Bridge\n Date: Thu Dec 24 08:56:00 2026 +0000\n 1 file changed, 2 insertions(+)\n",
+    "Rebasing (2/4)\nRebasing (3/4)\nRebasing (4/4)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798103280
+   ],
+   [
+    "git log -2 --format=%B",
+    "Third song\n\nBridge\n\ntypo\n\nOutro\n\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git reset -q --hard ORIG; printf \"pick B\\npick A\\nexec git commit --amend -q -m \\\"The bridge\\\"\\ndrop C\\npick D\\n\" > ~/order",
+    "",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "Rebasing (1/5)\nRebasing (2/5)\nRebasing (3/5)\n\n                                                                                \nExecuting: git commit --amend -q -m \"The bridge\"\nRebasing (4/5)\nRebasing (5/5)\nerror: could not apply 1232f75... Outro\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply 1232f75... \n",
+    1,
+    1798103460
+   ],
+   [
+    "git log --oneline",
+    "5912d76 (HEAD) The bridge\n29cbcfb Third song\n76eedb0 (main) First two songs\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git reset -q --hard ORIG; printf \"pick C\\npick A\\n\" > ~/order",
+    "",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "",
+    "fatal: It seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \".git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n\n",
+    128,
+    1798103640
+   ],
+   [
+    "git status",
+    "interactive rebase in progress; onto 76eedb0\nLast commands done (5 commands done):\n   drop 9c40928 \n   pick 1232f75 \n  (see more in file .git/rebase-merge/done)\nNo commands remaining.\nYou are currently editing a commit while rebasing branch 'idea' on '76eedb0'.\n  (use \"git commit --amend\" to amend the current commit)\n  (use \"git rebase --continue\" once you are satisfied with your changes)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "git rebase --abort",
+    "",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git log --oneline",
+    "1232f75 (HEAD -> idea, tag: ORIG) Outro\n9c40928 typo\n9ea7fc5 Third song\n74bb31a Bridge\n76eedb0 (main) First two songs\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "printf \"\" > ~/order; GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "",
+    "error: nothing to do\n",
+    1,
+    1798103880
+   ],
+   [
+    "printf \"fixup A\\n\" > ~/order; GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "",
+    "error: cannot 'fixup' without a previous commit\nYou can fix this with 'git rebase --edit-todo' and then run 'git rebase --continue'.\nOr you can abort the rebase with 'git rebase --abort'.\n",
+    1,
+    1798103940
+   ],
+   [
+    "git rebase --abort",
+    "",
+    "",
+    0,
+    1798104000
+   ],
+   [
+    "printf \"pik A\\n\" > ~/order; GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "",
+    "error: invalid command 'pik'\nerror: invalid line 1: pik 74bb31a\nYou can fix this with 'git rebase --edit-todo' and then run 'git rebase --continue'.\nOr you can abort the rebase with 'git rebase --abort'.\n",
+    1,
+    1798104060
+   ],
+   [
+    "git rebase --abort",
+    "",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "echo \"Encore\" >> set.txt; git commit -a --fixup HEAD~2",
+    "[idea 1d7bfb1] fixup! Third song\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "git log --oneline -2",
+    "1d7bfb1 (HEAD -> idea) fixup! Third song\n1232f75 (tag: ORIG) Outro\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash main",
+    "",
+    "Rebasing (3/5)\nRebasing (4/5)\nRebasing (5/5)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798104300
+   ],
+   [
+    "git log --oneline",
+    "5fd74b7 (HEAD -> idea) Outro\n062d59a typo\n9c0aaa6 Third song\n74bb31a Bridge\n76eedb0 (main) First two songs\n",
+    "",
+    0,
+    1798104360
+   ],
+   [
+    "git reset -q --hard ORIG; git commit --allow-empty --fixup :/Bridge -q; git log --oneline -1",
+    "2384dfd (HEAD -> idea) fixup! Bridge\n",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "git reset -q --hard ORIG; printf \"pick A\\nedit B\\npick C\\npick D\\n\" > ~/order",
+    "",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "GIT_SEQUENCE_EDITOR=~/todo.sh git rebase -i main",
+    "",
+    "Rebasing (2/4)\n\n                                                                                \nStopped at 9ea7fc5...  \nYou can amend the commit now, with\n\n  git commit --amend \n\nOnce you are satisfied with your changes, run\n\n  git rebase --continue\n",
+    0,
+    1798104540
+   ],
+   [
+    "git status",
+    "interactive rebase in progress; onto 76eedb0\nLast commands done (2 commands done):\n   pick 74bb31a \n   edit 9ea7fc5 \nNext commands to do (2 remaining commands):\n   pick 9c40928 \n   pick 1232f75 \n  (use \"git rebase --edit-todo\" to view and edit)\nYou are currently editing a commit while rebasing branch 'idea' on '76eedb0'.\n  (use \"git commit --amend\" to amend the current commit)\n  (use \"git rebase --continue\" once you are satisfied with your changes)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798104600
+   ],
+   [
+    "git commit --amend -qm \"Song three\"; git rebase --continue",
+    "",
+    "Rebasing (3/4)\nRebasing (4/4)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/idea.\n",
+    0,
+    1798104660
+   ],
+   [
+    "git log --oneline",
+    "864779c (HEAD -> idea) Outro\nb15fbad typo\nf1a34bb Song three\n74bb31a Bridge\n76eedb0 (main) First two songs\n",
+    "",
+    0,
+    1798104720
+   ],
+   [
+    "git reset -q --hard ORIG; git reset --soft main; git commit -m \"All in one\"",
+    "[idea 1d31f6b] All in one\n 2 files changed, 3 insertions(+)\n",
+    "",
+    0,
+    1798104780
+   ],
+   [
+    "git log --oneline",
+    "1d31f6b (HEAD -> idea) All in one\n76eedb0 (main) First two songs\n",
+    "",
+    0,
+    1798104840
+   ]
+  ],
+  "onto": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git switch -qc choir; echo \"Choir\" >> set.txt; git commit -qam \"Choir\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "git switch -qc solo; echo \"Solo\" >> ferry.txt; git commit -qam \"Solo\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git switch -q main; echo x > x.txt; git add -A; git commit -qm \"x\"",
+    "",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git rebase --onto main choir solo",
+    "",
+    "Rebasing (1/1)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/solo.\n",
+    0,
+    1798102740
+   ],
+   [
+    "git log --oneline --graph --all",
+    "* 4d3a7a1 (HEAD -> solo) Solo\n* 2ef901e (main) x\n| * 1194c0f (choir) Choir\n|/  \n* 76eedb0 First two songs\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git merge-base main solo",
+    "2ef901ed0ba648f7f4d5db6718f10e281893292f\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git switch -q choir; git merge main -q -m \"Bring main\"; echo y > y.txt; git add -A; git commit -qm y; git switch -q main; echo z > z.txt; git add -A; git commit -qm z; git switch -q choir",
+    "",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git rebase main",
+    "",
+    "Rebasing (1/2)\nRebasing (2/2)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/choir.\n",
+    0,
+    1798102980
+   ],
+   [
+    "git log --oneline --graph",
+    "* f5224e9 (HEAD -> choir) y\n* f09621d Choir\n* b8e15c3 (main) z\n* 2ef901e x\n* 76eedb0 First two songs\n",
+    "",
+    0,
+    1798103040
+   ]
+  ],
+  "stash": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "echo \"Half an idea\" >> ferry.txt",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo note > note.txt",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git stash",
+    "Saved working directory and index state WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git status -s",
+    "?? note.txt\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git stash list",
+    "stash@{0}: WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git stash show",
+    " ferry.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git stash show -p",
+    "diff --git a/ferry.txt b/ferry.txt\nindex 41a7446..2590f79 100644\n--- a/ferry.txt\n+++ b/ferry.txt\n@@ -3,3 +3,4 @@ I missed it once\n I miss it again\n So I count the lights\n Across the bay\n+Half an idea\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git log --oneline --all",
+    "48ceadc (refs/stash) WIP on main: 76eedb0 First two songs\nc82445d index on main: 76eedb0 First two songs\n76eedb0 (HEAD -> main) First two songs\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git stash pop",
+    "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   ferry.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnote.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (48ceadce25b693cca5a48b84683a1f3c94a52dc6)\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git stash push -m \"second verse\"",
+    "Saved working directory and index state On main: second verse\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git stash list",
+    "stash@{0}: On main: second verse\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git stash -u",
+    "Saved working directory and index state WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git status -s",
+    "",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git stash list",
+    "stash@{0}: WIP on main: 76eedb0 First two songs\nstash@{1}: On main: second verse\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git stash apply stash@{1}",
+    "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "git status -s",
+    " M ferry.txt\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git stash apply",
+    "Already up to date.\nOn branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   ferry.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnote.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git stash drop",
+    "Dropped refs/stash@{0} (79392b9858a8539ec2d6935a0513fd89a6492df9)\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git stash drop",
+    "Dropped refs/stash@{0} (56c643d62a63aaa1a8c172322555b4f2d7785107)\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git stash list",
+    "",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "git stash pop",
+    "",
+    "No stash entries found.\n",
+    1,
+    1798103760
+   ],
+   [
+    "git stash",
+    "Saved working directory and index state WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git stash",
+    "No local changes to save\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git commit -qam wip; echo b >> set.txt; git add set.txt; echo c >> set.txt; git stash",
+    "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnote.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\nSaved working directory and index state WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798103940
+   ],
+   [
+    "git stash pop",
+    "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   set.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnote.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (8247d0f34b501cab02b90cb42b3ace5e8a7f89ce)\n",
+    "",
+    0,
+    1798104000
+   ],
+   [
+    "git stash; git stash pop --index",
+    "Saved working directory and index state WIP on main: 76eedb0 First two songs\nOn branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   set.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnote.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (a730bc67b1b9ad47bcef8168a081b5b68a8ec9b9)\n",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git diff --staged --stat",
+    "",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git stash; echo other >> set.txt; git commit -qam other; git stash pop",
+    "Saved working directory and index state WIP on main: 76eedb0 First two songs\nAuto-merging set.txt\nCONFLICT (content): Merge conflict in set.txt\nOn branch main\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   set.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tnote.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nThe stash entry is kept in case you need it again.\n",
+    "",
+    1,
+    1798104180
+   ],
+   [
+    "git status -s",
+    "UU set.txt\n?? note.txt\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "git stash list",
+    "stash@{0}: WIP on main: 76eedb0 First two songs\nstash@{1}: WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798104300
+   ],
+   [
+    "git checkout --theirs set.txt; git add -A; git stash drop",
+    "Dropped refs/stash@{0} (fdbd40aba530ed998442f564b567e84c8c351480)\n",
+    "Updated 1 path from the index\n",
+    0,
+    1798104360
+   ],
+   [
+    "git stash list",
+    "stash@{0}: WIP on main: 76eedb0 First two songs\n",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "git reset -q --hard; echo q >> set.txt; git stash push ferry.txt",
+    "No local changes to save\n",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "git stash push set.txt; git stash clear; git stash list",
+    "Saved working directory and index state WIP on main: 862e377 other\n",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "git rev-parse stash@{0}",
+    "stash@{0}\n",
+    "fatal: ambiguous argument 'stash@{0}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n",
+    128,
+    1798104600
+   ],
+   [
+    "git switch -qc other; git switch -q main; echo dirt >> set.txt; git commit -qam dirt; echo more >> set.txt; git switch other",
+    "",
+    "error: Your local changes to the following files would be overwritten by checkout:\n\tset.txt\nPlease commit your changes or stash them before you switch branches.\nAborting\n",
+    1,
+    1798104660
+   ],
+   [
+    "git stash branch fresh",
+    "",
+    "No stash entries found.\n",
+    1,
+    1798104720
+   ],
+   [
+    "git stash; git stash branch fresh",
+    "Saved working directory and index state WIP on main: cb2c222 dirt\nOn branch fresh\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   set.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nDropped refs/stash@{0} (7fcfdd205ce869c9b2628a103e965d235eaa43a4)\n",
+    "Switched to a new branch 'fresh'\n",
+    0,
+    1798104780
+   ],
+   [
+    "git stash list",
+    "",
+    "",
+    0,
+    1798104840
+   ]
+  ],
+  "cherry": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git switch -qc idea; echo \"Bridge: hold the light\" >> ferry.txt; git commit -qam \"Bridge\"",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "echo \"Outro: fade\" >> ferry.txt; git commit -qam \"Outro\"",
+    "",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git switch -q main; echo \"Rain on Glass\" >> set.txt; git commit -qam \"Third song\"",
+    "",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git cherry-pick idea",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "error: could not apply 046595f... Outro\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\n",
+    1,
+    1798102740
+   ],
+   [
+    "git status",
+    "On branch main\nYou are currently cherry-picking commit 046595f.\n  (fix conflicts and run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "git cherry-pick --abort",
+    "",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git cherry-pick idea~1",
+    "[main bfe65c0] Bridge\n Date: Thu Dec 24 08:56:00 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git log --oneline",
+    "bfe65c0 (HEAD -> main) Bridge\nc69c9ff Third song\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git cherry-pick idea",
+    "[main e3a5266] Outro\n Date: Thu Dec 24 08:57:00 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "git log --oneline -2",
+    "e3a5266 (HEAD -> main) Outro\nbfe65c0 Bridge\n",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git reset -q --hard HEAD~2; git cherry-pick main..idea",
+    "[main 1d6b6bc] Bridge\n Date: Thu Dec 24 08:56:00 2026 +0000\n 1 file changed, 1 insertion(+)\n[main a70e512] Outro\n Date: Thu Dec 24 08:57:00 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git log --oneline",
+    "a70e512 (HEAD -> main) Outro\n1d6b6bc Bridge\nc69c9ff Third song\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798103220
+   ],
+   [
+    "git reset -q --hard HEAD~2; git cherry-pick -x idea~1",
+    "[main 45acfde] Bridge\n Date: Thu Dec 24 08:56:00 2026 +0000\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git log -1 --format=%B",
+    "Bridge\n\n(cherry picked from commit b05fb98e5304ed4733c6dd3cc8f4fd8718ae102a)\n\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git cherry-pick idea~1",
+    "On branch main\nYou are currently cherry-picking commit b05fb98.\n  (all conflicts fixed: run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nnothing to commit, working tree clean\n",
+    "The previous cherry-pick is now empty, possibly due to conflict resolution.\nIf you wish to commit it anyway, use:\n\n    git commit --allow-empty\n\nOtherwise, please use 'git cherry-pick --skip'\n",
+    1,
+    1798103400
+   ],
+   [
+    "git status",
+    "On branch main\nYou are currently cherry-picking commit b05fb98.\n  (all conflicts fixed: run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "git cherry-pick --skip",
+    "",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git reset -q --hard HEAD~1; sed -i \"s/Across the bay/Over the bay/\" ferry.txt; git commit -qam \"Over\"; git cherry-pick idea~1",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "error: could not apply b05fb98... Bridge\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git cherry-pick --continue\".\nhint: You can instead skip this commit with \"git cherry-pick --skip\".\nhint: To abort and get back to the state before \"git cherry-pick\",\nhint: run \"git cherry-pick --abort\".\n",
+    1,
+    1798103580
+   ],
+   [
+    "git status",
+    "On branch main\nYou are currently cherry-picking commit b05fb98.\n  (fix conflicts and run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "git diff --name-only",
+    "ferry.txt\nferry.txt\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "printf \"all new\\n\" > ferry.txt; git add ferry.txt; git status",
+    "On branch main\nYou are currently cherry-picking commit b05fb98.\n  (all conflicts fixed: run \"git cherry-pick --continue\")\n  (use \"git cherry-pick --skip\" to skip this patch)\n  (use \"git cherry-pick --abort\" to cancel the cherry-pick operation)\n\nChanges to be committed:\n\tmodified:   ferry.txt\n\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git cherry-pick --continue --no-edit",
+    "[main e5568e9] Bridge\n Date: Thu Dec 24 08:56:00 2026 +0000\n 1 file changed, 1 insertion(+), 5 deletions(-)\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git log --oneline -1",
+    "e5568e9 (HEAD -> main) Bridge\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git cherry -v main idea",
+    "+ b05fb98e5304ed4733c6dd3cc8f4fd8718ae102a Bridge\n+ 046595fa833339d7231c84a6ae4f5a71e9e91ea2 Outro\n",
+    "",
+    0,
+    1798103940
+   ],
+   [
+    "git revert --no-edit HEAD~1",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "error: could not revert 4f740b5... Over\nhint: After resolving the conflicts, mark them with\nhint: \"git add/rm <pathspec>\", then run\nhint: \"git revert --continue\".\nhint: You can instead skip this commit with \"git revert --skip\".\nhint: To abort and get back to the state before \"git revert\",\nhint: run \"git revert --abort\".\n",
+    1,
+    1798104000
+   ],
+   [
+    "git revert --abort",
+    "",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git revert --no-edit HEAD~2",
+    "[main e590460] Revert \"Third song\"\n Date: Thu Dec 24 09:22:00 2026 +0000\n 1 file changed, 1 deletion(-)\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git log --oneline -3",
+    "e590460 (HEAD -> main) Revert \"Third song\"\ne5568e9 Bridge\n4f740b5 Over\n",
+    "",
+    0,
+    1798104180
+   ],
+   [
+    "git reflog -3",
+    "e590460 (HEAD -> main) HEAD@{0}: revert: Revert \"Third song\"\ne5568e9 HEAD@{1}: reset: moving to e5568e932f727a905b830d29b4b67e9540426c8f\ne5568e9 HEAD@{2}: commit (cherry-pick): Bridge\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "git cherry-pick --continue",
+    "",
+    "error: no cherry-pick or revert in progress\nfatal: cherry-pick failed\n",
+    128,
+    1798104300
+   ],
+   [
+    "git cherry-pick nope",
+    "",
+    "fatal: bad revision 'nope'\n",
+    128,
+    1798104360
+   ],
+   [
+    "git log --oneline main..idea",
+    "046595f (idea) Outro\nb05fb98 Bridge\n",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "git log --oneline idea..main",
+    "e590460 (HEAD -> main) Revert \"Third song\"\ne5568e9 Bridge\n4f740b5 Over\nc69c9ff Third song\n",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "git log --oneline main...idea",
+    "e590460 (HEAD -> main) Revert \"Third song\"\ne5568e9 Bridge\n4f740b5 Over\nc69c9ff Third song\n046595f (idea) Outro\nb05fb98 Bridge\n",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "git diff main...idea --stat",
+    " ferry.txt | 2 ++\n 1 file changed, 2 insertions(+)\n",
+    "",
+    0,
+    1798104600
+   ],
+   [
+    "git cherry-pick --no-commit idea; git status -s",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nUU ferry.txt\n",
+    "error: could not apply 046595f... Outro\nhint: after resolving the conflicts, mark the corrected paths\nhint: with 'git add <paths>' or 'git rm <paths>'\n",
+    0,
+    1798104660
+   ]
+  ],
+  "files": [
+   [
+    "git init -q; git add -A; git commit -qm \"First two songs\"",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git mv set.txt songs.txt",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "git status",
+    "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\trenamed:    set.txt -> songs.txt\n\n",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "git status -s",
+    "R  set.txt -> songs.txt\n",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "git commit -m \"Better name\"",
+    "[main 243bcec] Better name\n 1 file changed, 0 insertions(+), 0 deletions(-)\n rename set.txt => songs.txt (100%)\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "git log --oneline --follow songs.txt",
+    "243bcec (HEAD -> main) Better name\n76eedb0 First two songs\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "printf \"*.wav\\nkeys.env\\n\" > .gitignore; echo x > a.wav; echo KEY=1 > keys.env",
+    "",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "git status -s",
+    "?? .gitignore\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "git status --ignored",
+    "On branch main\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\t.gitignore\n\nIgnored files:\n  (use \"git add -f <file>...\" to include in what will be committed)\n\ta.wav\n\tkeys.env\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "git add keys.env",
+    "",
+    "The following paths are ignored by one of your .gitignore files:\nkeys.env\nhint: Use -f if you really want to add them.\nhint: Turn this message off by running\nhint: \"git config advice.addIgnoredFile false\"\n",
+    1,
+    1798103040
+   ],
+   [
+    "git add -A; git commit -qm \"Ignore\"",
+    "",
+    "",
+    0,
+    1798103100
+   ],
+   [
+    "git check-ignore -v a.wav",
+    ".gitignore:1:*.wav\ta.wav\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "git check-ignore songs.txt",
+    "",
+    "",
+    1,
+    1798103220
+   ],
+   [
+    "git add -f keys.env",
+    "",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "git status -s",
+    "A  keys.env\n",
+    "",
+    0,
+    1798103340
+   ],
+   [
+    "git rm --cached keys.env",
+    "rm 'keys.env'\n",
+    "",
+    0,
+    1798103400
+   ],
+   [
+    "git status -s",
+    "",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "touch b.txt",
+    "",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "git clean -n",
+    "Would remove b.txt\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "git clean",
+    "",
+    "fatal: clean.requireForce defaults to true and neither -i, -n, nor -f given; refusing to clean\n",
+    128,
+    1798103640
+   ],
+   [
+    "git clean -f",
+    "Removing b.txt\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "ls",
+    "a.wav\nferry.txt\nkeys.env\nsongs.txt\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "git rm songs.txt",
+    "rm 'songs.txt'\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "git restore --staged songs.txt; git restore songs.txt; ls",
+    "a.wav\nferry.txt\nkeys.env\nsongs.txt\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "git rm nope",
+    "",
+    "fatal: pathspec 'nope' did not match any files\n",
+    128,
+    1798103940
+   ],
+   [
+    "echo z >> songs.txt; git rm songs.txt",
+    "",
+    "error: the following file has local modifications:\n    songs.txt\n(use --cached to keep the file, or -f to force removal)\n",
+    1,
+    1798104000
+   ],
+   [
+    "git config user.name",
+    "Tilda\n",
+    "",
+    0,
+    1798104060
+   ],
+   [
+    "git config alias.last \"log -1 --oneline\"; git last",
+    "8049465 (HEAD -> main) Ignore\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "git commit -m empty",
+    "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   songs.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    1,
+    1798104180
+   ],
+   [
+    "git frobnicate",
+    "",
+    "git: 'frobnicate' is not a git command. See 'git --help'.\n",
+    1,
+    1798104240
+   ],
+   [
+    "git gc -q",
+    "",
+    "",
+    0,
+    1798104300
+   ],
+   [
+    "git rm -q songs.txt; git commit -qm \"Gone\"; git log --oneline -- songs.txt",
+    "On branch main\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   songs.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n243bcec Better name\n",
+    "error: the following file has local modifications:\n    songs.txt\n(use --cached to keep the file, or -f to force removal)\n",
+    0,
+    1798104360
+   ],
+   [
+    "git log --diff-filter=D --oneline -- songs.txt",
+    "",
+    "",
+    0,
+    1798104420
+   ],
+   [
+    "git log --diff-filter=D --name-only --oneline",
+    "",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "git restore --source=HEAD~1 songs.txt; git status -s",
+    "",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "git log --oneline --name-status -2",
+    "8049465 (HEAD -> main) Ignore\nA\t.gitignore\n243bcec Better name\nR100\tset.txt\tsongs.txt\n",
+    "",
+    0,
+    1798104600
+   ],
+   [
+    "git log --name-only --oneline -1",
+    "8049465 (HEAD -> main) Ignore\n.gitignore\n",
+    "",
+    0,
+    1798104660
+   ],
+   [
+    "git diff --staged --stat",
+    "",
+    "",
+    0,
+    1798104720
+   ],
+   [
+    "git add songs.txt; git diff --cached --stat",
+    "",
+    "",
+    0,
+    1798104780
+   ],
+   [
+    "git diff --word-diff HEAD~2 -- songs.txt",
+    "diff --git a/songs.txt b/songs.txt\nnew file mode 100644\nindex 0000000..66ae095\n--- /dev/null\n+++ b/songs.txt\n@@ -0,0 +1,2 @@\n{+Ferry+}\n{+Paper Boats+}\n",
+    "",
+    0,
+    1798104840
+   ],
+   [
+    "git fsck --lost-found",
+    "dangling blob ea3edc85c7fdbbe7eac53532a7199bd72e90e4b8\n",
+    "",
+    0,
+    1798104900
+   ],
+   [
+    "git count-objects",
+    "0 objects, 0 kilobytes\n",
+    "",
+    0,
+    1798104960
+   ]
+  ],
+  "team": [
+   [
+    "git init -q --bare /srv/songs.git; git clone -q /srv/songs.git tilda 2>/dev/null; cd tilda; cp ../ferry.txt ../set.txt .; git add -A; git commit -qm \"First two songs\"; git push -q; cd ..; git clone -q /srv/songs.git kofi; git -C kofi config user.name Kofi; git -C kofi config user.email kofi@band.example",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "git clone /srv/songs.git june",
+    "",
+    "Cloning into 'june'...\ndone.\n",
+    0,
+    1798102560
+   ],
+   [
+    "cd june; git status",
+    "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798102620
+   ],
+   [
+    "cd june; git remote -v",
+    "origin\t/srv/songs.git (fetch)\norigin\t/srv/songs.git (push)\n",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "cd june; git branch -a",
+    "* main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main\n",
+    "",
+    0,
+    1798102740
+   ],
+   [
+    "cd june; git branch -vv",
+    "* main 76eedb0 [origin/main] First two songs\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "cd june; git log --oneline",
+    "76eedb0 (HEAD -> main, origin/main, origin/HEAD) First two songs\n",
+    "",
+    0,
+    1798102860
+   ],
+   [
+    "cd june; git remote",
+    "origin\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "cd june; git reflog",
+    "76eedb0 (HEAD -> main, origin/main, origin/HEAD) HEAD@{0}: clone: from /srv/songs.git\n",
+    "",
+    0,
+    1798102980
+   ],
+   [
+    "cd tilda; echo \"Rain on Glass\" >> set.txt; git commit -qam \"Third song\"; git status",
+    "On branch main\nYour branch is ahead of 'origin/main' by 1 commit.\n  (use \"git push\" to publish your local commits)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103040
+   ],
+   [
+    "cd tilda; git push",
+    "",
+    "To /srv/songs.git\n   76eedb0..bbfb268  main -> main\n",
+    0,
+    1798103100
+   ],
+   [
+    "cd tilda; git status",
+    "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103160
+   ],
+   [
+    "cd tilda; git push",
+    "",
+    "Everything up-to-date\n",
+    0,
+    1798103220
+   ],
+   [
+    "cd kofi; git status",
+    "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103280
+   ],
+   [
+    "cd kofi; echo \"Outro\" >> ferry.txt; git commit -qam \"Outro\"; git push",
+    "",
+    "To /srv/songs.git\n ! [rejected]        main -> main (fetch first)\nerror: failed to push some refs to '/srv/songs.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+    1,
+    1798103340
+   ],
+   [
+    "cd kofi; git fetch",
+    "",
+    "From /srv/songs\n   76eedb0..bbfb268  main       -> origin/main\n",
+    0,
+    1798103400
+   ],
+   [
+    "cd kofi; git fetch",
+    "",
+    "",
+    0,
+    1798103460
+   ],
+   [
+    "cd kofi; git status",
+    "On branch main\nYour branch and 'origin/main' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798103520
+   ],
+   [
+    "cd kofi; git status -sb",
+    "## main...origin/main [ahead 1, behind 1]\n",
+    "",
+    0,
+    1798103580
+   ],
+   [
+    "cd kofi; git log --oneline --graph --all",
+    "* 481eded (HEAD -> main) Outro\n| * bbfb268 (origin/main, origin/HEAD) Third song\n|/  \n* 76eedb0 First two songs\n",
+    "",
+    0,
+    1798103640
+   ],
+   [
+    "cd kofi; git branch -vv",
+    "* main 481eded [origin/main: ahead 1, behind 1] Outro\n",
+    "",
+    0,
+    1798103700
+   ],
+   [
+    "cd kofi; git log --oneline HEAD..origin/main",
+    "bbfb268 (origin/main, origin/HEAD) Third song\n",
+    "",
+    0,
+    1798103760
+   ],
+   [
+    "cd kofi; git log --oneline origin/main..",
+    "481eded (HEAD -> main) Outro\n",
+    "",
+    0,
+    1798103820
+   ],
+   [
+    "cd kofi; git log --oneline @{u}..",
+    "481eded (HEAD -> main) Outro\n",
+    "",
+    0,
+    1798103880
+   ],
+   [
+    "cd kofi; git push",
+    "",
+    "To /srv/songs.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to '/srv/songs.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+    1,
+    1798103940
+   ],
+   [
+    "cd kofi; git pull",
+    "",
+    "hint: You have divergent branches and need to specify how to reconcile them.\nhint: You can do so by running one of the following commands sometime before\nhint: your next pull:\nhint: \nhint:   git config pull.rebase false  # merge\nhint:   git config pull.rebase true   # rebase\nhint:   git config pull.ff only       # fast-forward only\nhint: \nhint: You can replace \"git config\" with \"git config --global\" to set a default\nhint: preference for all repositories. You can also pass --rebase, --no-rebase,\nhint: or --ff-only on the command line to override the configured default per\nhint: invocation.\nfatal: Need to specify how to reconcile divergent branches.\n",
+    128,
+    1798104000
+   ],
+   [
+    "cd kofi; git pull --ff-only",
+    "",
+    "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint: \nhint: \tgit merge --no-ff\nhint: \nhint: or:\nhint: \nhint: \tgit rebase\nhint: \nhint: Disable this message with \"git config advice.diverging false\"\nfatal: Not possible to fast-forward, aborting.\n",
+    128,
+    1798104060
+   ],
+   [
+    "cd kofi; git pull --no-rebase",
+    "Merge made by the 'ort' strategy.\n set.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798104120
+   ],
+   [
+    "cd kofi; git push",
+    "",
+    "To /srv/songs.git\n   bbfb268..e0b6fe7  main -> main\n",
+    0,
+    1798104180
+   ],
+   [
+    "cd kofi; git log --oneline --graph",
+    "*   e0b6fe7 (HEAD -> main, origin/main, origin/HEAD) Merge branch 'main' of /srv/songs\n|\\  \n| * bbfb268 Third song\n* | 481eded Outro\n|/  \n* 76eedb0 First two songs\n",
+    "",
+    0,
+    1798104240
+   ],
+   [
+    "cd kofi; git reset -q --hard HEAD^1",
+    "",
+    "",
+    0,
+    1798104300
+   ],
+   [
+    "cd kofi; git status",
+    "On branch main\nYour branch is behind 'origin/main' by 2 commits, and can be fast-forwarded.\n  (use \"git pull\" to update your local branch)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798104360
+   ],
+   [
+    "cd tilda; git pull",
+    "Updating bbfb268..e0b6fe7\nFast-forward\n ferry.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+    "From /srv/songs\n   bbfb268..e0b6fe7  main       -> origin/main\n",
+    0,
+    1798104420
+   ],
+   [
+    "cd tilda; git pull",
+    "Already up to date.\n",
+    "",
+    0,
+    1798104480
+   ],
+   [
+    "cd kofi; git pull",
+    "Updating 481eded..e0b6fe7\nFast-forward\n set.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+    "",
+    0,
+    1798104540
+   ],
+   [
+    "cd kofi; git switch -c loud",
+    "",
+    "Switched to a new branch 'loud'\n",
+    0,
+    1798104600
+   ],
+   [
+    "cd kofi; echo \"Loud\" >> ferry.txt; git commit -qam \"Louder\"; git push",
+    "",
+    "fatal: The current branch loud has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin loud\n\nTo have this happen automatically for branches without a tracking\nupstream, see 'push.autoSetupRemote' in 'git help config'.\n\n",
+    128,
+    1798104660
+   ],
+   [
+    "cd kofi; git push -u origin loud",
+    "branch 'loud' set up to track 'origin/loud'.\n",
+    "To /srv/songs.git\n * [new branch]      loud -> loud\n",
+    0,
+    1798104720
+   ],
+   [
+    "cd kofi; git status",
+    "On branch loud\nYour branch is up to date with 'origin/loud'.\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798104780
+   ],
+   [
+    "cd tilda; git fetch",
+    "",
+    "From /srv/songs\n * [new branch]      loud       -> origin/loud\n",
+    0,
+    1798104840
+   ],
+   [
+    "cd tilda; git branch -r",
+    "  origin/loud\n  origin/main\n",
+    "",
+    0,
+    1798104900
+   ],
+   [
+    "cd tilda; git switch loud",
+    "branch 'loud' set up to track 'origin/loud'.\n",
+    "Switched to a new branch 'loud'\n",
+    0,
+    1798104960
+   ],
+   [
+    "cd tilda; git branch -vv",
+    "* loud 8c7ab3a [origin/loud] Louder\n  main e0b6fe7 [origin/main] Merge branch 'main' of /srv/songs\n",
+    "",
+    0,
+    1798105020
+   ],
+   [
+    "cd tilda; echo \"More\" >> set.txt; git commit -qam \"More songs\"; git push",
+    "",
+    "To /srv/songs.git\n   8c7ab3a..72b530c  loud -> loud\n",
+    0,
+    1798105080
+   ],
+   [
+    "cd kofi; echo \"LOUD\" >> ferry.txt; git commit -qam \"Even louder\"; git pull --rebase",
+    "",
+    "From /srv/songs\n   8c7ab3a..72b530c  loud       -> origin/loud\nRebasing (1/1)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/loud.\n",
+    0,
+    1798105140
+   ],
+   [
+    "cd kofi; git log --oneline -3",
+    "75b5397 (HEAD -> loud) Even louder\n72b530c (origin/loud) More songs\n8c7ab3a Louder\n",
+    "",
+    0,
+    1798105200
+   ],
+   [
+    "cd kofi; git push",
+    "",
+    "To /srv/songs.git\n   72b530c..75b5397  loud -> loud\n",
+    0,
+    1798105260
+   ],
+   [
+    "cd kofi; git commit -q --amend -m \"Loudest\"; git status",
+    "On branch loud\nYour branch and 'origin/loud' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798105320
+   ],
+   [
+    "cd kofi; git push",
+    "",
+    "To /srv/songs.git\n ! [rejected]        loud -> loud (non-fast-forward)\nerror: failed to push some refs to '/srv/songs.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n",
+    1,
+    1798105380
+   ],
+   [
+    "cd kofi; git push --force-with-lease",
+    "",
+    "To /srv/songs.git\n + 75b5397...342ea85 loud -> loud (forced update)\n",
+    0,
+    1798105440
+   ],
+   [
+    "cd tilda; git pull --rebase",
+    "Updating 72b530c..342ea85\nFast-forward\n ferry.txt | 1 +\n 1 file changed, 1 insertion(+)\n",
+    "From /srv/songs\n   72b530c..342ea85  loud       -> origin/loud\n",
+    0,
+    1798105500
+   ],
+   [
+    "cd tilda; git fetch; git status",
+    "On branch loud\nYour branch is up to date with 'origin/loud'.\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798105560
+   ],
+   [
+    "cd kofi; echo y >> set.txt; git commit -qam y; git push -q",
+    "",
+    "",
+    0,
+    1798105620
+   ],
+   [
+    "cd tilda; git commit -q --allow-empty -m mine; git push --force-with-lease",
+    "",
+    "To /srv/songs.git\n ! [rejected]        loud -> loud (stale info)\nerror: failed to push some refs to '/srv/songs.git'\n",
+    1,
+    1798105680
+   ],
+   [
+    "cd tilda; git push --force",
+    "",
+    "To /srv/songs.git\n + 64c0273...c22fe5e loud -> loud (forced update)\n",
+    0,
+    1798105740
+   ],
+   [
+    "cd kofi; git fetch",
+    "",
+    "From /srv/songs\n + 64c0273...c22fe5e loud       -> origin/loud  (forced update)\n",
+    0,
+    1798105800
+   ],
+   [
+    "cd kofi; git status",
+    "On branch loud\nYour branch and 'origin/loud' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798105860
+   ],
+   [
+    "cd kofi; git reset --hard origin/loud",
+    "HEAD is now at c22fe5e mine\n",
+    "",
+    0,
+    1798105920
+   ],
+   [
+    "cd kofi; git reflog origin/loud",
+    "c22fe5e (HEAD -> loud, origin/loud) refs/remotes/origin/loud@{0}: fetch: forced-update\n64c0273 refs/remotes/origin/loud@{1}: update by push\n342ea85 refs/remotes/origin/loud@{2}: update by push\n75b5397 refs/remotes/origin/loud@{3}: update by push\n72b530c refs/remotes/origin/loud@{4}: pull --rebase: fast-forward\n8c7ab3a refs/remotes/origin/loud@{5}: update by push\n",
+    "",
+    0,
+    1798105980
+   ],
+   [
+    "cd tilda; git switch main",
+    "Your branch is up to date with 'origin/main'.\n",
+    "Switched to branch 'main'\n",
+    0,
+    1798106040
+   ],
+   [
+    "cd tilda; git merge -q --no-ff -m \"Loud\" loud; git push -q; git push origin --delete loud",
+    "",
+    "To /srv/songs.git\n - [deleted]         loud\n",
+    0,
+    1798106100
+   ],
+   [
+    "cd tilda; git branch -d loud",
+    "Deleted branch loud (was c22fe5e).\n",
+    "",
+    0,
+    1798106160
+   ],
+   [
+    "cd kofi; git fetch --prune",
+    "",
+    "From /srv/songs\n - [deleted]         (none)     -> origin/loud\n   e0b6fe7..c250988  main       -> origin/main\n",
+    0,
+    1798106220
+   ],
+   [
+    "cd kofi; git status",
+    "On branch loud\nYour branch is based on 'origin/loud', but the upstream is gone.\n  (use \"git branch --unset-upstream\" to fixup)\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798106280
+   ],
+   [
+    "cd kofi; git switch -q main; git pull -q; git branch -vv",
+    "  loud c22fe5e [origin/loud: gone] mine\n* main c250988 [origin/main] Loud\n",
+    "",
+    0,
+    1798106340
+   ],
+   [
+    "cd kofi; git branch -d loud",
+    "Deleted branch loud (was c22fe5e).\n",
+    "",
+    0,
+    1798106400
+   ],
+   [
+    "cd kofi; git tag gig-1; git push --tags",
+    "",
+    "To /srv/songs.git\n * [new tag]         gig-1 -> gig-1\n",
+    0,
+    1798106460
+   ],
+   [
+    "cd june; git pull",
+    "Updating 76eedb0..c250988\nFast-forward\n ferry.txt | 3 +++\n set.txt   | 2 ++\n 2 files changed, 5 insertions(+)\n",
+    "From /srv/songs\n   76eedb0..c250988  main       -> origin/main\n * [new tag]         gig-1      -> gig-1\n",
+    0,
+    1798106520
+   ],
+   [
+    "cd june; git tag",
+    "gig-1\n",
+    "",
+    0,
+    1798106580
+   ],
+   [
+    "cd kofi; git push origin gig-1",
+    "",
+    "Everything up-to-date\n",
+    0,
+    1798106640
+   ],
+   [
+    "cd kofi; git push origin main:refs/heads/copy",
+    "",
+    "To /srv/songs.git\n * [new branch]      main -> copy\n",
+    0,
+    1798106700
+   ],
+   [
+    "cd kofi; git push origin nope",
+    "",
+    "error: src refspec nope does not match any\nerror: failed to push some refs to '/srv/songs.git'\n",
+    1,
+    1798106760
+   ],
+   [
+    "cd june; git fetch origin",
+    "",
+    "From /srv/songs\n * [new branch]      copy       -> origin/copy\n",
+    0,
+    1798106820
+   ],
+   [
+    "cd june; git pull origin copy",
+    "Already up to date.\n",
+    "From /srv/songs\n * branch            copy       -> FETCH_HEAD\n",
+    0,
+    1798106880
+   ],
+   [
+    "cd june; git remote add kofi ../kofi; git remote -v",
+    "kofi\t../kofi (fetch)\nkofi\t../kofi (push)\norigin\t/srv/songs.git (fetch)\norigin\t/srv/songs.git (push)\n",
+    "",
+    0,
+    1798106940
+   ],
+   [
+    "cd june; git fetch kofi",
+    "",
+    "From ../kofi\n * [new branch]      main       -> kofi/main\n",
+    0,
+    1798107000
+   ],
+   [
+    "cd june; git remote show",
+    "kofi\norigin\n",
+    "",
+    0,
+    1798107060
+   ],
+   [
+    "cd june; git push origin HEAD",
+    "",
+    "Everything up-to-date\n",
+    0,
+    1798107120
+   ],
+   [
+    "cd june; git switch -q -c x; git push -u origin HEAD",
+    "branch 'x' set up to track 'origin/x'.\n",
+    "To /srv/songs.git\n * [new branch]      HEAD -> x\n",
+    0,
+    1798107180
+   ],
+   [
+    "cd june; git push origin :x",
+    "",
+    "To /srv/songs.git\n - [deleted]         x\n",
+    0,
+    1798107240
+   ],
+   [
+    "cd june; git branch -u origin/main",
+    "branch 'x' set up to track 'origin/main'.\n",
+    "",
+    0,
+    1798107300
+   ],
+   [
+    "cd june; git remote remove kofi",
+    "",
+    "",
+    0,
+    1798107360
+   ],
+   [
+    "cd june; git branch -r",
+    "  origin/HEAD -> origin/main\n  origin/copy\n  origin/main\n",
+    "",
+    0,
+    1798107420
+   ],
+   [
+    "cd june; git ls-remote",
+    "c250988a9b51f104cb9653ce5ac1db4b15dd7033\tHEAD\nc250988a9b51f104cb9653ce5ac1db4b15dd7033\trefs/heads/copy\nc250988a9b51f104cb9653ce5ac1db4b15dd7033\trefs/heads/main\nc250988a9b51f104cb9653ce5ac1db4b15dd7033\trefs/tags/gig-1\n",
+    "From /srv/songs.git\n",
+    0,
+    1798107480
+   ],
+   [
+    "cd june; git remote get-url origin",
+    "/srv/songs.git\n",
+    "",
+    0,
+    1798107540
+   ],
+   [
+    "cd kofi; git push origin :nope",
+    "",
+    "error: unable to delete 'nope': remote ref does not exist\nerror: failed to push some refs to '/srv/songs.git'\n",
+    1,
+    1798107600
+   ]
+  ],
+  "pullclash": [
+   [
+    "git init -q --bare /srv/songs.git; git clone -q /srv/songs.git tilda 2>/dev/null; cd tilda; cp ../ferry.txt ../set.txt .; git add -A; git commit -qm \"First two songs\"; git push -q; cd ..; git clone -q /srv/songs.git kofi; git -C kofi config user.name Kofi; git -C kofi config user.email kofi@band.example",
+    "",
+    "",
+    0,
+    1798102500
+   ],
+   [
+    "cd tilda; sed -i \"s/at ten/at nine/\" ferry.txt; git commit -qam \"Nine\"; git push -q",
+    "",
+    "",
+    0,
+    1798102560
+   ],
+   [
+    "cd kofi; sed -i \"s/at ten/at eight/\" ferry.txt; git commit -qam \"Eight\"; git pull --no-rebase",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+    "From /srv/songs\n   76eedb0..d037e75  main       -> origin/main\n",
+    1,
+    1798102620
+   ],
+   [
+    "cd kofi; git status",
+    "On branch main\nYour branch and 'origin/main' have diverged,\nand have 1 and 1 different commits each, respectively.\n  (use \"git pull\" if you want to integrate the remote branch with yours)\n\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n  (use \"git merge --abort\" to abort the merge)\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798102680
+   ],
+   [
+    "cd kofi; git merge --abort; git pull --rebase",
+    "Auto-merging ferry.txt\nCONFLICT (content): Merge conflict in ferry.txt\n",
+    "Rebasing (1/1)\nerror: could not apply 328901a... Eight\nhint: Resolve all conflicts manually, mark them as resolved with\nhint: \"git add/rm <conflicted_files>\", then run \"git rebase --continue\".\nhint: You can instead skip this commit: run \"git rebase --skip\".\nhint: To abort and get back to the state before \"git rebase\", run \"git rebase --abort\".\nCould not apply 328901a... Eight\n",
+    1,
+    1798102740
+   ],
+   [
+    "cd kofi; git status",
+    "interactive rebase in progress; onto d037e75\nLast command done (1 command done):\n   pick 328901a Eight\nNo commands remaining.\nYou are currently rebasing branch 'main' on 'd037e75'.\n  (fix conflicts and then run \"git rebase --continue\")\n  (use \"git rebase --skip\" to skip this patch)\n  (use \"git rebase --abort\" to check out the original branch)\n\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   ferry.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\n",
+    "",
+    0,
+    1798102800
+   ],
+   [
+    "cd kofi; sed -i \"/^[<=>]/d; /at eight/d\" ferry.txt; git add -A; git rebase --continue",
+    "",
+    "\n                                                                                \nSuccessfully rebased and updated refs/heads/main.\n",
+    0,
+    1798102860
+   ],
+   [
+    "cd kofi; git status",
+    "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+    "",
+    0,
+    1798102920
+   ],
+   [
+    "cd kofi; git config pull.rebase true; echo a >> set.txt; git pull",
+    "",
+    "error: cannot pull with rebase: You have unstaged changes.\nerror: Please commit or stash them.\n",
+    128,
+    1798102980
+   ],
+   [
+    "cd kofi; git commit -qam a; cd ../tilda; echo t >> ferry.txt; git commit -qam t; git push -q; cd ../kofi; git pull",
+    "",
+    "From /srv/songs\n   d037e75..e762072  main       -> origin/main\nRebasing (1/1)\n\n                                                                                \nSuccessfully rebased and updated refs/heads/main.\n",
+    0,
+    1798103040
+   ],
+   [
+    "cd kofi; git log --oneline -3; git push",
+    "f2b7898 (HEAD -> main) a\ne762072 (origin/main, origin/HEAD) t\nd037e75 Nine\n",
+    "To /srv/songs.git\n   e762072..f2b7898  main -> main\n",
+    0,
+    1798103100
+   ],
+   [
+    "cd kofi; echo q >> set.txt; cd ../tilda; git pull -q; echo r >> set.txt; git commit -qam r; git push -q; cd ../kofi; git config pull.rebase false; git pull",
+    "Updating f2b7898..9897c4c\n",
+    "From /srv/songs\n   f2b7898..9897c4c  main       -> origin/main\nerror: Your local changes to the following files would be overwritten by merge:\n\tset.txt\nPlease commit your changes or stash them before you merge.\nAborting\n",
+    1,
+    1798103160
+   ],
+   [
+    "cd kofi; git stash; git pull; git stash pop",
+    "Saved working directory and index state WIP on main: f2b7898 a\nUpdating f2b7898..9897c4c\nFast-forward\n set.txt | 1 +\n 1 file changed, 1 insertion(+)\nAuto-merging set.txt\nCONFLICT (content): Merge conflict in set.txt\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUnmerged paths:\n  (use \"git restore --staged <file>...\" to unstage)\n  (use \"git add <file>...\" to mark resolution)\n\tboth modified:   set.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nThe stash entry is kept in case you need it again.\n",
+    "",
+    1,
+    1798103220
+   ]
+  ]
+ }
+}

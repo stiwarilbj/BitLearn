@@ -1,3 +1,4 @@
+import type { Film } from './flow/film.ts'
 import { curly } from '../read/quotes.ts'
 
 // Programs that run inside a lesson. Python is MicroPython, SQL is SQLite, JavaScript and web pages
@@ -133,6 +134,7 @@ export type Event = {
   trays?: Trays
   tracks?: Tracks
   flow?: Flow
+  film?: Film
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -266,24 +268,42 @@ const told = (f: Flow) => [
     : []),
 ]
 // What the practice GPU and the practice pipeline show, as text
+// The last picture of a history: every commit with what points to it, those that nothing points to in brackets
+const seen = (f: Film) =>
+  f.frames.at(-1)!.places.flatMap((p) => [
+    ...(p.name ? [p.name] : []),
+    ...p.rows.map((x) => {
+      const text = x.say + (x.tips.length ? ` [${x.tips.map((t) => t.name).join(', ')}]` : '')
+      return x.ghost ? `(${text})` : text
+    }),
+    ...(p.note ? [p.note] : []),
+    ...(p.pulls ?? []).map((q) => `#${q.no} ${q.title}: ${q.state}`),
+  ])
 const drawn = (e: Event): string[] | undefined =>
-  e.flow
-    ? told(e.flow)
-    : e.pic
-      ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
-      : e.meter
-        ? e.meter.rows.map(
-            (r) => `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
-          )
-        : e.strands
-          ? e.strands.rows.map((r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`)
-          : e.trays
-            ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
-            : e.tracks
-              ? e.tracks.rows.flatMap((r) =>
-                  r.bars.map((b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`),
-                )
-              : undefined
+  e.film
+    ? seen(e.film)
+    : e.flow
+      ? told(e.flow)
+      : e.pic
+        ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
+        : e.meter
+          ? e.meter.rows.map(
+              (r) =>
+                `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
+            )
+          : e.strands
+            ? e.strands.rows.map(
+                (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+              )
+            : e.trays
+              ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+              : e.tracks
+                ? e.tracks.rows.flatMap((r) =>
+                    r.bars.map(
+                      (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
+                    ),
+                  )
+                : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list

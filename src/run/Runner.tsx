@@ -30,6 +30,8 @@ import { start, webpage } from './engine'
 import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
 import { clocks, FlowView, Shelves, tongue } from './Pipeline'
+import { FilmView } from './Film'
+import type { Film } from './flow/film'
 import { MeterView, PicView, StrandView, TrackView, TrayView } from './Kernel'
 import './run.css'
 
@@ -388,6 +390,7 @@ function Ahead({ r }: { r: Run }) {
     )
   }
   if (r.lang === 'flow' || onLaptop(r)) return <Shelves r={r} />
+  if (inSongs(r)) return null
   if (inHarbor(r)) return <Shelf r={r} />
   if (r.lang === 'shell') {
     // "@file path size days" is a file with a size, and "path=text" one with contents.
@@ -436,9 +439,12 @@ function Ahead({ r }: { r: Run }) {
 // Docker and kubectl answer with wide tables. They get the full width, and their columns stay in line.
 // A shell in the practice repository, with git
 const onLaptop = (r: Run) => r.lang === 'shell' && /^@laptop\b/m.test(r.before ?? '')
+// A shell in the songs of a band, with git and a picture of the history
+const inSongs = (r: Run) => r.lang === 'shell' && /^@(git|people)\b/m.test(r.before ?? '')
 const inHarbor = (r: Run) =>
   r.lang === 'flow' ||
   onLaptop(r) ||
+  inSongs(r) ||
   (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? ''))
 const columns = (text: string) => /^[A-Z][A-Z-]+( ID|\([A-Z]\))? {2,}[A-Z]/.test(text)
 
@@ -457,6 +463,16 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     view = useRef<HTMLIFrameElement>(null)
   const [pages, open] = useState<string[]>([])
   const [won, win] = useState(false)
+  // Where the history stands before the first command
+  const [opening, setOpening] = useState<Film>()
+  useEffect(() => {
+    if (!inSongs(r)) return
+    let here = true
+    import('./flow/band').then((b) => here && setOpening(b.opening(r.before)))
+    return () => {
+      here = false
+    }
+  }, [r])
   useEffect(() => () => stop.current?.(), [])
   const web = r.lang === 'html'
   const add = (e: Event) => {
@@ -527,8 +543,10 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
   let charts = 0,
     flows = 0
   const times = clocks(events.flatMap((e) => (e.flow ? [e.flow] : [])))
+  const film = events.find((e) => e.film)?.film,
+    side = film && film.frames.at(-1)!.places.length < 2
   const body: ReactNode[] = events.map((e, i) =>
-    e.table ? (
+    e.film ? null : e.table ? (
       <Grid key={i} t={e.table} />
     ) : e.chart ? (
       <Plot key={i} c={e.chart} old={old[charts++]?.chart} />
@@ -571,6 +589,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       data-state={state}
       data-won={won || undefined}
       data-wide={inHarbor(r) || undefined}
+      data-film={inSongs(r) || undefined}
     >
       <Ahead r={r} />
       <div className="run-panes">
@@ -643,8 +662,16 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
                 />
               )
             })}
+            {ran === null && opening && <FilmView f={opening} start />}
             {ran === null && !web && <p className="run-hint">Press Run to see what it does.</p>}
-            {body}
+            {film ? (
+              <div className="run-split" data-side={side || undefined}>
+                <FilmView key={ran} f={film} />
+                <div>{body}</div>
+              </div>
+            ) : (
+              body
+            )}
             {fault && (
               <p className="run-fault">
                 {fault.line! > 0 && fault.line! <= code.split('\n').length && !stale && (

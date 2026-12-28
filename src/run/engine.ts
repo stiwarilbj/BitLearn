@@ -136,7 +136,9 @@ export function start(
         ? import('./harbor/index').then(({ sail }) => sail({ lang, code, before }))
         : /^@laptop\b/m.test(before)
           ? import('./flow/desk').then(({ desk }) => desk({ code, before }))
-          : import('./shell').then(({ terminal }) => terminal(before, code))
+          : /^@(git|people)\b/m.test(before)
+            ? import('./flow/band').then(({ band }) => band({ code, before }))
+            : import('./shell').then(({ terminal }) => terminal(before, code))
     said.then((list) => {
       if (over) return
       list.forEach(tell)
