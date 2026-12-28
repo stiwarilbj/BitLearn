@@ -138,4 +138,8 @@ export const terms: Record<string, string> = {
     'A program whose steps are all noted. After a crash, it’s played again and goes on where it was.',
   saga: 'A chain of steps in different systems. If one fails, the ones before it are taken back in the opposite order.',
   'fair queueing': 'Everyone has a line of their own, and the helpers take turns between the lines.',
+  // Often offline
+  'offline-first': 'The program works with its own copy, and the line is only used to compare notes.',
+  crdt: 'A data type that can be changed in several places at once and still ends up the same everywhere.',
+  uuid: 'A name with 122 random bits. Anyone can make one up, and it practically never comes up twice.',
 }

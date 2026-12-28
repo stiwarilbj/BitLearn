@@ -1836,6 +1836,21 @@ export const moves = {
   '2100 Whose turn is it?': 'one line each, in turns > Helpers=100',
   '2101 Pack for nine days':
     'A diary > A key for every booking > Alarms in the database > A deputy > A way back for each step > Send it off',
+  '2102 Get the mountain ready':
+    'A copy of the catalog > Logins that also work here > The plan for the next month > A block of free numbers > A list of what’s still to be sent > Free disks for=11',
+  '2103 A tablet asks what’s new':
+    'all changes after number 40 > Palma also remembers what has been deleted',
+  '2104 Pack the satellite':
+    'The 600 best flashes > Tonight’s entries > Small cuts around each flash > A small version of each picture > Send in small pieces, and go on where the line broke',
+  '2105 Put it back together':
+    'field by field, and keep both if in doubt > Pilar, no line, 01:10/Brightness > Elin in Palma, 01:40/Brightness',
+  '2106 Two keyboards, one sentence':
+    '“an X behind letter 4a” > Pilar’s tablet=Today, Mira is bright > Elin’s computer=Mira is very bright > Connect',
+  '2107 What do we call it?': 'brought a block along > Numbers in a block=3',
+  '2108 The door at home':
+    'Is this person still allowed to do that? > Has this one been here before? > Is the value possible?',
+  '2109 Eleven days, and then everyone at once':
+    'Disks on the mountain=3 > flashes and entries, then pictures > The backlog may use=60',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

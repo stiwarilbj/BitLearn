@@ -11,6 +11,7 @@ import rivers from './rivers.ts'
 import mountains from './mountains.ts'
 import nearby from './nearby.ts'
 import errands from './errands.ts'
+import offline from './offline.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
@@ -26,6 +27,7 @@ export const taught = withHands(
     ...mountains,
     ...nearby,
     ...errands,
+    ...offline,
   },
   tries,
 )

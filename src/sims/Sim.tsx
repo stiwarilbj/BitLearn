@@ -1028,6 +1028,14 @@ const views: { [K in SimName]: View<K> } = {
   tenthousand: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.TenthousandSim }))),
   ninedays: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.NinedaysSim }))),
   manyrestarts: lazy(() => import('./Errands.tsx').then((m) => ({ default: m.ManyrestartsSim }))),
+  snowedin: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.SnowedinSim }))),
+  whatmissed: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.WhatmissedSim }))),
+  satwindow: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.SatwindowSim }))),
+  typingtogether: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.TypingtogetherSim }))),
+  numberblocks: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.NumberblocksSim }))),
+  checkhome: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.CheckhomeSim }))),
+  elevendays: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.ElevendaysSim }))),
+  snownotes: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.SnownotesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

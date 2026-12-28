@@ -1138,6 +1138,14 @@ export type Sims = {
   tenthousand: {}
   ninedays: {}
   manyrestarts: {}
+  snowedin: {}
+  whatmissed: {}
+  satwindow: {}
+  typingtogether: {}
+  numberblocks: {}
+  checkhome: {}
+  elevendays: {}
+  snownotes: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7320,6 +7328,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Save the state, or begin again at night one',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'every done saves',
+  },
+  snowedin: {
+    name: 'The snow is coming',
+    about: 'Bring everything up the mountain that it would otherwise ask for',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'works days tb',
+  },
+  whatmissed: {
+    name: 'What did I miss?',
+    about: 'A tablet comes back and asks for the changes. By clock, or by number?',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'sent lost ghosts fast',
+  },
+  satwindow: {
+    name: 'Three hours of satellite',
+    about: 'A thin line that breaks twice. Choose the order',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'worth first wasted sent',
+  },
+  typingtogether: {
+    name: 'Typing together',
+    about: 'Type on both sides without a line, and then connect them',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'same both names',
+  },
+  numberblocks: {
+    name: 'Numbers for the road',
+    about: 'Five ways to give a name to something new, far away from everyone',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'days stops twice digits unused',
+  },
+  checkhome: {
+    name: 'Check it at home',
+    about: 'A tablet comes back with a month of changes and old rules',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'slipped lost checks',
+  },
+  elevendays: {
+    name: 'Eleven days of snow',
+    about: 'The disks fill up, the line comes back, and everything wants to go first',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'full catalog alert back',
+  },
+  snownotes: {
+    name: 'Two notes about one night',
+    about: 'Let two people change the same row, and put it back together',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'edits lost asked',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
