@@ -1036,6 +1036,14 @@ const views: { [K in SimName]: View<K> } = {
   checkhome: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.CheckhomeSim }))),
   elevendays: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.ElevendaysSim }))),
   snownotes: lazy(() => import('./Offline.tsx').then((m) => ({ default: m.SnownotesSim }))),
+  twoversions: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.TwoversionsSim }))),
+  fieldnumbers: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.FieldnumbersSim }))),
+  movinghouse: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.MovinghouseSim }))),
+  darkcompare: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.DarkcompareSim }))),
+  onemountain: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.OnemountainSim }))),
+  splitfull: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.SplitfullSim }))),
+  switchoff: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.SwitchoffSim }))),
+  springcatalog: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.SpringcatalogSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

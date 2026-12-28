@@ -142,4 +142,8 @@ export const terms: Record<string, string> = {
   'offline-first': 'The program works with its own copy, and the line is only used to compare notes.',
   crdt: 'A data type that can be changed in several places at once and still ends up the same everywhere.',
   uuid: 'A name with 122 random bits. Anyone can make one up, and it practically never comes up twice.',
+  // Change it while it runs
+  'feature flag': 'A switch that turns something on or off within seconds, without a new version.',
+  'shadow traffic':
+    'Real questions also go to the new system. Its answers are only compared, never shown.',
 }

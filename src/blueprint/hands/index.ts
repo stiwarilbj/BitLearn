@@ -11,6 +11,7 @@ import mountains from './mountains.ts'
 import nearby from './nearby.ts'
 import errands from './errands.ts'
 import offline from './offline.ts'
+import remodel from './remodel.ts'
 
 // The two hands-on pages of every lesson
 export const tries: Record<number, [Page, Page]> = {
@@ -26,4 +27,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...nearby,
   ...errands,
   ...offline,
+  ...remodel,
 }

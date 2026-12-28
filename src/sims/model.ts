@@ -1146,6 +1146,14 @@ export type Sims = {
   checkhome: {}
   elevendays: {}
   snownotes: {}
+  twoversions: {}
+  fieldnumbers: {}
+  movinghouse: {}
+  darkcompare: {}
+  onemountain: {}
+  splitfull: {}
+  switchoff: {}
+  springcatalog: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7376,6 +7384,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Let two people change the same row, and put it back together',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'edits lost asked',
+  },
+  twoversions: {
+    name: 'Two versions at one table',
+    about: 'Upgrade ten servers one by one while they keep talking to each other',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'fresh format broken',
+  },
+  fieldnumbers: {
+    name: 'Fields come and go',
+    about: 'Give a new field a number, and watch old and new read each other’s messages',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wrong no',
+  },
+  movinghouse: {
+    name: 'Move house without closing',
+    about: 'Five steps, and only one good order',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'missing odd stale done',
+  },
+  darkcompare: {
+    name: 'Compare in the dark',
+    about: 'Ask the new one as well, and show only the old answer',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'found noise load',
+  },
+  onemountain: {
+    name: 'One mountain first',
+    about: 'Three flaws that show themselves sooner or later. How long do you wait?',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'worst days',
+  },
+  splitfull: {
+    name: 'Split while it’s full',
+    about: 'Carry half of it away while more keeps coming in',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'hours pause slow write',
+  },
+  switchoff: {
+    name: 'Switch it off for good',
+    about: '48 universities still use the old way. Say goodbye properly',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'left months known',
+  },
+  springcatalog: {
+    name: 'A new catalog by spring',
+    about: '8,000 ranges in waves, and one in forty has a peculiarity',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'weeks hurt',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

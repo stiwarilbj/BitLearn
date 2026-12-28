@@ -1641,3 +1641,57 @@
 .nw-fits li[data-ok='false'] {
   color: var(--soft);
 }
+.nw-seats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.nw-seats i {
+  display: grid;
+  padding: 6px 2px;
+  border: 2px solid var(--line);
+  border-radius: 9px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
+.nw-seats small {
+  font-weight: 400;
+  font-size: 12px;
+}
+.nw-seats i[data-new] {
+  border-color: #15171b;
+  background: #7ee2ad;
+  color: #15171b;
+}
+.nw-seats i[data-bad] {
+  border-color: #15171b;
+  background: #ff9e8c;
+  color: #15171b;
+}
+.nw-notes.two {
+  grid-template-columns: 1fr 1fr;
+}
+.nw-notes.two > div > small {
+  min-height: 34px;
+  font-size: 12.5px;
+}
+.nw-notes.two span {
+  min-height: 0;
+}
+.nw-waves {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 3px;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.nw-waves i {
+  height: 15px;
+  border-radius: 3px;
+}

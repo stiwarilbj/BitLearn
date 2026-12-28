@@ -1851,6 +1851,20 @@ export const moves = {
     'Is this person still allowed to do that? > Has this one been here before? > Is the value possible?',
   '2109 Eleven days, and then everyone at once':
     'Disks on the mountain=3 > flashes and entries, then pictures > The backlog may use=60',
+  '2110 Ten servers, one after the other':
+    'The new version can still read the old format > One more server*10 > Switch the format',
+  '2111 Which number does the sky get?':
+    '“color” is gone. The new field “sky” gets number=5 > “sky” is required',
+  '2112 In what order?':
+    'Write to both > Copy the old things > Compare > Read from the new one > Stop writing to the old one',
+  '2113 Three hidden mistakes':
+    'Also ask the new one for=4 > Keep going for=24 > Sort both answers and ignore the time stamp before comparing',
+  '2114 How long do you wait?': 'Mountains in the first wave=1 > Wait after each wave=5',
+  '2115 Catch up with the writers': 'Copy at=100 > Stop writing for a moment when what’s left is=4',
+  '2116 Forty-eight goodbyes':
+    'Switch the old way off in=3 > Count who’s still using it > Write to these people personally > Switch it off for an hour, announced',
+  '2117 8,000 ranges by spring':
+    'Ranges in the first wave=1 > Each wave is larger than the last one=2 > Compare after each wave, and stop at the first difference',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
