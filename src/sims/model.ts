@@ -1161,6 +1161,14 @@ export type Sims = {
   oneless: {}
   fiveminutes: {}
   firstlight: {}
+  rumorround: {}
+  watcherround: {}
+  doubtline: {}
+  hashtree: {}
+  phonering: {}
+  coinphoto: {}
+  halfshares: {}
+  sensorwoods: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7482,6 +7490,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'One night, seven things that go wrong, and fourteen weeks to prepare',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'hurt cost',
+  },
+  rumorround: {
+    name: 'A rumor gets around',
+    about: 'Tell a few others in each round, and count how long it takes until all know it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'servers all rounds lost',
+  },
+  watcherround: {
+    name: 'Are you still there?',
+    about: 'Thousands of servers watch each other, for two messages a second',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'servers sends alarms notice',
+  },
+  doubtline: {
+    name: 'How large is the doubt?',
+    about: 'A quiet line and a bumpy one, and one number for both',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wrong room',
+  },
+  hashtree: {
+    name: 'A tree of fingerprints',
+    about: 'Change rows, and see which branches have to be compared',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'changed sent',
+  },
+  phonering: {
+    name: 'Ask the neighbor’s neighbor',
+    about: 'A small phone book, and calls that still get through quickly',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'servers book worst',
+  },
+  coinphoto: {
+    name: 'A photo while everyone moves',
+    about: 'Three photos at different times, and not a coin may be missing',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'way apart off',
+  },
+  halfshares: {
+    name: 'Count without a center',
+    about: 'Share a cake again and again until everybody knows how many you are',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'servers good rounds',
+  },
+  sensorwoods: {
+    name: 'Sensors in a forest',
+    about: 'A fire, a hundred small radios, and a battery for each',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'dead time days',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

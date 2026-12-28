@@ -1823,3 +1823,77 @@
   border: 1.5px dashed var(--line);
   background: none;
 }
+.nw-dots i[data-off] {
+  background: var(--line);
+}
+.nw-tree {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.nw-tree > div {
+  display: grid;
+  gap: 3px;
+}
+.nw-tree i,
+.nw-tree button {
+  min-width: 0;
+  min-height: 30px;
+  padding: 0;
+  border: 1.5px solid #15171b;
+  border-radius: 7px;
+  background: #7ee2ad;
+  color: #15171b;
+  font: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 27px;
+  text-align: center;
+}
+.nw-tree button {
+  min-height: 44px;
+  cursor: pointer;
+}
+.nw-tree [data-how='bad'] {
+  background: #ff9e8c;
+}
+.nw-tree [data-how='skip'] {
+  border-color: var(--line);
+  background: var(--shade);
+  color: var(--soft);
+}
+.nw-circle {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+}
+.nw-cut,
+.nw-woods {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.nw-woods {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.nw-shares {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  max-width: 480px;
+  height: 110px;
+  margin: 0 auto;
+  border-bottom: 2px solid var(--line);
+}
+.nw-shares i {
+  flex: 1;
+  min-width: 1px;
+  border-radius: 3px 3px 0 0;
+  background: #8fb8ff;
+}

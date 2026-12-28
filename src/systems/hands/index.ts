@@ -5,6 +5,7 @@ import failure from './failure.ts'
 import history from './history.ts'
 import load from './load.ts'
 import merge from './merge.ts'
+import nobody from './nobody.ts'
 import quorums from './quorums.ts'
 import raft from './raft.ts'
 import shards from './shards.ts'
@@ -19,6 +20,7 @@ export const tries = {
   ...history,
   ...load,
   ...merge,
+  ...nobody,
   ...quorums,
   ...raft,
   ...shards,

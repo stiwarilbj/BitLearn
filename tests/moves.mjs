@@ -1876,6 +1876,16 @@ export const moves = {
     'What it’s for > Three numbers > Four boxes and their arrows > The way of one flash > What happens when the line’s cut > One decision, and what it costs',
   '2124 Open the domes':
     'A number on each alert > An outbox on each mountain > Three machines that vote > Important ones first > Counters in place of clocks > A second place that’s always ready > New versions in waves > Open the domes',
+  '1999 Start a rumor': 'Servers=3 > Each one tells=5 > Messages lost=20 > Until all know it',
+  '2000 Watch a thousand':
+    'asks one, chosen by chance > No answer? Let others ask, too=3 > Then only suspect it, for=4',
+  '2001 One number for both': 'when the doubt is large enough > Doubt needed=6',
+  '2002 Break a few rows': 'Row 5 > Row 7',
+  '2003 Calls around the circle': 'Servers in the circle=6 > those 1, 2, 4, 8 … places on',
+  '2004 Three photos, 300 coins':
+    'Photo in Oslo at=80 > Photo in Cairo at=50 > Also count what was on its way',
+  '2005 Share the cake': 'Servers, but nobody knows how many=3 > Everyone shares with someone*11',
+  '2006 Is it burning?': 'Radio reaches=18 > Each one wakes up every=4 > Pass each message on only once',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

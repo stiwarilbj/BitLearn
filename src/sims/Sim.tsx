@@ -1051,6 +1051,14 @@ const views: { [K in SimName]: View<K> } = {
   oneless: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.OnelessSim }))),
   fiveminutes: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.FiveminutesSim }))),
   firstlight: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.FirstlightSim }))),
+  rumorround: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.RumorroundSim }))),
+  watcherround: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.WatcherroundSim }))),
+  doubtline: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.DoubtlineSim }))),
+  hashtree: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.HashtreeSim }))),
+  phonering: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.PhoneringSim }))),
+  coinphoto: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.CoinphotoSim }))),
+  halfshares: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.HalfsharesSim }))),
+  sensorwoods: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.SensorwoodsSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

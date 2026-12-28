@@ -14,8 +14,12 @@ import { streams } from './streams.ts'
 import { updates } from './updates.ts'
 import { operations } from './operations.ts'
 import { design } from './design.ts'
+import { nobody } from './nobody.ts'
 
 const first = 89
+// Two units that came later, with IDs of their own
+const laterFirst = 1999
+const later: Told[][] = [nobody]
 const units: Told[][] = [
   failure,
   time,
@@ -32,7 +36,10 @@ const units: Told[][] = [
 ]
 export const taught = withHands(
   withExamples(
-    Object.fromEntries(units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t]))),
+    Object.fromEntries([
+      ...units.flatMap((unit, u) => unit.map((t, i) => [first + u * 8 + i, t])),
+      ...later.flatMap((unit, u) => unit.map((t, i) => [laterFirst + u * 8 + i, t])),
+    ]),
     examples,
   ),
   tries,

@@ -140,4 +140,13 @@ export const terms: Record<string, string> = {
   outbox:
     'is a table of messages to be sent, saved in the same transaction as the change they announce.',
   relay: 'is a small program that reads the outbox and sends what’s waiting there.',
+  gossip: 'is a way to spread news in which everyone keeps telling a few others, chosen by chance.',
+  phi: 'is a number for doubt. At 3, a pulse this late happens once in 1,000 times. At 8, once in 100 million.',
+  fingerprint: 'is a short number made from a lot of data. If the data changes, so does the number.',
+  'merkle tree': 'is a tree of fingerprints in which each one is made from the two below it.',
+  'anti-entropy': 'is the quiet work of comparing copies and repairing what’s different.',
+  'distributed hash table':
+    'is a table spread over many computers, each of which only knows a few others.',
+  'consistent cut':
+    'is a set of photos, one of each machine, in which nothing has arrived that hasn’t been sent.',
 }
