@@ -946,6 +946,14 @@ const views: { [K in SimName]: View<K> } = {
   whodecides: lazy(() => import('./Company.tsx').then((m) => ({ default: m.WhodecidesSim }))),
   leakclock: lazy(() => import('./Company.tsx').then((m) => ({ default: m.LeakclockSim }))),
   bothminds: lazy(() => import('./Company.tsx').then((m) => ({ default: m.BothmindsSim }))),
+  badwish: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.BadwishSim }))),
+  napkin: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.NapkinSim }))),
+  triptime: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.TriptimeSim }))),
+  chatter: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.ChatterSim }))),
+  reasons: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.ReasonsSim }))),
+  firstnight: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.FirstnightSim }))),
+  bigbox: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.BigboxSim }))),
+  deaddisks: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.DeaddisksSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -1719,6 +1719,15 @@ export const moves = {
     'CODEOWNERS~*-drums.txt  @june\nsongs/       @tilda\n*            @kofi~* @kofi\nsongs/ @tilda\n*-drums.txt @june\n.github/ @tilda',
   '1997 The clock is running': 'Replace the key > Rewrite the history > Write to GitHub',
   '1998 Ask why': 'Ask Kofi why > The line that goes~it twice~it, twice > Name both',
+  '2014 Fill one large server': 'Observatories=5 > Only the spots',
+  '2015 Three hours without a line':
+    'Alert: a star has exploded/Both sides > Picture from the camera/Put it in a line > Comment by a visitor/Both sides',
+  '2016 A sharper camera': 'Line to Palma=2',
+  '2017 A calendar with red days': 'Disks=8',
+  '2018 Move the catalog around the world': 'Andes > Round trips=1',
+  '2019 Eighty workers and a counter': 'Workers=60 > Flashes in one=3',
+  '2020 When does another plan win?': 'Little work=5',
+  '2021 The first night': '6 hours > 1 Gbit > on the mountain > A second disk > A satellite phone',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

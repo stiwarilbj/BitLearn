@@ -6,7 +6,7 @@ from heapq import heappush, heappop
 
 __all__ = ["Node", "machines", "node", "nodes", "names", "delay", "lose", "twice", "in_order", "crash",
            "restart", "pause", "split", "heal", "skew", "at", "stop", "seed", "watch", "runs", "every_order",
-           "no_picture", "now", "chance", "between", "pick", "print", "ms"]
+           "no_picture", "now", "chance", "between", "pick", "shuffled", "print", "ms"]
 _print = print
 _plan = []
 _rules = {}
@@ -39,7 +39,23 @@ class Node:
 
 # Setting the scene. Each call is written down and played again for every run.
 def machines(kind, who):
+    if not _made:
+        names.clear()
     _made.append((kind, who.split() if isinstance(who, str) else list(who)))
+    names.extend(_made[-1][1])
+    return [_Named(name) for name in _made[-1][1]]
+
+
+# `Ana, Ben = machines(Server, "Ana Ben")` gives names to machines that are built anew for every run.
+class _Named:
+    def __init__(self, name):
+        self._name = name
+
+    def __getattr__(self, what):
+        return getattr(node(self._name), what)
+
+    def __repr__(self):
+        return self._name
 
 
 def _note(name, *facts):
@@ -140,6 +156,14 @@ def between(low, high):
 
 def pick(things):
     return list(things)[int(_w.roll() * len(things))]
+
+
+# The same things in another order
+def shuffled(things):
+    rest, out = list(things), []
+    while rest:
+        out.append(rest.pop(int(_w.roll() * len(rest))))
+    return out
 
 
 # What a machine prints stands next to it in the picture.
@@ -404,24 +428,42 @@ class _World:
 _w = None
 
 
+# A function called scene() sets everything up. It's played again for every run, so it may roll dice.
+def _set_up():
+    scene = _rules.get("scene")
+    if scene:
+        scene()
+
+
 def _once(seed, mute, orders=None):
     global _w
     _w = _World(seed, mute, orders)
+    made, plan = len(_made), len(_plan)
+    _set_up()
+    _w.watch = _rules.get("watch", [])
     _w.boot()
     _w.run()
     end = _rules.get("end")
     text = _w.broken or (end() if end else None)
+    del _made[made:]
+    del _plan[plan:]
     return "" if text is None else str(text)
 
 
 def _go(names_there, luck):
     global _w
-    for key in ("check", "end"):
+    for key in ("check", "end", "scene"):
         if key in names_there:
             _rules[key] = names_there[key]
+    # Once without a picture, to find out what the scene asks for
+    made, plan = len(_made), len(_plan)
+    _w = _World(luck, True)
+    _set_up()
+    _w = None
     if not _made:
-        _w = None
         return
+    del _made[made:]
+    del _plan[plan:]
     first, good = _rules.get("seed", luck), _rules.get("good")
     fine = lambda text: good is None or any([g in text for g in ([good] if isinstance(good, str) else good)])
     many = _rules.get("runs", 0)

@@ -21,6 +21,7 @@ import type { Reminder, Secrets } from './recall.ts'
 import type { Bank, Driver, Night, Pump } from './safety.ts'
 import type { Coarse, Cure, Plan, SetName } from './studies.ts'
 import type { Extras, Follow, Gaze, Help, Lag, Steps, Talk } from './beyond.ts'
+import type { Site } from './plans.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
@@ -1055,6 +1056,14 @@ export type Sims = {
   whodecides: {}
   leakclock: {}
   bothminds: {}
+  badwish: {}
+  napkin: { gb?: number }
+  triptime: { home?: Site; rounds?: number; copies?: number }
+  chatter: {}
+  reasons: {}
+  firstnight: {}
+  bigbox: { sites?: number }
+  deaddisks: { disks?: number }
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6745,6 +6754,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Ask why, and write a line that keeps what everybody wanted',
     course: 'Version Control — Git and GitHub',
     numbers: 'tilda kofi june named',
+  },
+  badwish: {
+    name: 'Four kinds of data, one cut line',
+    about: 'Decide for alerts, pictures, commands and comments what happens while the line is down',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'harm annoyed',
+  },
+  napkin: {
+    name: 'A night on a napkin',
+    about: 'Pictures, sizes and a line. See when the last picture arrives',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'gb gbit late pictures',
+  },
+  triptime: {
+    name: 'Where should the catalog live?',
+    about: 'Move it around the world and see who has to wait how long',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'worst rounds copies',
+  },
+  chatter: {
+    name: 'Eighty workers, one counter',
+    about: 'Let them talk less, and watch the total rise',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'rate stale workers bundle',
+  },
+  reasons: {
+    name: 'What matters to you?',
+    about: 'Weigh four wishes, and see when another plan wins',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'changed other gap',
+  },
+  firstnight: {
+    name: 'The first night',
+    about: 'Choose disks, lines and helpers. Then a disk dies, and the line is cut',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'lost late cost',
+  },
+  bigbox: {
+    name: 'How far does one computer get?',
+    about: 'Fill one large server with pictures of the sky, and see what runs out first',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'sites lasts over',
+  },
+  deaddisks: {
+    name: 'A calendar of dead disks',
+    about: 'Add disks until something is broken on every other day',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'disks red quiet broken',
   },
 }
 export type Sim<K extends SimName = SimName> = {

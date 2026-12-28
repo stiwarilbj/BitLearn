@@ -1,1 +1,22 @@
-export const terms: Record<string, string> = {}
+export const terms: Record<string, string> = {
+  // Before the first box
+  'distributed system':
+    'Several computers that work on one task and can only talk to each other by sending messages.',
+  safety:
+    'A promise that something bad never happens. If you’re in doubt, you can keep it by doing nothing.',
+  liveness: 'A promise that something good happens at some point, such as “every picture arrives”.',
+  'cap theorem':
+    'If a line is cut, a system either refuses some requests, or its parts may give different answers. It can’t avoid both.',
+  invariant:
+    'A sentence about a system that’s true before and after every step, and never false in between.',
+  'back-of-the-envelope calculation':
+    'A rough calculation with rounded numbers. It should tell you the size of a problem, not the exact answer.',
+  'gray failure':
+    'Something is only half broken: too slow, or fine for some and not for others. It’s harder to notice than a crash.',
+  'fault model': 'A list of the failures that a system is built to survive, and of those that it isn’t.',
+  'round trip':
+    'The way to another computer and back. Over long distances, it’s what you mostly wait for.',
+  coordination:
+    'Everything computers have to tell each other before they may go on. It’s the part that can’t be spread out.',
+  adr: 'An architecture decision record: one page that says what was decided, why, and what else there was.',
+}

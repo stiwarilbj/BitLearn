@@ -392,7 +392,7 @@ function Ahead({ r }: { r: Run }) {
   }
   if (r.lang === 'flow' || onLaptop(r)) return <Shelves r={r} />
   if (inSongs(r)) return null
-  if (inHarbor(r)) return <Shelf r={r} />
+  if (inHarbor(r) && r.lang !== 'cluster') return <Shelf r={r} />
   if (r.lang === 'shell') {
     // "@file path size days" is a file with a size, and "path=text" one with contents.
     const files = r.before
