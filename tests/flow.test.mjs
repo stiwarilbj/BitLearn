@@ -596,3 +596,11 @@ test('a laptop can sign in to the cloud, and a missing deployment can be ignored
   assert.deepEqual(states(runs[0]), { calm: 'ok', loud: 'bad' })
   assert.match(text, /deployments\.apps "lift" not found/)
 })
+test('a goal that forbids a word looks at the whole output and not at single lines', () => {
+  const out = (text) => [{ out: text }]
+  const want = '/^(?![^]*changes)[^]*Fay/'
+  assert(!reached(want, out('Ada new old ← changes\nFay new new')))
+  assert(reached(want, out('Ada new new\nFay new new')))
+  // Without that, “^” is still the start of any line.
+  assert(reached('/^Fay/', out('Ada\nFay')))
+})

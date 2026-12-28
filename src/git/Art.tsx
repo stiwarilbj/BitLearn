@@ -1,7 +1,6 @@
 import {
   CloudDownload,
   Combine,
-  Copy,
   FileStack,
   Fingerprint,
   FolderSearch,
@@ -33,7 +32,7 @@ const icons: LucideIcon[][] = [
   [CloudDownload, Headphones, Combine, Guitar, KeyRound, Users],
 ]
 // The six interviews, two per unit
-const lead: LucideIcon[] = [FolderSearch, LifeBuoy, Split, Tags, ShieldAlert, Copy]
+const lead: LucideIcon[] = [FolderSearch, LifeBuoy, Split, Tags, ShieldAlert, KeyRound]
 const tones = ['#ffcf4a', '#9fc3ff', '#ffa593', '#7fe5b4', '#cbb5ff', '#8fe3ee']
 export function GitIcon({ unit, step = 0, job }: { unit: number; step?: number; job?: boolean }) {
   const Icon = (job ? lead[unit] : icons[unit]?.[step]) ?? Trophy,

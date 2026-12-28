@@ -339,3 +339,76 @@ test('what the picture says can be searched for', () => {
   assert.equal(opening('@git\n@show none\n@commit A\na=b'), undefined)
   assert.equal(opening(solo).frames.length, 1)
 })
+test('a large file stays in .git after it’s deleted, and only a new history lets go of it', () => {
+  const { text } = run(
+    `${solo}
+@commit Our last concert
+@file concert.wav 90M`,
+    'du -sh .git\ngit rm -q concert.wav\ngit commit -qm "Without the concert"\nls\ndu -sh .git',
+  )
+  const sizes = [...text.matchAll(/([\d.]+)M\s+\.git/g)].map((m) => +m[1])
+  assert.equal(sizes.length, 2, text)
+  for (const s of sizes) assert(s >= 90 && s < 92, text)
+  assert.match(text, /ferry\.txt\s+set\.txt/)
+  // Two pages in this shell that cost nothing: a text and its history
+  assert.doesNotMatch(run(solo, 'du -sh .git').text, /M/)
+})
+test('git reset --keep refuses to throw away what isn’t saved', () => {
+  const at = `${solo}
+@commit A second song
+boats.txt=Paper boats
+@commit Louder
+ferry.txt~once~twice
+@desk
+`
+  const lost = run(at + 'ferry.txt+=Not saved yet', 'git reset --keep HEAD~1\ncat ferry.txt')
+  assert.match(
+    lost.text,
+    /error: Entry 'ferry\.txt' not uptodate\. Cannot merge\.\nfatal: Could not reset index file to revision 'HEAD~1'\./,
+  )
+  assert.match(lost.text, /Not saved yet/)
+  // A change in another file simply comes along.
+  const kept = run(
+    at + 'set.txt+=Not saved yet',
+    'git reset --keep HEAD~1\ncat set.txt\ngit log --oneline',
+  )
+  assert.match(kept.text, /Not saved yet/)
+  assert.doesNotMatch(kept.text, /Louder|error/)
+})
+test('git fsck --lost-found finds commits and pages that nothing points to', () => {
+  const { text } = run(
+    `${solo}
+@commit Louder
+ferry.txt~once~twice`,
+    `echo "A line for later" > idea.txt
+git add idea.txt
+git reset --hard HEAD~1
+git fsck
+echo half
+git fsck --lost-found`,
+  )
+  const [plain, , all] = text.split('half')
+  assert.match(plain, /dangling blob/)
+  assert.doesNotMatch(plain, /dangling commit/)
+  assert.match(all, /dangling commit [0-9a-f]{40}/)
+  assert.match(all, /dangling blob [0-9a-f]{40}/)
+})
+test('a guest who clones the songs signs with their own name', () => {
+  const { film } = run(
+    `@people tilda june
+@outside june
+@commit First songs
+${song}
+@push`,
+    `cd ~/june
+gh repo fork band/songs --clone
+cd songs
+echo "Good night" >> ferry.txt
+git commit -am "Say good night"`,
+  )
+  const row = film.frames
+    .at(-1)
+    .places.flatMap((p) => p.rows)
+    .find((r) => r.say === 'Say good night')
+  assert.equal(row.who, 'June')
+})

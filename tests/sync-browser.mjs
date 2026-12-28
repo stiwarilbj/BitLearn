@@ -199,6 +199,7 @@ try {
     [1860, 'concurrency'],
     [1932, 'gpu'],
     [1980, 'ci-cd'],
+    [1998, 'git'],
     [1024, 'databases-and-management'],
   ]) {
     await start(a, id)

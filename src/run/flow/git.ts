@@ -1636,7 +1636,14 @@ function reset(k: Kit) {
     return
   }
   const id = rev ? find(r, rev)! : words[0] ? stop(k.lost(words[0])) : (k.tip ?? stop(k.lost('HEAD')))
-  if (flag('--keep')) k.mind(k.treeOf(id), 'checkout')
+  if (flag('--keep')) {
+    const [torn] = k.dirty(k.treeOf(id))
+    if (torn)
+      stop(
+        `error: Entry '${torn}' not uptodate. Cannot merge.\nfatal: Could not reset index file to revision '${words[0] ?? 'HEAD'}'.`,
+      )
+    k.mind(k.treeOf(id), 'checkout')
+  }
   r.merging = undefined
   if (r.plan && r.plan.kind !== 'rebase') r.plan = undefined
   const mine = flag('--keep')

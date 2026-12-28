@@ -334,8 +334,9 @@ export function reached(want: string, list: Event[]) {
   if (!want) return false
   // The repeated commands of the shell don’t count, only what they print.
   const text = printed(list.filter((e) => e.tone !== 'note')),
-    pattern = want.match(/^\/(.+)\/$/s)
-  return pattern ? new RegExp(pattern[1], 'm').test(text) : text.includes(want)
+    // “^” is the start of any line, but “^(?![^]*word)” means that the word is nowhere in the output.
+    pattern = want.match(/^\/(.+)\/$/s)?.[1].replace(/^\^(?=\(\?!\[\^\]\*)/, '(?<![^])')
+  return pattern ? new RegExp(pattern, 'm').test(text) : text.includes(want)
 }
 // Lines that ask to be changed: their comment starts with “try” or “change”.
 export const inviting = (line: string) => /(#|\/\/|--|\/\*|<!--)\s*(try|change)\b/i.test(line)

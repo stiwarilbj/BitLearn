@@ -462,7 +462,9 @@ export const deep: Record<string, Command> = {
       ...r.branches.values(),
       ...[...r.tags.values()].map((t) => t.id),
       ...[...r.far.values()].flatMap((f) => [...f.seen.values()]),
-      ...(k.flag('--no-reflogs') ? [] : [...r.logs.values()].flatMap((l) => l.map((m) => m.id))),
+      ...(k.flag('--no-reflogs', '--lost-found')
+        ? []
+        : [...r.logs.values()].flatMap((l) => l.map((m) => m.id))),
       ...r.stash.map((x) => x.id),
     ])
       if (id) ancestors(r, id).forEach((x) => keep.add(x))

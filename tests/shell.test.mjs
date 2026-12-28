@@ -186,3 +186,8 @@ test('a check leaves the folder and the variables as they are', () => {
   assert.equal(ask('echo "$x"'), '')
   assert.equal(s.cwd(), '/home/ann')
 })
+test('sed swaps a range of lines for a single one', () => {
+  const { ask } = open('song.txt=one\\ntwo\\nthree\\nfour')
+  assert.equal(ask("sed '2,3c\\both' song.txt"), 'one\nboth\nfour')
+  assert.equal(ask("sed '/two/,/three/c\\both' song.txt"), 'one\nboth\nfour')
+})

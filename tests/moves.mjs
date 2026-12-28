@@ -1911,4 +1911,12 @@ export const interviews = {
     'Which project?/arven/lift > the environment production > an hour > only the release',
   'A new way to pay for nine million phones': 'Guests in the new=34 > How long=30',
   'Two hundred teams, two hundred pipelines': 'Each change rides > An alarm > A button for',
+  'Which of the eleven finals?': 'First words > Its message~First words~New words',
+  'Friday, ten to five': 'after each commit > A commit every=4 > Days until=50',
+  'A branch that’s three months old':
+    'Cut after: Put songs > Cut after: A better > Cut after: Chords for the verse > Cut after: Chords for the chorus > Cut after: New poster',
+  'Three versions, and one hole': 'the tag > Doors open at eight',
+  'Main looks like last Thursday':
+    'Tilda/commit > Kofi/commit > Tilda/push > Kofi/push > Kofi/pull > Kofi/push > Tilda/pull',
+  'A key, on Sunday evening': 'Replace the key > Rewrite the history',
 }

@@ -197,6 +197,10 @@ function Ending({ c, lesson }: { c: Case; lesson: Lesson }) {
     </>
   )
 }
+const counts =
+  'No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen'.split(
+    ' ',
+  )
 // The interview guide of a course: one case for each unit, and a simulator that belongs to it.
 export function Room(p: {
   unit: number
@@ -220,8 +224,8 @@ export function Room(p: {
       </a>
       <h1>{p.title}</h1>
       <p>
-        {{ 4: 'Four', 5: 'Five', 7: 'Seven', 12: 'Twelve' }[cases.length]} cases as they come up in real
-        interviews. Nothing is marked here: look around, turn things and use what helps you.
+        {counts[cases.length] ?? cases.length} cases as they come up in real interviews. Nothing is
+        marked here: look around, turn things and use what helps you.
       </p>
       <select
         aria-label="Interview scenario"
