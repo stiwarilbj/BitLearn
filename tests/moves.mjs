@@ -1767,6 +1767,15 @@ export const moves = {
   '2051 Wake up the right one': 'the one in front of it > The leader goes home*5',
   '2052 Clean out the council': 'Signs of life > A counter for flashes > Small pictures > Seats=5',
   '2053 Four accidents in one night': 'The lock runs out after=13 > checks, and sends its number along',
+  '2054 How large is a piece?': 'Size of a chunk=4',
+  '2055 Through the desk, or past it?':
+    'Programs that read=3 > The pictures travel through the index server > Programs remember the addresses for a while',
+  '2056 Pull the plug on a rack': 'Server 1B > Server 1C > Server 2A > Server 2B > Rack 1 goes dark',
+  '2057 Break three disks': 'Pieces of the original=6 > Extra pieces=3 > Disk 1 > Disk 4 > Disk 8',
+  '2058 Win the race': 'Copies of each chunk=3 > Disks that help to repair=3',
+  '2059 Count the trips to the disk': 'Small pictures=2 > in boxes, with a list in memory',
+  '2061 Everything by eight':
+    'Send each picture as soon as it’s taken > Squeeze it first, without losing anything > nine pieces, on five mountains',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

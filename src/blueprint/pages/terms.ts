@@ -74,4 +74,14 @@ export const terms: Record<string, string> = {
     'A number that goes up with every new lock. Whoever comes with an old number is refused.',
   watch: 'A standing request: tell me when this changes.',
   'thundering herd': 'Many programs wake up at the same moment, although only one of them is needed.',
+  // Room for big pictures
+  chunk: 'One piece of a large file, often 64 to 256 MB. Each piece can be on a different disk.',
+  checksum:
+    'A short number computed from the content. If a single bit changes, the number changes, too.',
+  metadata: 'Data about data: names, sizes, and where the pieces are.',
+  'failure domain': 'Everything that fails for the same reason, such as all servers on one power strip.',
+  'erasure coding':
+    'Extra pieces are computed from the original ones, so that any of them can replace a missing piece.',
+  scrubbing: 'Reading everything now and then, only to find out whether it’s still intact.',
+  immutable: 'Never changed after it was written. Something new gets a new name.',
 }

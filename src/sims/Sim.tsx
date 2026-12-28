@@ -982,6 +982,13 @@ const views: { [K in SimName]: View<K> } = {
   councilload: lazy(() => import('./Council.tsx').then((m) => ({ default: m.CouncilloadSim }))),
   pointing: lazy(() => import('./Council.tsx').then((m) => ({ default: m.PointingSim }))),
   waitline: lazy(() => import('./Council.tsx').then((m) => ({ default: m.WaitlineSim }))),
+  chunkup: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.ChunkupSim }))),
+  askdesk: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.AskdeskSim }))),
+  sixofnine: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.SixofnineSim }))),
+  repairrace: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.RepairraceSim }))),
+  boxesfull: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.BoxesfullSim }))),
+  breakfast: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.BreakfastSim }))),
+  rackplace: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.RackplaceSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -1092,6 +1092,13 @@ export type Sims = {
   councilload: {}
   pointing: {}
   waitline: {}
+  chunkup: {}
+  askdesk: {}
+  sixofnine: {}
+  repairrace: {}
+  boxesfull: {}
+  breakfast: {}
+  rackplace: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6998,6 +7005,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'The leader goes home, and somebody has to be woken',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'messages turns left',
+  },
+  chunkup: {
+    name: 'Cut a picture',
+    about: 'Choose how large a chunk is, and see how quickly the picture comes together',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'seconds index mb servers',
+  },
+  askdesk: {
+    name: 'Who carries the pictures?',
+    about: 'Let everything pass through the index server, or only the questions',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'readers speed asks busy',
+  },
+  sixofnine: {
+    name: 'Any six of nine',
+    about: 'Cut a word into pieces, add extra ones, break disks, and get the word back',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'space broken ok k extra',
+  },
+  repairrace: {
+    name: 'The race of the repairs',
+    about: 'Twenty disks die every year. Repair them before the next one dies',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'every hours copies share',
+  },
+  boxesfull: {
+    name: 'A billion small pictures',
+    about: 'Store them as files or in big boxes, and count the trips to the disk',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'trips memory millions',
+  },
+  breakfast: {
+    name: 'Before breakfast',
+    about: 'One night of pictures, a line that gets cut, and a deadline at eight',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'ready space dark',
+  },
+  rackplace: {
+    name: 'Three copies, three racks',
+    about: 'Put the copies on servers and switch off a rack',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'copies survive cross down left',
   },
 }
 export type Sim<K extends SimName = SimName> = {
