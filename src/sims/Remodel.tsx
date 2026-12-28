@@ -155,9 +155,11 @@ export function MovinghouseSim({ set: _ }: { set: Sims['movinghouse'] }) {
                 ? 'The old house gets nothing new anymore, but people are still reading there.'
                 : h.odd
                   ? '37 rows came out differently, and the first one to notice was a visitor.'
-                  : h.done
-                    ? 'Five steps, and not one second closed. Until the last one, you could have gone back at any time.'
-                    : 'Good so far. What’s next?'}
+                  : h.early
+                    ? 'You compared before anything was copied. In an empty house, there’s nothing to compare.'
+                    : h.done
+                      ? 'Five steps, and not one second closed. Until the last one, you could have gone back at any time.'
+                      : 'Good so far. What’s next?'}
       </Say>
     </>
   )

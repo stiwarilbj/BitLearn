@@ -1,0 +1,2537 @@
+{
+ "python": "CPython 3.13.18",
+ "seed": 4711,
+ "programs": [
+  {
+   "name": "a message and its answer",
+   "before": "",
+   "code": "class Shop(Node):\n    def ask(self):\n        self.send(\"B\", \"price\", \"tea\", 3)\n    def on_price(self, sender, what, n):\n        print(what, n, \"for\", sender)\n        self.send(sender, \"costs\", n * 2.5)\n    def on_costs(self, sender, sum):\n        print(\"pay\", sum)\nmachines(Shop, \"A B\")\nat(5, \"A\", \"ask\")",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B"
+      ],
+      "first": [],
+      "rows": [
+       [
+        5,
+        0,
+        "call",
+        "ask",
+        [],
+        [],
+        ""
+       ],
+       [
+        25,
+        1,
+        "message",
+        "price tea 3 from A",
+        [
+         "tea 3 for A"
+        ],
+        [],
+        ""
+       ],
+       [
+        45,
+        0,
+        "message",
+        "costs 7.5 from B",
+        [
+         "pay 7.5"
+        ],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        1,
+        "price tea 3",
+        ""
+       ],
+       [
+        1,
+        1,
+        0,
+        2,
+        "costs 7.5",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "delays by dice, one way slower",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.seen = []\n    def go(self):\n        for i in range(4):\n            self.tell(\"n\", i)\n    def on_n(self, sender, i):\n        self.seen.append(i)\nmachines(S, \"A B C\")\ndelay(10, 90)\ndelay(200, 300, \"A>C\")\nwatch(\"seen\")\nat(0, \"A\", \"go\")",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C"
+      ],
+      "first": [
+       [
+        0,
+        "seen",
+        "[]"
+       ],
+       [
+        1,
+        "seen",
+        "[]"
+       ],
+       [
+        2,
+        "seen",
+        "[]"
+       ]
+      ],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "go",
+        [],
+        [],
+        ""
+       ],
+       [
+        19,
+        1,
+        "message",
+        "n 2 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2]"
+         ]
+        ],
+        ""
+       ],
+       [
+        47,
+        1,
+        "message",
+        "n 1 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2, 1]"
+         ]
+        ],
+        ""
+       ],
+       [
+        66,
+        1,
+        "message",
+        "n 3 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2, 1, 3]"
+         ]
+        ],
+        ""
+       ],
+       [
+        86,
+        1,
+        "message",
+        "n 0 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2, 1, 3, 0]"
+         ]
+        ],
+        ""
+       ],
+       [
+        219,
+        2,
+        "message",
+        "n 2 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2]"
+         ]
+        ],
+        ""
+       ],
+       [
+        256,
+        2,
+        "message",
+        "n 0 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2, 0]"
+         ]
+        ],
+        ""
+       ],
+       [
+        268,
+        2,
+        "message",
+        "n 1 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2, 0, 1]"
+         ]
+        ],
+        ""
+       ],
+       [
+        284,
+        2,
+        "message",
+        "n 3 from A",
+        [],
+        [
+         [
+          "seen",
+          "[2, 0, 1, 3]"
+         ]
+        ],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        4,
+        "n 0",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        6,
+        "n 0",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        2,
+        "n 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        7,
+        "n 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        1,
+        "n 2",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        5,
+        "n 2",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        3,
+        "n 3",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        8,
+        "n 3",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "in order",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.seen = []\n    def go(self):\n        for i in range(6):\n            self.send(\"B\", \"n\", i)\n    def on_n(self, sender, i):\n        self.seen.append(i)\nmachines(S, \"A B\")\ndelay(1, 200)\nin_order()\nat(0, \"A\", \"go\")\ndef end():\n    return node(\"B\").seen",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B"
+      ],
+      "first": [],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "go",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "n 0 from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "n 1 from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "n 2 from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "n 3 from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "n 4 from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "n 5 from A",
+        [],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        1,
+        "n 0",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        2,
+        "n 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        3,
+        "n 2",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        4,
+        "n 3",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        5,
+        "n 4",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        6,
+        "n 5",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    },
+    {
+     "out": "[0, 1, 2, 3, 4, 5]"
+    }
+   ]
+  },
+  {
+   "name": "lost and doubled",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.count = 0\n    def go(self, n):\n        for i in range(n):\n            self.send(\"B\", \"add\", 1)\n            self.send(\"C\", \"add\", 1)\n    def on_add(self, sender, x):\n        self.count += x\nmachines(S, \"A B C\")\nlose(\"A>B\", times=2)\ntwice(0.5)\nlose(0.2)\nwatch(\"count\")\nat(0, \"A\", \"go\", 8)",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C"
+      ],
+      "first": [
+       [
+        0,
+        "count",
+        "0"
+       ],
+       [
+        1,
+        "count",
+        "0"
+       ],
+       [
+        2,
+        "count",
+        "0"
+       ]
+      ],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "go 8",
+        [],
+        [],
+        ""
+       ],
+       [
+        20,
+        2,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        2,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "2"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        2,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "2"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        2,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "5"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "6"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        2,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "5"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        2,
+        "message",
+        "add 1 from A",
+        [],
+        [
+         [
+          "count",
+          "6"
+         ]
+        ],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        1,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        2,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        3,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        4,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        5,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        1,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        1,
+        6,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        7,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        8,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        9,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        10,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        11,
+        "add 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        1,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "add 1",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        12,
+        "add 1",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "crash, disk and restart",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.memory = 0\n        self.disk[\"n\"] = self.disk.get(\"n\", 0)\n        self.after(30, \"tick\")\n    def tick(self):\n        self.memory += 1\n        self.disk[\"n\"] += 1\n        self.after(30, \"tick\")\nmachines(S, \"A B\")\nwatch(\"memory disk.n\")\ncrash(\"A\", at=100)\nrestart(\"A\", at=200)\nstop(300)\ndef end():\n    return \"%d of %d\" % (node(\"A\").memory, node(\"A\").disk[\"n\"])",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B"
+      ],
+      "first": [
+       [
+        0,
+        "memory",
+        "0"
+       ],
+       [
+        0,
+        "n",
+        "0"
+       ],
+       [
+        1,
+        "memory",
+        "0"
+       ],
+       [
+        1,
+        "n",
+        "0"
+       ]
+      ],
+      "rows": [
+       [
+        30,
+        0,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "1"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        30,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "1"
+         ],
+         [
+          "n",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        60,
+        0,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "2"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        ""
+       ],
+       [
+        60,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "2"
+         ],
+         [
+          "n",
+          "2"
+         ]
+        ],
+        ""
+       ],
+       [
+        90,
+        0,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "3"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        90,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "3"
+         ],
+         [
+          "n",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        100,
+        0,
+        "crash",
+        "crashes",
+        [],
+        [],
+        ""
+       ],
+       [
+        120,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "4"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        150,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "5"
+         ],
+         [
+          "n",
+          "5"
+         ]
+        ],
+        ""
+       ],
+       [
+        180,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "6"
+         ],
+         [
+          "n",
+          "6"
+         ]
+        ],
+        ""
+       ],
+       [
+        200,
+        0,
+        "restart",
+        "starts again",
+        [],
+        [
+         [
+          "memory",
+          "0"
+         ]
+        ],
+        ""
+       ],
+       [
+        210,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "7"
+         ],
+         [
+          "n",
+          "7"
+         ]
+        ],
+        ""
+       ],
+       [
+        230,
+        0,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "1"
+         ],
+         [
+          "n",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        240,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "8"
+         ],
+         [
+          "n",
+          "8"
+         ]
+        ],
+        ""
+       ],
+       [
+        260,
+        0,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "2"
+         ],
+         [
+          "n",
+          "5"
+         ]
+        ],
+        ""
+       ],
+       [
+        270,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "9"
+         ],
+         [
+          "n",
+          "9"
+         ]
+        ],
+        ""
+       ],
+       [
+        290,
+        0,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "3"
+         ],
+         [
+          "n",
+          "6"
+         ]
+        ],
+        ""
+       ],
+       [
+        300,
+        1,
+        "timer",
+        "tick",
+        [],
+        [
+         [
+          "memory",
+          "10"
+         ],
+         [
+          "n",
+          "10"
+         ]
+        ],
+        ""
+       ]
+      ],
+      "links": [],
+      "title": "",
+      "more": 0
+     }
+    },
+    {
+     "out": "3 of 6"
+    }
+   ]
+  },
+  {
+   "name": "a pause holds everything back",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.after(50, \"pulse\")\n    def pulse(self):\n        self.tell(\"alive\")\n        self.after(50, \"pulse\")\n    def on_alive(self, sender):\n        print(now(), sender)\nmachines(S, \"A B\")\npause(\"B\", at=60, ms=130)\nstop(260)",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B"
+      ],
+      "first": [],
+      "rows": [
+       [
+        50,
+        0,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        50,
+        1,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        60,
+        1,
+        "pause",
+        "freezes for 130 ms",
+        [],
+        [],
+        ""
+       ],
+       [
+        70,
+        0,
+        "message",
+        "alive from B",
+        [
+         "70 B"
+        ],
+        [],
+        ""
+       ],
+       [
+        100,
+        0,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        150,
+        0,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "alive from A",
+        [
+         "190 A"
+        ],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "alive from A",
+        [
+         "190 A"
+        ],
+        [],
+        ""
+       ],
+       [
+        190,
+        1,
+        "message",
+        "alive from A",
+        [
+         "190 A"
+        ],
+        [],
+        ""
+       ],
+       [
+        200,
+        0,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        210,
+        0,
+        "message",
+        "alive from B",
+        [
+         "210 B"
+        ],
+        [],
+        ""
+       ],
+       [
+        220,
+        1,
+        "message",
+        "alive from A",
+        [
+         "220 A"
+        ],
+        [],
+        ""
+       ],
+       [
+        240,
+        1,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        250,
+        0,
+        "timer",
+        "pulse",
+        [],
+        [],
+        ""
+       ],
+       [
+        260,
+        0,
+        "message",
+        "alive from B",
+        [
+         "260 B"
+        ],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        6,
+        "alive",
+        ""
+       ],
+       [
+        1,
+        1,
+        0,
+        3,
+        "alive",
+        ""
+       ],
+       [
+        0,
+        4,
+        1,
+        8,
+        "alive",
+        ""
+       ],
+       [
+        0,
+        5,
+        1,
+        9,
+        "alive",
+        ""
+       ],
+       [
+        1,
+        7,
+        0,
+        11,
+        "alive",
+        ""
+       ],
+       [
+        0,
+        10,
+        1,
+        12,
+        "alive",
+        ""
+       ],
+       [
+        1,
+        13,
+        0,
+        15,
+        "alive",
+        ""
+       ],
+       [
+        0,
+        14,
+        1,
+        -1,
+        "alive",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a split network and its repair",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.last = 0\n    def write(self, n):\n        self.last = n\n        self.tell(\"copy\", n)\n    def on_copy(self, sender, n):\n        self.last = max(self.last, n)\nmachines(S, \"A B C D E\")\nwatch(\"last\")\nsplit(\"A B\", at=50)\nat(10, \"A\", \"write\", 1)\nat(60, \"A\", \"write\", 2)\nat(70, \"C\", \"write\", 3)\nheal(at=150)\nat(160, \"C\", \"write\", 4)",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "first": [
+       [
+        0,
+        "last",
+        "0"
+       ],
+       [
+        1,
+        "last",
+        "0"
+       ],
+       [
+        2,
+        "last",
+        "0"
+       ],
+       [
+        3,
+        "last",
+        "0"
+       ],
+       [
+        4,
+        "last",
+        "0"
+       ]
+      ],
+      "rows": [
+       [
+        10,
+        0,
+        "call",
+        "write 1",
+        [],
+        [
+         [
+          "last",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        30,
+        1,
+        "message",
+        "copy 1 from A",
+        [],
+        [
+         [
+          "last",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        30,
+        2,
+        "message",
+        "copy 1 from A",
+        [],
+        [
+         [
+          "last",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        30,
+        3,
+        "message",
+        "copy 1 from A",
+        [],
+        [
+         [
+          "last",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        30,
+        4,
+        "message",
+        "copy 1 from A",
+        [],
+        [
+         [
+          "last",
+          "1"
+         ]
+        ],
+        ""
+       ],
+       [
+        50,
+        -1,
+        "split",
+        "The network splits: A B | C D E",
+        [],
+        [],
+        ""
+       ],
+       [
+        60,
+        0,
+        "call",
+        "write 2",
+        [],
+        [
+         [
+          "last",
+          "2"
+         ]
+        ],
+        ""
+       ],
+       [
+        70,
+        2,
+        "call",
+        "write 3",
+        [],
+        [
+         [
+          "last",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        80,
+        1,
+        "message",
+        "copy 2 from A",
+        [],
+        [
+         [
+          "last",
+          "2"
+         ]
+        ],
+        ""
+       ],
+       [
+        90,
+        3,
+        "message",
+        "copy 3 from C",
+        [],
+        [
+         [
+          "last",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        90,
+        4,
+        "message",
+        "copy 3 from C",
+        [],
+        [
+         [
+          "last",
+          "3"
+         ]
+        ],
+        ""
+       ],
+       [
+        150,
+        -1,
+        "heal",
+        "The network is whole again",
+        [],
+        [],
+        ""
+       ],
+       [
+        160,
+        2,
+        "call",
+        "write 4",
+        [],
+        [
+         [
+          "last",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        180,
+        0,
+        "message",
+        "copy 4 from C",
+        [],
+        [
+         [
+          "last",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        180,
+        1,
+        "message",
+        "copy 4 from C",
+        [],
+        [
+         [
+          "last",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        180,
+        3,
+        "message",
+        "copy 4 from C",
+        [],
+        [
+         [
+          "last",
+          "4"
+         ]
+        ],
+        ""
+       ],
+       [
+        180,
+        4,
+        "message",
+        "copy 4 from C",
+        [],
+        [
+         [
+          "last",
+          "4"
+         ]
+        ],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        1,
+        "copy 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        2,
+        "copy 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        3,
+        3,
+        "copy 1",
+        ""
+       ],
+       [
+        0,
+        0,
+        4,
+        4,
+        "copy 1",
+        ""
+       ],
+       [
+        0,
+        6,
+        1,
+        8,
+        "copy 2",
+        ""
+       ],
+       [
+        0,
+        6,
+        2,
+        -1,
+        "copy 2",
+        "cut"
+       ],
+       [
+        0,
+        6,
+        3,
+        -1,
+        "copy 2",
+        "cut"
+       ],
+       [
+        0,
+        6,
+        4,
+        -1,
+        "copy 2",
+        "cut"
+       ],
+       [
+        2,
+        7,
+        0,
+        -1,
+        "copy 3",
+        "cut"
+       ],
+       [
+        2,
+        7,
+        1,
+        -1,
+        "copy 3",
+        "cut"
+       ],
+       [
+        2,
+        7,
+        3,
+        9,
+        "copy 3",
+        ""
+       ],
+       [
+        2,
+        7,
+        4,
+        10,
+        "copy 3",
+        ""
+       ],
+       [
+        2,
+        12,
+        0,
+        13,
+        "copy 4",
+        ""
+       ],
+       [
+        2,
+        12,
+        1,
+        14,
+        "copy 4",
+        ""
+       ],
+       [
+        2,
+        12,
+        3,
+        15,
+        "copy 4",
+        ""
+       ],
+       [
+        2,
+        12,
+        4,
+        16,
+        "copy 4",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "clocks that are off",
+   "before": "",
+   "code": "class S(Node):\n    def look(self):\n        print(self.clock())\n        self.tell(\"time\", self.clock())\n    def on_time(self, sender, t):\n        print(\"theirs\", t, \"mine\", self.clock())\nmachines(S, \"A B\")\nskew(\"A\", ms=-40)\nskew(\"B\", ms=10, rate=1.5)\nat(100, \"A\", \"look\")\nat(200, \"B\", \"look\")",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B"
+      ],
+      "first": [],
+      "rows": [
+       [
+        100,
+        0,
+        "call",
+        "look",
+        [
+         "60"
+        ],
+        [],
+        ""
+       ],
+       [
+        120,
+        1,
+        "message",
+        "time 60 from A",
+        [
+         "theirs 60 mine 190"
+        ],
+        [],
+        ""
+       ],
+       [
+        200,
+        1,
+        "call",
+        "look",
+        [
+         "310"
+        ],
+        [],
+        ""
+       ],
+       [
+        220,
+        0,
+        "message",
+        "time 310 from B",
+        [
+         "theirs 310 mine 180"
+        ],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        1,
+        "time 60",
+        ""
+       ],
+       [
+        1,
+        2,
+        0,
+        3,
+        "time 310",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a thousand runs",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.n = 0\n    def go(self):\n        for name in self.others:\n            self.send(name, \"ask\")\n    def on_ask(self, sender):\n        self.send(sender, \"yes\")\n    def on_yes(self, sender):\n        self.n += 1\ndef scene():\n    machines(S, \"A B C D E\")\n    delay(5, 50)\n    lose(0.3)\n    at(0, \"A\", \"go\")\ndef end():\n    return \"majority\" if node(\"A\").n >= 2 else \"too few\"\nruns(300, good=\"majority\")",
+   "says": [
+    {
+     "orders": {
+      "runs": 300,
+      "orders": 0,
+      "cut": false,
+      "rows": [
+       [
+        "majority",
+        206,
+        0
+       ],
+       [
+        "too few",
+        94,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "first": [],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "go",
+        [],
+        [],
+        ""
+       ],
+       [
+        11,
+        2,
+        "message",
+        "ask from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        29,
+        3,
+        "message",
+        "ask from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        40,
+        4,
+        "message",
+        "ask from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        66,
+        0,
+        "message",
+        "yes from D",
+        [],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        -1,
+        "ask",
+        "lost"
+       ],
+       [
+        0,
+        0,
+        2,
+        1,
+        "ask",
+        ""
+       ],
+       [
+        0,
+        0,
+        3,
+        2,
+        "ask",
+        ""
+       ],
+       [
+        0,
+        0,
+        4,
+        3,
+        "ask",
+        ""
+       ],
+       [
+        2,
+        1,
+        0,
+        -1,
+        "yes",
+        "lost"
+       ],
+       [
+        3,
+        2,
+        0,
+        4,
+        "yes",
+        ""
+       ],
+       [
+        4,
+        3,
+        0,
+        -1,
+        "yes",
+        "lost"
+       ]
+      ],
+      "title": "Run number 2 of 300, which goes wrong",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "every order of three messages",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.x = 1\n    def on_add(self, sender, n):\n        self.x += n\n    def on_times(self, sender, n):\n        self.x *= n\n    def go(self, what, n):\n        self.send(\"D\", what, n)\nmachines(S, \"A B C D\")\nat(0, \"A\", \"go\", \"add\", 2)\nat(0, \"B\", \"go\", \"times\", 3)\nat(0, \"C\", \"go\", \"times\", 3)\ndef end():\n    return node(\"D\").x\nevery_order(good=\"27\")",
+   "says": [
+    {
+     "orders": {
+      "runs": 0,
+      "orders": 6,
+      "cut": false,
+      "rows": [
+       [
+        "27",
+        2,
+        0
+       ],
+       [
+        "15",
+        2,
+        1
+       ],
+       [
+        "11",
+        2,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "first": [],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "go add 2",
+        [],
+        [],
+        ""
+       ],
+       [
+        0,
+        1,
+        "call",
+        "go times 3",
+        [],
+        [],
+        ""
+       ],
+       [
+        0,
+        2,
+        "call",
+        "go times 3",
+        [],
+        [],
+        ""
+       ],
+       [
+        20,
+        3,
+        "message",
+        "times 3 from B",
+        [],
+        [],
+        ""
+       ],
+       [
+        20,
+        3,
+        "message",
+        "add 2 from A",
+        [],
+        [],
+        ""
+       ],
+       [
+        20,
+        3,
+        "message",
+        "times 3 from C",
+        [],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        3,
+        4,
+        "add 2",
+        ""
+       ],
+       [
+        1,
+        1,
+        3,
+        3,
+        "times 3",
+        ""
+       ],
+       [
+        2,
+        2,
+        3,
+        5,
+        "times 3",
+        ""
+       ]
+      ],
+      "title": "Order number 3 of 6, which goes wrong",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a check that finds the moment",
+   "before": "",
+   "code": "class S(Node):\n    def start(self):\n        self.lead = False\n    def claim(self):\n        self.lead = True\n        self.tell(\"mine\")\n    def on_mine(self, sender):\n        self.lead = False\nmachines(S, \"A B C\")\nwatch(\"lead\")\nat(0, \"A\", \"claim\")\nat(10, \"B\", \"claim\")\ndef check():\n    if len([n for n in nodes if n.lead]) > 1:\n        return \"Two leaders at %d ms\" % now()",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C"
+      ],
+      "first": [
+       [
+        0,
+        "lead",
+        "False"
+       ],
+       [
+        1,
+        "lead",
+        "False"
+       ],
+       [
+        2,
+        "lead",
+        "False"
+       ]
+      ],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "claim",
+        [],
+        [
+         [
+          "lead",
+          "True"
+         ]
+        ],
+        ""
+       ],
+       [
+        10,
+        1,
+        "call",
+        "claim",
+        [],
+        [
+         [
+          "lead",
+          "True"
+         ]
+        ],
+        "Two leaders at 10 ms"
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        -1,
+        "mine",
+        ""
+       ],
+       [
+        0,
+        0,
+        2,
+        -1,
+        "mine",
+        ""
+       ],
+       [
+        1,
+        1,
+        0,
+        -1,
+        "mine",
+        ""
+       ],
+       [
+        1,
+        1,
+        2,
+        -1,
+        "mine",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    },
+    {
+     "out": "Two leaders at 10 ms"
+    }
+   ]
+  },
+  {
+   "name": "two kinds of machines",
+   "before": "",
+   "code": "class Store(Node):\n    def start(self):\n        self.items = {}\n    def on_put(self, sender, key, value):\n        self.items[key] = value\n        self.send(sender, \"saved\", key)\nclass App(Node):\n    def start(self):\n        self.ok = set()\n    def go(self):\n        self.send(\"S2\", \"put\", \"a\", [1, 2])\n        self.send(\"S1\", \"put\", \"b\", {\"x\": 0.12345})\n    def on_saved(self, sender, key):\n        self.ok.add(key)\nS1, S2 = machines(Store, \"S1 S2\")\nmachines(App, \"Ana\")\nwatch(\"items ok\")\nat(0, \"Ana\", \"go\")\ndef end():\n    return (S2.items, sorted(node(\"Ana\").ok))",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "S1",
+       "S2",
+       "Ana"
+      ],
+      "first": [
+       [
+        0,
+        "items",
+        "{}"
+       ],
+       [
+        1,
+        "items",
+        "{}"
+       ],
+       [
+        2,
+        "ok",
+        "{}"
+       ]
+      ],
+      "rows": [
+       [
+        0,
+        2,
+        "call",
+        "go",
+        [],
+        [],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "put a [1, 2] from Ana",
+        [],
+        [
+         [
+          "items",
+          "{a: [1, 2]}"
+         ]
+        ],
+        ""
+       ],
+       [
+        20,
+        0,
+        "message",
+        "put b {x: 0.123} from Ana",
+        [],
+        [
+         [
+          "items",
+          "{b: {x: 0.123}}"
+         ]
+        ],
+        ""
+       ],
+       [
+        40,
+        2,
+        "message",
+        "saved a from S2",
+        [],
+        [
+         [
+          "ok",
+          "{a}"
+         ]
+        ],
+        ""
+       ],
+       [
+        40,
+        2,
+        "message",
+        "saved b from S1",
+        [],
+        [
+         [
+          "ok",
+          "{a, b}"
+         ]
+        ],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        2,
+        0,
+        1,
+        1,
+        "put a [1, 2]",
+        ""
+       ],
+       [
+        2,
+        0,
+        0,
+        2,
+        "put b {x: 0.123}",
+        ""
+       ],
+       [
+        1,
+        1,
+        2,
+        3,
+        "saved a",
+        ""
+       ],
+       [
+        0,
+        2,
+        2,
+        4,
+        "saved b",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    },
+    {
+     "out": "({'a': [1, 2]}, ['a', 'b'])"
+    }
+   ]
+  },
+  {
+   "name": "dice in front of the scene",
+   "before": "",
+   "code": "print(between(1, 6), between(1, 6), pick(\"abcdef\"), shuffled([1, 2, 3, 4, 5]))\nclass S(Node):\n    def roll(self):\n        print(between(1, 6), chance(0.5), pick(self.others))\nmachines(S, \"A B C\")\nat(0, \"A\", \"roll\")\nat(1, \"B\", \"roll\")",
+   "says": [
+    {
+     "out": "1 4 f [5, 1, 3, 2, 4]"
+    },
+    {
+     "net": {
+      "names": [
+       "A",
+       "B",
+       "C"
+      ],
+      "first": [],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "roll",
+        [
+         "6 False B"
+        ],
+        [],
+        ""
+       ],
+       [
+        1,
+        1,
+        "call",
+        "roll",
+        [
+         "5 True A"
+        ],
+        [],
+        ""
+       ]
+      ],
+      "links": [],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "facts are copied",
+   "before": "",
+   "code": "class S(Node):\n    def go(self):\n        box = [1]\n        self.send(\"B\", \"box\", box)\n        box.append(2)\n        print(box)\n    def on_box(self, sender, box):\n        print(box)\nmachines(S, \"A B\")\nat(0, \"A\", \"go\")",
+   "says": [
+    {
+     "net": {
+      "names": [
+       "A",
+       "B"
+      ],
+      "first": [],
+      "rows": [
+       [
+        0,
+        0,
+        "call",
+        "go",
+        [
+         "[1, 2]"
+        ],
+        [],
+        ""
+       ],
+       [
+        20,
+        1,
+        "message",
+        "box [1] from A",
+        [
+         "[1]"
+        ],
+        [],
+        ""
+       ]
+      ],
+      "links": [
+       [
+        0,
+        0,
+        1,
+        1,
+        "box [1]",
+        ""
+       ]
+      ],
+      "title": "",
+      "more": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "it never comes to rest",
+   "before": "",
+   "code": "class S(Node):\n    def on_ball(self, sender):\n        self.send(sender, \"ball\")\n    def go(self):\n        self.tell(\"ball\")\nmachines(S, \"A B\")\ndelay(1)\nno_picture()\nat(0, \"A\", \"go\")",
+   "says": [
+    {
+     "out": "It never comes to rest"
+    }
+   ]
+  }
+ ]
+}

@@ -63,10 +63,9 @@ runJs(__main, ${glue.split('\n').length + 4 + ahead.split('\n').length - 1})`
     worker.on('message', (m) => (m.done ? end() : list.push(m)))
     worker.on('error', (e) => end({ error: { text: e.name + ': ' + e.message } }))
   })
-export async function run({ lang, code, before = '' }) {
+export async function run({ lang, code, before = '', seed = 1 + Math.floor(Math.random() * 1e6) }) {
   if (lang === 'python' || lang === 'cluster') {
-    const { list, runPython } = kit(),
-      seed = 1 + Math.floor(Math.random() * 1e6)
+    const { list, runPython } = kit()
     await runPython((o) => loadMicroPython({ ...o, url: file }), {
       ...(lang === 'cluster' ? onServers({ cluster }, before, seed) : { before }),
       code,

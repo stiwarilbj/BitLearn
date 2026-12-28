@@ -138,7 +138,13 @@ export function keepShare(lanes: number, team: string[], before: Record<string, 
     const least = [...team].sort((a, b) => got[a].length - got[b].length)[0]
     if (least) got[least].push(i)
   }
-  return got
+  // Someone new may still have nothing. So those with the most give one away, until it’s even.
+  for (;;) {
+    const line = [...team].sort((a, b) => got[a].length - got[b].length),
+      [least, rich] = [line[0], line.at(-1)]
+    if (!least || !rich || got[rich].length - got[least].length < 2) return got
+    got[least].push(got[rich].pop()!)
+  }
 }
 export const moves = (a: Record<string, number[]>, b: Record<string, number[]>) =>
   Object.entries(b).reduce((n, [t, l]) => n + l.filter((i) => !(a[t] ?? []).includes(i)).length, 0)

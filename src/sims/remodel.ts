@@ -52,10 +52,12 @@ export function house(order: readonly Move[]) {
     // What’s written between the copy and the double writing exists only in the old house
     gap = has('copy') && !before('both', 'copy') ? 1200 : 0,
     empty = has('read') && !before('copy', 'read') ? 40_000_000 : 0,
-    odd = has('read') && !before('compare', 'read') ? 37 : 0,
+    // Comparing helps only if the furniture is there already and nobody reads it yet
+    odd = has('read') && !(before('copy', 'compare') && before('compare', 'read')) ? 37 : 0,
+    early = has('compare') && !before('copy', 'compare'),
     // Whoever stops the old one before everybody reads the new one shows old things
     stale = has('stop') && !before('read', 'stop') ? 9000 : 0
-  return { missing: gap + empty, odd, stale, done: order.length === 5 }
+  return { missing: gap + empty, odd, stale, early, done: order.length === 5 }
 }
 
 // ——— Compare in the dark
