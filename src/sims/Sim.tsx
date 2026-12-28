@@ -1012,6 +1012,14 @@ const views: { [K in SimName]: View<K> } = {
   tworealms: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.TworealmsSim }))),
   sunnydays: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.SunnydaysSim }))),
   fivetables: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.FivetablesSim }))),
+  turnedview: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.TurnedviewSim }))),
+  whereindex: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.WhereindexSim }))),
+  fortyasked: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.FortyaskedSim }))),
+  lyingcopy: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.LyingcopySim }))),
+  noworlater: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.NoworlaterSim }))),
+  rebuildview: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.RebuildviewSim }))),
+  millionmap: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.MillionmapSim }))),
+  cachelayers: lazy(() => import('./Nearby.tsx').then((m) => ({ default: m.CachelayersSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

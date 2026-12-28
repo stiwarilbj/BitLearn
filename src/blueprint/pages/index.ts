@@ -9,9 +9,21 @@ import room from './room.ts'
 import thousand from './thousand.ts'
 import rivers from './rivers.ts'
 import mountains from './mountains.ts'
+import nearby from './nearby.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
-  { ...plan, ...shapes, ...store, ...log, ...decide, ...room, ...thousand, ...rivers, ...mountains },
+  {
+    ...plan,
+    ...shapes,
+    ...store,
+    ...log,
+    ...decide,
+    ...room,
+    ...thousand,
+    ...rivers,
+    ...mountains,
+    ...nearby,
+  },
   tries,
 )

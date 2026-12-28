@@ -1280,3 +1280,55 @@
   color: #d4431c;
   text-decoration: line-through;
 }
+.nw-asked {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.nw-asked i {
+  aspect-ratio: 1;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+}
+.nw-asked i[data-how='all'] {
+  border-color: #15171b;
+  background: #ff9e8c;
+}
+.nw-asked i[data-how='index'] {
+  border-color: #15171b;
+  background: #ffcf4a;
+}
+.nw-asked i[data-how='row'] {
+  border-color: #15171b;
+  background: #7ee2ad;
+}
+.nw-times {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: 120px;
+  border-bottom: 2px solid var(--ink);
+}
+.nw-times i {
+  flex: 1 1 0;
+  border-radius: 3px 3px 0 0;
+  background: #8fb8f6;
+}
+.nw-times i[data-late] {
+  background: #ff9e8c;
+}
+.nw-times u {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--ink);
+}
+.nw-deal section[data-how='lie'] {
+  border-color: #e4572e;
+  background: color-mix(in srgb, #e4572e 14%, transparent);
+}

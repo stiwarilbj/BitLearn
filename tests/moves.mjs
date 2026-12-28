@@ -1811,6 +1811,18 @@ export const moves = {
   '2084 A year of waiting': 'the nearest copy > a majority of the copies',
   '2085 Five tables, four ways to live':
     'Schedule/each row at home > Star names/copies everywhere > Accounts/copies everywhere > Flash counts/each for itself',
+  '2086 Four questions, one table': 'Sorted by star > Counted per night > The 100 brightest',
+  '2087 Who has something to do?': 'a table of its own, sorted by team > Ask about the team',
+  '2088 Forty answers, please': 'Answer after at most=2 > After 45 ms, ask a second copy as well',
+  '2089 Make the cache lie':
+    'Every value carries a number, and the cache refuses older ones > Kai’s next step*2 > Elin’s next step*2 > Kai’s next step',
+  '2090 Where do you draw the line?': 'Tell all fans at once if a star has at most=3',
+  '2091 Who gets the question?':
+    'The browser keeps a picture for=1 > The edge keeps it for=3 > Copies of the store on three continents',
+  '2092 Ten years, once more':
+    'Helpers that read the log=4 > Keep the old view while the new one is being built > when it has caught up',
+  '2093 One evening, one million people':
+    'Cut the map into tiles beforehand > Keep the tiles near the visitors > Whoever asks for the same tile waits together > Smaller pictures',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

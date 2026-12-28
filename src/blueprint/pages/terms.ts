@@ -117,4 +117,18 @@ export const terms: Record<string, string> = {
   snapshot: 'Everything as it was at one single moment.',
   pacelc:
     'If the line is cut: available or consistent? Else: quick or consistent? The second one counts every day.',
+  // Close to the reader
+  'read model':
+    'A table that already looks like the answer to one question, so that nothing has to be computed.',
+  'change data capture':
+    'Reading along in the log of a database and passing on every change, without touching the database.',
+  'local index':
+    'Each server has an index of its own rows. Easy to write, but a question goes to everybody.',
+  'global index':
+    'An index that’s a table of its own, spread by its key. One server knows the answer, but a write visits two.',
+  'scatter-gather': 'Ask many machines the same question and put their answers together.',
+  'fan-out':
+    'One event becomes many: each fan gets a note. Done when writing, or only when somebody reads.',
+  cdn: 'Many small data centers all over the world that keep copies of pictures and pages close to people.',
+  stampede: 'A cached value expires, and everybody asks for a new one at the same moment.',
 }

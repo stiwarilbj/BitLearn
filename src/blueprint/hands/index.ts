@@ -8,6 +8,7 @@ import room from './room.ts'
 import thousand from './thousand.ts'
 import rivers from './rivers.ts'
 import mountains from './mountains.ts'
+import nearby from './nearby.ts'
 
 // The two hands-on pages of every lesson
 export const tries: Record<number, [Page, Page]> = {
@@ -20,4 +21,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...thousand,
   ...rivers,
   ...mountains,
+  ...nearby,
 }

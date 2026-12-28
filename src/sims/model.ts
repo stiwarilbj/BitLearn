@@ -1122,6 +1122,14 @@ export type Sims = {
   tworealms: {}
   sunnydays: {}
   fivetables: {}
+  turnedview: {}
+  whereindex: {}
+  fortyasked: {}
+  lyingcopy: {}
+  noworlater: {}
+  rebuildview: {}
+  millionmap: {}
+  cachelayers: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7208,6 +7216,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Decide for five tables where they live',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'fits',
+  },
+  turnedview: {
+    name: 'The same data, turned around',
+    about: 'Four questions, one table. Store it once more for each question',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'slowest writes gb',
+  },
+  whereindex: {
+    name: 'Where does the index live?',
+    about: 'Next to the rows, or in a table of its own? Watch who has to work',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'work servers reads place',
+  },
+  fortyasked: {
+    name: 'Ask forty, wait for one',
+    about: 'Every machine is usually quick, and still the answer is slow',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'machines slow whole extra',
+  },
+  lyingcopy: {
+    name: 'The copy that lied',
+    about: 'Two people, five steps, and one order in which the cache is wrong forever',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'done raced lies',
+  },
+  noworlater: {
+    name: 'Now, or when somebody asks?',
+    about: 'Tell 900,000 fans at once, or let them fetch it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'writes ms peak',
+  },
+  rebuildview: {
+    name: 'Build it again',
+    about: 'Ten years from the log, while the old page stays open',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'hours dark gaps helpers',
+  },
+  millionmap: {
+    name: 'A map for a million',
+    about: 'One evening, one sky map, and everybody looks at once',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'servers ms tb tricks',
+  },
+  cachelayers: {
+    name: 'Three layers',
+    about: 'The browser, the edge, and the store. Who answers?',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'home ms old',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

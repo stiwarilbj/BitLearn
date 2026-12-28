@@ -449,11 +449,7 @@ Record 77 is a single row in one of the two ranges. It says “open”. And then
         `Elin reads the Andes row and finds a draft. Does it count? The note says where to look: record 77. If it says “done”, the draft counts, even if nobody has tidied up yet. If it says “open”, the swap is still running, and Elin waits for a moment.
 
 So it doesn’t matter how long tidying up takes. All readers already see the same truth, because they all ask the same row.`,
-        states(
-          'open:0:0.5|done:1.3:0|off:1.3:1',
-          'open>done all drafts are there|open>off somebody gave up',
-          'done',
-        ),
+        states('open:0:0.6|done:3:0|off:3:1.2', 'open>done all drafts|open>off gave up', 'done'),
       ),
       page(
         'And if the program dies in the middle?',
