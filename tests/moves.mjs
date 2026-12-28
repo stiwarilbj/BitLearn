@@ -1776,6 +1776,17 @@ export const moves = {
   '2059 Count the trips to the disk': 'Small pictures=2 > in boxes, with a list in memory',
   '2061 Everything by eight':
     'Send each picture as soon as it’s taken > Squeeze it first, without losing anything > nine pieces, on five mountains',
+  '2062 Twenty terabytes in five minutes':
+    'Machines=100 > Start each task where its chunk is > If that machine is busy, wait for a few seconds',
+  '2063 Follow the notes': 'Add up at home before anything travels > Map > Shuffle > Reduce',
+  '2064 Seven are waiting for one':
+    'Cut the work into=4 > At the end, start the last tasks a second time',
+  '2066 Cut the Milky Way': 'Heavy keys that get split=2 > Split each into=8',
+  '2067 Let the planner think': 'Throw away early > Read three columns of fifty',
+  '2068 Pack the machines yourself':
+    'Maps > Put it on machine 1 > Match > Put it on machine 1 > Stack > Put it on machine 2 > Cache > Put it on machine 2 > Alerts > Put it on machine 2 > Train > Put it on machine 3 > Index > Put it on machine 3 > Mail > Put it on machine 3',
+  '2069 Sixty hours and ten thousand dollars':
+    'Machines with 64 cores=150 > Cheap ones that can be taken away=100 > One task takes=3 > Start the last tasks a second time',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -1099,6 +1099,13 @@ export type Sims = {
   boxesfull: {}
   breakfast: {}
   rackplace: {}
+  movework: {}
+  threesteps: {}
+  lastone: {}
+  heavykey: {}
+  askplan: {}
+  packit: {}
+  wholesky: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7047,6 +7054,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Put the copies on servers and switch off a rack',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'copies survive cross down left',
+  },
+  movework: {
+    name: 'Which one should travel?',
+    about: 'Send the pictures to the program, or the program to the pictures',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'total net machines',
+  },
+  threesteps: {
+    name: 'Map, shuffle, reduce',
+    about: 'Count one night of flashes on four machines, step by step',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'stage sent by combine',
+  },
+  lastone: {
+    name: 'Waiting for the last one',
+    about: 'Eight machines, and one of them is slow. Cut the work, or do the end twice',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'end extra slow tasks',
+  },
+  heavykey: {
+    name: 'One very heavy key',
+    about: 'Half of the flashes belong to the Milky Way. Spread them out',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'worst steps pots',
+  },
+  askplan: {
+    name: 'Let the planner choose',
+    about: 'Turn on three tricks and watch the same question get cheaper',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'seconds moved read tricks',
+  },
+  packit: {
+    name: 'Eight jobs, a few machines',
+    about: 'Pack the jobs by hand, or let two simple rules do it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'placed machines you',
+  },
+  wholesky: {
+    name: 'The whole sky by Monday',
+    about: 'Fifteen million pictures, sixty hours, and a budget',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'hours cost machines',
   },
 }
 export type Sim<K extends SimName = SimName> = {

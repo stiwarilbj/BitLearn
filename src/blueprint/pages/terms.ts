@@ -84,4 +84,17 @@ export const terms: Record<string, string> = {
     'Extra pieces are computed from the original ones, so that any of them can replace a missing piece.',
   scrubbing: 'Reading everything now and then, only to find out whether it’s still intact.',
   immutable: 'Never changed after it was written. Something new gets a new name.',
+  // Work for a thousand machines
+  'data locality': 'Running a program where its data is, so that the data doesn’t have to travel.',
+  mapreduce: 'A way to compute on many machines: one function makes notes, the other adds them up.',
+  shuffle: 'Moving all notes with the same key to the same machine. Usually the slowest part of a job.',
+  straggler: 'A task that takes much longer than all the others, and holds everything up.',
+  'backup task': 'A second attempt at a slow task on another machine. The first one to finish counts.',
+  deterministic: 'The same input always gives the same result, however often you run it.',
+  lineage: 'The recipe of a result: from what and by which steps it was computed.',
+  skew: 'The work is spread unevenly, because one key has far more data than the others.',
+  'columnar storage': 'Data is stored column by column, so that you only read the columns you need.',
+  scheduler: 'The program that decides which job runs on which machine, and when.',
+  'fair sharing':
+    'Each team has its own line, and they take turns. If others need nothing, you get more.',
 }

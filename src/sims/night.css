@@ -835,3 +835,117 @@
 .nw-trips span[data-last] {
   background: #7fe5b4;
 }
+.nw-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-height: 134px;
+}
+.nw-stages section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+}
+.nw-stages span {
+  padding: 3px 2px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.84em;
+}
+.nw-stages span[data-on] {
+  border-color: #15171b;
+  color: #15171b;
+  font-weight: 700;
+}
+@media (max-width: 560px) {
+  .nw-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.nw-pots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.nw-pots > i {
+  flex: 1 1 0;
+  max-width: 48px;
+  font-style: normal;
+  text-align: center;
+}
+.nw-pots span {
+  display: flex;
+  flex-direction: column-reverse;
+  height: 150px;
+}
+.nw-pots b {
+  box-sizing: border-box;
+  border: 1.5px solid #15171b;
+  border-radius: 3px;
+}
+.nw-pots small {
+  color: var(--soft);
+}
+.nw-jobs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+.nw-jobs button {
+  display: grid;
+  padding: 6px 4px;
+  border: 2px solid #15171b;
+  border-radius: 9px;
+  color: #15171b;
+  font: inherit;
+}
+.nw-jobs button[data-in] {
+  opacity: 0.45;
+}
+.nw-jobs button[aria-pressed='true'] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  opacity: 1;
+}
+.nw-jobs small {
+  font-size: 0.74em;
+}
+.nw-machines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.nw-machines section {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+}
+.nw-machines i {
+  display: flex;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.nw-machines u {
+  box-sizing: border-box;
+  border-right: 2px solid #15171b;
+}
+.nw-machines small {
+  color: var(--soft);
+}
+@media (max-width: 560px) {
+  .nw-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

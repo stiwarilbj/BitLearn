@@ -989,6 +989,13 @@ const views: { [K in SimName]: View<K> } = {
   boxesfull: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.BoxesfullSim }))),
   breakfast: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.BreakfastSim }))),
   rackplace: lazy(() => import('./Bigroom.tsx').then((m) => ({ default: m.RackplaceSim }))),
+  movework: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.MoveworkSim }))),
+  threesteps: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.ThreestepsSim }))),
+  lastone: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.LastoneSim }))),
+  heavykey: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.HeavykeySim }))),
+  askplan: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.AskplanSim }))),
+  packit: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.PackitSim }))),
+  wholesky: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.WholeskySim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

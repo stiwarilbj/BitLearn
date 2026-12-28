@@ -426,6 +426,8 @@
   flex-shrink: 0;
 }
 .run-task code {
+  display: inline-block;
+  max-width: 100%;
   padding: 0.04em 0.34em;
   border-radius: 0.32em;
   background: color-mix(in srgb, var(--ink) 9%, transparent);
