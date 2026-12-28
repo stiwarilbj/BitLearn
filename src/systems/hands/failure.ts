@@ -1,29 +1,52 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js, sql } from '../../run/model.ts'
+import { cluster, js, python, sql } from '../../run/model.ts'
 
 export default {
   89: [
     hands(
       'Three ways to hear nothing',
-      `You send “add $5” and wait. Behind the scenes, one of three things goes wrong. The program shows what really happened, and then what you get to see.
+      'You send “add $5” and wait. On the way, one of three things goes wrong. The picture shows what really happened, and the text shows what you get to see.',
+      cluster(
+        `problem = "request lost"   # try "reply lost" or "crash"
 
-All three look the same to you: silence. In one of them, the money has moved.`,
-      python(
-        `problem = "request lost"  # try "reply lost" or "server crashed"
-balance = 100
+class Bank(Node):
+    def start(self):
+        self.balance = 100
 
-arrived = problem != "request lost"
-if arrived and problem != "server crashed":
-    balance += 5  # the server did its job
+    def on_add(self, sender, much):
+        self.balance += much
+        self.send(sender, "ok")
 
-# Only a reply that arrives tells the sender anything.
-seen = "ok" if problem == "none" else "nothing"
-print("on the server, balance:", balance)
-print("the sender sees:", seen)`,
-        'Lose the reply instead: set `problem` to `"reply lost"`.',
-        'problem = "request lost" ~> problem = "reply lost"',
-        'balance: 105',
+class You(Node):
+    def start(self):
+        self.seen = "nothing"
+        self.send("Bank", "add", 5)
+        self.after(200, "give_up")
+
+    def on_ok(self, sender):
+        self.seen = "ok"
+
+    def give_up(self):
+        print("you see:", self.seen)`,
+        'Lose the reply instead. Set `problem` to `"reply lost"`.',
+        'problem = "request lost"   # try "reply lost" or "crash" ~> problem = "reply lost"',
+        'in the bank: 105 dollars',
+        `def scene():
+    machines(Bank, "Bank")
+    machines(You, "You")
+    delay(30)
+    if problem == "request lost":
+        lose("You>Bank")
+    if problem == "reply lost":
+        lose("Bank>You")
+    if problem == "crash":
+        crash("Bank", 10)
+    watch("balance seen")
+    stop(260)
+def end():
+    return f"in the bank: {node('Bank').balance} dollars"`,
       ),
+      'Three different stories, and the same silence each time. In only one of them, the money has moved.',
     ),
     hands(
       'Which stories fit?',

@@ -1,5 +1,5 @@
 import { hands, type Page } from '../../read/model.ts'
-import { python, js, sql, shell } from '../../run/model.ts'
+import { cluster, js, python, shell, sql } from '../../run/model.ts'
 
 export default {
   145: [
@@ -162,22 +162,55 @@ grep "vote" coordinator.log   # try "decided"`,
   149: [
     hands(
       'Prepared, and nobody answers',
-      'All participants said yes, and the coordinator is gone. Each one holds its locks and waits. May someone just give up?',
-      python(
-        `states = {"A": "prepared", "B": "prepared", "C": "prepared"}
+      'Both have said yes, and both hold their locks. The coordinator decides, tells Seats, and crashes before it can tell Money. At 200 ms, it’s back.',
+      cluster(
+        `write_it_down = False                # try True
 
-known = [s for s in states.values() if s != "prepared"]
-if "committed" in known:
-    print("B knows the result, so everyone can commit")
-elif "never voted" in known:
-    print("someone never said yes, so everyone can undo")
-else:
-    # The coordinator may have decided either way.
-    print("nobody knows, so everybody waits with locked rows")`,
-        'One of them has already heard the result: change B to `"committed"`.',
-        '"B": "prepared" ~> "B": "committed"',
-        'everyone can commit',
+class Boss(Node):
+    def start(self):
+        self.yes = 0
+        if "decision" in self.disk:      # I'm back
+            for part in ("Seats", "Money"):
+                self.send(part, "do", self.disk["decision"])
+
+    def on_yes(self, sender):
+        self.yes += 1
+        if self.yes == 2:
+            if write_it_down:
+                self.disk["decision"] = "commit"
+            self.send("Seats", "do", "commit")
+            self.after(5, "tell_money")  # never gets there
+
+    def tell_money(self):
+        self.send("Money", "do", "commit")`,
+        'Write the decision down before you tell anyone. Set `write_it_down` to `True`.',
+        'write_it_down = False                # try True ~> write_it_down = True',
+        'Seats: commit, Money: commit',
+        `class Part(Node):
+    def start(self):
+        self.state = "ready"
+    def on_prepare(self, boss):
+        self.state = "locked"
+        self.send(boss, "yes")
+    def on_do(self, boss, what):
+        self.state = what
+def begin(self):
+    self.send("Seats", "prepare")
+    self.send("Money", "prepare")
+def scene():
+    Boss.begin = begin
+    machines(Boss, "Boss")
+    machines(Part, "Seats Money")
+    delay(20)
+    at(10, "Boss", "begin")
+    crash("Boss", 52)
+    restart("Boss", 200)
+    watch("state disk.decision")
+    stop(300)
+def end():
+    return f"Seats: {node('Seats').state}, Money: {node('Money').state}"`,
       ),
+      'Without the note, Money stays locked forever. It can’t give up either, because Seats has already been told.',
     ),
     hands(
       'What counts as evidence?',
@@ -237,27 +270,54 @@ WHERE confirmed_at IS NULL; -- try IS NOT NULL`,
   151: [
     hands(
       'Pack the undo with every step',
-      'A trip has three bookings. If one fails, the program goes back through the finished ones and cancels them, last one first.',
-      python(
-        `fails = "tour"  # try "train"
-undo = {"train": "cancel train", "hotel": "cancel hotel",
-        "tour": "cancel tour"}
+      'A trip has three bookings on three servers. The train and the hotel say yes, and the tour is full. What happens to the first two?',
+      cluster(
+        `undo = False                         # try True
 
-done, undone = [], []
-for step in undo:
-    if step == fails:
-        print(step, "failed")
-        for finished in reversed(done):
-            print("  ", undo[finished])
-            undone.append(finished)
-        break
-    print(step, "booked")
-    done.append(step)
-print("undone:", undone)`,
-        'Let the train fail instead: set `fails` to `"train"`.',
-        'fails = "tour" ~> fails = "train"',
-        'undone: []',
+class Trip(Node):
+    def start(self):
+        self.booked = []
+        self.next()
+
+    def next(self):
+        if len(self.booked) < 3:
+            self.send(steps[len(self.booked)], "book")
+
+    def on_yes(self, sender):
+        self.booked.append(sender)
+        self.next()
+
+    def on_full(self, sender):
+        print(sender, "is full")
+        if undo:                         # the last one first
+            for step in reversed(self.booked):
+                self.send(step, "cancel")`,
+        'Cancel what’s already been booked. Set `undo` to `True`.',
+        'undo = False                         # try True ~> undo = True',
+        'you still pay for: nothing',
+        `steps = ["Train", "Hotel", "Tour"]
+class Shop(Node):
+    def start(self):
+        self.sold = 0
+    def on_book(self, sender):
+        if self.name == "Tour":
+            self.send(sender, "full")
+        else:
+            self.sold += 1
+            self.send(sender, "yes")
+    def on_cancel(self, sender):
+        self.sold -= 1
+def scene():
+    machines(Shop, "Train Hotel Tour")
+    machines(Trip, "Trip")
+    delay(20)
+    watch("sold")
+    stop(220)
+def end():
+    left = [s for s in steps if node(s).sold]
+    return "you still pay for: " + (", ".join(left) or "nothing")`,
       ),
+      'Nobody can turn back time on three servers at once. But each step can come with a second one that takes it back.',
     ),
     hands(
       'Backward, not forward',

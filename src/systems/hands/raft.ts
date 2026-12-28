@@ -1,5 +1,5 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js, sql } from '../../run/model.ts'
+import { cluster, js, python, sql } from '../../run/model.ts'
 
 export default {
   137: [
@@ -48,28 +48,47 @@ console.log(won ? 'A is the leader now' : 'A stays a candidate')`,
   138: [
     hands(
       'A restart must not erase the vote',
-      'A server votes for B and restarts. If it forgets, it may vote again in the same term, and two leaders could win.',
-      python(
-        `save_vote = False  # try True
-disk = {}
-voted_for = None
+      'A votes for B, and then its power goes out for a moment. After the restart, C asks as well. It’s still the same term, and each server only has one vote.',
+      cluster(
+        `save_vote = False                    # try True
 
-def ask(candidate):
-    global voted_for
-    if voted_for in (None, candidate):
-        voted_for = candidate
-        if save_vote:
-            disk["vote"] = candidate
-        return "yes"
-    return "no"
+class Server(Node):
+    def start(self):
+        self.vote = self.disk.get("vote", "")
+        self.votes = 0
 
-print("B hears:", ask("B"))
-voted_for = disk.get("vote")  # the server restarts here
-print("C hears:", ask("C"))`,
-        'Write the vote to disk: set `save_vote` to `True`.',
-        'save_vote = False ~> save_vote = True',
-        'C hears: no',
+    def stand(self):
+        self.vote, self.votes = self.name, 1
+        self.tell("vote_for_me")
+
+    def on_vote_for_me(self, sender):
+        if not self.vote:
+            self.vote = sender
+            if save_vote:
+                self.disk["vote"] = sender
+            self.send(sender, "yes")
+
+    def on_yes(self, sender):
+        self.votes += 1
+        if self.votes == 2:              # 2 of 3
+            print(self.name, "leads in term 5")`,
+        'Write the vote down before you give it. Set `save_vote` to `True`.',
+        'save_vote = False                    # try True ~> save_vote = True',
+        'leaders in term 5: 1',
+        `def scene():
+    machines(Server, "A B C")
+    delay(20)
+    lose("B>C")
+    at(10, "B", "stand")
+    crash("A", 70)
+    restart("A", 100)
+    at(130, "C", "stand")
+    watch("vote disk.vote")
+    stop(220)
+def end():
+    return f"leaders in term 5: {sum(n.votes >= 2 for n in nodes)}"`,
       ),
+      'Two leaders in one term, because one server forgot a single word. That’s why Raft always writes the vote to disk first.',
     ),
     hands(
       'Who can still vote for B?',
@@ -306,24 +325,50 @@ print("After the split, open entries give way to final ones.")`,
     ),
     hands(
       'May the lonely leader answer reads?',
-      'It still thinks it’s in charge. If it answers from memory, the answer may be old. A quick round of “do you still follow me?” protects against that.',
-      js(
-        `const askFirst = false // try true
-const oldLeader = { x: 'old', followers: 1 }
-const newLeader = { x: 'new', followers: 2 }
+      'A was the leader, and now it’s cut off together with B. On the other side, C has long been elected and has written something new. Both are asked for the value.',
+      cluster(
+        `ask_first = False                    # try True
 
-function read(leader) {
-  const group = leader.followers + 1
-  // Without a majority behind you, someone else may be in charge.
-  if (askFirst && group <= 5 / 2) return 'no answer, I may be alone'
-  return leader.x
-}
-console.log('ask the old leader:', read(oldLeader))
-console.log('ask the new leader:', read(newLeader))`,
-        'Turn the check on: set `askFirst` to `true`.',
-        'const askFirst = false ~> const askFirst = true',
-        'I may be alone',
+class Server(Node):
+    def read(self):
+        self.with_me = 1
+        if ask_first:
+            self.tell("still_with_me")
+        self.after(80, "answer")
+
+    def on_still_with_me(self, sender):
+        if self.leader == sender:
+            self.send(sender, "yes")
+
+    def on_yes(self, sender):
+        self.with_me += 1
+
+    def answer(self):
+        alone = ask_first and self.with_me < 3
+        says = "ask someone else" if alone else self.value
+        print(self.name, "says:", says)`,
+        'Count your followers before you answer. Set `ask_first` to `True`.',
+        'ask_first = False                    # try True ~> ask_first = True',
+        'A says: ask someone else',
+        `def begin(self):
+    self.value, self.leader = "old", "A"
+def new_leader(self):
+    self.leader, self.value = self.name, "new"
+    self.tell("i_lead", "new")
+def on_i_lead(self, sender, value):
+    self.leader, self.value = sender, value
+def scene():
+    Server.start, Server.new_leader, Server.on_i_lead = begin, new_leader, on_i_lead
+    machines(Server, "A B C D E")
+    delay(20)
+    split("A B", 10)
+    at(40, "C", "new_leader")
+    at(120, "A", "read")
+    at(120, "C", "read")
+    watch("value leader")
+    stop(240)`,
       ),
+      'A isn’t lying. It just doesn’t know that it’s been replaced. Two short questions are enough to find out.',
     ),
   ],
 } as Record<number, [Page, Page]>

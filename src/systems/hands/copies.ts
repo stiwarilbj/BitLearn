@@ -1,5 +1,5 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js, sql } from '../../run/model.ts'
+import { cluster, js, python, sql } from '../../run/model.ts'
 
 export default {
   105: [
@@ -68,29 +68,47 @@ if applied < received:
       ),
     ),
     hands(
-      'The path of one change',
-      `From the leader to a reader, a change passes four stations. Skip one, and the last step finds nothing.
+      'Say “got it” only when it’s true',
+      'The leader sends a change, and copy B says “got it”. Ten milliseconds later, B crashes and starts again. What’s left of it?',
+      cluster(
+        `write_first = False                  # try True
 
-The order matters: a copy that says “applied” before writing the log would lose the change in a crash.`,
-      python(
-        `path = ["send", "store in log", "apply", "read"]
-network, log, data = [], [], "v5"
+class Copy(Node):
+    def start(self):
+        # After a restart, only the disk is left
+        self.log = self.disk.get("log", ["v5"])
 
-for step in path:
-    if step == "send":
-        network.append("v6")
-    if step == "store in log" and network:
-        log.append(network.pop())
-    if step == "apply" and log:
-        data = log.pop()  # only now does the data change
-    if step == "read":
-        print("reader sees:", data)
-    else:
-        print(step, "-> network", network, "log", log, "data", data)`,
-        'Forget to apply: remove `"apply", ` from the list.',
-        '"store in log", "apply", "read" ~> "store in log", "read"',
-        'reader sees: v5',
+    def on_change(self, leader, text):
+        self.log = self.log + [text]
+        if write_first:
+            self.save()
+        self.send(leader, "got_it")
+        self.after(30, "save")           # the disk has time
+
+    def save(self):
+        self.disk["log"] = self.log`,
+        'Write to the disk before you say anything. Set `write_first` to `True`.',
+        'write_first = False                  # try True ~> write_first = True',
+        'the leader counts on B, and B has v6',
+        `class Leader(Node):
+    def start(self):
+        self.after(20, "change")
+    def change(self):
+        self.send("B", "change", "v6")
+    def on_got_it(self, sender):
+        print("the leader hears: got it")
+def scene():
+    machines(Leader, "Leader")
+    machines(Copy, "B")
+    delay(30)
+    crash("B", 60)
+    restart("B", 120)
+    watch("log disk.log")
+    stop(200)
+def end():
+    return f"the leader counts on B, and B has {node('B').log[-1]}"`,
       ),
+      '“Got it” is a promise. So the log comes first, and then the answer.',
     ),
   ],
   107: [
@@ -217,21 +235,54 @@ if not went_back:
   111: [
     hands(
       'The leader is gone',
-      'A confirmed version 17 and then disappeared. The copies that are left don’t all have it. What may the system answer now?',
-      python(
-        `left = {"B": 15, "C": 16}  # versions, try 17 for C
-promised = 17
+      'A has confirmed version 3, because C had it as well. Version 3 never got to B. Then A crashes, and B is the first to notice. May B simply take over?',
+      cluster(
+        `newest_wins = False                  # try True
 
-ready = [name for name, v in left.items() if v >= promised]
-if ready:
-    print(ready[0], "answers with v" + str(left[ready[0]]))
-else:
-    # An honest "not now" keeps the promise. An old value breaks it.
-    print("please wait, nobody left has v" + str(promised))`,
-        'One copy catches up: set C to `17`.',
-        '"C": 16 ~> "C": 17',
-        'C answers with v17',
+class Copy(Node):
+    def start(self):
+        self.version, self.leader = 0, "A"
+
+    def on_write(self, sender, version):
+        self.version = version
+
+    def no_pulse(self):                  # A is silent
+        if self.leader == "A":
+            self.tell("may_i_lead", self.version)
+
+    def on_may_i_lead(self, sender, version):
+        if newest_wins and version < self.version:
+            print(self.name, "to", sender + ": I know more than you")
+        else:
+            self.leader = sender
+            self.send(sender, "yes")
+
+    def on_yes(self, sender):
+        self.leader = self.name`,
+        'Only agree if the other one knows at least as much. Set `newest_wins` to `True`.',
+        'newest_wins = False                  # try True ~> newest_wins = True',
+        'C leads, and it has version 3',
+        `def write(self, version):
+    self.version = version
+    self.tell("write", version)
+def scene():
+    Copy.write = write
+    machines(Copy, "A B C")
+    delay(20)
+    for v in (1, 2, 3):
+        at(v * 40, "A", "write", v)
+    split("B", 115)
+    heal(150)
+    crash("A", 160)
+    at(220, "B", "no_pulse")
+    at(300, "C", "no_pulse")
+    watch("version leader")
+    stop(380)
+def end():
+    boss = node(node("B").leader)
+    return f"{boss.name} leads, and it has version {boss.version}"`,
       ),
+      'The first one to notice isn’t the right one. The right one is whoever has everything that’s been confirmed.',
     ),
     hands(
       'Wait, then ask again',

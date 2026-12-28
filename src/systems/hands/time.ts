@@ -1,5 +1,5 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js } from '../../run/model.ts'
+import { cluster, js, python } from '../../run/model.ts'
 
 export default {
   97: [
@@ -125,21 +125,49 @@ console.log('legal:', legal)`,
   100: [
     hands(
       'Jump ahead when you have to',
-      'Your counter says 4, and a message arrives with 9. You take the larger number and add one. That way, the receipt always gets a higher number than the sending.',
-      python(
-        `counter = 4
-stamp = 9  # on the message, try 2
+      'Three servers count their events, each for itself. B is the busiest one. When it writes to the others, an effect suddenly gets a lower number than its cause.',
+      cluster(
+        `jump = False                         # try True
 
-# The one line that makes Lamport clocks work:
-counter = max(counter, stamp) + 1
-print("after receiving:", counter)
+class Server(Node):
+    def start(self):
+        self.count = 0
 
-counter += 1  # any later event just counts on
-print("your next event:", counter)`,
-        'A message from the past: set `stamp` to `2`.',
-        'stamp = 9 ~> stamp = 2',
-        'after receiving: 5',
+    def work(self):
+        self.count += 1
+
+    def write_to(self, friend):
+        self.count += 1
+        self.send(friend, "letter", self.count)
+
+    def on_letter(self, sender, stamp):
+        if jump:                         # the whole trick
+            self.count = max(self.count, stamp)
+        self.count += 1
+        fits = self.count > stamp
+        print(f"sent as {stamp}, received as {self.count}",
+              "" if fits else "<- wrong way around")
+        wrong.append(not fits)`,
+        'Let them jump to the larger number first. Set `jump` to `True`.',
+        'jump = False                         # try True ~> jump = True',
+        '/^every effect has the higher number$/',
+        `wrong = []
+def scene():
+    wrong.clear()
+    machines(Server, "A B C")
+    delay(30)
+    for t in (10, 20, 30, 40):
+        at(t, "B", "work")
+    at(60, "B", "write_to", "A")
+    at(120, "A", "write_to", "C")
+    at(170, "C", "write_to", "B")
+    watch("count")
+    stop(230)
+def end():
+    n = sum(wrong)
+    return f"{n} letters are the wrong way around" if n else "every effect has the higher number"`,
       ),
+      'One line, and the numbers follow the arrows in the picture. No clock was needed for it.',
     ),
     hands(
       'The next send',

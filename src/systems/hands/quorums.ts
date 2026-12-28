@@ -1,5 +1,5 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js, sql } from '../../run/model.ts'
+import { cluster, js, python, sql } from '../../run/model.ts'
 
 export default {
   129: [
@@ -120,23 +120,46 @@ WHERE version < ~> -- WHERE version <`,
   132: [
     hands(
       'Which group may go on?',
-      'The network splits five servers into groups. A group may go on if it has more than half of all servers. Two groups can’t both have that.',
-      python(
-        `groups = ["ABC", "DE"]  # try "AB", "CD", "E"
-everyone = 5
+      'At 50 ms, the network splits: A, B, and C on one side, D and E on the other. Then somebody writes on each side. How many copies does a write need?',
+      cluster(
+        `needed = 2                           # try 3
 
-going_on = []
-for group in groups:
-    # More than half of all servers, not of those you can see
-    enough = len(group) > everyone / 2
-    print(group, "goes on" if enough else "stops")
-    if enough:
-        going_on.append(group)
-print("in charge:", going_on or "nobody")`,
-        'Split them another way: use `["AB", "CD", "E"]`.',
-        '["ABC", "DE"] ~> ["AB", "CD", "E"]',
-        'nobody',
+class Server(Node):
+    def start(self):
+        self.value = "old"
+
+    def write(self, value):
+        self.new, self.copies = value, 1
+        self.tell("store", value)
+        self.after(100, "result")
+
+    def on_store(self, sender, value):
+        self.send(sender, "stored")
+
+    def on_stored(self, sender):
+        self.copies += 1
+        if self.copies == needed:
+            self.value = self.new
+
+    def result(self):
+        done = "done" if self.value == self.new else "refused"
+        print(self.new, "has", self.copies, "of 5 copies:", done)`,
+        'Ask for more than half of all five. Set `needed` to `3`.',
+        'needed = 2                           # try 3 ~> needed = 3',
+        'only blue is true',
+        `def scene():
+    machines(Server, "A B C D E")
+    delay(20)
+    split("A B C", 50)
+    at(80, "A", "write", "blue")
+    at(80, "E", "write", "red")
+    watch("value")
+    stop(220)
+def end():
+    true = sorted({n.value for n in nodes} - {"old"})
+    return f"only {true[0]} is true" if len(true) == 1 else "two truths: " + " and ".join(true)`,
       ),
+      'Two groups can’t both have more than half. So the smaller side has to say no, however painful that is.',
     ),
     hands(
       'Reading is easier than writing',

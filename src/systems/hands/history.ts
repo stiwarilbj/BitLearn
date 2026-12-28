@@ -1,5 +1,5 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js, sql } from '../../run/model.ts'
+import { cluster, js, python, sql } from '../../run/model.ts'
 
 export default {
   113: [
@@ -156,24 +156,43 @@ console.log('valid histories:', valid.length)`,
   117: [
     hands(
       'Never show an answer without the question',
-      'A feed may show things in any order, as long as nothing appears before what it reacts to. Let the program judge a few feeds.',
-      python(
-        `reacts_to = {"reply": "photo"}
-feed = ["photo", "weather", "reply"]  # move "photo" to the end
+      'Ana posts a photo, and Ben answers right away. The photo takes a detour on its way to Cleo, so Ben’s reply is there first.',
+      cluster(
+        `wait_for_photo = False               # try True
 
-shown = set()
-problems = 0
-for post in feed:
-    needs = reacts_to.get(post)
-    if needs and needs not in shown:
-        print(post, "came too early, it needs the", needs)
-        problems += 1
-    shown.add(post)
-print("problems:", problems)`,
-        'Judge a broken one: move `"photo"` to the end.',
-        'feed = ["photo", "weather", "reply"] ~> feed = ["weather", "reply", "photo"]',
-        'reply came too early',
+class Phone(Node):
+    def start(self):
+        self.feed, self.early = [], []
+
+    def post(self):
+        self.feed.append("photo")
+        self.tell("photo")
+
+    def on_photo(self, sender):
+        self.feed.append("photo")
+        if self.name == "Ben":
+            self.tell("reply", "photo")  # it needs the photo
+        self.feed += self.early          # now it can be shown
+
+    def on_reply(self, sender, needs):
+        if wait_for_photo and needs not in self.feed:
+            self.early.append("reply")
+        else:
+            self.feed.append("reply")`,
+        'Hold the reply back until the photo’s there. Set `wait_for_photo` to `True`.',
+        'wait_for_photo = False               # try True ~> wait_for_photo = True',
+        'Cleo sees: photo, then reply',
+        `def scene():
+    machines(Phone, "Ana Ben Cleo")
+    delay(20)
+    delay(110, 110, "Ana>Cleo")
+    at(10, "Ana", "post")
+    watch("feed early")
+    stop(180)
+def end():
+    return "Cleo sees: " + ", then ".join(node("Cleo").feed)`,
       ),
+      'The message carries what it depends on. So a phone can tell by itself whether it’s too early.',
     ),
     hands(
       'Each copy in its own order',

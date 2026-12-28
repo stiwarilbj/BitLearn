@@ -1,5 +1,5 @@
 import { hands, lab, type Page } from '../../read/model.ts'
-import { python, js, sql } from '../../run/model.ts'
+import { cluster, js, python, sql } from '../../run/model.ts'
 
 export default {
   153: [
@@ -52,23 +52,50 @@ console.log('lost:', lost)`,
   154: [
     hands(
       'Done, but nobody heard it',
-      'The worker finishes and wants to confirm. The confirmation gets lost, so the broker hands out the same job again.',
-      python(
-        `lost_confirmations = 1  # try 0
-emails = 0
+      'A worker sends out three emails. Each job takes 20 ms, and in the middle of the second one, it crashes. When should it have told the broker, “It’s done”?',
+      cluster(
+        `confirm = "before"                   # try "after"
 
-attempt = 0
-confirmed = False
-while not confirmed:
-    attempt += 1
-    emails += 1  # the work happens every time
-    confirmed = attempt > lost_confirmations
-    print("attempt", attempt, "- confirmed:", confirmed)
-print("emails sent:", emails)`,
-        'Lose none: set `lost_confirmations` to `0`.',
-        'lost_confirmations = 1 ~> lost_confirmations = 0',
-        'emails sent: 1',
+class Worker(Node):
+    def on_job(self, broker, number):
+        if confirm == "before":
+            self.send(broker, "done", number)
+        self.after(20, "work", broker, number)
+
+    def work(self, broker, number):
+        emails.append(number)
+        print("email", number, "is out")
+        if confirm == "after":
+            self.send(broker, "done", number)`,
+        'Confirm only when the work’s finished. Set `confirm` to `"after"`.',
+        'confirm = "before"                   # try "after" ~> confirm = "after"',
+        'emails: 1, 2, 3',
+        `emails = []
+class Broker(Node):
+    def start(self):
+        self.job = 1
+        self.give(1)
+    def give(self, number):
+        if number == self.job and number <= 3:
+            self.send("Worker", "job", number)
+            self.after(120, "give", number)     # no answer? Again
+    def on_done(self, sender, number):
+        if number == self.job:
+            self.job += 1
+            self.give(self.job)
+def scene():
+    emails.clear()
+    machines(Broker, "Broker")
+    machines(Worker, "Worker")
+    delay(10)
+    crash("Worker", 65 if confirm == "after" else 45)
+    restart("Worker", 90)
+    watch("job")
+    stop(420)
+def end():
+    return "emails: " + ", ".join(map(str, emails))`,
       ),
+      'Too early, and a crash loses the job. Afterward, it’s never lost. In return, it can come twice, if only the confirmation was lost.',
     ),
     hands(
       'Count the extra runs',
