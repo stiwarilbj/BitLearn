@@ -8,9 +8,10 @@ import decide from './decide.ts'
 import room from './room.ts'
 import thousand from './thousand.ts'
 import rivers from './rivers.ts'
+import mountains from './mountains.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
-  { ...plan, ...shapes, ...store, ...log, ...decide, ...room, ...thousand, ...rivers },
+  { ...plan, ...shapes, ...store, ...log, ...decide, ...room, ...thousand, ...rivers, ...mountains },
   tries,
 )

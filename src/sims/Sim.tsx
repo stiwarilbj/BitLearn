@@ -1004,6 +1004,14 @@ const views: { [K in SimName]: View<K> } = {
   tworivers: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.TworiversSim }))),
   sixtyseconds: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.SixtysecondsSim }))),
   tenfold: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.TenfoldSim }))),
+  kingdoms: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.KingdomsSim }))),
+  leaderhome: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.LeaderhomeSim }))),
+  honestclock: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.HonestclockSim }))),
+  hybrid: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.HybridSim }))),
+  pastread: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.PastreadSim }))),
+  tworealms: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.TworealmsSim }))),
+  sunnydays: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.SunnydaysSim }))),
+  fivetables: lazy(() => import('./Ranges.tsx').then((m) => ({ default: m.FivetablesSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

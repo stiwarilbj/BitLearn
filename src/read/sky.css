@@ -342,3 +342,7 @@
 .sk-ring .key.hot circle {
   fill: #ff8f3d;
 }
+/* The last number of a scale ends where the scale ends */
+.sk-bands .scale small.last {
+  transform: translateX(-100%);
+}

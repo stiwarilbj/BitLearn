@@ -1800,6 +1800,17 @@ export const moves = {
     'Just take the newest weather there is > A flash waits for its weather=5 > Weather is kept for=3',
   '2077 From the camera to the phone':
     'on the mountain > Collect flashes for=2 > compare with known satellites > on the phone, and again if nobody answers',
+  '2078 Cut the kingdom': 'Cut before D > Cut before Mi > Cut before Mu',
+  '2079 Follow the darkness': 'The leader moves to wherever it’s night > Think about it every=1',
+  '2080 Admit it, and wait': 'Each one admits=4 > Wait until the stamp is certainly in the past',
+  '2081 Three clocks, one conversation':
+    'Never behind what you’ve just read > Hilo answers > Palma answers > Hilo answers > Andes answers',
+  '2082 How old may it be?': 'Show me Mira, as of=2 > Keep old versions for=2',
+  '2083 Crash it at the worst moment':
+    'Drafts first, and one record that decides > Open a record > Draft in the Andes > The program crashes > Elin reads both > Start again > Open a record > Draft in the Andes > Draft in Hilo > Record: done > The program crashes > Elin reads both',
+  '2084 A year of waiting': 'the nearest copy > a majority of the copies',
+  '2085 Five tables, four ways to live':
+    'Schedule/each row at home > Star names/copies everywhere > Accounts/copies everywhere > Flash counts/each for itself',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

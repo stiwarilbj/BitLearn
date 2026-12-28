@@ -105,4 +105,16 @@ export const terms: Record<string, string> = {
   state: 'What a program has in its memory: its counts, its lists, whatever it has learned so far.',
   checkpoint: 'A saved photo of the state, together with the bookmarks that belong to it.',
   backpressure: 'Whoever can’t keep up slows down the one in front, step by step, back to the source.',
+  // One database, five mountains
+  range:
+    'A sorted piece of a table, for example all stars from A to C, with its own copies and its own leader.',
+  'commit wait': 'A short pause before “done”, until the stamp of a write is certainly in the past.',
+  'external consistency':
+    'If one change was finished before another one began, the database puts them in this order, too.',
+  'hybrid clock':
+    'A stamp made of a time and a small counter. It never goes back behind what it has read.',
+  mvcc: 'Several versions of each value are kept, so that you can read the state at a certain moment.',
+  snapshot: 'Everything as it was at one single moment.',
+  pacelc:
+    'If the line is cut: available or consistent? Else: quick or consistent? The second one counts every day.',
 }

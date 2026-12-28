@@ -1114,6 +1114,14 @@ export type Sims = {
   tworivers: {}
   sixtyseconds: {}
   tenfold: {}
+  kingdoms: {}
+  leaderhome: {}
+  honestclock: {}
+  hybrid: {}
+  pastread: {}
+  tworealms: {}
+  sunnydays: {}
+  fivetables: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7152,6 +7160,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Ten minutes with ten times as many flashes, and three things that help',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'worst crashed tricks',
+  },
+  kingdoms: {
+    name: 'A thousand small kingdoms',
+    about: 'Cut a table into ranges and give each of them to a server',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'largest worst ranges',
+  },
+  leaderhome: {
+    name: 'Where does the leader live?',
+    about: 'Follow the night around the world, or stay in one place',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'mean moves follow',
+  },
+  honestclock: {
+    name: 'A clock that admits it',
+    about: 'Two writes, two clocks, and a short wait that puts them in order',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'drift right wait honest',
+  },
+  hybrid: {
+    name: 'Part time, part counter',
+    about: 'Three clocks that disagree, and stamps that never run backward',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'notes back writers ahead',
+  },
+  pastread: {
+    name: 'Read the past',
+    about: 'How old may the answer be? Then any copy can give it to you',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'ms age keep space home',
+  },
+  tworealms: {
+    name: 'A change in two kingdoms',
+    about: 'Crash a swap at any moment, and see what a reader gets',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'kept undone mixed safe',
+  },
+  sunnydays: {
+    name: 'What are you waiting for?',
+    about: 'A year of waiting: 361 sunny days and four with a cut line',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'sunny wrong trips page',
+  },
+  fivetables: {
+    name: 'One catalog for five mountains',
+    about: 'Decide for five tables where they live',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'fits',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

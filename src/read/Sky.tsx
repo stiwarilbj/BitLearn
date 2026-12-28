@@ -100,7 +100,7 @@ export function BandView({
         <b />
         <div>
           {ticks.map(([x, say], i) => (
-            <small key={i} style={{ left: at(x) }}>
+            <small key={i} className={x > end * 0.94 ? 'last' : undefined} style={{ left: at(x) }}>
               {say}
             </small>
           ))}
