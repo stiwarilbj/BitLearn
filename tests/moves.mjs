@@ -1865,6 +1865,17 @@ export const moves = {
     'Switch the old way off in=3 > Count who’s still using it > Write to these people personally > Switch it off for an hour, announced',
   '2117 8,000 ranges by spring':
     'Ranges in the first wave=1 > Each wave is larger than the last one=2 > Compare after each wave, and stop at the first difference',
+  '2118 Four people, one telescope':
+    'Both in one step > People who want it=3 > One of them may lose the connection',
+  '2119 Play the bad nights':
+    'Nights=4 > How rough is it?=3 > Send it again if there’s no answer > Skip numbers that are already there > Store it first, then say “thanks”',
+  '2120 Catch the database': 'Kai saw/9.4 > Thabo saw/9.1',
+  '2121 The cellar’s empty': 'Let through to the database at most=900',
+  '2122 One goes dark': 'Places=5 > Machines in each=15',
+  '2123 Five minutes':
+    'What it’s for > Three numbers > Four boxes and their arrows > The way of one flash > What happens when the line’s cut > One decision, and what it costs',
+  '2124 Open the domes':
+    'A number on each alert > An outbox on each mountain > Three machines that vote > Important ones first > Counters in place of clocks > A second place that’s always ready > New versions in waves > Open the domes',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

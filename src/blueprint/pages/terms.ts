@@ -146,4 +146,13 @@ export const terms: Record<string, string> = {
   'feature flag': 'A switch that turns something on or off within seconds, without a new version.',
   'shadow traffic':
     'Real questions also go to the new system. Its answers are only compared, never shown.',
+  // Would it hold?
+  'model checking':
+    'A program tries every step from every possible situation and shows the shortest way to break a promise.',
+  seed: 'A number from which all the chance in a run is made. The same seed always gives the same run.',
+  linearizable:
+    'Everything looks as if there were one copy, and each request happened at one moment between question and answer.',
+  'metastable failure':
+    'The cause is gone, but the system keeps itself down, because the effect feeds itself.',
+  'decision record': 'Half a page that says what was decided, why, and what it costs.',
 }

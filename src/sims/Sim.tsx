@@ -1044,6 +1044,13 @@ const views: { [K in SimName]: View<K> } = {
   splitfull: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.SplitfullSim }))),
   switchoff: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.SwitchoffSim }))),
   springcatalog: lazy(() => import('./Remodel.tsx').then((m) => ({ default: m.SpringcatalogSim }))),
+  everystate: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.EverystateSim }))),
+  thousandnights: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.ThousandnightsSim }))),
+  anystory: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.AnystorySim }))),
+  emptycellar: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.EmptycellarSim }))),
+  oneless: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.OnelessSim }))),
+  fiveminutes: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.FiveminutesSim }))),
+  firstlight: lazy(() => import('./Hold.tsx').then((m) => ({ default: m.FirstlightSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

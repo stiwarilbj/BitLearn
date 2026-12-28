@@ -1154,6 +1154,13 @@ export type Sims = {
   splitfull: {}
   switchoff: {}
   springcatalog: {}
+  everystate: {}
+  thousandnights: {}
+  anystory: {}
+  emptycellar: {}
+  oneless: {}
+  fiveminutes: {}
+  firstlight: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7432,6 +7439,49 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: '8,000 ranges in waves, and one in forty has a peculiarity',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'weeks hurt',
+  },
+  everystate: {
+    name: 'Every order there is',
+    about:
+      'A small checker tries all steps from all situations and shows the shortest way to break the promise',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'people crash broken',
+  },
+  thousandnights: {
+    name: 'A thousand nights in a minute',
+    about: 'Play the same rough night again and again, each one from its own number',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'nights bad trouble',
+  },
+  anystory: {
+    name: 'Does any story fit?',
+    about: 'Change what people saw, and look for an order that explains it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'fits old',
+  },
+  emptycellar: {
+    name: 'It won’t come back by itself',
+    about: 'The cache was empty for a moment. Get the system back on its feet',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'back visitors away',
+  },
+  oneless: {
+    name: 'One place less',
+    about: 'Be ready for a dark place without having to order anything',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'missing cost desk',
+  },
+  fiveminutes: {
+    name: 'Five minutes for a stranger',
+    about: 'Say the right things in the right order, before the time is up',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'clear lost time',
+  },
+  firstlight: {
+    name: 'First light',
+    about: 'One night, seven things that go wrong, and fourteen weeks to prepare',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'hurt cost',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

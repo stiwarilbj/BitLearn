@@ -1695,3 +1695,131 @@
   height: 15px;
   border-radius: 3px;
 }
+.nw-states {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 84px;
+}
+.nw-states i {
+  flex: 1;
+  max-width: 22px;
+  border: 1.5px solid #15171b;
+  border-radius: 7px;
+  background: #c7b2fa;
+}
+.nw-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.nw-dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #7ee2ad;
+}
+.nw-dots[data-many] {
+  gap: 2px;
+}
+.nw-dots[data-many] i {
+  width: 7px;
+  height: 7px;
+}
+.nw-dots i[data-bad] {
+  background: #ff7a63;
+}
+.nw-dots i[data-on] {
+  outline: 2px solid var(--ink);
+}
+.nw-tale {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 540px;
+  margin: 6px auto;
+}
+.nw-tale > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  font-size: 14px;
+}
+.nw-tale span {
+  position: relative;
+  height: 38px;
+  border-bottom: 1.5px solid var(--line);
+}
+.nw-tale i {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  height: 24px;
+  border: 1.5px solid #15171b;
+  border-radius: 7px;
+  background: #8ee3ee;
+  color: #15171b;
+  font-weight: 700;
+  font-size: 12.5px;
+  font-style: normal;
+  line-height: 21px;
+  text-align: center;
+  white-space: nowrap;
+}
+.nw-tale i[data-how='write'] {
+  background: #c7b2fa;
+}
+.nw-tale em {
+  position: absolute;
+  bottom: -8px;
+  width: 19px;
+  height: 19px;
+  margin-left: -10px;
+  border: 1.5px solid #15171b;
+  border-radius: 50%;
+  background: #ffd24a;
+  color: #15171b;
+  font-weight: 700;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 16px;
+  text-align: center;
+}
+.nw-seats.six {
+  grid-template-columns: repeat(6, 1fr);
+}
+.nw-talk {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  max-width: 480px;
+  height: 34px;
+  margin: 0 auto;
+}
+.nw-talk i {
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1.5px solid #15171b;
+  border-radius: 7px;
+  background: #7ee2ad;
+  color: #15171b;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 30px;
+  text-align: center;
+}
+.nw-talk i[data-how='bad'] {
+  background: #ff9e8c;
+}
+.nw-talk i[data-how='off'] {
+  background: #d9dbe0;
+}
+.nw-talk i[data-how='none'] {
+  border: 1.5px dashed var(--line);
+  background: none;
+}
