@@ -1692,6 +1692,15 @@ export const moves = {
   '1979 The pile in front of the committee': 'a colleague, plus',
   '1980 Build the whole line':
     'Wait for a > Style and > Small tests > Click through > Test station > First cabin > Comes down > Big tests > Send twenty',
+  '1981 Draw the missing lines':
+    'ferry.txt > ferry_final.txt > ferry_final.txt > ferry_kofi.txt > ferry_final.txt > ferry_final_v2 > ferry_final_v2 > ferry_final_FINAL > ferry_kofi.txt > ferry_new > ferry_new > ferry_final_v3 > ferry_final.txt > ferry_final (1)',
+  '1982 Sort one messy evening':
+    'And somebody waits > With the light > Commit > not paper goats > Commit > Paper Boats now > Commit',
+  '1983 Change one letter in the past': 'Softer drums > Its message~Softer~Louder',
+  '1984 Follow a line back in time': 'Look past > So I count the lights',
+  '1985 Three mishaps, four commands':
+    'git restore > A typo in the message > git commit > A bad idea > git revert',
+  '1986 Three days, one wrong command': 'after each commit > A commit every=2 > Days until=40',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

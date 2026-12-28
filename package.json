@@ -23,6 +23,7 @@
     "test:concurrency": "node --experimental-strip-types tests/concurrency-browser.mjs",
     "test:gpu": "node --experimental-strip-types tests/gpu-browser.mjs",
     "test:cicd": "node --experimental-strip-types tests/cicd-browser.mjs",
+    "test:git": "node --experimental-strip-types tests/git-browser.mjs",
     "test:cloud": "node --experimental-strip-types tests/cloud-browser.mjs",
     "test:networking": "node --experimental-strip-types tests/networking-browser.mjs",
     "test:net": "node --experimental-strip-types tests/net-browser.mjs",

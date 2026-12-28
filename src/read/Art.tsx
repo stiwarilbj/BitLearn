@@ -25,6 +25,7 @@ import { BoxesArt, FilmArt, StatesArt, TwigArt } from './Twigs'
 import { KnotsArt, PlaneArt, ShiftsArt, StageArt } from './Strings'
 import { CrewArt, DieArt, MosaicArt, RoofArt, TablesArt, TrolleyArt } from './Stones'
 import { CrateArt, FleetArt, JobsArt, RideArt, TrunkArt } from './Cable'
+import { PastArt, RequestArt, SheetsArt, TraysArt, VaultArt } from './Tape'
 import { Atlas, Bits, Cascade, Letter, Nest } from './Net'
 import { Beats, Glimpse, Hills, React, Slices, Strokes } from './People'
 import { Wire } from './Wire'
@@ -619,6 +620,16 @@ export function Illustration({ a }: { a: Art }) {
       return <FilmArt a={a} />
     case 'stage':
       return <StageArt a={a} />
+    case 'past':
+      return <PastArt a={a} />
+    case 'trays':
+      return <TraysArt a={a} />
+    case 'sheets':
+      return <SheetsArt a={a} />
+    case 'vault':
+      return <VaultArt a={a} />
+    case 'request':
+      return <RequestArt a={a} />
     case 'ride':
       return <RideArt a={a} />
     case 'jobs':

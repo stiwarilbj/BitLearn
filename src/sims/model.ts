@@ -1037,6 +1037,12 @@ export type Sims = {
   sickrobot: {}
   signature: {}
   wholeline: {}
+  eleven: {}
+  boxpack: {}
+  fingerprint: {}
+  heatsong: {}
+  fourways: {}
+  wrongcommand: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6619,6 +6625,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Put a pipeline together and send twenty changes through it',
     course: 'CI/CD',
     numbers: 'minutes hurt sent',
+  },
+  eleven: {
+    name: 'Eight files, one family',
+    about: 'Compare copies of a song and draw the lines that the folder has lost',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'links looks',
+  },
+  boxpack: {
+    name: 'Pack the next commit',
+    about: 'Sort one messy evening into commits that are about one thing each',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'clean mixed leaked',
+  },
+  fingerprint: {
+    name: 'Names made from content',
+    about: 'Change one letter in an old commit, and watch every name after it change',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'new first last',
+  },
+  heatsong: {
+    name: 'Who touched this line?',
+    about: 'Travel through nine commits and follow one line back to its first wording',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'kofi steps at',
+  },
+  fourways: {
+    name: 'Four commands that undo something',
+    about: 'Undo three mishaps with real commands, and see what the others get',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'fixed',
+  },
+  wrongcommand: {
+    name: 'Three days, and the wrong command',
+    about: 'Choose how often you commit and push, then lose everything and count what comes back',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'lost day every',
   },
 }
 export type Sim<K extends SimName = SimName> = {

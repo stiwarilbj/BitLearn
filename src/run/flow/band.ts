@@ -1,8 +1,8 @@
 import type { Event } from '../model.ts'
 import { session, type Hands, type Session } from '../shell.ts'
-import { mark, sketch, slips, type Film, type Frame, type Request } from './film.ts'
-import { gitTool } from './git.ts'
-import { hub, type Hub, type Rules } from './hub.ts'
+import { mark, sketch, slips, type Film, type Frame, type Place, type Request } from './film.ts'
+import { gitTool, type Git } from './git.ts'
+import { hub, type Hub, type Rules, type Store } from './hub.ts'
 
 // A shell in the songs of a small band, with git. The setup describes how the history came about:
 //   @git                       one folder, ~/songs, on Tilda’s laptop
@@ -24,6 +24,9 @@ type Scene = {
   end: string[]
   plan: boolean
   film: (say: string) => void
+  look: () => Frame
+  git: Git
+  hub: Store
   frames: Frame[]
   roll: boolean
   kind: Film['kind'] | 'none'
@@ -58,6 +61,9 @@ export function stage(before: string): Scene {
     end: [],
     plan: false,
     film: (x) => film(x),
+    look: () => shot(''),
+    git,
+    hub: github,
     frames: [],
     roll: false,
     kind,
@@ -317,6 +323,24 @@ export function stage(before: string): Scene {
   last = shot('')
   scene.frames.push(last)
   return scene
+}
+// For the simulators: the same songs after a list of commands, and what each command said
+export type Played = {
+  places: Place[]
+  said: { code: string; text: string; bad: boolean }[]
+  read: (path: string) => string | undefined
+  scene: Scene
+}
+export function play(before: string, commands: string[] = []): Played {
+  const scene = stage(before),
+    said = commands.map((code) => {
+      const text = scene.sh
+        .run(code, false)
+        .map((e) => e.out ?? e.error?.text ?? '')
+        .join('\n')
+      return { code, text, bad: scene.sh.code() !== 0 }
+    })
+  return { places: scene.look().places, said, read: (p) => scene.sh.text(p), scene }
 }
 // What there is to see before the program runs
 export const opening = (before: string): Film | undefined => {

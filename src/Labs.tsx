@@ -35,6 +35,7 @@ import {
   concurrency,
   gpu,
   pipelines,
+  versions,
   databases,
   type Course,
 } from './courses'
@@ -68,6 +69,8 @@ import { gpuLinks } from './gpu/course'
 import { GpuIcon } from './gpu/Art'
 import { cicdLinks } from './cicd/course'
 import { CicdIcon } from './cicd/Art'
+import { gitLinks } from './git/course'
+import { GitIcon } from './git/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -92,6 +95,7 @@ const CompilerStudio = lazy(() => import('./compiler/Studio'))
 const ConcurrencyStudio = lazy(() => import('./concurrency/Studio'))
 const GpuStudio = lazy(() => import('./gpu/Studio'))
 const CicdStudio = lazy(() => import('./cicd/Studio'))
+const GitStudio = lazy(() => import('./git/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
 const NetStudio = lazy(() => import('./net/Studio'))
@@ -169,6 +173,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^git-[0-5]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <GitStudio key={slug} unit={Number(slug.slice(4))} />
       </Suspense>
     )
   if (slug && /^cicd-[0-5]$/.test(slug))
@@ -385,6 +395,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + pipelines.path)}>
         <Network /> CI/CD concept map <ArrowRight />
+      </button>
+      <h2>{versions.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/git-0')}>
+        <GitIcon unit={0} job /> Version control interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + versions.path)}>
+        <Network /> Version control concept map <ArrowRight />
       </button>
       <h2>{gpu.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/gpu-0')}>
@@ -645,53 +662,55 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
   const links =
     course === databases
       ? databaseLinks
-      : course === pipelines
-        ? cicdLinks
-        : course === gpu
-          ? gpuLinks
-          : course === concurrency
-            ? concurrencyLinks
-            : course === compiler
-              ? compilerLinks
-              : course === native
-                ? nativeLinks
-                : course === harbor
-                  ? harborLinks
-                  : course === clouds
-                    ? cloudLinks
-                    : course === webapps
-                      ? webLinks
-                      : course === scale
-                        ? scaleLinks
-                        : course === networks
-                          ? networkLinks
-                          : course === internet
-                            ? netLinks
-                            : course === people
-                              ? hciLinks
-                              : course === commands
-                                ? terminalLinks
-                                : course === interfaces
-                                  ? uxLinks
-                                  : course === intelligence
-                                    ? aiLinks
-                                    : course === agents
-                                      ? agentLinks
-                                      : course === design
-                                        ? designLinks
-                                        : course === concepts
-                                          ? conceptLinks
-                                          : course === architecture
-                                            ? archLinks
-                                            : course === operating
-                                              ? osLinks
-                                              : course === language
-                                                ? languageLinks
-                                                : course === dsa
-                                                  ? interviewLinks
-                                                  : course === systems
-                                                    ? systemsLinks
-                                                    : machineLinks
+      : course === versions
+        ? gitLinks
+        : course === pipelines
+          ? cicdLinks
+          : course === gpu
+            ? gpuLinks
+            : course === concurrency
+              ? concurrencyLinks
+              : course === compiler
+                ? compilerLinks
+                : course === native
+                  ? nativeLinks
+                  : course === harbor
+                    ? harborLinks
+                    : course === clouds
+                      ? cloudLinks
+                      : course === webapps
+                        ? webLinks
+                        : course === scale
+                          ? scaleLinks
+                          : course === networks
+                            ? networkLinks
+                            : course === internet
+                              ? netLinks
+                              : course === people
+                                ? hciLinks
+                                : course === commands
+                                  ? terminalLinks
+                                  : course === interfaces
+                                    ? uxLinks
+                                    : course === intelligence
+                                      ? aiLinks
+                                      : course === agents
+                                        ? agentLinks
+                                        : course === design
+                                          ? designLinks
+                                          : course === concepts
+                                            ? conceptLinks
+                                            : course === architecture
+                                              ? archLinks
+                                              : course === operating
+                                                ? osLinks
+                                                : course === language
+                                                  ? languageLinks
+                                                  : course === dsa
+                                                    ? interviewLinks
+                                                    : course === systems
+                                                      ? systemsLinks
+                                                      : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

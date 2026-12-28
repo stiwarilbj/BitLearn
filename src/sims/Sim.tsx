@@ -928,6 +928,12 @@ const views: { [K in SimName]: View<K> } = {
   signature: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.SignatureSim }))),
   wholeline: lazy(() => import('./Summit.tsx').then((m) => ({ default: m.WholelineSim }))),
   bighall: lazy(() => import('./Streets.tsx').then((m) => ({ default: m.BighallSim }))),
+  eleven: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.ElevenSim }))),
+  boxpack: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.BoxpackSim }))),
+  fingerprint: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.FingerprintSim }))),
+  heatsong: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.HeatsongSim }))),
+  fourways: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.FourwaysSim }))),
+  wrongcommand: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.WrongcommandSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

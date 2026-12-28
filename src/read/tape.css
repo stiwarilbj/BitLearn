@@ -1,0 +1,539 @@
+/* Pictures of the course on version control */
+.tp-art {
+  width: 100%;
+  margin: 0;
+}
+.tp-art figcaption {
+  margin-top: 0.6em;
+  color: var(--soft);
+  font-size: 0.86em;
+  text-align: center;
+}
+/* The color of a person is the same in every picture. */
+[data-who] {
+  --hue: #4b515d;
+}
+[data-who='T'] {
+  --hue: #b4437c;
+}
+[data-who='K'] {
+  --hue: #2563c9;
+}
+[data-who='J'] {
+  --hue: #a35a00;
+}
+[data-who='A'] {
+  --hue: #0a7d63;
+}
+[data-who='S'] {
+  --hue: #6c4bd1;
+}
+.tp-face {
+  display: inline-grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--hue);
+  color: #fff;
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 720;
+  line-height: 1;
+}
+.tp-past,
+.tp-vault {
+  display: block;
+  width: 100%;
+  max-width: 530px;
+  margin: 0 auto;
+}
+.tp-past text,
+.tp-vault text {
+  fill: var(--ink);
+  stroke: none;
+  font:
+    600 12.5px 'Figtree Variable',
+    sans-serif;
+}
+.tp-past .edge,
+.tp-vault .edge {
+  fill: none;
+  stroke: #9aa1af;
+  stroke-width: 2.4;
+  marker-end: url(#tp-tip);
+}
+.tp-past .edge[data-ghost] {
+  stroke-dasharray: 3 4;
+}
+.tp-past marker path,
+.tp-vault marker path {
+  fill: #9aa1af;
+}
+.tp-past .stem {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 1.4;
+}
+.tp-knot > circle {
+  fill: var(--hue);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.tp-past .tp-knot .who {
+  fill: #fff;
+  font-weight: 720;
+  text-anchor: middle;
+}
+.tp-past .tp-knot .say {
+  font-weight: 540;
+  text-anchor: middle;
+}
+.tp-knot[data-ghost] > circle {
+  fill: var(--bg);
+  stroke: var(--hue);
+  stroke-dasharray: 3.5 3;
+}
+.tp-past .tp-knot[data-ghost] .who {
+  fill: var(--ink);
+}
+.tp-past .tp-knot[data-ghost] .say {
+  fill: var(--soft);
+  text-decoration: line-through;
+}
+.tp-knot[role='button'] {
+  cursor: pointer;
+}
+.tp-knot > .reach {
+  fill: transparent;
+  stroke: none;
+}
+.tp-knot[role='button']:focus {
+  outline: none;
+}
+.tp-knot[role='button']:focus-visible .reach {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.tp-knot[data-on] > .reach {
+  fill: color-mix(in srgb, var(--hue) 24%, transparent);
+}
+.tp-note rect {
+  fill: #ffdf70;
+}
+.tp-past .tp-note text {
+  fill: #3b2c00;
+}
+.tp-note circle {
+  fill: #3b2c00;
+}
+.tp-note[data-kind='far'] rect {
+  fill: var(--bg);
+  stroke: #7b9cd8;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 2.5;
+}
+.tp-past .tp-note[data-kind='far'] text {
+  fill: #234c94;
+}
+.dark .tp-past .tp-note[data-kind='far'] text {
+  fill: #bcd2f8;
+}
+.tp-note[data-kind='tag'] rect {
+  fill: #c9f0dc;
+}
+.tp-past .tp-note[data-kind='tag'] text {
+  fill: #0b4a32;
+}
+.tp-note[data-kind='tag'] circle {
+  fill: #0b4a32;
+}
+.tp-note[data-kind='past'] rect {
+  fill: var(--bg);
+  stroke: var(--soft);
+  stroke-width: 1.3;
+  stroke-dasharray: 2.5 3;
+}
+.tp-past .tp-note[data-kind='past'] text {
+  fill: var(--soft);
+}
+.tp-note[data-kind='head'] rect,
+.tp-note path.head {
+  fill: var(--ink);
+}
+.tp-past .tp-note text.head,
+.tp-past .tp-note[data-kind='head'] text {
+  fill: var(--bg);
+}
+/* Papers in several places */
+.tp-trays {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 8px;
+  max-width: 660px;
+  margin: 0 auto;
+  font-size: 15px;
+}
+.tp-trays section {
+  padding: 10px 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.tp-trays section > b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.2;
+  text-align: center;
+}
+.tp-trays section > b svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--soft);
+}
+.tp-trays ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tp-trays li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+}
+.tp-trays li code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+}
+.tp-trays .none {
+  padding: 18px 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.tp-paper {
+  width: 38px;
+  height: 44px;
+}
+.tp-paper path {
+  fill: #f2f3f6;
+  stroke: #2b2f37;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.tp-paper .fold,
+.tp-paper .line {
+  fill: none;
+}
+.tp-paper .line {
+  stroke-width: 1.7;
+}
+.tp-paper[data-v='1'] path:first-child {
+  fill: #dfe3ea;
+}
+.tp-paper[data-v='2'] path:first-child {
+  fill: #ffe08a;
+}
+.tp-paper[data-v='3'] path:first-child {
+  fill: #a5e8c8;
+}
+.tp-paper[data-v='4'] path:first-child {
+  fill: #ffb7a6;
+}
+.tp-paper[data-v='5'] path:first-child {
+  fill: #cdbcff;
+}
+.tp-trays > p {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin-block: 4px 0;
+  padding-bottom: 9px;
+  border-bottom: 2.4px solid #9aa1af;
+  line-height: 1.2;
+  text-align: center;
+}
+.tp-trays > p code {
+  margin-inline: -20px;
+  padding: 0;
+  background: none;
+  font-size: 13.5px;
+}
+.tp-trays > p::after {
+  position: absolute;
+  right: -3px;
+  bottom: -6.7px;
+  border: 5.5px solid transparent;
+  border-right: 0;
+  border-left: 9px solid #9aa1af;
+  content: '';
+}
+.tp-trays > p[data-back] {
+  border-bottom-style: dashed;
+}
+.tp-trays > p[data-back]::after {
+  right: auto;
+  left: -3px;
+  border: 5.5px solid transparent;
+  border-right: 9px solid #9aa1af;
+  border-left: 0;
+}
+/* Pages of a song */
+.tp-sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  max-width: 660px;
+  margin: 0 auto;
+  font-size: 15.5px;
+}
+.tp-sheets[data-n='1'] {
+  max-width: 460px;
+}
+.tp-sheets[data-n='3'] {
+  max-width: 760px;
+}
+.tp-sheets section > b {
+  display: block;
+  margin: 0 0 5px 3px;
+  font-size: 15px;
+}
+.tp-sheet {
+  overflow: hidden;
+  margin: 0;
+  padding: 8px 0;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  list-style: none;
+  text-align: left;
+}
+.tp-sheet li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  margin: 0;
+  padding: 2px 12px;
+  line-height: 1.3;
+}
+.tp-sheet li > i:empty {
+  display: none;
+}
+.tp-sheet[data-faces] li > i:empty {
+  display: block;
+  flex: none;
+  width: 22px;
+}
+.tp-sheet li > b {
+  width: 9px;
+  font-weight: 700;
+}
+.tp-sheet [data-mark='+'] {
+  background: #dcf5e7;
+  color: #0b3f2a;
+}
+.tp-sheet [data-mark='-'] {
+  background: #fde4df;
+  color: #7c2413;
+}
+.tp-sheet [data-mark='-'] span {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.tp-sheet [data-mark='='] {
+  background: #fff1c2;
+  color: #3b2c00;
+}
+.tp-sheet [data-mark='!'] {
+  min-height: 25px;
+  background: #e9ebf0;
+}
+.tp-sheet [data-mark='!'] code {
+  padding: 0;
+  background: none;
+  color: #3f4654;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.dark .tp-sheet [data-mark='+'] {
+  background: #153d2b;
+  color: #cdf5e0;
+}
+.dark .tp-sheet [data-mark='-'] {
+  background: #4d2219;
+  color: #ffd3c8;
+}
+.dark .tp-sheet [data-mark='='] {
+  background: #4a3a0c;
+  color: #ffeab3;
+}
+.dark .tp-sheet [data-mark='!'] {
+  background: #2b2f39;
+}
+.dark .tp-sheet [data-mark='!'] code {
+  color: #cfd5e1;
+}
+/* What Git keeps */
+.tp-vault .edge {
+  stroke-width: 2;
+  marker-end: url(#tp-tip2);
+}
+.tp-vault .name {
+  fill: var(--soft);
+}
+.tp-vault .thing rect {
+  fill: #fff1c2;
+  stroke: #cba63a;
+  stroke-width: 1.4;
+}
+.tp-vault .thing[data-kind='1'] rect {
+  fill: #dfe9ff;
+  stroke: #7b9cd8;
+}
+.tp-vault .thing[data-kind='2'] rect {
+  fill: #e1f6eb;
+  stroke: #62b890;
+}
+.tp-vault .thing text {
+  fill: #20242c;
+  font-size: 12px;
+  font-weight: 540;
+}
+.tp-vault .thing .id {
+  font:
+    640 12.5px ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+/* A pull request */
+.tp-request {
+  max-width: 560px;
+  margin: 0 auto;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-align: left;
+}
+.tp-request header {
+  background: none;
+  padding: 12px 16px 11px;
+  border-bottom: 1.5px solid var(--line);
+}
+.tp-request header > b {
+  font-size: 17px;
+}
+.tp-request header small {
+  color: var(--soft);
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.tp-request header p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin: 7px 0 0;
+}
+.tp-request header p > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--soft);
+}
+.tp-request header code {
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #dbe8ff;
+  color: #123f8c;
+  font-size: 13.5px;
+}
+.dark .tp-request header code {
+  background: #1d3866;
+  color: #d3e3ff;
+}
+.tp-request em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px 3px 9px;
+  border-radius: 99px;
+  background: #1a7f46;
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 640;
+}
+.tp-request[data-state='merged'] em {
+  background: #6f42c9;
+}
+.tp-request[data-state='closed'] em {
+  background: #b3361f;
+}
+.tp-request em svg {
+  width: 15px;
+  height: 15px;
+}
+.tp-talk {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 16px 14px;
+  list-style: none;
+}
+.tp-talk li {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.tp-talk li > i {
+  display: grid;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+}
+.tp-talk li > i > svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 3;
+}
+.tp-talk li > span {
+  min-width: 0;
+  padding-top: 1px;
+}
+.tp-talk li > span > b {
+  display: block;
+}
+.tp-talk [data-kind='yes'] > span > b,
+.tp-talk [data-kind='good'] > i {
+  color: #17703f;
+}
+.tp-talk [data-kind='no'] > span > b,
+.tp-talk [data-kind='bad'] > i {
+  color: #b3361f;
+}
+.dark .tp-talk [data-kind='yes'] > span > b,
+.dark .tp-talk [data-kind='good'] > i {
+  color: #7fe5b4;
+}
+.dark .tp-talk [data-kind='no'] > span > b,
+.dark .tp-talk [data-kind='bad'] > i {
+  color: #ffa593;
+}
+.tp-talk [data-kind='event'] {
+  color: var(--soft);
+}

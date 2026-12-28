@@ -3,6 +3,8 @@ import type { Role, Shift, Tie, Wall } from './stage.ts'
 import { mosaicOf, sidesOf, teamsOf, type Mosaic, type Side, type Team } from './stones.ts'
 import { limbsOf, packsOf, ridesOf, stationsOf, tasksOf } from './cable.ts'
 import type { Limb, Pack, Ride, Station, Task } from './cable.ts'
+import { lineOf, pastOf, stepsOf, thingsOf, traysOf, wordOf } from './tape.ts'
+import type { Past, Sheet, Step as Hop, Thing, Tray, Word } from './tape.ts'
 import { curly } from './quotes.ts'
 import type { Board } from '../dsa/model.ts'
 import type { Demo, Frame } from '../llm/model.ts'
@@ -112,6 +114,20 @@ export type Art =
       say: string
     }
   | { art: 'tables'; sides: Side[]; signs: string[]; say: string }
+  | { art: 'past'; past: Past; say: string }
+  | { art: 'trays'; trays: Tray[]; steps: Hop[]; say: string }
+  | { art: 'sheets'; sheets: Sheet[]; say: string }
+  | { art: 'vault'; columns: [string, Thing[]][]; say: string }
+  | {
+      art: 'request'
+      title: string
+      no: number
+      from: string
+      to: string
+      state: string
+      words: Word[]
+      say: string
+    }
   | { art: 'ride'; stations: Station[]; rides: Ride[]; say: string }
   | { art: 'jobs'; tasks: Task[]; say: string }
   | { art: 'trunk'; limbs: Limb[]; say: string }
@@ -917,6 +933,51 @@ export const tables = (s: string, signs = '', say = ''): Art => ({
   art: 'tables',
   sides: sidesOf(curly(s)),
   signs: list(signs),
+  say: curly(say),
+})
+// A history from left to right, with sticky notes for branches, tags and the place where we are:
+// past('main:0T First songs,1K Louder,4T<3 Merge|loud:2J<0 Slower,3J', 'main*@4|loud@3')
+export const past = (s: string, notes = '', say = ''): Art => ({
+  art: 'past',
+  past: pastOf(curly(s), notes),
+  say: curly(say),
+})
+// Papers in several places. Those with the same number have the same text:
+// trays('Your desk:ferry.txt=2|Next commit:ferry.txt=1|Last commit:ferry.txt=1', 'git add:0>1')
+export const trays = (s: string, steps = '', say = ''): Art => ({
+  art: 'trays',
+  trays: traysOf(curly(s)),
+  steps: stepsOf(steps),
+  say: curly(say),
+})
+// Pages of a song next to each other: sheets([['Tilda’s', ['T The last ferry', '+T leaves at nine']]])
+export const sheets = (list: [name: string, lines: string[]][], say = ''): Art => ({
+  art: 'sheets',
+  sheets: list.map(([name, lines]) => ({
+    name: curly(name),
+    lines: lines.map((l) => (l[0] === '!' ? lineOf(l) : lineOf(curly(l)))),
+  })),
+  say: curly(say),
+})
+// What Git keeps for every commit: vault('c1 First songs>t1', 't1>b1 ferry.txt', 'b1 The last ferry…')
+export const vault = (commits: string, folders: string, texts: string, say = ''): Art => ({
+  art: 'vault',
+  columns: [
+    ['Commits', thingsOf(curly(commits))],
+    ['Folders', thingsOf(curly(folders))],
+    ['Texts', thingsOf(curly(texts))],
+  ],
+  say: curly(say),
+})
+// A pull request with its conversation: request('12 Add an outro', 'outro > main', ['J+ Lovely.'], 'open')
+export const request = (title: string, way: string, words: string[], state = 'open', say = ''): Art => ({
+  art: 'request',
+  no: +title.split(' ')[0],
+  title: curly(title.replace(/^\d+ /, '')),
+  from: way.split(' > ')[0],
+  to: way.split(' > ')[1],
+  state,
+  words: words.map((w) => wordOf(curly(w))),
   say: curly(say),
 })
 // The mountain, with stations from the valley to the summit and cabins on their way:
