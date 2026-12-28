@@ -1071,6 +1071,13 @@ export type Sims = {
   cellular: {}
   startorder: {}
   wallsketch: {}
+  tailwrite: {}
+  flushstack: { room?: number }
+  maybehere: {}
+  nightmerge: {}
+  starhome: {}
+  threeanswers: { read?: number; write?: number; slow?: boolean }
+  ownstore: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6851,6 +6858,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A cut line, a flood and a bad version, against three designs',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'working troubles',
+  },
+  tailwrite: {
+    name: 'A file that only grows',
+    about: 'Write, delete, pull the plug, and rebuild the index from the file',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'old back alive',
+  },
+  flushstack: {
+    name: 'Sorted files in a stack',
+    about: 'Fill the memory, let it write sorted files, and look for a star',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'files looked found n',
+  },
+  maybehere: {
+    name: 'Probably not in here',
+    about: 'A field of bits that knows what a file doesn’t contain',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wrong bits lied',
+  },
+  nightmerge: {
+    name: 'Tidy up without a traffic jam',
+    about: 'Merge files day or night, and watch how many a read has to open',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'worst stall busy room',
+  },
+  starhome: {
+    name: 'A ring with many places',
+    about: 'Add a server, and see which stars have to move',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'spread moved n each',
+  },
+  threeanswers: {
+    name: 'How many have to answer?',
+    about: 'Three copies, one of them slow, and two sliders',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'fresh p99 w99 alone slow',
+  },
+  ownstore: {
+    name: 'A store of your own',
+    about: 'Log, filter, merging and copies. Switch them on one at a time',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'lost all write read disks',
   },
 }
 export type Sim<K extends SimName = SimName> = {

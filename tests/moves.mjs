@@ -1739,6 +1739,15 @@ export const moves = {
   '2028 Start from zero': 'Keys needs Login',
   '2029 Three sketches, one bad night':
     'The line to Hilo is cut > Palma is flooded > A new version > New versions go > A cell per mountain',
+  '2031 Pull the plug':
+    'Write Mira > Write Vega > Write Mira > Write Vega > Pull the plug > Start again',
+  '2032 A stack of sorted files': 'Write 4*3 > Look for=Mira',
+  '2033 Ten stars in a field of bits': 'Bits per star=10 > Marks for each star=7',
+  '2034 Tidy up without a traffic jam': 'No tidying up > Merging may use=200',
+  '2035 Make room for a server': 'Places on the ring=6 > Add a server*2',
+  '2036 One of the three has a bad day':
+    'Copy 3 has a bad day > A read waits for=2 > A write waits for=2 > Always ask all three',
+  '2037 Switch it on, piece by piece': 'before every > Copies=3 > Tidy up > Filter bits per star=10',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

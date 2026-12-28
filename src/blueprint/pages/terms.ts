@@ -35,4 +35,21 @@ export const terms: Record<string, string> = {
   'blast radius': 'How many people or parts are affected if one thing goes wrong.',
   queue: 'A line of tasks. One program puts them in, another one takes them out when it’s ready.',
   event: 'A note about something that has happened. Whoever is interested can read it.',
+  // A store for small things
+  'key-value store':
+    'A store with three commands: put, get and delete, each for one key. It can’t do much else.',
+  tombstone:
+    'A line that says something was deleted. It’s needed as long as older values are still lying around.',
+  'write-ahead log':
+    'A file in which every change is noted before it’s made. After a crash, it’s read again.',
+  'lsm tree':
+    'A way to store data: collect in memory, write sorted files that never change, and merge them later.',
+  'bloom filter':
+    'A small field of bits that says “certainly not” or “probably yes” when you ask whether something is in a set.',
+  compaction: 'Merging old files into a new one, and dropping everything that’s out of date.',
+  'write amplification':
+    'How many times a byte is written to the disk over its whole life, because of tidying up.',
+  'consistent hashing':
+    'Servers and keys sit on a ring. If a server joins, only the keys next to it have to move.',
+  'hedged request': 'Asking one more copy than needed, so that a slow one doesn’t hold you up.',
 }

@@ -408,3 +408,62 @@
 .nw-five span {
   font-size: 0.86em;
 }
+.nw-memory {
+  margin: 0;
+  padding: 9px 14px;
+  border: 2.5px dashed var(--line);
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.nw-seek {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.nw-seek select {
+  min-height: 42px;
+  padding: 4px 12px;
+  border: 2.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.nw-bits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.nw-bits i {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+}
+.nw-bits i[data-on] {
+  border-color: #15171b;
+  background: #7fb0ff;
+}
+.nw-bits i[data-ask] {
+  outline: 3px solid #e8a200;
+  outline-offset: 1px;
+}
+.nw-ring {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+@media (max-width: 620px) {
+  .nw-ring {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

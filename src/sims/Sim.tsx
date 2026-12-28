@@ -961,6 +961,13 @@ const views: { [K in SimName]: View<K> } = {
   cellular: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.CellularSim }))),
   startorder: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.StartorderSim }))),
   wallsketch: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.WallsketchSim }))),
+  tailwrite: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.TailwriteSim }))),
+  flushstack: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.FlushstackSim }))),
+  maybehere: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.MaybehereSim }))),
+  nightmerge: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.NightmergeSim }))),
+  starhome: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.StarhomeSim }))),
+  threeanswers: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.ThreeanswersSim }))),
+  ownstore: lazy(() => import('./Smallstore.tsx').then((m) => ({ default: m.OwnstoreSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

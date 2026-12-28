@@ -460,7 +460,7 @@ Programs have the same three ways. The first one is a request, the second one a 
 
 With notes, that’s different. The camera writes “new picture” and goes on. If the finder is down, the notes pile up, and nobody in front of it notices.`,
         shifts(
-          'Camera:0-1 asks;1-9? waits|Finder:1-3 looks;3-8? waits|Catalog:3-8 is slow!',
+          'Camera:0-1 asks;1-9? waits|Finder:1-3 looks;3-8? waits|Catalog:3-8! is slow',
           's',
           '',
           'The catalog is slow today, so the camera stands still',
