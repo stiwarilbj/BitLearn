@@ -1,0 +1,344 @@
+/* Pictures for Distributed Systems Architecture and Design. The simulators use them as well. */
+.sk-figure {
+  width: 100%;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+.sk-figure > :first-child {
+  width: 100%;
+}
+.sk-figure figcaption {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  max-width: 54ch;
+}
+.sk-logs [data-tone],
+.sk-racks [data-tone],
+.sk-bands [data-tone],
+.sk-ring [data-tone] {
+  --tone: #ffcf4a;
+}
+.sk-logs [data-tone='1'],
+.sk-racks [data-tone='1'],
+.sk-bands [data-tone='1'],
+.sk-ring [data-tone='1'] {
+  --tone: #9fc3ff;
+}
+.sk-logs [data-tone='2'],
+.sk-racks [data-tone='2'],
+.sk-bands [data-tone='2'],
+.sk-ring [data-tone='2'] {
+  --tone: #7fe5b4;
+}
+.sk-logs [data-tone='3'],
+.sk-racks [data-tone='3'],
+.sk-bands [data-tone='3'],
+.sk-ring [data-tone='3'] {
+  --tone: #ffa593;
+}
+.sk-logs [data-tone='4'],
+.sk-racks [data-tone='4'],
+.sk-bands [data-tone='4'],
+.sk-ring [data-tone='4'] {
+  --tone: #cbb5ff;
+}
+.sk-logs [data-tone='5'],
+.sk-racks [data-tone='5'],
+.sk-bands [data-tone='5'],
+.sk-ring [data-tone='5'] {
+  --tone: #8fe3ee;
+}
+.sk-logs [data-tone='6'],
+.sk-racks [data-tone='6'],
+.sk-ring [data-tone='6'] {
+  --tone: #f7b6dc;
+}
+.sk-logs [data-tone='7'],
+.sk-racks [data-tone='7'],
+.sk-ring [data-tone='7'] {
+  --tone: #d3dc6b;
+}
+.sk-logs {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  margin: 0 auto;
+  width: 100%;
+}
+.sk-log > b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.sk-log ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: flex-end;
+}
+.sk-log li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  margin: 0;
+}
+.sk-log li span {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  background: var(--tone);
+  color: #15171b;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sk-log li small {
+  color: var(--soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.sk-log li.new span {
+  border-style: dashed;
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--soft);
+}
+.sk-log li.bad span {
+  background: #ffd9d0;
+  border-color: #c93a14;
+  color: #8f2307;
+}
+.sk-log li.gone span {
+  background: none;
+  border: 2px dotted var(--line);
+  color: var(--soft);
+  text-decoration: line-through;
+}
+.sk-log li.seal {
+  align-self: stretch;
+  width: 0;
+  margin: 0 5px;
+  border-left: 3px solid var(--ink);
+  border-radius: 2px;
+}
+.sk-log li em {
+  order: -1;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sk-log li.end {
+  align-self: center;
+}
+.sk-bands {
+  display: grid;
+  gap: 7px;
+  max-width: 620px;
+  margin: 0 auto;
+  width: 100%;
+}
+.sk-bands .sk-row {
+  display: grid;
+  grid-template-columns: minmax(70px, 22%) 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.sk-bands .sk-row > b {
+  font-size: 14.5px;
+  line-height: 1.2;
+  text-align: right;
+}
+.sk-bands .sk-row > div {
+  position: relative;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--shade);
+}
+.sk-bands .sk-row span {
+  position: absolute;
+  top: 0;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid #15171b;
+  border-radius: 8px;
+  background: var(--tone);
+  color: #15171b;
+  font-weight: 650;
+  font-size: 13px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.sk-bands .sk-row span.old {
+  background: none;
+  border: 2px dashed var(--soft);
+  color: var(--soft);
+}
+.sk-bands .sk-row span.hot {
+  box-shadow: 0 0 0 3px #ff8f3d;
+}
+.sk-bands .sk-row span.bad {
+  background: #ffd9d0;
+  border-color: #c93a14;
+  color: #8f2307;
+}
+.sk-bands .sk-row i {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 0;
+  border-left: 2.5px dashed #d8421a;
+}
+.sk-bands .scale > div {
+  background: none;
+  height: 20px;
+}
+.sk-bands small {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sk-bands small.mark {
+  color: #c23a12;
+  font-weight: 700;
+}
+.dark .sk-bands small.mark {
+  color: #ff9a7d;
+}
+.sk-racks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.sk-racks .rack {
+  flex: 1 1 96px;
+  max-width: 180px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 9px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+}
+.sk-racks .rack > b {
+  font-size: 14.5px;
+  text-align: center;
+}
+.sk-racks .box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.sk-racks .box small {
+  color: var(--soft);
+  font-weight: 700;
+  font-size: 13px;
+}
+.sk-racks .box > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 24px;
+}
+.sk-racks i {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 2px solid #15171b;
+  border-radius: 6px;
+  background: var(--tone);
+  color: #15171b;
+  font-weight: 750;
+  font-size: 12.5px;
+  line-height: 1;
+}
+.sk-racks i.hot {
+  box-shadow: 0 0 0 2.5px #ff8f3d;
+}
+.sk-racks i.none {
+  border: 2px dashed var(--line);
+  background: none;
+}
+.sk-racks .off {
+  border-color: #d8421a;
+  background: repeating-linear-gradient(135deg, transparent 0 7px, rgb(216 66 26 / 0.13) 7px 11px);
+}
+.sk-racks .off i {
+  opacity: 0.42;
+}
+.sk-ring {
+  display: block;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.sk-ring .track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 15;
+}
+.sk-ring .part {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 13;
+}
+.sk-ring .stop circle {
+  fill: var(--tone);
+  stroke: #15171b;
+  stroke-width: 3;
+}
+.sk-ring .stop.off circle {
+  fill: #d9d9de;
+  stroke: #d8421a;
+  stroke-dasharray: 4 3;
+}
+.sk-ring text {
+  fill: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+.sk-ring .key text {
+  text-anchor: middle;
+  font-size: 14px;
+}
+.sk-ring .key path {
+  stroke: var(--soft);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+.sk-ring .key circle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.sk-ring .key.hot circle {
+  fill: #ff8f3d;
+}

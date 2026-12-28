@@ -23,6 +23,7 @@ import {
   isConcurrency,
   isGpu,
   isCicd,
+  isBlueprint,
   isGit,
   isTerminal,
   isArchitecture,
@@ -95,7 +96,7 @@ function Walk({
     <VisualDemo d={lesson.demo} key="explore" />
   ) : isInterview(lesson) ? (
     <BoardView board={lesson.board} />
-  ) : isSystem(lesson) ? (
+  ) : isSystem(lesson) && lesson.display ? (
     <Trace lesson={lesson} />
   ) : (
     <Example lesson={lesson} />
@@ -179,6 +180,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isGpu(lesson) && to('gpu-' + unit, 'Open the interview for this unit')}
       {isCicd(lesson) && to('cicd-' + unit, 'Open the interview for this unit')}
       {isGit(lesson) && to('git-' + unit * 2, 'Open an interview for this unit')}
+      {isBlueprint(lesson) && to('blueprint-' + unit, 'Open the interview for this unit')}
       {isCloud(lesson) && to('cloud-' + unit, 'Open the interview for this unit')}
       {isWebApp(lesson) && to('web-' + unit, 'Open the interview for this unit')}
       {isScale(lesson) && to('scale-' + unit, 'Open the interview for this unit')}
@@ -193,6 +195,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isOperating(lesson) && <OSLink unit={unit} />}
       {isLanguage(lesson) && <LabLink unit={unit} />}
       {isInterview(lesson) && <Explore lesson={lesson} />}
+      {isSystem(lesson) && to('systems-' + unit, 'Open the interview for this unit')}
       {isSystem(lesson) && <RelatedLab id={id} />}
     </>
   )

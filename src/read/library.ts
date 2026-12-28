@@ -12,6 +12,7 @@ const shelves: Record<string, () => Promise<Shelf>> = {
   gpu: () => import('../gpu/pages/index.ts'),
   'ci-cd': () => import('../cicd/pages/index.ts'),
   git: () => import('../git/pages/index.ts'),
+  'distributed-systems-architecture-and-design': () => import('../blueprint/pages/index.ts'),
   'web-applications': () => import('../webapp/pages/index.ts'),
   'scalability-security-and-reliability': () => import('../scale/pages/index.ts'),
   networking: () => import('../networking/pages/index.ts'),

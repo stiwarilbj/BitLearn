@@ -11,6 +11,8 @@ export const systemsUnits = [
   'Distributed Transactions',
   'Messaging and Streams',
   'Concurrent Updates',
+  'Nobody in Charge',
+  'Limits, Liars and Proofs',
   'Operating a Distributed Service',
   'Designing a Whole System',
 ]
@@ -908,17 +910,89 @@ const scenes: Scene[] = [
     ),
   ],
 ]
+// Two units came later. Their lessons have IDs of their own, and they stand in front of the unit about
+// operating a service.
+const later: [title: string, brief: string][][] = [
+  [
+    ['A Rumor Gets Around', 'Nobody sends a message to everyone, and still everyone hears it.'],
+    ['Are You Still There?', 'A thousand servers watch each other without shouting all day.'],
+    ['Not Dead, Just Slow', 'Don’t ask whether it’s dead. Ask how surprised you should be.'],
+    [
+      'Find the One That Differs',
+      'A million rows, two copies, and one difference. Twenty questions find it.',
+    ],
+    [
+      'Ask the Neighbor’s Neighbor',
+      'Nobody has the whole phone book, and still every call gets through.',
+    ],
+    [
+      'A Photo While Everyone Moves',
+      'Take a picture of a system that never holds still, without losing a coin.',
+    ],
+    ['Count Without a Center', 'How many are we? Everybody shares half, and soon everybody knows.'],
+    [
+      'Put it together · Sensors in a Forest',
+      'A thousand small devices, no server, and one question: is it burning?',
+    ],
+  ],
+  [
+    ['Two Generals', 'However many messages they send, one of them can’t be sure.'],
+    [
+      'No Clock, No Promise',
+      'A proof that agreement can take forever, and how everyone gets around it.',
+    ],
+    ['Promise First, Then Propose', 'The smallest agreement there is: one value, picked for good.'],
+    ['One of Us Is Lying', 'With three, you can’t tell who. With four, you can.'],
+    [
+      'Three Rounds Against a Traitor',
+      'Enough honest answers in every round, and the liar runs out of room.',
+    ],
+    [
+      'A Chain That’s Hard to Rewrite',
+      'Every block holds the name of the one before, and a lot of work.',
+    ],
+    [
+      'Put it together · Four Banks, One Ledger',
+      'They share a book, and none of them trusts the other three.',
+    ],
+  ],
+]
 // Existing progress files use IDs 1–88. Published IDs are stable across both courses.
 export const systemsOffset = 88
-export type SystemsLesson = Lesson & { drill?: Drill }
-export const systemsLessons: SystemsLesson[] = scenes.map(([title, display, prompt, why, drill], i) => ({
-  id: systemsOffset + i + 1,
-  unit: Math.floor(i / 8),
-  minutes: [4, 4, 5, 5, 5, 6, 6, 7][i % 8],
-  title,
-  display,
-  prompt,
-  why,
-  drill,
-  task: drill && [drill.goal, 'systems', drill.answer, drill.why],
-}))
+const laterFirst = 1999
+export type SystemsLesson = Lesson & { drill?: Drill; step: number; last: boolean }
+const early: SystemsLesson[] = scenes.map(([title, display, prompt, why, drill], i) => {
+  const unit = Math.floor(i / 8)
+  return {
+    id: systemsOffset + i + 1,
+    unit: unit < 10 ? unit : unit + later.length,
+    step: i % 8,
+    last: i % 8 === 7,
+    minutes: i % 8 === 7 ? 12 : 10,
+    title,
+    display,
+    prompt,
+    why,
+    drill,
+    task: drill && [drill.goal, 'systems', drill.answer, drill.why],
+  }
+})
+export const systemsLessons: SystemsLesson[] = [
+  ...early.filter((l) => l.unit < 10),
+  ...later.flatMap((lessons, u) =>
+    lessons.map(([title, brief], step) => ({
+      id: laterFirst + u * 8 + step,
+      unit: 10 + u,
+      step,
+      last: step === lessons.length - 1,
+      minutes: step === lessons.length - 1 ? 13 : 11,
+      title,
+      display: '',
+      prompt: brief,
+      why: brief,
+      drill: undefined,
+      task: undefined,
+    })),
+  ),
+  ...early.filter((l) => l.unit >= 10),
+]

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
+  Aperture,
   ArrowLeft,
   ArrowRight,
+  Blocks,
   ChevronLeft,
   ChevronRight,
   CircleCheck,
@@ -10,14 +12,19 @@ import {
   Database,
   FileCheck2,
   GitFork,
+  HeartPulse,
   Hourglass,
   Inbox,
+  Infinity as InfinityIcon,
   Layers,
   Link2,
   Mail,
   MailX,
+  Megaphone,
   Network,
   Pause,
+  Percent,
+  Phone,
   Play,
   Receipt,
   RotateCcw,
@@ -26,9 +33,14 @@ import {
   Settings2,
   Smartphone,
   Split,
+  Stamp,
+  Swords,
   Timer,
+  Trees,
+  Trophy,
   Undo2,
   Users,
+  VenetianMask,
   Vote,
   type LucideIcon,
 } from 'lucide-react'
@@ -57,9 +69,27 @@ const icons = [
   Link2,
   Split,
 ]
+// The 15 lessons that came later
+const later = [
+  Megaphone,
+  HeartPulse,
+  Hourglass,
+  Trees,
+  Phone,
+  Aperture,
+  Percent,
+  Trophy,
+  Swords,
+  InfinityIcon,
+  Stamp,
+  VenetianMask,
+  Vote,
+  Blocks,
+  Trophy,
+]
 export function SystemIcon({
   index,
-  icon: Icon = icons[index % icons.length],
+  icon: Icon = later[index - 96] ?? icons[index % icons.length],
 }: {
   index: number
   icon?: LucideIcon
@@ -99,6 +129,9 @@ const groups = [
   [Database, FileCheck2, Database],
   [Mail, Layers, Inbox],
   [Database, Database, GitFork],
+  // The two later units have no such picture.
+  [Server, Users, Server],
+  [Server, Vote, Server],
   [Timer, Server, Timer],
   [Receipt, Network, Smartphone],
 ]

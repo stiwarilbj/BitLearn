@@ -42,6 +42,7 @@ export const catalog = {
     'Networking',
     'Databases & Management',
     'Distributed Systems',
+    'Distributed Systems Architecture and Design',
     'Scalability, Security and Reliability',
     'Web Applications',
     'Cloud Computing',

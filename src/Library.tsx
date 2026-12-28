@@ -15,6 +15,7 @@ import { ConcurrencyIcon } from './concurrency/Art'
 import { GpuIcon } from './gpu/Art'
 import { CicdIcon } from './cicd/Art'
 import { GitIcon } from './git/Art'
+import { BlueprintIcon } from './blueprint/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -65,6 +66,7 @@ import {
   isConcurrency,
   isGpu,
   isCicd,
+  isBlueprint,
   isGit,
   networks,
   scale,
@@ -77,6 +79,7 @@ import {
   gpu,
   pipelines,
   versions,
+  blueprints,
   isTerminal,
   people,
   internet,
@@ -90,7 +93,9 @@ import {
   isSystem,
   type Course,
 } from './courses'
-import { systemsOffset } from './distributed'
+import { systemsOffset, type SystemsLesson } from './distributed'
+// The first 96 lessons have numbers in a row, and the 15 later ones follow
+const systemsIcon = (l: SystemsLesson) => (l.id < 1999 ? l.id - systemsOffset - 1 : l.id - 1999 + 96)
 import { InterviewArt } from './dsa/Art'
 import { SystemArt } from './Systems'
 import { reviewAfter, type Progress } from './progress'
@@ -119,7 +124,9 @@ export function Row({
       <span className="track">
         <i>{done && <Check size={14} strokeWidth={3} />}</i>
       </span>
-      {isGit(l) && !l.last ? (
+      {isBlueprint(l) && !l.last ? (
+        <BlueprintIcon unit={l.unit} step={l.step} />
+      ) : isGit(l) && !l.last ? (
         <GitIcon unit={l.unit} step={l.step} />
       ) : isCicd(l) && !l.last ? (
         <CicdIcon unit={l.unit} step={l.step} />
@@ -167,8 +174,8 @@ export function Row({
         <LanguageArt index={l.id - 273} />
       ) : isInterview(l) && l.id % 8 !== 0 ? (
         <InterviewArt lesson={l} />
-      ) : isSystem(l) && l.id % 8 !== 0 ? (
-        <SystemArt index={l.id - systemsOffset - 1} />
+      ) : isSystem(l) && !l.last ? (
+        <SystemArt index={systemsIcon(l)} />
       ) : (
         <Art
           i={
@@ -182,6 +189,8 @@ export function Row({
             isGpu(l) ||
             isCicd(l) ||
             isGit(l) ||
+            isBlueprint(l) ||
+            isSystem(l) ||
             l.id % 8 === 0
               ? 7
               : l.unit === 0
@@ -235,6 +244,8 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             gpu,
             pipelines,
             versions,
+            blueprints,
+            systems,
           ].some((c) => c === course)
             ? 'summary concepts'
             : course === systems
@@ -308,6 +319,16 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === versions && (
           <a className="mock-start" href="#labs/git-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === blueprints && (
+          <a className="mock-start" href="#labs/blueprint-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === systems && (
+          <a className="mock-start" href="#labs/systems-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -601,6 +622,16 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === versions && (
         <a className="mock-start" href="#labs/git-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === blueprints && (
+        <a className="mock-start" href="#labs/blueprint-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === systems && (
+        <a className="mock-start" href="#labs/systems-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}

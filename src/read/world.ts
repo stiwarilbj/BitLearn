@@ -45,6 +45,12 @@ export const cities = {
   Singapore: [1.35, 103.8],
   'Hong Kong': [22.3, 114.2],
   Tokyo: [35.7, 139.7],
+  // The five observatories of the course on architecture
+  Andes: [-30.2, -70.8],
+  Cape: [-32.4, 20.8],
+  Hilo: [19.8, -155.5],
+  Palma: [28.8, -17.9],
+  Alice: [-23.7, 133.9],
   Sydney: [-33.9, 151.2],
   Honolulu: [21.3, -157.9],
 } satisfies Record<string, [lat: number, lon: number]>

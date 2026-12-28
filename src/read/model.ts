@@ -3,6 +3,8 @@ import type { Role, Shift, Tie, Wall } from './stage.ts'
 import { mosaicOf, sidesOf, teamsOf, type Mosaic, type Side, type Team } from './stones.ts'
 import { limbsOf, packsOf, ridesOf, stationsOf, tasksOf } from './cable.ts'
 import type { Limb, Pack, Ride, Station, Task } from './cable.ts'
+import { bandRows, logRows, ringStops, shelves } from './sky.ts'
+import type { BandRow, LogRow, Shelf, Stop } from './sky.ts'
 import { lineOf, pastOf, stepsOf, thingsOf, traysOf, wordOf } from './tape.ts'
 import type { Past, Sheet, Step as Hop, Thing, Tray, Word } from './tape.ts'
 import { curly } from './quotes.ts'
@@ -115,6 +117,17 @@ export type Art =
     }
   | { art: 'tables'; sides: Side[]; signs: string[]; say: string }
   | { art: 'past'; past: Past; say: string }
+  | { art: 'logs'; rows: LogRow[]; say: string }
+  | {
+      art: 'bands'
+      rows: BandRow[]
+      end: number
+      ticks: [number, string][]
+      marks: [number, string][]
+      say: string
+    }
+  | { art: 'racks'; racks: Shelf[]; say: string }
+  | { art: 'ring'; stops: Stop[]; keys: Stop[]; say: string }
   | { art: 'trays'; trays: Tray[]; steps: Hop[]; say: string }
   | { art: 'sheets'; sheets: Sheet[]; say: string }
   | { art: 'vault'; columns: [string, Thing[]][]; say: string }
@@ -933,6 +946,23 @@ export const tables = (s: string, signs = '', say = ''): Art => ({
   art: 'tables',
   sides: sidesOf(curly(s)),
   signs: list(signs),
+  say: curly(say),
+})
+// Logs with numbered entries and bookmarks: logs('Lane 0:a b c+:2 Ana|Lane 1@7:d~ e'). See sky.ts.
+export const logs = (s: string, say = ''): Art => ({ art: 'logs', rows: logRows(s), say: curly(say) })
+// Ranges on one scale, for keys, files or time: bands('Memory:4-12 new*|On disk:0-13,13-26', 26, '0 a|13 n')
+export const bands = (s: string, end: number, ticks: string, say = '', marks = ''): Art => {
+  const at = (x: string) =>
+    some(x).map((t): [number, string] => [parseFloat(t), curly(t.replace(/^\S+ ?/, ''))])
+  return { art: 'bands', rows: bandRows(s), end, ticks: at(ticks), marks: at(marks), say: curly(say) }
+}
+// Copies in racks, buildings or files: racks('Rack 1=S1:A B,S2:C|Rack 2!=S3:A*')
+export const racks = (s: string, say = ''): Art => ({ art: 'racks', racks: shelves(s), say: curly(say) })
+// Servers on a ring from 0 to 100, and keys that belong to them: ring('A@10|B@45*', 'M31@20', 'Clockwise')
+export const ring = (stops: string, keys = '', say = ''): Art => ({
+  art: 'ring',
+  stops: ringStops(stops),
+  keys: ringStops(keys),
   say: curly(say),
 })
 // A history from left to right, with sticky notes for branches, tags and the place where we are:

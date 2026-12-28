@@ -36,6 +36,7 @@ import {
   gpu,
   pipelines,
   versions,
+  blueprints,
   databases,
   type Course,
 } from './courses'
@@ -71,6 +72,8 @@ import { cicdLinks } from './cicd/course'
 import { CicdIcon } from './cicd/Art'
 import { gitLinks } from './git/course'
 import { GitIcon } from './git/Art'
+import { blueprintLinks } from './blueprint/course'
+import { BlueprintIcon } from './blueprint/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -96,6 +99,8 @@ const ConcurrencyStudio = lazy(() => import('./concurrency/Studio'))
 const GpuStudio = lazy(() => import('./gpu/Studio'))
 const CicdStudio = lazy(() => import('./cicd/Studio'))
 const GitStudio = lazy(() => import('./git/Studio'))
+const BlueprintStudio = lazy(() => import('./blueprint/Studio'))
+const SystemsStudio = lazy(() => import('./systems/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
 const NetStudio = lazy(() => import('./net/Studio'))
@@ -173,6 +178,18 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AgentStudio key={slug} unit={Number(slug.slice(6))} />
+      </Suspense>
+    )
+  if (slug && /^blueprint-(\d|1[0-3])$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <BlueprintStudio key={slug} unit={Number(slug.slice(10))} />
+      </Suspense>
+    )
+  if (slug && /^systems-(\d|1[0-3])$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <SystemsStudio key={slug} unit={Number(slug.slice(8))} />
       </Suspense>
     )
   if (slug && /^git-[0-5]$/.test(slug))
@@ -396,6 +413,13 @@ export function Labs({ slug }: { slug?: string }) {
       <button className="maplink" onClick={() => (location.hash = 'map/' + pipelines.path)}>
         <Network /> CI/CD concept map <ArrowRight />
       </button>
+      <h2>{blueprints.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/blueprint-0')}>
+        <BlueprintIcon unit={0} job /> System architecture interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + blueprints.path)}>
+        <Network /> System architecture concept map <ArrowRight />
+      </button>
       <h2>{versions.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/git-0')}>
         <GitIcon unit={0} job /> Version control interview guide <ChevronRight />
@@ -585,6 +609,9 @@ export function Labs({ slug }: { slug?: string }) {
         <ArrowRight />
       </button>
       <h2>Distributed Systems</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/systems-0')}>
+        <SystemIcon index={6} /> Distributed systems interview guide <ChevronRight />
+      </button>
       {systemLabs.map((s, i) => (
         <button key={s.slug} className="listitem" onClick={() => (location.hash = 'labs/' + s.slug)}>
           <SystemIcon index={i} icon={s.icon} />
@@ -644,17 +671,19 @@ const interviewLinks = [
   [],
 ]
 const systemsLinks = [
-  [1, 2, 8, 10],
-  [3, 9],
+  [1, 2, 8, 12],
+  [3, 9, 10],
   [3, 5],
   [5, 7, 9],
-  [5, 10],
-  [6, 11],
-  [7, 11],
-  [8, 11],
-  [9, 10],
-  [11],
-  [11],
+  [5, 12],
+  [6, 13],
+  [7, 11, 13],
+  [8, 13],
+  [9, 12],
+  [10, 13],
+  [11, 12],
+  [13],
+  [13],
   [],
 ]
 export function ConceptMap({ begin, course }: { begin: (id: number) => void; course: Course }) {
@@ -664,53 +693,55 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
       ? databaseLinks
       : course === versions
         ? gitLinks
-        : course === pipelines
-          ? cicdLinks
-          : course === gpu
-            ? gpuLinks
-            : course === concurrency
-              ? concurrencyLinks
-              : course === compiler
-                ? compilerLinks
-                : course === native
-                  ? nativeLinks
-                  : course === harbor
-                    ? harborLinks
-                    : course === clouds
-                      ? cloudLinks
-                      : course === webapps
-                        ? webLinks
-                        : course === scale
-                          ? scaleLinks
-                          : course === networks
-                            ? networkLinks
-                            : course === internet
-                              ? netLinks
-                              : course === people
-                                ? hciLinks
-                                : course === commands
-                                  ? terminalLinks
-                                  : course === interfaces
-                                    ? uxLinks
-                                    : course === intelligence
-                                      ? aiLinks
-                                      : course === agents
-                                        ? agentLinks
-                                        : course === design
-                                          ? designLinks
-                                          : course === concepts
-                                            ? conceptLinks
-                                            : course === architecture
-                                              ? archLinks
-                                              : course === operating
-                                                ? osLinks
-                                                : course === language
-                                                  ? languageLinks
-                                                  : course === dsa
-                                                    ? interviewLinks
-                                                    : course === systems
-                                                      ? systemsLinks
-                                                      : machineLinks
+        : course === blueprints
+          ? blueprintLinks
+          : course === pipelines
+            ? cicdLinks
+            : course === gpu
+              ? gpuLinks
+              : course === concurrency
+                ? concurrencyLinks
+                : course === compiler
+                  ? compilerLinks
+                  : course === native
+                    ? nativeLinks
+                    : course === harbor
+                      ? harborLinks
+                      : course === clouds
+                        ? cloudLinks
+                        : course === webapps
+                          ? webLinks
+                          : course === scale
+                            ? scaleLinks
+                            : course === networks
+                              ? networkLinks
+                              : course === internet
+                                ? netLinks
+                                : course === people
+                                  ? hciLinks
+                                  : course === commands
+                                    ? terminalLinks
+                                    : course === interfaces
+                                      ? uxLinks
+                                      : course === intelligence
+                                        ? aiLinks
+                                        : course === agents
+                                          ? agentLinks
+                                          : course === design
+                                            ? designLinks
+                                            : course === concepts
+                                              ? conceptLinks
+                                              : course === architecture
+                                                ? archLinks
+                                                : course === operating
+                                                  ? osLinks
+                                                  : course === language
+                                                    ? languageLinks
+                                                    : course === dsa
+                                                      ? interviewLinks
+                                                      : course === systems
+                                                        ? systemsLinks
+                                                        : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>
