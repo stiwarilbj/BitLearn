@@ -184,7 +184,6 @@ export function overlap(s: { servers: number; liars: number; needed: number }) {
     safe: common > s.liars,
     // The liars may simply stay silent
     live: s.needed <= s.servers - s.liars,
-    messages: 3 * s.servers * (s.servers - 1),
   }
 }
 

@@ -14,12 +14,13 @@ import { streams } from './streams.ts'
 import { updates } from './updates.ts'
 import { operations } from './operations.ts'
 import { design } from './design.ts'
+import { liars } from './liars.ts'
 import { nobody } from './nobody.ts'
 
 const first = 89
 // Two units that came later, with IDs of their own
 const laterFirst = 1999
-const later: Told[][] = [nobody]
+const later: Told[][] = [nobody, liars]
 const units: Told[][] = [
   failure,
   time,

@@ -4,6 +4,7 @@ import events from './events.ts'
 import failure from './failure.ts'
 import history from './history.ts'
 import load from './load.ts'
+import liars from './liars.ts'
 import merge from './merge.ts'
 import nobody from './nobody.ts'
 import quorums from './quorums.ts'
@@ -19,6 +20,7 @@ export const tries = {
   ...failure,
   ...history,
   ...load,
+  ...liars,
   ...merge,
   ...nobody,
   ...quorums,

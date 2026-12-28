@@ -149,4 +149,6 @@ export const terms: Record<string, string> = {
     'is a table spread over many computers, each of which only knows a few others.',
   'consistent cut':
     'is a set of photos, one of each machine, in which nothing has arrived that hasn’t been sent.',
+  byzantine:
+    'means that a server doesn’t just stop, but says wrong things, and maybe something different to each one.',
 }

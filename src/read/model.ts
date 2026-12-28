@@ -688,7 +688,7 @@ export function ladder(names: string, s: string, marks = ''): Art {
       [from, to] = way.split('>')
     return {
       from: +from,
-      to: parseInt(to),
+      to: parseInt(to, 10),
       at: +at,
       till: +till,
       text: text.replace(/!$/, ''),

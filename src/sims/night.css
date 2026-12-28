@@ -1897,3 +1897,115 @@
   border-radius: 3px 3px 0 0;
   background: #8fb8ff;
 }
+.nw-post {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+.nw-post div {
+  display: grid;
+  gap: 3px;
+}
+.nw-post i {
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: #c9dbff;
+  color: #15171b;
+  font-size: 13px;
+  font-style: normal;
+  text-align: center;
+}
+.nw-post i[data-back] {
+  background: #ffe39a;
+}
+.nw-seats.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+.nw-over {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.nw-over b {
+  padding: 3px;
+  border-radius: 8px;
+  background: #c9dbff;
+  color: #15171b;
+  font-size: 13px;
+  text-align: center;
+}
+.nw-over b[data-low] {
+  background: #ffc2b8;
+}
+.nw-over i {
+  min-width: 0;
+  height: 34px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 11px;
+  font-style: normal;
+  line-height: 31px;
+  text-align: center;
+}
+.nw-over i[data-how='both'] {
+  border-color: #15171b;
+  background: #7ee2ad;
+  color: #15171b;
+}
+.nw-over i[data-how='liar'] {
+  border-color: #15171b;
+  background: #ff7a63;
+  color: #15171b;
+}
+.nw-chain {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.nw-chain li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 7px 10px;
+  border: 2px solid #15171b;
+  border-radius: 11px;
+  background: #d5f5e4;
+  color: #15171b;
+}
+.nw-chain li[data-how='bad'] {
+  background: #ffd3cb;
+}
+.nw-chain input {
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1.5px solid #15171b;
+  border-radius: 7px;
+  background: #fff;
+  color: #15171b;
+  font: inherit;
+  font-size: 15px;
+}
+.nw-chain small {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+}
+.nw-chain b {
+  font-family: var(--mono, monospace);
+  font-size: 14px;
+}

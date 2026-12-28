@@ -1059,6 +1059,13 @@ const views: { [K in SimName]: View<K> } = {
   coinphoto: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.CoinphotoSim }))),
   halfshares: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.HalfsharesSim }))),
   sensorwoods: lazy(() => import('./Swarm.tsx').then((m) => ({ default: m.SensorwoodsSim }))),
+  twohills: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.TwohillsSim }))),
+  stubbornroom: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.StubbornroomSim }))),
+  promisekeepers: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.PromisekeepersSim }))),
+  liarcouncil: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.LiarcouncilSim }))),
+  overlapgroups: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.OverlapgroupsSim }))),
+  blockdigger: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.BlockdiggerSim }))),
+  bankledger: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.BankledgerSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

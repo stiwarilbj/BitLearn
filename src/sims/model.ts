@@ -1169,6 +1169,13 @@ export type Sims = {
   coinphoto: {}
   halfshares: {}
   sensorwoods: {}
+  twohills: {}
+  stubbornroom: {}
+  promisekeepers: {}
+  liarcouncil: {}
+  overlapgroups: {}
+  blockdigger: {}
+  bankledger: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7538,6 +7545,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A fire, a hundred small radios, and a battery for each',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'dead time days',
+  },
+  twohills: {
+    name: 'Two generals',
+    about: 'Send letters and riders between two hills. Can they ever be sure?',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'alone all caught',
+  },
+  stubbornroom: {
+    name: 'No clock, no promise',
+    about: 'Five servers, and a network that delays just the wrong message',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'done mean',
+  },
+  promisekeepers: {
+    name: 'Promise first, then propose',
+    about: 'Blue and red both want to be chosen, and only one may ever be',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'chosen both listen',
+  },
+  liarcouncil: {
+    name: 'One of us is lying',
+    about: 'Hundreds of ways to lie, tried at tables of different sizes',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'traitors broken people',
+  },
+  overlapgroups: {
+    name: 'Two groups and an honest one',
+    about: 'Find the number of votes that is safe and still gets things done',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'liars safe live servers',
+  },
+  blockdigger: {
+    name: 'A chain that’s hard to rewrite',
+    about: 'Change a word in an old block, and see how much work it takes to hide it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'changed valid zeros',
+  },
+  bankledger: {
+    name: 'Four banks, one ledger',
+    about: 'Four ways to keep a shared book, with crashes and liars',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'banks liars runs honest wait per',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

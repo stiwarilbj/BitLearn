@@ -1886,6 +1886,15 @@ export const moves = {
     'Photo in Oslo at=80 > Photo in Cairo at=50 > Also count what was on its way',
   '2005 Share the cake': 'Servers, but nobody knows how many=3 > Everyone shares with someone*11',
   '2006 Is it burning?': 'Radio reaches=18 > Each one wakes up every=4 > Pass each message on only once',
+  '2007 Will they both ride at six?': 'Riders for each letter=6',
+  '2008 Five who can’t agree': 'If it’s two against two, flip a coin > Ten rounds',
+  '2009 Blue against Red':
+    'Blue asks for promises > Blue proposes “blue” > Red asks for promises > Red proposes “blue”',
+  '2010 Dinner with a liar':
+    'People at the table=7 > Liars among them=2 > They also tell each other what they were told',
+  '2011 Find the number of votes': 'Servers=7 > Liars among them=2 > Votes needed=5',
+  '2012 Forge a page': 'A name has to begin with=3 > Block 2=Ben pays Cleo 200 > Dig for a new number*3',
+  '2013 Pick a book for four': 'Three rounds with signatures',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
