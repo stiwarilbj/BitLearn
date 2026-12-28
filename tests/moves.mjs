@@ -2095,4 +2095,23 @@ export const interviews = {
   'Main looks like last Thursday':
     'Tilda/commit > Kofi/commit > Tilda/push > Kofi/push > Kofi/pull > Kofi/push > Tilda/pull',
   'A key, on Sunday evening': 'Replace the key > Rewrite the history',
+  'A million suitcases a day': 'Little work=5',
+  'Nine hundred toll gates': 'The brain is away for=180 > A plan is valid for=240 > The hands skip',
+  'Sixty million half-full carts':
+    'Copy 3 has a bad day > A read waits for=2 > A write waits for=2 > Always ask all three',
+  'Forty scripts between twelve systems': 'star > Lanes=12 > Helpers=12',
+  'Who prints the paychecks?': 'and sleeps for=14 > The mirror compares the numbers of the locks',
+  'The first steps of nine million children':
+    'Pieces of the original=6 > Extra pieces=3 > Disk 1 > Disk 4 > Disk 8',
+  'The playlist on Monday morning': 'Heavy keys that get split=2 > Split each into=8',
+  'Four hundred dollars in Lagos': 'Close the minute after=3 > Correct it for another=3',
+  'There can only be one “luna”':
+    'Schedule/each row at home > Star names/copies everywhere > Accounts/copies everywhere > Flash counts/each for itself',
+  'Eighty million fans and one goal': 'Tell all fans at once if a star has at most=3',
+  'A house in sixty-one steps':
+    'Money > Palma > Andes > “Alert the world” is step=4 > Step 1 fails > Step 2 fails > Step 3 fails > Step 4 fails',
+  'Tickets in the tunnel': 'brought a block along > Numbers in a block=3',
+  'Nine billion messages have to move':
+    'Write to both > Copy the old things > Compare > Read from the new one > Stop writing to the old one',
+  'Somebody else’s plan': 'Let through to the database at most=900',
 }
