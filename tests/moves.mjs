@@ -1728,6 +1728,17 @@ export const moves = {
   '2019 Eighty workers and a counter': 'Workers=60 > Flashes in one=3',
   '2020 When does another plan win?': 'Little work=5',
   '2021 The first night': '6 hours > 1 Gbit > on the mountain > A second disk > A satellite phone',
+  '2022 Switch off a server':
+    'In a shared store > Switch off server 1 > Switch off server 2 > Switch off server 3 > Switch off store 1',
+  '2023 Three shapes and a power cut': 'Palma has no power > Any three together',
+  '2024 Send the servers home':
+    'In a shared storage > Servers by day=4 > Found in the server’s cache=80',
+  '2025 Let the brain go to lunch':
+    'The brain is away for=180 > A plan is valid for=240 > The hands skip',
+  '2026 One poisoned request': 'Everyone gets their own',
+  '2028 Start from zero': 'Keys needs Login',
+  '2029 Three sketches, one bad night':
+    'The line to Hilo is cut > Palma is flooded > A new version > New versions go > A cell per mountain',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

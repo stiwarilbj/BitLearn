@@ -19,4 +19,20 @@ export const terms: Record<string, string> = {
   coordination:
     'Everything computers have to tell each other before they may go on. It’s the part that can’t be spread out.',
   adr: 'An architecture decision record: one page that says what was decided, why, and what else there was.',
+  // Shapes of a system
+  stateless:
+    'Forgets everything as soon as the answer is sent. So any copy of the program can take over.',
+  stateful: 'Keeps something that would be missed. It can’t simply be replaced by an empty copy.',
+  'single leader': 'One server accepts all changes and sets their order. The others copy what it does.',
+  'shared nothing':
+    'Each server has its own disks and a part of the data, and nobody else can get at it.',
+  'control plane':
+    'The part that plans: it decides who does what, and notices when something’s missing.',
+  'data plane': 'The part that does the work for users, request after request.',
+  'static stability':
+    'If the planning part fails, everything that’s running keeps running, because it already has all it needs.',
+  cell: 'A complete small copy of a system for a part of the users. It shares nothing with the other cells.',
+  'blast radius': 'How many people or parts are affected if one thing goes wrong.',
+  queue: 'A line of tasks. One program puts them in, another one takes them out when it’s ready.',
+  event: 'A note about something that has happened. Whoever is interested can read it.',
 }

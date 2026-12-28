@@ -954,6 +954,13 @@ const views: { [K in SimName]: View<K> } = {
   firstnight: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.FirstnightSim }))),
   bigbox: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.BigboxSim }))),
   deaddisks: lazy(() => import('./Plans.tsx').then((m) => ({ default: m.DeaddisksSim }))),
+  remembers: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.RemembersSim }))),
+  whosays: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.WhosaysSim }))),
+  diskshare: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.DiskshareSim }))),
+  brainaway: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.BrainawaySim }))),
+  cellular: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.CellularSim }))),
+  startorder: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.StartorderSim }))),
+  wallsketch: lazy(() => import('./Sketches.tsx').then((m) => ({ default: m.WallsketchSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

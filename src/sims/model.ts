@@ -1064,6 +1064,13 @@ export type Sims = {
   firstnight: {}
   bigbox: { sites?: number }
   deaddisks: { disks?: number }
+  remembers: {}
+  whosays: { dark?: boolean }
+  diskshare: {}
+  brainaway: { away?: number }
+  cellular: {}
+  startorder: {}
+  wallsketch: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6802,6 +6809,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Add disks until something is broken on every other day',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'disks red quiet broken',
+  },
+  remembers: {
+    name: 'Switch off a server',
+    about: 'Four servers, twelve visitors, and a list that shouldn’t get lost',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'off lost',
+  },
+  whosays: {
+    name: 'Who may accept a change?',
+    about: 'One boss, five bosses or none, on a map with a cut line',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'able slowest clash cut dark',
+  },
+  diskshare: {
+    name: 'Own disks or shared storage',
+    about: 'Add servers at night and send them home by day',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'hours late slow short',
+  },
+  brainaway: {
+    name: 'The brain takes a break',
+    about: 'How long can the hands go on without new orders?',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'served away stale',
+  },
+  cellular: {
+    name: 'One poisoned request',
+    about: 'Cut the servers into cells, and see how far the damage gets',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'down cells mixed',
+  },
+  startorder: {
+    name: 'Start from zero',
+    about: 'Eight services wait for each other. Find the arrow that lets them start',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'up soft',
+  },
+  wallsketch: {
+    name: 'Three sketches, three troubles',
+    about: 'A cut line, a flood and a bad version, against three designs',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'working troubles',
   },
 }
 export type Sim<K extends SimName = SimName> = {

@@ -145,24 +145,34 @@ def now():
     return _w.t
 
 
-# Dice that fall the same way in every Python
+# Dice that fall the same way in every Python, also in front of the first message
+_loose = [48271]
+
+
+def _roll():
+    if _w is not None:
+        return _w.roll()
+    _loose[0] = _loose[0] * 48271 % 2147483647
+    return _loose[0] / 2147483647
+
+
 def chance(share):
-    return _w.roll() < share
+    return _roll() < share
 
 
 def between(low, high):
-    return low + int(_w.roll() * (high - low + 1))
+    return low + int(_roll() * (high - low + 1))
 
 
 def pick(things):
-    return list(things)[int(_w.roll() * len(things))]
+    return list(things)[int(_roll() * len(things))]
 
 
 # The same things in another order
 def shuffled(things):
     rest, out = list(things), []
     while rest:
-        out.append(rest.pop(int(_w.roll() * len(rest))))
+        out.append(rest.pop(int(_roll() * len(rest))))
     return out
 
 

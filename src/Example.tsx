@@ -197,7 +197,11 @@ export function Example({ lesson }: { lesson: Lesson }) {
   const [focus, set] = useState(-1),
     [table, toggle] = useState(false)
   if (lesson.display === 'scatter') return <Scatter />
-  const [head, ...rows] = lesson.display.split('/').map((r) => r.split(','))
+  // Rows on lines of their own may contain commas and slashes.
+  const lines = lesson.display.includes('\n')
+    ? lesson.display.split('\n').map((r) => r.split('|'))
+    : lesson.display.split('/').map((r) => r.split(','))
+  const [head, ...rows] = lines
   const props = { id: lesson.id, head, rows }
   const coordinates = [7, 59, 70, 71].includes(lesson.id)
   const groups = [50, 54, 75, 76].includes(lesson.id)

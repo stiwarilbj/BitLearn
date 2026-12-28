@@ -1050,7 +1050,8 @@ export const crate = (name: string, tags: string, say = '', tone = 'sun'): Art =
 })
 export const board = (b: Board, lit: number[] = [], order = false): Show => ({ board: b, lit, order })
 export const own: Show = { own: true }
-export const table = (s: string): Show => ({ table: s })
+// table('Star,Flashes/Mira,2'), or one row on each line: table('Star|Seen\nMira|once, in May')
+export const table = (s: string): Show => ({ table: curly(s) })
 export const fit = (s: string): Show => ({ fit: s })
 
 // A page where the reader does the work: a sentence or two, and then something to run or operate.
