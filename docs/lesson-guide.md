@@ -99,7 +99,8 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **Its results come from a real compiler.** If you add something, put a program into `tests/gpu-real.json` with what g++ makes of it. Its times come from the few rules in `src/run/gpu/time.ts`, so compare two kernels and don’t quote a time as if a real card had measured it.
 - **`flow` is a workflow file on a practice pipeline.** The last argument sets the scene, one line each: files as `name=text\nmore`, then what happens: `@push main`, `@on prices by=Emre say=New prices` with the files of that commit below it, `@pull prices`, `@merge prices`, `@tag v2`, `@cron`, `@start`, and `+20s` for how much later. `@secret KEY=…`, `@var`, `@environment production reviewers=Wim`, `@approve`, `@require test`, `@runners 2` and `@trust` are the settings of the repository. `@tag v1 before` is a tag from long ago that starts nothing. `@docker` and `@kube` add the practice containers and a cluster, `$` lines run there first, and `>` lines at the end. `@open deploy` says which job’s log is open at the start. Pieces that many programs share are in `src/cicd/made.ts`.
 - **`shell` with `@laptop` is Jonna’s laptop**, with git, Python and pytest. The setup is the same as above, and `@laptop cloud` means that somebody has signed in.
-- **What the pipeline says comes from the real tools.** If you add something, record what GitHub’s packages, pytest or git answer in `tests/flow-real.json`. Its times are made up, so compare two plans and don’t quote a time.
+- **`shell` with `@git` or `@people tilda kofi` is the band’s Git.** The first is one folder on Tilda’s laptop. The second is a small GitHub with a folder for each person, and the program starts one level above them, so begin with `cd ~/tilda`. The setup tells how the history came about: `@commit [by=June] words` with the files of that commit below it, `@branch`, `@switch`, `@merge`, `@tag`, `@at kofi`, `@push`, `@fetch`, and `@run` for any other command. Files are written as `name=text\nmore`, `name+=one more line`, `name~old~new` or `-name`. `@desk` and `@staged` leave a change uncommitted, `@file concert.wav 640M` is only as heavy as it says, `@rule main pull reviews=1` protects a branch, `@outside june` may read but not push, and with `@plan`, the program is the to-do list of a rebase. The picture of the history draws itself. `src/run/flow/band.ts` explains it all at the top, and shared songs are in `src/git/made.ts`.
+- **What the pipeline says comes from the real tools.** If you add something, record what GitHub’s packages, pytest or git answer in `tests/flow-real.json`, or in `tests/git-real.json` for longer stories with Git. Its times are made up, so compare two plans and don’t quote a time.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -159,6 +160,11 @@ Use a picture where an interactive part would only hide text.
 | `trunk` | Branches that meet, with commits by number | `trunk('main:0,1,4+=Merge\|prices:1>2,3>4')` |
 | `fleet` | Two or more groups of cabins with their versions | `fleet('Blue:v1 v1 v1:all guests\|Green:v2')` |
 | `crate` | A sealed package with a note | `crate('app.tar', 'Built from=9f3c\|Signed by=nobody!')` |
+| `past` | A history with sticky notes. `T`, `K`, `J` or `A` is who wrote it, `<` where it comes from, `~` a commit that nobody points to, `*` where HEAD is, and `#` a tag | `past('main:0T First,1K Louder,4T<3 Merge\|loud:2J<0 Slower,3J', 'main*@4\|loud@3')` |
+| `trays` | Papers in several places. The same number means the same text | `trays('Desk:ferry.txt=2\|History:ferry.txt=1', 'git add:0>1')` |
+| `sheets` | Pages of a song next to each other, with who wrote what | `sheets([['Tilda’s', ['  The last ferry', '+T leaves at nine']]])` |
+| `request` | A pull request with its conversation | `request('12 Add an outro', 'outro > main', ['J+ Lovely.'], 'open')` |
+| `vault` | What Git keeps: commits, folders and texts | `vault('c1 First songs>t1', 't1>b1 ferry.txt', 'b1 The last ferry…')` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 In a `table`, two exclamation marks at the end of a cell highlight it. A bar inside a text is written `¦`, because the usual one separates the parts.
@@ -171,7 +177,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 922 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 940 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -217,7 +223,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, and CI/CD have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, and Git have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.

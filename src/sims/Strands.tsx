@@ -119,7 +119,7 @@ export function BothwroteSim({ set: _ }: { set: Sims['bothwrote'] }) {
             </b>
             <textarea
               aria-label={crew[who] + '’s version'}
-              rows={5}
+              rows={7}
               value={text}
               maxLength={300}
               spellCheck={false}

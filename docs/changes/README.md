@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-28 | [Version Control — Git and GitHub, a new course](2026-12-28-git-course.md) | Part 26 with 18 lessons on 126 pages, a practice Git with a small GitHub that draws its history, 18 new simulators, 35 programs to change, and six interview cases |
 | 2026-12-27 | [CI/CD, a new course](2026-12-27-cicd-course.md) | Part 25 with 48 lessons on 336 pages, a practice pipeline that runs GitHub Actions workflows in the browser, 48 new simulators, 49 programs to change, and six interview cases |
 | 2026-12-27 | [GPU Architecture and Parallel Computing, a new course](2026-12-27-gpu-course.md) | Part 24 with 72 lessons on 504 pages, a practice GPU that runs CUDA C in the browser, 72 new simulators, 72 programs to change, and nine interview cases |
 | 2026-12-27 | [Concurrency, a new course](2026-12-27-concurrency-course.md) | Part 23 with 56 lessons on 392 pages, a practice Python that tries every order of its threads, 56 new simulators, 56 programs to change, and eight interview cases |

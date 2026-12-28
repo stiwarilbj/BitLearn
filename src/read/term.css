@@ -232,6 +232,7 @@
   justify-items: center;
   align-content: start;
   gap: 5px;
+  max-width: 100%;
 }
 .rd-anatomy code {
   width: 100%;
@@ -241,7 +242,8 @@
   color: #15171b;
   font: 700 clamp(17px, 4.6vw, 22px)/1.35 var(--mono);
   text-align: center;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .rd-anatomy small {
   position: relative;

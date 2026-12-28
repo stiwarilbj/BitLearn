@@ -2,6 +2,43 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 26 · Version Control — Git and GitHub
+
+[Start the course](README.md#version-control--git-and-github) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/git-0). A unit takes a little more than an hour, and its last lesson puts the others together. Each unit prepares you for two interview cases.
+
+### Four questions before you type anything
+
+Somebody’s standing in your door and says that “everything’s gone”. Ask these first, in this order. Each of them decides which command you need, and the wrong command is what makes it worse.
+
+| Question | What it decides | Lesson |
+| --- | --- | --- |
+| “What have you typed since then?” | If it’s nothing, nearly everything is still there. So keep it that way | 1986 |
+| “Was it committed, added, or only saved?” | The reflog, a loose page, or your editor | 1982, 1986 |
+| “Does anybody else have it already?” | If so, you add something new. If not, you may change the past | 1985, 1990 |
+| “Which other copies are there?” | A laptop in the kitchen may hold what the server has lost | 1993 |
+
+Practice it backward, too: let your partner name a command, and say who has to have seen what before you’d use it.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what happened, and what still exists. | A question whose answer changes the plan. |
+| 5–10 | Calculate: how much is lost, how often, and what does the habit cost? | One number that surprises both of you. |
+| 10–25 | Draw it in four steps, from what’s in danger to what’s safe. | First a name for what’s lost, and then the repair. |
+| 25–35 | Trouble. Your partner picks one of the three surprises. | What you’d look at first, and whom you’d tell. |
+| 35–45 | Last questions. Say how it can’t happen again. | A rule or a habit, and nobody’s name next to it. |
+
+### Page balance and scope
+
+The 18 lessons have **126 pages**: 54 with text and a graphic (42.9%), 36 that mix text with something to try (28.6%) and 36 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal had 12 lessons, from snapshots to pull requests, and ended with this problem: reconcile two changes while preserving both authors’ intentions in a simulated history. That’s what lessons 1989 and 1998 are about now, once with two people and once with three.
+
+Some neighbors are in other courses, and this one only points to them: robots that test every push are in [CI/CD](README.md#cicd), and the shell itself is in [Terminal Commands](README.md#terminal-commands).
+
 ## Part 25 · CI/CD
 
 [Start the course](README.md#cicd) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/cicd-0). A unit takes a little more than an hour, and its last lesson puts the others together. Each unit prepares you for one interview case.
@@ -38,7 +75,7 @@ The 48 lessons have **336 pages**: 144 with text and a graphic (42.9%), 96 that 
 
 The original proposal had 12 lessons, from build artifacts to rollback, and ended with this problem: repair a pipeline and select a safe rollback after a failed release. The pipeline is repaired in lessons 1943 to 1948 now, and the way back is in 1967, 1970 and 1971.
 
-Some neighbors are in other courses, and this one only points to them: containers and clusters are in [Docker and Kubernetes](README.md#docker-and-kubernetes), servers from a recipe are in [Cloud Computing](README.md#cloud-computing), and alarms and on-call duty are in [Scalability, Security and Reliability](README.md#scalability-security-and-reliability). Git from the inside stays a course of its own in the catalog.
+Some neighbors are in other courses, and this one only points to them: containers and clusters are in [Docker and Kubernetes](README.md#docker-and-kubernetes), servers from a recipe are in [Cloud Computing](README.md#cloud-computing), and alarms and on-call duty are in [Scalability, Security and Reliability](README.md#scalability-security-and-reliability). Git itself has a course of its own: [Version Control — Git and GitHub](README.md#version-control--git-and-github).
 
 ## Part 24 · GPU Architecture and Parallel Computing
 
@@ -674,7 +711,7 @@ After each round, choose one part to try again. A complete answer names the comp
 
 <!-- Original file: docs/01-Platform-plan.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 03-Opening-collection.md, 04-Decisions.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Bitflip · A personal computer science lab
 
@@ -819,7 +856,7 @@ These are creative suggestions for a personal project. Name, trademark and domai
 
 <!-- Original file: docs/02-Course-menu.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 03-Opening-collection.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The CS curriculum
 
@@ -1041,7 +1078,7 @@ All exercises can use authored examples, local datasets and mock responses. No a
 
 <!-- Original file: docs/03-Opening-collection.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 02-Course-menu.md, 01-Platform-plan.md, 04-Decisions.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # The first 24 lessons
 
@@ -1219,7 +1256,7 @@ A full course ends with a cumulative interactive challenge. These three subsecti
 
 <!-- Original file: docs/04-Decisions.md -->
 <!-- Original Markdown link targets, in order: 05-BitLearn.md, 01-Platform-plan.md, 02-Course-menu.md, 03-Opening-collection.md, 01-Platform-plan.md -->
-> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-125) for the chosen name, desktop website, expanded catalog and Machine Learning release.
+> **Earlier planning draft** · See the [current BitLearn plan](README.md#bitlearn--parts-126) for the chosen name, desktop website, expanded catalog and Machine Learning release.
 
 # Decisions and the $0 technology plan
 

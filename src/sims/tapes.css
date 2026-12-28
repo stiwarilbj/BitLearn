@@ -440,7 +440,7 @@
 }
 .tk-texts > * {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto 1fr;
   gap: 5px;
 }
 .tk-texts b {
@@ -450,7 +450,7 @@
   min-height: 24px;
   font-weight: 620;
 }
-.tk-texts pre,
+.sim .tk-texts pre,
 .sim .tk-texts textarea {
   width: 100%;
   min-height: 146px;
@@ -460,12 +460,14 @@
   border-radius: 10px;
   background: var(--bg);
   color: var(--ink);
-  font: 500 0.95rem/1.6 inherit;
   font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
   white-space: pre-wrap;
   resize: none;
 }
-.tk-texts pre {
+.sim .tk-texts pre {
   border-style: dashed;
   background: none;
   color: var(--soft);

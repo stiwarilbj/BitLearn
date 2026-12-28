@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-28
 
 ## Courses
 
@@ -33,8 +33,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Concurrency                             | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 | GPU Architecture and Parallel Computing | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
 | CI/CD                                   | 48      | 336   | 43%                 | 29%   | 29%      | 49              | 48                     |
+| Version Control — Git and GitHub        | 18      | 126   | 43%                 | 29%   | 29%      | 35              | 18                     |
 
-All twenty-five courses are complete: 1,980 lessons, 13,778 pages, 3,289 programs you can change and run, and 922 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-six courses are complete: 1,998 lessons, 13,904 pages, 3,324 programs you can change and run, and 940 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -44,6 +45,10 @@ All twenty-five courses are complete: 1,980 lessons, 13,778 pages, 3,289 program
 ## Log
 
 Newest first.
+
+### 2026-12-28
+
+- **Version Control — Git and GitHub, a new course.** Part 26 has 18 lessons in three units about keeping every version, working on several at once, and sharing them on GitHub. It’s told by a band that writes songs. It comes with a practice Git that answers like the real one and draws the history after every command, 18 new simulators, 35 programs to change, and six interview cases. Also repaired: a missing word in nine interview guides, and a goal in lesson 1969 that was sometimes reached too early. [Details](changes/2026-12-28-git-course.md)
 
 ### 2026-12-27
 

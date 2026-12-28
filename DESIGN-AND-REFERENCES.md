@@ -8,6 +8,7 @@ The specifications and reviews describe the project at the time they were writte
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Version Control review](#version-control-review)
 - [CI/CD review](#cicd-review)
 - [GPU Architecture review](#gpu-architecture-review)
 - [Concurrency review](#concurrency-review)
@@ -51,6 +52,67 @@ Screenshots · [BitLearn-design.png](https://github.com/stiwarilbj/BitLearn/blob
 ---
 
 ## Visual reviews
+
+## Version Control review
+
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-course.png) shows a smiling cassette. Above it, a song splits up into two versions, and they come back together. It’s how the band feels about it, too.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Draw the missing lines](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-eleven.png) | Eight files, and the lines that show which one came from which. |
+| [Sort one messy evening](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-boxes.png) | Three commits with one topic each, and a note that stays at home. |
+| [Change one letter in the past](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-names.png) | Four commits, and the new names of the last two. |
+| [Follow a line back in time](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-heat.png) | A song in which every line shows who wrote it last. |
+| [Three mishaps, four commands](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-undo.png) | A bad idea that Kofi already has, and the commit that says the opposite. |
+| [Three days, one wrong command](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-lost.png) | Twenty-three hours of work, and what’s left of them after 40 days. |
+| [Move the notes yourself](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-notes.png) | Two branches and HEAD, as sticky notes on a history. |
+| [Two people, one text field each](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-conflict.png) | Two versions of a song, and what a merge makes of them. |
+| [Somebody already has my branch](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-replay.png) | Three places after a rebase, without a single twin. |
+| [Nine steps, two commits](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-tidy.png) | The to-do list of a rebase, sorted and joined. |
+| [What goes to the print shop?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-print.png) | A branch from the tag, with two corrections and nothing else. |
+| [Two laptops and a server](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-three.png) | The same history in three places. |
+| [Cut it so that June gets to it](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-cut.png) | A week of work as five requests, and when each of them gets read. |
+| [Which button for which request?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-ways.png) | One request squashed, and the other one with both of its steps. |
+| [Who gets asked?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-owners.png) | Four rules, and the person who’s asked about each of six files. |
+| [The clock is running](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-clock.png) | A key that’s useless after 13 minutes, and the places where it can still be read. |
+| [A program to change](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-editor.png) | Commands in the editor, and the history that they leave behind. |
+| [The whole way, one last time](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-last.png) | The last program: a commit with two authors, a request, June’s yes, and the merge. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-interview.png) | The plan with its numbered ways, and a sketch next to it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/GIT-dark.png) | Three histories in the dark. |
+
+### What’s real, and what’s a model
+
+**The practice Git is written from scratch.** A browser has no Git, and a video of one wouldn’t let you make mistakes. So `src/run/flow/` keeps commits, folders and texts the way Git does, and works on them.
+
+- **It answers like git 2.43.** `tests/git-real.json` holds 540 commands with what the real one said, and `tests/git.test.mjs` compares them line by line. The commits have the same names that Git would give them. A test calculates four of them a second time, with the SHA-1 of Node.
+- **It knows the commands of the course** and their usual options. For all others, it says that it doesn’t know them. What costs a lot of space in real life, such as a recording of a concert, only has its size written on it.
+- **The small GitHub is a model.** It takes pushes, keeps rules, and speaks through `gh`. Its messages for refused pushes are shortened, because their full text could only be confirmed in part.
+- **The picture of a history is drawn from the repository**, not from the commands. If you do something that nobody has thought of, it’s still right.
+- **The other simulators** are in `takes.ts`, `strands.ts` and `company.ts` in `src/sims/`. Where one claims that an order or a rule is the best one, a test has tried the others.
+- **How June reads** (lesson 1994) is made up: four minutes for each topic and one for ten lines, in breaks of 20 minutes.
+
+### Whose claim is it?
+
+- **Half of the changes at Google have no more than 24 lines** (lesson 1994) is from a study of nine million reviews at the company in 2018. That small requests are read more quickly everywhere is likely, but it’s a connection and not a proof.
+- **About one of five merges has a conflict** (lesson 1989) was counted in 143 open source projects. A company with one large project may be far away from it.
+- **28.65 million new keys in public commits in 2025, and 64 percent of those from 2022 that still work** (lesson 1997) were counted by GitGuardian, a company that sells protection against it.
+- **More than 40 percent of the pull requests in September 2026 were started by agents** (lesson 1996) is GitHub’s own number.
+- **30 and 90 days** (lessons 1986 and the second interview case) are Git’s defaults. Every repository can change them, and nothing is thrown away before the next cleanup.
+- **The numbers in the interviews**, such as 214 conflicts or $75 an hour, are made up. The math comes from the functions in `src/git/cases.ts`. For the old branch, it assumes that both sides change files by chance. Real projects have favorites, so there are more meetings and not fewer.
+
+### Sources for rules and numbers
+
+- **Where it comes from:** [Linus Torvalds on 20 years of Git](https://github.blog/open-source/git/git-turns-20-a-qa-with-linus-torvalds/)
+- **What a commit is made of:** [Git’s objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects). **Two files with the same name:** [SHAttered](https://en.wikipedia.org/wiki/SHA-1#SHAttered_%E2%80%93_first_public_collision). **What comes with Git 3.0:** [breaking changes](https://git-scm.com/docs/BreakingChanges.html)
+- **How long something stays:** [git gc](https://git-scm.com/docs/git-gc). **Splitting a commit without a list:** [git history](https://git-scm.com/docs/git-history)
+- **How often do merges clash?** [Brindescu and others, 2020](https://www.ics.uci.edu/~iftekha/pdf/J4.pdf)
+- **How large is a change at Google?** [Modern code review](https://research.google/pubs/modern-code-review-a-case-study-at-google/)
+- **Three buttons:** [merge methods on GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github). **Who gets asked:** [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
+- **Pull requests in 2026:** [Octoverse](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/) and [the new settings](https://github.blog/changelog/2026-02-13-new-repository-settings-for-configuring-pull-request-access/)
+- **First replace the key:** [removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository). **How many get out:** [the count for 2025](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/)
+- **Files over 100 MB:** [large files on GitHub](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+
+Most of these pages can’t be opened from the machine that builds BitLearn. Their content was checked through search results, and not by reading each page in full.
 
 ## CI/CD review
 
