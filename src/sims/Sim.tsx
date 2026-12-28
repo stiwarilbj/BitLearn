@@ -996,6 +996,14 @@ const views: { [K in SimName]: View<K> } = {
   askplan: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.AskplanSim }))),
   packit: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.PackitSim }))),
   wholesky: lazy(() => import('./Thousand.tsx').then((m) => ({ default: m.WholeskySim }))),
+  twoclocks: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.TwoclocksSim }))),
+  buckets: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.BucketsSim }))),
+  closedoor: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.ClosedoorSim }))),
+  photofloat: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.PhotofloatSim }))),
+  ringonce: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.RingonceSim }))),
+  tworivers: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.TworiversSim }))),
+  sixtyseconds: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.SixtysecondsSim }))),
+  tenfold: lazy(() => import('./Rivers.tsx').then((m) => ({ default: m.TenfoldSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

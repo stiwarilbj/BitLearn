@@ -97,4 +97,12 @@ export const terms: Record<string, string> = {
   scheduler: 'The program that decides which job runs on which machine, and when.',
   'fair sharing':
     'Each team has its own line, and they take turns. If others need nothing, you get more.',
+  // Answers while it happens
+  'event time': 'The moment when something happened, noted by whoever saw it.',
+  'processing time': 'The moment when your computer deals with it. It can be much later.',
+  window: 'A piece of an endless stream, for example ten minutes, so that you can count something.',
+  watermark: 'A mark in the stream that says: I don’t expect anyone older than this anymore.',
+  state: 'What a program has in its memory: its counts, its lists, whatever it has learned so far.',
+  checkpoint: 'A saved photo of the state, together with the bookmarks that belong to it.',
+  backpressure: 'Whoever can’t keep up slows down the one in front, step by step, back to the source.',
 }

@@ -1106,6 +1106,14 @@ export type Sims = {
   askplan: {}
   packit: {}
   wholesky: {}
+  twoclocks: {}
+  buckets: {}
+  closedoor: {}
+  photofloat: {}
+  ringonce: {}
+  tworivers: {}
+  sixtyseconds: {}
+  tenfold: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7097,7 +7105,55 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     course: 'Distributed Systems Architecture and Design',
     numbers: 'hours cost machines',
   },
+  twoclocks: {
+    name: 'Two clocks on every flash',
+    about: 'Count flashes per minute while one mountain has no line and one camera is wrong',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wrong cut camera',
+  },
+  buckets: {
+    name: 'Cut the river into pieces',
+    about: 'Equal, overlapping, or wherever there’s a pause. Catch an outburst in one piece',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'most count size',
+  },
+  closedoor: {
+    name: 'When do you close the door?',
+    about: 'Decide how long a minute stays open, and for how long you’ll correct it',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'wait lost open first',
+  },
+  photofloat: {
+    name: 'A marker in the river',
+    about: 'Send markers, crash the counter, and see whether the sum is still right',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'crashed photos wrong again',
+  },
+  ringonce: {
+    name: 'It should ring only once',
+    about: 'A counter crashes and repeats its work. Three ways to deal with the phone',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'twice wait every',
+  },
+  tworivers: {
+    name: 'Two rivers meet',
+    about: 'Match flashes with the weather of the same minute, whichever comes first',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'right memory newest',
+  },
+  sixtyseconds: {
+    name: 'From the camera to the phone',
+    about: 'Six steps and sixty seconds, even for the slowest flash of a hundred',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'typical slow wrong',
+  },
+  tenfold: {
+    name: 'Ten times too much',
+    about: 'Ten minutes with ten times as many flashes, and three things that help',
+    course: 'Distributed Systems Architecture and Design',
+    numbers: 'worst crashed tricks',
+  },
 }
-export type Sim<K extends SimName = SimName> = {
-  [N in K]: { touch: 'sim'; sim: N; set: Sims[N]; task?: string; reach?: string }
-}[K]
+// One shape for all simulators: with a thousand of them, a type for each one was too much for the
+// compiler. The sim() helper in src/read/model.ts still checks the settings against the name.
+export type Sim = { touch: 'sim'; sim: SimName; set: object; task?: string; reach?: string }

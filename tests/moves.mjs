@@ -1787,6 +1787,19 @@ export const moves = {
     'Maps > Put it on machine 1 > Match > Put it on machine 1 > Stack > Put it on machine 2 > Cache > Put it on machine 2 > Alerts > Put it on machine 2 > Train > Put it on machine 3 > Index > Put it on machine 3 > Mail > Put it on machine 3',
   '2069 Sixty hours and ten thousand dollars':
     'Machines with 64 cores=150 > Cheap ones that can be taken away=100 > One task takes=3 > Start the last tasks a second time',
+  '2070 Cut the line, keep the numbers':
+    'The Andes have no line for=8 > when the camera saw it > Set the cameras’ clocks by satellite',
+  '2071 Catch the outburst in one piece': 'into overlapping pieces > A new one begins every=5',
+  '2072 When do you close?': 'Close the minute after=3 > Correct it for another=3',
+  '2073 Let the marker float':
+    'Hold back a river after its marker, until the other marker is there > Next moment*2 > Send markers > Next moment*4 > Crash > Next moment*7',
+  '2074 How often does it ring?': 'right away, with a number',
+  '2075 Ten times too much':
+    'Leave the pile in the log > Skip the dim ones for now > Call for more helpers',
+  '2076 Let one wait for the other':
+    'Just take the newest weather there is > A flash waits for its weather=5 > Weather is kept for=3',
+  '2077 From the camera to the phone':
+    'on the mountain > Collect flashes for=2 > compare with known satellites > on the phone, and again if nobody answers',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

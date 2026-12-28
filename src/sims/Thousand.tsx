@@ -174,7 +174,7 @@ export function LastoneSim({ set: _ }: { set: Sims['lastone'] }) {
             from: s.from,
             to: s.to,
             name: s.how === 'twice' ? 'again' : '',
-            tone: s.how === 'lost' ? 'dim' : s.how === 'twice' ? 'warm' : i === 4 ? 'bad' : 'cool',
+            tone: s.how === 'lost' ? '' : s.how === 'twice' ? 'warm' : i === 4 ? 'bad' : 'blue',
           })),
         }))}
       />
