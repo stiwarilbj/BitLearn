@@ -12,4 +12,16 @@ export const terms: Record<string, string> = {
   'sha-1': 'The calculation that Git uses for names today. It turns any content into 40 characters.',
   reflog:
     'A diary on your own computer. It lists every commit that a branch or HEAD has pointed to, also those that aren’t part of any branch now.',
+  branch:
+    'A name that points to a commit and moves on with each new one. That makes it a line of work of its own.',
+  'detached head':
+    'The state in which HEAD points straight to a commit and not to a branch. New commits then belong to no branch.',
+  'merge base': 'The last commit that two branches have in common. Git compares both of them with it.',
+  'fast-forward':
+    'A merge that only moves a branch forward, because the other one already contains everything it has.',
+  'merge conflict':
+    'Two branches have changed the same lines in different ways. Git stops and lets a person decide.',
+  tag: 'A name for one commit that never moves, usually for a version that was released.',
+  'semantic versioning':
+    'A habit for version numbers such as 2.4.1: incompatible changes, new features, corrections.',
 }

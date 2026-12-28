@@ -2060,7 +2060,8 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
               else if (o.do === 'i') made.push(o.text)
               else if (o.do === 'a') below.push(o.text)
               else {
-                if (o.do === 'c') made.push(o.text)
+                // For several lines in a row, the new text comes once, after the last one.
+                if (o.do === 'c' && !open.has(o)) made.push(o.text)
                 gone = true
                 break
               }

@@ -1043,6 +1043,12 @@ export type Sims = {
   heatsong: {}
   fourways: {}
   wrongcommand: {}
+  stickies: {}
+  meetingpoint: {}
+  bothwrote: {}
+  replay: {}
+  tidyup: {}
+  concert: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -6661,6 +6667,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose how often you commit and push, then lose everything and count what comes back',
     course: 'Version Control — Git and GitHub',
     numbers: 'lost day every',
+  },
+  stickies: {
+    name: 'Notes on a history',
+    about: 'Make branches, switch between them, and watch which note moves with a commit',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'ahead behind left loose',
+  },
+  meetingpoint: {
+    name: 'Where two lines meet',
+    about: 'Put two branches anywhere in a history and see what a merge would have to do',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'kinds',
+  },
+  bothwrote: {
+    name: 'Two people, one chorus',
+    about: 'Edit both versions of a song and watch Git put them together, line by line',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'clash tilda kofi',
+  },
+  replay: {
+    name: 'Copies on top',
+    about: 'Merge or rebase a branch that somebody else already has, and see what they get',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'rebased twins bass',
+  },
+  tidyup: {
+    name: 'The to-do list of a rebase',
+    about: 'Sort, join and drop nine messy commits without changing the result',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'commits same mixed',
+  },
+  concert: {
+    name: 'Only what the printer needs',
+    about: 'Pick single commits and put them on top of an old version',
+    course: 'Version Control — Git and GitHub',
+    numbers: 'fixed strange clash',
   },
 }
 export type Sim<K extends SimName = SimName> = {

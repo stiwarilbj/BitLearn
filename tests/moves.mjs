@@ -1701,6 +1701,14 @@ export const moves = {
   '1985 Three mishaps, four commands':
     'git restore > A typo in the message > git commit > A bad idea > git revert',
   '1986 Three days, one wrong command': 'after each commit > A commit every=2 > Days until=40',
+  '1987 Move the notes yourself':
+    'git branch loud > git commit > git switch loud > git commit > git commit',
+  '1988 Find all three endings': 'Louder > A bridge',
+  '1989 Two people, one text field each': 'Kofi’s version~missed it, once~missed it once',
+  '1990 Somebody already has my branch': 'git rebase > git pull --rebase',
+  '1991 Nine steps, two commits':
+    'Down: New set list*6 > Down: set list again*4 > wip/fixup > typo/fixup > fix/fixup > now really/fixup > set list again/fixup > just a test/drop > delete the test/drop',
+  '1992 What goes to the print shop?': 'the tag > Doors open at eight > Eight on the poster',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

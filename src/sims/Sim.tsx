@@ -934,6 +934,12 @@ const views: { [K in SimName]: View<K> } = {
   heatsong: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.HeatsongSim }))),
   fourways: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.FourwaysSim }))),
   wrongcommand: lazy(() => import('./Takes.tsx').then((m) => ({ default: m.WrongcommandSim }))),
+  stickies: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.StickiesSim }))),
+  meetingpoint: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.MeetingpointSim }))),
+  bothwrote: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.BothwroteSim }))),
+  replay: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.ReplaySim }))),
+  tidyup: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.TidyupSim }))),
+  concert: lazy(() => import('./Strands.tsx').then((m) => ({ default: m.ConcertSim }))),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
