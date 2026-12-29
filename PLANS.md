@@ -1159,7 +1159,20 @@ The original proposal below listed the course as number 29 with 24 lessons and e
 
 ## Part 13 · Terminal Commands
 
-[Start the course](README.md#terminal-commands) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/terminal-0). A unit takes about 70 minutes. Its last lesson is a small emergency, which is good practice before the two interview cases that belong to it.
+[Start the course](README.md#terminal-commands) or go directly to the [interview guide](https://stiwarilbj.github.io/BitLearn/#labs/terminal-0). A unit takes about 70 minutes. Each ends with a practical problem. The first two units each have two interviews. Revisit the backup interview after the third unit and explain how you would prove that a restore succeeded.
+
+### Everyday Commands in Depth
+
+Use the [12 essentials](https://stiwarilbj.github.io/BitLearn/terminal-guides/BitLearn-first.pdf) to get started. The [command chart](https://stiwarilbj.github.io/BitLearn/terminal-guides/BitLearn-chart.pdf) groups 144 entries by task. The [complete reference](https://stiwarilbj.github.io/BitLearn/terminal-guides/BitLearn-complete.pdf) adds 15 single-page guides. Each lesson has a **Quick guide** button. Try changing just one argument in the editor and follow its effect.
+
+1. [What did Bash actually run?](https://stiwarilbj.github.io/BitLearn/#lesson/2257) · Trace an alias and make invisible argument boundaries visible.
+2. [One name, two kinds of link](https://stiwarilbj.github.io/BitLearn/#lesson/2258) · Compare a copy, a hard link and a symbolic link before and after replacing a file.
+3. [Find the right files](https://stiwarilbj.github.io/BitLearn/#lesson/2259) · Vary search depth and send paths containing spaces to another command.
+4. [Read a log with grep](https://stiwarilbj.github.io/BitLearn/#lesson/2260) · Measure the difference between matching lines and individual matches.
+5. [Get a trustworthy ranking](https://stiwarilbj.github.io/BitLearn/#lesson/2261) · Pick a numeric key and check which visitors returned on a later line.
+6. [Choose cut, awk or sed](https://stiwarilbj.github.io/BitLearn/#lesson/2262) · Handle uneven spaces, total a sales column and change a label.
+7. [Where did the error go?](https://stiwarilbj.github.io/BitLearn/#lesson/2263) · Trace the order of redirects and catch a failure hidden by the last stage.
+8. [Put it together · Prove the backup works](https://stiwarilbj.github.io/BitLearn/#lesson/2264) · Restore an archive in an empty folder and check the recovered orders against the original.
 
 ### Which command answers which question
 
@@ -1191,7 +1204,7 @@ Let your partner open the guide and read the brief to you. If you’re alone, co
 
 ### Page balance and scope
 
-The 16 lessons have **112 pages**: 48 with text and a graphic (42.9%), 32 that mix text with something to try (28.6%) and 32 mostly hands-on (28.6%). There are no questions to answer.
+The 24 lessons have **168 pages**. Of those, 72 pair text with a graphic (42.9%), 48 mix text with something to try (28.6%) and 48 are mostly hands-on (28.6%). There are 37 editable programs and 27 simulator pages. Practice is optional.
 
 The original proposal below was called Terminal Use, had 10 lessons and ended with this challenge: assemble a pipeline and predict its output in a disposable virtual file system. The file system is there, and it’s disposable. Instead of predicting, you see the text between all the commands. Permissions, running programs, scripts and schedules are new. Editors, SSH and package managers need a real machine and aren’t part of the course.
 

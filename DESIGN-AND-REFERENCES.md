@@ -1002,7 +1002,15 @@ Everything else in the cases is made up. The math comes from the functions in `s
 
 ## Terminal Commands review
 
-The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-course.png) shows a terminal, a folder that hands over its papers, and a green pipe with a drop at the end. Those are the two units: files, and what flows between programs.
+The [course overview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/TC-course.png) shows a terminal, a folder that hands over its papers, and a green pipe with a drop at the end. Those represent the first two units, files and what flows between programs. A third unit follows the details behind a command, from the arguments a program receives to the status it returns.
+
+### The command chart and pocket guides
+
+Start at the [course page](https://stiwarilbj.github.io/BitLearn/#terminal-commands). Searching for a task such as “count” also checks descriptions and examples. An exact command name comes first. Select a topic to see a worked command and the relevant rows. **Quick guide** opens the topic for the current lesson without moving the reader away from their work.
+
+The [two-page chart](https://stiwarilbj.github.io/BitLearn/terminal-guides/BitLearn-chart.pdf) marks [12 essentials](https://stiwarilbj.github.io/BitLearn/terminal-guides/BitLearn-first.pdf) with a dot. The [full set](https://stiwarilbj.github.io/BitLearn/terminal-guides/BitLearn-complete.pdf) includes all 15 one-page guides. The website and PDFs use the same rows in `src/terminal/reference.ts`. Regenerate the static files with `python3 scripts/terminal-guides.py` using Node with TypeScript support and ReportLab 4. The site caches the files for offline reading. No PDF library runs in the browser.
+
+The third unit uses paired examples. Compare `grep -c` with `grep -o` and a line counter on a log containing two hits on one line. Trace where each file descriptor points after reversing two redirects. For the recovery exercise, restore into a clean folder and compare the files before replacing anything. The course models a Linux shell. macOS utilities and a different interactive shell may accept different options.
 
 | Visual | What to inspect |
 | --- | --- |

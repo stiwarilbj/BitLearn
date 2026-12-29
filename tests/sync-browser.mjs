@@ -186,7 +186,7 @@ try {
     [1056, 'ai-agents-and-agentic-systems'],
     [1152, 'artificial-intelligence'],
     [1192, 'ui-ux-principles'],
-    [1208, 'terminal-commands'],
+    [2264, 'terminal-commands'],
     [1264, 'human-computer-interaction'],
     [1320, 'internet-fundamentals'],
     [1392, 'networking'],

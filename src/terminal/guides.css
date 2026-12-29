@@ -1,0 +1,376 @@
+.tc-card,
+.tc-short,
+.tc-dialog {
+  font:
+    500 17px/1.35 'Figtree Variable',
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: normal;
+  text-align: left;
+}
+.tc-card {
+  border-radius: 20px;
+  background: var(--good);
+  margin: 0 0 12px;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.tc-card h2,
+.tc-top h2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  font-weight: 825;
+}
+.tc-card h2 svg {
+  background: #1d2b39;
+  color: #88efbd;
+  border-radius: 7px;
+  padding: 4px;
+  width: 30px;
+  height: 30px;
+}
+.tc-card p {
+  color: var(--soft);
+  margin-top: 6px;
+}
+.tc-line,
+.tc-entry,
+.tc-short,
+.tc-pdf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tc-line {
+  justify-content: space-between;
+}
+.tc-short {
+  max-width: 740px;
+  margin: 0 auto 12px;
+  justify-content: center;
+  gap: 18px;
+  font-size: 16px;
+}
+.tc-entry,
+.tc-actions,
+.tc-pdf,
+.tc-short {
+  font-weight: 720;
+}
+.tc-entry {
+  gap: 10px 18px;
+}
+.tc-pdf {
+  display: inline-flex;
+  gap: 6px;
+  color: var(--accent);
+  min-height: 34px;
+}
+.tc-card button:not(.tc-open):hover,
+.tc-dialog button:hover,
+.tc-short button:hover {
+  text-decoration: underline;
+}
+.tc-open {
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 24px;
+}
+.tc-sample {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+.tc-sample div {
+  background: var(--bg);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 15px;
+  flex: 1;
+  min-width: 95px;
+}
+.tc-sample code,
+.tc-dialog code {
+  font:
+    700 0.94em/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tc-sample code {
+  display: block;
+  font-size: 17px;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.tc-dialog {
+  border: 1px solid var(--line);
+  padding: 0;
+  border-radius: 20px;
+  background: var(--bg);
+  width: min(960px, 94vw);
+  max-width: 96vw;
+  max-height: 90dvh;
+  box-shadow: 0 20px 70px #0003;
+}
+.tc-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.tc-dialog::backdrop {
+  background: rgb(9 14 26 / 50%);
+}
+body:has(.tc-dialog[open]) {
+  overflow: hidden;
+}
+.tc-top {
+  padding: 18px 24px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tc-top h2 {
+  font-size: 28px;
+}
+.tc-top .tc-line:first-child button {
+  width: 36px;
+  height: 36px;
+  background: var(--shade);
+  border-radius: 50%;
+}
+.tc-filters {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin: 12px 0 6px;
+}
+.tc-filters label,
+.tc-filters select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  min-width: 0;
+  font-size: 17px;
+}
+.tc-filters label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tc-filters input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.tc-filters input:focus {
+  outline: 0;
+}
+.tc-filters label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.tc-actions {
+  justify-content: flex-start;
+  gap: 6px 18px;
+  font-size: 16px;
+}
+.tc-actions span {
+  color: var(--soft);
+  margin-right: auto;
+}
+.tc-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.tc-scroll:focus-visible {
+  outline-offset: -3px;
+}
+.tc-scroll table {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  border-spacing: 0;
+  font-size: 17px;
+  text-align: left;
+}
+.tc-scroll th,
+.tc-scroll td {
+  padding: 12px 14px;
+  vertical-align: top;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.tc-scroll th:first-child {
+  padding-left: 24px;
+}
+.tc-scroll td:last-child {
+  padding-right: 24px;
+  width: 48%;
+}
+.tc-scroll th {
+  color: var(--ink);
+  background: transparent;
+}
+.tc-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--shade);
+  font-size: 15px;
+  z-index: 1;
+}
+.tc-scroll tbody th code {
+  color: var(--accent);
+  font-size: 17px;
+}
+.tc-scroll td span,
+.tc-more {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 5px;
+}
+.tc-more {
+  text-align: left;
+  font-weight: 660;
+}
+.tc-more:hover {
+  color: var(--accent);
+}
+.tc-more svg {
+  display: inline;
+  vertical-align: middle;
+}
+.tc-cue,
+.tc-note {
+  padding: 16px 24px;
+  background: var(--good);
+}
+.tc-cue code {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #202b39;
+  color: #9bf5c9;
+  margin: 10px 0;
+}
+.tc-note {
+  background: var(--shade);
+  color: var(--soft);
+  font-size: 16px;
+}
+@media (max-width: 720px) {
+  .tc-dialog[open] {
+    max-height: 94dvh;
+  }
+  .tc-card {
+    padding: 14px;
+    font-size: 15px;
+  }
+  .tc-card h2 {
+    font-size: 19px;
+  }
+  .tc-sample {
+    display: grid;
+    gap: 3px;
+  }
+  .tc-sample div {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+  }
+  .tc-sample code {
+    width: 55px;
+    margin: 0;
+  }
+  .tc-line,
+  .tc-entry,
+  .tc-short {
+    gap: 6px 12px;
+  }
+  .tc-short {
+    font-size: 14px;
+  }
+  .tc-top,
+  .tc-note,
+  .tc-cue {
+    padding: 12px 14px;
+  }
+  .tc-top {
+    padding-bottom: 7px;
+  }
+  .tc-top h2 {
+    font-size: 22px;
+  }
+  .tc-actions {
+    font-size: 14px;
+    justify-content: space-between;
+  }
+  .tc-actions span {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+  }
+  .tc-filters {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin: 8px 0 2px;
+  }
+  .tc-filters label,
+  .tc-filters select {
+    font-size: 16px;
+    padding: 8px;
+  }
+  .tc-scroll thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .tc-scroll thead th {
+    position: static;
+  }
+  .tc-scroll tr {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    gap: 7px;
+  }
+  .tc-scroll td,
+  .tc-scroll th:first-child,
+  .tc-scroll td:last-child {
+    border: none;
+    padding: 0;
+    width: auto;
+  }
+  .tc-scroll td:last-child {
+    grid-column: 1/-1;
+    background: var(--shade);
+    padding: 10px;
+    border-radius: 9px;
+  }
+  .tc-scroll table,
+  .tc-scroll tbody {
+    display: block;
+  }
+}
+@media (max-height: 480px) {
+  .tc-dialog[open] {
+    overflow: auto;
+  }
+  .tc-scroll {
+    overflow: visible;
+  }
+}

@@ -27,7 +27,7 @@ const outline: Unit[] = [
   },
   {
     name: 'Pipes, Programs and Scripts',
-    next: [],
+    next: [2],
     lessons: [
       ['Send output somewhere', 'Results and errors leave a program through two different doors.'],
       ['Small tools in a row', 'What one program prints is what the next one reads.'],
@@ -39,13 +39,46 @@ const outline: Unit[] = [
       ['Put it together · Errors at 8:54', 'A shop starts failing. Read the log and find out why.'],
     ],
   },
+  {
+    name: 'Everyday Commands in Depth',
+    next: [],
+    lessons: [
+      [
+        'What did Bash actually run?',
+        'Use type, command and printf to see how Bash resolves names and passes arguments.',
+      ],
+      [
+        'One name, two kinds of link',
+        'Trace cp, ln, ln -s and mv through a release that replaces a file.',
+      ],
+      ['Find the right files', 'Combine find tests, control depth and handle names with spaces safely.'],
+      [
+        'Read a log with grep',
+        'Separate literal text from patterns, count occurrences and interpret exit codes.',
+      ],
+      [
+        'Get a trustworthy ranking',
+        'Use sort keys, uniq and head to distinguish repeat visits from unique visitors.',
+      ],
+      [
+        'Choose cut, awk or sed',
+        'Follow a stock report from uneven columns to totals and a corrected label.',
+      ],
+      ['Where did the error go?', 'Follow file descriptors through tee, redirection and Bash pipefail.'],
+      [
+        'Put it together · Prove the backup works',
+        'List, restore and compare a tar archive in isolation before trusting it.',
+      ],
+    ],
+  },
 ]
 export const terminalUnits = outline.map((u) => u.name)
 export const terminalLinks = outline.map((u) => u.next)
 export type TerminalLesson = Lesson & { terminal: true }
 export const terminalLessons: TerminalLesson[] = outline.flatMap((u, unit) =>
   u.lessons.map(([title, brief], i) => ({
-    id: first + unit * 8 + i,
+    // IDs 1209 onward already belong to other courses. Keep existing bookmarks intact.
+    id: unit === 2 ? 2257 + i : first + unit * 8 + i,
     unit,
     terminal: true as const,
     title,

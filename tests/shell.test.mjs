@@ -28,6 +28,13 @@ const open = (before = '') => {
   return { s, ask }
 }
 
+test('grep -x matches only whole lines, including with literal and alternative patterns', () => {
+  const { ask } = open()
+  ask("printf '%s\\n' 'ERROR disk' ERROR INFO 'xINFO' 'a.b' 'axb' > events")
+  assert.equal(ask("grep -xE 'ERROR|INFO' events"), 'ERROR\nINFO')
+  assert.equal(ask("grep -xF 'a.b' events"), 'a.b')
+})
+
 test('the shell answers like bash', () => {
   assert(bash.length >= 140)
   for (const { code, out, status, err } of bash) {

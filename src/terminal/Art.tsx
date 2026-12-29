@@ -24,6 +24,7 @@ import {
 const icons: LucideIcon[][] = [
   [Terminal, FolderTree, CopyPlus, FileText, FileSearch, Asterisk, KeyRound],
   [Split, ListFilter, Columns3, Bookmark, Cog, Binary, FileTerminal],
+  [Terminal, CopyPlus, FolderTree, FileSearch, ListFilter, Columns3, Split],
 ]
 // The four interviews: a full disk, a page nobody may see, a slow shop and a nightly backup
 const lead: LucideIcon[] = [HardDrive, KeyRound, Route, Moon]

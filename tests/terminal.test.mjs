@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { commands, courseOf, isLast } from '../src/courses.ts'
 import { empty, validate } from '../src/progress.ts'
 import { terminalLinks, terminalUnits } from '../src/terminal/course.ts'
+import { manual } from '../src/run/shell.ts'
+import { entries, first, guides, startGuide, pdfPath } from '../src/terminal/reference.ts'
 import { cases } from '../src/terminal/cases.ts'
 import { phases } from '../src/interview/model.ts'
 import { taught } from '../src/terminal/pages/index.ts'
@@ -24,16 +26,19 @@ const texts = (x) =>
       ? Object.entries(x).flatMap(([k, v]) => (k === 'set' || k === 'code' ? [] : texts(v)))
       : []
 
-test('two units of eight lessons, with the IDs that saved work relies on', () => {
-  assert.equal(lessons.length, 16)
-  assert.equal(new Set(lessons.map((l) => l.title)).size, 16)
+test('three units of eight lessons, with the IDs that saved work relies on', () => {
+  assert.equal(lessons.length, 24)
+  assert.equal(new Set(lessons.map((l) => l.title)).size, 24)
   assert.deepEqual(
     lessons.map((l) => l.id),
-    Array.from({ length: 16 }, (_, i) => i + 1193),
+    [
+      ...Array.from({ length: 16 }, (_, i) => i + 1193),
+      ...Array.from({ length: 8 }, (_, i) => 2257 + i),
+    ],
   )
   for (const l of lessons) {
     assert.equal(courseOf(l.id), commands)
-    assert.equal(isLast(l.id), l.id === 1208)
+    assert.equal(isLast(l.id), l.id === 2264)
     assert(taught[l.id], l.id + ' has no pages')
   }
   terminalUnits.forEach((_, unit) => {
@@ -44,9 +49,42 @@ test('two units of eight lessons, with the IDs that saved work relies on', () =>
     assert(!(terminalLinks[unit] ?? []).includes(unit))
   })
 })
+test('the command chart covers the practice manual and each lesson has a downloadable guide', () => {
+  const names = new Set(entries.map(({ row }) => row[0]))
+  assert.equal(names.size, entries.length)
+  for (const key of Object.keys(manual)) assert(names.has(key), key)
+  for (const { row } of entries) {
+    assert.equal(row.length, 4)
+    for (const field of row) assert(field.trim() && !field.includes('\n'), row[0])
+  }
+  const topics = [first, ...guides]
+  const keys = new Set(topics.map((g) => g.key))
+  assert.equal(keys.size, 15)
+  assert.equal(new Set(first.rows.map((r) => r[0])).size, 12)
+  for (const l of lessons) assert(keys.has(startGuide[l.id]), l.title)
+  for (const key of ['chart', 'complete', ...keys]) {
+    const pdf = readFileSync(new URL('../public/' + pdfPath(key), import.meta.url), 'latin1')
+    assert.match(pdf, /^%PDF-/)
+    assert.equal(
+      pdf.match(/\/Type\s*\/Page\b/g)?.length,
+      key === 'chart' ? 2 : key === 'complete' ? 2 + keys.size : 1,
+      key,
+    )
+  }
+})
+test('every lesson in Everyday Commands has two editable shell experiments', () => {
+  for (const l of lessons.filter((l) => l.unit === 2)) {
+    const runs = pagesOf(taught[l.id]).filter((p) => p.act?.touch === 'run' && p.act.lang === 'shell')
+    assert.equal(runs.length, 2, l.title)
+    assert(
+      runs.every(({ act }) => act.fix.length && act.task && act.want),
+      l.title,
+    )
+  }
+})
 test('progress in this course can be saved and read again', () => {
   const p = empty()
-  for (const id of [1193, 1200, 1208]) p.work[id] = { step: 1, answer: '', at: 1 }
+  for (const id of [1193, 1200, 1208, 2257, 2264]) p.work[id] = { step: 1, answer: '', at: 1 }
   assert.deepEqual(JSON.parse(JSON.stringify(validate(p))), p)
 })
 test('every special word is explained once and used', () => {

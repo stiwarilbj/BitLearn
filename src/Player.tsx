@@ -1,3 +1,4 @@
+import { TerminalGuides } from './terminal/Guides'
 import { use, useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, Bookmark, X } from 'lucide-react'
 import type { Lesson } from './course'
@@ -124,6 +125,7 @@ function Walk({
           <ThemeSwitch />
         </div>
         <div key={at} className={page.hands ? 'question reading hands' : 'question reading'}>
+          {isTerminal(lesson) && <TerminalGuides lesson={id} />}
           <OwnLab value={lesson}>
             <Reading page={page} />
           </OwnLab>
@@ -195,7 +197,10 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isNetwork(lesson) && to('networking-' + unit, 'Open the interview for this unit')}
       {isNet(lesson) && to('net-' + unit, 'Open the interview for this unit')}
       {isHci(lesson) && to('hci-' + unit, 'Open the interview for this unit')}
-      {isTerminal(lesson) && to('terminal-' + 2 * unit, 'Open the interviews for this unit')}
+      {isTerminal(lesson) &&
+        (unit === 2
+          ? to('terminal-3', 'Practice the backup interview')
+          : to('terminal-' + 2 * unit, 'Open the interviews for this unit'))}
       {isAi(lesson) && to('ai-' + unit, 'Open the interview for this unit')}
       {isDesign(lesson) && to(rounds[unit].slug, `Open the ${rounds[unit].name} design studio`)}
       {isConcept(lesson) && <ConceptLink unit={unit} />}

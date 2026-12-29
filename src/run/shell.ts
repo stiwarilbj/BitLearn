@@ -1458,6 +1458,7 @@ export function session(before: string, plug?: Plug, seat: Seat = {}) {
           ? t
           : t.replace(/([+?(){}|])/g, '\\$1').replace(/\\\\([+?(){}|])/g, '$1')
       try {
+        if (name === 'grep' && has('x')) return new RegExp(`^(?:${rule})$`, f)
         return new RegExp(has('w') && name === 'grep' ? `\\b(?:${rule})\\b` : rule, f)
       } catch {
         throw new Quit(`${name}: the pattern “${s}” isn’t complete`)

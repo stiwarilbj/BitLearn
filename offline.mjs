@@ -34,7 +34,8 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||!req.url.startsWith(self.registration.scope)) return;
  event.respondWith((async()=>{
-  const key=req.mode==='navigate'?'./index.html':req;
+  // A PDF opened in its own tab is a navigation too. Keep its cached content type.
+  const key=req.mode==='navigate'&&!new URL(req.url).pathname.endsWith('.pdf')?'./index.html':req;
   const current=await caches.match(key,{cacheName:KEY,ignoreVary:true});
   if(current) return current;
   if(req.url.startsWith(self.registration.scope+'assets/')) {

@@ -1,3 +1,4 @@
+import { TerminalGuides } from './terminal/Guides'
 import { DbIcon } from './db/Art'
 import { AgentIcon } from './agents/Art'
 import { AiIcon } from './ai/Art'
@@ -401,6 +402,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
       </section>
       <section className="units">
+        {course === commands && <TerminalGuides />}
         {units.map((name, i) => {
           const group = lessons.filter((l) => l.unit === i),
             show = visible.includes(i)

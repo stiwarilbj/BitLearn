@@ -20,7 +20,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Databases & Management                  | 80      | 560   | 43%                 | 29%   | 29%      | 160             | 90                     |
 | Artificial Intelligence                 | 96      | 672   | 43%                 | 29%   | 29%      | 121             | 73                     |
 | UI/UX Principles                        | 40      | 280   | 43%                 | 29%   | 29%      | 44              | 36                     |
-| Terminal Commands                       | 16      | 112   | 43%                 | 29%   | 29%      | 21              | 27                     |
+| Terminal Commands                       | 24      | 168   | 43%                 | 29%   | 29%      | 37              | 27                     |
 | Human–Computer Interaction              | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 | Internet Fundamentals                   | 56      | 392   | 43%                 | 29%   | 29%      | 56              | 56                     |
 | Networking                              | 72      | 504   | 43%                 | 29%   | 29%      | 72              | 72                     |
@@ -37,7 +37,7 @@ Where the project stands and what changed, updated with every change. For the de
 | Distributed Systems Architecture and Design | 111 | 777 | 43% | 28% | 29% | 161 | 105 |
 | Software Architecture | 132 | 924 | 43% | 29% | 29% | 132 | 132 |
 
-All twenty-eight courses are complete. There are 2,256 lessons, 15,710 pages, 3,637 programs you can change and run, and 1,070 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-eight courses are complete. There are 2,264 lessons, 15,766 pages, 3,653 programs you can change and run, and 1,070 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -50,6 +50,7 @@ Newest first.
 
 ### 2026-12-29
 
+- **Terminal Commands.** Eight new lessons bring Part 13 to 24 lessons. Search 144 entries, download the chart and 15 pocket guides, or run 16 new shell examples. [Details](changes/2026-12-29-terminal-guides.md)
 - **Software Architecture.** Part 28 adds 17 projects with 132 lessons, 132 editable Python examples and 17 interviews. Ten models cover timing, change, cost, rollout, access, work queues, reservations, replay, compatibility and test coverage. [Details](changes/2026-12-29-software-architecture.md)
 
 ### 2026-12-28

@@ -1,4 +1,5 @@
 export const terms: Record<string, string> = {
+  inode: 'A filesystem record for one file. It tracks details such as permissions and size. Several directory entries can share it. Its number is unique within that filesystem while in use.',
   terminal:
     'The window that shows text and passes on what you type. It doesn’t understand your commands. That’s the job of the shell inside it.',
   shell:

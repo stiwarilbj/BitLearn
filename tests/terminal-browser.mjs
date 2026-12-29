@@ -41,30 +41,50 @@ async function reading() {
   await loc('.machine').evaluate((img) => img.decode())
   assert.equal(await page.title(), 'Terminal Commands · BitLearn')
   assert.equal(await loc('vite-error-overlay,[data-nextjs-dialog-overlay]').count(), 0)
-  assert.equal(await loc('.unit').count(), 2)
+  assert.equal(await loc('.unit').count(), 3)
+  await click('Open chart')
+  const dialog = page.getByRole('dialog', { name: 'Command chart' })
+  assert.equal(await dialog.locator('tbody tr').count(), 144)
+  await dialog.getByRole('searchbox').fill('grep')
+  assert.equal(await dialog.locator('tbody th').first().innerText(), 'grep')
+  await dialog.getByRole('button', { name: 'Search and select' }).first().click()
+  const [file] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('link', { name: 'Guide PDF' }).click(),
+  ])
+  assert.equal(await file.failure(), null)
+  assert.equal(file.suggestedFilename(), 'BitLearn-search.pdf')
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'hidden' })
   await click('Start course')
   await click('Bookmark lesson')
   // One lesson of each unit is read on a small screen.
   await cross(page, url, course, async (on, l) => {
     const small = course.lessons.indexOf(l) % 8 === 6
     if (small) await on.setViewportSize(phone)
+    if (l.id === 2257) {
+      await on.getByRole('button', { name: 'Quick guide' }).click()
+      assert.equal(await on.getByLabel('Choose a quick guide').inputValue(), 'shell')
+      await on.getByRole('button', { name: 'Close command chart' }).click()
+      assert.equal(on.url(), url + '#lesson/2257')
+    }
     await walk(on, l)
     await checkWidth(on)
     if (small) await on.setViewportSize(wide)
   })
   await page.getByRole('link', { name: 'Practice', exact: true }).click()
-  await page.getByText(/16 of 16/).waitFor()
+  await page.getByText(/24 of 24/).waitFor()
   await click('Bookmarks')
   assert.equal(await loc('.row').count(), 1)
   await click('Completed')
-  assert.equal(await loc('.row').count(), 16)
+  assert.equal(await loc('.row').count(), 24)
   await loc('.row').last().click()
   await page.waitForURL(/#lesson\/\d+\/practice$/)
   await click('Exit lesson')
   await page.getByText('Explore the concept map').click()
-  await page.getByLabel('Choose a concept').selectOption({ label: terminalUnits[1] })
+  await page.getByLabel('Choose a concept').selectOption({ label: terminalUnits[2] })
   await loc('.tree .pill').click()
-  await page.waitForURL(url + '#lesson/1201')
+  await page.waitForURL(url + '#lesson/2257')
 }
 // Every interview from the first question to the simulator at the end
 async function interviews(part) {
@@ -182,7 +202,9 @@ async function typing() {
 try {
   await Promise.all([reading(), typing(), ...[0, 1, 2].map(interviews)])
   assert.deepEqual(errors, [])
-  console.log('PASS 16 offline lessons, a terminal by keyboard, 4 interviews with their simulators')
+  console.log(
+    'PASS command chart, PDF, quick guide, 24 offline lessons, a terminal by keyboard, 4 interviews with their simulators',
+  )
 } finally {
   await browser.close()
 }
