@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-29 | [Software Architecture](2026-12-29-software-architecture.md) | Part 28 with 132 lessons, 924 pages, 132 Python editors, ten adjustable models and 17 interview cases |
 | 2026-12-28 | [Distributed Systems and Distributed Systems Architecture and Design](2026-12-28-distributed-systems.md) | Two 111-lesson courses, a Python practice cluster with replay and comparison, and 28 interviews |
 | 2026-12-28 | [Version Control — Git and GitHub, a new course](2026-12-28-git-course.md) | Part 26 with 18 lessons on 126 pages, a practice Git with a small GitHub that draws its history, 18 new simulators, 35 programs to change, and six interview cases |
 | 2026-12-27 | [CI/CD, a new course](2026-12-27-cicd-course.md) | Part 25 with 48 lessons on 336 pages, a practice pipeline that runs GitHub Actions workflows in the browser, 48 new simulators, 49 programs to change, and six interview cases |

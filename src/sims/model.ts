@@ -1,3 +1,4 @@
+import type { Setup as ArchitectureSetup } from '../software/models.ts'
 import type { Bell, Keep, Kit, Pack, Page } from './quick.ts'
 import type { Asker, Care, Cookie, Cover, Gate, Paper, Shield, Trap } from './trust.ts'
 import type { Ask, Form, Key, Scene, Signs, Snag, Verb, Wish, Wrap } from './letters.ts'
@@ -25,6 +26,17 @@ import type { Site } from './plans.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
+  saPath: ArchitectureSetup
+  saCosts: ArchitectureSetup
+  saRipple: ArchitectureSetup
+  saMatrix: ArchitectureSetup
+  saLedger: ArchitectureSetup
+  saQueue: ArchitectureSetup
+  saReserve: ArchitectureSetup
+  saCanary: ArchitectureSetup
+  saAccess: ArchitectureSetup
+  saTests: ArchitectureSetup
+
   dispatch: { index: number }
   contract: { index: number }
   planner: { index: number }
@@ -1190,6 +1202,66 @@ export type SimName = keyof Sims
 
 // The name of each simulator, what it does, and the numbers its goals can use.
 export const sims: Record<SimName, { name: string; about: string; course: string; numbers: string }> = {
+  saPath: {
+    name: 'Critical path',
+    about: 'Overlap two independent reads, then wait at the join.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saCosts: {
+    name: 'Break-even desk',
+    about: 'Balance a fixed investment against a recurring bill.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saRipple: {
+    name: 'Change ripple',
+    about: 'Contain a change before every downstream module needs a patch.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saMatrix: {
+    name: 'Mixed releases',
+    about: 'Roll a writer and its readers forward independently.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saLedger: {
+    name: 'Replay ledger',
+    about: 'Trace duplicates and gaps in an ordered stream of changes.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saQueue: {
+    name: 'Burst and drain',
+    about: 'Follow a burst through eight turns of a bounded work queue.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saReserve: {
+    name: 'Reserved capacity',
+    about: 'Share a finite pool while protecting urgent work.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saCanary: {
+    name: 'Canary microscope',
+    about: 'Compare the small trial group with the whole release.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saAccess: {
+    name: 'Permission grid',
+    about: 'Constrain a role by ownership and the active scope.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
+  saTests: {
+    name: 'Rehearsal budget',
+    about: 'Combine focused checks to cover three risks within a time limit.',
+    course: 'Software Architecture',
+    numbers: 'value cost input',
+  },
   dispatch: {
     name: 'Dispatch loop',
     about: 'Trace lookups and stop a runaway agent.',

@@ -2,6 +2,16 @@ import type { Sims } from './model.ts'
 
 // How each simulator opens in the gallery, away from any lesson.
 export const starts: Sims = {
+  saPath: {},
+  saCosts: {},
+  saRipple: {},
+  saMatrix: {},
+  saLedger: {},
+  saQueue: {},
+  saReserve: {},
+  saCanary: {},
+  saAccess: {},
+  saTests: {},
   dispatch: { index: 0 },
   contract: { index: 8 },
   planner: { index: 16 },

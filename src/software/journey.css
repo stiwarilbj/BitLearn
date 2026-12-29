@@ -1,0 +1,58 @@
+.sa-scene {
+  display: flex;
+  justify-content: center;
+  gap: 1.8em;
+  line-height: 1.25;
+  font-size: clamp(15px, 0.92em, 21px);
+  text-align: center;
+  background: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1px) 0
+    0/18px 18px;
+  padding: 0.75em 1em;
+}
+.sa-scene > div {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.sa-glyph {
+  max-width: 7em;
+  margin: auto;
+}
+.sa-glyph svg {
+  width: 100%;
+  height: auto;
+}
+.sa-scene > div > svg {
+  position: absolute;
+  top: 34%;
+  left: calc(100% + 0.12em);
+  width: 1.5em;
+  height: 1.5em;
+}
+.sa-scene > div > svg:last-child {
+  display: none;
+}
+@media (max-width: 560px) {
+  .sa-scene {
+    flex-direction: column;
+    gap: 1em;
+    text-align: left;
+  }
+  .sa-scene > div {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+  }
+  .sa-glyph {
+    flex: 0 0 4.6em;
+    margin: 0;
+  }
+  .sa-scene > div > svg {
+    display: none;
+  }
+  .sa-scene > div > svg:last-child {
+    display: block;
+    top: calc(100% - 0.24em);
+    left: 1.4em;
+  }
+}

@@ -16,6 +16,7 @@ import type { City } from './world.ts'
 
 // Illustrations are plain data, so lesson text stays readable and tests can load it in Node.
 export type Art =
+  | { art: 'journey'; unit: number; flow: string[]; kind: number }
   | { art: 'talk'; lines: string[][] }
   | { art: 'chips'; words: string[]; hot: number[] }
   | { art: 'machine'; input: string[]; name: string; output: string[] }

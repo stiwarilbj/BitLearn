@@ -2,6 +2,277 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 28 · Software Architecture
+
+[Open the course](https://stiwarilbj.github.io/BitLearn/#software-architecture) · [Follow a connection on the map](https://stiwarilbj.github.io/BitLearn/#map/software-architecture) · [Visual guide](DESIGN-AND-REFERENCES.md#software-architecture--2026-12-29)
+
+Follow one system per unit. First name a promise someone can observe, then locate the code and data that can keep it. In the last project, decide which changes an island ticket office can make independently while the network is down.
+
+| Page type | Pages | Share | What to do |
+| --- | ---: | ---: | --- |
+| Illustrated explanation | 396 | 42.9% | Follow the three-stage picture, compare two approaches and keep the field notes. |
+| Guided experiment | 264 | 28.6% | Inspect a worked example and vary an assumption to see its effect. |
+| Hands-on exploration | 264 | 28.6% | Edit the Python example and test a design in the workbench. |
+
+The percentages are rounded independently. Each of the 132 lessons has seven pages. You can skip any activity. The ten models use smaller, adjustable examples so you can isolate an effect. Treat their timings and prices as exercise inputs.
+
+### How to rehearse
+
+Spend five minutes clarifying the promise and the cost of breaking it. Take five to size the busiest step. Use fifteen to draw the design and identify who may write each record. In the next ten, work through three complications. Reserve ten for alternative designs, the simulator and an explanation of what would make you change your mind.
+
+For example, rehearse the theater with two sellers pursuing one seat. A customer pays and the printer disconnects. Explain what is already durable, which action can be repeated and what the front desk can recover from the ticket ID.
+
+### 1. Design starts with a promise
+
+**The ferry gate** · Quality attribute. A property such as speed or recoverability, stated so that someone can observe it.
+
+- [A line on the pier](https://stiwarilbj.github.io/BitLearn/#lesson/2125) · End-to-end latency. Measure the whole wait. Model · Critical path.
+- [The last slow passenger](https://stiwarilbj.github.io/BitLearn/#lesson/2126) · Tail latency. Compare the two highest ranks. Model · Burst and drain.
+- [A rule carved in steel](https://stiwarilbj.github.io/BitLearn/#lesson/2127) · Hardware adapter. Translate an unfamiliar result. Model · Change ripple.
+- [Boarding without a signal](https://stiwarilbj.github.io/BitLearn/#lesson/2128) · Degraded operation. Age the local snapshot. Model · Reserved capacity.
+- [Price the alternative](https://stiwarilbj.github.io/BitLearn/#lesson/2129) · Break-even horizon. Find when the build pays off. Model · Break-even desk.
+- [The cheapest useful prototype](https://stiwarilbj.github.io/BitLearn/#lesson/2130) · Architecture spike. Include the rainy trial. Model · Rehearsal budget.
+- [A decision with an expiry date](https://stiwarilbj.github.io/BitLearn/#lesson/2131) · Decision records. Reopen the decision after outages. Model · Canary microscope.
+- [Put it together · Departure day](https://stiwarilbj.github.io/BitLearn/#lesson/2132) · Priority guarantee. Protect commuter capacity. Model · Reserved capacity.
+
+[Interview · Two sailings, one ramp](https://stiwarilbj.github.io/BitLearn/#labs/software-0) · Design boarding for a commuter ferry and a freight crossing sharing a terminal. Boarding starts eight minutes before departure and the harbor link is unreliable.
+
+### 2. What changes together
+
+**The neighborhood bakery** · Coupling. How much one piece of software needs to know about another to work or change.
+
+- [One price in three places](https://stiwarilbj.github.io/BitLearn/#lesson/2133) · Single source of policy. Use the same discount for both totals. Model · Change ripple.
+- [Hide the oven settings](https://stiwarilbj.github.io/BitLearn/#lesson/2134) · Information hiding. Convert degrees to half-degree ticks. Model · Mixed releases.
+- [Count reasons to edit](https://stiwarilbj.github.io/BitLearn/#lesson/2135) · Cohesion. Count changes shared with labels. Model · Change ripple.
+- [A cycle on the order board](https://stiwarilbj.github.io/BitLearn/#lesson/2136) · Dependency cycles. Remove the return import. Model · Change ripple.
+- [A small door to a big kitchen](https://stiwarilbj.github.io/BitLearn/#lesson/2137) · Deep modules. Batch the kitchen calls. Model · Critical path.
+- [A dependency with many callers](https://stiwarilbj.github.io/BitLearn/#lesson/2138) · Change amplification. Find the hotter dependency. Model · Rehearsal budget.
+- [Two kinds of duplication](https://stiwarilbj.github.io/BitLearn/#lesson/2139) · Accidental similarity. Separate the tray threshold. Model · Break-even desk.
+- [Put it together · A second storefront](https://stiwarilbj.github.io/BitLearn/#lesson/2140) · Explicit units. Reserve pieces instead of trays. Model · Mixed releases.
+
+[Interview · Trays at the kiosk](https://stiwarilbj.github.io/BitLearn/#labs/software-1) · Open a frozen-dough kiosk using our bakery software. Wholesale wants a different discount schedule, the ovens are changing and the till must still balance.
+
+### 3. Inside one deployable
+
+**The repertory theater** · Modular monolith. One deployment with internal boundaries that keep features independently understandable and testable.
+
+- [One process with rooms](https://stiwarilbj.github.io/BitLearn/#lesson/2141) · Deployment boundary. Compare fixed release overhead. Model · Break-even desk.
+- [A request through layers](https://stiwarilbj.github.io/BitLearn/#lesson/2142) · Layering. Normalize a seat before validation. Model · Change ripple.
+- [When a layer earns its keep](https://stiwarilbj.github.io/BitLearn/#lesson/2143) · Open layers. Bypass empty pass-through calls. Model · Critical path.
+- [Follow a complete feature](https://stiwarilbj.github.io/BitLearn/#lesson/2144) · Vertical slices. Count folders in a gift change. Model · Change ripple.
+- [Keep the tables private](https://stiwarilbj.github.io/BitLearn/#lesson/2145) · Owned schema. Keep the public column stable. Model · Mixed releases.
+- [A transaction has edges](https://stiwarilbj.github.io/BitLearn/#lesson/2146) · Atomicity. Reuse the original ticket on reprint. Model · Replay ledger.
+- [Police imports at build time](https://stiwarilbj.github.io/BitLearn/#lesson/2147) · Dependency rules. Route marketing through the public API. Model · Permission grid.
+- [Put it together · Opening night](https://stiwarilbj.github.io/BitLearn/#lesson/2148) · Read and write paths. Reduce reads per refresh. Model · Burst and drain.
+
+[Interview · One seat, two box offices](https://stiwarilbj.github.io/BitLearn/#labs/software-2) · Let an agent and a kiosk sell the same last seat. Keep one Thursday release and make it possible to recover from a disconnected printer.
+
+### 4. Ports and adapters
+
+**The bicycle workshop** · Port. An operation the application offers or needs, expressed in its own vocabulary and independent of the device that implements it.
+
+- [The workshop speaks first](https://stiwarilbj.github.io/BitLearn/#lesson/2149) · Outbound port. Classify a temporary outage. Model · Change ripple.
+- [Two doors into one repair](https://stiwarilbj.github.io/BitLearn/#lesson/2150) · Inbound adapter. Send the same hour from both devices. Model · Mixed releases.
+- [Which way does the arrow point](https://stiwarilbj.github.io/BitLearn/#lesson/2151) · Dependency inversion. Convert a pair quote to one wheel. Model · Change ripple.
+- [The assembly bench](https://stiwarilbj.github.io/BitLearn/#lesson/2152) · Composition root. Capture mail in a local list. Model · Rehearsal budget.
+- [A clock you can wind](https://stiwarilbj.github.io/BitLearn/#lesson/2153) · Time as an input. Cross the inclusive deadline. Model · Rehearsal budget.
+- [An honest substitute](https://stiwarilbj.github.io/BitLearn/#lesson/2154) · Contract fidelity. Match the unique serial constraint. Model · Mixed releases.
+- [Pure decisions, visible effects](https://stiwarilbj.github.io/BitLearn/#lesson/2155) · Functional core. Preview only overdue jobs. Model · Replay ledger.
+- [Put it together · A supplier disappears](https://stiwarilbj.github.io/BitLearn/#lesson/2156) · Side-effect isolation. Suppress the shadow purchase. Model · Canary microscope.
+
+[Interview · A second supplier by Friday](https://stiwarilbj.github.io/BitLearn/#labs/software-3) · Replace a bike shop’s parts vendor without taking orders twice. Workshops still need phone bookings, online bookings and warranty checks.
+
+### 5. Drawing domain boundaries
+
+**The seed exchange** · Bounded context. A boundary inside which a word, model and set of business rules have one agreed meaning.
+
+- [Two meanings of a packet](https://stiwarilbj.github.io/BitLearn/#lesson/2157) · Context identity. Count products separately from envelopes. Model · Change ripple.
+- [Listen for verbs](https://stiwarilbj.github.io/BitLearn/#lesson/2158) · Ubiquitous language. Apply the planting rule. Model · Break-even desk.
+- [A wall of past events](https://stiwarilbj.github.io/BitLearn/#lesson/2159) · Event storming. Track the missing approval. Model · Replay ledger.
+- [Map the upstream owner](https://stiwarilbj.github.io/BitLearn/#lesson/2160) · Context map. Read a renamed variety through an alias. Model · Mixed releases.
+- [Quarantine a legacy code](https://stiwarilbj.github.io/BitLearn/#lesson/2161) · Translation layer. Treat an unknown code as uncertain. Model · Change ripple.
+- [A tiny shared kernel](https://stiwarilbj.github.io/BitLearn/#lesson/2162) · Shared kernel. Expose only the stable names. Model · Rehearsal budget.
+- [Where to spend the winter](https://stiwarilbj.github.io/BitLearn/#lesson/2163) · Core domain. Reserve time for the matching engine. Model · Break-even desk.
+- [Put it together · The spring seed fair](https://stiwarilbj.github.io/BitLearn/#lesson/2164) · Federated search. Remove unconfirmed lots. Model · Burst and drain.
+
+[Interview · Many growers, one search](https://stiwarilbj.github.io/BitLearn/#labs/software-4) · Unify search across independent seed exchanges for the spring fair. Growers refuse to replace their inventory systems or share private batch details.
+
+### 6. Rules that survive a write
+
+**The climbing gym** · Aggregate. A small group of objects whose rules a single entry point keeps true across a committed change.
+
+- [Things with identity](https://stiwarilbj.github.io/BitLearn/#lesson/2165) · Entity identity. Distinguish two namesakes. Model · Change ripple.
+- [A duration has no history](https://stiwarilbj.github.io/BitLearn/#lesson/2166) · Value object. Compare durations in one unit. Model · Mixed releases.
+- [One doorway to a class](https://stiwarilbj.github.io/BitLearn/#lesson/2167) · Aggregate root. Reject enrollment at capacity. Model · Permission grid.
+- [Shrink the collision area](https://stiwarilbj.github.io/BitLearn/#lesson/2168) · Contention boundary. Compare independent version keys. Model · Reserved capacity.
+- [The last harness](https://stiwarilbj.github.io/BitLearn/#lesson/2169) · Optimistic concurrency. Notice a concurrent checkout. Model · Replay ledger.
+- [Keep the reason for refusal](https://stiwarilbj.github.io/BitLearn/#lesson/2170) · Domain refusal. Check membership before capacity. Model · Rehearsal budget.
+- [Save a complete change](https://stiwarilbj.github.io/BitLearn/#lesson/2171) · Unit of work. Discard both staged writes on failure. Model · Replay ledger.
+- [Put it together · The waiting list moves](https://stiwarilbj.github.io/BitLearn/#lesson/2172) · Timed reservation. Respect the hold before public sale. Model · Burst and drain.
+
+[Interview · The last climbing place](https://stiwarilbj.github.io/BitLearn/#labs/software-5) · Design a class waiting list that handles simultaneous cancellations, walk-ins and an invitation that can go missing. The oldest eligible climber gets ten minutes.
+
+### 7. Contracts across releases
+
+**The parcel locker** · Compatibility. The ability of two versions to keep working together for the documented operations and data they share.
+
+- [Start with the caller](https://stiwarilbj.github.io/BitLearn/#lesson/2173) · Task-shaped API. Send only the fields a kiosk uses. Model · Critical path.
+- [A new optional field](https://stiwarilbj.github.io/BitLearn/#lesson/2174) · Optional data. Preserve the missing measurement. Model · Mixed releases.
+- [A new kind of failure](https://stiwarilbj.github.io/BitLearn/#lesson/2175) · Unknown states. Allow only an explicit ready status. Model · Rehearsal budget.
+- [Put the unit in the name](https://stiwarilbj.github.io/BitLearn/#lesson/2176) · Semantic compatibility. Convert the original interval. Model · Canary microscope.
+- [A page that moves](https://stiwarilbj.github.io/BitLearn/#lesson/2177) · Keyset paging. Resume after the last seen ID. Model · Burst and drain.
+- [A repeated pickup request](https://stiwarilbj.github.io/BitLearn/#lesson/2178) · Idempotency. Give the retry its first operation ID. Model · Replay ledger.
+- [Retire a public name](https://stiwarilbj.github.io/BitLearn/#lesson/2179) · Expand and contract. Retain both names during migration. Model · Mixed releases.
+- [Put it together · The locker fleet upgrade](https://stiwarilbj.github.io/BitLearn/#lesson/2180) · Rolling compatibility. Count version pairs including rollback. Model · Mixed releases.
+
+[Interview · A fleet stranded halfway](https://stiwarilbj.github.io/BitLearn/#labs/software-6) · Upgrade parcel lockers across a storm-prone region. A truck may reach a new locker with an old handheld and no chance to update until Monday.
+
+### 8. Who owns the truth
+
+**The campus library** · Projection. A view calculated from authoritative data and usually arranged for one particular kind of read.
+
+- [One writer for a loan](https://stiwarilbj.github.io/BitLearn/#lesson/2181) · Source of truth. Prefer the recorded renewal. Model · Change ripple.
+- [Queries shaped for a desk](https://stiwarilbj.github.io/BitLearn/#lesson/2182) · Materialized view. Compare work before and after projection. Model · Break-even desk.
+- [Show my own renewal](https://stiwarilbj.github.io/BitLearn/#lesson/2183) · Read your writes. Catch the reader up to the token. Model · Burst and drain.
+- [Cache the right question](https://stiwarilbj.github.io/BitLearn/#lesson/2184) · Cache scope. Separate results by audience. Model · Permission grid.
+- [Rebuild a search shelf](https://stiwarilbj.github.io/BitLearn/#lesson/2185) · Index rebuild. Compare contents despite equal sizes. Model · Canary microscope.
+- [A hold that crosses desks](https://stiwarilbj.github.io/BitLearn/#lesson/2186) · Compensation. Release a stranded reservation. Model · Replay ledger.
+- [Find drift before patrons do](https://stiwarilbj.github.io/BitLearn/#lesson/2187) · Reconciliation. Locate rows missing from the view. Model · Rehearsal budget.
+- [Put it together · The exam week rush](https://stiwarilbj.github.io/BitLearn/#lesson/2188) · Conditional checkout. Check the live owner before promising stock. Model · Critical path.
+
+[Interview · The exam equipment desk](https://stiwarilbj.github.io/BitLearn/#labs/software-7) · Build a library search and checkout desk for the week before finals. Students need laptops, projectors and immediate confirmation of successful renewals.
+
+### 9. Events and long work
+
+**The neighborhood florist** · Outbox. Records of messages saved with a business change so a separate sender can deliver them after commit.
+
+- [A fact or a request](https://stiwarilbj.github.io/BitLearn/#lesson/2189) · Commands and facts. Give the command one handler. Model · Change ripple.
+- [Close the silent gap](https://stiwarilbj.github.io/BitLearn/#lesson/2190) · Transactional outbox. Save both records before a crash. Model · Replay ledger.
+- [One bouquet per event](https://stiwarilbj.github.io/BitLearn/#lesson/2191) · Idempotent consumer. Ignore a repeated delivery key. Model · Replay ledger.
+- [A late cancellation](https://stiwarilbj.github.io/BitLearn/#lesson/2192) · Event order. Retain the newest complete snapshot. Model · Burst and drain.
+- [A conductor for the wedding](https://stiwarilbj.github.io/BitLearn/#lesson/2193) · Process manager. List the remaining obligations. Model · Change ripple.
+- [Replay without redelivery](https://stiwarilbj.github.io/BitLearn/#lesson/2194) · Safe replay. Sum accepted prices during replay. Model · Canary microscope.
+- [Park one broken message](https://stiwarilbj.github.io/BitLearn/#lesson/2195) · Failure quarantine. Cap retries for a bad record. Model · Reserved capacity.
+- [Put it together · Mother’s Day delivery](https://stiwarilbj.github.io/BitLearn/#lesson/2196) · Recovery capacity. Drain outstanding work during recovery. Model · Burst and drain.
+
+[Interview · Bouquets promised by noon](https://stiwarilbj.github.io/BitLearn/#labs/software-8) · Accept a morning rush of scheduled deliveries. Packing, transport and rentals are independent businesses. Finance also wants to replay last month’s orders.
+
+### 10. Choosing an architectural style
+
+**The community radio station** · Architectural style. A set of constraints on what kinds of parts a design uses and how those parts can connect.
+
+- [A pipeline for recordings](https://stiwarilbj.github.io/BitLearn/#lesson/2197) · Pipes and filters. Move gain before the final clamp. Model · Critical path.
+- [Find the slow filter](https://stiwarilbj.github.io/BitLearn/#lesson/2198) · Bottleneck rate. Lift the slowest stage. Model · Burst and drain.
+- [A plug-in for every show](https://stiwarilbj.github.io/BitLearn/#lesson/2199) · Microkernel. Load only compatible plug-ins. Model · Mixed releases.
+- [Who runs untrusted effects](https://stiwarilbj.github.io/BitLearn/#lesson/2200) · Failure isolation. Reserve a slot for the console. Model · Reserved capacity.
+- [A shared blackboard](https://stiwarilbj.github.io/BitLearn/#lesson/2201) · Blackboard. Run the classifier once evidence arrives. Model · Replay ledger.
+- [Client or server rendering](https://stiwarilbj.github.io/BitLearn/#lesson/2202) · Rendering boundary. Group edits before sending. Model · Break-even desk.
+- [A stream or a batch](https://stiwarilbj.github.io/BitLearn/#lesson/2203) · Windowed processing. Close a shorter display window. Model · Burst and drain.
+- [Put it together · The live festival](https://stiwarilbj.github.io/BitLearn/#lesson/2204) · Hybrid architecture. Keep the main feed independent. Model · Reserved capacity.
+
+[Interview · Radio that stays on air](https://stiwarilbj.github.io/BitLearn/#labs/software-9) · Design an extensible radio studio for a three-day festival. Hosts supply effects, listeners expect live audio and the royalty office wants an exact daily record.
+
+### 11. Where a process ends
+
+**The city food market** · Deployment unit. The smallest package a team can install, replace or roll back on its own.
+
+- [A split with a reason](https://stiwarilbj.github.io/BitLearn/#lesson/2205) · Service extraction. Count coordination days. Model · Break-even desk.
+- [A local call grows teeth](https://stiwarilbj.github.io/BitLearn/#lesson/2206) · Remote call semantics. Fit the remote call into the remaining time. Model · Critical path.
+- [A call for every apple](https://stiwarilbj.github.io/BitLearn/#lesson/2207) · Batch requests. Limit a trip to five items. Model · Burst and drain.
+- [A front door for each client](https://stiwarilbj.github.io/BitLearn/#lesson/2208) · Backend for frontend. Trim the shopper payload. Model · Change ripple.
+- [Separate boxes tied together](https://stiwarilbj.github.io/BitLearn/#lesson/2209) · Distributed monolith. Separate release requirements. Model · Mixed releases.
+- [A background job with a name](https://stiwarilbj.github.io/BitLearn/#lesson/2210) · Job resource. Reuse an active export job. Model · Replay ledger.
+- [A sidecar with a bill](https://stiwarilbj.github.io/BitLearn/#lesson/2211) · Sidecar overhead. Budget memory across all replicas. Model · Reserved capacity.
+- [Put it together · The market doubles](https://stiwarilbj.github.io/BitLearn/#lesson/2212) · Regional configuration. Limit exposure to the new city. Model · Canary microscope.
+
+[Interview · Two cities, one payment rule](https://stiwarilbj.github.io/BitLearn/#labs/software-10) · Open a second food market with local search ranking and shared checkout. Two operations teams can support exactly two independent release pipelines.
+
+### 12. Design for a bad afternoon
+
+**The print cooperative** · Bulkhead. A limit that reserves capacity for one workload so trouble in another cannot occupy every slot.
+
+- [Measure the critical path](https://stiwarilbj.github.io/BitLearn/#lesson/2213) · Critical path. Overlap independent requests. Model · Critical path.
+- [A deadline travels downstream](https://stiwarilbj.github.io/BitLearn/#lesson/2214) · Deadline propagation. Reserve time to reply. Model · Critical path.
+- [Retries have a multiplier](https://stiwarilbj.github.io/BitLearn/#lesson/2215) · Retry amplification. Retry at just one layer. Model · Burst and drain.
+- [Stop calling a broken printer](https://stiwarilbj.github.io/BitLearn/#lesson/2216) · Circuit breaker. Open after enough failed calls. Model · Reserved capacity.
+- [Reserve the receipt lane](https://stiwarilbj.github.io/BitLearn/#lesson/2217) · Capacity isolation. Protect two workers. Model · Reserved capacity.
+- [Push back at the entrance](https://stiwarilbj.github.io/BitLearn/#lesson/2218) · Backpressure. Bound the queue by bytes. Model · Burst and drain.
+- [A cheaper preview](https://stiwarilbj.github.io/BitLearn/#lesson/2219) · Graceful degradation. Scale both preview dimensions. Model · Canary microscope.
+- [Put it together · Graduation morning](https://stiwarilbj.github.io/BitLearn/#lesson/2220) · Drain time. Compute minutes to clear the backlog. Model · Burst and drain.
+
+[Interview · Printing through a failure](https://stiwarilbj.github.io/BitLearn/#labs/software-11) · Keep graduation ticket printing alive while a yearbook job repeatedly fails. The print shop has one rendering pool and cannot buy capacity before the event.
+
+### 13. Trust and tenancy
+
+**The music school** · Tenant. A customer organization whose records, access rules and resource limits must stay distinct from those of other customers.
+
+- [Which school owns this note](https://stiwarilbj.github.io/BitLearn/#lesson/2221) · Tenant scope. Scope local numbers to a school. Model · Permission grid.
+- [Roles have a horizon](https://stiwarilbj.github.io/BitLearn/#lesson/2222) · Time-limited permission. Expire the workshop grant. Model · Permission grid.
+- [Authorization belongs near the data](https://stiwarilbj.github.io/BitLearn/#lesson/2223) · Object authorization. Keep only assigned sections. Model · Rehearsal budget.
+- [A queue forgets the school](https://stiwarilbj.github.io/BitLearn/#lesson/2224) · Background identity. Stop work without a school. Model · Replay ledger.
+- [One school fills the room](https://stiwarilbj.github.io/BitLearn/#lesson/2225) · Fair sharing. Enforce a tenant ceiling. Model · Reserved capacity.
+- [Record a decision safely](https://stiwarilbj.github.io/BitLearn/#lesson/2226) · Audit trail. Exclude the private note from audit. Model · Permission grid.
+- [A school leaves](https://stiwarilbj.github.io/BitLearn/#lesson/2227) · Data lifecycle. List outstanding copies. Model · Change ripple.
+- [Put it together · A shared recital](https://stiwarilbj.github.io/BitLearn/#lesson/2228) · Controlled sharing. Publish only concert fields. Model · Permission grid.
+
+[Interview · Three schools in one concert](https://stiwarilbj.github.io/BitLearn/#labs/software-12) · Design a shared recital schedule without combining private records across music schools. Tutors rotate, jobs run overnight and a school may withdraw before the concert.
+
+### 14. Make the design observable
+
+**The repair depot** · Fitness function. A repeatable check that tells a team whether a design still meets a particular architectural goal.
+
+- [A rule that runs every day](https://stiwarilbj.github.io/BitLearn/#lesson/2229) · Architecture checks. Catch an extra import. Model · Change ripple.
+- [Check the boundary twice](https://stiwarilbj.github.io/BitLearn/#lesson/2230) · Consumer contracts. Return an empty collection consistently. Model · Mixed releases.
+- [A trace across a queue](https://stiwarilbj.github.io/BitLearn/#lesson/2231) · Queue tracing. Include waiting in the elapsed time. Model · Burst and drain.
+- [A chart with too many lines](https://stiwarilbj.github.io/BitLearn/#lesson/2232) · Metric cardinality. Bound the number of metric combinations. Model · Break-even desk.
+- [A useful error budget](https://stiwarilbj.github.io/BitLearn/#lesson/2233) · Error budget. Count the missing timeout failures. Model · Canary microscope.
+- [Rehearse a partial outage](https://stiwarilbj.github.io/BitLearn/#lesson/2234) · Fault rehearsal. Release timed-out workers. Model · Reserved capacity.
+- [Put it together · A review backed by evidence](https://stiwarilbj.github.io/BitLearn/#lesson/2235) · Evidence coverage. Detect an uncovered journey. Model · Rehearsal budget.
+
+[Interview · Green checks, angry customers](https://stiwarilbj.github.io/BitLearn/#labs/software-13) · Review a depot booking launch. The dashboard is green but customers report late confirmations. The old provider is available for one more week.
+
+### 15. Replace a living system
+
+**The overnight train** · Migration seam. A place where traffic or behavior can be redirected while the rest of the application keeps working.
+
+- [Draw a line around the old station](https://stiwarilbj.github.io/BitLearn/#lesson/2236) · Strangler migration. Route one operation to the new system. Model · Change ripple.
+- [A branch without a long merge](https://stiwarilbj.github.io/BitLearn/#lesson/2237) · Branch by abstraction. Choose the new calculation. Model · Mixed releases.
+- [Watch without selling twice](https://stiwarilbj.github.io/BitLearn/#lesson/2238) · Shadow execution. Ignore ordering in equivalent allocations. Model · Canary microscope.
+- [Fill history in small bites](https://stiwarilbj.github.io/BitLearn/#lesson/2239) · Incremental backfill. Skip rows already migrated. Model · Burst and drain.
+- [One authority during cutover](https://stiwarilbj.github.io/BitLearn/#lesson/2240) · Write authority. Reject a stale writer generation. Model · Replay ledger.
+- [Rollback meets new data](https://stiwarilbj.github.io/BitLearn/#lesson/2241) · Recoverable releases. Check old-reader coverage. Model · Mixed releases.
+- [Put it together · The last night train](https://stiwarilbj.github.io/BitLearn/#lesson/2242) · Decommissioning. Cover an infrequent exporter. Model · Rehearsal budget.
+
+[Interview · The final legacy departure](https://stiwarilbj.github.io/BitLearn/#labs/software-14) · Replace a railway reservation application while honoring tickets sold a year ahead. Sales run around the clock and quarterly exporters still read the old format.
+
+### 16. Architecture across teams
+
+**The local newspaper** · Team topology. How ownership and communication between teams shape the design they can maintain.
+
+- [Read the communication diagram](https://stiwarilbj.github.io/BitLearn/#lesson/2243) · Conway’s law. Count actual changes of owner. Model · Change ripple.
+- [A team owns a reader journey](https://stiwarilbj.github.io/BitLearn/#lesson/2244) · End-to-end ownership. Count obligations after consolidation. Model · Reserved capacity.
+- [A platform with customers](https://stiwarilbj.github.io/BitLearn/#lesson/2245) · Platform as product. Count hours returned to editors. Model · Break-even desk.
+- [Choose a temporary collaboration](https://stiwarilbj.github.io/BitLearn/#lesson/2246) · Team interaction. Reduce recurring specialist reviews. Model · Burst and drain.
+- [A lightweight proposal](https://stiwarilbj.github.io/BitLearn/#lesson/2247) · Proposal review. Allow parallel reviews. Model · Critical path.
+- [Make technical debt measurable](https://stiwarilbj.github.io/BitLearn/#lesson/2248) · Debt interest. Compare recurring effort with repayment. Model · Break-even desk.
+- [Put it together · Election night ownership](https://stiwarilbj.github.io/BitLearn/#lesson/2249) · Operational ownership. Find unconfirmed channels. Model · Replay ledger.
+
+[Interview · Corrections under deadline](https://stiwarilbj.github.io/BitLearn/#labs/software-15) · Reorganize a newsroom where election corrections take thirty minutes to cross four teams. Keep editorial sign-off and independent recovery for web, app and archive.
+
+### 17. Defend the whole design
+
+**The island ferry network** · Architecture review. A structured examination of how a design responds to specific changes, failures and competing stakeholder needs.
+
+- [The brief changes at the dock](https://stiwarilbj.github.io/BitLearn/#lesson/2250) · Resource constraints. Respect both capacity dimensions. Model · Rehearsal budget.
+- [Show three views of a crossing](https://stiwarilbj.github.io/BitLearn/#lesson/2251) · Architecture views. Count deployed copies separately. Model · Change ripple.
+- [An offline sales allowance](https://stiwarilbj.github.io/BitLearn/#lesson/2252) · Escrow allocation. Reserve a separate island allowance. Model · Reserved capacity.
+- [A new operator joins](https://stiwarilbj.github.io/BitLearn/#lesson/2253) · Partner boundary. Convert feet before comparing lengths. Model · Mixed releases.
+- [The second-order failure](https://stiwarilbj.github.io/BitLearn/#lesson/2254) · Demand feedback. Spread the notification wave. Model · Burst and drain.
+- [Choose what to prove](https://stiwarilbj.github.io/BitLearn/#lesson/2255) · Risk-based review. Compare the two rehearsal priorities. Model · Rehearsal budget.
+- [Put it together · A launch with a way back](https://stiwarilbj.github.io/BitLearn/#lesson/2256) · Release criteria. Reject a rollout with a fare mismatch. Model · Canary microscope.
+
+[Interview · Island routes at dawn](https://stiwarilbj.github.io/BitLearn/#labs/software-16) · Defend a phased launch for an island network. Bicycle spaces are scarce, partner vehicles use different units and a disconnected office must keep selling.
+
 ## Two distributed systems courses
 
 [Distributed Systems](https://stiwarilbj.github.io/BitLearn/#distributed-systems) follows a request through a failure. [Distributed Systems Architecture and Design](https://stiwarilbj.github.io/BitLearn/#distributed-systems-architecture-and-design) follows a system from its first diagram to a live migration. Each course has 14 units, 111 lessons and one optional interview per unit. Jump to the [foundations index](#distributed-systems-lesson-index) or the [architecture index](#architecture-lesson-index).

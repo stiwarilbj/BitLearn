@@ -6,6 +6,16 @@ import './sims.css'
 type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
 // Every group downloads when one of its simulators is opened for the first time.
 const views: { [K in SimName]: View<K> } = {
+  saPath: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saPath') }))),
+  saCosts: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saCosts') }))),
+  saRipple: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saRipple') }))),
+  saMatrix: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saMatrix') }))),
+  saLedger: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saLedger') }))),
+  saQueue: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saQueue') }))),
+  saReserve: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saReserve') }))),
+  saCanary: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saCanary') }))),
+  saAccess: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saAccess') }))),
+  saTests: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saTests') }))),
   dispatch: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
   contract: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),
   planner: lazy(() => import('../agents/Bench').then((m) => ({ default: m.AgentSim }))),

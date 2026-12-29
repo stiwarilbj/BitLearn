@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-28
+**Last updated:** 2026-12-29
 
 ## Courses
 
@@ -35,8 +35,9 @@ Where the project stands and what changed, updated with every change. For the de
 | CI/CD                                   | 48      | 336   | 43%                 | 29%   | 29%      | 49              | 48                     |
 | Version Control — Git and GitHub        | 18      | 126   | 43%                 | 29%   | 29%      | 35              | 18                     |
 | Distributed Systems Architecture and Design | 111 | 777 | 43% | 28% | 29% | 161 | 105 |
+| Software Architecture | 132 | 924 | 43% | 29% | 29% | 132 | 132 |
 
-All twenty-seven courses are complete. There are 2,124 lessons, 14,786 pages, 3,505 programs you can change and run, and 1,060 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All twenty-eight courses are complete. There are 2,256 lessons, 15,710 pages, 3,637 programs you can change and run, and 1,070 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -46,6 +47,10 @@ All twenty-seven courses are complete. There are 2,124 lessons, 14,786 pages, 3,
 ## Log
 
 Newest first.
+
+### 2026-12-29
+
+- **Software Architecture.** Part 28 adds 17 projects with 132 lessons, 132 editable Python examples and 17 interviews. Ten models cover timing, change, cost, rollout, access, work queues, reservations, replay, compatibility and test coverage. [Details](changes/2026-12-29-software-architecture.md)
 
 ### 2026-12-28
 

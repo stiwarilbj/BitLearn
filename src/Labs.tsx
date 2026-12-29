@@ -37,6 +37,7 @@ import {
   pipelines,
   versions,
   blueprints,
+  software,
   databases,
   type Course,
 } from './courses'
@@ -74,6 +75,8 @@ import { gitLinks } from './git/course'
 import { GitIcon } from './git/Art'
 import { blueprintLinks } from './blueprint/course'
 import { BlueprintIcon } from './blueprint/Art'
+import { softwareLinks } from './software/course'
+import { SoftwareIcon } from './software/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -100,6 +103,7 @@ const GpuStudio = lazy(() => import('./gpu/Studio'))
 const CicdStudio = lazy(() => import('./cicd/Studio'))
 const GitStudio = lazy(() => import('./git/Studio'))
 const BlueprintStudio = lazy(() => import('./blueprint/Studio'))
+const SoftwareStudio = lazy(() => import('./software/Studio'))
 const SystemsStudio = lazy(() => import('./systems/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
@@ -184,6 +188,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <BlueprintStudio key={slug} unit={Number(slug.slice(10))} />
+      </Suspense>
+    )
+  if (slug && /^software-(\d|1[0-6])$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <SoftwareStudio key={slug} unit={Number(slug.slice(9))} />
       </Suspense>
     )
   if (slug && /^systems-(\d|1[0-3])$/.test(slug))
@@ -419,6 +429,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + blueprints.path)}>
         <Network /> System architecture concept map <ArrowRight />
+      </button>
+      <h2>{software.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/software-0')}>
+        <SoftwareIcon unit={0} job /> Software architecture interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + software.path)}>
+        <Network /> Software architecture concept map <ArrowRight />
       </button>
       <h2>{versions.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/git-0')}>
@@ -695,53 +712,55 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
         ? gitLinks
         : course === blueprints
           ? blueprintLinks
-          : course === pipelines
-            ? cicdLinks
-            : course === gpu
-              ? gpuLinks
-              : course === concurrency
-                ? concurrencyLinks
-                : course === compiler
-                  ? compilerLinks
-                  : course === native
-                    ? nativeLinks
-                    : course === harbor
-                      ? harborLinks
-                      : course === clouds
-                        ? cloudLinks
-                        : course === webapps
-                          ? webLinks
-                          : course === scale
-                            ? scaleLinks
-                            : course === networks
-                              ? networkLinks
-                              : course === internet
-                                ? netLinks
-                                : course === people
-                                  ? hciLinks
-                                  : course === commands
-                                    ? terminalLinks
-                                    : course === interfaces
-                                      ? uxLinks
-                                      : course === intelligence
-                                        ? aiLinks
-                                        : course === agents
-                                          ? agentLinks
-                                          : course === design
-                                            ? designLinks
-                                            : course === concepts
-                                              ? conceptLinks
-                                              : course === architecture
-                                                ? archLinks
-                                                : course === operating
-                                                  ? osLinks
-                                                  : course === language
-                                                    ? languageLinks
-                                                    : course === dsa
-                                                      ? interviewLinks
-                                                      : course === systems
-                                                        ? systemsLinks
-                                                        : machineLinks
+          : course === software
+            ? softwareLinks
+            : course === pipelines
+              ? cicdLinks
+              : course === gpu
+                ? gpuLinks
+                : course === concurrency
+                  ? concurrencyLinks
+                  : course === compiler
+                    ? compilerLinks
+                    : course === native
+                      ? nativeLinks
+                      : course === harbor
+                        ? harborLinks
+                        : course === clouds
+                          ? cloudLinks
+                          : course === webapps
+                            ? webLinks
+                            : course === scale
+                              ? scaleLinks
+                              : course === networks
+                                ? networkLinks
+                                : course === internet
+                                  ? netLinks
+                                  : course === people
+                                    ? hciLinks
+                                    : course === commands
+                                      ? terminalLinks
+                                      : course === interfaces
+                                        ? uxLinks
+                                        : course === intelligence
+                                          ? aiLinks
+                                          : course === agents
+                                            ? agentLinks
+                                            : course === design
+                                              ? designLinks
+                                              : course === concepts
+                                                ? conceptLinks
+                                                : course === architecture
+                                                  ? archLinks
+                                                  : course === operating
+                                                    ? osLinks
+                                                    : course === language
+                                                      ? languageLinks
+                                                      : course === dsa
+                                                        ? interviewLinks
+                                                        : course === systems
+                                                          ? systemsLinks
+                                                          : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

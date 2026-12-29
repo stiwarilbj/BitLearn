@@ -24,6 +24,7 @@ import {
   isGpu,
   isCicd,
   isBlueprint,
+  isSoftware,
   isGit,
   isTerminal,
   isArchitecture,
@@ -187,6 +188,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isCicd(lesson) && to('cicd-' + unit, 'Open the interview for this unit')}
       {isGit(lesson) && to('git-' + unit * 2, 'Open an interview for this unit')}
       {isBlueprint(lesson) && to('blueprint-' + unit, 'Open the interview for this unit')}
+      {isSoftware(lesson) && to('software-' + unit, 'Open the interview for this unit')}
       {isCloud(lesson) && to('cloud-' + unit, 'Open the interview for this unit')}
       {isWebApp(lesson) && to('web-' + unit, 'Open the interview for this unit')}
       {isScale(lesson) && to('scale-' + unit, 'Open the interview for this unit')}

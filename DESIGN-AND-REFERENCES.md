@@ -4,6 +4,24 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Software Architecture · 2026-12-29
+
+[Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-course.png) · [Lesson index](PLANS.md#part-28--software-architecture)
+
+### Read the evidence
+
+1. In the [ferry gate editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-editor.png), the starter measures 120 ms of lookup time. Counting the 45 ms scan and 60 ms latch gives 225 ms. The screenshot adds 12 ms of waiting, so the edited program prints 237. Reset restores the starter.
+2. In [Burst and drain](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-burst-dark.png), each column represents one turn. Gold shows arrivals, blue shows the jobs still waiting and green shows completions. The queue stays at six while arrivals exceed service. Inspect the rejected count before concluding the system is stable.
+3. In the [cost comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-forecast.png), the solid line costs 13 per period. The dashed alternative costs 48 up front and 7 per period. They meet at period eight. Selecting period nine previews a saving of six while the two-period slider setting still shows a loss of 36.
+4. In the [replay comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-replay.png), the left side preserves the first run. The right side discards two repeated IDs and holds one early arrival. Compare the two bottom rows. The output now runs from one through seven in order.
+5. In the [boarding interview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-interview.png), build the path one arrow at a time. The final handoff is to a staffed desk. Revisit its twelve exceptions per minute when discussing a failed scanner.
+
+### Using the workbenches
+
+Each design has a limit. The critical path assumes independent work before a join. The dependency tree assumes a public boundary can translate a change. A green compatibility grid says the formats can be read, leaving the meaning of the fields to the contract. The access grid distinguishes an excessive permission from a missing one. The reservation, canary and test models pair a desired outcome with a cost in idle slots, exposed attempts or minutes.
+
+The illustrations use SVG, HTML and CSS. The editor and simulations work locally. The course needs no WebGL, account, paid service or remote execution environment.
+
 ## Distributed systems and architecture · 2026-12-28
 
 ### Follow one change through the pictures

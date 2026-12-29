@@ -1,0 +1,225 @@
+.sa-board {
+  border: 2px solid var(--line);
+  border-radius: 1.1em;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--bg);
+}
+.sa-top,
+.sa-top button,
+.sa-lane > div:first-child,
+.sa-lane strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.sa-top,
+.sa-lane > div:first-child {
+  justify-content: space-between;
+}
+.sa-top {
+  background: color-mix(in srgb, #9fc3ff 21%, var(--bg));
+  padding: 0.65em 0.9em;
+}
+.sa-top button {
+  font-size: 0.88em;
+  padding: 0.4em 0.65em;
+  border-radius: 0.6em;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  background: var(--bg);
+}
+.sa-top svg {
+  width: 1em;
+  height: 1em;
+}
+.sa-plans {
+  display: grid;
+  gap: 1.1em;
+  padding: 0.9em;
+}
+.sa-plans section {
+  min-width: 0;
+}
+.sa-chart {
+  display: grid;
+  gap: 0.65em;
+  background: radial-gradient(var(--line) 0.75px, transparent 1px) 0 0/12px 12px;
+}
+.sa-axis,
+.sa-blocks {
+  display: flex;
+  gap: 3px;
+  text-align: center;
+}
+.sa-axis b,
+.sa-blocks button {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.15;
+}
+.sa-lane span,
+.sa-detail,
+.sa-axis {
+  font-size: 0.86em;
+  color: var(--soft);
+}
+.sa-lane i {
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+}
+.sa-lane strong {
+  font-weight: 760;
+}
+.sa-blocks {
+  margin-top: 0.25em;
+}
+.sim .sa-blocks button {
+  background: color-mix(in srgb, var(--line) 48%, var(--bg));
+  border: 0;
+  border-radius: 0.32em;
+  height: 2em;
+  color: #141427;
+  padding: 0;
+  box-shadow: inset 0 -2px #18244119;
+  transition: background 0.18s;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.sim .sa-blocks button[aria-pressed='true'],
+.sim .sa-blocks button:hover {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+.sa-board .sim-stats {
+  margin: 0 0.9em 0.9em;
+}
+.sa-plans section > b {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8em;
+  margin-bottom: 0.7em;
+}
+.sa-notes summary {
+  cursor: pointer;
+  color: var(--soft);
+}
+.page .sa-notes p {
+  margin-top: 0.5em;
+}
+@container (min-width:620px) {
+  .sa-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container (max-width:360px) {
+  .sa-blocks {
+    gap: 2px;
+  }
+  .sim .sa-blocks button {
+    font-size: 13px;
+    height: 2.15em;
+  }
+  .sa-top,
+  .sa-plans {
+    padding: 0.65em;
+  }
+  .sa-top {
+    font-size: 0.94em;
+  }
+}
+.sa-board .sim-stats dd > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  white-space: nowrap;
+}
+.sa-settings {
+  font-size: 0.82em;
+  line-height: 1.4;
+  color: var(--soft);
+  margin-bottom: 0.75em;
+}
+.sa-chart > svg {
+  width: 100%;
+  max-width: 425px;
+  justify-self: center;
+}
+.sa-legend,
+.sa-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-wrap: wrap;
+}
+.sa-legend {
+  justify-content: space-around;
+  font-size: 0.92em;
+}
+.sa-legend i {
+  display: block;
+  width: 0.85em;
+  height: 0.85em;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.sa-legend span + span i {
+  border-radius: 2px;
+}
+.sa-periods {
+  width: 100%;
+  max-width: 425px;
+  justify-self: center;
+  box-sizing: border-box;
+  padding-left: min(12.2%, 52px);
+}
+.sa-chart .sa-periods button {
+  background: var(--line);
+  color: var(--ink);
+  font-size: 0.86em;
+}
+.sa-chart .sa-periods button[aria-pressed='true'] {
+  background: #ffcb4d;
+  color: #11172a;
+}
+.sa-follow {
+  display: block;
+  margin: 0.25em auto;
+  color: var(--ink);
+  text-decoration: underline;
+}
+.sa-surge {
+  display: flex;
+  gap: 1.4%;
+  justify-content: space-between;
+}
+.sa-surge button {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  flex: 1;
+  font-size: 0.84em;
+  color: var(--soft);
+}
+.sa-surge button[aria-pressed='true'],
+.sa-surge button:hover {
+  outline: 2px solid var(--ink);
+  border-radius: 0.45em;
+}
+.sa-surge span {
+  width: 100%;
+  display: flex;
+  align-items: end;
+  height: 7em;
+  gap: 2px;
+  padding: 0 2px;
+  border-bottom: 1px solid currentColor;
+}
+.sa-surge i {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.15s;
+}

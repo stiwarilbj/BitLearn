@@ -242,6 +242,7 @@ import { gpuLessons, gpuUnits, type GpuLesson } from './gpu/course.ts'
 import { cicdLessons, cicdUnits, type CicdLesson } from './cicd/course.ts'
 import { gitLessons, gitUnits, type GitLesson } from './git/course.ts'
 import { blueprintLessons, blueprintUnits, type BlueprintLesson } from './blueprint/course.ts'
+import { softwareLessons, softwareUnits, type SoftwareLesson } from './software/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -351,6 +352,18 @@ export const blueprints = {
 export function isBlueprint(l: Lesson): l is BlueprintLesson {
   return 'blueprint' in l
 }
+export const software = {
+  path: 'software-architecture',
+  title: 'Software Architecture',
+  lessons: softwareLessons,
+  units: softwareUnits,
+  art: './software.svg',
+  alt: 'Three colorful modules snap together into a smiling workshop',
+  intro: 'Decide where code belongs, make change cheaper and defend your design in a review',
+}
+export function isSoftware(l: Lesson): l is SoftwareLesson {
+  return 'software' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -385,6 +398,7 @@ export const courses = [
   pipelines,
   versions,
   blueprints,
+  software,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -415,6 +429,7 @@ export const allLessons = [
   ...cicdLessons,
   ...gitLessons,
   ...blueprintLessons,
+  ...softwareLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -447,6 +462,7 @@ export function courseOf(id?: number) {
   if (isCicd(lesson)) return pipelines
   if (isGit(lesson)) return versions
   if (isBlueprint(lesson)) return blueprints
+  if (isSoftware(lesson)) return software
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

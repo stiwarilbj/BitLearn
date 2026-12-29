@@ -11,6 +11,7 @@
     "test:browser": "node --experimental-strip-types tests/browser.mjs",
     "test:cluster": "node --experimental-strip-types tests/cluster-parity.mjs",
     "test:blueprint": "node --experimental-strip-types tests/blueprint-browser.mjs",
+    "test:software": "node --experimental-strip-types tests/software-browser.mjs",
     "test:systems": "node --experimental-strip-types tests/systems-browser.mjs",
     "test:sync": "node --experimental-strip-types tests/sync-browser.mjs",
     "test:interviews": "node --experimental-strip-types tests/interviews-browser.mjs",

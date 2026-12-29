@@ -200,6 +200,7 @@ try {
     [1932, 'gpu'],
     [1980, 'ci-cd'],
     [1998, 'git'],
+    [2256, 'software-architecture'],
     [2124, 'distributed-systems-architecture-and-design'],
     [1024, 'databases-and-management'],
   ]) {
@@ -276,7 +277,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all 27 courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 28 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

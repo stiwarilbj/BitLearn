@@ -1,3 +1,5 @@
+import { Journey } from '../software/Art'
+import '../software/journey.css'
 import type { ReactNode } from 'react'
 import { ArrowDown, ArrowRight, Bot, Box, Cog, Search, UserRound, Wrench } from 'lucide-react'
 import {
@@ -371,6 +373,8 @@ const faces = {
 } as const
 export function Illustration({ a }: { a: Art }) {
   switch (a.art) {
+    case 'journey':
+      return <Journey {...a} />
     case 'talk':
       return (
         <div className="rd-talk">
