@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-29 | [Computer Vision](2026-12-29-computer-vision.md) | 77 lessons, 539 pages, editable Python, an image lab, stereo and detection experiments, ten interviews |
 | 2026-12-29 | [Neural Networks](2026-12-29-neural-networks.md) | 122 lessons, 854 pages, a trainable network, 122 response maps and 15 interview cases |
 | 2026-12-29 | [Terminal Commands in depth](2026-12-29-terminal-guides.md) | Eight lessons, 16 shell experiments, a searchable command chart and 15 printable guides |
 | 2026-12-29 | [Software Architecture](2026-12-29-software-architecture.md) | Part 28 with 132 lessons, 924 pages, 132 Python editors, ten adjustable models and 17 interview cases |

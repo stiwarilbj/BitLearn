@@ -27,6 +27,7 @@ import {
   isBlueprint,
   isSoftware,
   isNeural,
+  isVision,
   isGit,
   isTerminal,
   isArchitecture,
@@ -193,6 +194,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isBlueprint(lesson) && to('blueprint-' + unit, 'Open the interview for this unit')}
       {isSoftware(lesson) && to('software-' + unit, 'Open the interview for this unit')}
       {isNeural(lesson) && to('neural-' + unit, 'Open the interview for this unit')}
+      {isVision(lesson) && to('vision-' + unit, 'Open the interview for this unit')}
       {isCloud(lesson) && to('cloud-' + unit, 'Open the interview for this unit')}
       {isWebApp(lesson) && to('web-' + unit, 'Open the interview for this unit')}
       {isScale(lesson) && to('scale-' + unit, 'Open the interview for this unit')}

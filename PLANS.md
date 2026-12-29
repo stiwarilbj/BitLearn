@@ -2,6 +2,139 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 30 · Computer Vision
+
+[Open Computer Vision](https://stiwarilbj.github.io/BitLearn/#computer-vision) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/computer-vision) · [Visual guide](DESIGN-AND-REFERENCES.md#computer-vision--2026-12-29)
+
+Start with a sensor that cannot distinguish two bright patches. Work up to keeping a live inspection feed within its delay budget. Each entry below includes a short investigation. Choose the stated inputs in the response map, pin the result and compare another setting. The Python editor lets you go beyond the sampled values.
+
+### 1. From light to a pixel
+
+**Interview** · [The unreadable parcel label](https://stiwarilbj.github.io/BitLearn/#labs/vision-0) · Our sorting line doubled its belt speed. Labels still look bright, but the reader sends one carton in five to manual sorting. Design a capture fix without replacing the decoder. Revisit [How long is the streak?](https://stiwarilbj.github.io/BitLearn/#lesson/2389) for the calculation.
+
+- [When white loses detail](https://stiwarilbj.github.io/BitLearn/#lesson/2387) · Pin exposure ms at 4 and light at 60. Can you brighten the stripe one step without losing its texture?
+- [Counting photons in the dark](https://stiwarilbj.github.io/BitLearn/#lesson/2388) · Pin electrons at 80 and read noise at 2. Compare the improvement from gathering more light with reducing read noise.
+- [How long is the streak?](https://stiwarilbj.github.io/BitLearn/#lesson/2389) · Pin speed px s at 500 and shutter ms at 2. How much faster could the belt move if the exposure were halved?
+- [Filling the missing green](https://stiwarilbj.github.io/BitLearn/#lesson/2390) · Pin green left at 60 and green right at 180. Look for a different pair of horizontal readings that gives the same green.
+- [Neutral light and channel gains](https://stiwarilbj.github.io/BitLearn/#lesson/2391) · Pin red at 160 and gray red at 80. Raise the sample until the red channel saturates.
+- [Averaging light instead of codes](https://stiwarilbj.github.io/BitLearn/#lesson/2392) · Pin dark code at 0 and bright code at 248. Lift only the dark value. Where does its influence become most visible?
+- [Stair steps in the sky](https://stiwarilbj.github.io/BitLearn/#lesson/2393) · Pin level at 120 and bits at 2. Raise the bit depth until two adjacent inputs have distinct shades.
+
+### 2. Resizing and filtering
+
+**Interview** · [The phantom fence](https://stiwarilbj.github.io/BitLearn/#labs/vision-1) · An aerial mapping app shows dark waves across fences only after generating preview tiles. Design a stable thumbnail service for continuous zoom. Revisit [Stripes that reverse direction](https://stiwarilbj.github.io/BitLearn/#lesson/2394) for the calculation.
+
+- [Stripes that reverse direction](https://stiwarilbj.github.io/BitLearn/#lesson/2394) · Pin cycles at 7 and samples at 8. Try to make a slower pattern that gives the same apparent frequency.
+- [A pixel between neighbors](https://stiwarilbj.github.io/BitLearn/#lesson/2395) · Pin offset pct at 48 and right at 240. Compare an almost equal blend with one near the right edge.
+- [An exact area resize](https://stiwarilbj.github.io/BitLearn/#lesson/2396) · Pin bright width at 3 and cell width at 12. How wide must the stripe be to fill half the cell?
+- [A weighted window](https://stiwarilbj.github.io/BitLearn/#lesson/2397) · Pin center at 240 and center weight at 2. Move toward a heavier center. How much of the hot pixel survives?
+- [Gaussian falloff](https://stiwarilbj.github.io/BitLearn/#lesson/2398) · Pin distance at 2 and sigma at 2. Keep distance equal to sigma. Compare the weights at three scales.
+- [A median against dust](https://stiwarilbj.github.io/BitLearn/#lesson/2399) · Pin impulse at 240 and neighbor at 80. Can you change the outlier without moving the middle value?
+- [The edge a blur should spare](https://stiwarilbj.github.io/BitLearn/#lesson/2400) · Pin contrast at 100 and range sigma at 20. Widen the range until a bright neighbor visibly leaks into the center.
+- [Sharpening without halos](https://stiwarilbj.github.io/BitLearn/#lesson/2401) · Pin strength at 2 and pixel at 160. Find the strongest setting that still preserves variation in the highlights.
+
+### 3. Edges, masks and regions
+
+**Interview** · [Dust or a missing stroke](https://stiwarilbj.github.io/BitLearn/#labs/vision-2) · A scanning vendor wants to remove dust from archived forms before recognition. A decimal point lost from an invoice is more expensive than a leftover speck. Revisit [Opening a noisy mask](https://stiwarilbj.github.io/BitLearn/#lesson/2407) for the calculation.
+
+- [Which way does brightness rise?](https://stiwarilbj.github.io/BitLearn/#lesson/2402) · Pin right at 180 and left at 30. Reverse the transition while keeping the steepness.
+- [Sobel on a slanted contour](https://stiwarilbj.github.io/BitLearn/#lesson/2403) · Pin gradient x at 30 and gradient y at 40. Hold the length of the gradient fixed and turn it across an axis.
+- [Thinning the ridge](https://stiwarilbj.github.io/BitLearn/#lesson/2404) · Pin peak at 70 and next sample at 82. Move the next response just below the peak. Does a boundary reappear?
+- [Following faint edges](https://stiwarilbj.github.io/BitLearn/#lesson/2405) · Pin weak at 50 and low at 40. Raise the cutoff one step at a time. Identify the first lost link.
+- [A valley in the histogram](https://stiwarilbj.github.io/BitLearn/#lesson/2406) · Pin cutoff at 95 and middle at 130. Find the interval of thresholds that assigns the middle sample to ink.
+- [Opening a noisy mask](https://stiwarilbj.github.io/BitLearn/#lesson/2407) · Pin width at 5 and radius at 2. Remove a pixel from the run. Can the dilation bring it back?
+- [Closing the broken outline](https://stiwarilbj.github.io/BitLearn/#lesson/2408) · Pin gap at 6 and radius at 3. Widen the crack by one pixel and look for a sudden change.
+- [Locating a connected component](https://stiwarilbj.github.io/BitLearn/#lesson/2409) · Pin right area at 2 and right x at 10. Make the right lobe as heavy as the left and locate the midpoint.
+
+### 4. Calibrating a camera
+
+**Interview** · [A shelf map that bends](https://stiwarilbj.github.io/BitLearn/#labs/vision-3) · A robot overlays pickup locations on shelf images. The middle looks right, but the outer bins are off by a slot. Propose a calibration and acceptance process. Revisit [Judging a calibration](https://stiwarilbj.github.io/BitLearn/#lesson/2417) for the calculation.
+
+- [Projecting through a pinhole](https://stiwarilbj.github.io/BitLearn/#lesson/2410) · Pin offset cm at 20 and depth cm at 100. Find a point twice as far away that projects to the same location.
+- [How wide is the view?](https://stiwarilbj.github.io/BitLearn/#lesson/2411) · Pin sensor mm at 24 and focal mm at 12. Compare a smaller sensor with a longer lens.
+- [The vanishing ruler](https://stiwarilbj.github.io/BitLearn/#lesson/2412) · Pin height cm at 15 and range cm at 125. Can a taller marker farther away look identical?
+- [Moving the principal point](https://stiwarilbj.github.io/BitLearn/#lesson/2413) · Pin crop left at 64 and scale pct at 50. Compare with a crop of zero. How much of the crop survives resizing?
+- [Straight lines that bow](https://stiwarilbj.github.io/BitLearn/#lesson/2414) · Pin radius pct at 80 and k percent at -30. Halve the radius and check how quickly the distortion fades.
+- [Rotating around the right pivot](https://stiwarilbj.github.io/BitLearn/#lesson/2415) · Pin degrees at 90 and offset at 60. Slide the starting point sideways. At this angle where does that motion go?
+- [A plane in perspective](https://stiwarilbj.github.io/BitLearn/#lesson/2416) · Pin column at 160 and tilt at 6. Compare the last twenty pixels of input with the first twenty.
+- [Judging a calibration](https://stiwarilbj.github.io/BitLearn/#lesson/2417) · Pin corner error at 6 and good corners at 4. Add accurate corners. Is the bad corner really fixed?
+
+### 5. Finding the same point twice
+
+**Interview** · [The mural panorama](https://stiwarilbj.github.io/BitLearn/#labs/vision-4) · A museum stitches overlapping photographs of a flat mural. A repeated border sometimes causes a beautiful but incorrect alignment by one tile. Revisit [Consensus amid false matches](https://stiwarilbj.github.io/BitLearn/#lesson/2423) for the calculation.
+
+- [A corner worth following](https://stiwarilbj.github.io/BitLearn/#lesson/2418) · Pin axis x at 9 and axis y at 1. Balance the two axes while keeping their total constant.
+- [Searching across scales](https://stiwarilbj.github.io/BitLearn/#lesson/2419) · Pin octave at 3 and base radius at 2. Move one octave up. Restore the original footprint with a new radius.
+- [Orienting a patch](https://stiwarilbj.github.io/BitLearn/#lesson/2420) · Pin gradient deg at 45 and reference deg at 315. Cross the wrap point by rotating both directions one step.
+- [A descriptor of small comparisons](https://stiwarilbj.github.io/BitLearn/#lesson/2421) · Pin first byte at 0 and other byte at 7. Try a larger byte value with fewer differing bits.
+- [A second-best match](https://stiwarilbj.github.io/BitLearn/#lesson/2422) · Pin best at 2 and runner up at 16. Keep the second match fixed. Find when the ratio crosses one half.
+- [Consensus amid false matches](https://stiwarilbj.github.io/BitLearn/#lesson/2423) · Pin inliers pct at 50 and draws at 61. Drop the fraction of good matches by ten points. Can more draws compensate?
+- [A vote for a straight line](https://stiwarilbj.github.io/BitLearn/#lesson/2424) · Pin angle at 90 and column at 20. Move along the row. Find a second point that casts the same vote.
+- [Hiding a panorama seam](https://stiwarilbj.github.io/BitLearn/#lesson/2425) · Pin position at 20 and overlap at 40. Stretch the overlap to twice its width and recover the original blend.
+
+### 6. Two eyes and depth
+
+**Interview** · [A depth rig at dusk](https://stiwarilbj.github.io/BitLearn/#labs/vision-5) · An inventory drone estimates shelf range from two cameras. Estimates jump at the end of long aisles. Make the uncertainty visible to the route planner. Revisit [Depth error at a distance](https://stiwarilbj.github.io/BitLearn/#lesson/2431) for the calculation.
+
+- [Flattening the search](https://stiwarilbj.github.io/BitLearn/#lesson/2426) · Pin row shift at -3 and tolerance at 1. Rectify the pair more accurately. Count the search rows saved.
+- [Distance from disparity](https://stiwarilbj.github.io/BitLearn/#lesson/2427) · Pin disparity at 8 and baseline cm at 10. Move the cameras apart and match a nearby object at the same depth.
+- [Which patch matches?](https://stiwarilbj.github.io/BitLearn/#lesson/2428) · Pin candidate at 2 and brightness at 0. Increase the exposure offset and check whether another candidate wins.
+- [Subpixel refinement](https://stiwarilbj.github.io/BitLearn/#lesson/2429) · Pin left cost at 3 and right cost at 8. Reverse the two costs. Watch the direction of the fitted shift.
+- [Seeing behind an obstacle](https://stiwarilbj.github.io/BitLearn/#lesson/2430) · Pin near shift at 18 and far shift at 4. Find two different depth edges that hide equally wide strips.
+- [Depth error at a distance](https://stiwarilbj.github.io/BitLearn/#lesson/2431) · Pin shift px at 2 and error tenths at 1. Increase disparity while keeping the error fixed. Compare the range errors.
+- [Lifting a pixel into 3D](https://stiwarilbj.github.io/BitLearn/#lesson/2432) · Pin column at 80 and depth m at 3. Mirror the column around the center and compare the two rays.
+- [Merging two depth estimates](https://stiwarilbj.github.io/BitLearn/#lesson/2433) · Pin first cm at 115 and uncertainty at 2. Keep the measurement fixed and double its uncertainty.
+
+### 7. Motion and object tracks
+
+**Interview** · [Runners at the finish](https://stiwarilbj.github.io/BitLearn/#labs/vision-6) · Two runners pass behind a banner and exchange track IDs. The organizer wants accurate lap counts from a fixed camera. Revisit [Two tracks cross](https://stiwarilbj.github.io/BitLearn/#lesson/2441) for the calculation.
+
+- [How far between frames?](https://stiwarilbj.github.io/BitLearn/#lesson/2434) · Pin speed px s at 720 and fps at 30. Match this frame displacement at a slower speed and frame rate.
+- [Brightness constancy](https://stiwarilbj.github.io/BitLearn/#lesson/2435) · Pin time change at -20 and spatial slope at 8. Reverse both changes in brightness to preserve the estimated motion.
+- [The aperture problem](https://stiwarilbj.github.io/BitLearn/#lesson/2436) · Pin along edge at -4 and across edge at 3. Trace all the speeds consistent with this normal motion.
+- [One velocity for a window](https://stiwarilbj.github.io/BitLearn/#lesson/2437) · Pin slope at 6 and change at -12. Strengthen the third gradient without changing its time response.
+- [Coarse to fine flow](https://stiwarilbj.github.io/BitLearn/#lesson/2438) · Pin jump at 48 and halvings at 3. Descend until the coarse displacement is small enough for a two-pixel solver.
+- [Predict through a missing frame](https://stiwarilbj.github.io/BitLearn/#lesson/2439) · Pin frames at 6 and velocity at -3. Make the same prediction from a shorter gap with a different speed.
+- [A Kalman correction](https://stiwarilbj.github.io/BitLearn/#lesson/2440) · Pin pred var at 8 and sensor var at 2. Exchange the two uncertainties. Which position pulls harder?
+- [Two tracks cross](https://stiwarilbj.github.io/BitLearn/#lesson/2441) · Pin first at 80 and second at 20. Slide the detections toward one another until the assignment loses its margin.
+
+### 8. Learning to see
+
+**Interview** · [Scratches versus patch size](https://stiwarilbj.github.io/BitLearn/#labs/vision-7) · A factory wants a transformer to inspect painted panels. Fine scratches vanish when the input is resized, and the accelerator has a fixed memory budget. Revisit [Patches become tokens](https://stiwarilbj.github.io/BitLearn/#lesson/2447) for the calculation.
+
+- [One kernel across a row](https://stiwarilbj.github.io/BitLearn/#lesson/2442) · Pin middle at 240 and stride at 1. Find a stride that misses the strongest rising edge entirely.
+- [How many parameters fit?](https://stiwarilbj.github.io/BitLearn/#lesson/2443) · Pin channels at 3 and filters at 16. Trade input channels for filters. Does the bias count stay the same?
+- [How much context reaches a unit?](https://stiwarilbj.github.io/BitLearn/#lesson/2444) · Pin layers at 3 and dilation at 2. Match the span using twice as many layers without gaps.
+- [The cost of early pooling](https://stiwarilbj.github.io/BitLearn/#lesson/2445) · Pin side at 128 and pool at 2. Try a three-wide pool. Estimate how many border samples go unused.
+- [A spatial average can hide a clue](https://stiwarilbj.github.io/BitLearn/#lesson/2446) · Pin hot cells at 1 and side at 4. Spread the same clue over a larger image. Watch its contribution shrink.
+- [Patches become tokens](https://stiwarilbj.github.io/BitLearn/#lesson/2447) · Pin side at 128 and patch at 16. Halve the patch size twice. Compare the pair counts at each step.
+- [Which patch gets attention?](https://stiwarilbj.github.io/BitLearn/#lesson/2448) · Pin key score at 2 and rivals at 7. Add one more competing patch. Recover the target share as closely as possible.
+
+### 9. Boxes, masks and instances
+
+**Interview** · [Counting fruit in a crate](https://stiwarilbj.github.io/BitLearn/#labs/vision-8) · A produce counter merges adjacent apples and counts reflections twice. Design postprocessing for crates with very different packing densities. Revisit [Suppressing duplicate detections](https://stiwarilbj.github.io/BitLearn/#lesson/2451) for the calculation.
+
+- [Decoding an anchor box](https://stiwarilbj.github.io/BitLearn/#lesson/2449) · Pin center delta at 2 and anchor width at 80. Use a narrower anchor to produce the same displacement.
+- [Overlap over union](https://stiwarilbj.github.io/BitLearn/#lesson/2450) · Pin shift at 40 and width at 80. Double the shift. Watch the intersection disappear.
+- [Suppressing duplicate detections](https://stiwarilbj.github.io/BitLearn/#lesson/2451) · Pin overlap pct at 60 and threshold pct at 60. Move the threshold one step below the overlap and inspect the survivors.
+- [Where did the padding go?](https://stiwarilbj.github.io/BitLearn/#lesson/2452) · Pin row at 120 and padding at 20. Shift the row and padding together. Keep the source location unchanged.
+- [A foreground mask from logits](https://stiwarilbj.github.io/BitLearn/#lesson/2453) · Pin score at 0 and threshold pct at 70. Find the first score that moves the pixel into the mask.
+- [Did the masks agree?](https://stiwarilbj.github.io/BitLearn/#lesson/2454) · Pin shared at 40 and predicted at 50. Enlarge only the prediction. How much does the surplus area cost?
+- [Splitting touching objects](https://stiwarilbj.github.io/BitLearn/#lesson/2455) · Pin column at 30 and right seed at 50. Move the second seed and track the midpoint.
+- [Measuring a boundary miss](https://stiwarilbj.github.io/BitLearn/#lesson/2456) · Pin distance at 5 and tolerance at 2. Increase tolerance until four predicted points count as matches.
+
+### 10. Shipping a vision system
+
+**Interview** · [A dashboard two seconds late](https://stiwarilbj.github.io/BitLearn/#labs/vision-9) · A live inspection display is accurate in recorded clips but shows old frames during production. Design a rollout that bounds frame age while preserving brief events. Revisit [The queue behind a live camera](https://stiwarilbj.github.io/BitLearn/#lesson/2462) for the calculation.
+
+- [One object, one vote](https://stiwarilbj.github.io/BitLearn/#lesson/2457) · Pin duplicates at 4 and missed at 0. Keep duplicates constant while reducing the number of real hits.
+- [The order behind average precision](https://stiwarilbj.github.io/BitLearn/#lesson/2458) · Pin first false at 1 and second false at 18. Move the earliest false alarm down the ranking and compare the gain.
+- [Rare classes and macro averages](https://stiwarilbj.github.io/BitLearn/#lesson/2459) · Pin small hits at 8 and large hits at 40. Trade a rare hit for ten common hits and compare class balance.
+- [Leakage across adjacent frames](https://stiwarilbj.github.io/BitLearn/#lesson/2460) · Pin frames at 10 and train pct at 50. Try a heavily skewed split. Does leakage disappear?
+- [Calibration after sunset](https://stiwarilbj.github.io/BitLearn/#lesson/2461) · Pin confidence at 80 and correct at 6. Change the confidence to line up with the observed hit rate.
+- [The queue behind a live camera](https://stiwarilbj.github.io/BitLearn/#lesson/2462) · Pin compute ms at 40 and frame ms at 35. Find the slowest worker that can keep up without accumulating delay.
+- [A release budget for failures](https://stiwarilbj.github.io/BitLearn/#lesson/2463) · Pin misses at 1 and false alerts at 30. Avoid a miss at the cost of extra reviews. Find the better shift.
+
 ## Part 29 · Neural Networks
 
 [Open Neural Networks](https://stiwarilbj.github.io/BitLearn/#neural-networks) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/neural-networks) · [Visual guide](DESIGN-AND-REFERENCES.md#neural-networks--2026-12-29)

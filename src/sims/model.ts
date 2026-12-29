@@ -26,6 +26,7 @@ import type { Site } from './plans.ts'
 
 // What each simulator can be told to start with. Lessons pass this as plain data.
 export type Sims = {
+  cvStudio: { index?: number }
   nnSurface: { index?: number }
   saPath: ArchitectureSetup
   saCosts: ArchitectureSetup
@@ -1203,6 +1204,12 @@ export type SimName = keyof Sims
 
 // The name of each simulator, what it does, and the numbers its goals can use.
 export const sims: Record<SimName, { name: string; about: string; course: string; numbers: string }> = {
+  cvStudio: {
+    name: 'Computer vision studio',
+    about: 'Inspect pixels, change filters and compare two camera settings.',
+    course: 'Computer Vision',
+    numbers: 'column row',
+  },
   nnSurface: {
     name: 'Neural network laboratory',
     about: 'Probe a response surface or wire, edit and train your own classifier.',

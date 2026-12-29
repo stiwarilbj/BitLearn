@@ -244,6 +244,7 @@ import { gitLessons, gitUnits, type GitLesson } from './git/course.ts'
 import { blueprintLessons, blueprintUnits, type BlueprintLesson } from './blueprint/course.ts'
 import { softwareLessons, softwareUnits, type SoftwareLesson } from './software/course.ts'
 import { neuralLessons, neuralUnits, type NeuralLesson } from './neural/course.ts'
+import { visionLessons, visionUnits, type VisionLesson } from './vision/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -377,6 +378,19 @@ export const neural = {
 export function isNeural(l: Lesson): l is NeuralLesson {
   return 'neural' in l
 }
+export const vision = {
+  path: 'computer-vision',
+  title: 'Computer Vision',
+  lessons: visionLessons,
+  units: visionUnits,
+  art: './vision.svg',
+  alt: 'A smiling camera framing a mountain sunrise',
+  intro:
+    'Turn light into pixels, measure depth with two cameras and follow objects through a moving scene',
+}
+export function isVision(l: Lesson): l is VisionLesson {
+  return 'vision' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -413,6 +427,7 @@ export const courses = [
   blueprints,
   software,
   neural,
+  vision,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -445,6 +460,7 @@ export const allLessons = [
   ...blueprintLessons,
   ...softwareLessons,
   ...neuralLessons,
+  ...visionLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -479,6 +495,7 @@ export function courseOf(id?: number) {
   if (isBlueprint(lesson)) return blueprints
   if (isSoftware(lesson)) return software
   if (isNeural(lesson)) return neural
+  if (isVision(lesson)) return vision
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

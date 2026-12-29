@@ -17,6 +17,16 @@ import type { City } from './world.ts'
 // Illustrations are plain data, so lesson text stays readable and tests can load it in Node.
 export type Art =
   | {
+      art: 'cvFrame'
+      index: number
+      a: number
+      b: number
+      result: number
+      metric: string
+      x: string
+      y: string
+    }
+  | {
       art: 'nnPlot'
       values: number[]
       xs: number[]

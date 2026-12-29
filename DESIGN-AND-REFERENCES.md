@@ -4,6 +4,32 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Computer Vision · 2026-12-29
+
+[Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-course.png) · [Experiment index](PLANS.md#part-30--computer-vision) · [Open the studio](https://stiwarilbj.github.io/BitLearn/#labs/sim-cvStudio)
+
+The opening lesson starts at a sensor limit. Raise exposure until the outlined pixel and its neighbors reach white. The dial changes the diagram, and the editor lets you remove the cap. The side-by-side views keep the scene fixed while one value changes. The final card names the inputs, the measured quantity, the calculation and a practical check.
+
+### Experiments to try
+
+- [Image lab](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-image.png) · Slide the divider across the lighthouse. In Edges, raise the cutoff until the water loses its reflections. Select any point to inspect original and processed RGB values. Local PNG, JPEG and WebP files fit inside a 240 × 144 preview with black padding. Pixel coordinates are in this preview.
+- [Kernel editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-kernel.png) · Select Sharpen. Decrease the center coefficient. The filter applies the nine weights in displayed order, repeats border pixels and divides by their sum, using one for a zero sum. It clips each output channel to byte range. The grayscale controls use weighted display values for demonstrations.
+- [Stereo rig](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-rig.png) · Change the range and lens spacing, then move the match by one pixel. The blue marks show ideal positions on aligned rows. Yellow marks show the chosen correspondence. The estimate uses integer disparity and reports invalid depth for nonpositive shifts. The scene assumes aligned cameras with matching focal lengths.
+- [Box lab](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-boxes.png) · Drag the purple proposal between apples or use the sliders. Compare overlap and confidence, then change which box has the highest score. Suppression is greedy and single-class. Only retained boxes can suppress other boxes. Dashed outlines remain available for editing.
+- [Response map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-map.png) · Pin a pair of inputs and compare a new setting with the dashed curve. Each of the 81 dots or cells per lesson comes from its initial program. [Python edits](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-editor.png) run independently in the local interpreter. Try values between samples or replace the algorithm entirely.
+
+### Interview practice
+
+[The first room](https://stiwarilbj.github.io/BitLearn/#labs/vision-0) begins with a moving parcel. Choose the exposure budget from the smallest bar and its image velocity, then account for foil and failing lamps. The [final room](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-interview.png) considers a delayed inspection feed. Distinguish the cost of stale previews from missed defects before choosing a queue policy. Each case uses five stages, two interruptions, an editable estimate and a link back to the source lesson. All scenarios and budgets are fictional.
+
+### Technical reading
+
+- Review projection, distortion and the two-camera model alongside [OpenCV camera calibration and 3D reconstruction](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html).
+- The feature unit isolates scale, orientation and relative match distance. For the full local feature pipeline see [Lowe, Distinctive Image Features from Scale-Invariant Keypoints](https://www.cs.ubc.ca/~lowe/papers/ijcv04.pdf).
+- The horizontal motion example reduces a window fit to one dimension. Compare the full two-dimensional formulation and pyramids in [OpenCV optical flow](https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html).
+- For the patch sequence behind the attention calculator see [Dosovitskiy et al., An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929).
+- For a detector that predicts boxes and class probabilities together see [Redmon et al., You Only Look Once](https://arxiv.org/abs/1506.02640). The box lab starts from candidate detections so you can study postprocessing directly.
+
 ## Neural Networks · 2026-12-29
 
 [Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-course.png) · [Lesson and interview index](PLANS.md#part-29--neural-networks) · [Interactive lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-nnSurface)

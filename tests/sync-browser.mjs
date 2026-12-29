@@ -200,6 +200,7 @@ try {
     [1932, 'gpu'],
     [1980, 'ci-cd'],
     [1998, 'git'],
+    [2463, 'computer-vision'],
     [2386, 'neural-networks'],
     [2256, 'software-architecture'],
     [2124, 'distributed-systems-architecture-and-design'],
@@ -275,10 +276,13 @@ try {
   await click(third, 'Distributed Systems Architecture and Design')
   await third.getByText(/1 of 111/).waitFor()
   await third.locator('.row').getByText('Put it together · First light').waitFor()
+  await click(third, 'Computer Vision')
+  await third.getByText(/1 of 77/).waitFor()
+  await third.locator('.row').getByText(/A release budget for failures/).waitFor()
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all 29 courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 30 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

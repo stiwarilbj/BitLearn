@@ -1,0 +1,70 @@
+.cv-photo {
+  max-width: 600px;
+  width: 100%;
+  margin: auto;
+}
+.cv-space {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.9em;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.cv-photo canvas {
+  display: block;
+  cursor: crosshair;
+  width: 100%;
+  border-radius: 10px;
+  image-rendering: pixelated;
+  margin: 6px auto;
+}
+.cv-photo i,
+.cv-photo em {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px #18213c;
+}
+.cv-photo i {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: white;
+}
+.cv-photo em {
+  border-radius: 100%;
+  border: 2px solid white;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+}
+.cv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 62px);
+  gap: 5px;
+  margin: auto;
+}
+.cv-grid input {
+  font: inherit;
+  font-weight: 700;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  min-width: 0;
+  padding: 5px;
+}
+.nn-lab:has(.cv-photo) details {
+  max-width: 100%;
+  min-width: 0;
+}
+.nn-lab:has(.cv-photo) summary {
+  cursor: pointer;
+}
+.nn-lab:has(.cv-photo) input[type='file'] {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 10px;
+}

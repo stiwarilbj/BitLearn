@@ -1,3 +1,4 @@
+import { Frame } from '../vision/Frame'
 import { Plot as NeuralPlot } from '../neural/Plot'
 import { Journey } from '../software/Art'
 import '../software/journey.css'
@@ -374,6 +375,8 @@ const faces = {
 } as const
 export function Illustration({ a }: { a: Art }) {
   switch (a.art) {
+    case 'cvFrame':
+      return <Frame {...a} />
     case 'nnPlot':
       return <NeuralPlot {...a} />
     case 'journey':

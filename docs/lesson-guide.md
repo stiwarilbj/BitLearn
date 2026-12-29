@@ -258,6 +258,14 @@ Each line of `src/neural/lessons.txt` below a unit heading holds a title, two ax
 
 Run `python3 scripts/neural-lessons.py` to regenerate `outline.json` and `examples.json`. Keep published IDs in order. Update the matching follow-up in `probes.ts` and the pinned coordinates and prompt in `investigations.ts`. Each reference pair must be on the nine-by-nine grid and different from the opening pair. Update the recorded moves in `tests/moves.mjs`, including any linked interview. Use `npm run test:neural -- URL` against a production preview to check the complete path.
 
+## Maintaining Computer Vision
+
+Use an `@` heading for each unit in `src/vision/lessons.txt`. The nine fields on a lesson line are its title, first axis, second axis, output label, Python, opening prompt, explanation, practical risk and follow-up. Separate fields with `|`. Each axis specifies a variable name, first value and increment. Use `~` between statements and finish with the expression to measure. Use only reviewed examples, since the generator executes them locally.
+
+Run `python3 scripts/vision-lessons.py` to rebuild `outline.json` and `examples.json`. Preserve lesson order and IDs 2387–2463. Compare the starting point and the investigation in `investigations.ts` on the nine-by-nine map. Keep the measurements finite across both axes and update `tests/moves.mjs` when the investigation changes. Check the picture in `Frame.tsx` and the linked interview in `briefs.ts` against the example. The plot deliberately keeps the original samples after a learner edits Python.
+
+Run `node --test tests/vision.test.mjs` to check the maps, filters, geometry and case links. Run `npm run test:vision -- URL` against a production preview to exercise the editors, lab controls, lessons and interviews offline.
+
 ## Before you publish
 
 Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
