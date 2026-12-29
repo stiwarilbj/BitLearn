@@ -1,3 +1,4 @@
+import { Plot as NeuralPlot } from '../neural/Plot'
 import { Journey } from '../software/Art'
 import '../software/journey.css'
 import type { ReactNode } from 'react'
@@ -373,6 +374,8 @@ const faces = {
 } as const
 export function Illustration({ a }: { a: Art }) {
   switch (a.art) {
+    case 'nnPlot':
+      return <NeuralPlot {...a} />
     case 'journey':
       return <Journey {...a} />
     case 'talk':

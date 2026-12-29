@@ -39,6 +39,7 @@ import {
   versions,
   blueprints,
   software,
+  neural,
   databases,
   concepts,
 } from './courses'
@@ -90,64 +91,67 @@ function App() {
                   ? blueprints
                   : page === 'labs' && /^software-(\d|1[0-6])$/.test(slug)
                     ? software
-                    : page === 'labs' && /^systems-(\d|1[0-3])$/.test(slug)
-                      ? systems
-                      : page === 'labs' && /^git-[0-5]$/.test(slug)
-                        ? versions
-                        : page === 'labs' && /^cicd-[0-5]$/.test(slug)
-                          ? pipelines
-                          : page === 'labs' && /^gpu-[0-8]$/.test(slug)
-                            ? gpu
-                            : page === 'labs' && /^concurrency-[0-7]$/.test(slug)
-                              ? concurrency
-                              : page === 'labs' && /^compiler-(\d|1[0-3])$/.test(slug)
-                                ? compiler
-                                : page === 'labs' && /^native-[0-6]$/.test(slug)
-                                  ? native
-                                  : page === 'labs' && /^docker-[0-5]$/.test(slug)
-                                    ? harbor
-                                    : page === 'labs' && /^cloud-[0-9]$/.test(slug)
-                                      ? clouds
-                                      : page === 'labs' && /^web-[0-5]$/.test(slug)
-                                        ? webapps
-                                        : page === 'labs' && /^scale-(\d|1[0-4])$/.test(slug)
-                                          ? scale
-                                          : page === 'labs' && /^networking-[0-8]$/.test(slug)
-                                            ? networks
-                                            : page === 'labs' && /^net-[0-6]$/.test(slug)
-                                              ? internet
-                                              : page === 'labs' && /^hci-[0-6]$/.test(slug)
-                                                ? people
-                                                : page === 'labs' && /^terminal-[0-3]$/.test(slug)
-                                                  ? commands
-                                                  : page === 'labs' && labIndex(slug) >= 0
-                                                    ? design
-                                                    : page === 'labs' && isSim(slug)
-                                                      ? courses.find(
-                                                          (c) =>
-                                                            c.title ===
-                                                            sims[slug.slice(4) as SimName].course,
-                                                        )!
-                                                      : page === 'labs' &&
-                                                          conceptLabs.some((l) => l[0] === slug)
-                                                        ? concepts
+                    : page === 'labs' && /^neural-(\d|1[0-4])$/.test(slug)
+                      ? neural
+                      : page === 'labs' && /^systems-(\d|1[0-3])$/.test(slug)
+                        ? systems
+                        : page === 'labs' && /^git-[0-5]$/.test(slug)
+                          ? versions
+                          : page === 'labs' && /^cicd-[0-5]$/.test(slug)
+                            ? pipelines
+                            : page === 'labs' && /^gpu-[0-8]$/.test(slug)
+                              ? gpu
+                              : page === 'labs' && /^concurrency-[0-7]$/.test(slug)
+                                ? concurrency
+                                : page === 'labs' && /^compiler-(\d|1[0-3])$/.test(slug)
+                                  ? compiler
+                                  : page === 'labs' && /^native-[0-6]$/.test(slug)
+                                    ? native
+                                    : page === 'labs' && /^docker-[0-5]$/.test(slug)
+                                      ? harbor
+                                      : page === 'labs' && /^cloud-[0-9]$/.test(slug)
+                                        ? clouds
+                                        : page === 'labs' && /^web-[0-5]$/.test(slug)
+                                          ? webapps
+                                          : page === 'labs' && /^scale-(\d|1[0-4])$/.test(slug)
+                                            ? scale
+                                            : page === 'labs' && /^networking-[0-8]$/.test(slug)
+                                              ? networks
+                                              : page === 'labs' && /^net-[0-6]$/.test(slug)
+                                                ? internet
+                                                : page === 'labs' && /^hci-[0-6]$/.test(slug)
+                                                  ? people
+                                                  : page === 'labs' && /^terminal-[0-3]$/.test(slug)
+                                                    ? commands
+                                                    : page === 'labs' && labIndex(slug) >= 0
+                                                      ? design
+                                                      : page === 'labs' && isSim(slug)
+                                                        ? courses.find(
+                                                            (c) =>
+                                                              c.title ===
+                                                              sims[slug.slice(4) as SimName].course,
+                                                          )!
                                                         : page === 'labs' &&
-                                                            archLabs.some((l) => l[0] === slug)
-                                                          ? architecture
+                                                            conceptLabs.some((l) => l[0] === slug)
+                                                          ? concepts
                                                           : page === 'labs' &&
-                                                              osLabs.some((l) => l[0] === slug)
-                                                            ? operating
+                                                              archLabs.some((l) => l[0] === slug)
+                                                            ? architecture
                                                             : page === 'labs' &&
-                                                                labMenu.some((l) => l[0] === slug)
-                                                              ? language
-                                                              : page === 'labs' && slug === 'interviews'
-                                                                ? dsa
+                                                                osLabs.some((l) => l[0] === slug)
+                                                              ? operating
+                                                              : page === 'labs' &&
+                                                                  labMenu.some((l) => l[0] === slug)
+                                                                ? language
                                                                 : page === 'labs' &&
-                                                                    systemLabs.some(
-                                                                      (lab) => lab.slug === slug,
-                                                                    )
-                                                                  ? systems
-                                                                  : courseOf(p.last?.id))
+                                                                    slug === 'interviews'
+                                                                  ? dsa
+                                                                  : page === 'labs' &&
+                                                                      systemLabs.some(
+                                                                        (lab) => lab.slug === slug,
+                                                                      )
+                                                                    ? systems
+                                                                    : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

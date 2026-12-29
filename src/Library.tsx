@@ -18,6 +18,7 @@ import { CicdIcon } from './cicd/Art'
 import { GitIcon } from './git/Art'
 import { BlueprintIcon } from './blueprint/Art'
 import { SoftwareIcon } from './software/Art'
+import { NeuralIcon } from './neural/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -70,6 +71,7 @@ import {
   isCicd,
   isBlueprint,
   isSoftware,
+  isNeural,
   isGit,
   networks,
   scale,
@@ -84,6 +86,7 @@ import {
   versions,
   blueprints,
   software,
+  neural,
   isTerminal,
   people,
   internet,
@@ -130,6 +133,8 @@ export function Row({
       </span>
       {isSoftware(l) && !l.last ? (
         <SoftwareIcon unit={l.unit} step={l.step} />
+      ) : isNeural(l) && !l.last ? (
+        <NeuralIcon unit={l.unit} step={l.step} />
       ) : isBlueprint(l) && !l.last ? (
         <BlueprintIcon unit={l.unit} step={l.step} />
       ) : isGit(l) && !l.last ? (
@@ -197,6 +202,7 @@ export function Row({
             isGit(l) ||
             isBlueprint(l) ||
             isSoftware(l) ||
+            isNeural(l) ||
             isSystem(l) ||
             l.id % 8 === 0
               ? 7
@@ -253,6 +259,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             versions,
             blueprints,
             software,
+            neural,
             systems,
           ].some((c) => c === course)
             ? 'summary concepts'
@@ -339,6 +346,16 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
           <a className="mock-start" href="#labs/software-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
+        )}
+        {course === neural && (
+          <>
+            <a className="mock-start" href="#labs/sim-nnSurface">
+              Train a network <ArrowRight size={18} />
+            </a>
+            <a className="mock-start" href="#labs/neural-0">
+              Open the interview guide <ArrowRight size={18} />
+            </a>
+          </>
         )}
         {course === systems && (
           <a className="mock-start" href="#labs/systems-0">
@@ -648,6 +665,16 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
         <a className="mock-start" href="#labs/software-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
+      )}
+      {course === neural && (
+        <>
+          <a className="mock-start" href="#labs/sim-nnSurface">
+            Train a network <ArrowRight size={18} />
+          </a>
+          <a className="mock-start" href="#labs/neural-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        </>
       )}
       {course === systems && (
         <a className="mock-start" href="#labs/systems-0">

@@ -2,6 +2,209 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 29 · Neural Networks
+
+[Open Neural Networks](https://stiwarilbj.github.io/BitLearn/#neural-networks) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/neural-networks) · [Visual guide](DESIGN-AND-REFERENCES.md#neural-networks--2026-12-29)
+
+Start with a camera that flags scratches. Build up to an interview about sending live traffic to a replacement model. Each entry below includes a short investigation. Choose the stated inputs in the response map, pin the result and compare another setting. The Python editor lets you go beyond the sampled values.
+
+### 1. One neuron, one decision
+
+**Interview** · [The jammed loading dock](https://stiwarilbj.github.io/BitLearn/#labs/neural-0) · A dock conveyor jams when two limit switches disagree. Design an alarm that also works during partial contact. Revisit [Why a diagonal pair wins](https://stiwarilbj.github.io/BitLearn/#lesson/2272) for the calculation.
+
+- [A pixel casts a vote](https://stiwarilbj.github.io/BitLearn/#lesson/2265) · Pin brightness at 1 and weight at 2. Halve the brightness, then reverse the weight. Which edit changes the direction of the vote?
+- [A second sensor](https://stiwarilbj.github.io/BitLearn/#lesson/2266) · Pin light at 2 and noise at 4. Follow the zero score through the grid. For every extra unit of light, how much noise cancels it?
+- [The quiet offset](https://stiwarilbj.github.io/BitLearn/#lesson/2267) · Pin evidence at -1 and bias at 1. Trace the boundary between positive and negative scores. Move the bias one step and compensate with evidence.
+- [A line through the parts](https://stiwarilbj.github.io/BitLearn/#lesson/2268) · Pin height at 6 and tilt at 1. Move one row up to see when even the narrowest part fails.
+- [Crossing the threshold](https://stiwarilbj.github.io/BitLearn/#lesson/2269) · Pin score at 0 and threshold at 0.25. Lower the threshold one step to meet the score. Follow the edge of the stop region to see which side owns ties.
+- [Room for sensor error](https://stiwarilbj.github.io/BitLearn/#lesson/2270) · Pin score at 3 and label at 3. Cross from label three to four. Compare the jump with the jump you get at a score of one.
+- [A correction after a miss](https://stiwarilbj.github.io/BitLearn/#lesson/2271) · Pin feature at 2 and rate at 0.25. The correction just cancels the old weight. Halve the feature and find a rate that restores the cancellation.
+- [Why a diagonal pair wins](https://stiwarilbj.github.io/BitLearn/#lesson/2272) · Pin left at 1 and right at 0. Swap the two switches. Now bring them together along the diagonal and look for blind spots.
+
+### 2. Hidden layers and nonlinear shapes
+
+**Interview** · [Rush hour, twice](https://stiwarilbj.github.io/BitLearn/#labs/neural-1) · Build a small neural feature for delivery demand around train arrivals. The team needs predictable behavior between stops. Revisit [A window of attention](https://stiwarilbj.github.io/BitLearn/#lesson/2279) for the calculation.
+
+- [Layers that collapse](https://stiwarilbj.github.io/BitLearn/#lesson/2273) · Pin input value at 1 and gain at 2. Reverse both signs and see if the two layers can distinguish those inputs.
+- [A hinge called ReLU](https://stiwarilbj.github.io/BitLearn/#lesson/2274) · Pin position at 1 and hinge at 0. Slide the hinge right until the output goes quiet. Trace the edge of the silent region.
+- [Keeping a small slope](https://stiwarilbj.github.io/BitLearn/#lesson/2275) · Pin signal at -4 and leak at 0.1. Increase the leak. Compare the changing spacing on the negative side with the positive side.
+- [Smooth gates](https://stiwarilbj.github.io/BitLearn/#lesson/2276) · Pin logit at 1 and gain at 0.5. Raise the gain and locate the point where all the curves still meet.
+- [A centered signal](https://stiwarilbj.github.io/BitLearn/#lesson/2277) · Pin current at -1 and offset at 0.5. Reflect both controls around zero and compare the sign and size of the response.
+- [Bending a response twice](https://stiwarilbj.github.io/BitLearn/#lesson/2278) · Pin distance at 6 and span at 2. Extend the span to five. Compare the charge at distances five, six and seven to locate the new cap.
+- [A window of attention](https://stiwarilbj.github.io/BitLearn/#lesson/2279) · Pin hour at 3 and center at 5. Move the center through hour three. Compare the two positions one hour away from the peak.
+- [Folding a line repeatedly](https://stiwarilbj.github.io/BitLearn/#lesson/2280) · Pin coordinate at 0.125 and depth at 1. Follow this coordinate up the map. Watch repeated folding send an exact grid point back to zero.
+
+### 3. Tensors and the forward pass
+
+**Interview** · [The tiny recommender](https://stiwarilbj.github.io/BitLearn/#labs/neural-2) · An on-device ranker has room for only 1,600 weights in a square projection. Decide whether a learned bottleneck can fit. Revisit [A bottleneck in the middle](https://stiwarilbj.github.io/BitLearn/#lesson/2286) for the calculation.
+
+- [From pixels to positions](https://stiwarilbj.github.io/BitLearn/#lesson/2281) · Pin row at 0 and column at 8. Move from the last column of row zero to the first column of row one. Compare their addresses.
+- [Inside one dot product](https://stiwarilbj.github.io/BitLearn/#lesson/2282) · Pin first at 1 and second at -1. Exchange the two features. Check which one has the larger effect per step.
+- [Counting dense parameters](https://stiwarilbj.github.io/BitLearn/#lesson/2283) · Pin inputs at 8 and outputs at 4. Swap input and output counts. Use the difference to locate the cost of bias terms.
+- [Batch arithmetic](https://stiwarilbj.github.io/BitLearn/#lesson/2284) · Pin examples at 1 and width at 72. Try nine examples of width eight and compare the work.
+- [Sharing a bias](https://stiwarilbj.github.io/BitLearn/#lesson/2285) · Pin row value at 2 and bias at -1. Move the row value up one unit and the bias down one. Find another pair that gives the same output.
+- [A bottleneck in the middle](https://stiwarilbj.github.io/BitLearn/#lesson/2286) · Pin channels at 16 and rank at 7. Move from rank seven to nine. Catch the point where factoring starts costing more than a direct layer.
+- [Two paths become one](https://stiwarilbj.github.io/BitLearn/#lesson/2287) · Pin shared at 1 and branch at -2. Slide across the entire row. Nudge the branch weight up one step to break the cancellation.
+- [Caching activations](https://stiwarilbj.github.io/BitLearn/#lesson/2288) · Pin batch at 17 and layers at 2. Double the depth. Compare the extra memory with adding sixteen examples at the original depth.
+
+### 4. Objectives and uncertainty
+
+**Interview** · [Parcel triage](https://stiwarilbj.github.io/BitLearn/#labs/neural-3) · Route suspicious parcels to a limited review queue. Finance gives you a cost per miss and operations gives you a hard staffing cap. Revisit [Learning with unequal costs](https://stiwarilbj.github.io/BitLearn/#lesson/2296) for the calculation.
+
+- [A loss with units](https://stiwarilbj.github.io/BitLearn/#lesson/2289) · Pin prediction at 2 and target at 4. Try an overshoot of two, then four. Watch how quickly the cost grows.
+- [The cost of an outlier](https://stiwarilbj.github.io/BitLearn/#lesson/2290) · Pin estimate at 4 and outlier at 18. Keep the extreme sale fixed. Sweep the estimate to find the middle sale, then lower the outlier to two.
+- [A softer transition](https://stiwarilbj.github.io/BitLearn/#lesson/2291) · Pin error at 3 and delta at 1. Increase delta through three until the quadratic rule covers the whole miss.
+- [Paying for confidence](https://stiwarilbj.github.io/BitLearn/#lesson/2292) · Pin probability at 0.5 and positive share at 0.5. Make positives three quarters of the data. Look for the best sampled forecast on the new row.
+- [Competing scores](https://stiwarilbj.github.io/BitLearn/#lesson/2293) · Pin winner at 1 and rival at 1. Keep the leading scores tied. Raise both together to see what happens to the third option.
+- [Keeping exponentials finite](https://stiwarilbj.github.io/BitLearn/#lesson/2294) · Pin base at 800 and gap at 0. Add 100 to both scores by increasing the base and check the change in the log total.
+- [Soft targets](https://stiwarilbj.github.io/BitLearn/#lesson/2295) · Pin confidence at 0.9 and smoothing at 0. Raise smoothing one step at a time. See when reducing confidence to 0.8 starts helping.
+- [Learning with unequal costs](https://stiwarilbj.github.io/BitLearn/#lesson/2296) · Pin recall at 0.25 and miss cost at 1. Raise the cost of a missed parcel. Track the cheapest recall setting from row to row.
+
+### 5. Tracing gradients backward
+
+**Interview** · [A faulty backward pass](https://stiwarilbj.github.io/BitLearn/#labs/neural-4) · Training stops improving after a cubic activation is added. Decide whether its custom derivative is wrong before spending another training day. Revisit [A centered gradient check](https://stiwarilbj.github.io/BitLearn/#lesson/2298) for the calculation.
+
+- [A slope from two runs](https://stiwarilbj.github.io/BitLearn/#lesson/2297) · Pin point at 1 and step size at 0.01. Compare the measured slope with two. Enlarge the step to see the error in the forward estimate.
+- [A centered gradient check](https://stiwarilbj.github.io/BitLearn/#lesson/2298) · Pin point at 1 and epsilon at 0.05. Try the opposite input before increasing epsilon.
+- [One link in the chain](https://stiwarilbj.github.io/BitLearn/#lesson/2299) · Pin weight at 1 and feature at 1. Keep the score at one by halving the feature and doubling the weight. Compare the two gradients.
+- [Back through a sigmoid](https://stiwarilbj.github.io/BitLearn/#lesson/2300) · Pin logit at 0 and incoming at 2. Slide left and right from the center. See how much gradient survives at either extreme.
+- [When branches meet](https://stiwarilbj.github.io/BitLearn/#lesson/2301) · Pin feature at 1 and side weight at -2. Follow the line where the two paths cancel. Flip the side weight and compare reinforcement.
+- [Sharing across a batch](https://stiwarilbj.github.io/BitLearn/#lesson/2302) · Pin first error at -2 and last error at 1. Increase just the first error by three and inspect the mean change.
+- [The softmax shortcut](https://stiwarilbj.github.io/BitLearn/#lesson/2303) · Pin logit at 0 and classes at 2. Hold the scores tied. Add competing classes one by one to see how the pressure on the target changes.
+- [How far a signal travels](https://stiwarilbj.github.io/BitLearn/#lesson/2304) · Pin factor at 1 and layers at 9. Change the factor by one step in either direction and compare the nine-layer effects.
+
+### 6. Optimizers in motion
+
+**Interview** · [The runaway trainer](https://stiwarilbj.github.io/BitLearn/#labs/neural-5) · A forecasting network oscillates after adding new features. The team wants a learning rate by the next scheduled run. Revisit [Walking a narrow valley](https://stiwarilbj.github.io/BitLearn/#lesson/2306) for the calculation.
+
+- [A step downhill](https://stiwarilbj.github.io/BitLearn/#lesson/2305) · Pin rate at 0.5 and weight at 2. Double the rate twice and follow the sign and scale of the overshoot.
+- [Walking a narrow valley](https://stiwarilbj.github.io/BitLearn/#lesson/2306) · Pin rate at 0.1 and curvature at 10. Triple the rate and compare that change with the same experiment at curvature two.
+- [Momentum remembers](https://stiwarilbj.github.io/BitLearn/#lesson/2307) · Pin gradient at -1 and decay at 1. Reduce the memory of past motion until the new gradient reverses the direction.
+- [Scaling by past squares](https://stiwarilbj.github.io/BitLearn/#lesson/2308) · Pin gradient at 1 and history at 0. Increase history while holding the current gradient fixed. Compare how far a rare feature and a frequent one move.
+- [Adam starts from zero](https://stiwarilbj.github.io/BitLearn/#lesson/2309) · Pin steps at 1 and beta at 0.9. Compare the first and ninth steps. Repeat with beta 0.1 and look for the faster start.
+- [Weight decay in isolation](https://stiwarilbj.github.io/BitLearn/#lesson/2310) · Pin decay at 0.2 and steps at 1. Track one weight through seventeen updates. Compare with zero decay while the data gradient stays off.
+- [A gradual warmup](https://stiwarilbj.github.io/BitLearn/#lesson/2311) · Pin step at 4 and warmup at 4. Double the warmup length. Find the new step at which the schedule first reaches its ceiling.
+- [Restarting on a cosine](https://stiwarilbj.github.io/BitLearn/#lesson/2312) · Pin step at 2 and period at 3. Move one step right to restart. Compare the last pre-restart rate with that of a longer cycle.
+
+### 7. Stable depth
+
+**Interview** · [Night shift mismatch](https://stiwarilbj.github.io/BitLearn/#labs/neural-6) · A factory classifier passes validation but changes its predictions when several camera feeds share a batch. Revisit [A batch sets the scale](https://stiwarilbj.github.io/BitLearn/#lesson/2316) for the calculation.
+
+- [Random beginnings](https://stiwarilbj.github.io/BitLearn/#lesson/2313) · Pin inputs at 8 and spread at 0.2. Quadruple the number of inputs. Adjust the spread to bring variance back to the pinned level.
+- [Balancing both directions](https://stiwarilbj.github.io/BitLearn/#lesson/2314) · Pin fan in at 8 and fan out at 32. Swap the two fan counts. Find a different layer shape with the same total and compare its scale.
+- [Starting rectifiers](https://stiwarilbj.github.io/BitLearn/#lesson/2315) · Pin width at 32 and leak at 0. Compare a rectifier with a fully open negative branch. Track the initial spread at fixed width.
+- [A batch sets the scale](https://stiwarilbj.github.io/BitLearn/#lesson/2316) · Pin item at 0.5 and neighbor at -2. Keep the item fixed. Increase the neighbor through two to change which side of the batch mean it falls on.
+- [Scale within one token](https://stiwarilbj.github.io/BitLearn/#lesson/2317) · Pin feature at 2 and gain at 1. Locate the pair of adjacent features where the response changes sign. Watch the effect of gain on either side.
+- [A shortcut for gradients](https://stiwarilbj.github.io/BitLearn/#lesson/2318) · Pin branch slope at 0 and depth at 9. Disable just the residual contribution. Compare the result with a mildly negative branch across nine blocks.
+- [Clipping one vector](https://stiwarilbj.github.io/BitLearn/#lesson/2319) · Pin horizontal at 4 and limit at 3. Raise the limit through five. Locate the first setting that preserves the full horizontal component.
+- [A moving reference](https://stiwarilbj.github.io/BitLearn/#lesson/2320) · Pin batch mean at -2 and momentum at 0.5. Compare the two extremes where only old or only new information survives.
+
+### 8. Generalization and data
+
+**Interview** · [Wildlife without leakage](https://stiwarilbj.github.io/BitLearn/#labs/neural-7) · A classifier identifies animals from burst photography. Validation accuracy looks implausibly good and field crews report many misses. Revisit [Partition by source](https://stiwarilbj.github.io/BitLearn/#lesson/2321) for the calculation.
+
+- [Partition by source](https://stiwarilbj.github.io/BitLearn/#lesson/2321) · Pin photos at 2 and train share at 0.5. Grow the burst one photo at a time. Compare a balanced split with a nine-to-one split.
+- [Watching the gap](https://stiwarilbj.github.io/BitLearn/#lesson/2322) · Pin epoch at 2 and penalty at 0.08. Track the bottom of the validation curve as the penalty shrinks. Does it stay at the same epoch?
+- [Saving the best epoch](https://stiwarilbj.github.io/BitLearn/#lesson/2323) · Pin wait at 2 and tolerance at 0. Raise tolerance while keeping patience fixed. Find a small improvement the stopping rule now ignores.
+- [Dropping a feature](https://stiwarilbj.github.io/BitLearn/#lesson/2324) · Pin activation at 4 and keep at 0.3. Double the chance of keeping this feature and compare the required compensation.
+- [Shrinking a coefficient](https://stiwarilbj.github.io/BitLearn/#lesson/2325) · Pin weight at 3 and strength at 0. Increase the penalty and follow the lowest sampled loss toward smaller weights.
+- [Mixing two examples](https://stiwarilbj.github.io/BitLearn/#lesson/2326) · Pin fraction at 0.25 and other label at 0. Swap the fraction to three quarters. Then bring the other label closer to one and compare the two targets.
+- [Averaging predictors](https://stiwarilbj.github.io/BitLearn/#lesson/2327) · Pin models at 8 and correlation at 0. Remove seven predictors. Repeat at perfect correlation and compare how much variance the ensemble saves.
+- [Rare examples in a batch](https://stiwarilbj.github.io/BitLearn/#lesson/2328) · Pin batch at 8 and prevalence at 0.01. Increase the batch to 72. Repeat at nine percent prevalence and look for batches that still miss every rare example.
+
+### 9. Convolution and local structure
+
+**Interview** · [The camera power limit](https://stiwarilbj.github.io/BitLearn/#labs/neural-8) · A battery camera needs a cheaper detector while keeping small animal recall. Compare a dense filter bank with a split convolution. Revisit [Splitting a convolution](https://stiwarilbj.github.io/BitLearn/#lesson/2336) for the calculation.
+
+- [Sliding one filter](https://stiwarilbj.github.io/BitLearn/#lesson/2329) · Pin shift at 3 and center at 0. Slide the filter one place either way. Now give the center a weight of two and look for a sharper peak.
+- [Detecting an edge](https://stiwarilbj.github.io/BitLearn/#lesson/2330) · Pin left at 8 and right at 0. Reverse the two end pixels. Follow the neutral diagonal where the edge detector stays silent.
+- [Counting valid windows](https://stiwarilbj.github.io/BitLearn/#lesson/2331) · Pin size at 8 and stride at 2. Increase the input two places at a time. Compare the staircase for strides two and four.
+- [Borders and padding](https://stiwarilbj.github.io/BitLearn/#lesson/2332) · Pin size at 7 and padding at 2. Change the image width while keeping the border fixed. Check whether the filter still preserves width.
+- [A wider field of view](https://stiwarilbj.github.io/BitLearn/#lesson/2333) · Pin dilation at 2 and taps at 3. Reproduce the same span with neighboring taps. Compare how many locations each version samples.
+- [Pooling a highlight](https://stiwarilbj.github.io/BitLearn/#lesson/2334) · Pin peak at 8 and background at 0. Swap the peak and background. Compare a lone bright spot with a lone dark spot.
+- [Mixing color channels](https://stiwarilbj.github.io/BitLearn/#lesson/2335) · Pin red at 2 and green at 2. Raise green by one and look for a red change that cancels it.
+- [Splitting a convolution](https://stiwarilbj.github.io/BitLearn/#lesson/2336) · Pin channels at 8 and outputs at 8. Double the output count first. Compare the savings with doubling just the input channels.
+
+### 10. Vision beyond classification
+
+**Interview** · [Bicycles at the curb](https://stiwarilbj.github.io/BitLearn/#labs/neural-9) · An object detector triggers a rental count when a bicycle overlaps a marked zone. Decide how localization errors affect the count. Revisit [Finding overlap](https://stiwarilbj.github.io/BitLearn/#lesson/2339) for the calculation.
+
+- [Seeing across layers](https://stiwarilbj.github.io/BitLearn/#lesson/2337) · Pin depth at 3 and stride at 1. Compare three layers at strides one, two and three.
+- [From a map to one vote](https://stiwarilbj.github.io/BitLearn/#lesson/2338) · Pin bright at 3 and area at 9. Triple the area. Try restoring the old mean by tripling the number of bright pixels.
+- [Finding overlap](https://stiwarilbj.github.io/BitLearn/#lesson/2339) · Pin shift at 1 and side at 4. Double both the shift and the side length. Compare that with doubling only the shift.
+- [Removing duplicates](https://stiwarilbj.github.io/BitLearn/#lesson/2340) · Pin overlap at 0.6 and threshold at 0.5. Raise the threshold to a tie. Follow the boundary where a second box survives.
+- [Scoring a mask](https://stiwarilbj.github.io/BitLearn/#lesson/2341) · Pin hits at 6 and extra at 0. Trade one hit for a miss. Compare the cost with adding one extra pixel at the original hit count.
+- [Upsampling between pixels](https://stiwarilbj.github.io/BitLearn/#lesson/2342) · Pin position at 0.25 and right at 7. Move to the halfway point and compare with the two endpoints. Look for evenly spaced values.
+- [Freezing a feature extractor](https://stiwarilbj.github.io/BitLearn/#lesson/2343) · Pin blocks at 0 and width at 32. Unfreeze one block. Double the width and compare the added cost of that block alone.
+- [Turning an image into tokens](https://stiwarilbj.github.io/BitLearn/#lesson/2344) · Pin patch at 4 and side at 64. Double the patch edge. Compare the drop in token pairs with the drop from halving the image edge.
+
+### 11. Sequence memory
+
+**Interview** · [The disappearing cue](https://stiwarilbj.github.io/BitLearn/#labs/neural-10) · A speech model misses negations when the relevant word comes much later. The team processes long audio in short chunks. Revisit [Cutting the backward path](https://stiwarilbj.github.io/BitLearn/#lesson/2351) for the calculation.
+
+- [A running state](https://stiwarilbj.github.io/BitLearn/#lesson/2345) · Pin previous at 1 and input value at -1. Increase the old state until the new state changes sign. Compare that transition with an already saturated state.
+- [The echo of a word](https://stiwarilbj.github.io/BitLearn/#lesson/2346) · Pin steps at 8 and retention at 0.9. Lower retention by a tenth. Repeat for one step to see the cumulative effect of forgetting.
+- [Order matters](https://stiwarilbj.github.io/BitLearn/#lesson/2347) · Pin first at -1 and second at 1. Swap the tokens. Track the sign change, then move to a pair of identical inputs.
+- [Writing an LSTM cell](https://stiwarilbj.github.io/BitLearn/#lesson/2348) · Pin forget at 0.5 and write at 1. Trace the gate settings that exactly cancel the old memory. Look for memories no write gate can erase here.
+- [Exposing a stored value](https://stiwarilbj.github.io/BitLearn/#lesson/2349) · Pin memory at 4 and gate at 0. Open the gate slowly. Compare the exposed value with a weaker memory at the same gate setting.
+- [A GRU interpolates](https://stiwarilbj.github.io/BitLearn/#lesson/2350) · Pin update at 1 and candidate at -1. Move the update to the midpoint. Find the setting that restores the old state for every candidate.
+- [Cutting the backward path](https://stiwarilbj.github.io/BitLearn/#lesson/2351) · Pin lag at 5 and window at 4. Extend the window by one. Compare the sudden return of credit with the gradual decay inside the window.
+- [Padding variable lengths](https://stiwarilbj.github.io/BitLearn/#lesson/2352) · Pin valid at 3 and total at 9. Hold the useful sequence fixed. Add eight padding positions and compare with the true mean of three.
+
+### 12. Embeddings and attention
+
+**Interview** · [The clairvoyant captioner](https://stiwarilbj.github.io/BitLearn/#labs/neural-11) · Offline caption accuracy is extraordinary but live captions are poor. Check whether the decoder has been reading words that have yet to arrive. Revisit [Hiding future words](https://stiwarilbj.github.io/BitLearn/#lesson/2357) for the calculation.
+
+- [A learned lookup table](https://stiwarilbj.github.io/BitLearn/#lesson/2353) · Pin words at 2000 and width at 64. Double the vocabulary and halve the width. Check the storage cost of the new representation.
+- [Comparing directions](https://stiwarilbj.github.io/BitLearn/#lesson/2354) · Pin horizontal at 1 and vertical at 2. Double both coordinates. Compare this rescaling with doubling only the horizontal component.
+- [Scaling a dot product](https://stiwarilbj.github.io/BitLearn/#lesson/2355) · Pin dot at 4 and width at 4. Quadruple the width. Find the dot product that restores the original routing score.
+- [Routing values](https://stiwarilbj.github.io/BitLearn/#lesson/2356) · Pin match at 0 and value at 8. Give the first item a stronger match. Then set its value to two and see which controls still matter.
+- [Hiding future words](https://stiwarilbj.github.io/BitLearn/#lesson/2357) · Pin position at 7 and future score at 0. Give the last future word a larger score. Move to position eight to remove the last unseen word.
+- [Separating heads](https://stiwarilbj.github.io/BitLearn/#lesson/2358) · Pin heads at 2 and units at 8. Trade wide heads for four narrower ones without changing the combined width.
+- [Relative position in a rotation](https://stiwarilbj.github.io/BitLearn/#lesson/2359) · Pin distance at 1 and frequency at 0.1. Grow the distance to eight. Raise frequency and watch how often the direction changes.
+- [A decoder remembers keys](https://stiwarilbj.github.io/BitLearn/#lesson/2360) · Pin tokens at 256 and layers at 8. Double the prefix length. Try regaining the original cache size by halving the layer count.
+
+### 13. Learning to generate
+
+**Interview** · [Faint details in a restoration](https://stiwarilbj.github.io/BitLearn/#labs/neural-12) · A denoising model produces wildly different clean predictions near the noisiest timesteps. Decide whether the noise estimator or reconstruction formula is responsible. Revisit [Recovering a clean estimate](https://stiwarilbj.github.io/BitLearn/#lesson/2368) for the calculation.
+
+- [An encoder and a decoder](https://stiwarilbj.github.io/BitLearn/#lesson/2361) · Pin input value at 2 and gain at 1. Keep raising the gain. Inspect the residual error when the decoder can no longer match the input.
+- [A denoising objective](https://stiwarilbj.github.io/BitLearn/#lesson/2362) · Pin signal at 1 and noise at 0. Sweep through positive noise. Compare the restoration error with the error of leaving each noisy signal alone.
+- [Sampling through noise](https://stiwarilbj.github.io/BitLearn/#lesson/2363) · Pin mean at 1 and deviation at 0.1. Increase the spread. Follow the sample relative to the mean while the noise draw stays fixed.
+- [The price of a private code](https://stiwarilbj.github.io/BitLearn/#lesson/2364) · Pin mean at 0 and variance at 1. Compare deviations in mean on either side of zero. Then compare doubling and halving the variance.
+- [Balancing the latent objective](https://stiwarilbj.github.io/BitLearn/#lesson/2365) · Pin distortion at 0.5 and beta at 1. Double beta. Estimate how much less distortion would be needed to keep the total unchanged.
+- [Learning from a discriminator](https://stiwarilbj.github.io/BitLearn/#lesson/2366) · Pin logit at -2 and batch at 1. Increase the batch to eight. Compare dilution by averaging with raising the discriminator score.
+- [Adding diffusion noise](https://stiwarilbj.github.io/BitLearn/#lesson/2367) · Pin retained at 0 and noise at 2. Increase retention until the original signal returns. Compare with negative noise at the same settings.
+- [Recovering a clean estimate](https://stiwarilbj.github.io/BitLearn/#lesson/2368) · Pin retained at 0.1 and estimate at 0.25. Increase the noise estimate by a quarter. Repeat with retention 0.9 and compare the reconstruction shifts.
+
+### 14. Evaluation and diagnosis
+
+**Interview** · [Can we trust the score?](https://stiwarilbj.github.io/BitLearn/#labs/neural-13) · A recommendation model reports a 90 percent chance of a click. Product wants to use the number directly to reserve inventory. Revisit [Calibrating a bucket](https://stiwarilbj.github.io/BitLearn/#lesson/2374) for the calculation.
+
+- [Accuracy hides rare misses](https://stiwarilbj.github.io/BitLearn/#lesson/2369) · Pin missed at 8 and false alerts at 0. Exchange five misses for five false alerts. Note what the unchanged accuracy leaves out.
+- [Who enters the queue](https://stiwarilbj.github.io/BitLearn/#lesson/2370) · Pin hits at 8 and false alerts at 4. Double the false alerts. Look for another pair with the same fraction of useful alerts.
+- [Coverage of real events](https://stiwarilbj.github.io/BitLearn/#lesson/2371) · Pin hits at 8 and unseen at 2. Halve both counts. Now add just one unseen event and compare its impact on each group.
+- [A harmonic compromise](https://stiwarilbj.github.io/BitLearn/#lesson/2372) · Pin precision at 0.2 and recall at 0.8. Exchange precision and recall. Compare the result with two balanced values of 0.5.
+- [Ordering positive pairs](https://stiwarilbj.github.io/BitLearn/#lesson/2373) · Pin positive at 1 and offset at 0. Move the positive score just above the highest negative. Compare with landing exactly on the tie.
+- [Calibrating a bucket](https://stiwarilbj.github.io/BitLearn/#lesson/2374) · Pin predicted at 0.8 and observed at 6. Raise observed hits to eight and then nine. Compare the gap with seven hits.
+- [Where the average fails](https://stiwarilbj.github.io/BitLearn/#lesson/2375) · Pin minority at 0.01 and group score at 0.1. Improve the smaller group to 0.9. Repeat at nine percent representation and compare the overall gains.
+- [How much evidence is enough](https://stiwarilbj.github.io/BitLearn/#lesson/2376) · Pin samples at 100 and rate at 0.5. Quadruple the sample count. Compare the uncertainty with a second increase to 900.
+
+### 15. Shipping a trained network
+
+**Interview** · [The Friday launch](https://stiwarilbj.github.io/BitLearn/#labs/neural-14) · A candidate model could reduce errors on 8,000 requests per hour. Operations will pause a rollout if expected extra failures exceed twenty per hour. Revisit [A release with a fallback](https://stiwarilbj.github.io/BitLearn/#lesson/2386) for the calculation.
+
+- [Accumulating small batches](https://stiwarilbj.github.io/BitLearn/#lesson/2377) · Pin microbatch at 2 and steps at 8. Halve the accumulation steps and double the microbatch. Find a second configuration with the same total.
+- [Memory for Adam](https://stiwarilbj.github.io/BitLearn/#lesson/2378) · Pin millions at 4 and bytes each at 4. Halve the bytes per value. Account for the optimizer memory that survives the change.
+- [Recomputing a segment](https://stiwarilbj.github.io/BitLearn/#lesson/2379) · Pin layers at 64 and segment at 2. Sweep segment length from two to nine. Find where saving fewer boundaries stops helping.
+- [Quantizing a weight](https://stiwarilbj.github.io/BitLearn/#lesson/2380) · Pin weight at 2 and scale at 0.1. Raise the scale until clipping stops. Look for a nearby setting with less rounding error.
+- [Pruning for a budget](https://stiwarilbj.github.io/BitLearn/#lesson/2381) · Pin threshold at 0.2 and copies at 1. Raise the threshold by a tenth. Check whether a weight exactly at the old cutoff was kept.
+- [Teaching a smaller model](https://stiwarilbj.github.io/BitLearn/#lesson/2382) · Pin gap at 4 and temperature at 1. Increase temperature and compare the softened share with the result for an equally negative gap.
+- [Throughput meets latency](https://stiwarilbj.github.io/BitLearn/#lesson/2383) · Pin batch at 1 and per item at 1. Raise the batch to nine, then 33. Compare the gain per added item as setup costs spread out.
+- [A second model on standby](https://stiwarilbj.github.io/BitLearn/#lesson/2384) · Pin fraction at 0.125 and slow ms at 80. Double the fallback fraction. Try restoring the original mean by making the second model faster.
+- [Watching for drift](https://stiwarilbj.github.io/BitLearn/#lesson/2385) · Pin new share at 0.125 and older error at 0.03. Increase the new share. Compare the benefit of fixing older errors at both ends of the grid.
+- [A release with a fallback](https://stiwarilbj.github.io/BitLearn/#lesson/2386) · Pin traffic at 0.125 and candidate at 0.05. Double traffic, then lower the candidate error by one percentage point. Compare expected failures.
+
 ## Part 28 · Software Architecture
 
 [Open the course](https://stiwarilbj.github.io/BitLearn/#software-architecture) · [Follow a connection on the map](https://stiwarilbj.github.io/BitLearn/#map/software-architecture) · [Visual guide](DESIGN-AND-REFERENCES.md#software-architecture--2026-12-29)

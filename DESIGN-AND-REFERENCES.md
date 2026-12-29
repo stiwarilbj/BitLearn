@@ -4,6 +4,32 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Neural Networks · 2026-12-29
+
+[Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-course.png) · [Lesson and interview index](PLANS.md#part-29--neural-networks) · [Interactive lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-nnSurface)
+
+### Follow one measurement
+
+In the first lesson, a camera reports brightness. Pin a bright pixel at weight 2. Halve the brightness, then reverse the sign of the weight. The [response map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-map.png) holds the old result at 2 while the new contribution falls to −1. The dashed curve keeps the pinned weight fixed. The diamond marks the saved pair and the highlighted dot follows the current input. Sliders expose both dimensions without requiring precise pointer movements.
+
+Each of the 122 maps contains 81 samples of its own original Python example. The connecting lines guide the eye between samples, including on discrete axes. The [editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-editor.png) runs changes locally in MicroPython. A learner can test intermediate values or replace the program entirely. Edits leave the reference samples intact for comparison. Small rounding differences can occur between the four-place printout and five-place graph samples.
+
+### Follow one gradient
+
+In the [classifier](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-network.png), start with XOR and no hidden layer. Train for 100 steps. Add a hidden layer of width three, train again and compare the boundaries. A shape change starts a fresh model. A selected edge exposes its weight, gradient and next update. Disconnect it and the disabled edge stops contributing in both directions. The mean binary cross-entropy uses all four corners while the movable input probes the resulting surface.
+
+The network view uses tanh hidden layers and a sigmoid output. The initialization and optimizer lessons let learners separately study how layer sizes affect signal scale in [Glorot and Bengio](https://proceedings.mlr.press/v9/glorot10a.html), how a rectifier changes that calculation in [He et al.](https://arxiv.org/abs/1502.01852), and why early moment estimates need correction in [Kingma and Ba](https://arxiv.org/abs/1412.6980).
+
+### Inspect an image or sentence
+
+- [Image filter](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-kernel.png) · Paint the seven-by-seven input, pick a response and edit any of the nine shared coefficients. The highlighted window and product list explain why a pixel can affect multiple outputs. This uses the cross-correlation convention common in neural networks, stride one and no padding.
+- [Attention](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-attention.png) · Pick a query, move the scores or values and switch the causal mask. The bars show how one softmax row contributes to a scalar context. The lesson on scaled dot products connects the manual scores to the attention calculation in [Vaswani et al.](https://arxiv.org/abs/1706.03762).
+- [Learning to generate](https://stiwarilbj.github.io/BitLearn/#lesson/2361) · Start with reconstruction, then separate signal and noise in one coordinate. The final pair of experiments isolates the forward corruption and clean estimate in the diffusion formulation of [Ho et al.](https://arxiv.org/abs/2006.11239).
+
+### Rehearse a decision
+
+The [Friday launch interview](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Neural-interview.png) asks how much additional harm a new model could cause before a rollback. At 8,000 requests, half the traffic and a two-point increase in the error rate, the expected increase is 80 failures. Compare that forecast with a smaller rollout, then decide what observation should stop deployment. Each interview has three clarifications, an adjustable estimate, three design steps, two changes of circumstances and a final discussion. The inputs are illustrative. The interview is self-paced and ungraded.
+
 ## Software Architecture · 2026-12-29
 
 [Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Software-course.png) · [Lesson index](PLANS.md#part-28--software-architecture)

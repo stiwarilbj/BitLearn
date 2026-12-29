@@ -6,6 +6,7 @@ import './sims.css'
 type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
 // Every group downloads when one of its simulators is opened for the first time.
 const views: { [K in SimName]: View<K> } = {
+  nnSurface: lazy(() => import('../neural/Bench')),
   saPath: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saPath') }))),
   saCosts: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saCosts') }))),
   saRipple: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saRipple') }))),

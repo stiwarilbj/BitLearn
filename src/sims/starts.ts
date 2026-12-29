@@ -2,6 +2,7 @@ import type { Sims } from './model.ts'
 
 // How each simulator opens in the gallery, away from any lesson.
 export const starts: Sims = {
+  nnSurface: {},
   saPath: {},
   saCosts: {},
   saRipple: {},

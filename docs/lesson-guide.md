@@ -252,6 +252,12 @@ To add pages to a course, write them with `lesson(before, between, after)` from 
 
 **Never change** a lesson ID, an existing `demo` or the storage key `bitlearn.ml.1`. Saved progress on people’s devices depends on them.
 
+## Maintaining Neural Networks
+
+Each line of `src/neural/lessons.txt` below a unit heading holds a title, two axes, the output label, Python, a short opening, an explanation and a practical risk. Each axis specifies a name, starting value and step. Separate Python statements with `~` and end with the expression to plot. Only use reviewed project examples here. The generator executes these statements locally.
+
+Run `python3 scripts/neural-lessons.py` to regenerate `outline.json` and `examples.json`. Keep published IDs in order. Update the matching follow-up in `probes.ts` and the pinned coordinates and prompt in `investigations.ts`. Each reference pair must be on the nine-by-nine grid and different from the opening pair. Update the recorded moves in `tests/moves.mjs`, including any linked interview. Use `npm run test:neural -- URL` against a production preview to check the complete path.
+
 ## Before you publish
 
 Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.

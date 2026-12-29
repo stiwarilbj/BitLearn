@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" stroke="#1a1837" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="node"><circle r="37" cy="6" fill="#1a1837"/><circle r="37" fill="currentColor"/><path d="M-11 -6v6m21 -6v6m-16 10q6 7 13 0" stroke-width="5"/><path d="M-24 -14q3 -6 10 -9" stroke="white" stroke-width="6"/></g>
+<g id="star" stroke-width="4"><path d="M0 -13Q1 0 12 0Q1 1 0 13Q-2 1 -12 0Q-1 -1 0 -13" fill="#fff5a3"/></g>
+</defs>
+<rect x="9" y="9" width="302" height="302" rx="72" fill="#9dc9ff"/>
+<circle cx="160" cy="160" r="118" fill="#c8e7ff" stroke="none"/>
+<path d="M48 103L157 52L264 160L157 267L48 215L157 160L48 103L157 267M48 215L157 52M157 160H264" stroke-width="8"/>
+<path d="M48 103L157 52L264 160L157 267L48 215M48 103L157 160H264" stroke="#fff" stroke-width="3"/>
+<use href="#node" x="51" y="103" color="#fbab92"/><use href="#node" x="51" y="215" color="#fbab92"/>
+<use href="#node" x="157" y="54" color="#71e7be"/><use href="#node" x="157" y="160" color="#71e7be"/><use href="#node" x="157" y="265" color="#71e7be"/>
+<use href="#node" transform="translate(262 160) scale(1.17)" color="#ffd34e"/>
+<use href="#star" x="251" y="64"/><use href="#star" x="252" y="256"/><use href="#star" x="82" y="44"/>
+</svg>
