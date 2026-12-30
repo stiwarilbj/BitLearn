@@ -19,6 +19,11 @@ type Example = {
   why: string
   risk: string
   source: string
+  fix: string
+  probe: string
+  worked: string
+  expression: string
+  comparison: { column: number; row: number; heading: string; note: string }[]
 }
 export const name = (s: string) => s.replaceAll('_', ' ')
 export function plot(e: Example, row: number, at: number, reference?: number): Art {
@@ -34,9 +39,9 @@ export function plot(e: Example, row: number, at: number, reference?: number): A
       : { overlay: e.grid[reference], baseline: name(e.y) + ' ' + e.ys[reference] }),
   }
 }
-export function samples<T extends Example, A extends 'pickFrame' | 'vectorFrame'>(
+export function samples<T extends Example, A extends 'pickFrame' | 'vectorFrame' | 'retrievalFrame'>(
   examples: T[],
-  studio: 'recStudio' | 'vecStudio',
+  studio: 'recStudio' | 'vecStudio' | 'irStudio',
   art: A,
 ) {
   function target(index: number) {

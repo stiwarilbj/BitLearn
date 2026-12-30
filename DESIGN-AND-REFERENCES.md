@@ -4,6 +4,32 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Information Retrieval and Search Engines · 2026-12-30
+
+[Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-course.png) · [All 22 lessons](PLANS.md#part-33--information-retrieval-and-search-engines) · [Search lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-irStudio) · [Narrow view in dark mode](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-phone.png)
+
+### Follow one query
+
+1. In [Search](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-search.png), type **blue moon**. The colored words identify postings. P2 [2] means a term appears in the second position on page two. With two distinct terms and **All**, open [Trace the intersection](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-merge.png). Advance the smaller page ID to find common pages. Switch to **Phrase** and allow one extra word to see why a common page can still fail the stricter test.
+2. Type **telesocpe**. Two single-character edits can repair the swapped letters. The suggestion shows its cost and waits for you to accept. The dictionary comes from the current archive. A word on a newly edited line immediately becomes eligible.
+3. In [Scoring](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-scoring.png), turn length weight down to zero. Gray bars keep the default ranking for the current archive. Colored segments show the tuned contributions. Try adding the same word many times and then adding it once to several pages. Only the second change can increase document frequency if the first page already contained it.
+4. In [Links](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-links.png), remove both exits from Atlas. Step once, then twenty times. Compare the current graph with the next distribution below it. An empty row distributes its mass uniformly. Try a cycle at a follow probability of one.
+5. In [Judge](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-judge.png), exchange the first and last pages one position at a time. Compare green gain with the ideal gold track. Precision treats all positive grades equally. Normalized gain rewards moving a complete answer above a partial one.
+6. In [Serving](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-serving.png), replay ABACABADAB with two slots. On the third request A becomes newest. C then evicts B. Four slots let all four keys survive. Changing capacity recomputes the trace from the beginning.
+
+### Reading the evidence
+
+Each [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-editor.png) runs the code you type in the browser. A [response map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-map.png) holds 81 samples of the original program. Pin one cell to compare a second setting against a fixed reference. Changing the editor never silently rewrites the reference. The archive is a small local exercise. It uses lowercase letter and number runs, one line per document and one-based positions. The crawling and latency models make no network requests.
+
+The [interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-interview.png) gives both a starting value and the difference from that baseline. Ask what the service must guarantee before optimizing the number. The last interview distinguishes an incomplete result from an authoritative empty answer.
+
+### Technical references
+
+- [Lucene BM25Similarity](https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/search/similarities/BM25Similarity.html) documents the smoothed IDF and the default parameters. Our model uses exact lengths and retains the common multiplier k1 + 1. Compare ordering within one setting. Raw scores can differ across implementations.
+- [Elasticsearch phrase queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) provide a production comparison. This lab keeps terms in order and limits extra words separately for each consecutive pair. It does not implement the full slop semantics.
+- [NetworkX PageRank](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.link_analysis.pagerank_alg.pagerank.html) explains damping, personalization and dangling nodes. The lab uses a uniform jump distribution and displays individual iterations.
+- [Elasticsearch ranking evaluation](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval) describes evaluation from judged results. Judge uses exponential gain, logarithmic discount and a zero score for empty denominators.
+
 ## Vector Databases · 2026-12-30
 
 [Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-course.png) · [All 25 investigations](PLANS.md#part-32--vector-databases) · [Open the vector lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-vecStudio)

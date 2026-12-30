@@ -40,8 +40,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Computer Vision | 77 | 539 | 42.86% | 28.57% | 28.57% | 77 | 77 |
 | Recommendation Systems | 55 | 385 | 42.86% | 28.57% | 28.57% | 55 | 55 |
 | Vector Databases | 25 | 175 | 42.86% | 28.57% | 28.57% | 25 | 25 |
+| Information Retrieval and Search Engines | 22 | 154 | 42.86% | 28.57% | 28.57% | 22 | 22 |
 
-All thirty-two courses are complete. There are 2,543 lessons, 17,719 pages, 3,932 programs you can change and run, and 1,074 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-three courses are complete. There are 2,565 lessons, 17,873 pages, 3,954 programs you can change and run, and 1,075 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -54,6 +55,7 @@ Newest first.
 
 ### 2026-12-30
 
+- **Information Retrieval and Search Engines.** Part 33 adds 22 lessons on crawling, indexing, ranking, evaluation and serving, plus an editable search lab and five interviews. [Details](changes/2026-12-30-information-retrieval-and-search-engines.md)
 - **Vector Databases.** Part 32 adds 25 lessons and five interviews on representing passages, searching partitions and graphs, measuring recall, filtering results and updating live indexes. [Details](changes/2026-12-30-vector-databases.md)
 
 ### 2026-12-29

@@ -2,6 +2,59 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 33 · Information Retrieval and Search Engines
+
+[Open Information Retrieval and Search Engines](https://stiwarilbj.github.io/BitLearn/#information-retrieval-and-search-engines) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/information-retrieval-and-search-engines) · [Visual guide](DESIGN-AND-REFERENCES.md#information-retrieval-and-search-engines--2026-12-30)
+
+Start with a six-page archive. Compare the pages that mention both query terms with those that place them side by side. Then follow a result through scoring, evaluation and the serving system. Each lesson below includes a starting point for a two-variable experiment. The pin stays put as you try other settings.
+
+### 1. What belongs in the collection?
+
+**Interview** · [An alert before the eclipse](https://stiwarilbj.github.io/BitLearn/#labs/retrieval-0) · Six partner sites publish alerts. Readers expect 90 changed pages to be searchable within a minute. The existing crawler can start 120 requests per minute and each partner asks for three seconds between starts. Revisit [A polite crawl frontier](https://stiwarilbj.github.io/BitLearn/#lesson/2545) for the calculation.
+
+- [One query, two readers](https://stiwarilbj.github.io/BitLearn/#lesson/2544) · Pin planet pct at 80 and planet hits at 7. Then set planet hits to four to match the map rate. Vary the traffic mix and find the flat line.
+- [A polite crawl frontier](https://stiwarilbj.github.io/BitLearn/#lesson/2545) · Pin hosts at 4 and delay at 3. At a three-second delay, find the fewest busy hosts that can fill the pool.
+- [Where a word begins](https://stiwarilbj.github.io/BitLearn/#lesson/2546) · Pin minimum at 3 and take at 10. Keep all ten input words in view. Locate the first length limit that removes 31.
+- [When two pages are almost copies](https://stiwarilbj.github.io/BitLearn/#lesson/2547) · Pin shared at 8 and unique each at 1. With eight shared shingles, find the most extras per page that still give at least 0.8.
+
+### 2. Inside an inverted index
+
+**Interview** · [A quotation lost in the archive](https://stiwarilbj.github.io/BitLearn/#labs/retrieval-1) · A newspaper digitized eight million pages. Readers complain that quoted names match unrelated articles on the same page. The old index stores document IDs and counts but has no positions. Revisit [A phrase needs positions](https://stiwarilbj.github.io/BitLearn/#lesson/2551) for the calculation.
+
+- [From documents to postings](https://stiwarilbj.github.io/BitLearn/#lesson/2548) · Pin documents at 4 and repeats at 6. Find two ways to store six positions and compare their ID costs.
+- [Smaller numbers between IDs](https://stiwarilbj.github.io/BitLearn/#lesson/2549) · Pin gap at 96 and count at 6. Hold the posting count at six. Find the first gap that uses twelve bytes in total.
+- [Meeting in two sorted lists](https://stiwarilbj.github.io/BitLearn/#lesson/2550) · Pin limit at 10 and step at 3. At limit ten, find a shorter blue list with more shared pages than step three.
+- [A phrase needs positions](https://stiwarilbj.github.io/BitLearn/#lesson/2551) · Pin second at 6 and extra at 1. Keep moon at six. Find the smallest allowance that includes the blue at one as well.
+- [Repairing a misspelled query](https://stiwarilbj.github.io/BitLearn/#lesson/2552) · Pin typed at 9 and target at 9. Shorten both strings one letter at a time. Find the longest equal prefixes.
+
+### 3. Why this page ranked first
+
+**Interview** · [The manual that never wins](https://stiwarilbj.github.io/BitLearn/#labs/retrieval-2) · A repair search service ranks a long parts list above a short guide with the right fix. Customers repeat their query after the first click. The catalog has both single-line part records and long manuals. Revisit [Why repetition stops paying](https://stiwarilbj.github.io/BitLearn/#lesson/2554) for the calculation.
+
+- [The weight of a rare word](https://stiwarilbj.github.io/BitLearn/#lesson/2553) · Pin matching at 2 and catalog at 50. Hold the number of matches fixed. Double the catalog and compare the weights.
+- [Why repetition stops paying](https://stiwarilbj.github.io/BitLearn/#lesson/2554) · Pin frequency at 4 and length at 100. Fix length at 100. Find the first frequency whose next occurrence adds less than 0.1.
+- [A match in the headline](https://stiwarilbj.github.io/BitLearn/#lesson/2555) · Pin boost at 2 and body hits at 7. At six body hits, find the smallest available boost that makes the article win.
+- [A vote split across links](https://stiwarilbj.github.io/BitLearn/#lesson/2556) · Pin outlinks at 3 and follow pct at 80. Find the outdegree where varying the follow probability leaves the next share unchanged.
+- [Can we skip a block safely?](https://stiwarilbj.github.io/BitLearn/#lesson/2557) · Pin threshold at 8 and second max at 3. Set the second maximum to two. Find the lowest threshold that leaves only two blocks.
+
+### 4. Measuring search quality
+
+**Interview** · [Clicks up, answers down](https://stiwarilbj.github.io/BitLearn/#labs/retrieval-3) · A travel search test moves official timetables lower and promotes illustrated cards. Clicks rise by a quarter, but passengers open more results and ask support for departure times. Revisit [Position changes the click count](https://stiwarilbj.github.io/BitLearn/#lesson/2561) for the calculation.
+
+- [Where to stop the list](https://stiwarilbj.github.io/BitLearn/#lesson/2558) · Pin cutoff at 3 and unseen at 0. With no deeper hits, move the cutoff from three to four, then locate the best F1 on this list.
+- [Early hits earn more credit](https://stiwarilbj.github.io/BitLearn/#lesson/2559) · Pin first at 1 and gap at 4. Hold the first hit at one. Find the widest gap that still achieves at least 0.75.
+- [A better answer in second place](https://stiwarilbj.github.io/BitLearn/#lesson/2560) · Pin rank at 3 and grade at 3. At grade three, find the first rank that puts normalized gain below 0.6.
+- [Position changes the click count](https://stiwarilbj.github.io/BitLearn/#lesson/2561) · Pin seen pct at 60 and appeal pct at 30. Match the click counts of two cards with different appeal by changing exposure.
+
+### 5. Serving a live search engine
+
+**Interview** · [The deadline after a split](https://stiwarilbj.github.io/BitLearn/#labs/retrieval-4) · An archive split two large shards into ten smaller ones. Each misses the 150 ms deadline on one percent of requests. The team promised at least 95 percent complete responses by that deadline. Revisit [The slowest shard answers last](https://stiwarilbj.github.io/BitLearn/#lesson/2563) for the calculation.
+
+- [Collecting winners across shards](https://stiwarilbj.github.io/BitLearn/#lesson/2562) · Pin shards at 5 and local depth at 3. At four shards, increase local depth until every one of the twenty matches is sent.
+- [The slowest shard answers last](https://stiwarilbj.github.io/BitLearn/#lesson/2563) · Pin shards at 10 and slow pct at 1. At one percent per shard, find the first fan-out that puts over five percent of searches at risk.
+- [Which query gets evicted?](https://stiwarilbj.github.io/BitLearn/#lesson/2564) · Pin capacity at 2 and prefix at 10. Use all ten requests. Find the smallest capacity that avoids every eviction.
+- [When a new page becomes visible](https://stiwarilbj.github.io/BitLearn/#lesson/2565) · Pin arrival at 4 and interval at 5. Keep a five-second interval. Find two arrivals that share a publication time but wait different lengths.
+
 ## Part 32 · Vector Databases
 
 [Open Vector Databases](https://stiwarilbj.github.io/BitLearn/#vector-databases) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/vector-databases) · [Visual guide](DESIGN-AND-REFERENCES.md#vector-databases--2026-12-30)

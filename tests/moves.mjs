@@ -2629,3 +2629,36 @@ Object.assign(interviews, {
   'Error E42 in three languages': 'dense rank=1 > word rank=6 > Pin result',
   'A replacement encoder by Friday': 'remaining k=7 > spare rate=2 > Pin result'
 })
+
+Object.assign(moves, {
+  '2544 Lab · One query, two readers': 'planet pct=7 > planet hits=6 > Pin result',
+  '2545 Lab · A polite crawl frontier': 'hosts=3 > delay=2 > Pin result',
+  '2546 Lab · Where a word begins': 'minimum=2 > take=8 > Pin result',
+  '2547 Lab · When two pages are almost copies': 'shared=7 > unique each=1 > Pin result',
+  '2548 Lab · From documents to postings': 'documents=3 > repeats=5 > Pin result',
+  '2549 Lab · Smaller numbers between IDs': 'gap=2 > count=4 > Pin result',
+  '2550 Lab · Meeting in two sorted lists': 'limit=8 > step=2 > Pin result',
+  '2551 Lab · A phrase needs positions': 'second=4 > extra=1 > Pin result',
+  '2552 Lab · Repairing a misspelled query': 'typed=8 > target=8 > Pin result',
+  '2553 Lab · The weight of a rare word': 'matching=1 > catalog=4 > Pin result',
+  '2554 Lab · Why repetition stops paying': 'frequency=3 > length=4 > Pin result',
+  '2555 Lab · A match in the headline': 'boost=2 > body hits=6 > Pin result',
+  '2556 Lab · A vote split across links': 'outlinks=2 > follow pct=7 > Pin result',
+  '2557 Lab · Can we skip a block safely?': 'threshold=7 > second max=2 > Pin result',
+  '2558 Lab · Where to stop the list': 'cutoff=2 > unseen=0 > Pin result',
+  '2559 Lab · Early hits earn more credit': 'first=0 > gap=3 > Pin result',
+  '2560 Lab · A better answer in second place': 'rank=1 > grade=2 > Pin result',
+  '2561 Lab · Position changes the click count': 'seen pct=5 > appeal pct=2 > Pin result',
+  '2562 Lab · Collecting winners across shards': 'shards=3 > local depth=2 > Pin result',
+  '2563 Lab · The slowest shard answers last': 'shards=8 > slow pct=0 > Pin result',
+  '2564 Lab · Which query gets evicted?': 'capacity=1 > prefix=8 > Pin result',
+  '2565 Lab · When a new page becomes visible': 'arrival=3 > interval=3 > Pin result'
+})
+
+Object.assign(interviews, {
+  'An alert before the eclipse': 'hosts=3 > delay=2 > Pin result',
+  'A quotation lost in the archive': 'second=4 > extra=1 > Pin result',
+  'The manual that never wins': 'frequency=3 > length=4 > Pin result',
+  'Clicks up, answers down': 'seen pct=5 > appeal pct=2 > Pin result',
+  'The deadline after a split': 'shards=8 > slow pct=0 > Pin result'
+})

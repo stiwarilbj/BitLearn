@@ -247,6 +247,7 @@ import { neuralLessons, neuralUnits, type NeuralLesson } from './neural/course.t
 import { visionLessons, visionUnits, type VisionLesson } from './vision/course.ts'
 import { picksLessons, picksUnits, type PicksLesson } from './picks/course.ts'
 import { vectorsLessons, vectorsUnits, type VectorsLesson } from './vectors/course.ts'
+import { retrievalLessons, retrievalUnits, type RetrievalLesson } from './retrieval/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -419,6 +420,19 @@ export const vectors = {
 export function isVectors(l: Lesson): l is VectorsLesson {
   return 'vectors' in l
 }
+export const retrieval = {
+  path: 'information-retrieval-and-search-engines',
+  title: 'Information Retrieval and Search Engines',
+  lessons: retrievalLessons,
+  units: retrievalUnits,
+  art: './retrieval.svg',
+  alt: 'A bright search window with a smiling magnifying glass and a star',
+  intro:
+    'Build a search engine for a night sky archive, trace the matches and measure what readers find',
+}
+export function isRetrieval(l: Lesson): l is RetrievalLesson {
+  return 'retrieval' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -458,6 +472,7 @@ export const courses = [
   vision,
   picks,
   vectors,
+  retrieval,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -493,6 +508,7 @@ export const allLessons = [
   ...visionLessons,
   ...picksLessons,
   ...vectorsLessons,
+  ...retrievalLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -530,6 +546,7 @@ export function courseOf(id?: number) {
   if (isVision(lesson)) return vision
   if (isPicks(lesson)) return picks
   if (isVectors(lesson)) return vectors
+  if (isRetrieval(lesson)) return retrieval
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

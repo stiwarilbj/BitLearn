@@ -1,0 +1,164 @@
+.ir-lab {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ir-lab [hidden] {
+  display: none;
+}
+.ir-lab label {
+  font-weight: 700;
+  display: grid;
+  gap: 0.3em;
+  min-width: 0;
+}
+.ir-lab input[type='search'],
+.ir-lab input[type='text'],
+.ir-lab textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55em 0.75em;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0.7em;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.ir-lab textarea {
+  resize: vertical;
+  font-size: 0.88em;
+}
+.ir-lab mark {
+  color: #18223a;
+  padding: 0 0.15em;
+  border-radius: 0.25em;
+}
+.ir-lab .ir-index {
+  align-items: start;
+}
+.ir-fields,
+.ir-seq {
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.ir-fields label {
+  flex: 1 1 10em;
+}
+.ir-fields > button {
+  align-self: end;
+}
+.ir-term,
+.ir-grade {
+  background: color-mix(in srgb, #85abd9 15%, var(--bg));
+  padding: 0.7em;
+  border-radius: 0.8em;
+}
+.ir-term {
+  margin: 0.5em 0;
+  font-size: 0.93em;
+}
+.ir-term mark {
+  margin-right: 0.5em;
+  font-weight: bold;
+}
+.ir-results {
+  display: grid;
+  gap: 0.3em;
+}
+.ir-hit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.55em 0;
+  border-top: 1px solid var(--line);
+}
+.ir-hit > b:first-child {
+  font-size: 0.88em;
+  padding: 0.25em 0.45em;
+  background: #d6e7ff;
+  color: #17284a;
+  border-radius: 0.5em;
+}
+.ir-meter {
+  display: flex;
+  width: 100%;
+  height: 0.65em;
+  border-radius: 0.3em;
+  background: var(--line);
+  overflow: hidden;
+  margin: 0.3em 0;
+}
+.ir-meter span {
+  transition: width 0.2s ease-out;
+}
+.ir-seq {
+  justify-content: center;
+  margin: 0.8em auto;
+}
+.ir-seq .sim-do,
+.ir-seq b {
+  display: grid;
+  place-items: center;
+  min-width: 2em;
+  height: 2.4em;
+  padding: 0 0.4em;
+}
+.ir-seq [aria-current='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.ir-seq b {
+  background: #d8e8ff;
+  color: #17284a;
+  border-radius: 0.4em;
+}
+.ir-below {
+  border: 1px dashed var(--soft);
+  background: transparent;
+}
+.ir-lab .ir-grade .sim-do {
+  padding: 0.4em 0.65em;
+}
+.ir-lab .nn-two svg {
+  max-width: 100%;
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ir-meter span {
+    transition: none;
+  }
+}
+.ir-pointers {
+  display: flex;
+  gap: 0.4em;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ir-pointers span {
+  background: #d6e7ff;
+  color: #18223a;
+  font-weight: 700;
+  padding: 0.22em 0.45em;
+  border-radius: 0.4em;
+}
+.ir-pointers span[aria-current='true'] {
+  outline: 2px solid var(--ink);
+}
+.ir-grade summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.ir-grade[open] summary {
+  margin-bottom: 0.7em;
+}
+.dark .ir-lab .sim-do[aria-pressed='true']:enabled {
+  background: #ffd260;
+  color: #17162c;
+  border-color: #ffd260;
+}

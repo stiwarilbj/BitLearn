@@ -11,6 +11,7 @@
     "test:browser": "node --experimental-strip-types tests/browser.mjs",
     "test:cluster": "node --experimental-strip-types tests/cluster-parity.mjs",
     "test:blueprint": "node --experimental-strip-types tests/blueprint-browser.mjs",
+    "test:retrieval": "node --experimental-strip-types tests/retrieval-browser.mjs",
     "test:vectors": "node --experimental-strip-types tests/vectors-browser.mjs",
     "test:picks": "node --experimental-strip-types tests/picks-browser.mjs",
     "test:vision": "node --experimental-strip-types tests/vision-browser.mjs",

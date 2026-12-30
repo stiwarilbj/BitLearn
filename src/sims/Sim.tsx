@@ -9,6 +9,7 @@ const views: { [K in SimName]: View<K> } = {
   cvStudio: lazy(() => import('../vision/Bench')),
   recStudio: lazy(() => import('../picks/Bench')),
   vecStudio: lazy(() => import('../vectors/Bench')),
+  irStudio: lazy(() => import('../retrieval/Bench')),
   nnSurface: lazy(() => import('../neural/Bench')),
   saPath: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saPath') }))),
   saCosts: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saCosts') }))),

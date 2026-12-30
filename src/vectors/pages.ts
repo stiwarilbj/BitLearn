@@ -1,7 +1,6 @@
-import { page, hands, cheat, compare, choose, flip, walk, type Taught } from '../read/model.ts'
-import { python } from '../run/model.ts'
-import { vectorsLessons, type VectorsLesson } from './course.ts'
-import { examples, experiment, frame, plot, name } from './experiments.ts'
+import { samplePages } from '../sims/samplePages.ts'
+import { vectorsLessons } from './course.ts'
+import * as tools from './experiments.ts'
 
 export const terms: Record<string, string> = {
   embedding: 'A model’s numeric representation of an input, often used to compare meaning.',
@@ -16,9 +15,6 @@ export const terms: Record<string, string> = {
   watermark: 'A position through which all relevant events are known to have been applied.',
   tombstone: 'A versioned deletion marker that suppresses a previous record.',
 }
-const mark = (s: string) =>
-  s.replace(new RegExp('\\b(' + Object.keys(terms).join('|') + ')\\b', 'i'), '[[$1]]')
-
 // Each entry supplies a reading cue, two lines of pocket notes and a related lab investigation.
 const notes =
   `Look for jumps when a window no longer reaches the last token. A smaller stride can turn one source into many search hits.|Keep stable source IDs and offsets|Stride is width minus overlap|In Hybrid, collapse repeated sources to see how extra chunks compete for slots.
@@ -49,109 +45,4 @@ The lines flatten as spare capacity grows. A small throughput gain matters most 
     .split('\n')
     .map((s) => s.split('|'))
 
-function compose(l: VectorsLesson, index: number): Taught {
-  const e = examples[index],
-    { xs, ys, i, j, k, grid, metric } = e
-  const x = name(e.x),
-    y = name(e.y),
-    [cue, rule, check, tryIt] = notes[index]
-  const [left, right] = e.comparison
-  const points = [0, 2, 4, 6, 8]
-  const sentence = (q: number) =>
-    'With ' + x + ' at ' + xs[i] + ', ' + metric + ' is ' + grid[q][i] + '.'
-  const view = (q: number) => plot(e, q, i, j)
-  const varied = [
-    () =>
-      flip(y + ' ' + ys[0] + '=' + sentence(0), y + ' ' + ys[8] + '=' + sentence(8), view(0), view(8)),
-    () =>
-      walk(points.map((q) => y + ' ' + ys[q] + '=' + sentence(q)).join('|'), (n) => view(points[n])),
-    () =>
-      choose(
-        points.map((q) => ys[q]).join('|'),
-        points.map((q) => 'At ' + y + ' {}, ' + sentence(q)),
-        (n) => view(points[n]),
-      ),
-  ][index % 3]()
-  const answers = Array.from(
-    new Set(
-      [-0.00001, 0, 0.00001].map((delta) =>
-        String(+(grid[j][k] + delta).toFixed(4)).replace('.', '\\.'),
-      ),
-    ),
-  )
-  const code = python(
-    e.source,
-    'Set `' + e.x + '` to ' + xs[k] + ' and compare ' + metric + ' with the first run.',
-    e.fix,
-    '/^(?:' + answers.join('|') + ')(?:\\.0+)?$/',
-  )
-  return {
-    before: [
-      page(l.title, mark(l.prompt), frame(index, j, i)),
-      page('Trace · ' + l.title, mark(e.why), {
-        touch: 'dial',
-        label: x,
-        values: xs.map(String),
-        start: i,
-        say: xs.map(
-          (_, n) =>
-            'For ' + x + ' {} and ' + y + ' ' + ys[j] + ', ' + metric + ' is ' + grid[j][n] + '.',
-        ),
-        view: (n) => frame(index, j, n),
-      }),
-    ],
-    tries: [
-      hands(
-        'Run · ' + l.title,
-        'Calculate ' +
-          metric +
-          ' in Python. Vary `' +
-          e.x +
-          '` while `' +
-          e.y +
-          '` stays at ' +
-          ys[j] +
-          '.',
-        code,
-        e.probe,
-      ),
-      hands(
-        'Lab · ' + l.title,
-        'Pin a result on the map and move either slider. ' + tryIt,
-        experiment(index),
-      ),
-    ],
-    between: [
-      page(
-        'Inside · ' + l.title,
-        mark(e.worked),
-        compare(
-          ':A: ' + left.heading + '=' + left.note,
-          ':B: ' + right.heading + '=' + right.note,
-          frame(index, left.row, left.column),
-          frame(index, right.row, right.column),
-        ),
-      ),
-      page('Vary · ' + l.title, cue + ' The dashed line keeps ' + y + ' at ' + ys[j] + '.', varied),
-    ],
-    after: [
-      page(
-        'Remember · ' + l.title,
-        mark(e.risk),
-        cheat(
-          l.title,
-          'Rule: ' +
-            rule +
-            '|Check: ' +
-            check +
-            '|Measure: ' +
-            metric +
-            '|Calculation: `' +
-            e.expression +
-            '`',
-        ),
-      ),
-    ],
-  }
-}
-export const taught = Object.fromEntries(vectorsLessons.map((l, i) => [l.id, compose(l, i)]))
+export const taught = samplePages(vectorsLessons, tools, terms, notes)

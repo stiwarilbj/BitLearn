@@ -291,6 +291,16 @@ The graphs in `Frame.tsx` illustrate the current inputs. `pages.ts` supplies the
 
 Run `node --test tests/vectors.test.mjs` for the models, slider examples, interview calculations and all 2,025 map values. After a production build, use `npm run test:vectors -- URL` and `BASE_URL=URL npm run test:sims -- 2519 2543` with a trailing slash on the preview URL. Changes to `src/sims/samples.ts` also need a pass through `npm run test:picks -- URL`.
 
+## Maintaining Information Retrieval and Search Engines
+
+Keep IDs 2544–2565 in order. Edit **src/retrieval/lessons.txt** and run **python3 scripts/retrieval-lessons.py** to rebuild the outline and the 22 reference grids. Each input line holds two axes, a Python calculation, a pin, a teaching sequence and two worked settings. Check both settings in the editor. The code runs independently of the compiled map.
+
+Update **pages.ts** for the glossary, chart cues, lab directions and pocket notes. The seven-screen sequence lives in **src/sims/samplePages.ts**. Keep the dedicated diagrams in **Frame.tsx** readable across all 81 settings. Match the five six-line blocks in **briefs.ts** to a lesson in each unit. Their offsets start at zero within the unit.
+
+**Bench.tsx** renders the editable archive, posting-list trace, score comparison, link walk, judgments and cache replay. Keep calculations in **models.ts** independent of the interface. Include an empty list, a repeated term, an empty graph row and a zero-gain ranking in any regression check.
+
+After building, run **npm test**, **npm run test:retrieval -- URL** against a preview and **BASE_URL=URL npm run test:sims -- 2544 2565**. Include the trailing slash on the preview URL. Recheck Vector Databases after changes to the shared sample pages or diagram helpers.
+
 ## Before you publish
 
 Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.

@@ -43,6 +43,7 @@ import {
   vision,
   picks,
   vectors,
+  retrieval,
   databases,
   concepts,
 } from './courses'
@@ -160,7 +161,9 @@ function App() {
                                                                         ? picks
                                                                         : page === 'labs' && /^vectors-[0-4]$/.test(slug)
                                                                           ? vectors
-                                                                          : courseOf(p.last?.id))
+                                                                          : page === 'labs' && /^retrieval-[0-4]$/.test(slug)
+                                                                            ? retrieval
+                                                                            : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

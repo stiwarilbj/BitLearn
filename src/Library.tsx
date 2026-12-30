@@ -22,6 +22,7 @@ import { NeuralIcon } from './neural/Art'
 import { VisionIcon } from './vision/Art'
 import { PicksIcon } from './picks/Art'
 import { VectorsIcon } from './vectors/Art'
+import { RetrievalIcon } from './retrieval/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -78,6 +79,7 @@ import {
   isVision,
   isPicks,
   isVectors,
+  isRetrieval,
   isGit,
   networks,
   scale,
@@ -96,6 +98,7 @@ import {
   vision,
   picks,
   vectors,
+  retrieval,
   isTerminal,
   people,
   internet,
@@ -150,6 +153,8 @@ export function Row({
         <PicksIcon unit={l.unit} step={l.step} />
       ) : isVectors(l) && !l.last ? (
         <VectorsIcon unit={l.unit} step={l.step} />
+      ) : isRetrieval(l) && !l.last ? (
+        <RetrievalIcon unit={l.unit} step={l.step} />
       ) : isBlueprint(l) && !l.last ? (
         <BlueprintIcon unit={l.unit} step={l.step} />
       ) : isGit(l) && !l.last ? (
@@ -221,6 +226,7 @@ export function Row({
             isVision(l) ||
             isPicks(l) ||
             isVectors(l) ||
+            isRetrieval(l) ||
             isSystem(l) ||
             l.id % 8 === 0
               ? 7
@@ -281,6 +287,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             vision,
             picks,
             vectors,
+            retrieval,
             systems,
           ].some((c) => c === course)
             ? 'summary concepts'
@@ -404,6 +411,16 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
               Open the vector lab <ArrowRight size={18} />
             </a>
             <a className="mock-start" href="#labs/vectors-0">
+              Open the interview guide <ArrowRight size={18} />
+            </a>
+          </>
+        )}
+        {course === retrieval && (
+          <>
+            <a className="mock-start" href="#labs/sim-irStudio">
+              Open the search lab <ArrowRight size={18} />
+            </a>
+            <a className="mock-start" href="#labs/retrieval-0">
               Open the interview guide <ArrowRight size={18} />
             </a>
           </>
@@ -753,6 +770,16 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
             Open the vector lab <ArrowRight size={18} />
           </a>
           <a className="mock-start" href="#labs/vectors-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        </>
+      )}
+      {course === retrieval && (
+        <>
+          <a className="mock-start" href="#labs/sim-irStudio">
+            Open the search lab <ArrowRight size={18} />
+          </a>
+          <a className="mock-start" href="#labs/retrieval-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         </>

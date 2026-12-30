@@ -5,6 +5,7 @@ export const starts: Sims = {
   cvStudio: {},
   recStudio: {},
   vecStudio: {},
+  irStudio: {},
   nnSurface: {},
   saPath: {},
   saCosts: {},

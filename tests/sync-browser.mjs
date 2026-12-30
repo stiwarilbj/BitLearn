@@ -203,6 +203,7 @@ try {
     [2463, 'computer-vision'],
     [2518, 'recommendation-systems'],
     [2543, 'vector-databases'],
+    [2565, 'information-retrieval-and-search-engines'],
     [2386, 'neural-networks'],
     [2256, 'software-architecture'],
     [2124, 'distributed-systems-architecture-and-design'],
@@ -278,6 +279,9 @@ try {
   await click(third, 'Distributed Systems Architecture and Design')
   await third.getByText(/1 of 111/).waitFor()
   await third.locator('.row').getByText('Put it together · First light').waitFor()
+  await click(third, 'Information Retrieval and Search Engines')
+  await third.getByText(/1 of 22/).waitFor()
+  await third.locator('.row').getByText(/When a new page becomes visible/).waitFor()
   await click(third, 'Vector Databases')
   await third.getByText(/1 of 25/).waitFor()
   await third.locator('.row').getByText(/Switching embedding models/).waitFor()
@@ -290,7 +294,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all 32 courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 33 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {
