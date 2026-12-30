@@ -21,3 +21,7 @@ The course lives in **src/retrieval**. The source for its diagrams, editor examp
 ## Verification
 
 The production build and automated tests passed. The Python runtime reproduced all 1,782 precomputed values to display precision. The browser checks covered all 22 simulator goals, edited code, every lesson, five interviews, practice, bookmarks and the concept map. A separate WebKit run used the cached site with the preview server stopped. The Vector Databases browser suite and the simulated Google sign-in and Drive sync test across all 33 courses passed.
+
+## Publishing from a second runner pool
+
+Pushes to main keep the default Ubuntu runner. If that queue is delayed, a manual run of **Publish BitLearn** can use the standard Ubuntu ARM runner for both jobs. Select **use_arm** when starting the run. The build, tests and Pages permissions are identical.
