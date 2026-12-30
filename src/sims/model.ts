@@ -28,6 +28,7 @@ import type { Site } from './plans.ts'
 export type Sims = {
   cvStudio: { index?: number }
   recStudio: { index?: number }
+  vecStudio: { index?: number }
   nnSurface: { index?: number }
   saPath: ArchitectureSetup
   saCosts: ArchitectureSetup
@@ -1205,6 +1206,12 @@ export type SimName = keyof Sims
 
 // The name of each simulator, what it does, and the numbers its goals can use.
 export const sims: Record<SimName, { name: string; about: string; course: string; numbers: string }> = {
+  vecStudio: {
+    name: 'Vector search studio',
+    about: 'Move a query, walk a graph, fuse ranked lists and replay a delayed index.',
+    course: 'Vector Databases',
+    numbers: 'column row',
+  },
   recStudio: {
     name: 'Recommendation studio',
     about: 'Build a bookshelf, retrain a reader profile and compare exploration policies.',

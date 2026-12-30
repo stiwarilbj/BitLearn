@@ -1,5 +1,6 @@
 import { Frame } from '../vision/Frame'
 import { PickFrame } from '../picks/Frame'
+import { VectorFrame } from '../vectors/Frame'
 import { Plot as NeuralPlot } from '../neural/Plot'
 import { Journey } from '../software/Art'
 import '../software/journey.css'
@@ -376,6 +377,8 @@ const faces = {
 } as const
 export function Illustration({ a }: { a: Art }) {
   switch (a.art) {
+    case 'vectorFrame':
+      return <VectorFrame {...a} />
     case 'pickFrame':
       return <PickFrame {...a} />
     case 'cvFrame':

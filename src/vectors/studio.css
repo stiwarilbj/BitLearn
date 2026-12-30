@@ -1,0 +1,112 @@
+.vec-map {
+  display: block;
+  width: 100%;
+  max-width: 510px;
+  justify-self: center;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+.vec-lab [hidden] {
+  display: none;
+}
+.vec-lab select {
+  max-width: 100%;
+  margin-bottom: 0.85em;
+}
+.vec-lab .nn-two {
+  gap: 0.8em;
+}
+.vec-order,
+.vec-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+  font-size: 0.93em;
+}
+.vec-order strong,
+.vec-strip > b {
+  min-width: 5.6em;
+}
+.vec-order span,
+.vec-strip span {
+  font-variant-numeric: tabular-nums;
+  background: #e9effb;
+  color: #18223a;
+  padding: 0.35em 0.6em;
+  border-radius: 0.55em;
+  font-weight: 750;
+}
+.vec-order span b {
+  font-weight: 550;
+  margin-left: 0.18em;
+}
+.vec-strip .skip {
+  text-decoration: line-through 2px;
+  opacity: 0.62;
+}
+.vec-read {
+  display: grid;
+  gap: 0.6em;
+  padding: 0.9em;
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  border-radius: 1em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.vec-hit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+  gap: 0.3em 0.75em;
+  font-size: 0.9em;
+}
+.vec-hit > span {
+  color: var(--soft);
+  text-align: right;
+}
+.vec-track {
+  display: flex;
+  border-radius: 0.35em;
+  height: 0.85em;
+  overflow: hidden;
+  background: var(--line);
+}
+@container (max-width:430px) {
+  .vec-hit {
+    grid-template-columns: 1fr;
+  }
+  .vec-hit > span {
+    text-align: left;
+  }
+  .vec-order,
+  .vec-strip {
+    font-size: 0.84em;
+  }
+  .vec-lab .nn-measures {
+    gap: 0.32em;
+  }
+  .vec-lab .nn-measures span {
+    min-width: 0;
+    font-size: 0.8em;
+  }
+}
+.vec-lab > .nn-bar:first-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.vec-lab > .nn-bar:first-child .sim-do {
+  padding-inline: 0.35em;
+  white-space: normal;
+}
+@container (max-width:380px) {
+  .vec-lab > .nn-bar:first-child {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .vec-lab > .nn-bar:first-child .sim-do {
+    font-size: 0.81em;
+  }
+}

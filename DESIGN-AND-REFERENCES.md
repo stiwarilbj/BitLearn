@@ -4,6 +4,32 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Vector Databases · 2026-12-30
+
+[Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-course.png) · [All 25 investigations](PLANS.md#part-32--vector-databases) · [Open the vector lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-vecStudio)
+
+Start with a technician searching for a repair. Use the [side-by-side diagrams](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-inside.png) to see which parts of the manual overlap. In the [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-editor.png), change the passage width and print the stride. Then return to the original formula on the [response map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-map.png). The map samples 81 input pairs so you can pin one result and compare it with another. Edits run separately. Every lesson closes with a short reference sheet.
+
+### Five experiments to try
+
+| Experiment | Change one thing | What to watch |
+| --- | --- | --- |
+| [Search](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-search.png) | Start at the border preset and increase the number of lists from one to three. | With one list, only C survives from the exact top three. Opening the other two brings back D and I. Drag the query or use its two sliders. Compare dot product, cosine and L2 with routing held fixed. |
+| [Graph](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-graph.png) | Finish the default walk, then widen the retained set to two or enable the upper links. | The narrow walk stops at C. Trace which extra candidate lets the search reach H. The two hand-built layers illustrate search in a small graph. They omit graph construction. |
+| [Rounding](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-rounding.png) | Leave one bit per axis and grow the pool of records rescored at full precision. | Rounding makes several points coincide. Compare the rounded and rescored results with the exact ordering. The separate product quantization lesson budgets codes for vector blocks. |
+| [Hybrid](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-hybrid.png) | Filter the E42 results by language before and after truncation. Change the depth and allow at most one passage per guide. | Each bar shows how much the supplied semantic and lexical rankings contribute. Inspect which guides become eligible and which lose their place. This language filter illustrates retrieval quality. Access checks must apply on every read path. |
+| [Updates](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-updates.png) | Publish an edit, apply it and take a snapshot. Delete the guide, accept a late copy, restore the snapshot and replay the log. | Compare accepted and indexed versions. A stale write cannot reverse a newer deletion. Compaction can free space after the index applies the deletion. |
+
+The examples use small, deterministic data sets and run locally. Distances and scores are calculated from the displayed data. The memory and latency examples describe stated workloads and assumptions. Use measurements on your own data when sizing a service.
+
+### Interview practice
+
+Each unit has one optional [45-minute case](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vectors-interview.png). Ask about the user and constraints, calculate a budget, sketch a design and adapt it twice. In the [encoder migration case](https://stiwarilbj.github.io/BitLearn/#labs/vectors-4), try 80,000 rows and 300 spare rows per second. The copy takes about 267 seconds. Decide what the remaining 33 seconds can establish about deletions, lag and safe rollback.
+
+### Technical references
+
+The [Faiss metric notes](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances) describe the relation between cosine and inner product. This course takes the square root when displaying L2 distance. The [Faiss index guide](https://github.com/facebookresearch/faiss/wiki/Faiss-indexes) covers inverted lists and storage costs. The [HNSW paper](https://arxiv.org/abs/1603.09320) provides the context for layered graph navigation. For the retrieval exercises, see the [pgvector filtering examples](https://github.com/pgvector/pgvector#filtering) and the [Elasticsearch reference on reciprocal rank fusion](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion).
+
 ## Recommendation Systems · 2026-12-29
 
 [Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-course.png) · [All 55 investigations](PLANS.md#part-31--recommendation-systems) · [Open the shelf lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-recStudio)

@@ -2,6 +2,62 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 32 · Vector Databases
+
+[Open Vector Databases](https://stiwarilbj.github.io/BitLearn/#vector-databases) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/vector-databases) · [Visual guide](DESIGN-AND-REFERENCES.md#vector-databases--2026-12-30)
+
+Follow a repair manual from the first passage split through a live change of embedding model. Can a technician still find the right fix, and how would you tell if an index lost it? Each experiment below gives a point to pin on the response map. Move one control to isolate its effect, then change the formula in Python to test a different assumption.
+
+### 1. From documents to neighbors
+
+**Interview** · [The fix split across two pages](https://stiwarilbj.github.io/BitLearn/#labs/vectors-0) · An appliance company wants passage search over 80,000 repair manuals. Technicians use everyday words and the manuals use part names. A useful answer must cite the right revision and include the entire fix. Revisit [One guide becomes many vectors](https://stiwarilbj.github.io/BitLearn/#lesson/2519) for the calculation.
+
+- [One guide becomes many vectors](https://stiwarilbj.github.io/BitLearn/#lesson/2519) · Pin tokens at 700 and overlap at 60. Start from zero overlap. Find the first slider setting that needs a fifth chunk.
+- [Distance from a query](https://stiwarilbj.github.io/BitLearn/#lesson/2520) · Pin horizontal at 3 and vertical at 4. Find two different paths with the same length.
+- [When a longer vector wins](https://stiwarilbj.github.io/BitLearn/#lesson/2521) · Pin alignment at 0.75 and length at 7. Find a long vector that beats a shorter parallel one.
+- [Cosine ignores scale](https://stiwarilbj.github.io/BitLearn/#lesson/2522) · Pin east at 3 and north at 3. Double both coordinates and check whether the score moves.
+- [A reproducible exact top k](https://stiwarilbj.github.io/BitLearn/#lesson/2523) · Pin query at 4 and k at 4. Find the first k whose cutoff admits a tie.
+
+### 2. Searching less of the index
+
+**Interview** · [The city that fills one list](https://stiwarilbj.github.io/BitLearn/#labs/vectors-1) · A parts marketplace routes image queries into IVF lists. The largest city just joined and p95 rose from 45 to 180 ms. You need recall at ten of at least 95 percent within an 80 ms budget. Revisit [The probe budget](https://stiwarilbj.github.io/BitLearn/#lesson/2526) for the calculation.
+
+- [How much does a scan read?](https://stiwarilbj.github.io/BitLearn/#lesson/2524) · Pin thousands at 60 and dimensions at 640. Find two row counts that have equal payload at different widths.
+- [A missing neighbor across the boundary](https://stiwarilbj.github.io/BitLearn/#lesson/2525) · Pin query at 5 and right item at 10. Locate the largest miss while the query still routes left.
+- [The probe budget](https://stiwarilbj.github.io/BitLearn/#lesson/2526) · Pin probes at 3 and hot size at 700. Rebalance the hot list so four probes score fewer than 800 rows.
+- [Following a shortcut](https://stiwarilbj.github.io/BitLearn/#lesson/2527) · Pin target at 8 and jump at 9. Find two landing points that give the same trip length.
+- [What fits in a graph index?](https://stiwarilbj.github.io/BitLearn/#lesson/2528) · Pin neighbors at 32 and dimensions at 64. Find the configuration where links occupy half the space.
+
+### 3. Trading memory for recall
+
+**Interview** · [Eight gigabytes for a gallery](https://stiwarilbj.github.io/BitLearn/#labs/vectors-2) · A gallery searches four million 768-dimensional float32 image vectors. Its search node has eight decimal GB for the index. Artists complain that near duplicates disappear with compression. Originals can stay on slower storage. Revisit [Can rescoring recover the winner?](https://stiwarilbj.github.io/BitLearn/#lesson/2532) for the calculation.
+
+- [Measuring what went missing](https://stiwarilbj.github.io/BitLearn/#lesson/2529) · Pin k at 8 and shift at 2. Hold the number of misses fixed while changing the cutoff.
+- [Rounding coordinates into bins](https://stiwarilbj.github.io/BitLearn/#lesson/2530) · Pin coordinate at 0.4 and bits at 2. Locate a coordinate reconstructed exactly at multiple bit widths.
+- [Product quantization and lookup tables](https://stiwarilbj.github.io/BitLearn/#lesson/2531) · Pin blocks at 24 and bits at 8. Find a bit width that halves code storage at a fixed block count.
+- [Can rescoring recover the winner?](https://stiwarilbj.github.io/BitLearn/#lesson/2532) · Pin pool at 4 and true rank at 6. Find the smallest prefix that repairs a rank-six miss.
+- [The slowest five percent](https://stiwarilbj.github.io/BitLearn/#lesson/2533) · Pin slow queries at 5 and slow ms at 70. Move the count across the percentile boundary with latency fixed.
+
+### 4. Retrieving the right records
+
+**Interview** · [Error E42 in three languages](https://stiwarilbj.github.io/BitLearn/#labs/vectors-3) · A help center must handle exact codes and paraphrased questions across three languages. Keyword and dense search each win on different tickets. Some guides are restricted to a single customer. Revisit [Two rankings on different scales](https://stiwarilbj.github.io/BitLearn/#lesson/2537) for the calculation.
+
+- [Filters change the neighbors](https://stiwarilbj.github.io/BitLearn/#lesson/2534) · Pin fetch at 4 and first match at 5. Recover three matches without changing the language filter.
+- [How many candidates are enough?](https://stiwarilbj.github.io/BitLearn/#lesson/2535) · Pin pool at 20 and keep pct at 10. At ten percent survival, find the first displayed pool with under five percent empty responses.
+- [An exact code inside a semantic search](https://stiwarilbj.github.io/BitLearn/#lesson/2536) · Pin frequency at 7 and saturation at 1.5. Start with one mention and increase the count. Find the first gain below 0.1.
+- [Two rankings on different scales](https://stiwarilbj.github.io/BitLearn/#lesson/2537) · Pin dense rank at 2 and word rank at 7. Find two pairs of ranks that give the same combined score.
+- [Five passages from one manual](https://stiwarilbj.github.io/BitLearn/#lesson/2538) · Pin chunks per doc at 3 and pool at 5. Find the minimum pool for three sources when every guide contributes three chunks.
+
+### 5. Operating a changing index
+
+**Interview** · [A replacement encoder by Friday](https://stiwarilbj.github.io/BitLearn/#labs/vectors-4) · A document search service must migrate to a better model with the same dimension. Eighty thousand records remain. Live writers cannot stop and some deletion events arrive out of order. The cutover window is five minutes. Revisit [Switching embedding models](https://stiwarilbj.github.io/BitLearn/#lesson/2543) for the calculation.
+
+- [One answer from many shards](https://stiwarilbj.github.io/BitLearn/#lesson/2539) · Pin shards at 7 and local k at 3. Keep the global target at five and see how much a smaller local limit saves.
+- [Accepted but invisible](https://stiwarilbj.github.io/BitLearn/#lesson/2540) · Pin writes at 90 and indexed at 50. Find the minimum sustained rate that avoids growth at ninety writes a second.
+- [Deletes that still take space](https://stiwarilbj.github.io/BitLearn/#lesson/2541) · Pin dead pct at 50 and segments at 5. Recover 200 MB from two different segment layouts.
+- [A snapshot needs its log](https://stiwarilbj.github.io/BitLearn/#lesson/2542) · Pin minutes at 45 and events sec at 60. Cut the replay count to one third by taking a more recent snapshot. Keep traffic fixed.
+- [Switching embedding models](https://stiwarilbj.github.io/BitLearn/#lesson/2543) · Pin remaining k at 80 and spare rate at 150. Fit eighty thousand rows into a five-minute backfill window.
+
 ## Part 31 · Recommendation Systems
 
 [Open Recommendation Systems](https://stiwarilbj.github.io/BitLearn/#recommendation-systems) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/recommendation-systems) · [Visual guide](DESIGN-AND-REFERENCES.md#recommendation-systems--2026-12-29)

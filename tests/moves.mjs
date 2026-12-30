@@ -2593,3 +2593,39 @@ Object.assign(interviews, {
   'The launch that fails newcomers': 'new pct=3 > new gain=0 > Pin result',
   'The midnight ranking backlog': 'candidates=5 > batch ms=5 > Pin result',
 })
+
+Object.assign(moves, {
+  '2519 Lab · One guide becomes many vectors': 'tokens=5 > overlap=3 > Pin result',
+  '2520 Lab · Distance from a query': 'horizontal=3 > vertical=4 > Pin result',
+  '2521 Lab · When a longer vector wins': 'alignment=7 > length=6 > Pin result',
+  '2522 Lab · Cosine ignores scale': 'east=2 > north=3 > Pin result',
+  '2523 Lab · A reproducible exact top k': 'query=4 > k=3 > Pin result',
+  '2524 Lab · How much does a scan read?': 'thousands=5 > dimensions=4 > Pin result',
+  '2525 Lab · A missing neighbor across the boundary': 'query=4 > right item=8 > Pin result',
+  '2526 Lab · The probe budget': 'probes=2 > hot size=6 > Pin result',
+  '2527 Lab · Following a shortcut': 'target=6 > jump=7 > Pin result',
+  '2528 Lab · What fits in a graph index?': 'neighbors=7 > dimensions=1 > Pin result',
+  '2529 Lab · Measuring what went missing': 'k=7 > shift=2 > Pin result',
+  '2530 Lab · Rounding coordinates into bins': 'coordinate=3 > bits=1 > Pin result',
+  '2531 Lab · Product quantization and lookup tables': 'blocks=5 > bits=6 > Pin result',
+  '2532 Lab · Can rescoring recover the winner?': 'pool=3 > true rank=5 > Pin result',
+  '2533 Lab · The slowest five percent': 'slow queries=5 > slow ms=5 > Pin result',
+  '2534 Lab · Filters change the neighbors': 'fetch=3 > first match=4 > Pin result',
+  '2535 Lab · How many candidates are enough?': 'pool=1 > keep pct=0 > Pin result',
+  '2536 Lab · An exact code inside a semantic search': 'frequency=6 > saturation=2 > Pin result',
+  '2537 Lab · Two rankings on different scales': 'dense rank=1 > word rank=6 > Pin result',
+  '2538 Lab · Five passages from one manual': 'chunks per doc=2 > pool=4 > Pin result',
+  '2539 Lab · One answer from many shards': 'shards=6 > local k=2 > Pin result',
+  '2540 Lab · Accepted but invisible': 'writes=7 > indexed=3 > Pin result',
+  '2541 Lab · Deletes that still take space': 'dead pct=5 > segments=4 > Pin result',
+  '2542 Lab · A snapshot needs its log': 'minutes=8 > events sec=5 > Pin result',
+  '2543 Lab · Switching embedding models': 'remaining k=7 > spare rate=2 > Pin result'
+})
+
+Object.assign(interviews, {
+  'The fix split across two pages': 'tokens=5 > overlap=3 > Pin result',
+  'The city that fills one list': 'probes=2 > hot size=6 > Pin result',
+  'Eight gigabytes for a gallery': 'pool=3 > true rank=5 > Pin result',
+  'Error E42 in three languages': 'dense rank=1 > word rank=6 > Pin result',
+  'A replacement encoder by Friday': 'remaining k=7 > spare rate=2 > Pin result'
+})

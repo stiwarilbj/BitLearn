@@ -4,6 +4,7 @@ import type { Sims } from './model.ts'
 export const starts: Sims = {
   cvStudio: {},
   recStudio: {},
+  vecStudio: {},
   nnSurface: {},
   saPath: {},
   saCosts: {},

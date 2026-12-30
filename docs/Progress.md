@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-30
 
 ## Courses
 
@@ -39,8 +39,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Neural Networks | 122 | 854 | 43% | 29% | 29% | 122 | 122 |
 | Computer Vision | 77 | 539 | 42.86% | 28.57% | 28.57% | 77 | 77 |
 | Recommendation Systems | 55 | 385 | 42.86% | 28.57% | 28.57% | 55 | 55 |
+| Vector Databases | 25 | 175 | 42.86% | 28.57% | 28.57% | 25 | 25 |
 
-All thirty-one courses are complete. There are 2,518 lessons, 17,544 pages, 3,907 programs you can change and run, and 1,073 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-two courses are complete. There are 2,543 lessons, 17,719 pages, 3,932 programs you can change and run, and 1,074 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -50,6 +51,10 @@ All thirty-one courses are complete. There are 2,518 lessons, 17,544 pages, 3,90
 ## Log
 
 Newest first.
+
+### 2026-12-30
+
+- **Vector Databases.** Part 32 adds 25 lessons and five interviews on representing passages, searching partitions and graphs, measuring recall, filtering results and updating live indexes. [Details](changes/2026-12-30-vector-databases.md)
 
 ### 2026-12-29
 

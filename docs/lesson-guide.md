@@ -281,6 +281,16 @@ Run `python3 scripts/picks-lessons.py` after reviewing the source. The generator
 
 Run `node --test tests/picks.test.mjs` to check page counts, sample values and models. Use `npm run test:picks -- URL` on the production preview for the offline walkthrough, then `BASE_URL=URL npm run test:sims -- 2464 2518` to reach every simulator goal. Supply the URL with a trailing slash. When changing the shared map, run `npm run test:vision -- URL` too.
 
+## Maintaining Vector Databases
+
+Edit the 25 records in `src/vectors/lessons.txt`. Each unit starts with `@`. The first fields set the title, the names and ranges of two inputs, the output label, the Python calculation and the map position to pin. Separate Python lines with `~` and put the result expression last. The two digits of the pin are the zero-based column and row. After the teaching text and prompts, include two sets of input values, headings and notes for the comparison.
+
+Run `python3 scripts/vectors-lessons.py` after reviewing those programs. It calls `scripts/sample_lessons.py`, shared with Recommendation Systems, to build `outline.json` and `examples.json` from trusted examples. Each formula supplies a grid of nine by nine values. Learner edits execute separately in the browser’s Python runner. Keep the program short, put the reason to run it above the editor, and check that the follow-up experiment works within the control ranges.
+
+The graphs in `Frame.tsx` illustrate the current inputs. `pages.ts` supplies the reading cues and reference notes. In `models.ts` and `Bench.tsx`, keep the exhaustive scan independent of candidate selection. When adjusting the graph, verify the local minimum and a route out of it. Test delayed writes after replay and compaction. Each case in `briefs.ts` uses a lesson offset within the unit, three discovery questions and two follow-ups. Update `tests/moves.mjs` if a pin or case title changes.
+
+Run `node --test tests/vectors.test.mjs` for the models, slider examples, interview calculations and all 2,025 map values. After a production build, use `npm run test:vectors -- URL` and `BASE_URL=URL npm run test:sims -- 2519 2543` with a trailing slash on the preview URL. Changes to `src/sims/samples.ts` also need a pass through `npm run test:picks -- URL`.
+
 ## Before you publish
 
 Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
