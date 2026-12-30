@@ -4,6 +4,37 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Recommendation Systems · 2026-12-29
+
+[Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-course.png) · [All 55 investigations](PLANS.md#part-31--recommendation-systems) · [Open the shelf lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-recStudio)
+
+A reader has room for four suggestions on the first screen. A publisher wants more people to see a debut book. A ranking team wants more saves. These goals can produce three different shelves. The course starts by making exposure visible, then asks how the recommendation changes when a reader, a model or a business constraint changes.
+
+### Read one comparison
+
+[Compare two launches](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-inside.png). The green tiles count opened books. Six opens beat ten on rate because the first book only had fifty chances, half the exposure of the second. A more reliable estimate would account for sample size and for the kinds of readers who saw each title.
+
+In the [response map](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-map.png), pin a sample before moving either slider. A diamond marks the reference. The curve shows how the measurement changes across a row of nine samples. Change the vertical slider to compare against the pinned row. Straight segments connect measured values, so inspect individual dots for discontinuous quantities such as batch counts. The [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-editor.png) runs edits independently. The graph retains the original formula as a reference. All ratings, catalogs, traffic and case budgets in this course are fictional.
+
+### Four experiments in the studio
+
+1. **Rerank a shelf.** Start with [the same candidate pool](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-shelf.png) and set the repetition penalty to zero. The lists agree. Increase the penalty and see when a travel guide displaces a mystery. The score blends tag cosine with popularity, then subtracts the penalty times the closest similarity to an earlier pick. Distance averages one minus cosine over the six pairs. Save a book to change training evidence. Reveal and edit the separate judgments to change only evaluation. Recall is undefined when no title is relevant.
+2. **Trace a vote.** In [Neighbors](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-votes.png), remove Ari’s save of Last Clue. Watch Ari’s overlap with you rise even as the vote for that book disappears. Similarity uses shared saves divided by the union. Shrinkage discounts a match by the ratio of shared count to shared count plus the slider value. Each unseen title collects votes from the neighbors who saved it.
+3. **Hide a rating before training.** In [Factor lab](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-factor.png), withhold the first rating, train twenty steps and compare the top-left prediction with five. Reset and repeat with a larger penalty. Each estimate is three plus a dot product of two learned vectors. A step updates the reader and book factors together using all observed residuals and an L2 penalty. The error curve measures the root mean square of the observed residuals. It excludes every hidden cell.
+4. **Replay the same visitors.** In [Explore](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-trial.png), set exploration to zero and compare the two timelines. Increase exploration and look for a title that received few early saves. Each policy tries every book once, then learns only from its own choices. Both use the same simulated potential outcomes for each visit. Regret sums the differences between the best true save probability and the chosen probability. A lucky streak can lift realized saves despite higher regret. Use New sample to test whether a result survives different luck.
+
+### Interview practice
+
+In [The cover that won and lost](https://stiwarilbj.github.io/BitLearn/#labs/picks-0), explain how a surge in opens can coexist with declining renewals. Define a mature cohort, separate short reads and allow for delayed uploads. In [The midnight ranking backlog](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Picks-interview.png), the service has 75 milliseconds and a fixed cost of 18. At ten milliseconds per batch of 64, 320 candidates fit in five batches. Candidate 321 takes the service to 78 milliseconds. Test neighboring pool sizes and explain when to serve a fallback. Each of the eight rooms includes questions to clarify the problem, an estimate, a staged diagram, two changes in conditions and a design review.
+
+### Further reading
+
+- Compare the confidence and preference terms in the reading log with the original formulation in [Hu, Koren and Volinsky on implicit feedback](https://yifanhu.net/PUB/cf.pdf).
+- The pairwise loss lesson isolates a single positive and comparison item. For the training objective and sampling strategy see [Rendle et al. on Bayesian personalized ranking](https://arxiv.org/abs/1205.2618).
+- Follow the separation of candidate generation and ranking in [Covington, Adams and Sargin on YouTube recommendations](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/).
+- For a contextual extension to the three-book exploration problem see [Li et al. on personalized news recommendation](https://arxiv.org/abs/1003.0146).
+- For selection bias, logging probabilities and propensity-weighted evaluation see [Schnabel et al. on recommendations as treatments](https://proceedings.mlr.press/v48/schnabel16.html).
+
 ## Computer Vision · 2026-12-29
 
 [Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Vision-course.png) · [Experiment index](PLANS.md#part-30--computer-vision) · [Open the studio](https://stiwarilbj.github.io/BitLearn/#labs/sim-cvStudio)

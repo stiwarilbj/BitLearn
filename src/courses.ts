@@ -245,6 +245,7 @@ import { blueprintLessons, blueprintUnits, type BlueprintLesson } from './bluepr
 import { softwareLessons, softwareUnits, type SoftwareLesson } from './software/course.ts'
 import { neuralLessons, neuralUnits, type NeuralLesson } from './neural/course.ts'
 import { visionLessons, visionUnits, type VisionLesson } from './vision/course.ts'
+import { picksLessons, picksUnits, type PicksLesson } from './picks/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -391,6 +392,19 @@ export const vision = {
 export function isVision(l: Lesson): l is VisionLesson {
   return 'vision' in l
 }
+export const picks = {
+  path: 'recommendation-systems',
+  title: 'Recommendation Systems',
+  lessons: picksLessons,
+  units: picksUnits,
+  art: './picks.svg',
+  alt: 'A smiling stack of illustrated books with a heart bookmark',
+  intro:
+    'Build a personalized bookshelf, discover hidden tastes and test whether a ranking change helps readers',
+}
+export function isPicks(l: Lesson): l is PicksLesson {
+  return 'picks' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -428,6 +442,7 @@ export const courses = [
   software,
   neural,
   vision,
+  picks,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -461,6 +476,7 @@ export const allLessons = [
   ...softwareLessons,
   ...neuralLessons,
   ...visionLessons,
+  ...picksLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -496,6 +512,7 @@ export function courseOf(id?: number) {
   if (isSoftware(lesson)) return software
   if (isNeural(lesson)) return neural
   if (isVision(lesson)) return vision
+  if (isPicks(lesson)) return picks
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

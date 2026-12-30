@@ -2,6 +2,107 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 31 · Recommendation Systems
+
+[Open Recommendation Systems](https://stiwarilbj.github.io/BitLearn/#recommendation-systems) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/recommendation-systems) · [Visual guide](DESIGN-AND-REFERENCES.md#recommendation-systems--2026-12-29)
+
+Build a discovery shelf for a reading app. Start with a disputed click count, then learn how profiles, similar readers and learned vectors influence which books get seen. End by deciding what to serve when the ranking service falls behind. Each investigation below gives a starting point on the response map. Pin it and change one input to trace the difference. For other values or a different formula, use the Python editor.
+
+### 1. What a reader really wants
+
+**Interview** · [The cover that won and lost](https://stiwarilbj.github.io/BitLearn/#labs/picks-0) · A reading app changed its cover ranking last week. More people open books but fewer renew their membership. Design the signals and experiment that could explain the gap. Revisit [Beyond the first tap](https://stiwarilbj.github.io/BitLearn/#lesson/2466) for the calculation.
+
+- [The shelf that gets the click](https://stiwarilbj.github.io/BitLearn/#lesson/2464) · Pin opens at 6 and views at 50. Hold opens fixed and look for a rate above 15 percent.
+- [A blank in the reading log](https://stiwarilbj.github.io/BitLearn/#lesson/2465) · Pin seen at 80 and catalog at 110. Expand the catalog without adding display slots. Trace the growing blind spot.
+- [Beyond the first tap](https://stiwarilbj.github.io/BitLearn/#lesson/2466) · Pin opens at 40 and finish pct at 30. Find two settings with more opens but fewer completions.
+- [Confidence from repeated reads](https://stiwarilbj.github.io/BitLearn/#lesson/2467) · Pin reads at 3 and strength at 2. Find the weight assigned to a missing pair at several strengths.
+- [When interests fade](https://stiwarilbj.github.io/BitLearn/#lesson/2468) · Pin days at 9 and half life at 6. Match a weight of one quarter using two different age scales.
+- [A fair start for a new book](https://stiwarilbj.github.io/BitLearn/#lesson/2469) · Pin saves at 6 and prior size at 15. Look for the raw rate that is unchanged by every prior size.
+- [The popularity feedback loop](https://stiwarilbj.github.io/BitLearn/#lesson/2470) · Pin share pct at 20 and extra views at 175. Find the initial share where more traffic has no effect.
+
+### 2. Content and reader profiles
+
+**Interview** · [Launch day for an unknown writer](https://stiwarilbj.github.io/BitLearn/#labs/picks-1) · A bookstore adds 30,000 small-press titles each week. Most have descriptions but no sales. Design a retrieval path that gives them a chance without filling the shelf with weak matches. Revisit [A title with no readers](https://stiwarilbj.github.io/BitLearn/#lesson/2477) for the calculation.
+
+- [A profile made of tags](https://stiwarilbj.github.io/BitLearn/#lesson/2471) · Pin mystery at 7 and nature at 3. Preserve the mix while doubling the number of saves.
+- [A rare clue in a description](https://stiwarilbj.github.io/BitLearn/#lesson/2472) · Pin mentions at 3 and documents at 20. Trade a rarer word against a more frequently repeated word.
+- [Scoring a book with a dot product](https://stiwarilbj.github.io/BitLearn/#lesson/2473) · Pin travel at 2 and history at 6. Find a history-heavy book that ties a travel-heavy one.
+- [Direction instead of size](https://stiwarilbj.github.io/BitLearn/#lesson/2474) · Pin mystery at 6 and science at 2. Double both coordinates and watch the direction stay fixed.
+- [A session changes the plan](https://stiwarilbj.github.io/BitLearn/#lesson/2475) · Pin recent pct at 75 and session at 5. Move from all profile to all session with a guide rated below six.
+- [A dislike has a direction](https://stiwarilbj.github.io/BitLearn/#lesson/2476) · Pin likes at 4 and dislikes at 5. Find the smallest positive counts that cancel one another.
+- [A title with no readers](https://stiwarilbj.github.io/BitLearn/#lesson/2477) · Pin events at 10 and content at 5. Start with an excellent description and trace the effect of ordinary reviews.
+
+### 3. Learning from neighbors
+
+**Interview** · [The syllabus takes over](https://stiwarilbj.github.io/BitLearn/#labs/picks-2) · A library’s related-books widget suddenly recommends the same reference manual under every novel. Design a collaborative retrieval service and isolate why that manual dominates. Revisit [A two-hop recommendation](https://stiwarilbj.github.io/BitLearn/#lesson/2484) for the calculation.
+
+- [Two readers in a sparse catalog](https://stiwarilbj.github.io/BitLearn/#lesson/2478) · Pin shared at 3 and unique at 6. Keep three shared books and double the number that belong to only one reader.
+- [Which titles travel together?](https://stiwarilbj.github.io/BitLearn/#lesson/2479) · Pin together at 12 and readers b at 50. Grow only the second audience. Track what happens to a fixed overlap.
+- [Taking a generous rater seriously](https://stiwarilbj.github.io/BitLearn/#lesson/2480) · Pin stars at 4 and usual at 3.5. Make a higher rating yield a lower residual by changing the reviewer.
+- [When tastes run opposite](https://stiwarilbj.github.io/BitLearn/#lesson/2481) · Pin first at -1 and second at 1. Move from disagreement through a flat profile to agreement.
+- [A vote weighted by similarity](https://stiwarilbj.github.io/BitLearn/#lesson/2482) · Pin weight at 2 and rating at 2. Change the influence of a five-star review until the estimate exceeds 4.5.
+- [Shrinking a fragile resemblance](https://stiwarilbj.github.io/BitLearn/#lesson/2483) · Pin overlap at 2 and penalty at 12. Find where the trusted score reaches half the raw value.
+- [A two-hop recommendation](https://stiwarilbj.github.io/BitLearn/#lesson/2484) · Pin fans at 8 and choices at 25. Compare a few focused readers with a larger group of broad readers.
+
+### 4. Learning hidden tastes
+
+**Interview** · [The nightly factor rebuild](https://stiwarilbj.github.io/BitLearn/#labs/picks-3) · A subscription service wants personalized scores for ten million readers and a million books. The full prediction table no longer fits its refresh window. Design a compact replacement. Revisit [How much space does rank save?](https://stiwarilbj.github.io/BitLearn/#lesson/2487) for the calculation.
+
+- [A baseline before factors](https://stiwarilbj.github.io/BitLearn/#lesson/2485) · Pin reader bias at 0.75 and book bias at -0.75. Set a positive reader offset and cancel it with a title offset.
+- [Filling a missing rating](https://stiwarilbj.github.io/BitLearn/#lesson/2486) · Pin reader at -0.75 and book at 0.5. Compare equal signs and opposite signs with the same magnitudes.
+- [How much space does rank save?](https://stiwarilbj.github.io/BitLearn/#lesson/2487) · Pin readers at 700 and factors at 20. Find when a tenfold saving survives an increase in rank.
+- [One step toward a rating](https://stiwarilbj.github.io/BitLearn/#lesson/2488) · Pin rate at 0.5 and book at 1.5. Find an update that jumps beyond the target and another that stops short.
+- [Regularization without new evidence](https://stiwarilbj.github.io/BitLearn/#lesson/2489) · Pin penalty at 0.7 and steps at 7. Look for a setting that cuts the starting value approximately in half.
+- [Solving one side exactly](https://stiwarilbj.github.io/BitLearn/#lesson/2490) · Pin confidence at 3 and penalty at 5. Trade stronger positive confidence against heavier regularization.
+- [Prefer one book over another](https://stiwarilbj.github.io/BitLearn/#lesson/2491) · Pin positive at 1 and other at -1. Shift both scores by the same amount and compare two identical losses.
+
+### 5. Retrieving and ranking candidates
+
+**Interview** · [Great ranker, empty shortlist](https://stiwarilbj.github.io/BitLearn/#labs/picks-4) · A team doubled its ranking model size and saw almost no improvement. The mobile shelf shows eight books drawn from several retrieval channels. Diagnose the bottleneck. Revisit [The retrieval ceiling](https://stiwarilbj.github.io/BitLearn/#lesson/2495) for the calculation.
+
+- [Two towers meet at serving time](https://stiwarilbj.github.io/BitLearn/#lesson/2492) · Pin catalog at 8000 and width at 24. Hold the multiply budget fixed while trading dimensions for catalog size.
+- [A neighborhood index can miss](https://stiwarilbj.github.io/BitLearn/#lesson/2493) · Pin probes at 3 and partitions at 40. Find two search plans scanning a fifth of the books.
+- [Merging candidate sources](https://stiwarilbj.github.io/BitLearn/#lesson/2494) · Pin personal at 60 and overlap at 12. Find a source size that always fills a sixty-book pool despite overlap.
+- [The retrieval ceiling](https://stiwarilbj.github.io/BitLearn/#lesson/2495) · Pin found at 3 and slots at 7. Identify when a larger candidate set stops improving the ceiling.
+- [Turning scores into probabilities](https://stiwarilbj.github.io/BitLearn/#lesson/2496) · Pin score at 2 and temperature at 1.5. Find the score whose prediction is independent of temperature.
+- [Learning from a list](https://stiwarilbj.github.io/BitLearn/#lesson/2497) · Pin lead at 1.5 and rivals at 5. Increase the lead to compensate for a doubling of rivals.
+- [Optimizing for time well spent](https://stiwarilbj.github.io/BitLearn/#lesson/2498) · Pin open pct at 30 and minutes at 14. Find two very different books worth the same expected time.
+
+### 6. Designing a whole shelf
+
+**Interview** · [Four copies of the same mystery](https://stiwarilbj.github.io/BitLearn/#labs/picks-5) · A discovery shelf is accurate in isolation but readers complain it looks like four editions of one story. Design a reranker that protects relevance and makes room for discovery. Revisit [A price for repetition](https://stiwarilbj.github.io/BitLearn/#lesson/2499) for the calculation.
+
+- [A price for repetition](https://stiwarilbj.github.io/BitLearn/#lesson/2499) · Pin relevance at 0.8 and similarity at 1. Find the similarity where an excellent title slips behind an unrelated one.
+- [How varied is a shelf?](https://stiwarilbj.github.io/BitLearn/#lesson/2500) · Pin same pairs at 7 and similarity at 0.5. Compare many mildly similar pairs with a few near-duplicates.
+- [Surprising without being random](https://stiwarilbj.github.io/BitLearn/#lesson/2501) · Pin readers at 20 and relevance at 0.9. Trade popularity against relevance and keep the score close to one.
+- [One author takes every slot](https://stiwarilbj.github.io/BitLearn/#lesson/2502) · Pin available at 8 and cap at 3. Raise availability until the cap alone blocks another title.
+- [Matching the reader’s mix](https://stiwarilbj.github.io/BitLearn/#lesson/2503) · Pin profile pct at 70 and shelf pct at 20. Find two equally varied shelves with very different fit to one reader.
+- [Attention is unevenly distributed](https://stiwarilbj.github.io/BitLearn/#lesson/2504) · Pin rank at 6 and appearances at 50. Find a position where doubling appearances still cannot match the top slot.
+- [Freshness costs a slot](https://stiwarilbj.github.io/BitLearn/#lesson/2505) · Pin age days at 6 and bonus at 0.8. Identify the smallest bonus that wins after one week using the nearest sampled ages.
+
+### 7. Measuring recommendation quality
+
+**Interview** · [The launch that fails newcomers](https://stiwarilbj.github.io/BitLearn/#labs/picks-6) · A new ranker raises overall saves. Support reports that first-time readers see irrelevant shelves. Decide whether the result warrants a full launch. Revisit [Why the average hides new readers](https://stiwarilbj.github.io/BitLearn/#lesson/2512) for the calculation.
+
+- [A split that respects time](https://stiwarilbj.github.io/BitLearn/#lesson/2506) · Pin cutoff at 8 and window at 4. Find a cutoff where increasing the observation window eliminates every row.
+- [Precision in the first slots](https://stiwarilbj.github.io/BitLearn/#lesson/2507) · Pin hits at 6 and slots at 10. Keep six hits and find the widest shelf that retains at least half precision.
+- [Recall and the missing books](https://stiwarilbj.github.io/BitLearn/#lesson/2508) · Pin hits at 7 and relevant at 10. Find where even a perfect first screen misses two thirds of useful titles.
+- [How soon is the first good result?](https://stiwarilbj.github.io/BitLearn/#lesson/2509) · Pin rank at 3 and misses at 3. Match an early hit in a weak batch with a later hit in a stronger batch.
+- [An excellent book belongs near the top](https://stiwarilbj.github.io/BitLearn/#lesson/2510) · Pin first at 1 and second at 3.5. Reverse the two grades and identify which order reaches one.
+- [How much of the catalog gets seen?](https://stiwarilbj.github.io/BitLearn/#lesson/2511) · Pin distinct at 90 and catalog at 200. Hold the number of surfaced titles fixed as new inventory arrives.
+- [Why the average hides new readers](https://stiwarilbj.github.io/BitLearn/#lesson/2512) · Pin new pct at 40 and new gain at -4. Keep the new-reader loss fixed and find a mix where its harm disappears in the total.
+
+### 8. Experimenting and serving safely
+
+**Interview** · [The midnight ranking backlog](https://stiwarilbj.github.io/BitLearn/#labs/picks-7) · A reading service must return a shelf within 75 milliseconds. A new candidate source arrives in bursts and the ranking accelerator works in fixed batches. Design a graceful overload policy. Revisit [A latency budget for ranking](https://stiwarilbj.github.io/BitLearn/#lesson/2517) for the calculation.
+
+- [A little room for exploration](https://stiwarilbj.github.io/BitLearn/#lesson/2513) · Pin epsilon pct at 20 and choices at 8. Keep exploration fixed and measure how a larger catalog dilutes each challenger’s chance.
+- [A bonus for uncertainty](https://stiwarilbj.github.io/BitLearn/#lesson/2514) · Pin pulls at 6 and mean pct at 60. Compare a little-known title against a reliable leader with an index of 1.3.
+- [Correcting for who got shown](https://stiwarilbj.github.io/BitLearn/#lesson/2515) · Pin logged pct at 10 and target pct at 80. Keep the target fixed and find where one observed save carries the influence of five.
+- [Is the lift bigger than the noise?](https://stiwarilbj.github.io/BitLearn/#lesson/2516) · Pin people at 4000 and lift pp at 2. Quadruple group size at constant lift. Compare the evidence with doubling lift instead.
+- [A latency budget for ranking](https://stiwarilbj.github.io/BitLearn/#lesson/2517) · Pin candidates at 300 and batch ms at 12. Find the largest sampled pool that fits under 75 milliseconds at your chosen batch cost.
+- [When the fresh model goes offline](https://stiwarilbj.github.io/BitLearn/#lesson/2518) · Pin outage pct at 40 and fallback pct at 6. Set a rollback threshold and test whether improving the backup can rescue the launch.
+
 ## Part 30 · Computer Vision
 
 [Open Computer Vision](https://stiwarilbj.github.io/BitLearn/#computer-vision) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/computer-vision) · [Visual guide](DESIGN-AND-REFERENCES.md#computer-vision--2026-12-29)

@@ -16,6 +16,7 @@ const shelves: Record<string, () => Promise<Shelf>> = {
   'software-architecture': () => import('../software/pages/index.ts'),
   'neural-networks': () => import('../neural/pages.ts'),
   'computer-vision': () => import('../vision/pages.ts'),
+  'recommendation-systems': () => import('../picks/pages.ts'),
   'web-applications': () => import('../webapp/pages/index.ts'),
   'scalability-security-and-reliability': () => import('../scale/pages/index.ts'),
   networking: () => import('../networking/pages/index.ts'),

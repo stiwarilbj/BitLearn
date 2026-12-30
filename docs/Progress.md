@@ -38,8 +38,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Software Architecture | 132 | 924 | 43% | 29% | 29% | 132 | 132 |
 | Neural Networks | 122 | 854 | 43% | 29% | 29% | 122 | 122 |
 | Computer Vision | 77 | 539 | 42.86% | 28.57% | 28.57% | 77 | 77 |
+| Recommendation Systems | 55 | 385 | 42.86% | 28.57% | 28.57% | 55 | 55 |
 
-All thirty courses are complete. There are 2,463 lessons, 17,159 pages, 3,852 programs you can change and run, and 1,072 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-one courses are complete. There are 2,518 lessons, 17,544 pages, 3,907 programs you can change and run, and 1,073 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -52,6 +53,7 @@ Newest first.
 
 ### 2026-12-29
 
+- **Recommendation Systems.** Part 31 adds 55 lessons about personalized shelves, an editable model of reader behavior, factor training, policy comparisons and eight interviews. [Details](changes/2026-12-29-recommendation-systems.md)
 - **Computer Vision.** Part 30 adds 77 lessons on camera capture through evaluation, local image processing, stereo depth, draggable object detections and ten interviews. [Details](changes/2026-12-29-computer-vision.md)
 - **Neural Networks.** Part 29 adds 15 units, 122 Python experiments, a trainable network, image and attention controls, and 15 interviews. [Details](changes/2026-12-29-neural-networks.md)
 - **Terminal Commands.** Eight new lessons bring Part 13 to 24 lessons. Search 144 entries, download the chart and 15 pocket guides, or run 16 new shell examples. [Details](changes/2026-12-29-terminal-guides.md)

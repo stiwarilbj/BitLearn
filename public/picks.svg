@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<g stroke="#1c2036" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="5" width="230" height="230" rx="54" fill="#a898fa"/>
+<path d="M22 67Q42 65 43 42Q45 64 65 67Q45 70 43 90Q41 70 22 67" fill="#fff3a5" stroke-width="4"/>
+<path d="M193 92q19-2 20-21q2 19 17 21q-17 2-17 21q-3-19-20-21" stroke-width="4" fill="white"/>
+<path d="M205 152H55C14 152 14 201 55 201H205Z" fill="#34d8ae"/>
+<path d="M205 162H66Q50 177 66 191H205Q197 175 205 162Z" fill="#ffffee" stroke-width="4"/>
+<path d="M46 99H182C224 99 224 152 182 152H46Z" fill="#ff895b"/>
+<path d="M46 110H153Q170 126 153 141H46Q54 127 46 110Z" fill="#ffffee" stroke-width="4"/>
+<path d="M73 111H100V166L87 156L73 166Z" fill="#fa507e" stroke-width="4"/>
+<g transform="rotate(-8 120 98)">
+<rect x="43" y="44" width="143" height="59" rx="25" fill="#ffda4f"/>
+<path d="M68 58V89M163 58V89" stroke-width="4"/>
+<path d="M89 67v6M140 67v6M104 75Q115 91 126 75"/>
+<path d="M80 81h9m51 0h9" stroke="#ff897d"/>
+</g>
+<path d="M180 63C157 48 145 33 159 25Q171 18 180 31Q190 17 201 25C215 36 202 48 180 63Z" fill="#ff6884" stroke-width="5"/>
+<path d="M123 175H185M112 124H146" stroke="#c2bda9" stroke-width="3"/>
+</g></svg>

@@ -41,6 +41,7 @@ import {
   software,
   neural,
   vision,
+  picks,
   databases,
   concepts,
 } from './courses'
@@ -154,7 +155,9 @@ function App() {
                                                                           (lab) => lab.slug === slug,
                                                                         )
                                                                       ? systems
-                                                                      : courseOf(p.last?.id))
+                                                                      : page === 'labs' && /^picks-[0-7]$/.test(slug)
+                                                                        ? picks
+                                                                        : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

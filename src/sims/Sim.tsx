@@ -7,6 +7,7 @@ type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
 // Every group downloads when one of its simulators is opened for the first time.
 const views: { [K in SimName]: View<K> } = {
   cvStudio: lazy(() => import('../vision/Bench')),
+  recStudio: lazy(() => import('../picks/Bench')),
   nnSurface: lazy(() => import('../neural/Bench')),
   saPath: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saPath') }))),
   saCosts: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saCosts') }))),

@@ -266,6 +266,21 @@ Run `python3 scripts/vision-lessons.py` to rebuild `outline.json` and `examples.
 
 Run `node --test tests/vision.test.mjs` to check the maps, filters, geometry and case links. Run `npm run test:vision -- URL` against a production preview to exercise the editors, lab controls, lessons and interviews offline.
 
+## Maintaining Recommendation Systems
+
+The examples in `src/picks/lessons.txt` use one `@` heading per unit and one line per lesson. Preserve their order so saved IDs 2464–2518 continue to open the same lesson. Each line has eighteen fields separated by vertical bars.
+
+- Fields 1–4 give the title, horizontal input, vertical input and metric. An input contains a Python identifier, the first value and the interval between the nine samples.
+- Fields 5–6 give the Python calculation with lines separated by `~` and the initial investigation’s two grid indices, column then row, both zero-based. The last calculation line is an expression. The compiler adds the inputs, imports and print statement.
+- Fields 7–12 give the opening problem, the mechanism, a worked comparison, a practical caution, an optional code experiment and an open investigation.
+- Fields 13–15 and 16–18 each describe one side of the comparison. Enter the two actual input values separated by a space, the heading and a short explanation. Use points on the sampled grid and check the prose against the calculated outputs.
+
+Run `python3 scripts/picks-lessons.py` after reviewing the source. The generator executes the repository examples locally to produce `outline.json` and `examples.json`. Keep untrusted code out of the input file. Editor changes run separately inside the existing browser sandbox. `Frame.tsx` draws the lesson illustrations, `pages.ts` assembles seven screens per lesson and `src/sims/Surface.tsx` supplies the pinning controls shared with Computer Vision.
+
+`models.ts` contains the shelf, neighbor, factor and exploration calculations. `Bench.tsx` connects them to the studio. Keep test judgments separate from training signals and compare policies using the same random seed. Each six-line block in `briefs.ts` starts with the zero-based lesson offset in that unit. The next three lines supply the interview questions and diagram steps. The last two introduce complications. Verify titles and goal coordinates in `tests/moves.mjs` whenever the outline or investigation changes.
+
+Run `node --test tests/picks.test.mjs` to check page counts, sample values and models. Use `npm run test:picks -- URL` on the production preview for the offline walkthrough, then `BASE_URL=URL npm run test:sims -- 2464 2518` to reach every simulator goal. Supply the URL with a trailing slash. When changing the shared map, run `npm run test:vision -- URL` too.
+
 ## Before you publish
 
 Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
