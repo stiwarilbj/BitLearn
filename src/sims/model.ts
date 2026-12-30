@@ -30,6 +30,7 @@ export type Sims = {
   recStudio: { index?: number }
   vecStudio: { index?: number }
   irStudio: { index?: number }
+  nlpStudio: { index?: number }
   nnSurface: { index?: number }
   saPath: ArchitectureSetup
   saCosts: ArchitectureSetup
@@ -1207,6 +1208,12 @@ export type SimName = keyof Sims
 
 // The name of each simulator, what it does, and the numbers its goals can use.
 export const sims: Record<SimName, { name: string; about: string; course: string; numbers: string }> = {
+  nlpStudio: {
+    name: 'Language lab',
+    about: 'Type a message, inspect its tokens, trace attention and compare translations.',
+    course: 'Natural Language Processing',
+    numbers: 'column row',
+  },
   irStudio: {
     name: 'Night sky search lab',
     about: 'Index your own text, debug a phrase, tune BM25 and evaluate the results.',

@@ -2,6 +2,132 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 34 · Natural Language Processing
+
+[Open Natural Language Processing](https://stiwarilbj.github.io/BitLearn/#natural-language-processing) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/natural-language-processing) · [Visual guide](DESIGN-AND-REFERENCES.md#natural-language-processing--2026-12-30)
+
+Follow one message from the bytes that encode it to a decision about whether to send it for review. Use the paired settings below to keep a comparison on screen as you experiment. In the [Language lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-nlpStudio), try a new message or a different assumption. Every activity is optional.
+
+### 1. From bytes to pieces
+
+**Interview** · [The disappearing station name](https://stiwarilbj.github.io/BitLearn/#labs/nlp-0) · The ticket app underlines the wrong station after a passenger pastes an itinerary. Search still finds the right train. The issue appears only in some localizations. Revisit [Where a highlight lands](https://stiwarilbj.github.io/BitLearn/#lesson/2566) for the calculation.
+
+- [Where a highlight lands](https://stiwarilbj.github.io/BitLearn/#lesson/2566) · Pin letters at 8 and accents at 7. Keep the number of letters fixed and add one accent at a time.
+- [Two spellings of café](https://stiwarilbj.github.io/BitLearn/#lesson/2567) · Pin plain at 6 and combined at 3. Compare the output to plain plus combined.
+- [Words inside a message](https://stiwarilbj.github.io/BitLearn/#lesson/2568) · Pin start at 2 and width at 2. Find two starts that select the very same words.
+- [A period or a full stop](https://stiwarilbj.github.io/BitLearn/#lesson/2569) · Pin dots at 5 and exceptions at 2. Find the first setting where every proposal disappears.
+- [Pieces that carry meaning](https://stiwarilbj.github.io/BitLearn/#lesson/2570) · Pin whole at 6 and split at 3. Trade two plain verbs for a single split form.
+- [Learning a pair merge](https://stiwarilbj.github.io/BitLearn/#lesson/2571) · Pin low count at 8 and est count at 7. Make the winner switch without changing the second count.
+- [Room for a connecting train](https://stiwarilbj.github.io/BitLearn/#lesson/2572) · Pin window at 11 and stride at 7. Compare three touching windows with three overlapping windows.
+
+### 2. Predicting the next word
+
+**Interview** · [Replacing station autocomplete](https://stiwarilbj.github.io/BitLearn/#labs/nlp-1) · A team claims a new completion model costs half as many bits on station announcements. It predicts subwords while the incumbent predicts whole words. You have a weekend of logs and a strict typing latency target. Revisit [Comparing language models](https://stiwarilbj.github.io/BitLearn/#lesson/2579) for the calculation.
+
+- [Counting a vocabulary](https://stiwarilbj.github.io/BitLearn/#lesson/2573) · Pin lines at 4 and names at 3. Keep adding identical notices and watch the fraction decay.
+- [Character clues to a language](https://stiwarilbj.github.io/BitLearn/#lesson/2574) · Pin length at 7 and order at 3. Increase order until no complete group fits.
+- [After the word next](https://stiwarilbj.github.io/BitLearn/#lesson/2575) · Pin train at 9 and stop at 3. Double both counts and compare the resulting share.
+- [A chance for unseen words](https://stiwarilbj.github.io/BitLearn/#lesson/2576) · Pin prior at 3 and vocab at 4. Increase vocabulary size and watch fixed prior mass per word get diluted.
+- [Blending long and short histories](https://stiwarilbj.github.io/BitLearn/#lesson/2577) · Pin weight at 6 and local at 7. Compare a local count below three with one above three.
+- [The cost of a surprise](https://stiwarilbj.github.io/BitLearn/#lesson/2578) · Pin hits at 8 and repeats at 7. Keep the hit count at five while increasing sequence length.
+- [Comparing language models](https://stiwarilbj.github.io/BitLearn/#lesson/2579) · Pin bits at 11 and tokens at 8. Double both axes to hold surprise per token steady.
+
+### 3. Routing a message
+
+**Interview** · [Refund routing after a promotion](https://stiwarilbj.github.io/BitLearn/#labs/nlp-2) · A queue that once received ten returns per hundred tickets now receives fifty. A damaged item cue used to multiply return odds by three. Agents report a surge in missed returns. Revisit [When base rates change](https://stiwarilbj.github.io/BitLearn/#lesson/2583) for the calculation.
+
+- [What a word count forgets](https://stiwarilbj.github.io/BitLearn/#lesson/2580) · Pin refunds at 3 and updates at 4. Find the entire boundary where both routes tie.
+- [A rare word earns weight](https://stiwarilbj.github.io/BitLearn/#lesson/2581) · Pin mentions at 4 and documents at 2. Look for diminishing returns from another repeated word.
+- [Naive Bayes reads a ticket](https://stiwarilbj.github.io/BitLearn/#lesson/2582) · Pin returns at 7 and sales at 3. Make the word equally common in both queues.
+- [When base rates change](https://stiwarilbj.github.io/BitLearn/#lesson/2583) · Pin base pct at 80 and evidence at 7. Hold evidence at one while varying the base rate.
+- [A score becomes a probability](https://stiwarilbj.github.io/BitLearn/#lesson/2584) · Pin signal at 7 and penalty at 6. Find the point of steepest change for each penalty.
+- [Which word does not change](https://stiwarilbj.github.io/BitLearn/#lesson/2585) · Pin reach at 3 and gap at 3. Locate the first reach that changes the sign.
+- [Buying useful labels](https://stiwarilbj.github.io/BitLearn/#lesson/2586) · Pin budget at 6 and uncertain at 4. Find the smallest budget that reaches a second topic.
+
+### 4. Tagging a sequence
+
+**Interview** · [The missing half of New York](https://stiwarilbj.github.io/BitLearn/#labs/nlp-3) · A booking service highlights part of a city name and then looks up the wrong destination. Token accuracy is 98 percent. The product team needs a decision before adding another language. Revisit [Exact spans in an address](https://stiwarilbj.github.io/BitLearn/#lesson/2593) for the calculation.
+
+- [Roots and endings](https://stiwarilbj.github.io/BitLearn/#lesson/2587) · Pin verbs at 8 and endings at 7. Find where the two storage plans break even.
+- [Book as a noun or verb](https://stiwarilbj.github.io/BitLearn/#lesson/2588) · Pin verb hits at 9 and noun hits at 3. Find contexts where the evidence splits evenly.
+- [Hidden labels and visible words](https://stiwarilbj.github.io/BitLearn/#lesson/2589) · Pin transition at 8 and emission at 7. Swap the two settings and compare the joint mass.
+- [The Viterbi shortcut](https://stiwarilbj.github.io/BitLearn/#lesson/2590) · Pin first at 8 and second at 3. Locate the tie and identify the route that wins afterward.
+- [Keeping entity boundaries legal](https://stiwarilbj.github.io/BitLearn/#lesson/2591) · Pin repeats at 6 and limit at 3. Compare separated runs with a single uninterrupted run.
+- [Scoring a whole tag sequence](https://stiwarilbj.github.io/BitLearn/#lesson/2592) · Pin local at 7 and edge at 4. Trade one local point for a transition point.
+- [Exact spans in an address](https://stiwarilbj.github.io/BitLearn/#lesson/2593) · Pin start at 3 and length at 4. Construct a nonempty prediction sharing no tokens.
+
+### 5. Building a parse
+
+**Interview** · [Which passenger has the camera?](https://stiwarilbj.github.io/BitLearn/#labs/nlp-4) · A travel assistant turns witness notes into descriptions. It reads I saw the passenger with the camera as proof that the passenger carried one. A reviewer flags the inference. Revisit [The passenger with the camera](https://stiwarilbj.github.io/BitLearn/#lesson/2597) for the calculation.
+
+- [A phrase has two edges](https://stiwarilbj.github.io/BitLearn/#lesson/2594) · Pin words at 5 and minimum at 2. Raise the minimum until the list is empty.
+- [Who depends on whom](https://stiwarilbj.github.io/BitLearn/#lesson/2595) · Pin head at 8 and child at 7. Move the head past the dependent and compare equal distances.
+- [When arcs cross](https://stiwarilbj.github.io/BitLearn/#lesson/2596) · Pin left at 4 and right at 5. Find a surrounding arc that avoids crossing.
+- [The passenger with the camera](https://stiwarilbj.github.io/BitLearn/#lesson/2597) · Pin verb at 9 and noun at 3. Scale both scores together and inspect the preference.
+- [Splitting a chart cell](https://stiwarilbj.github.io/BitLearn/#lesson/2598) · Pin span at 7 and rules at 4. Hold span at two and vary the grammar size.
+- [A probability for a tree](https://stiwarilbj.github.io/BitLearn/#lesson/2599) · Pin root at 8 and branch at 7. Vary the branch score with a fixed root.
+- [Ambiguity without copying trees](https://stiwarilbj.github.io/BitLearn/#lesson/2600) · Pin left at 6 and right at 3. Find different factor pairs with the same total.
+
+### 6. Meaning in context
+
+**Interview** · [A bank at the river crossing](https://stiwarilbj.github.io/BitLearn/#labs/nlp-5) · A travel directory mixes cash machines with river walks after introducing word vectors. The word bank appears in both. An editor wants a fix that still works on very short descriptions. Revisit [Directions in a word space](https://stiwarilbj.github.io/BitLearn/#lesson/2603) for the calculation.
+
+- [Words in the neighborhood](https://stiwarilbj.github.io/BitLearn/#lesson/2601) · Pin radius at 8 and position at 7. Move the center to an edge and find the new plateau.
+- [An unexpectedly frequent pair](https://stiwarilbj.github.io/BitLearn/#lesson/2602) · Pin together at 8 and expected at 4. Double observed and expected together.
+- [Directions in a word space](https://stiwarilbj.github.io/BitLearn/#lesson/2603) · Pin water at 6 and money at 4. Double a short vector and compare its direction.
+- [One spelling with two senses](https://stiwarilbj.github.io/BitLearn/#lesson/2604) · Pin river at 8 and credit at 7. Find the strongest preference possible with equal clues.
+- [Finding a pronoun’s referent](https://stiwarilbj.github.io/BitLearn/#lesson/2605) · Pin agreement at 7 and distance at 4. Find how much evidence offsets two more positions.
+- [Who did what to whom](https://stiwarilbj.github.io/BitLearn/#lesson/2606) · Pin agent at 7 and patient at 6. Trade support for one role against the other.
+- [Contradiction or missing evidence](https://stiwarilbj.github.io/BitLearn/#lesson/2607) · Pin support at 9 and conflict at 3. Swap support and conflict and watch what stays fixed.
+
+### 7. Encoding a sentence
+
+**Interview** · [Tomorrow’s words in today’s captions](https://stiwarilbj.github.io/BitLearn/#labs/nlp-6) · A streaming captioner wins its offline benchmark and loses on a live platform. Training batches contain entire utterances and some short requests are padded to nine positions. Revisit [Making attention causal](https://stiwarilbj.github.io/BitLearn/#lesson/2613) for the calculation.
+
+- [Looking up a word vector](https://stiwarilbj.github.io/BitLearn/#lesson/2608) · Pin vocab at 9 and width at 4. Double one dimension and halve the other.
+- [Averages that include silence](https://stiwarilbj.github.io/BitLearn/#lesson/2609) · Pin words at 8 and padding at 6. Raise padding on the shortest request.
+- [A running memory](https://stiwarilbj.github.io/BitLearn/#lesson/2610) · Pin steps at 8 and retain at 7. Find a retention setting that keeps half after five steps.
+- [Gradients through time](https://stiwarilbj.github.io/BitLearn/#lesson/2611) · Pin depth at 6 and gain at 12. Compare equal depths just below and above unit gain.
+- [Scaling a query and key](https://stiwarilbj.github.io/BitLearn/#lesson/2612) · Pin dot at 8 and width at 4. Find different widths giving the same scaled match.
+- [Making attention causal](https://stiwarilbj.github.io/BitLearn/#lesson/2613) · Pin query at 6 and keys at 6. Find the query where full coverage begins.
+- [Reading in both directions](https://stiwarilbj.github.io/BitLearn/#lesson/2614) · Pin prefix at 6 and suffix at 8. Swap the directions to check symmetry.
+
+### 8. Translating and decoding
+
+**Interview** · [A translation misses the connection](https://stiwarilbj.github.io/BitLearn/#labs/nlp-7) · A translation service picks the first plausible opening of a travel notice and then produces a weak continuation. The mobile team can afford two live hypotheses for short notices. Revisit [Why greedy can lose](https://stiwarilbj.github.io/BitLearn/#lesson/2616) for the calculation.
+
+- [Aligning two sentences](https://stiwarilbj.github.io/BitLearn/#lesson/2615) · Pin source at 6 and target at 3. Find two sentence pairs with equal alignment cost.
+- [Why greedy can lose](https://stiwarilbj.github.io/BitLearn/#lesson/2616) · Pin first at 8 and follow at 4. Find a locally favored opening that loses at the second step.
+- [The beam has a price](https://stiwarilbj.github.io/BitLearn/#lesson/2617) · Pin beam at 6 and choices at 5. Find different beam sizes under the same expansion budget.
+- [Short answers win by default](https://stiwarilbj.github.io/BitLearn/#lesson/2618) · Pin length at 8 and power at 6. Find a power where the preferred length reverses.
+- [Softening a distribution](https://stiwarilbj.github.io/BitLearn/#lesson/2619) · Pin gap at 2 and heat at 5. Set the gap to zero and move heat across its range.
+- [Keeping the smallest likely set](https://stiwarilbj.github.io/BitLearn/#lesson/2620) · Pin cutoff at 80 and choices at 8. Find neighboring cutoffs that keep the same count.
+- [Repetition cannot fool clipping](https://stiwarilbj.github.io/BitLearn/#lesson/2621) · Pin copies at 4 and allowed at 2. Locate the point where repetition begins to hurt.
+
+### 9. From text to an answer
+
+**Interview** · [A timetable answer without a time](https://stiwarilbj.github.io/BitLearn/#labs/nlp-8) · The help center quotes a platform number in response to a departure-time question. The selected sentence mentions the right train but the uploaded bulletin contains no departure time. Revisit [Declining a weak answer](https://stiwarilbj.github.io/BitLearn/#lesson/2624) for the calculation.
+
+- [Ranking passages for a question](https://stiwarilbj.github.io/BitLearn/#lesson/2622) · Pin matched at 9 and extra at 5. Compare passages with equal matches and different extra words.
+- [Choosing a valid answer span](https://stiwarilbj.github.io/BitLearn/#lesson/2623) · Pin start at 6 and limit at 3. Find the shortest limit that reaches position eight from six.
+- [Declining a weak answer](https://stiwarilbj.github.io/BitLearn/#lesson/2624) · Pin span at 7 and empty at 4. Locate the first span score that avoids review.
+- [Selecting a varied summary](https://stiwarilbj.github.io/BitLearn/#lesson/2625) · Pin relevance at 8 and duplicate at 6. Find equal-gain combinations from different candidate profiles.
+- [A citation for each claim](https://stiwarilbj.github.io/BitLearn/#lesson/2626) · Pin supported at 8 and missing at 2. Increase supported claims while leaving one serious error.
+- [Remembering a correction](https://stiwarilbj.github.io/BitLearn/#lesson/2627) · Pin turns at 8 and edit at 7. Move the edit beyond the observed history.
+- [When clarification is worth it](https://stiwarilbj.github.io/BitLearn/#lesson/2628) · Pin error pct at 80 and cost at 7. Find the break-even probability when a mistake costs four.
+
+### 10. Releasing a language system
+
+**Interview** · [The review queue after launch](https://stiwarilbj.github.io/BitLearn/#labs/nlp-9) · A multilingual support bot hands five uncertain messages to people every ten minutes. Six reviewers can each process three per hour. The model team wants a lower confidence threshold to shorten the queue. Revisit [A safe handoff](https://stiwarilbj.github.io/BitLearn/#lesson/2635) for the calculation.
+
+- [Do annotators agree](https://stiwarilbj.github.io/BitLearn/#lesson/2629) · Pin agree at 85 and chance at 40. Keep observed agreement steady and increase the expected rate.
+- [A split that leaks answers](https://stiwarilbj.github.io/BitLearn/#lesson/2630) · Pin copies at 8 and train pct at 70. Find when overlap exceeds ninety percent.
+- [Precision and recall disagree](https://stiwarilbj.github.io/BitLearn/#lesson/2631) · Pin hits at 8 and false calls at 4. Hold hits constant and double the false alarms.
+- [Every label gets a voice](https://stiwarilbj.github.io/BitLearn/#lesson/2632) · Pin rare at 60 and common at 80. Swap the class scores and inspect the average.
+- [Can confidence be trusted](https://stiwarilbj.github.io/BitLearn/#lesson/2633) · Pin forecast at 80 and correct at 6. Find every setting with a zero gap.
+- [A changing mix of requests](https://stiwarilbj.github.io/BitLearn/#lesson/2634) · Pin new pct at 80 and new errors at 7. Match the two error rates and vary the traffic share.
+- [A safe handoff](https://stiwarilbj.github.io/BitLearn/#lesson/2635) · Pin arrivals at 5 and reviewers at 6. Find the smallest team that handles four arrivals per interval.
+
 ## Part 33 · Information Retrieval and Search Engines
 
 [Open Information Retrieval and Search Engines](https://stiwarilbj.github.io/BitLearn/#information-retrieval-and-search-engines) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/information-retrieval-and-search-engines) · [Visual guide](DESIGN-AND-REFERENCES.md#information-retrieval-and-search-engines--2026-12-30)

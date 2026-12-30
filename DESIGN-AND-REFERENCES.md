@@ -4,6 +4,41 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Natural Language Processing · 2026-12-30
+
+[Open Natural Language Processing](https://stiwarilbj.github.io/BitLearn/#natural-language-processing) · [Language lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-nlpStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-interview.png)
+
+### How to read a lesson
+
+A passenger pastes a trip into a ticket app and the underline lands on the wrong station. In [Where a highlight lands](https://stiwarilbj.github.io/BitLearn/#lesson/2566), start with the same number of letters on both sides of the comparison. Change how many letters have accents. A UTF-8 byte offset can move while the visible word stays put. Pin a setting in the grid and select another one to see the difference.
+
+Each grid stores 81 results from the original Python calculation so you can move across it instantly. The adjacent illustration tracks the selected inputs. Editing the program runs your version locally, leaving the original grid intact as a baseline. The quick reference explains the rule and where it breaks down.
+
+### Ten experiments in the language lab
+
+| View | Try this | What to look for |
+| --- | --- | --- |
+| [Tokens](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-tokens.png) | Enter Café train, select train and switch between NFC and NFD. | The byte range moves as the accent separates from the letter. |
+| [Counts](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-counts.png) | Repeat a line in the corpus and raise the prior. | The relative influence of one more observation depends on the amount of existing evidence. |
+| [Routing](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-routing.png) | Add the same word to both example groups. Edit the incoming message. | Each marked word contributes a signed amount to the log odds. |
+| [Tags](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-tags.png) | Move the noun weight for book while following the highlighted path. | A plausible word label may lead to a weak transition later in the sentence. |
+| [Parsing](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-parsing.png) | Attach with the camera to the verb, then the noun. | The same text can describe an instrument or identify the passenger. |
+| [Meaning](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-meaning.png) | Replace the river context with a deposit at a bank. | Inspect how the context words affect the comparison between two senses. |
+| [Attention](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-attention.png) | Select passed. Switch to causal attention and lower the temperature. | Four later words lose their weights. Temperature redistributes the remaining mass. |
+| [Decoding](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-decoding.png) | Compare greedy decoding with a beam of two at the starting settings. | The lower probability opening has the stronger complete path. |
+| [Answers](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-answers.png) | Remove the platform number from the passage. Raise the threshold. | Shared words can still produce a match even when the detail is missing. |
+| [Audit](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-audit.png) | Move the review threshold through both queues. | Compare the urgent tickets missed and the number sent to review. |
+
+The tools use small, inspectable calculations. They run locally with example messages or your edits. The parsing weights and attention features are illustrative. The answer tool ranks sentences by word overlap, so read the highlighted evidence before trusting a match.
+
+### Further reading
+
+- [Unicode text segmentation](https://www.unicode.org/reports/tr29/tr29-35.html) describes grapheme, word and sentence boundaries.
+- [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) covers n-grams, sequence labeling and parsing.
+- [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/) motivates merging frequent symbol pairs.
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) gives the scaled dot-product calculation and the decoder mask.
+- [BLEU](https://aclanthology.org/www.mt-archive.info/IBM-2001-Papineni.pdf) explains clipped counts and the brevity penalty for translation evaluation.
+
 ## Information Retrieval and Search Engines · 2026-12-30
 
 [Course outline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-course.png) · [All 22 lessons](PLANS.md#part-33--information-retrieval-and-search-engines) · [Search lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-irStudio) · [Narrow view in dark mode](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/Retrieval-phone.png)

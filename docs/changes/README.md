@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-30 | [Natural Language Processing](2026-12-30-natural-language-processing.md) | 70 lessons, 490 pages, editable Python, ten language tools and ten interviews |
 | 2026-12-30 | [Information Retrieval and Search Engines](2026-12-30-information-retrieval-and-search-engines.md) | 22 lessons, 154 pages, editable Python, a searchable archive, ranking experiments and five interviews |
 | 2026-12-30 | [Vector Databases](2026-12-30-vector-databases.md) | 25 lessons, 175 pages, editable Python, five search and update experiments, and five interviews |
 | 2026-12-29 | [Recommendation Systems](2026-12-29-recommendation-systems.md) | 55 lessons, 385 pages, editable Python, ranked shelves, neighbor votes, factor training, exploration and eight interviews |

@@ -8,6 +8,7 @@ export function samplePages(
   { examples, frame, experiment }: ReturnType<typeof samples>,
   terms: Record<string, string>,
   notes: string[][],
+  introductions?: string[],
 ) {
   const mark = (s: string) =>
     s.replace(new RegExp('\\b(' + Object.keys(terms).join('|') + ')\\b', 'i'), '[[$1]]')
@@ -71,15 +72,16 @@ export function samplePages(
       tries: [
         hands(
           'Run · ' + l.title,
-          'Calculate ' +
-            metric +
-            ' in Python. Vary `' +
-            e.x +
-            '` while `' +
-            e.y +
-            '` stays at ' +
-            ys[j] +
-            '.',
+          introductions?.[index] ??
+            'Calculate ' +
+              metric +
+              ' in Python. Vary `' +
+              e.x +
+              '` while `' +
+              e.y +
+              '` stays at ' +
+              ys[j] +
+              '.',
           code,
           e.probe,
         ),

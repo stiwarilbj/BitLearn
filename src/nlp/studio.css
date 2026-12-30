@@ -1,0 +1,103 @@
+.nlp-lab {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.nlp-lab [hidden] {
+  display: none;
+}
+.nlp-lab label {
+  font-weight: 700;
+  display: grid;
+  gap: 0.3em;
+  min-width: 0;
+}
+.nlp-lab input[type='search'],
+.nlp-lab input[type='text'],
+.nlp-lab textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55em 0.75em;
+  background: var(--bg);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 0.7em;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.nlp-lab textarea {
+  resize: vertical;
+  font-size: 0.88em;
+}
+.nlp-lab mark {
+  color: #18223a;
+  padding: 0 0.15em;
+  border-radius: 0.25em;
+}
+.nlp-lab .nn-bar select {
+  max-width: 100%;
+  margin-bottom: 1em;
+}
+.nlp-lab .nn-bar mark {
+  border-radius: 0.5em;
+  padding: 0.25em 0.5em;
+  font-weight: bold;
+}
+.nl-note {
+  text-align: center;
+  font-size: 1.03em;
+  font-weight: 600;
+  background: color-mix(in srgb, #81acd9 16%, var(--bg));
+  border-radius: 14px;
+  padding: 0.85em;
+  white-space: pre-wrap;
+}
+.nl-chart {
+  width: 100%;
+  max-width: 540px;
+  justify-self: center;
+  border-radius: 18px;
+  background: #f1f4ff;
+}
+.nl-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42% 5.1em;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.9em;
+  padding: 0.2em 0;
+}
+.nl-meter b {
+  text-align: right;
+}
+.nl-meter > div {
+  background: var(--line);
+  height: 1em;
+  overflow: hidden;
+  border-radius: 1em;
+}
+.nl-meter > div > div {
+  height: 100%;
+  border-radius: 1em;
+}
+.nl-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.3em;
+}
+.nl-strip mark {
+  padding: 0.35em 0.05em;
+  border-radius: 0.6em;
+  font-size: 0.87em;
+  font-weight: 700;
+  text-align: center;
+}
+@container (max-width: 480px) {
+  .nl-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .nl-meter {
+    grid-template-columns: minmax(0, 1fr) 32% 4.5em;
+  }
+}
