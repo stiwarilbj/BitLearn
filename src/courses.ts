@@ -249,6 +249,7 @@ import { picksLessons, picksUnits, type PicksLesson } from './picks/course.ts'
 import { vectorsLessons, vectorsUnits, type VectorsLesson } from './vectors/course.ts'
 import { retrievalLessons, retrievalUnits, type RetrievalLesson } from './retrieval/course.ts'
 import { nlpLessons, nlpUnits, type NlpLesson } from './nlp/course.ts'
+import { rlLessons, rlUnits, type RlLesson } from './rl/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -447,6 +448,19 @@ export const nlp = {
 export function isNlp(l: Lesson): l is NlpLesson {
   return 'nlp' in l
 }
+export const rl = {
+  path: 'reinforcement-learning',
+  title: 'Reinforcement Learning',
+  lessons: rlLessons,
+  units: rlUnits,
+  art: './rl.svg',
+  alt: 'A yellow rover following a path to a checkered flag',
+  intro:
+    'Guide a rover across a crater, learn from rewards and decide when to trust a policy',
+}
+export function isRl(l: Lesson): l is RlLesson {
+  return 'rl' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -488,6 +502,7 @@ export const courses = [
   vectors,
   retrieval,
   nlp,
+  rl,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -525,6 +540,7 @@ export const allLessons = [
   ...vectorsLessons,
   ...retrievalLessons,
   ...nlpLessons,
+  ...rlLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -564,6 +580,7 @@ export function courseOf(id?: number) {
   if (isVectors(lesson)) return vectors
   if (isRetrieval(lesson)) return retrieval
   if (isNlp(lesson)) return nlp
+  if (isRl(lesson)) return rl
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

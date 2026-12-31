@@ -45,6 +45,7 @@ import {
   vectors,
   retrieval,
   nlp,
+  rl,
   databases,
   concepts,
 } from './courses'
@@ -166,7 +167,9 @@ function App() {
                                                                             ? retrieval
                                                                             : page === 'labs' && /^nlp-[0-9]$/.test(slug)
                                                                               ? nlp
-                                                                              : courseOf(p.last?.id))
+                                                                              : page === 'labs' && /^rl-[0-9]$/.test(slug)
+                                                                                ? rl
+                                                                                : courseOf(p.last?.id))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

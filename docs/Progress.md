@@ -42,8 +42,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Vector Databases | 25 | 175 | 42.86% | 28.57% | 28.57% | 25 | 25 |
 | Information Retrieval and Search Engines | 22 | 154 | 42.86% | 28.57% | 28.57% | 22 | 22 |
 | Natural Language Processing | 70 | 490 | 42.86% | 28.57% | 28.57% | 70 | 70 |
+| Reinforcement Learning | 50 | 350 | 42.86% | 28.57% | 28.57% | 50 | 50 |
 
-All thirty-four courses are complete. There are 2,635 lessons, 18,363 pages, 4,024 programs you can change and run, and 1,076 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-five courses are complete. There are 2,685 lessons, 18,713 pages, 4,074 programs you can change and run, and 1,077 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -56,6 +57,7 @@ Newest first.
 
 ### 2026-12-30
 
+- **Reinforcement Learning.** Part 35 adds 50 lessons on rewards, planning, value learning, policy optimization and evaluation from logs, ten interactive rover tools and ten interview cases. [Details](changes/2026-12-30-reinforcement-learning.md)
 - **Natural Language Processing.** Part 34 adds 70 lessons on language representation, tagging, meaning, decoding and evaluation, ten interactive language tools and ten interview cases. [Details](changes/2026-12-30-natural-language-processing.md)
 - **Information Retrieval and Search Engines.** Part 33 adds 22 lessons on crawling, indexing, ranking, evaluation and serving, plus an editable search lab and five interviews. [Details](changes/2026-12-30-information-retrieval-and-search-engines.md)
 - **Vector Databases.** Part 32 adds 25 lessons and five interviews on representing passages, searching partitions and graphs, measuring recall, filtering results and updating live indexes. [Details](changes/2026-12-30-vector-databases.md)

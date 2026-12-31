@@ -2,6 +2,112 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 35 · Reinforcement Learning
+
+[Open Reinforcement Learning](https://stiwarilbj.github.io/BitLearn/#reinforcement-learning) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/reinforcement-learning) · [Visual guide](DESIGN-AND-REFERENCES.md#reinforcement-learning--2026-12-30)
+
+A rover needs to choose where to collect samples, how to reach the flag and when to take the longer route. Use these pin settings to save one result and compare it with a second run. Each unit also has an experiment in the [Rover lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-rlStudio) and a 45-minute interview. All activities are optional.
+
+### 1. A rover learns by acting
+
+**Interview** · [The productive forklift that delivers nothing](https://stiwarilbj.github.io/BitLearn/#labs/rl-0) · An overnight warehouse pilot reports a record score. Cameras show carts circling the same scanner. Finished pallets per hour fell by half. Revisit [A reward for going in circles](https://stiwarilbj.github.io/BitLearn/#lesson/2640) for the calculation.
+
+- [One move on the moon](https://stiwarilbj.github.io/BitLearn/#lesson/2636) · Pin charge at 8 and distance at 7. Find the first charge that completes the trip.
+- [Paying for a detour](https://stiwarilbj.github.io/BitLearn/#lesson/2637) · Pin tiles at 8 and bonus at 8. Find every trip that breaks even.
+- [How long can a reward wait](https://stiwarilbj.github.io/BitLearn/#lesson/2638) · Pin delay at 5 and discount at 8. Locate the delay where four now wins.
+- [An episode ends or pauses](https://stiwarilbj.github.io/BitLearn/#lesson/2639) · Pin future at 8 and gamma pct at 70. Find different pairs that lose two points.
+- [A reward for going in circles](https://stiwarilbj.github.io/BitLearn/#lesson/2640) · Pin laps at 8 and checkpoint at 3. Find where a loop beats a six point delivery.
+
+### 2. Choosing among uncertain arms
+
+**Interview** · [An experiment that favors the leader](https://stiwarilbj.github.io/BitLearn/#labs/rl-1) · A learning app sends most practice sessions to the highest scoring lesson selector. Analysts think exploration is broken because the leader gets more sessions than predicted. Revisit [Exploring by chance](https://stiwarilbj.github.io/BitLearn/#lesson/2643) for the calculation.
+
+- [The price of a missed sample](https://stiwarilbj.github.io/BitLearn/#lesson/2641) · Pin pulls at 8 and gap at 3. Match the regret of many small mistakes with one larger mistake.
+- [A mean that fits in memory](https://stiwarilbj.github.io/BitLearn/#lesson/2642) · Pin previous at 7 and sample at 8. Compare a surprise early and late in a run.
+- [Exploring by chance](https://stiwarilbj.github.io/BitLearn/#lesson/2643) · Pin explore at 8 and arms at 4. Find a setting where the leader gets exactly half the trials.
+- [A bonus for uncertainty](https://stiwarilbj.github.io/BitLearn/#lesson/2644) · Pin visits at 4 and rounds at 40. Quadruple the visits and compare the bonus.
+- [A deposit starts drying up](https://stiwarilbj.github.io/BitLearn/#lesson/2645) · Pin updates at 8 and rate at 7. Find when the initial weight slips below one tenth.
+
+### 3. States and uncertain transitions
+
+**Interview** · [A cautious ice alert](https://stiwarilbj.github.io/BitLearn/#labs/rl-2) · A fleet routes inspection vehicles around patches that a blue sensor marks as icy. Avoidance works in winter and wastes hours in spring. Revisit [An uncertain sensor](https://stiwarilbj.github.io/BitLearn/#lesson/2650) for the calculation.
+
+- [What a state must remember](https://stiwarilbj.github.io/BitLearn/#lesson/2646) · Pin tiles at 7 and levels at 4. Double one dimension and compare the table size.
+- [One action with two outcomes](https://stiwarilbj.github.io/BitLearn/#lesson/2647) · Pin slip at 8 and prize at 8. Find where the mean matches the two point detour.
+- [The value of a policy](https://stiwarilbj.github.io/BitLearn/#lesson/2648) · Pin fast at 8 and shortcut at 8. Make the value independent of the selection probability.
+- [Looking one move ahead](https://stiwarilbj.github.io/BitLearn/#lesson/2649) · Pin toll at 8 and next value at 10. Find when the toll consumes the entire benefit.
+- [An uncertain sensor](https://stiwarilbj.github.io/BitLearn/#lesson/2650) · Pin prior at 8 and accuracy at 8. Find the accuracy at which the flash provides no information.
+
+### 4. Planning before driving
+
+**Interview** · [The dark end of the conveyor](https://stiwarilbj.github.io/BitLearn/#labs/rl-3) · A sorting planner values the belt next to an exit correctly. Upstream belts show zero after an update, sending parcels to a slower exit. Revisit [A wave from the goal](https://stiwarilbj.github.io/BitLearn/#lesson/2653) for the calculation.
+
+- [Evaluating a repeating route](https://stiwarilbj.github.io/BitLearn/#lesson/2651) · Pin rounds at 3 and income at 4. Find an estimate within a tenth of twice the reward.
+- [Replace a route only if it helps](https://stiwarilbj.github.io/BitLearn/#lesson/2652) · Pin alternative at 8 and current at 7. Locate every setting where the controller stays put.
+- [A wave from the goal](https://stiwarilbj.github.io/BitLearn/#lesson/2653) · Pin sweeps at 4 and distance at 4. Find when the prize first reaches the start.
+- [When to stop sweeping](https://stiwarilbj.github.io/BitLearn/#lesson/2654) · Pin residual at 6 and discount at 8. Keep the error below a tenth as the discount rises.
+- [Time left changes the plan](https://stiwarilbj.github.io/BitLearn/#lesson/2655) · Pin remaining at 8 and travel at 7. Move the deadline by one step across the route length.
+
+### 5. Learning from experience
+
+**Interview** · [The shift boundary penalty](https://stiwarilbj.github.io/BitLearn/#labs/rl-4) · A courier dispatcher learns to avoid jobs just before midnight. Jobs continue overnight, but training files end at midnight. Revisit [Several steps before a guess](https://stiwarilbj.github.io/BitLearn/#lesson/2659) for the calculation.
+
+- [Learning from complete trips](https://stiwarilbj.github.io/BitLearn/#lesson/2656) · Pin wins at 7 and losses at 3. Find a mix that has zero average return.
+- [A state visited twice](https://stiwarilbj.github.io/BitLearn/#lesson/2657) · Pin loops at 8 and prize at 8. Compare the every visit estimate with the first visit return.
+- [Learning before the finish](https://stiwarilbj.github.io/BitLearn/#lesson/2658) · Pin estimate at 8 and future at 7. Place the prediction exactly on the target.
+- [Several steps before a guess](https://stiwarilbj.github.io/BitLearn/#lesson/2659) · Pin steps at 8 and tail at 7. Find when the costs outweigh the discounted tail.
+- [Which earlier actions get credit](https://stiwarilbj.github.io/BitLearn/#lesson/2660) · Pin lag at 7 and trace at 7. Hold lag at zero and change the decay.
+
+### 6. Learning which action to take
+
+**Interview** · [The express lane looks cheaper](https://stiwarilbj.github.io/BitLearn/#labs/rl-5) · A parcel robot saves two moves by using a narrow lane. Exploration can cause a dropped parcel. A greedy route report looks excellent while the training fleet loses money. Revisit [Why a longer path can win](https://stiwarilbj.github.io/BitLearn/#lesson/2665) for the calculation.
+
+- [Updating a single action](https://stiwarilbj.github.io/BitLearn/#lesson/2661) · Pin rate at 8 and target at 9. Set target to four and explain the flat row.
+- [Follow the move actually chosen](https://stiwarilbj.github.io/BitLearn/#lesson/2662) · Pin chosen at 8 and cost at 3. Find a next action that makes the target positive.
+- [Learn the greedy continuation](https://stiwarilbj.github.io/BitLearn/#lesson/2663) · Pin north at 8 and east at 7. Find where the maximizing action switches.
+- [Taking the expectation](https://stiwarilbj.github.io/BitLearn/#lesson/2664) · Pin explore at 8 and danger at 4. Find when an alternative path worth four becomes preferable.
+- [Why a longer path can win](https://stiwarilbj.github.io/BitLearn/#lesson/2665) · Pin risk at 8 and loss at 40. Find when the two routes tie.
+
+### 7. Values beyond a table
+
+**Interview** · [A model update reaches the wrong depot](https://stiwarilbj.github.io/BitLearn/#labs/rl-6) · After one delivery outcome updates the value model, a distant depot changes its route. Engineers suspect a data join even though no new records arrived there. Revisit [One update moves many states](https://stiwarilbj.github.io/BitLearn/#lesson/2667) for the calculation.
+
+- [A value for an unseen tile](https://stiwarilbj.github.io/BitLearn/#lesson/2666) · Pin energy at 7 and slope at 3. Find a combination with a zero prediction.
+- [One update moves many states](https://stiwarilbj.github.io/BitLearn/#lesson/2667) · Pin signal at 8 and neighbor at 7. Hold the product constant with two different input pairs.
+- [When a hidden unit switches on](https://stiwarilbj.github.io/BitLearn/#lesson/2668) · Pin input level at 7 and threshold at 4. Trace the boundary between silent and active settings.
+- [A loss for surprising returns](https://stiwarilbj.github.io/BitLearn/#lesson/2669) · Pin error at 6 and limit at 2. Find the first error where the losses separate.
+- [A feedback loop that grows](https://stiwarilbj.github.io/BitLearn/#lesson/2670) · Pin gain at 12 and updates at 3. Find the gain that leaves a unit error unchanged.
+
+### 8. Deep Q-learning in practice
+
+**Interview** · [The overnight score jump](https://stiwarilbj.github.io/BitLearn/#labs/rl-7) · A dispatch learner reports rising bootstrapped targets but fewer completed pickups. A recent change added a frozen network. Reviewers disagree about which network should pick the next action. Revisit [Separate choosing from scoring](https://stiwarilbj.github.io/BitLearn/#lesson/2674) for the calculation.
+
+- [What survives in replay](https://stiwarilbj.github.io/BitLearn/#lesson/2671) · Pin new at 8 and capacity at 8. Find when the last old item disappears.
+- [Favor surprising experiences](https://stiwarilbj.github.io/BitLearn/#lesson/2672) · Pin error at 8 and other at 2. Find where the rescue receives half the draws.
+- [A target that moves slowly](https://stiwarilbj.github.io/BitLearn/#lesson/2673) · Pin mix at 8 and online at 9. Make both weights agree for every mixing rate.
+- [Separate choosing from scoring](https://stiwarilbj.github.io/BitLearn/#lesson/2674) · Pin east at 6 and frozen at 8. Hold frozen east high and flip the selected action.
+- [How often one record trains](https://stiwarilbj.github.io/BitLearn/#lesson/2675) · Pin batch at 8 and updates at 7. Match the same reuse with a different batch size.
+
+### 9. Learning a policy directly
+
+**Interview** · [A policy update that moved too far](https://stiwarilbj.github.io/BitLearn/#labs/rl-8) · A scheduling team clips the PPO objective. After several passes over one batch, an action becomes twice as likely. The team expected a hard limit. Revisit [How much change earns credit](https://stiwarilbj.github.io/BitLearn/#lesson/2680) for the calculation.
+
+- [A probability for each turn](https://stiwarilbj.github.io/BitLearn/#lesson/2676) · Pin east at 6 and west at 4. Shift both inputs together without changing the answer.
+- [Rewarding a sampled action](https://stiwarilbj.github.io/BitLearn/#lesson/2677) · Pin chance at 8 and payoff at 7. Hold reward fixed and make the gradient approach zero.
+- [Did the actor beat its critic](https://stiwarilbj.github.io/BitLearn/#lesson/2678) · Pin earned at 8 and baseline at 6. Trace the diagonal where the policy receives no push.
+- [Mixing short and long signals](https://stiwarilbj.github.io/BitLearn/#lesson/2679) · Pin decay at 8 and later at 8. Find when the delayed discovery changes the sign.
+- [How much change earns credit](https://stiwarilbj.github.io/BitLearn/#lesson/2680) · Pin ratio at 13 and margin at 2. Find two ratios that earn the same credit.
+
+### 10. Learning from logs and releasing
+
+**Interview** · [A pilot with a hard incident budget](https://stiwarilbj.github.io/BitLearn/#labs/rl-9) · A fulfillment team wants to route a fraction of the next thousand orders through a new policy. Offline scores look strong. Operations wants a limit on incidents. Revisit [A release with a limit](https://stiwarilbj.github.io/BitLearn/#lesson/2685) for the calculation.
+
+- [When the logs have no answer](https://stiwarilbj.github.io/BitLearn/#lesson/2681) · Pin tried at 8 and actions at 8. Find where adding another trial stops expanding coverage.
+- [Correcting a biased log](https://stiwarilbj.github.io/BitLearn/#lesson/2682) · Pin target at 8 and behavior at 2. Keep the candidate fixed and shrink the logging probability.
+- [How much evidence survives](https://stiwarilbj.github.io/BitLearn/#lesson/2683) · Pin heavy at 8 and ordinary at 4. Find the weights that preserve all the evidence.
+- [A prediction plus a correction](https://stiwarilbj.github.io/BitLearn/#lesson/2684) · Pin observed at 6 and weight at 2. Locate the observation that makes all weights agree.
+- [A release with a limit](https://stiwarilbj.github.io/BitLearn/#lesson/2685) · Pin traffic at 8 and failure at 7. Keep expected stalls at or below one.
+
 ## Part 34 · Natural Language Processing
 
 [Open Natural Language Processing](https://stiwarilbj.github.io/BitLearn/#natural-language-processing) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/natural-language-processing) · [Visual guide](DESIGN-AND-REFERENCES.md#natural-language-processing--2026-12-30)

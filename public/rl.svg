@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="#18223a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<defs><clipPath id="rim"><rect x="4" y="4" width="232" height="232" rx="54"/></clipPath></defs>
+<g clip-path="url(#rim)"><rect width="240" height="240" fill="#a799fc"/>
+<circle cx="46" cy="56" r="23" fill="#fff2c2"/><path fill="#ffcd54" d="M99 16Q100 35 117 36Q101 38 99 56Q96 39 80 36Q97 34 99 16Z" stroke-width="4"/>
+<path fill="#e7e6ff" d="M-9 134Q32 66 124 95Q197 67 253 104V250H-9Z"/>
+<path d="M127 202C245 202 147 150 204 133C238 120 187 105 167 102" stroke-dasharray="8 12" stroke-width="7"/>
+<path d="M166 105V31H211V65H166" fill="white"/><path fill="#18223a" stroke="none" d="M166 31h15v17h-15zm15 17h15v17h-15zm15-17h15v17h-15z"/>
+<g transform="rotate(-9 93 150)"><path d="M91 111V81"/><circle cx="91" cy="77" r="9" fill="#ff9287"/><rect x="32" y="101" width="119" height="76" rx="25" fill="#ffce56"/>
+<rect x="48" y="113" width="87" height="48" rx="18" fill="#fff"/>
+<path d="M67 132v7m49-7v7" stroke-width="8"/><path d="M84 141q8 11 16 0" stroke-width="5"/>
+<rect x="24" y="169" rx="16" width="134" height="31" fill="#44d9bc"/>
+<g fill="#495774"><circle cx="51" cy="198" r="19"/><circle cx="129" cy="198" r="19"/></g><path d="M51 198h.1M129 198h.1" stroke="#fff" stroke-width="10"/></g></g>
+<rect x="4" y="4" width="232" height="232" rx="54"/></svg>

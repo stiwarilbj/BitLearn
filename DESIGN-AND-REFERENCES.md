@@ -4,6 +4,41 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Reinforcement Learning · 2026-12-30
+
+[Open Reinforcement Learning](https://stiwarilbj.github.io/BitLearn/#reinforcement-learning) · [Rover lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-rlStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-interview.png)
+
+### How to read a lesson
+
+In [One move on the moon](https://stiwarilbj.github.io/BitLearn/#lesson/2636), the rover requests five tiles of movement. With two charges it stops early. Change the charge to eight in the editor, run it and print the energy left. In the response map, pin a short trip and compare it with a longer one. Notice where more charge stops changing the distance traveled.
+
+Each grid stores 81 results from the original Python calculation so you can move across it instantly. The adjacent illustration tracks the selected inputs. Editing the program runs your version locally, leaving the original grid intact as a baseline. The quick reference explains the rule and where it breaks down.
+
+### Ten experiments in the rover lab
+
+| View | Try this | What to look for |
+| --- | --- | --- |
+| [Drive](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-drive.png) | Go up three times, then right four times. Move Discount to 100%. | Six ordinary steps and a final reward of nine leave three points. Lower the discount to see the delayed prize shrink. |
+| [Bandits](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-bandits.png) | Choose Shift, raise Pulls to 120 and compare the three regret curves. | The best site changes after pull 60. Compare several reward tapes before deciding which strategy adapts faster. |
+| [Forecast](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-forecast.png) | Set the valley to nine and discount to 80%. Move slip from 25% to 40%. | The safe branch loses probability as the fall branch gains it. The detour becomes preferable. |
+| [Planner](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-planner.png) | Clear values, set slip to zero and step seven sweeps. Block the tile above the start. | An entry reward propagates one tile per sweep. Inspect how blocking the original path changes the arrows. |
+| [Credit](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-credit.png) | Use four observed steps. Switch between Finish and Cutoff. | Only a recording cutoff keeps the discounted tail at the last observed step. Change the last reward to isolate its contribution. |
+| [Control](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-control.png) | Select tile 14 on the row above the cliff. Compare the highlighted action for both learners. | The short route can incur more falls while the policy explores. The drawn route is greedy. The recent returns include exploration. |
+| [Network](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-network.png) | Train once, then watch the nearby prediction. Turn the bias down until the unit falls silent. | Both predictions depend on the same weights. At nonpositive input the chosen ReLU derivative is zero. |
+| [Replay](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-replay.png) | Switch between DQN and Double DQN. Copy the online scores into the target. | Before the copy the two methods choose different moves. After the copy their targets agree. |
+| [Policy](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-policy.png) | Raise the new probability to 100%. Change advantage from four to minus four. | The clipped score goes from 4.8 to −8. The plateau switches sides when the sign changes. |
+| [Audit](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-audit.png) | Match the candidate probability to the logger, then raise it toward 100%. | The single bridge trip can dominate all nine detours. Inspect how much effective evidence remains. |
+
+All ten tools run locally. The planner assumes a known transition model. The two cliff learners instead update from simulated transitions. The audit uses a fixed ten-trip log and assumes one decision per trip. Its effective sample size reflects concentration of weights and cannot diagnose every source of bias.
+
+### Further reading
+
+- [Spinning Up in Deep RL](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html) introduces trajectories, policies, returns and value functions.
+- [Gymnasium on time limits](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/) explains termination and truncation.
+- [Playing Atari with Deep Reinforcement Learning](https://arxiv.org/abs/1312.5602) and [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461) motivate replay and the separation of selection and evaluation.
+- [Generalized advantage estimation](https://arxiv.org/abs/1506.02438) and [Proximal Policy Optimization](https://arxiv.org/abs/1707.06347) develop two of the policy tools.
+- [Jiang and Li on doubly robust evaluation](https://proceedings.mlr.press/v48/jiang16.html) extend model correction to sequential decisions.
+
 ## Natural Language Processing · 2026-12-30
 
 [Open Natural Language Processing](https://stiwarilbj.github.io/BitLearn/#natural-language-processing) · [Language lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-nlpStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/NLP-interview.png)

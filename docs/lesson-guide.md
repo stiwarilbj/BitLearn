@@ -307,6 +307,12 @@ Keep IDs 2566–2635 in their original order. Edit `src/nlp/lessons.txt` and run
 
 The ten language tools are in `src/nlp/Bench.tsx` with calculations in `models.ts`. The interview guide uses `cases.ts` and links to a lesson from the same unit. Keep those links stable when editing a case. Run `npm test` and `npm run build`. Start `npm run preview`, then pass its URL to `npm run test:nlp -- URL`. Check one edited example, one pinned comparison and one interview with a changed constraint by hand.
 
+## Maintaining Reinforcement Learning
+
+Keep IDs 2636–2685 in their original order. Edit `src/rl/lessons.txt` and run `python3 scripts/rl-lessons.py` to regenerate `outline.json` and `examples.json`. Inspect the resulting changes to both files. Each example needs two independent inputs, a readable calculation, two worked settings and a result the learner can reach. Keep the short editor prompt and reference in `src/rl/pages.ts` aligned with the code. Check the drawing in `Frame.tsx` at both ends of each input range.
+
+The ten rover tools are in `src/rl/Bench.tsx` with calculations in `models.ts`. The interview guide uses `cases.ts` and links to a lesson from the same unit. Keep those links stable when editing a case. Run `npm test` and `npm run build`. Start `npm run preview`, then pass its URL to `npm run test:rl -- URL`. Check one edited example, one pinned comparison and one interview with a changed constraint by hand.
+
 ## Before you publish
 
 Run `npm test` and `npm run build`, then the browser suite of the course you changed. `npm run test:sims 40 48` tries the simulators in lessons 40 to 48, and without numbers it tries them all. `npm run test:runner` tests the code editor, and `tests/run.test.mjs` runs every program before and after its change. `tests/pages.test.mjs` checks the mix of pages, page lengths, defined terms, variety, and each interactive part at every setting. It also makes sure that no page asks for an answer. Then open a few lessons on a phone-sized screen in both themes and read them as a student would.
