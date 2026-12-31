@@ -4,6 +4,40 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Software Testing · 2026-12-31
+
+[Open Software Testing](https://stiwarilbj.github.io/BitLearn/#software-testing) · [Testing lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-qaStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-interview.png)
+
+### How to read a lesson
+
+In [A ticket at the wrong price](https://stiwarilbj.github.io/BitLearn/#lesson/2686), a twelve-year-old has been charged the adult fare one year early. Run the original editor at age twelve. Change the machine comparison to include equality and run again. Move to age thirteen and see why a passing check outside the boundary provides little evidence about the fix.
+
+Each grid stores 81 results from the original Python calculation so you can move across it instantly. The adjacent illustration tracks the selected inputs. Editing the program runs your version locally, leaving the original grid intact as a baseline. The quick reference explains the rule and where it breaks down.
+
+### Eight experiments in the testing lab
+
+| View | Try this | What to look for |
+| --- | --- | --- |
+| [Tickets](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-tickets.png) | Save age twelve. Switch from a strict to an inclusive comparison. | Eleven and thirteen pass in both versions. The saved boundary test now turns green. Move the cutoff and update the suite. |
+| [Pairs](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-pairs.png) | Clear the selections and build a four launch matrix. Compare with Show four launches. | A launch covers three pairs. Four well chosen launches reach all twelve pairs while leaving four triples untested. |
+| [Fixtures](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-fixtures.png) | Reverse the order twice. Advance time to five minutes, then try fresh coaches. | Both waiting and isolation can turn the test green. Only isolation removes the dependency on time and order. |
+| [Mutants](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-mutants.png) | Add ages twelve and thirteen. Read the K marks in each row. | The first three changes can be detected. Less than thirteen and at most twelve agree for integer ages. |
+| [Shrink](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-shrink.png) | Delete a gold stop, then shrink one step at a time. Switch routes. | Each accepted deletion preserves the identity of the first duplicate. A route with another duplicate can fail for a different reason. |
+| [Contract](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-contract.png) | Send a v2 message to a v1 reader. Reject extras, then change cents to a string. | A strict old reader objects to currency. A tolerant reader still requires whole cents. This lightweight JSON validator checks a teaching contract. |
+| [Race](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-race.png) | Choose Race both. Switch between the stale write and an atomic check. | The schedule stays fixed. See two receipts become one. Try a serial order next. This models interleavings without running real threads. |
+| [Pipeline](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-pipeline.png) | Run serially, then move Booking to a second worker by pressing it. | With the starting durations, elapsed time falls from 35 to 25 seconds. Watch total busy time increase as the extra worker starts. |
+
+These experiments run in the browser. The numbers describe the example system. Release thresholds and independent failure rates are assumptions to challenge in the interviews.
+
+### Further reading
+
+- [NIST SP 800-142](https://csrc.nist.gov/pubs/sp/800/142/final) covers combinatorial testing and interactions among factors.
+- [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html) explains setup, scope and teardown.
+- [PIT mutation testing](https://pitest.org/quickstart/basic_concepts/) shows how to interpret mutation outcomes.
+- [Hypothesis tutorial](https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html) introduces generated inputs and shrinking.
+- [Pact](https://docs.pact.io/getting_started/how_pact_works) describes contract testing between consumers and providers.
+- [The Site Reliability Workbook](https://sre.google/workbook/canarying-releases/) explains canary deployments and evaluation.
+
 ## Reinforcement Learning · 2026-12-30
 
 [Open Reinforcement Learning](https://stiwarilbj.github.io/BitLearn/#reinforcement-learning) · [Rover lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-rlStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/RL-interview.png)

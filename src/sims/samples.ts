@@ -39,9 +39,9 @@ export function plot(e: Example, row: number, at: number, reference?: number): A
       : { overlay: e.grid[reference], baseline: name(e.y) + ' ' + e.ys[reference] }),
   }
 }
-export function samples<T extends Example, A extends 'pickFrame' | 'vectorFrame' | 'retrievalFrame' | 'nlpFrame' | 'rlFrame'>(
+export function samples<T extends Example, A extends 'pickFrame' | 'vectorFrame' | 'retrievalFrame' | 'nlpFrame' | 'rlFrame' | 'qaFrame'>(
   examples: T[],
-  studio: 'recStudio' | 'vecStudio' | 'irStudio' | 'nlpStudio' | 'rlStudio',
+  studio: 'recStudio' | 'vecStudio' | 'irStudio' | 'nlpStudio' | 'rlStudio' | 'qaStudio',
   art: A,
 ) {
   function target(index: number) {

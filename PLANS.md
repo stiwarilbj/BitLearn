@@ -2,6 +2,89 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 36 · Software Testing
+
+[Open Software Testing](https://stiwarilbj.github.io/BitLearn/#software-testing) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/software-testing) · [Visual guide](DESIGN-AND-REFERENCES.md#software-testing--2026-12-31)
+
+Follow one booking system from a wrong fare to a staged release. Use these pin settings to save one result and compare it with a second run. Each unit also has an experiment in the [Testing lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-qaStudio) and a 45-minute interview. All activities are optional.
+
+### 1. What makes a test convincing?
+
+**Interview** · [A green checkout that overbills](https://stiwarilbj.github.io/BitLearn/#labs/qa-0) · A grocery chain added a bag fee per order. A family sends two receipts with the same fee repeated on every line. Checkout checks still pass. Revisit [The green test that missed a fee](https://stiwarilbj.github.io/BitLearn/#lesson/2688) for the calculation.
+
+- [A ticket at the wrong price](https://stiwarilbj.github.io/BitLearn/#lesson/2686) · Pin age at 14 and cutoff at 14. Trace the ages where the machine overcharges.
+- [One booking, three steps](https://stiwarilbj.github.io/BitLearn/#lesson/2687) · Pin requested at 8 and available at 3. Find the largest request that fits exactly.
+- [The green test that missed a fee](https://stiwarilbj.github.io/BitLearn/#lesson/2688) · Pin tickets at 7 and fee at 4. Find a passing positive payment with a large error.
+- [A receipt that stays fixed](https://stiwarilbj.github.io/BitLearn/#lesson/2689) · Pin returns at 1 and singles at 1. Find the smallest basket with a loss.
+- [How high should the test run?](https://stiwarilbj.github.io/BitLearn/#lesson/2690) · Pin journeys at 2 and seconds at 9. Hold the total under thirty seconds while keeping a journey.
+
+### 2. Choose cases that expose mistakes
+
+**Interview** · [A release matrix too big to run](https://stiwarilbj.github.io/BitLearn/#labs/qa-1) · A mobile wallet ships on three operating systems in five locales with four payment rails. The team has time for twenty cold launches before the deadline. Revisit [Cover pairs without every trip](https://stiwarilbj.github.io/BitLearn/#lesson/2693) for the calculation.
+
+- [Right on the group limit](https://stiwarilbj.github.io/BitLearn/#lesson/2691) · Pin size at 8 and limit at 8. Find the failing boundary for three different limits.
+- [When two refund rules overlap](https://stiwarilbj.github.io/BitLearn/#lesson/2692) · Pin hours at 2 and delay at 60. Locate the smallest delay that overrides a late request.
+- [Cover pairs without every trip](https://stiwarilbj.github.io/BitLearn/#lesson/2693) · Pin devices at 7 and locales at 4. Find where device and language pairs dominate.
+- [A ticket cannot board twice](https://stiwarilbj.github.io/BitLearn/#lesson/2694) · Pin scans at 9 and tickets at 2. Make exactly three scans hit already boarded tickets.
+- [Spend the next testing hour](https://stiwarilbj.github.io/BitLearn/#lesson/2695) · Pin incidents at 2 and cost at 80. Find two combinations with the same expected loss.
+
+### 3. Control the environment
+
+**Interview** · [The coupon that expires during CI](https://stiwarilbj.github.io/BitLearn/#labs/qa-2) · A shopping cart test waits five minutes for a coupon to expire. It still fails intermittently when the worker queue is busy. Revisit [Freeze the station clock](https://stiwarilbj.github.io/BitLearn/#lesson/2697) for the calculation.
+
+- [The test that only fails second](https://stiwarilbj.github.io/BitLearn/#lesson/2696) · Pin sold at 3 and stock at 7. Find the point where extra sales stop increasing leakage.
+- [Freeze the station clock](https://stiwarilbj.github.io/BitLearn/#lesson/2697) · Pin elapsed at 5 and lifetime at 6. Place the clock exactly at expiry and move one minute back.
+- [A bank with scripted replies](https://stiwarilbj.github.io/BitLearn/#lesson/2698) · Pin failures at 3 and attempts at 7. Find the minimum successful budget after three errors.
+- [Count the calls that matter](https://stiwarilbj.github.io/BitLearn/#lesson/2699) · Pin orders at 3 and retries at 3. Create six duplicate calls in two different ways.
+- [When a fake accepts duplicates](https://stiwarilbj.github.io/BitLearn/#lesson/2700) · Pin writes at 8 and keys at 3. Find the first write that separates the two stores.
+
+### 4. What did the suite actually detect?
+
+**Interview** · [Perfect branch coverage, rejected credits](https://stiwarilbj.github.io/BitLearn/#labs/qa-3) · A storage service rejects uploads exactly at the advertised quota. The dashboard reports every branch exercised. Your team owns the release gate. Revisit [Two branches and a hidden bug](https://stiwarilbj.github.io/BitLearn/#lesson/2701) for the calculation.
+
+- [Two branches and a hidden bug](https://stiwarilbj.github.io/BitLearn/#lesson/2701) · Pin radius at 8 and offset at 8. Hit equality without moving the first input.
+- [Which condition changed the verdict?](https://stiwarilbj.github.io/BitLearn/#lesson/2702) · Pin members at 7 and valid at 2. Build one roster for each direction of imbalance.
+- [Seed a mistake on purpose](https://stiwarilbj.github.io/BitLearn/#lesson/2703) · Pin tested at 3 and mutants at 7. Kill every distinct change with the smallest suite.
+- [An impossible score](https://stiwarilbj.github.io/BitLearn/#lesson/2704) · Pin killed at 3 and equivalent at 7. Find a score that changes after reviewing equivalence.
+- [What a second test adds](https://stiwarilbj.github.io/BitLearn/#lesson/2705) · Pin first at 2 and second at 8. Find two expensive suites with zero added detection.
+
+### 5. Generate better evidence
+
+**Interview** · [A duplicate in a thousand events](https://stiwarilbj.github.io/BitLearn/#labs/qa-4) · A billing importer credits a repeated event twice. The first failing generated batch contains a thousand records, and the generator has already changed. Revisit [Shrink the failing basket](https://stiwarilbj.github.io/BitLearn/#lesson/2708) for the calculation.
+
+- [A ticket code should come back](https://stiwarilbj.github.io/BitLearn/#lesson/2706) · Pin number at 175 and base at 4. Locate the first sampled collision for base ten.
+- [Will random inputs reach the bug?](https://stiwarilbj.github.io/BitLearn/#lesson/2707) · Pin draws at 90 and rare percent at 1. Reduce the chance of a miss below five percent.
+- [Shrink the failing basket](https://stiwarilbj.github.io/BitLearn/#lesson/2708) · Pin extras at 7 and copies at 4. Keep the same witness while changing the original size.
+- [A fare that depends on order](https://stiwarilbj.github.io/BitLearn/#lesson/2709) · Pin cheap at 3 and premium at 17. Find two distinct baskets with the same gap.
+- [Two engines, one trip](https://stiwarilbj.github.io/BitLearn/#lesson/2710) · Pin distance at 7 and block at 5. Find the distances where both implementations agree.
+
+### 6. Check the seams between services
+
+**Interview** · [A payout after a lost response](https://stiwarilbj.github.io/BitLearn/#labs/qa-5) · A courier app times out while paying a driver and automatically resends the payout request. Support sees duplicate transfers. Revisit [A retry without a second charge](https://stiwarilbj.github.io/BitLearn/#lesson/2713) for the calculation.
+
+- [A receipt missing a field](https://stiwarilbj.github.io/BitLearn/#lesson/2711) · Pin present at 2 and required at 7. Find the smallest payload a tolerant reader accepts.
+- [Roll out readers before writers](https://stiwarilbj.github.io/BitLearn/#lesson/2712) · Pin writers at 6 and readers at 2. Upgrade every writer without exposing an old reader.
+- [A retry without a second charge](https://stiwarilbj.github.io/BitLearn/#lesson/2713) · Pin deliveries at 8 and distinct keys at 4. Keep one charge while increasing delivery count.
+- [What survives a failed transaction?](https://stiwarilbj.github.io/BitLearn/#lesson/2714) · Pin completed at 7 and protected at 2. Find the earliest failure point that leaks a write.
+
+### 7. Failures that depend on timing
+
+**Interview** · [Two carts claim one console](https://stiwarilbj.github.io/BitLearn/#labs/qa-6) · A flash sale occasionally issues two pickup codes for the last console. Inventory never goes below zero. The team cannot reproduce it locally. Revisit [The last seat sold twice](https://stiwarilbj.github.io/BitLearn/#lesson/2715) for the calculation.
+
+- [The last seat sold twice](https://stiwarilbj.github.io/BitLearn/#lesson/2715) · Pin buyers at 8 and seats at 2. Force three excess sales with the fewest buyers.
+- [Wait for a signal](https://stiwarilbj.github.io/BitLearn/#lesson/2716) · Pin ready ms at 6 and interval at 3. Make a ready receipt miss the deadline of six.
+- [One flaky check turns a build red](https://stiwarilbj.github.io/BitLearn/#lesson/2717) · Pin checks at 90 and flake percent at 1. Find a suite more likely to fail than pass.
+- [Measure the slow tail](https://stiwarilbj.github.io/BitLearn/#lesson/2718) · Pin slow at 2 and delay ms at 70. Find the first delayed sample count that changes the result.
+
+### 8. Decide whether to ship
+
+**Interview** · [Should the new checkout expand?](https://stiwarilbj.github.io/BitLearn/#labs/qa-7) · A marketplace exposes a new payment page to five percent of traffic. The team must decide whether to double exposure before a busy evening. Revisit [A release with two gates](https://stiwarilbj.github.io/BitLearn/#lesson/2722) for the calculation.
+
+- [Which checks can we skip?](https://stiwarilbj.github.io/BitLearn/#lesson/2719) · Pin impacted at 8 and selected at 3. Cover every affected check with no extra runs.
+- [Split a suite across workers](https://stiwarilbj.github.io/BitLearn/#lesson/2720) · Pin jobs at 9 and workers at 3. Fit eight jobs into fourteen seconds using the fewest workers.
+- [When retries hide a defect](https://stiwarilbj.github.io/BitLearn/#lesson/2721) · Pin attempts at 3 and failure percent at 60. Find a policy that hides over half of all runs.
+- [A release with two gates](https://stiwarilbj.github.io/BitLearn/#lesson/2722) · Pin errors at 6 and hundreds at 6. Find the first traffic level where three errors pass both gates.
+
 ## Part 35 · Reinforcement Learning
 
 [Open Reinforcement Learning](https://stiwarilbj.github.io/BitLearn/#reinforcement-learning) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/reinforcement-learning) · [Visual guide](DESIGN-AND-REFERENCES.md#reinforcement-learning--2026-12-30)

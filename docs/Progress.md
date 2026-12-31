@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2026-12-30
+**Last updated:** 2026-12-31
 
 ## Courses
 
@@ -43,8 +43,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Information Retrieval and Search Engines | 22 | 154 | 42.86% | 28.57% | 28.57% | 22 | 22 |
 | Natural Language Processing | 70 | 490 | 42.86% | 28.57% | 28.57% | 70 | 70 |
 | Reinforcement Learning | 50 | 350 | 42.86% | 28.57% | 28.57% | 50 | 50 |
+| Software Testing | 37 | 259 | 42.86% | 28.57% | 28.57% | 37 | 37 |
 
-All thirty-five courses are complete. There are 2,685 lessons, 18,713 pages, 4,074 programs you can change and run, and 1,077 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-six courses are complete. There are 2,722 lessons, 18,972 pages, 4,111 programs you can change and run, and 1,078 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -54,6 +55,10 @@ All thirty-five courses are complete. There are 2,685 lessons, 18,713 pages, 4,0
 ## Log
 
 Newest first.
+
+### 2026-12-31
+
+- **Software Testing.** Part 36 adds 37 lessons on behavioral checks, test design, fixtures, mutation, generated inputs, integration, timing and release decisions. It includes eight interactive labs and eight interview cases. [Details](changes/2026-12-31-software-testing.md)
 
 ### 2026-12-30
 

@@ -77,6 +77,16 @@ export type Art =
       y: string
     }
   | {
+      art: 'qaFrame'
+      index: number
+      a: number
+      b: number
+      result: number
+      metric: string
+      x: string
+      y: string
+    }
+  | {
       art: 'nnPlot'
       values: number[]
       xs: number[]

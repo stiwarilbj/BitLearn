@@ -1,0 +1,105 @@
+.qa-lab {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.qa-lab [hidden] {
+  display: none;
+}
+.qa-lab .nn-bar select {
+  max-width: 100%;
+  min-width: 0;
+}
+.qa-lab .nn-lab p {
+  margin: 0;
+  line-height: 1.5;
+}
+.qa-chart {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  background: #f1f4ff;
+  border-radius: 16px;
+}
+.qa-note {
+  padding: 0.7em;
+  background: color-mix(in srgb, #9981ed 15%, var(--bg));
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 650;
+}
+.qa-chips {
+  display: flex;
+  gap: 0.45em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.qa-chips button,
+.qa-chips span,
+.qa-cell {
+  padding: 0.55em;
+  border-radius: 9px;
+  border: 0;
+  font: inherit;
+  font-size: 0.94em;
+  font-weight: 650;
+  color: #18223a;
+  min-width: 0;
+}
+.qa-chips button {
+  cursor: pointer;
+}
+.qa-chips button:hover {
+  box-shadow: inset 0 0 0 2px #18223a;
+}
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4em;
+}
+.qa-grid.qa-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.qa-grid button.sim-do {
+  white-space: normal;
+  font-size: 0.9em;
+  line-height: 1.35;
+  padding: 0.5em 0.25em;
+}
+.qa-cell {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3em;
+  margin: 0.35em 0;
+  align-items: center;
+}
+.qa-json {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  background: #18223a;
+  border-radius: 14px;
+  padding: 0.85em;
+  color: white;
+  font:
+    1em/1.5 ui-monospace,
+    monospace;
+  border: 0;
+}
+.qa-lab .sim-do:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+@container (max-width:430px) {
+  .qa-lab .nn-bar .sim-do,
+  .qa-grid button.sim-do {
+    font-size: 0.83em;
+    padding: 0.5em;
+  }
+  .qa-cell {
+    font-size: 0.78em;
+    display: grid;
+    justify-content: center;
+    text-align: center;
+  }
+}

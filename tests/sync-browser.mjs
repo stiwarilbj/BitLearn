@@ -206,6 +206,7 @@ try {
     [2565, 'information-retrieval-and-search-engines'],
     [2635, 'natural-language-processing'],
     [2685, 'reinforcement-learning'],
+    [2722, 'software-testing'],
     [2386, 'neural-networks'],
     [2256, 'software-architecture'],
     [2124, 'distributed-systems-architecture-and-design'],
@@ -281,6 +282,9 @@ try {
   await click(third, 'Distributed Systems Architecture and Design')
   await third.getByText(/1 of 111/).waitFor()
   await third.locator('.row').getByText('Put it together · First light').waitFor()
+  await click(third, 'Software Testing')
+  await third.getByText(/1 of 37/).waitFor()
+  await third.locator('.row').getByText(/A release with two gates/).waitFor()
   await click(third, 'Reinforcement Learning')
   await third.getByText(/1 of 50/).waitFor()
   await third.locator('.row').getByText(/A release with a limit/).waitFor()
@@ -302,7 +306,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all 35 courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 36 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

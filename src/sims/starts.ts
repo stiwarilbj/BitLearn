@@ -8,6 +8,7 @@ export const starts: Sims = {
   irStudio: {},
   nlpStudio: {},
   rlStudio: {},
+  qaStudio: {},
   nnSurface: {},
   saPath: {},
   saCosts: {},
