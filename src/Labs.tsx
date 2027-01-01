@@ -46,6 +46,7 @@ import {
   nlp,
   rl,
   qa,
+  unix,
   databases,
   type Course,
 } from './courses'
@@ -94,6 +95,7 @@ import { retrievalLinks } from './retrieval/course'
 import { nlpLinks } from './nlp/course'
 import { rlLinks } from './rl/course'
 import { qaLinks } from './qa/course'
+import { unixLinks } from './unix/course'
 import { VisionIcon } from './vision/Art'
 import { PicksIcon } from './picks/Art'
 import { VectorsIcon } from './vectors/Art'
@@ -101,6 +103,7 @@ import { RetrievalIcon } from './retrieval/Art'
 import { NlpIcon } from './nlp/Art'
 import { RlIcon } from './rl/Art'
 import { QaIcon } from './qa/Art'
+import { UnixIcon } from './unix/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -136,6 +139,7 @@ const RetrievalStudio = lazy(() => import('./retrieval/Studio'))
 const NlpStudio = lazy(() => import('./nlp/Studio'))
 const RlStudio = lazy(() => import('./rl/Studio'))
 const QaStudio = lazy(() => import('./qa/Studio'))
+const UnixStudio = lazy(() => import('./unix/Studio'))
 const SystemsStudio = lazy(() => import('./systems/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
@@ -274,6 +278,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <QaStudio key={slug} unit={Number(slug.slice(3))} />
+      </Suspense>
+    )
+  if (slug && /^unix-[0-9]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <UnixStudio key={slug} unit={Number(slug.slice(5))} />
       </Suspense>
     )
   if (slug && /^systems-(\d|1[0-3])$/.test(slug))
@@ -572,6 +582,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + qa.path)}>
         <Network /> Testing concept map <ArrowRight />
+      </button>
+      <h2>{unix.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/unix-0')}>
+        <UnixIcon unit={0} job /> Unix interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + unix.path)}>
+        <Network /> Unix concept map <ArrowRight />
       </button>
       <h2>{versions.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/git-0')}>
@@ -912,7 +929,9 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
                                                                         ? rlLinks
                                                                         : course === qa
                                                                           ? qaLinks
-                                                                          : machineLinks
+                                                                          : course === unix
+                                                                            ? unixLinks
+                                                                            : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

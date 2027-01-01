@@ -4,6 +4,41 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Linux and Unix Internals · 2026-12-31
+
+[Open Linux and Unix Internals](https://stiwarilbj.github.io/BitLearn/#linux-and-unix-internals) · [Unix lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-unixStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-interview.png)
+
+### How to read a lesson
+
+In [One read or a hundred?](https://stiwarilbj.github.io/BitLearn/#lesson/2723), the parser reads 20 bytes through a five-byte buffer. Follow the groups of five in the diagram. Double the buffer in the Python editor to cut four data calls to two. Choose Reads in the lab to see why a real loop might issue an additional call to discover EOF.
+
+Each grid stores 81 results from the original Python calculation so you can move across it instantly. The adjacent illustration tracks the selected inputs. Editing the program runs your version locally, leaving the original grid intact as a baseline. The quick reference explains the rule and where it breaks down.
+
+### Ten experiments in the Unix lab
+
+| View | Try this | What to look for |
+| --- | --- | --- |
+| [Reads](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-reads.png) | Run to EOF with the default four-byte buffer. Reduce the return cap to three and repeat. | Six short transfers and an EOF probe replace four full transfers and an EOF probe. Inspect the return values. |
+| [Children](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-children.png) | Fork two children, exec the first and fail the second. Wait for the second PID. | Exec preserves identity. The failed worker leaves a zombie until the parent collects status seven. |
+| [Handles](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-handles.png) | Alternate reads on descriptors three and four. Replay with Open twice. | The duplicate starts at D. A separate open starts at A. Inspect both file positions after one read. |
+| [Links](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-links.png) | Remove both names then close the reader. | Eight MiB stay held by a file with no remaining directory entry until its last reference goes away. |
+| [Pipes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-pipes.png) | Fill all six slots and try sending another pair. Close both writers and drain the pipe. | The sender encounters backpressure. The reader receives ordered pairs before its final zero. |
+| [CPU](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-cpu.png) | Set equal weights and put B to sleep for ticks five through ten. | A can run while B sleeps. Compare normalized service when B returns. The model deliberately simplifies Linux scheduling. |
+| [Pages](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-pages.png) | Write to one page twice and then to another page. | Three writes need two private copies. Inspect the difference between resident and proportional size. |
+| [Events](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-events.png) | Push eight bytes, read three, then wait again. Replay in level mode. | Five unread bytes remain either way. Only the level model immediately offers another callback. |
+| [Modes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-modes.png) | Start with File defaults. Toggle the read bit for Others in the mask. | The created mode moves from 0644 to 0640. Inspect the binary rows to see why. |
+| [Quota](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-quota.png) | Compare four workers with one using sixty CPU milliseconds per period. | Parallel workers run out after fifteen wall milliseconds. Scrub the timeline through a refill and inspect the new budget. |
+
+The browser runs Python locally and simulates operating system behavior. These examples never fork host processes, modify permissions or inspect your machine. Linux-specific facilities such as epoll, cgroup v2 and procfs may differ on other Unix systems.
+
+### Further reading
+
+- Linux manual pages for [read](https://man7.org/linux/man-pages/man2/read.2.html), [fork](https://man7.org/linux/man-pages/man2/fork.2.html), [wait](https://man7.org/linux/man-pages/man2/wait.2.html) and [dup](https://man7.org/linux/man-pages/man2/dup.2.html) explain the return values and shared state in the first three labs.
+- The kernel [VFS guide](https://docs.kernel.org/filesystems/vfs.html) and [fsync](https://man7.org/linux/man-pages/man2/fsync.2.html) describe names, objects and persistence.
+- [Pipes](https://man7.org/linux/man-pages/man7/pipe.7.html), [signals](https://man7.org/linux/man-pages/man7/signal.7.html) and [epoll](https://man7.org/linux/man-pages/man7/epoll.7.html) cover EOF, pending notifications and readiness.
+- [Mapping memory](https://man7.org/linux/man-pages/man2/mmap.2.html) and [umask](https://man7.org/linux/man-pages/man2/umask.2.html) cover private mappings and creation rights.
+- Review [cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) and [pressure stall information](https://docs.kernel.org/accounting/psi.html) for the final incident exercises.
+
 ## Software Testing · 2026-12-31
 
 [Open Software Testing](https://stiwarilbj.github.io/BitLearn/#software-testing) · [Testing lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-qaStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/QA-interview.png)

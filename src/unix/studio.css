@@ -1,0 +1,146 @@
+.unix-lab {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.unix-lab [hidden] {
+  display: none;
+}
+.unix-lab .nn-bar select {
+  max-width: 100%;
+  min-width: 0;
+}
+.unix-lab .nn-lab p {
+  margin: 0;
+  line-height: 1.5;
+}
+.unix-chart {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  background: #f1f4ff;
+  border-radius: 16px;
+}
+.unix-note {
+  padding: 0.7em;
+  background: color-mix(in srgb, #9981ed 15%, var(--bg));
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 650;
+}
+.unix-chips {
+  display: flex;
+  gap: 0.45em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.unix-chips button,
+.unix-chips span,
+.unix-cell {
+  padding: 0.55em;
+  border-radius: 9px;
+  border: 0;
+  font: inherit;
+  font-size: 0.94em;
+  font-weight: 650;
+  color: #18223a;
+  min-width: 0;
+}
+.unix-chips button {
+  cursor: pointer;
+}
+.unix-chips button:hover {
+  box-shadow: inset 0 0 0 2px #18223a;
+}
+.unix-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4em;
+}
+.unix-grid.unix-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.unix-grid button.sim-do {
+  white-space: normal;
+  font-size: 0.9em;
+  line-height: 1.35;
+  padding: 0.5em 0.25em;
+}
+.unix-cell {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3em;
+  margin: 0.35em 0;
+  align-items: center;
+}
+.unix-lab .sim-do:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+@container (max-width:430px) {
+  .unix-lab .nn-bar .sim-do,
+  .unix-grid button.sim-do {
+    font-size: 0.83em;
+    padding: 0.5em;
+  }
+  .unix-cell {
+    font-size: 0.78em;
+    display: grid;
+    justify-content: center;
+    text-align: center;
+  }
+}
+.unix-bits {
+  text-align: center;
+}
+.unix-bits small {
+  display: block;
+  margin: 4px 0;
+}
+.unix-bits button,
+.unix-bits span {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 6px;
+  width: 31%;
+  max-width: 46px;
+  margin: 1%;
+  height: 37px;
+  font: bold 16px monospace;
+  color: #18223a;
+}
+.unix-bits button {
+  cursor: pointer;
+}
+.unix-bits button:hover {
+  box-shadow: inset 0 0 0 2px #18223a;
+}
+.unix-bits [aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.unix-inspect {
+  min-width: 0;
+}
+.unix-inspect summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 6px;
+}
+.unix-inspect pre {
+  color: #8cf3d7;
+  background: #18223a;
+  white-space: pre-wrap;
+  border-radius: 12px;
+  font:
+    0.96em/1.6 ui-monospace,
+    monospace;
+  text-align: left;
+  padding: 12px;
+}
+.unix-inspect p {
+  font-size: 0.96em;
+  text-align: left;
+}

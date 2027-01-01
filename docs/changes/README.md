@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2026-12-31 | [Linux and Unix Internals](2026-12-31-linux-and-unix-internals.md) | 50 lessons, 350 pages, editable Python, ten Unix tools and ten interviews |
 | 2026-12-31 | [Software Testing](2026-12-31-software-testing.md) | 37 lessons, 259 pages, editable Python, eight testing tools and eight interviews |
 | 2026-12-30 | [Reinforcement Learning](2026-12-30-reinforcement-learning.md) | 50 lessons, 350 pages, editable Python, ten rover tools and ten interviews |
 | 2026-12-30 | [Natural Language Processing](2026-12-30-natural-language-processing.md) | 70 lessons, 490 pages, editable Python, ten language tools and ten interviews |

@@ -44,8 +44,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Natural Language Processing | 70 | 490 | 42.86% | 28.57% | 28.57% | 70 | 70 |
 | Reinforcement Learning | 50 | 350 | 42.86% | 28.57% | 28.57% | 50 | 50 |
 | Software Testing | 37 | 259 | 42.86% | 28.57% | 28.57% | 37 | 37 |
+| Linux and Unix Internals | 50 | 350 | 42.86% | 28.57% | 28.57% | 50 | 50 |
 
-All thirty-six courses are complete. There are 2,722 lessons, 18,972 pages, 4,111 programs you can change and run, and 1,078 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-seven courses are complete. There are 2,772 lessons, 19,322 pages, 4,161 programs you can change and run, and 1,079 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -58,6 +59,7 @@ Newest first.
 
 ### 2026-12-31
 
+- **Linux and Unix Internals.** Part 37 adds 50 lessons on system calls, process lifetimes, descriptors, files, pipes, scheduling, memory, sockets, permissions and incident diagnosis. It includes ten interactive labs and ten interview cases. [Details](changes/2026-12-31-linux-and-unix-internals.md)
 - **Software Testing.** Part 36 adds 37 lessons on behavioral checks, test design, fixtures, mutation, generated inputs, integration, timing and release decisions. It includes eight interactive labs and eight interview cases. [Details](changes/2026-12-31-software-testing.md)
 
 ### 2026-12-30

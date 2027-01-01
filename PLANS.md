@@ -2,6 +2,112 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 37 · Linux and Unix Internals
+
+[Open Linux and Unix Internals](https://stiwarilbj.github.io/BitLearn/#linux-and-unix-internals) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/linux-and-unix-internals) · [Visual guide](DESIGN-AND-REFERENCES.md#linux-and-unix-internals--2026-12-31)
+
+Follow a request from a library buffer into the kernel, then investigate real service symptoms with small, deterministic models. Use these pin settings to save one result and compare it with a second run. Each unit also has an experiment in the [Unix lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-unixStudio) and a 45-minute interview. All activities are optional.
+
+### 1. Across the kernel boundary
+
+**Interview** · [The duplicated invoice prefix](https://stiwarilbj.github.io/BitLearn/#labs/unix-0) · After a transport library change, a warehouse occasionally prints the first few characters of a shipping reference twice. The job log records one invoice submission. Revisit [Resume a partial write](https://stiwarilbj.github.io/BitLearn/#lesson/2725) for the calculation.
+
+- [One read or a hundred?](https://stiwarilbj.github.io/BitLearn/#lesson/2723) · Pin payload at 32 and buffer at 4. Locate the first plateau in call count.
+- [The missing suffix](https://stiwarilbj.github.io/BitLearn/#lesson/2724) · Pin requested at 9 and available at 2. Find the line where a whole header fits.
+- [Resume a partial write](https://stiwarilbj.github.io/BitLearn/#lesson/2725) · Pin message at 8 and sent at 7. Compare duplication for two message sizes.
+- [Interrupted before progress](https://stiwarilbj.github.io/BitLearn/#lesson/2726) · Pin blocks at 6 and interruptions at 3. Hold deliveries steady while interruptions rise.
+- [Time that jumps](https://stiwarilbj.github.io/BitLearn/#lesson/2727) · Pin elapsed at 2 and clock step at 16. Separate elapsed work from calendar adjustments.
+
+### 2. Processes from birth to exit
+
+**Interview** · [A supervisor that runs out of PIDs](https://stiwarilbj.github.io/BitLearn/#labs/unix-1) · A video conversion service refuses new jobs after a burst. The process list is crowded with finished converters marked Z. Restarting clears the symptom temporarily. Revisit [Who collects the status?](https://stiwarilbj.github.io/BitLearn/#lesson/2730) for the calculation.
+
+- [Both sides of fork](https://stiwarilbj.github.io/BitLearn/#lesson/2728) · Pin parents at 3 and rounds at 5. Trace how another generation changes the slope.
+- [Replace the running image](https://stiwarilbj.github.io/BitLearn/#lesson/2729) · Pin handles at 9 and flagged at 2. Find when the replacement inherits nothing extra.
+- [Who collects the status?](https://stiwarilbj.github.io/BitLearn/#lesson/2730) · Pin exited at 9 and waits at 1. Find the backlog after a burst of exits.
+- [A parent disappears](https://stiwarilbj.github.io/BitLearn/#lesson/2731) · Pin children at 7 and finished at 3. Trace the remaining live family as exits accumulate.
+- [Decode a pipeline failure](https://stiwarilbj.github.io/BitLearn/#lesson/2732) · Pin upstream at 7 and downstream at 0. Identify the row that exposes upstream errors.
+
+### 3. What a descriptor points to
+
+**Interview** · [Two readers skip alternating rows](https://stiwarilbj.github.io/BitLearn/#labs/unix-2) · A billing service validates and exports the same immutable file concurrently. Each output is missing different rows even though both routines start at zero. Revisit [Two handles, one cursor](https://stiwarilbj.github.io/BitLearn/#lesson/2734) for the calculation.
+
+- [Reuse the lowest slot](https://stiwarilbj.github.io/BitLearn/#lesson/2733) · Pin occupied at 7 and released at 2. Find when standard input could be reused.
+- [Two handles, one cursor](https://stiwarilbj.github.io/BitLearn/#lesson/2734) · Pin first at 3 and second at 7. Measure how far the original cursor moves.
+- [Read without seeking](https://stiwarilbj.github.io/BitLearn/#lesson/2735) · Pin position at 7 and length at 5. Find the short return near the file end.
+- [Redirect standard output](https://stiwarilbj.github.io/BitLearn/#lesson/2736) · Pin original at 8 and redirected at 2. Separate total output from the file share.
+- [Running out of handles](https://stiwarilbj.github.io/BitLearn/#lesson/2737) · Pin soft limit at 6 and busy at 10. Locate exhausted limits with existing high handles.
+
+### 4. Names, files and durability
+
+**Interview** · [The missing gigabytes](https://stiwarilbj.github.io/BitLearn/#labs/unix-3) · A logging node reports a full volume. Directory totals fall after rotation yet free space barely changes. A collector still writes successfully. Revisit [Deleted but still open](https://stiwarilbj.github.io/BitLearn/#lesson/2740) for the calculation.
+
+- [Walking a pathname](https://stiwarilbj.github.io/BitLearn/#lesson/2738) · Pin depth at 9 and cached at 2. Find when an entire path is warm.
+- [Many names for one file](https://stiwarilbj.github.io/BitLearn/#lesson/2739) · Pin names at 7 and removed at 7. Follow the last reachable name to deletion.
+- [Deleted but still open](https://stiwarilbj.github.io/BitLearn/#lesson/2740) · Pin file mib at 8 and readers at 0. Contrast one reader with no reader.
+- [Holes in a sparse file](https://stiwarilbj.github.io/BitLearn/#lesson/2741) · Pin gap kib at 24 and data kib at 6. Measure logical growth with a fixed payload.
+- [Crash after rename](https://stiwarilbj.github.io/BitLearn/#lesson/2742) · Pin updates at 8 and batch at 3. Find the peaks just before a sync.
+
+### 5. Pipes, signals and terminals
+
+**Interview** · [A build that never finishes](https://stiwarilbj.github.io/BitLearn/#labs/unix-4) · A build runner pipes compiler output to a parser. The compiler exits cleanly, all lines appear, and the parser stays blocked until the runner times out. Revisit [Why EOF never arrives](https://stiwarilbj.github.io/BitLearn/#lesson/2744) for the calculation.
+
+- [Backpressure in a pipe](https://stiwarilbj.github.io/BitLearn/#lesson/2743) · Pin arrivals at 9 and capacity at 3. Locate the first burst that forces waiting.
+- [Why EOF never arrives](https://stiwarilbj.github.io/BitLearn/#lesson/2744) · Pin writers at 8 and queued at 0. Find the single cell where EOF is visible.
+- [A writer loses its reader](https://stiwarilbj.github.io/BitLearn/#lesson/2745) · Pin attempts at 8 and accepted at 2. Compare failures after early and late departures.
+- [Signals that coalesce](https://stiwarilbj.github.io/BitLearn/#lesson/2746) · Pin arrivals at 9 and windows at 3. Measure how many notifications disappear in bursts.
+- [Who receives Control C?](https://stiwarilbj.github.io/BitLearn/#lesson/2747) · Pin members at 7 and ignoring at 2. Compare group size with default terminations.
+
+### 6. Sharing the processor
+
+**Interview** · [High load on an idle host](https://stiwarilbj.github.io/BitLearn/#labs/unix-5) · An image processing fleet triggers a load alarm. CPU utilization stays below thirty percent and the queue of completed jobs stops advancing. Revisit [High load, quiet CPUs](https://stiwarilbj.github.io/BitLearn/#lesson/2752) for the calculation.
+
+- [Who has to wait?](https://stiwarilbj.github.io/BitLearn/#lesson/2748) · Pin runnable at 9 and cores at 4. Locate the onset of CPU contention.
+- [Weights and fair shares](https://stiwarilbj.github.io/BitLearn/#lesson/2749) · Pin weight at 8 and peer at 2. Find several pairs that produce equal service.
+- [Pinned to a busy CPU](https://stiwarilbj.github.io/BitLearn/#lesson/2750) · Pin workers at 9 and allowed at 2. Discover how idle capacity can coexist with waiting.
+- [Paying for switches](https://stiwarilbj.github.io/BitLearn/#lesson/2751) · Pin slice ms at 1 and switch us at 90. Compare overhead at opposite slice lengths.
+- [High load, quiet CPUs](https://stiwarilbj.github.io/BitLearn/#lesson/2752) · Pin ready at 1 and blocked at 7. Build two equal totals with opposite causes.
+
+### 7. Mapping and reclaiming memory
+
+**Interview** · [The expensive worker fork](https://stiwarilbj.github.io/BitLearn/#labs/unix-6) · A template service preloads a large model then forks workers. Memory initially looks stable and climbs sharply when workers begin handling requests. Revisit [Copy on first write](https://stiwarilbj.github.io/BitLearn/#lesson/2754) for the calculation.
+
+- [A mapping is a promise](https://stiwarilbj.github.io/BitLearn/#lesson/2753) · Pin mapped at 9 and touched at 2. Separate address space from resident bytes.
+- [Copy on first write](https://stiwarilbj.github.io/BitLearn/#lesson/2754) · Pin shared at 8 and writes at 6. Compare additional copies with the inherited footprint.
+- [Faults without disk reads](https://stiwarilbj.github.io/BitLearn/#lesson/2755) · Pin faults at 8 and warm at 2. Trace the cold tail as the cache grows.
+- [When a working set spills](https://stiwarilbj.github.io/BitLearn/#lesson/2756) · Pin pages at 7 and frames at 6. Find the first entirely warm second pass.
+- [The writeback backlog](https://stiwarilbj.github.io/BitLearn/#lesson/2757) · Pin dirty rate at 8 and flush rate at 2. Identify combinations that accumulate debt.
+
+### 8. Sockets and event loops
+
+**Interview** · [A socket stalls after one packet](https://stiwarilbj.github.io/BitLearn/#labs/unix-7) · A relay switched to edge-triggered epoll. Small messages work but a large response stalls after the first chunk until another packet arrives. Revisit [The lost wakeup illusion](https://stiwarilbj.github.io/BitLearn/#lesson/2761) for the calculation.
+
+- [A stream has no records](https://stiwarilbj.github.io/BitLearn/#lesson/2758) · Pin record at 3 and buffer at 7. Find read sizes that end between frames.
+- [Waiting to be accepted](https://stiwarilbj.github.io/BitLearn/#lesson/2759) · Pin arrivals at 9 and backlog at 3. Find the smallest capacity that absorbs a burst.
+- [Inspect every entry?](https://stiwarilbj.github.io/BitLearn/#lesson/2760) · Pin watched at 9 and ready at 1. Compare a sparse chat room with a busy one.
+- [The lost wakeup illusion](https://stiwarilbj.github.io/BitLearn/#lesson/2761) · Pin queued at 9 and read size at 3. Discover when returning early strands input.
+- [A fair event loop](https://stiwarilbj.github.io/BitLearn/#lesson/2762) · Pin callbacks at 8 and budget ms at 3. Find rounds that exceed a sixteen millisecond target.
+
+### 9. Permissions and isolation
+
+**Interview** · [A report nobody else can read](https://stiwarilbj.github.io/BitLearn/#labs/unix-8) · A batch service writes daily reports. The owner can open them but the analytics group loses access after a launcher change. Existing reports still work. Revisit [What umask removes](https://stiwarilbj.github.io/BitLearn/#lesson/2764) for the calculation.
+
+- [Choose the right class](https://stiwarilbj.github.io/BitLearn/#lesson/2763) · Pin owner bits at 4 and group bits at 6. Find combinations where only one caller can read.
+- [What umask removes](https://stiwarilbj.github.io/BitLearn/#lesson/2764) · Pin requested at 6 and mask at 2. Locate masks that leave a requested digit intact.
+- [Search every directory](https://stiwarilbj.github.io/BitLearn/#lesson/2765) · Pin directories at 7 and searchable at 3. Find where the last traversal barrier disappears.
+- [Different views of a PID](https://stiwarilbj.github.io/BitLearn/#lesson/2766) · Pin local pid at 4 and base at 80. Compare the same local identity in two tables.
+- [A limit inside a limit](https://stiwarilbj.github.io/BitLearn/#lesson/2767) · Pin parent cap at 3 and child cap at 8. Find when raising the child cap stops helping.
+
+### 10. Reading a production incident
+
+**Interview** · [The hundred millisecond heartbeat](https://stiwarilbj.github.io/BitLearn/#labs/unix-9) · A containerized search API adds workers. Median latency improves, but the slowest requests now arrive in waves close to one hundred milliseconds apart on a quiet host. Revisit [The throttled service](https://stiwarilbj.github.io/BitLearn/#lesson/2772) for the calculation.
+
+- [CPU from two snapshots](https://stiwarilbj.github.io/BitLearn/#lesson/2768) · Pin ticks at 180 and seconds at 1. Find samples that require parallel execution.
+- [Counting a shared library](https://stiwarilbj.github.io/BitLearn/#lesson/2769) · Pin shared mib at 8 and processes at 3. Find the smallest per-worker library charge.
+- [Read volume versus device I/O](https://stiwarilbj.github.io/BitLearn/#lesson/2770) · Pin read mib at 9 and cached mib at 1. Find large reads that need no storage traffic.
+- [Overlapping stalls](https://stiwarilbj.github.io/BitLearn/#lesson/2771) · Pin first ms at 4 and second ms at 7. Compare wall time under pressure with summed waits.
+- [The throttled service](https://stiwarilbj.github.io/BitLearn/#lesson/2772) · Pin workers at 8 and quota ms at 40. Find why more parallelism can worsen tail delay.
+
 ## Part 36 · Software Testing
 
 [Open Software Testing](https://stiwarilbj.github.io/BitLearn/#software-testing) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/software-testing) · [Visual guide](DESIGN-AND-REFERENCES.md#software-testing--2026-12-31)

@@ -5,6 +5,7 @@ import { RetrievalFrame } from '../retrieval/Frame'
 import { NlpFrame } from '../nlp/Frame'
 import { RlFrame } from '../rl/Frame'
 import { QaFrame } from '../qa/Frame'
+import { UnixFrame } from '../unix/Frame'
 import { Plot as NeuralPlot } from '../neural/Plot'
 import { Journey } from '../software/Art'
 import '../software/journey.css'
@@ -391,6 +392,8 @@ export function Illustration({ a }: { a: Art }) {
       return <RlFrame {...a} />
     case 'qaFrame':
       return <QaFrame {...a} />
+    case 'unixFrame':
+      return <UnixFrame {...a} />
     case 'pickFrame':
       return <PickFrame {...a} />
     case 'cvFrame':
