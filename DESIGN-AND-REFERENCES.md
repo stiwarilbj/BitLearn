@@ -4,6 +4,41 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Robotics and Embedded Systems · 2027-01-01
+
+[Open Robotics and Embedded Systems](https://stiwarilbj.github.io/BitLearn/#robotics-and-embedded-systems) · [Robot lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-robotStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-interview.png)
+
+### How to read a lesson
+
+In [From a clock tick to a blink](https://stiwarilbj.github.io/BitLearn/#lesson/2773), the clock runs at five MHz and the divider passes every fifth edge. One timer tick takes one microsecond. Change the Python frequency to eight and run it. The result drops to 0.625 microseconds. In the lab, compare three MHz divided by three with seven MHz divided by seven. Both deliver the original one-microsecond tick.
+
+Each grid stores 81 results from the original Python calculation so you can move across it instantly. The adjacent illustration tracks the selected inputs. Editing the program runs your version locally, leaving the original grid intact as a baseline. The quick reference explains the rule and where it breaks down.
+
+### Eleven experiments in the Robot lab
+
+| View | Try this | What to look for |
+| --- | --- | --- |
+| [Signals](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-signals.png) | Move First poll from zero to four with three high ticks and five ticks per poll. | Every pulse falls between polls. Shorten the gap and check the same pulse train again. |
+| [Scope](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-scope.png) | Switch between nine Hz and its alias at ten samples per second. Then replay nine Hz and oversample. | The gold samples coincide for the two original signals. Faster sampling reveals the extra cycles. |
+| [Buffer](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-buffer.png) | Burst six bytes, read two, then burst another six. Drain the buffer. | The eight slots hold seven items because one slot distinguishes full from empty. Three arriving bytes drop. |
+| [Tasks](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-tasks.png) | Switch the default jobs from cooperative to preemptive service. | At 95% demand, the cooperative run misses a deadline at tick 30. Preemption lets the urgent job run in time. |
+| [Rover](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-rover.png) | Select Pivot and press Play. Compare Straight with Arc, then change one wheel speed. | Opposite wheel speeds rotate the chassis in place. Equal speeds move the center without turning. |
+| [Arm](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-arm.png) | Reach the tray with each elbow setting. Compare Full stretch with Near base. | The branches meet at ten centimeters. A one-centimeter target is inside the central hole. |
+| [Control](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-control.png) | Compare the free integral with anti-windup at the same gains. Add four ticks of delay. | Inspect the stored effort during saturation. The peak and the command tell different parts of the story. |
+| [Fusion](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-fusion.png) | Inspect observation 13. Toggle Gate outliers with the bad echo present. | The gated estimate follows the prediction through this tick. A large residual relative to the expected spread triggers rejection. |
+| [Belief](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-belief.png) | Report a landmark, move and report empty space. Try again after setting accuracy to 50%. | Motion spreads belief across adjacent cells. A reading at chance accuracy provides no location evidence. |
+| [Routes](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-routes.png) | Compare A* and Dijkstra on the same map. Close the bottom gap in the left wall. | Watch the expanded sets. The path lengths agree. A sealed wall eventually empties the frontier without reaching the goal. |
+| [Mission](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-mission.png) | Spend one survey, accept a detour and drive seven legs. Dock, reset and try two surveys before the detour. | The first return leaves five Wh. The second cuts into the planned reserve even though docking still succeeds. |
+
+Open **Inspect simulated state** to read the intermediate calculation or event history. The Python editor runs in your browser. The robot, sensing, scheduling and electrical models use simulated data throughout. They do not connect to a board or operate physical equipment.
+
+### Further reading
+
+- Compare the wheel model with [differential-drive kinematics](https://www.roboticsbook.org/S52_diffdrive_actions.html) and the range example with [robot perception](https://www.roboticsbook.org/S44_logistics_perception.html).
+- The [Analog Devices sampling guide](https://www.analog.com/en/resources/technical-articles/basics-of-bandlimited-sampling-and-aliasing.html) explains how a frequency can fold into a sampled signal.
+- Read [Zephyr scheduling](https://docs.zephyrproject.org/latest/kernel/services/scheduling/index.html) for real scheduling policies beyond the two periodic jobs here.
+- Compare the controller model with [WPILib PID control](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/controllers/pidcontroller.html), especially update intervals and integrator limits.
+
 ## Linux and Unix Internals · 2026-12-31
 
 [Open Linux and Unix Internals](https://stiwarilbj.github.io/BitLearn/#linux-and-unix-internals) · [Unix lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-unixStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/LNX-interview.png)

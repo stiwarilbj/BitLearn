@@ -208,6 +208,7 @@ try {
     [2685, 'reinforcement-learning'],
     [2722, 'software-testing'],
     [2772, 'linux-and-unix-internals'],
+    [2860, 'robotics-and-embedded-systems'],
     [2386, 'neural-networks'],
     [2256, 'software-architecture'],
     [2124, 'distributed-systems-architecture-and-design'],
@@ -283,6 +284,9 @@ try {
   await click(third, 'Distributed Systems Architecture and Design')
   await third.getByText(/1 of 111/).waitFor()
   await third.locator('.row').getByText('Put it together · First light').waitFor()
+  await click(third, 'Robotics and Embedded Systems')
+  await third.getByText(/1 of 88/).waitFor()
+  await third.locator('.row').getByText(/The return to base/).waitFor()
   await click(third, 'Linux and Unix Internals')
   await third.getByText(/1 of 50/).waitFor()
   await third.locator('.row').getByText(/The throttled service/).waitFor()
@@ -310,7 +314,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all 37 courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 38 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

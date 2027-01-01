@@ -2,6 +2,155 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 38 · Robotics and Embedded Systems
+
+[Open Robotics and Embedded Systems](https://stiwarilbj.github.io/BitLearn/#robotics-and-embedded-systems) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/robotics-and-embedded-systems) · [Visual guide](DESIGN-AND-REFERENCES.md#robotics-and-embedded-systems--2027-01-01)
+
+Build a rover from timer pulses and sensor samples, then steer it home. Each unit pairs eight lessons with a design interview. Use the [Robot lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-robotStudio) to replay a failure or test an alternative. Every activity is optional. The pin coordinates below give you one setting to compare with your own.
+
+### 1. A microcontroller wakes up
+
+**Interview** · [The invisible parcel](https://stiwarilbj.github.io/BitLearn/#labs/robot-0) · A sorting rig counts every carton on a slow belt. At production speed the hardware counter reads 1,000 and the application records 641. The same software passes a push-button test. Revisit [Polling misses a pulse](https://stiwarilbj.github.io/BitLearn/#lesson/2778) for the calculation.
+
+- [From a clock tick to a blink](https://stiwarilbj.github.io/BitLearn/#lesson/2773) · Pin clock mhz at 3 and divider at 3. Find two settings with identical tick periods.
+- [A counter crosses zero](https://stiwarilbj.github.io/BitLearn/#lesson/2774) · Pin start at 250 and elapsed at 5. Trace the diagonal where the counter wraps.
+- [A single pin in a crowded port](https://stiwarilbj.github.io/BitLearn/#lesson/2775) · Pin port at 3 and pin at 1. Locate settings where setting a bit changes nothing.
+- [One press or five?](https://stiwarilbj.github.io/BitLearn/#lesson/2776) · Pin stable at 4 and threshold at 3. Find a threshold that keeps a four-sample press alone.
+- [Pulse width and average drive](https://stiwarilbj.github.io/BitLearn/#lesson/2777) · Pin high at 5 and period at 6. Find the edge of full duty saturation.
+- [Polling misses a pulse](https://stiwarilbj.github.io/BitLearn/#lesson/2778) · Pin pulse us at 7 and poll us at 7. Find when every phase sees the pulse.
+- [The stack beneath an interrupt](https://stiwarilbj.github.io/BitLearn/#lesson/2779) · Pin frames at 8 and frame bytes at 64. Find the first negative headroom.
+- [Sleeping between measurements](https://stiwarilbj.github.io/BitLearn/#lesson/2780) · Pin awake ms at 2 and cycles at 7. Trace the cost of an extra millisecond awake.
+
+### 2. From voltage to observation
+
+**Interview** · [The phantom vibration](https://stiwarilbj.github.io/BitLearn/#labs/robot-1) · A maintenance dashboard reports a one-hertz wobble on a conveyor. A reference instrument sees a strong nine-hertz tone. Your team owns the acquisition firmware. Revisit [A wheel that spins backward](https://stiwarilbj.github.io/BitLearn/#lesson/2783) for the calculation.
+
+- [The staircase inside an ADC](https://stiwarilbj.github.io/BitLearn/#lesson/2781) · Pin input mv at 4000 and bits at 9. Compare the largest code at successive bit depths.
+- [Calibrating a crooked ruler](https://stiwarilbj.github.io/BitLearn/#lesson/2782) · Pin reading at 20 and zero at 40. Locate readings that map below the calibrated origin.
+- [A wheel that spins backward](https://stiwarilbj.github.io/BitLearn/#lesson/2783) · Pin tone hz at 9 and sample hz at 8. Find a nonzero tone that appears stationary.
+- [A boxcar smooths a step](https://stiwarilbj.github.io/BitLearn/#lesson/2784) · Pin new samples at 3 and window at 6. Compare half-height crossings for odd and even windows.
+- [Rejecting an isolated spike](https://stiwarilbj.github.io/BitLearn/#lesson/2785) · Pin spikes at 3 and baseline at 45. Find the majority threshold in the sorted sample.
+- [An echo makes a round trip](https://stiwarilbj.github.io/BitLearn/#lesson/2786) · Pin flight ms at 8 and speed at 336. Compare how speed uncertainty grows with distance.
+- [An encoder between edges](https://stiwarilbj.github.io/BitLearn/#lesson/2787) · Pin counts at 3 and window ms at 30. Find two observations of the same shaft speed.
+- [A camera samples a moving scene](https://stiwarilbj.github.io/BitLearn/#lesson/2788) · Pin pixels s at 800 and exposure ms at 3. Find pairs that stay below one pixel of smear.
+
+### 3. Moving bytes off the board
+
+**Interview** · [The vanishing first byte](https://stiwarilbj.github.io/BitLearn/#labs/robot-2) · A barcode reader sometimes loses the first byte of the next label. The fault appears during flash writes and disappears under single stepping. Revisit [A ring buffer fills up](https://stiwarilbj.github.io/BitLearn/#lesson/2793) for the calculation.
+
+- [The price of a UART byte](https://stiwarilbj.github.io/BitLearn/#lesson/2789) · Pin payload at 3 and kbaud at 70. Look for a frame shorter than one millisecond.
+- [Reading a register over I²C](https://stiwarilbj.github.io/BitLearn/#lesson/2790) · Pin bytes read at 3 and clock khz at 450. Find where payload clocks exceed setup clocks.
+- [Trading bits on SPI](https://stiwarilbj.github.io/BitLearn/#lesson/2791) · Pin words at 4 and dummy at 2. Find an exchange with half the slots useful.
+- [Which frame wins arbitration?](https://stiwarilbj.github.io/BitLearn/#lesson/2792) · Pin first id at 6 and second id at 6. Find a tie through every identifier bit.
+- [A ring buffer fills up](https://stiwarilbj.github.io/BitLearn/#lesson/2793) · Pin burst at 7 and slots at 8. Find the smallest ring for seven arriving bytes.
+- [When DMA pays off](https://stiwarilbj.github.io/BitLearn/#lesson/2794) · Pin block at 12 and setup at 12. Locate the switch from loss to savings.
+- [Waiting for a whole packet](https://stiwarilbj.github.io/BitLearn/#lesson/2795) · Pin chunk at 3 and frame at 10. Find where one more byte completes a frame.
+- [A fresh packet with old data](https://stiwarilbj.github.io/BitLearn/#lesson/2796) · Pin batch at 4 and period ms at 6. Find batches that keep the oldest age below twenty milliseconds.
+
+### 4. Deadlines and concurrent firmware
+
+**Interview** · [The missing control deadline](https://stiwarilbj.github.io/BitLearn/#labs/robot-3) · A single-core controller overruns a five-millisecond update deadline only when diagnostic compression runs. Average processor use is low. Revisit [A mutex reverses priority](https://stiwarilbj.github.io/BitLearn/#lesson/2801) for the calculation.
+
+- [A loop drifts off beat](https://stiwarilbj.github.io/BitLearn/#lesson/2797) · Pin work ms at 3 and rounds at 8. Observe how drift accumulates over repeated releases.
+- [Latency before an interrupt runs](https://stiwarilbj.github.io/BitLearn/#lesson/2798) · Pin masked us at 15 and handler us at 11. Locate responses meeting a 25 µs deadline.
+- [A busy processor with no margin](https://stiwarilbj.github.io/BitLearn/#lesson/2799) · Pin cost ms at 3 and period ms at 10. Find a configuration with exactly full demand.
+- [Preempted before completion](https://stiwarilbj.github.io/BitLearn/#lesson/2800) · Pin work at 6 and fast period at 5. Find a preemption that delays the final tick.
+- [A mutex reverses priority](https://stiwarilbj.github.io/BitLearn/#lesson/2801) · Pin critical at 2 and medium at 6. Compare the blocked interval with the original lock time.
+- [A torn sensor snapshot](https://stiwarilbj.github.io/BitLearn/#lesson/2802) · Pin page at 0 and advance at 4. Find the first update that crosses a byte boundary.
+- [A queue falls behind](https://stiwarilbj.github.io/BitLearn/#lesson/2803) · Pin arrivals at 8 and service at 3. Find a burst that leaves work after the quiet interval.
+- [When the watchdog expires](https://stiwarilbj.github.io/BitLearn/#lesson/2804) · Pin gap ms at 20 and timeout ms at 30. Identify the first strictly positive margin.
+
+### 5. A rover on two wheels
+
+**Interview** · [A rover cuts every corner](https://stiwarilbj.github.io/BitLearn/#labs/robot-4) · Two warehouse rovers follow the same path. One consistently turns too far after a wheel assembly replacement, despite identical commanded speeds. Revisit [The turn hidden in the difference](https://stiwarilbj.github.io/BitLearn/#lesson/2809) for the calculation.
+
+- [From motor turns to road speed](https://stiwarilbj.github.io/BitLearn/#lesson/2805) · Pin motor rpm at 240 and ratio at 5. Find combinations producing sixty wheel revolutions per minute.
+- [Unrolling a wheel](https://stiwarilbj.github.io/BitLearn/#lesson/2806) · Pin radius mm at 15 and turns at 5. Match a small wheel with more revolutions to a large one.
+- [The wheel turns but the floor slips](https://stiwarilbj.github.io/BitLearn/#lesson/2807) · Pin wheel cm at 40 and slip pct at 20. Find equal errors at different slip fractions.
+- [The speed between two wheels](https://stiwarilbj.github.io/BitLearn/#lesson/2808) · Pin left at -3 and right at 3. Trace every pair with a stationary midpoint.
+- [The turn hidden in the difference](https://stiwarilbj.github.io/BitLearn/#lesson/2809) · Pin difference at 20 and track cm at 20. Compare equal and opposite turns.
+- [Where is the turning center?](https://stiwarilbj.github.io/BitLearn/#lesson/2810) · Pin speed at 5 and yaw tenths at 5. Find a radius equal to half a twenty-centimeter track.
+- [Scaling a command without bending it](https://stiwarilbj.github.io/BitLearn/#lesson/2811) · Pin fast at 20 and slow at 2.5. Find when the slow wheel first loses speed.
+- [How long until cruise speed?](https://stiwarilbj.github.io/BitLearn/#lesson/2812) · Pin target at 35 and accel at 8. Find a target that needs a partial final step.
+
+### 6. Frames and articulated arms
+
+**Interview** · [The unreachable tray](https://stiwarilbj.github.io/BitLearn/#labs/robot-5) · A simulated pick station rejects targets near the base and occasionally flips elbow posture between adjacent trays. The links measure six and four centimeters. Revisit [An elbow has two answers](https://stiwarilbj.github.io/BitLearn/#lesson/2817) for the calculation.
+
+- [Which way is forward?](https://stiwarilbj.github.io/BitLearn/#lesson/2813) · Pin heading at 90 and reach at 8. Find the angle where horizontal reach reverses.
+- [A sensor mounted off center](https://stiwarilbj.github.io/BitLearn/#lesson/2814) · Pin side cm at 8 and heading at 90. Locate the largest shift from the base coordinate.
+- [Two links in series](https://stiwarilbj.github.io/BitLearn/#lesson/2815) · Pin shoulder at 70 and elbow at 105. Find a folded pose with a negative horizontal coordinate.
+- [A hole in the workspace](https://stiwarilbj.github.io/BitLearn/#lesson/2816) · Pin upper at 8 and lower at 8. Find all link pairs that can reach the base.
+- [An elbow has two answers](https://stiwarilbj.github.io/BitLearn/#lesson/2817) · Pin x cm at 6 and y cm at 6. Locate the reach boundary along a diagonal.
+- [A joint moves the tip sideways](https://stiwarilbj.github.io/BitLearn/#lesson/2818) · Pin length at 3 and rate at 3. Find several ways to get six centimeters per second.
+- [The straight-arm singularity](https://stiwarilbj.github.io/BitLearn/#lesson/2819) · Pin elbow at 0 and forearm at 10. Find the two singular edges.
+- [A smooth pickup trajectory](https://stiwarilbj.github.io/BitLearn/#lesson/2820) · Pin step at 1 and travel at 16. Compare the first and middle steps.
+
+### 7. Closing the feedback loop
+
+**Interview** · [The gripper jumps on release](https://stiwarilbj.github.io/BitLearn/#labs/robot-6) · A virtual gripper remains blocked for several updates. Once the fixture retracts the controller continues closing even after the measured error changes sign. Revisit [Windup after saturation](https://stiwarilbj.github.io/BitLearn/#lesson/2825) for the calculation.
+
+- [Error has a direction](https://stiwarilbj.github.io/BitLearn/#lesson/2821) · Pin target at 3 and actual at 3. Locate the diagonal of zero error.
+- [Proportional gain changes the approach](https://stiwarilbj.github.io/BitLearn/#lesson/2822) · Pin gain at 2 and ticks at 8. Find a gain with undamped alternating error.
+- [A load leaves a bias](https://stiwarilbj.github.io/BitLearn/#lesson/2823) · Pin drag at 5 and gain at 4. Compare load and gain changes that preserve the offset.
+- [Integral action remembers](https://stiwarilbj.github.io/BitLearn/#lesson/2824) · Pin bias at 2 and samples at 6. Find sequences with the same signed area.
+- [Windup after saturation](https://stiwarilbj.github.io/BitLearn/#lesson/2825) · Pin demand at 2 and held at 7. Find equal applied commands with different hidden excess.
+- [Differentiating a noisy encoder](https://stiwarilbj.github.io/BitLearn/#lesson/2826) · Pin jump at 2 and dt ms at 20. Compare the same encoder step at different rates.
+- [Feedforward before the hill](https://stiwarilbj.github.io/BitLearn/#lesson/2827) · Pin expected at 7 and load at 2. Find where a larger prediction reverses the correction.
+- [A late correction](https://stiwarilbj.github.io/BitLearn/#lesson/2828) · Pin gain at 0.75 and delay at 2. Find a delay that changes the final side of the target.
+
+### 8. Estimating a moving state
+
+**Interview** · [A confident estimate in the wrong aisle](https://stiwarilbj.github.io/BitLearn/#labs/robot-7) · A rover combines odometry and beacon positions. After a beacon firmware update the reported uncertainty shrinks while observed position errors grow. Revisit [Who should the filter trust?](https://stiwarilbj.github.io/BitLearn/#lesson/2833) for the calculation.
+
+- [A gyro invents a turn](https://stiwarilbj.github.io/BitLearn/#lesson/2829) · Pin bias deg s at -1 and seconds at 17. Find opposing biases that drift by the same magnitude.
+- [Tiny acceleration, large drift](https://stiwarilbj.github.io/BitLearn/#lesson/2830) · Pin bias cm s2 at 1 and seconds at 7. Compare doubling duration with doubling bias.
+- [A complementary estimate](https://stiwarilbj.github.io/BitLearn/#lesson/2831) · Pin gyro deg at 35 and weight at 1. Locate the row where the gyro alone decides.
+- [Uncertainty during a dropout](https://stiwarilbj.github.io/BitLearn/#lesson/2832) · Pin noise at 3 and ticks at 7. Find equal variance after different outage lengths.
+- [Who should the filter trust?](https://stiwarilbj.github.io/BitLearn/#lesson/2833) · Pin prior var at 8 and sensor var at 2. Find which variance must rise for a stronger correction.
+- [Correcting a prediction](https://stiwarilbj.github.io/BitLearn/#lesson/2834) · Pin prediction at 35 and gain at 0.25. Find updates that correct an overestimate downward.
+- [Rejecting a surprising return](https://stiwarilbj.github.io/BitLearn/#lesson/2835) · Pin residual at 6 and variance at 6. Find a fixed residual that crosses the gate as variance changes.
+- [A delayed measurement catches up](https://stiwarilbj.github.io/BitLearn/#lesson/2836) · Pin speed cm s at 20 and latency ms at 150. Find speed and latency pairs with the same lag.
+
+### 9. Building a map and finding yourself
+
+**Interview** · [Two identical loading bays](https://stiwarilbj.github.io/BitLearn/#labs/robot-8) · A map contains repeated doorways and a robot confidently announces the wrong bay after a restart. The first scan looks plausible at either location. Revisit [Two identical doorways](https://stiwarilbj.github.io/BitLearn/#lesson/2841) for the calculation.
+
+- [Turning a scan into points](https://stiwarilbj.github.io/BitLearn/#lesson/2837) · Pin range cm at 70 and bearing at -30. Compare the left and right sides of the scan.
+- [How expensive is a fine grid?](https://stiwarilbj.github.io/BitLearn/#lesson/2838) · Pin side m at 10 and cell cm at 10. Find resolutions that fit a ten-thousand-cell budget.
+- [What did the beam clear?](https://stiwarilbj.github.io/BitLearn/#lesson/2839) · Pin hit cell at 9 and limit at 4. Locate the plateau caused by maximum range.
+- [Evidence builds in log odds](https://stiwarilbj.github.io/BitLearn/#lesson/2840) · Pin hits at 6 and misses at 6. Recover neutral belief after accumulating hits.
+- [Two identical doorways](https://stiwarilbj.github.io/BitLearn/#lesson/2841) · Pin prior a at 20 and ratio at 6. Find when the less likely doorway becomes the favorite.
+- [A crowd of unequal particles](https://stiwarilbj.github.io/BitLearn/#lesson/2842) · Pin count at 10 and weight at 9. Look for a cloud with less than half its nominal count.
+- [Aligning two scans](https://stiwarilbj.github.io/BitLearn/#lesson/2843) · Pin shift at -3 and estimate at 2. Trace the valley of perfectly aligned scans.
+- [Closing a loop in the map](https://stiwarilbj.github.io/BitLearn/#lesson/2844) · Pin drift cm at 35 and segments at 6. Find equal per-edge corrections on different routes.
+
+### 10. Planning around obstacles
+
+**Interview** · [A planner that prefers a blocked aisle](https://stiwarilbj.github.io/BitLearn/#labs/robot-9) · A warehouse planner switched from cost-first search to A-star and sometimes returns a longer route. The grid now also allows diagonal moves for unit cost. Revisit [Where A-star looks next](https://stiwarilbj.github.io/BitLearn/#lesson/2848) for the calculation.
+
+- [An admissible city-block estimate](https://stiwarilbj.github.io/BitLearn/#lesson/2845) · Pin dx at 3 and dy at 5. Find a contour of constant remaining distance.
+- [Breadth first waves](https://stiwarilbj.github.io/BitLearn/#lesson/2846) · Pin radius at 6 and side at 5. Find when a small board becomes completely explored.
+- [The cheaper road is longer](https://stiwarilbj.github.io/BitLearn/#lesson/2847) · Pin mud cost at 4 and detour at 3. Find the tie line between routes.
+- [Where A-star looks next](https://stiwarilbj.github.io/BitLearn/#lesson/2848) · Pin paid at 6 and remaining at 3. Find candidate pairs tied with the other entry.
+- [A robot has width](https://stiwarilbj.github.io/BitLearn/#lesson/2849) · Pin gap at 6 and radius at 2. Locate the narrowest corridor with a legal center.
+- [Looking ahead on a curve](https://stiwarilbj.github.io/BitLearn/#lesson/2850) · Pin offset at 3 and forward at 4. Compare turns toward near and far points.
+- [Planning in time as well as space](https://stiwarilbj.github.io/BitLearn/#lesson/2851) · Pin arrival at 3 and occupied at 3. Find both discontinuities in waiting time.
+- [The price of replanning](https://stiwarilbj.github.io/BitLearn/#lesson/2852) · Pin changed at 8 and neighbors at 8. Find when the simplified repair saves no visits.
+
+### 11. Shipping a reliable robot
+
+**Interview** · [One more inspection or home](https://stiwarilbj.github.io/BitLearn/#labs/robot-10) · A fleet simulator approves one final inspection just before an aisle closure increases the route home. Several virtual rovers reach the dock below their planned reserve. Revisit [The return to base](https://stiwarilbj.github.io/BitLearn/#lesson/2860) for the calculation.
+
+- [The cost of an idle payload](https://stiwarilbj.github.io/BitLearn/#lesson/2853) · Pin watts at 6 and minutes at 20. Find two visits with equal energy use.
+- [The supply dips under load](https://stiwarilbj.github.io/BitLearn/#lesson/2854) · Pin amps at 3 and milliohm at 140. Find equal dips from different current peaks.
+- [A noisy fault flag](https://stiwarilbj.github.io/BitLearn/#lesson/2855) · Pin bad ticks at 5 and limit at 5. Find the transition between no latch and a persistent latch.
+- [Commands past their expiry](https://stiwarilbj.github.io/BitLearn/#lesson/2856) · Pin age ms at 50 and ttl ms at 40. Trace the exact expiry boundary.
+- [A state machine survives a retry](https://stiwarilbj.github.io/BitLearn/#lesson/2857) · Pin requests at 3 and repeats at 7. Find how many redundant calls a retry policy creates.
+- [A log that survives a reset](https://stiwarilbj.github.io/BitLearn/#lesson/2858) · Pin records at 15 and capacity at 8. Find capacities that retain the first event.
+- [Replaying a fault campaign](https://stiwarilbj.github.io/BitLearn/#lesson/2859) · Pin fault tick at 8 and detect delay at 6. Locate trials with no alarm during capture.
+- [The return to base](https://stiwarilbj.github.io/BitLearn/#lesson/2860) · Pin remaining wh at 15 and distance at 7. Find the longest return route retaining the reserve.
+
 ## Part 37 · Linux and Unix Internals
 
 [Open Linux and Unix Internals](https://stiwarilbj.github.io/BitLearn/#linux-and-unix-internals) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/linux-and-unix-internals) · [Visual guide](DESIGN-AND-REFERENCES.md#linux-and-unix-internals--2026-12-31)

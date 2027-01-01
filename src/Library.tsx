@@ -27,6 +27,7 @@ import { NlpIcon } from './nlp/Art'
 import { RlIcon } from './rl/Art'
 import { QaIcon } from './qa/Art'
 import { UnixIcon } from './unix/Art'
+import { RobotIcon } from './robot/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -88,6 +89,7 @@ import {
   isRl,
   isQa,
   isUnix,
+  isRobot,
   isGit,
   networks,
   scale,
@@ -111,6 +113,7 @@ import {
   rl,
   qa,
   unix,
+  robot,
   isTerminal,
   people,
   internet,
@@ -175,6 +178,8 @@ export function Row({
         <QaIcon unit={l.unit} step={l.step} />
       ) : isUnix(l) && !l.last ? (
         <UnixIcon unit={l.unit} step={l.step} />
+      ) : isRobot(l) && !l.last ? (
+        <RobotIcon unit={l.unit} step={l.step} />
       ) : isBlueprint(l) && !l.last ? (
         <BlueprintIcon unit={l.unit} step={l.step} />
       ) : isGit(l) && !l.last ? (
@@ -251,6 +256,7 @@ export function Row({
             isRl(l) ||
             isQa(l) ||
             isUnix(l) ||
+            isRobot(l) ||
             isSystem(l) ||
             l.id % 8 === 0
               ? 7
@@ -316,6 +322,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             rl,
             qa,
             unix,
+            robot,
             systems,
           ].some((c) => c === course)
             ? 'summary concepts'
@@ -489,6 +496,16 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
               Open the Unix lab <ArrowRight size={18} />
             </a>
             <a className="mock-start" href="#labs/unix-0">
+              Open the interview guide <ArrowRight size={18} />
+            </a>
+          </>
+        )}
+        {course === robot && (
+          <>
+            <a className="mock-start" href="#labs/sim-robotStudio">
+              Open the Robot lab <ArrowRight size={18} />
+            </a>
+            <a className="mock-start" href="#labs/robot-0">
               Open the interview guide <ArrowRight size={18} />
             </a>
           </>
@@ -888,6 +905,16 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
             Open the Unix lab <ArrowRight size={18} />
           </a>
           <a className="mock-start" href="#labs/unix-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        </>
+      )}
+      {course === robot && (
+        <>
+          <a className="mock-start" href="#labs/sim-robotStudio">
+            Open the Robot lab <ArrowRight size={18} />
+          </a>
+          <a className="mock-start" href="#labs/robot-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         </>

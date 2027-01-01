@@ -252,6 +252,7 @@ import { nlpLessons, nlpUnits, type NlpLesson } from './nlp/course.ts'
 import { rlLessons, rlUnits, type RlLesson } from './rl/course.ts'
 import { qaLessons, qaUnits, type QaLesson } from './qa/course.ts'
 import { unixLessons, unixUnits, type UnixLesson } from './unix/course.ts'
+import { robotLessons, robotUnits, type RobotLesson } from './robot/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -489,6 +490,19 @@ export const unix = {
 export function isUnix(l: Lesson): l is UnixLesson {
   return 'unix' in l
 }
+export const robot = {
+  path: 'robotics-and-embedded-systems',
+  title: 'Robotics and Embedded Systems',
+  lessons: robotLessons,
+  units: robotUnits,
+  art: './robot.svg',
+  alt: 'A turquoise rover lifting a gold cube with an articulated arm',
+  intro:
+    'Turn sensor readings into motion, steer a rover and debug its control loop',
+}
+export function isRobot(l: Lesson): l is RobotLesson {
+  return 'robot' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -533,6 +547,7 @@ export const courses = [
   rl,
   qa,
   unix,
+  robot,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -573,6 +588,7 @@ export const allLessons = [
   ...rlLessons,
   ...qaLessons,
   ...unixLessons,
+  ...robotLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -615,6 +631,7 @@ export function courseOf(id?: number) {
   if (isRl(lesson)) return rl
   if (isQa(lesson)) return qa
   if (isUnix(lesson)) return unix
+  if (isRobot(lesson)) return robot
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

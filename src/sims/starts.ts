@@ -10,6 +10,7 @@ export const starts: Sims = {
   rlStudio: {},
   qaStudio: {},
   unixStudio: {},
+  robotStudio: {},
   nnSurface: {},
   saPath: {},
   saCosts: {},
