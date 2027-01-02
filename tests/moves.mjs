@@ -1921,6 +1921,15 @@ export const moves = {
   '2890 Turn it over': 'One arrives*5 > One is served*5',
   '2891 Grow in both directions': 'In on the right*7 > Out on the left*2 > In on the right*3',
   '2892 The rule at the door': 'only so many get in > Places in the line=50',
+  '2893 From letters to a locker':
+    'Put it in > A name=key > Put it in > A name=ring > Put it in > A name=lamp > Put it in',
+  '2894 The party':
+    'Invite until two match > A new party > Invite until two match > A new party > Invite until two match > A new party > Invite until two match > A new party > Invite until two match',
+  '2895 Keep the strings short': 'every letter, mixed > Lockers=12 > Things=24',
+  '2896 Crowds': 'its own step > Five guests*4',
+  '2897 The lamp is right there': 'was taken > Take key out > Take ring out > Look for lamp',
+  '2898 When should everybody move?': 'Move at=50',
+  '2899 Flip a bit': 'multiply, and fold the top down > Flip this bit',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

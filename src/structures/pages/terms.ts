@@ -44,4 +44,16 @@ export const terms: Record<string, string> = {
   deque: 'A row in which things can come and go at both ends. Short for “double-ended queue”.',
   'littles law':
     'The number of people in a system is the number that arrive per minute times the minutes each one stays.',
+  // A locker with a formula
+  'hash function':
+    'A formula that turns a name, or anything else, into a number. The same name always gives the same number.',
+  'hash table':
+    'Numbered places and a formula. The formula turns a name into the place where it belongs.',
+  collision: 'Two different names that end up with the same place.',
+  chaining: 'Everything that belongs to the same place shares it, usually on a linked list.',
+  'linear probing': 'If a place is taken, take the next one, and keep going until one is free.',
+  tombstone:
+    'A note that says “something was here”. A search walks past it, and a new thing may use the place.',
+  'load factor': 'How full a hash table is: the number of things divided by the number of places.',
+  avalanche: 'When one small change to the input changes about half of the bits in the result.',
 }

@@ -1220,6 +1220,13 @@ export type Sims = {
   dsTwo: {}
   dsEnds: {}
   dsNoon: {}
+  dsHash: {}
+  dsBirthday: {}
+  dsStrings: {}
+  dsCrowd: {}
+  dsGhost: {}
+  dsLoad: {}
+  dsMix: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7883,6 +7890,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'More people come than can be served. Choose who waits',
     course: 'Data Structures',
     numbers: 'happy late come gone',
+  },
+  dsHash: {
+    name: 'From letters to a locker',
+    about: 'Type a name and watch how it becomes a door',
+    course: 'Data Structures',
+    numbers: 'put most lockers',
+  },
+  dsBirthday: {
+    name: 'The party',
+    about: 'Invite guests until two have the same birthday',
+    course: 'Data Structures',
+    numbers: 'parties shortest guests',
+  },
+  dsStrings: {
+    name: 'Keep the strings short',
+    about: '24 things, a few lockers and a formula of your choice',
+    course: 'Data Structures',
+    numbers: 'things lockers looks longest',
+  },
+  dsCrowd: {
+    name: 'Crowds',
+    about: 'What to do when a place is taken: three rules, the same guests',
+    course: 'Data Structures',
+    numbers: 'came most crowd sum',
+  },
+  dsGhost: {
+    name: 'The lamp is right there',
+    about: 'Take things out of a table and see what can still be found',
+    course: 'Data Structures',
+    numbers: 'notes lamp lost gone coin',
+  },
+  dsLoad: {
+    name: 'When should everybody move?',
+    about: 'How full a table may get, and what it costs',
+    course: 'Data Structures',
+    numbers: 'open miss empty',
+  },
+  dsMix: {
+    name: 'Flip a bit',
+    about: 'Change one bit of a name and see what happens to its number',
+    course: 'Data Structures',
+    numbers: 'changed same',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
