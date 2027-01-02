@@ -1289,6 +1289,14 @@ export type Sims = {
   dsLights: {}
   dsBoxes: {}
   dsTide: {}
+  dsDownstairs: {}
+  dsAlarms: {}
+  dsPrints: {}
+  dsFourRows: {}
+  dsRuns: {}
+  dsFairHand: {}
+  dsBags: {}
+  dsLoudest: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8366,6 +8374,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Count islands at every water level',
     course: 'Data Structures',
     numbers: 'level islands',
+  },
+  dsDownstairs: {
+    name: 'Do I have to go downstairs?',
+    about: 'Ask a Bloom filter for any name you like',
+    course: 'Data Structures',
+    numbers: 'names probably wrong',
+  },
+  dsAlarms: {
+    name: 'Find the best board',
+    about: 'Choose the lamps and the fingers of a Bloom filter',
+    course: 'Data Structures',
+    numbers: 'lamps fingers alarms',
+  },
+  dsPrints: {
+    name: 'In, over, and out again',
+    about: 'Keep short prints in two drawers, as a cuckoo filter does',
+    course: 'Data Structures',
+    numbers: 'names moved out',
+  },
+  dsFourRows: {
+    name: 'Sixty calls, and four rows',
+    about: 'Count callers with a count-min sketch',
+    course: 'Data Structures',
+    numbers: 'calls more',
+  },
+  dsRuns: {
+    name: 'How large is the crowd?',
+    about: 'Guess the number of people from their longest runs',
+    course: 'Data Structures',
+    numbers: 'people groups off',
+  },
+  dsFairHand: {
+    name: 'Is it fair?',
+    about: 'Keep three things from a stream, and check the odds',
+    course: 'Data Structures',
+    numbers: 'rounds gap seen',
+  },
+  dsBags: {
+    name: 'Pack the second bag',
+    about: 'Compare two bags by their smallest numbers',
+    course: 'Data Structures',
+    numbers: 'alike numbers off',
+  },
+  dsLoudest: {
+    name: 'Will K be caught?',
+    about: 'Find the loudest caller with just a few counters',
+    course: 'Data Structures',
+    numbers: 'counters mean done found',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

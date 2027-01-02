@@ -2012,6 +2012,16 @@ export const moves = {
   '2963 Turn off the last light': 'Light 13 > Light 10 > Light 6 > Light 4 > Light 3 > Step',
   '2964 Which box is the smallest?': 'How many of 65,536=4096',
   '2965 Let the water rise': 'Water level=4',
+  '2966 Do I have to go downstairs?': 'A name=Zoe > A name=Vic',
+  '2967 Find the best board': 'Lamps for each name=10 > Fingers=7',
+  '2968 In, over, and out again':
+    'A name=Tom > Put it in > A name=Rex > Put it in > A name=Ben > Take it out',
+  '2969 Sixty calls, and four rows': 'Play > wait 12000 > How often did Dina call?',
+  '2970 How large is the crowd?': 'Groups/64 > Other people*2',
+  '2971 Is it fair?': 'three chances in n > Step*5 > Do it 10,000 times',
+  '2972 Pack the second bag':
+    '256 > Take the scarf out > Take the glove out > Take the ball out > Put the hat in > Put the key in',
+  '2973 Will K be caught?': 'in the meanest order > Counters=2 > Play > wait 7000',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

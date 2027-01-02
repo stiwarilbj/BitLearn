@@ -1186,6 +1186,14 @@ const views: { [K in SimName]: View<K> } = {
   dsLights: made(() => import('../structures/sims/groups.ts').then((m) => m.dsLights)),
   dsBoxes: made(() => import('../structures/sims/groups.ts').then((m) => m.dsBoxes)),
   dsTide: made(() => import('../structures/sims/groups.ts').then((m) => m.dsTide)),
+  dsDownstairs: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsDownstairs)),
+  dsAlarms: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsAlarms)),
+  dsPrints: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsPrints)),
+  dsFourRows: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsFourRows)),
+  dsRuns: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsRuns)),
+  dsFairHand: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsFairHand)),
+  dsBags: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsBags)),
+  dsLoudest: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsLoudest)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

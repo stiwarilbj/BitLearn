@@ -128,4 +128,16 @@ export const terms: Record<string, string> = {
   'path compression': 'After a walk to the top, everybody along the way points straight at the top.',
   bitset: 'A set as a row of switches: one bit for each possible member. On means that it’s in the set.',
   popcount: 'How many bits of a number are 1. Most processors have a single instruction for it.',
+  // Nearly right is enough
+  'bloom filter':
+    'A row of bits that remembers which things were put in. It never misses one, but sometimes it says “probably” for something that isn’t there.',
+  fingerprint:
+    'A short number made from something much longer. Two different things can have the same one, but rarely do.',
+  'count-min sketch':
+    'A few rows of counters that tell you how often something has come by. The answer may be too high, but never too low.',
+  hyperloglog:
+    'A way to count how many different things there are, by remembering only the longest run of zeros in each group.',
+  'reservoir sampling': 'Keeping a fair choice of a stream without knowing how long it will be.',
+  minhash:
+    'The smallest hash number of a set. How often two sets agree on it tells you how alike they are.',
 }

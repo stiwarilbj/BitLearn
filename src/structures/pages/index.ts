@@ -13,6 +13,7 @@ import letters from './letters.ts'
 import stretch from './stretch.ts'
 import map from './map.ts'
 import groups from './groups.ts'
+import nearly from './nearly.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
@@ -30,6 +31,7 @@ export const taught = withHands(
     ...stretch,
     ...map,
     ...groups,
+    ...nearly,
   },
   tries,
 )
