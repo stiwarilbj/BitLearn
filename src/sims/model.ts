@@ -1409,6 +1409,14 @@ export type Sims = {
   alDoors: {}
   alSeats: {}
   alUntie: {}
+  alCents: {}
+  alStairs: {}
+  alTrunk: {}
+  alStreets: {}
+  alClimb: {}
+  alWords: {}
+  alWhich: {}
+  alTrace: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9206,6 +9214,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Seat twelve guests around one table without any trouble',
     course: 'Algorithms 1',
     numbers: 'trouble',
+  },
+  alStairs: {
+    name: 'Ways up the stairs',
+    about: 'Break steps and watch how many ways are left',
+    course: 'Algorithms 1',
+    numbers: 'ways',
+  },
+  alCents: {
+    name: 'The fewest coins, for real',
+    about: 'Write down the fewest coins for each amount, one after the other',
+    course: 'Algorithms 1',
+    numbers: 'coins',
+  },
+  alStreets: {
+    name: 'Through the grid',
+    about: 'Find the cheapest way through a grid of streets',
+    course: 'Algorithms 1',
+    numbers: 'done paid',
+  },
+  alTrunk: {
+    name: 'Pack the trunk',
+    about: 'Fill a table, and watch how each number comes from two others',
+    course: 'Algorithms 1',
+    numbers: 'step over best',
+  },
+  alWords: {
+    name: 'From one word to the other',
+    about: 'Type a word, and see how many changes it’s away from “lantern”',
+    course: 'Algorithms 1',
+    numbers: 'changes',
+  },
+  alClimb: {
+    name: 'The longest climb',
+    about: 'Deal cards onto piles, and the number of piles tells you the longest climb',
+    course: 'Algorithms 1',
+    numbers: 'left piles',
+  },
+  alTrace: {
+    name: 'Read the way back',
+    about: 'Find out from a finished table what’s in the trunk',
+    course: 'Algorithms 1',
+    numbers: 'done things',
+  },
+  alWhich: {
+    name: 'Which trick is it?',
+    about: 'Three problems, three ways each, and the time they take',
+    course: 'Algorithms 1',
+    numbers: 'right quick bag n',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

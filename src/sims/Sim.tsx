@@ -1306,6 +1306,14 @@ const views: { [K in SimName]: View<K> } = {
   alMeet: made(() => import('../algorithms/sims/undo.ts').then((m) => m.alMeet)),
   alUntie: made(() => import('../algorithms/sims/undo.ts').then((m) => m.alUntie)),
   alSeats: made(() => import('../algorithms/sims/undo.ts').then((m) => m.alSeats)),
+  alStairs: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alStairs)),
+  alCents: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alCents)),
+  alStreets: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alStreets)),
+  alTrunk: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alTrunk)),
+  alWords: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alWords)),
+  alClimb: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alClimb)),
+  alTrace: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alTrace)),
+  alWhich: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alWhich)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

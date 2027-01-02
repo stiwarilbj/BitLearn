@@ -95,4 +95,9 @@ export const terms: Record<string, string> = {
   'branch and bound': 'A search for the best solution that skips a branch if even its most hopeful estimate can’t beat the best so far.',
   'meet in the middle': 'Splitting a search into two halves, listing each one, and looking for a pair that fits together.',
   'local search': 'Starting with any solution and improving it with small changes until none of them helps anymore.',
+  'dynamic programming': 'Answering a large question with smaller ones that repeat, and writing each answer down so that it’s only worked out once.',
+  'optimal substructure': 'The best solution is made of best solutions to smaller questions of the same kind.',
+  'edit distance': 'The smallest number of letters you have to change, put in or take out to turn one word into another.',
+  subsequence: 'Some things from a row in their old order. They don’t have to be neighbors.',
+  'patience sorting': 'Dealing cards onto the first pile that fits. The number of piles is the length of the longest climb.',
 }

@@ -12,6 +12,7 @@ import rooms from './rooms.ts'
 import quickest from './quickest.ts'
 import greedy from './greedy.ts'
 import undo from './undo.ts'
+import notes from './notes.ts'
 import trick from './trick.ts'
 
 export { terms } from './terms.ts'
@@ -29,6 +30,7 @@ export const taught = withHands(
     ...quickest,
     ...greedy,
     ...undo,
+    ...notes,
     ...trick,
   },
   tries,

@@ -2241,6 +2241,22 @@ export const moves = {
     'Untie crossing 1*12',
   '3085 Peace at the table':
     'Ask Leo > Swap with Oskar > Ask Rosa > Swap with Zoe > Ask Vesna > Swap with Mara',
+  '3086 Break the stairs':
+    'Break step 1 > Break step 6',
+  '3087 One coin more':
+    'Last coin 1 > Last coin 1 > Last coin 3 > Last coin 4 > Last coin 4 > Last coin 3 > Last coin 4 > Last coin 4 > Last coin 4 > Last coin 4',
+  '3088 The cheapest way through':
+    'Go down > Go down > Go right > Go down > Go right > Go down > Go right > Go right',
+  '3089 The smallest trunk for twenty dollars':
+    '8 kg > Play',
+  '3090 Three changes away':
+    'Your word=latin > Compare',
+  '3091 Four piles, and not one more':
+    'Begin a new pile > Begin a new pile > Put the 2 on pile 1 > Put the 7 on pile 2 > Begin a new pile > Put the 3 on pile 2 > Put the 6 on pile 3 > Put the 1 on pile 1 > Put the 4 on pile 3 > Begin a new pile',
+  '3092 What’s in the trunk?':
+    'Take the Coat > Leave the Drum > Take the Books > Leave the Lamp',
+  '3093 A thousand things, and one second':
+    '1,000 > A table',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
