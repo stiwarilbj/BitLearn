@@ -186,7 +186,13 @@ export function web(s: string, ways: string, marks = '', high?: number): Part {
       [pair, text] = (tone ? w.slice(0, -1) : w).split(':'),
       one = pair.includes('>'),
       [from, to] = pair.replaceAll('_', ' ').split(/[->]/)
-    return { from, to, ...(text && { text }), ...(one && { one }), ...(tone && { tone }) }
+    return {
+      from,
+      to,
+      ...(text && { text: text.replaceAll('_', ' ') }),
+      ...(one && { one }),
+      ...(tone && { tone }),
+    }
   })
   return { kind: 'web', nodes, ways: list, marks: marked(marks), high }
 }

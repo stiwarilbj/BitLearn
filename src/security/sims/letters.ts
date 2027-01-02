@@ -11,7 +11,7 @@ import {
   usual,
 } from '../crypt.ts'
 import { bench, film, plural, range, sheet, type Ink, type Tone } from '../kit.ts'
-import { sign, stork } from '../pictures.ts'
+import { birdKey, sign, stork } from '../pictures.ts'
 
 // Every letter moves by the same number. The mountains of the letter counts only move along.
 const letters = [
@@ -412,8 +412,8 @@ export const scrambled = (s: Bird) => {
   return s.mode === 'plain'
     ? data
     : s.mode === 'book'
-      ? bookMode(data, key)
-      : counterMode(data, key, start)
+      ? bookMode(data, birdKey)
+      : counterMode(data, birdKey, start)
 }
 export const repeats = (data: number[]) => {
   const seen = new Map<string, number>()
@@ -453,7 +453,7 @@ export const cyBird = bench<Bird>({
       range(64)
         .map((x) => {
           const b = data[((y >> 2) * 16 + (x >> 2)) * 16 + (y % 4) * 4 + (x % 4)]
-          return s.mode === 'plain' ? (b ? '#' : '.') : String.fromCharCode(65 + (b >> 4))
+          return s.mode === 'plain' ? (b ? '#' : '.') : String.fromCharCode(80 - (b >> 4))
         })
         .join(''),
     )

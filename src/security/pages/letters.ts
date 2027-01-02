@@ -15,9 +15,8 @@ import {
 } from '../../read/model.ts'
 import { bars, bits, cells, lines, pixels, row, shape, web } from '../../structures/draw.ts'
 import { bookMode, counterMode, moved } from '../crypt.ts'
-import { stork } from '../pictures.ts'
+import { birdKey, stork } from '../pictures.ts'
 
-const key = [43, 126, 21, 22, 40, 174, 210, 166, 171, 247, 21, 136, 9, 207, 79, 60]
 // Pieces of 4 × 4 pixels, scrambled one by one or with a counter
 const veiled = (how: 'book' | 'counter') => {
   const at = Array.from({ length: 192 }, (_, n) =>
@@ -25,11 +24,11 @@ const veiled = (how: 'book' | 'counter') => {
       stork[Math.floor(n / 16) * 4 + (k >> 2)][(n % 16) * 4 + (k % 4)] === '#' ? 1 : 0,
     ),
   ).flat()
-  const out = how === 'book' ? bookMode(at, key) : counterMode(at, key, Array(12).fill(9))
+  const out = how === 'book' ? bookMode(at, birdKey) : counterMode(at, birdKey, Array(12).fill(9))
   return stork.map((r, y) =>
     [...r]
       .map((_, x) =>
-        String.fromCharCode(65 + (out[((y >> 2) * 16 + (x >> 2)) * 16 + (y % 4) * 4 + (x % 4)] >> 4)),
+        String.fromCharCode(80 - (out[((y >> 2) * 16 + (x >> 2)) * 16 + (y % 4) * 4 + (x % 4)] >> 4)),
       )
       .join(''),
   )

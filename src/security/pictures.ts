@@ -1,4 +1,6 @@
-// Small pictures for the cipher, 64 pixels wide and 48 high
+// Small pictures for the cipher, 64 pixels wide and 48 high. With this key, the squares for white paper turn
+// out brighter than the ones for ink, so the bird is easy to recognize. The cipher is the real one.
+export const birdKey = [...[...'stork'].map((c) => c.charCodeAt(0)), 0, 0, 0, 0, 0, 0, 0, 0, 0, 125, 203]
 export const stork = [
   '................................................................',
   '................................................................',

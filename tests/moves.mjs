@@ -2186,6 +2186,14 @@ export const moves = {
   '3105 Ten rounds of AES': 'Shift the rows > Mix the columns > Step*40',
   '3106 A bird that won’t go away': 'With a counter',
   '3107 Change what you can’t read': 'Take byte 5 > Flip bit 4',
+  '3108 Take a fingerprint': 'The letter=Dear Ottilie, room 13 is free. > Take its',
+  '3109 Two with the same birthday': '65,536 short > Until two',
+  '3110 A secret on a clock': '2,147,483,647',
+  '3111 A lock for the hallway': 'Ben’s first prime=5 > Ben’s second prime=6',
+  '3112 Forge a signature': 'Try 200 endings*6',
+  '3113 You in the middle':
+    'Swap the half that goes to the bank > Swap the half that goes to Ana > Ana sends',
+  '3114 Record now, read later': 'Fresh halves and a new > 2031 > 2040',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

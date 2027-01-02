@@ -39,6 +39,8 @@ def show(x, room=46):
             h = "".join("%02x" % b for b in x[:room // 3])
             return " ".join(h[i:i + 4] for i in range(0, len(h), 4)) + ("…" if len(x) > room // 3 else "")
         x = s
+    if isinstance(x, str) and len(x) > 40 and all(c in "0123456789abcdef" for c in x):
+        return x[:24] + "…"
     if isinstance(x, str):
         return "“" + (x if len(x) <= room + 20 else x[:room + 18] + "…") + "”"
     x = str(x)

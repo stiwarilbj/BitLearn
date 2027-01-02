@@ -35,4 +35,27 @@ export const terms: Record<string, string> = {
     'A short seal, calculated from a message and a secret key. If anything in the message changes, it doesn’t fit anymore. Short: MAC.',
   'authenticated encryption':
     'Encryption and a seal in one step. You get the real text back, or an error, but never a changed text.',
+  'hash function':
+    'Turns anything into a short number of a fixed length, its fingerprint. The same input always gives the same number, and there’s no way back.',
+  'merkle tree':
+    'A tree of fingerprints: each one is calculated from the two below it. Whoever knows the top can check any single piece.',
+  'birthday attack':
+    'Looking for any two texts with the same fingerprint, and not for a certain one. That’s much easier, just as with birthdays at a party.',
+  'key exchange':
+    'Two sides send each other numbers in public, and both calculate the same secret from them. Diffie–Hellman was the first one.',
+  'public key':
+    'The half of a pair of keys that everybody may have. You lock boxes or check signatures with it.',
+  'private key':
+    'The half of a pair of keys that never leaves its owner. It opens boxes and makes signatures.',
+  'digital signature':
+    'A number that only the owner of a private key can make for a text, and that everybody can check with the public key.',
+  ed25519:
+    'A modern method for signatures. Keys have 32 bytes, signatures have 64, and it needs no random number for signing.',
+  'machine in the middle':
+    'Somebody who talks to both sides and pretends to be the other one. Each side has an encrypted connection, but with the wrong person.',
+  certificate:
+    'A statement signed by an office that everybody trusts: this public key belongs to this name, until this date.',
+  tls: 'The protocol behind https. It agrees on a fresh key, checks who the other side is, and then encrypts and seals everything.',
+  'forward secrecy':
+    'Each conversation has a key of its own that’s thrown away afterward. Whoever steals a long-lived key later can’t open old recordings.',
 }

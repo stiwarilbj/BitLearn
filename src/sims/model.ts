@@ -1431,6 +1431,13 @@ export type Sims = {
   cyStir: {}
   cyBird: {}
   cyFlip: {}
+  cyPrint: {}
+  cyTwins: {}
+  cyClock: {}
+  cyBox: {}
+  cySign: {}
+  cyMiddle: {}
+  cyYears: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9360,6 +9367,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Flip bits in an encrypted order, with and without a seal',
     course: 'Cybersecurity and Privacy',
     numbers: 'amount,stopped',
+  },
+  cyPrint: {
+    name: 'Take a fingerprint',
+    about: 'Change one letter, and half of 256 bits flip',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'bits',
+  },
+  cyTwins: {
+    name: 'Two with the same birthday',
+    about: 'How many guests does it take until two are alike?',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'twins,days,guests',
+  },
+  cyClock: {
+    name: 'A secret on a clock',
+    about: 'Two secret numbers, and everybody hears the rest',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'tries',
+  },
+  cyBox: {
+    name: 'A lock for the hallway',
+    about: 'Multiply two primes, and let somebody try to split them',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'tries',
+  },
+  cySign: {
+    name: 'Forge a signature',
+    about: 'If the fingerprint is too short, the signature fits another text',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'forged,size,tries',
+  },
+  cyMiddle: {
+    name: 'You in the middle',
+    about: 'Swap the halves of a key, and read along',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'read,stopped',
+  },
+  cyYears: {
+    name: 'Record now, read later',
+    about: 'What a stolen key and a new computer do to old conversations',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'bad,out',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
