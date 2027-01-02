@@ -184,7 +184,8 @@ def _list(thing, name):
 def _old(part, before, known):
     last = _before.get(before, [])
     _before[before] = [n for n in known]
-    return last
+    # Nothing in common means that this is another chain or tree, and not that everything is gone.
+    return last if [n for n in known if n in last] else []
 
 
 # Follows `next` from every start. Whoever was in the chain a moment ago and can't be reached anymore is

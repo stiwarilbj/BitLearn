@@ -1902,6 +1902,19 @@ export const moves = {
     'Rows that fit into the cache=8 > Read the numbers/column by column > Step*32',
   '2868 Three drawers, three questions':
     'Umbrellas: 300 come in, 10 are asked for by tag/Lockers > The auction list: 50 lists of 20 tags/A sorted shelf',
+  '2870 Who has to move?': 'Put it in front of the wall*2 > Put it in front of the wall',
+  '2871 How should it grow?': 'The next shelf has room for/twice as many > Things put in=48',
+  '2872 Pay into the jar': 'More: Coins for each new thing*2 > Step*33',
+  '2873 In and out, all day': 'a quarter full > In and out, ten times',
+  '2874 Throw half of it away':
+    'Look for tag/50 > Look at place 7 > Look at place 11 > Look at place 9 > Look at place 10',
+  '2875 Fold the shelf': 'Places in a row=8 > Row 2, column 1',
+  '2878 Tie the knots yourself':
+    'Tie ring to whatever > Tie hat to ring > Put it behind glove > Tie scarf to whatever > Tie glove to scarf > Tie lamp to whatever > Tie glove to lamp',
+  '2880 Leave without asking': 'both neighbors > Take out key > Take out teddy > Take out hat',
+  '2881 Will they meet?': 'Stops in the ring=9 > Step*9',
+  '2883 How many in one piece?': 'Numbers in each piece=6',
+  '2884 Free places hold hands': 'Take teddy > Take key',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

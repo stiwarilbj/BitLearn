@@ -1203,6 +1203,17 @@ export type Sims = {
   dsGrowth: {}
   dsHandful: {}
   dsMorning: {}
+  dsMiddle: {}
+  dsGrow: {}
+  dsCoins: {}
+  dsShrink: {}
+  dsHalve: {}
+  dsFold: {}
+  dsKnots: {}
+  dsBoth: {}
+  dsRing: {}
+  dsPieces: {}
+  dsFree: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7764,6 +7775,72 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose how each drawer keeps its things',
     course: 'Data Structures',
     numbers: 'steps',
+  },
+  dsMiddle: {
+    name: 'Who has to move?',
+    about: 'Put things into a shelf and take them out, and count who has to move over',
+    course: 'Data Structures',
+    numbers: 'length moves put',
+  },
+  dsGrow: {
+    name: 'How should it grow?',
+    about: 'Choose how much larger the next shelf is, and see every single move',
+    course: 'Data Structures',
+    numbers: 'n each empty',
+  },
+  dsCoins: {
+    name: 'Pay into the jar',
+    about: 'Find the price that pays for all the moves',
+    course: 'Data Structures',
+    numbers: 'pay n low',
+  },
+  dsShrink: {
+    name: 'In and out, all day',
+    about: 'Let visitors come and go at the border, and find the rule that stays calm',
+    course: 'Data Structures',
+    numbers: 'moved n rule visits',
+  },
+  dsHalve: {
+    name: 'Throw half of it away',
+    about: 'Look at a few of fifteen sorted tags, and watch the impossible ones disappear',
+    course: 'Data Structures',
+    numbers: 'looks wanted sure',
+  },
+  dsFold: {
+    name: 'Fold the shelf',
+    about: 'Fold one long shelf into a table of any width',
+    course: 'Data Structures',
+    numbers: 'row column place wide',
+  },
+  dsKnots: {
+    name: 'Tie the knots yourself',
+    about: 'Put things into a chain with two knots, and see what gets lost in the wrong order',
+    course: 'Data Structures',
+    numbers: 'length lost knots',
+  },
+  dsBoth: {
+    name: 'Leave without asking',
+    about: 'Take things out of a chain with one string or with two',
+    course: 'Data Structures',
+    numbers: 'out walk knots first',
+  },
+  dsRing: {
+    name: 'Will they meet?',
+    about: 'Send a slow and a fast walker down a path that may end in a ring',
+    course: 'Data Structures',
+    numbers: 'steps met tail ring done',
+  },
+  dsPieces: {
+    name: 'How many in one piece?',
+    about: 'Put several numbers into each piece of a chain and watch memory, time and moves',
+    course: 'Data Structures',
+    numbers: 'bytes ns moves',
+  },
+  dsFree: {
+    name: 'Free places hold hands',
+    about: 'A chain on two plain shelves, where freed places are used again',
+    course: 'Data Structures',
+    numbers: 'one two used',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

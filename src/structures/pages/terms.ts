@@ -13,4 +13,26 @@ export const terms: Record<string, string> = {
     'The smallest portion that travels between memory and the processor. It’s 64 bytes on most computers, and 128 on some.',
   locality: 'How close together, in time or in space, a program’s looks into memory are.',
   invariant: 'A sentence about a structure that’s true before and after every change.',
+  // One long shelf
+  array:
+    'Places of the same width, side by side in memory. Each one is found with a single calculation.',
+  'dynamic array': 'An array that moves into a larger one when it’s full, so that it seems to grow.',
+  amortized:
+    'The average cost of a step over a long series of steps, guaranteed even in the worst case.',
+  thrashing: 'Going back and forth between two states, so that all the time is spent on switching.',
+  hysteresis: 'Two different borders for “on” and “off”, so that a small change doesn’t flip anything.',
+  'binary search':
+    'Looking in the middle of something sorted, and going on in the half where it must be.',
+  generation: 'A counter on a place that goes up when it’s freed. Old tickets can be recognized by it.',
+  // Follow the string
+  'linked list':
+    'Pieces that can be anywhere in memory. Each holds a thing and the address of the next piece.',
+  'garbage collector':
+    'The part of Python, Java and others that clears away whatever nobody can reach anymore.',
+  sentinel: 'An extra piece that holds nothing real. It’s there so that the edges need no special case.',
+  'doubly linked list':
+    'A linked list whose pieces know the one before them as well as the one after them.',
+  recursion: 'A function that solves a smaller version of the same problem by calling itself.',
+  'unrolled linked list': 'A linked list whose pieces are small arrays with several things each.',
+  'free list': 'The free places, tied into a chain of their own, so that the next one is found at once.',
 }

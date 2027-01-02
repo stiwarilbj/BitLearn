@@ -1100,6 +1100,17 @@ const views: { [K in SimName]: View<K> } = {
   dsGrowth: made(() => import('../structures/sims/where.ts').then((m) => m.dsGrowth)),
   dsHandful: made(() => import('../structures/sims/where.ts').then((m) => m.dsHandful)),
   dsMorning: made(() => import('../structures/sims/where.ts').then((m) => m.dsMorning)),
+  dsMiddle: made(() => import('../structures/sims/shelf.ts').then((m) => m.dsMiddle)),
+  dsGrow: made(() => import('../structures/sims/shelf.ts').then((m) => m.dsGrow)),
+  dsCoins: made(() => import('../structures/sims/shelf.ts').then((m) => m.dsCoins)),
+  dsShrink: made(() => import('../structures/sims/shelf.ts').then((m) => m.dsShrink)),
+  dsHalve: made(() => import('../structures/sims/shelf.ts').then((m) => m.dsHalve)),
+  dsFold: made(() => import('../structures/sims/shelf.ts').then((m) => m.dsFold)),
+  dsKnots: made(() => import('../structures/sims/chain.ts').then((m) => m.dsKnots)),
+  dsBoth: made(() => import('../structures/sims/chain.ts').then((m) => m.dsBoth)),
+  dsRing: made(() => import('../structures/sims/chain.ts').then((m) => m.dsRing)),
+  dsPieces: made(() => import('../structures/sims/chain.ts').then((m) => m.dsPieces)),
+  dsFree: made(() => import('../structures/sims/chain.ts').then((m) => m.dsFree)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

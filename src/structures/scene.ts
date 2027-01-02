@@ -77,7 +77,7 @@ export type Wire = {
   text?: string
   tone?: Tone
   // straight, over or under the row, from line to line, or down to a tree
-  bend: 'straight' | 'over' | 'under' | 'next' | 'back' | 'end'
+  bend: 'straight' | 'over' | 'under' | 'next' | 'last' | 'back' | 'end'
   arrow?: boolean
 }
 export type Tag = {
@@ -309,9 +309,11 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
                 : 'straight'
               : line(j) === line(i) + 1 && j === i + 1 && !back
                 ? 'next'
-                : back
-                  ? 'under'
-                  : 'over',
+                : line(j) === line(i) - 1
+                  ? 'last'
+                  : back
+                    ? 'under'
+                    : 'over',
         })
       }
       go(n.next, false)

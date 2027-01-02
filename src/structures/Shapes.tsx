@@ -186,6 +186,16 @@ function Line({ w, a, b, round }: { w: Wire; a: Spot; b?: Spot; round: [boolean,
     tip = { x: b.x, y: b.y - b.h / 2 - 2 }
     angle = 90
     mid = { x: (a.x + b.x) / 2, y }
+  } else if (w.bend === 'last') {
+    // Up to the line above, next to the way down if there is one
+    const y = (b.y + b.h / 2 + a.y - a.h / 2) / 2 + 7,
+      from = a.x + 9,
+      to = b.x - 9,
+      s = to > from ? 1 : -1
+    d = `M${from} ${a.y - a.h / 2 - 2}V${y + 4}Q${from} ${y} ${from + s * 5} ${y}H${to - s * 5}Q${to} ${y} ${to} ${y - 4}V${b.y + b.h / 2 + 2}`
+    tip = { x: to, y: b.y + b.h / 2 + 2 }
+    angle = -90
+    mid = { x: (from + to) / 2, y }
   } else if (w.bend === 'back') {
     const from = { x: a.x - a.w / 2 - 2, y: a.y + 9 }
     tip = { x: b.x + b.w / 2 + 2, y: b.y + 9 }
