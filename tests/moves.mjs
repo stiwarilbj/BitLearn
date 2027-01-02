@@ -1999,6 +1999,19 @@ export const moves = {
     'Wall at row 2, column 1 > Wall at row 3, column 1 > Wall at row 1, column 3 > Wall at row 2, column 3 > Wall at row 3, column 3 > Wall at row 4, column 3',
   '2957 Start the day':
     'Do Unlock > Do Lights > Do Bags > Do Coffee > Do Mail > Do Sort > Do Tag > Do Open',
+  '2958 What was in the same suitcase?':
+    'Take the hat > It belongs to the key > Take the ring > It belongs to the key > Take the lamp > It belongs to the key > Take the drum > It belongs to the book > Take the coin > It belongs to the book > Take the shoe > It belongs to the book',
+  '2959 Build the tallest tree you can':
+    'Take the hat > Join with the key > Take the ring > Join with the lamp > Take the hat > Join with the ring > Take the drum > Join with the book > Take the coin > Join with the shoe > Take the drum > Join with the coin > Take the hat > Join with the drum',
+  '2960 Ask your way up':
+    'Point straight at the top on the way back > Ask the shoe > Ask the coin > Ask the book',
+  '2961 Six clues, and one can’t be true':
+    'Read the next clue*5 > Where is the lamp? > Where is the book? > Read the next clue',
+  '2962 Sixteen drivers, two days':
+    'only on Monday > Monday, number 0 > Monday, number 3 > Monday, number 6',
+  '2963 Turn off the last light': 'Light 13 > Light 10 > Light 6 > Light 4 > Light 3 > Step',
+  '2964 Which box is the smallest?': 'How many of 65,536=4096',
+  '2965 Let the water rise': 'Water level=4',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -18,10 +18,15 @@ export type Part = { name?: string } & (
       count?: [looks: number, moves: number]
       // At most this many in a line
       wide?: number
+      // With more than one row that can be tapped: this goes in front of the number of the place.
+      tap?: string
     }
   | {
       kind: 'bits'
       bits: string
+      // Numbered from the right, like the switches in a number
+      down?: boolean
+      tap?: string
       hot?: number[]
       marks?: Mark<number>[]
       from?: number | false
@@ -67,6 +72,8 @@ export type Box = {
   sub?: string
   // The small text is in the box, and not below it.
   inner?: boolean
+  // In trees and maps, a yellow lamp would look as if it were chosen. So things have no colors of their own.
+  flat?: boolean
   // What a simulator hears when somebody taps it
   tap?: string
   icon?: boolean
@@ -79,8 +86,8 @@ export type Wire = {
   text?: string
   tone?: Tone
   // straight, over or under the row, from line to line, or down to a tree
-  // It starts below the small text under the box.
-  low?: boolean
+  // It starts this far below the middle of the box, and ends at the top of the next one.
+  low?: number
   bend: 'straight' | 'over' | 'under' | 'next' | 'last' | 'back' | 'end'
   arrow?: boolean
 }
@@ -194,7 +201,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         text: '',
         look: 'slot',
         tone: c.tone === 'hot' && !c.text ? 'hot' : undefined,
-        tap: String(i),
+        tap: ('tap' in part && part.tap ? part.tap : '') + i,
       })
       if (c.text) {
         // The same thing keeps its key, so it slides when it moves to another place.
@@ -211,7 +218,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
           sub: c.sub,
           look: 'box',
           tone: c.tone,
-          tap: String(i),
+          tap: ('tap' in part && part.tap ? part.tap : '') + i,
           icon: pictures && isThing(c.text),
           size: bits ? 14 : undefined,
         })
@@ -221,7 +228,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
           key: id('i' + i),
           x,
           y: y + h / 2 + 14 + subs,
-          text: String((part.from || 0) + i),
+          text: String('down' in part && part.down ? cells.length - 1 - i : (part.from || 0) + i),
         })
     })
     for (const [at, texts] of below) {
@@ -396,6 +403,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         h: long > 2 ? 28 : Math.min(32, Math.max(24, space * 1.5)),
         text: n.text,
         sub: n.sub,
+        flat: true,
         look: long > 2 ? 'box' : 'ball',
         tone: n.tone,
         tap: n.id,
@@ -408,7 +416,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
             from: id(n.id),
             to: id(k[0]),
             text: k[1] || undefined,
-            low: !!n.sub,
+            low: n.sub ? 19 : long > 2 ? 2 : undefined,
             bend: 'straight',
             tone:
               n.tone === 'gone'
@@ -537,6 +545,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         text: p.text,
         sub: p.sub,
         inner,
+        flat: true,
         look: inner || long > 2 ? 'box' : 'ball',
         tone: p.tone,
         tap: p.id,

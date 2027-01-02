@@ -36,7 +36,7 @@ export const shape = (parts: Part | Part[], note = ''): Art => ({
   art: 'shape',
   scene: { parts: [parts].flat(), note: curly(note) },
 })
-type Extra = { name?: string; from?: number | false; wide?: number }
+type Extra = { name?: string; from?: number | false; wide?: number; down?: boolean }
 // row('hat key* umbrella _', '1:here')
 export const row = (s: string, marks = '', more: Extra = {}): Part => ({
   kind: 'row',

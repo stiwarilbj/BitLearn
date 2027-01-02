@@ -122,4 +122,10 @@ export const terms: Record<string, string> = {
     'Visiting a map in circles around the start, with a line as the waiting room. It finds the way with the fewest stops.',
   'depth-first search':
     'Visiting a map by running ahead as far as possible, with a pile as the waiting room.',
+  // What belongs together
+  'union-find':
+    'A structure for groups that grow together. Each thing points at another one, and at the end is the one who speaks for the group.',
+  'path compression': 'After a walk to the top, everybody along the way points straight at the top.',
+  bitset: 'A set as a row of switches: one bit for each possible member. On means that it’s in the set.',
+  popcount: 'How many bits of a number are 1. Most processors have a single instruction for it.',
 }

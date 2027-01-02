@@ -1281,6 +1281,14 @@ export type Sims = {
   dsWaiting: {}
   dsMaze: {}
   dsFirst: {}
+  dsSame: {}
+  dsSmaller: {}
+  dsShortcut: {}
+  dsClues: {}
+  dsSwitches: {}
+  dsLights: {}
+  dsBoxes: {}
+  dsTide: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8310,6 +8318,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Do tasks in an order that respects all arrows',
     course: 'Data Structures',
     numbers: 'done ready circle',
+  },
+  dsSame: {
+    name: 'What was in the same suitcase?',
+    about: 'Put things into groups with union-find',
+    course: 'Data Structures',
+    numbers: 'groups told news most',
+  },
+  dsSmaller: {
+    name: 'Build the tallest tree you can',
+    about: 'Join groups, and see how long the way up can get',
+    course: 'Data Structures',
+    numbers: 'deepest smaller groups',
+  },
+  dsShortcut: {
+    name: 'Ask your way up',
+    about: 'Let everybody on the way point straight at the top',
+    course: 'Data Structures',
+    numbers: 'asked steps deepest',
+  },
+  dsClues: {
+    name: 'Six clues, and one can’t be true',
+    about: 'Work out distances from clues, and find the wrong one',
+    course: 'Data Structures',
+    numbers: 'read lie groups asked',
+  },
+  dsSwitches: {
+    name: 'Sixteen drivers, two days',
+    about: 'Combine two sets, switch by switch',
+    course: 'Data Structures',
+    numbers: 'count both only',
+  },
+  dsLights: {
+    name: 'Turn off the last light',
+    about: 'Count the ones in a number, light by light',
+    course: 'Data Structures',
+    numbers: 'value ones rounds done',
+  },
+  dsBoxes: {
+    name: 'Which box is the smallest?',
+    about: 'Choose between a list, switches and stretches',
+    course: 'Data Structures',
+    numbers: 'entries row bytes',
+  },
+  dsTide: {
+    name: 'Let the water rise',
+    about: 'Count islands at every water level',
+    course: 'Data Structures',
+    numbers: 'level islands',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

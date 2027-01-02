@@ -101,7 +101,7 @@ const tones: Partial<Record<Tone, string>> = {
   off: '#e9ebef',
 }
 const paper = '#cfe0ff'
-const fillOf = (b: Box) => (b.tone && tones[b.tone]) || icons[plain(b.text)]?.[1] || paper
+const fillOf = (b: Box) => (b.tone && tones[b.tone]) || (!b.flat && icons[plain(b.text)]?.[1]) || paper
 
 // The place of everything, somewhere between the last picture and this one
 type Spot = { x: number; y: number; w: number; h: number; in: number }
@@ -204,9 +204,10 @@ function Line({ w, a, b, round }: { w: Wire; a: Spot; b?: Spot; round: [boolean,
     mid = from
   } else {
     const lift = w.arrow && Math.abs(a.y - b.y) < 1 && a.h > 40 ? -6 : 0
-    const start = { x: a.x, y: a.y + a.h / 2 + 19 }
+    const start = w.low ? { x: a.x, y: a.y + a.h / 2 + w.low } : a
     const p = w.low ? start : edge(a, b, round[0])
-    tip = edge(b, w.low ? start : a, round[1], w.arrow ? 3 : 1)
+    tip =
+      w.low && !round[1] ? { x: b.x, y: b.y - b.h / 2 - 1 } : edge(b, start, round[1], w.arrow ? 3 : 1)
     d = `M${p.x} ${p.y + lift}L${tip.x} ${tip.y + lift}`
     tip = { x: tip.x, y: tip.y + lift }
     angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
