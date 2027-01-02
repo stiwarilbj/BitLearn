@@ -217,6 +217,15 @@ export const bars = (s: string, line?: number, top?: number): Part => ({
   line,
   top,
 })
+// rods('left:3 2|middle:1*|right:', 3): discs from the lowest to the highest
+export const rods = (s: string, most: number): Part => ({
+  kind: 'rods',
+  most,
+  rods: s.split('|').map((r) => {
+    const [name, discs] = r.split(':')
+    return { name, discs: split(discs).map((d) => ({ size: parseInt(d), tone: signs[d.at(-1)!] })) }
+  }),
+})
 // plane('30:60 32:58*', '0:0:50* 50:0:25'): dots, and squares as left:top:width, on a map of 100 × 100
 export const plane = (
   s: string,

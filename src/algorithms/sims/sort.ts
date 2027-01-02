@@ -274,7 +274,7 @@ export const alBubble = film<Bubbles>({
           deal(
             a,
             (i) =>
-              i === at || i === at + 1
+              at >= 0 && (i === at || i === at + 1)
                 ? hit
                   ? 'new'
                   : 'hot'

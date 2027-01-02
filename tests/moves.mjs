@@ -2099,6 +2099,22 @@ export const moves = {
     'slide > Sort by suit > Sort by number',
   '3014 Trunks that nobody wants to lift':
     'Pick up trunk 4 > Swap it with trunk 8 > Pick up trunk 8 > Swap it with trunk 5 > Pick up trunk 5 > Swap it with trunk 3 > Pick up trunk 3 > Swap it with trunk 1 > Pick up trunk 7 > Swap it with trunk 2',
+  '3015 Past the stop sign':
+    'n − 2 > Start with n=7',
+  '3016 Before or after?':
+    'after the > Play',
+  '3017 Two numbers to get right':
+    '0 > add the last card',
+  '3018 Move the tower':
+    'Take the top disc on the left > Put it on the right > Take the top disc on the left > Put it on the middle > Take the top disc on the right > Put it on the middle > Take the top disc on the left > Put it on the right > Take the top disc on the middle > Put it on the left > Take the top disc on the middle > Put it on the right > Take the top disc on the left > Put it on the right',
+  '3019 The same question, again and again':
+    'Month=7',
+  '3020 A tree becomes a branch':
+    'Write every > Month=10',
+  '3021 All six orders':
+    'Put down the A > Put down the K > Put down the Q > Take the last > Take the last > Put down the Q > Put down the K > Take the last > Take the last > Take the last > Put down the K > Put down the A > Put down the Q > Take the last > Take the last > Put down the Q > Put down the A > Take the last > Take the last > Take the last > Put down the Q > Put down the A > Put down the K > Take the last > Take the last > Put down the K > Put down the A',
+  '3022 Open every box':
+    'from right > Play',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

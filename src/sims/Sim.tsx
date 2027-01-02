@@ -1235,6 +1235,14 @@ const views: { [K in SimName]: View<K> } = {
   alShell: made(() => import('../algorithms/sims/sort.ts').then((m) => m.alShell)),
   alStable: made(() => import('../algorithms/sims/sort.ts').then((m) => m.alStable)),
   alCycles: made(() => import('../algorithms/sims/sort.ts').then((m) => m.alCycles)),
+  alMirror: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alMirror)),
+  alPile: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alPile)),
+  alTrust: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alTrust)),
+  alRods: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alRods)),
+  alTwice: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alTwice)),
+  alMemo: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alMemo)),
+  alOrders: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alOrders)),
+  alNotes: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alNotes)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -1337,7 +1337,15 @@ export type Sims = {
   alBubble: {}
   alStable: {}
   alShell: {}
+  alMirror: {}
   alCycles: {}
+  alTrust: {}
+  alPile: {}
+  alTwice: {}
+  alRods: {}
+  alOrders: {}
+  alMemo: {}
+  alNotes: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8709,6 +8717,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Sort trunks with as few swaps as possible',
     course: 'Algorithms 1',
     numbers: 'swaps sorted',
+  },
+  alMirror: {
+    name: 'Does it ever stop?',
+    about: 'Set the start, the step and the stop sign of a function that calls itself',
+    course: 'Algorithms 1',
+    numbers: 'lost sign',
+  },
+  alPile: {
+    name: 'The pile of calls',
+    about: 'See who waits for whom, and who gets to speak first',
+    course: 'Algorithms 1',
+    numbers: 'step over right',
+  },
+  alTrust: {
+    name: 'One link, and the whole chain',
+    about: 'Build a promise that’s true for every number of cards',
+    course: 'Algorithms 1',
+    numbers: 'right',
+  },
+  alRods: {
+    name: 'Three rods',
+    about: 'Move a tower of discs, one at a time',
+    course: 'Algorithms 1',
+    numbers: 'moves done discs',
+  },
+  alTwice: {
+    name: 'Two mirrors',
+    about: 'Find out how often the same question gets asked',
+    course: 'Algorithms 1',
+    numbers: 'calls same lit',
+  },
+  alMemo: {
+    name: 'Write it down',
+    about: 'Watch a tree of calls shrink to a single branch',
+    course: 'Algorithms 1',
+    numbers: 'calls month',
+  },
+  alOrders: {
+    name: 'Every order',
+    about: 'Lay out all orders of three cards without a wasted move',
+    course: 'Algorithms 1',
+    numbers: 'found put',
+  },
+  alNotes: {
+    name: 'A pile of notes',
+    about: 'Open boxes in boxes without any recursion',
+    course: 'Algorithms 1',
+    numbers: 'step over same',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

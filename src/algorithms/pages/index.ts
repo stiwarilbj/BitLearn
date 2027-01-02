@@ -3,7 +3,8 @@ import { tries } from '../hands/index.ts'
 import count from './count.ts'
 import search from './search.ts'
 import sort from './sort.ts'
+import mirror from './mirror.ts'
 import trick from './trick.ts'
 
 export { terms } from './terms.ts'
-export const taught = withHands({ ...count, ...search, ...sort, ...trick }, tries)
+export const taught = withHands({ ...count, ...search, ...sort, ...mirror, ...trick }, tries)

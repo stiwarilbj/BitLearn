@@ -33,4 +33,13 @@ export const terms: Record<string, string> = {
   inversion: 'Two items that are the wrong way around: the larger one comes first. They don’t have to be neighbors.',
   shellsort: 'A sort that first compares items far apart, then closer and closer ones, and neighbors last.',
   stable: 'A sort that leaves equal items in the order in which they were before.',
+  recursion: 'A function that solves a problem by calling itself with a smaller version of the same problem.',
+  'base case': 'The smallest problem, for which a recursion knows the answer right away and doesn’t call itself anymore.',
+  'call stack': 'The pile of function calls that haven’t finished yet. Only the one on top is at work, and the others wait.',
+  'stack overflow': 'What happens when too many calls wait for each other and the memory for them is full.',
+  induction: 'A proof in two steps: it’s true for the smallest case, and if it’s true for one size, it’s true for the next.',
+  memoization: 'Writing down each answer of a function, so that the same question never has to be worked out twice.',
+  permutation: 'One possible order of some things. Three things have six of them, and ten have 3.6 million.',
+  subset: 'Some of the things from a collection, in no particular order. It can also be empty, or have them all.',
+  'tail call': 'A call that’s the very last thing a function does. Nothing has to be remembered, so a loop can do the same.',
 }

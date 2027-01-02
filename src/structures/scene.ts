@@ -92,6 +92,12 @@ export type Part = { name?: string } & (
       line?: number
       top?: number
     }
+  | {
+      // Discs on rods, the lowest one first. `most` is the largest disc there is.
+      kind: 'rods'
+      rods: { name: string; discs: { size: number; tone?: Tone }[] }[]
+      most: number
+    }
 )
 export type Scene = { parts: Part[]; note?: string; more?: boolean }
 
@@ -935,6 +941,49 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     return foot + 36
   }
   // Bars: their heights say how much is in each
+  if (part.kind === 'rods') {
+    const space = (W - 8) / part.rods.length,
+      foot = top + 10 + part.most * 21
+    part.rods.forEach((rod, i) => {
+      const x = 4 + space * i + space / 2
+      if (rod.discs.length < part.most)
+        out.boxes.push({
+          key: id('pole' + i),
+          x,
+          y: top + (foot - top - rod.discs.length * 21) / 2,
+          w: 6,
+          h: foot - top - rod.discs.length * 21 - 2,
+          text: '',
+          look: 'area',
+          tone: 'off',
+        })
+      rod.discs.forEach((d, k) =>
+        out.boxes.push({
+          key: id('disc' + d.size),
+          x,
+          y: foot - 21 * k - 10.5,
+          w: 24 + ((space - 40) * d.size) / part.most,
+          h: 20,
+          text: String(d.size),
+          look: 'small',
+          tone: d.tone,
+          tap: rod.name,
+          size: 12,
+        }),
+      )
+      out.boxes.push({
+        key: id('rod' + i),
+        x,
+        y: foot + 15,
+        w: space - 8,
+        h: 27,
+        text: rod.name,
+        look: 'slot',
+        tap: rod.name,
+      })
+    })
+    return foot + 31
+  }
   const { bars } = part,
     most = part.top ?? Math.max(1, part.line ?? 0, ...bars.map((b) => b.value)),
     high = 110,
@@ -995,6 +1044,8 @@ export function told(scene: Scene): string[] {
     if (part.kind === 'levels') return name + part.nodes.map((n) => n.text + '^' + n.high).join(' ')
     if (part.kind === 'bars')
       return name + part.bars.map((b) => `${b.name} ${b.say ?? b.value}`).join(', ')
+    if (part.kind === 'rods')
+      return name + part.rods.map((r) => `${r.name}: ${r.discs.map((d) => d.size).join(' ') || 'empty'}`).join(', ')
     if (part.kind === 'plane') return name + part.dots.length + ' points'
     if (part.kind === 'spans')
       return (
