@@ -11,6 +11,7 @@ import {
   shapes,
   shell,
   sql,
+  steps,
   threads,
   yaml,
   type Run,
@@ -365,6 +366,27 @@ for number in [10, 20, 30, 40, 50, 60, 70]:  # change the order
       'Numbers in order make a long chain. Start with 40, then 20 and 60, and it turns into a wide tree.',
       '[10, 20, 30, 40, 50, 60, 70] ~> [40, 20, 60, 10, 30, 50, 70]',
       '(40 (20 10 30) (60 50 70))',
+    ),
+  ],
+  [
+    'Two ways to sort, step by step',
+    steps(
+      `
+def sort(cards):
+    for end in range(len(cards) - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if cards[i] > cards[i + 1]:
+                cards[i], cards[i + 1] = cards[i + 1], cards[i]
+                swapped = True
+        # if not swapped: break
+
+cards = [2, 1, 3, 4, 5, 6, 7, 8]
+sort(cards)
+print(cards)`,
+      'Only two cards are in the wrong place, and it still takes seven rounds. Take away the `# ` in front of `if not swapped`, and it stops as soon as a round changes nothing.',
+      '# if not swapped: break ~> if not swapped: break',
+      'line 2 ran 2×',
     ),
   ],
 ]

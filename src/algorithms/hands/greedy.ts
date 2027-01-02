@@ -292,7 +292,6 @@ print("bits:", bits, "instead of", len(text) * 8)`,
       python(
         `props = [("cape", 6, 30), ("mask", 5, 24), ("sword", 5, 23),
          ("wig", 3, 9), ("fan", 1, 2)]  # best per kilo first
-
 def value(bag): return sum(worth for _, _, worth in bag)
 def weight(bag): return sum(kilos for _, kilos, _ in bag)
 

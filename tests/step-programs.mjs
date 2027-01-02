@@ -113,4 +113,8 @@ lengths = [twice(len(w)) for w in words]
 x = y = 3
 x <<= 2; y **= 2
 print(lengths, x, y, x <= y, x == 12 or y != 1)`,
+  `cards = [3, 1, 2, 9, 4]
+cards[1:3] = sorted(cards[1:3])
+total: int = sum(cards[1:3])
+print(cards, total)`,
 ]

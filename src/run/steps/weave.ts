@@ -100,7 +100,8 @@ function given(text: string): string[] {
     else cuts.push(i)
   })
   if (plus >= 0) return targets(text.slice(0, plus))
-  return cuts.flatMap((to, k) => targets(text.slice(k ? cuts[k - 1] + 1 : 0, to).replace(/:[^]*$/, '')))
+  // “n: int = 3” has a type behind its name. The colon in “cards[1:3] = …” is something else.
+  return cuts.flatMap((to, k) => targets(split(text.slice(k ? cuts[k - 1] + 1 : 0, to), ':')[0]))
 }
 const pairs = (names: string[]) => names.map((n) => `"${n}", ${n}`).join(', ')
 // “return a, b” gives back both, and would be two values for a function.

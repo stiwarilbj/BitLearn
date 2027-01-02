@@ -129,7 +129,6 @@ const free = (i, n) => !grid.some((g, j) => g === n && near(i, j))
 const options = (i) => [...'123456789'].filter((n) => free(i, n))
 const fewer = (a, b) => (options(b).length < options(a).length ? b : a)
 let tries = 0
-
 function solve() {
   const empty = [...grid.keys()].filter((i) => grid[i] === '.')
   if (!empty.length) return true
@@ -248,7 +247,6 @@ const towns = Array.from({ length: 30 }, () => [spot(), spot()])
 const way = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const length = (tour) =>
   tour.reduce((sum, town, i) => sum + way(town, tour.at(i - 1)), 0)
-
 const turned = (piece) => piece // try: [...piece].reverse()
 
 let tour = towns
