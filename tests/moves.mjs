@@ -2237,6 +2237,15 @@ export const moves = {
   '3147 A list without names': 'The age=2 > The postal code=2 > Show the pet',
   '3148 Two averages too many': 'Ask for the average > Leave out Kaspar > Ask for the average',
   '3149 Where the dots sleep': 'midnight to 6 > Round each place to=2',
+  '3150 A shorter form':
+    'Photo of the passport > Date of birth > Home address > Reason for the trip > Keep it=1',
+  '3151 Ask a thousand people who may lie': 'How often the coin=50 > Guests who are asked=3',
+  '3152 With Ben, without Ben': 'Noise=3 > The same question always',
+  '3153 The code in pieces': 'Pieces that are handed out=5 > Pieces that are needed=3',
+  '3154 The cave with two ways in': 'Ruben says > Five rounds > Ottilie says > Five rounds*2',
+  '3155 The key that heals': 'and something fresh',
+  '3156 The hotel that forgets':
+    'Open the room > Breakfast > Over 18 > How full > Write to the front desk > The invoice',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

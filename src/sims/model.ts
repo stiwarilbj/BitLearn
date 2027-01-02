@@ -1473,6 +1473,13 @@ export type Sims = {
   cyNames: {}
   cyAsk: {}
   cyDots: {}
+  cyLess: {}
+  cyCoin: {}
+  cyNoise: {}
+  cyPieces: {}
+  cyCave: {}
+  cyRatchet: {}
+  cyForget: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9654,6 +9661,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A week on a map, without a name',
     course: 'Cybersecurity and Privacy',
     numbers: 'homes night blur',
+  },
+  cyLess: {
+    name: 'A shorter form',
+    about: 'Three fields with a reason, and a date to forget them',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'works fields loot',
+  },
+  cyCoin: {
+    name: 'Ask a thousand people who may lie',
+    about: 'The sum is right, and nobody confessed',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'off sure asked',
+  },
+  cyNoise: {
+    name: 'With Ben, without Ben',
+    about: 'Blur a number until both look the same',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'guess off asked',
+  },
+  cyPieces: {
+    name: 'The code in pieces',
+    about: 'Two stolen, two ill, and the safe still opens',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'codes opens stolen ill',
+  },
+  cyCave: {
+    name: 'The cave with two ways in',
+    about: 'Convinced, without learning the code',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'sure caught rounds',
+  },
+  cyRatchet: {
+    name: 'The key that heals',
+    about: 'How far a stolen key reaches',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'read way at',
+  },
+  cyForget: {
+    name: 'The hotel that forgets',
+    about: 'Six wishes, and almost nothing to steal',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'works loot',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

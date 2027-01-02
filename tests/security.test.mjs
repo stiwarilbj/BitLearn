@@ -108,6 +108,11 @@ test('every special word is explained once and used', () => {
     )
   }
 })
+test('every marked word has an explanation', () => {
+  for (const text of texts(taught))
+    for (const [, shown, key = shown] of text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g))
+      assert(Object.hasOwn(terms, key.toLowerCase()), `nobody explains ${key}`)
+})
 test('each lesson has its own opening and its own programs', () => {
   const starts = lessons.map((l) => pagesOf(taught[l.id])[0].text.split(' ').slice(0, 5).join(' '))
   assert.equal(new Set(starts).size, starts.length)

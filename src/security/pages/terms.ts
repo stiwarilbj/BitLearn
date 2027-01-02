@@ -133,4 +133,28 @@ export const terms: Record<string, string> = {
     'A rule for publishing data: each line has to look exactly like at least k − 1 others, so that nobody stands alone.',
   'differencing attack':
     'Asking two harmless questions about large groups that differ by one person. What’s left over is about that person.',
+  'data minimization':
+    'Only asking for what’s needed for a purpose, as coarsely as possible, and for as short a time as possible.',
+  'retention period':
+    'How long something is kept before it’s deleted. It’s decided when the data is collected, and a program takes care of it.',
+  'randomized response':
+    'A way to ask embarrassing questions: a secret coin decides who tells the truth. The sum can be worked out, and single answers prove nothing.',
+  'local model':
+    'The noise is added on your own device, so the real answer never leaves it, and you don’t have to trust the company.',
+  'differential privacy':
+    'An answer is blurred so much that it looks nearly the same whether or not you’re in the data. So nobody can learn much about you from it.',
+  epsilon:
+    'The dial of differential privacy. Small means a lot of noise and good protection, and large means exact numbers and little protection.',
+  'secret sharing':
+    'A secret is turned into several pieces. Enough of them together give the secret back, and fewer give away nothing at all.',
+  'secure computation':
+    'Several computers calculate a result together from hidden pieces, and none of them ever sees the numbers that went in.',
+  'zero-knowledge proof':
+    'Convincing somebody that you know something, or that something is true, without telling them anything else.',
+  'end-to-end encryption':
+    'Only the devices of the people who talk to each other have the keys. Whoever carries the messages in between can’t read them.',
+  ratchet:
+    'A way to change keys all the time. Old keys can’t be worked out from new ones, and fresh secrets shut out a thief again.',
+  'privacy by design':
+    'Building something in such a way that it can’t know too much, instead of only promising not to look.',
 }
