@@ -219,5 +219,16 @@ fair({
   cases,
   count: 9,
   arts: ['shape', 'code'],
-  starts: [],
+  // Calculated by hand, one row for each case
+  starts: [
+    ['10', 'every 4.8 years', '€27,000', '€5,616'],
+    ['9.5 million', '4,294,967,296', 'nearly certain', '1,362 years'],
+    ['2.6 hours', '10', '152 KB', '6.4 KB'],
+    ['2.0', '20,000', '69 s', '4 per minute'],
+    ['7.7 billion', '73,309 years', '€215', '€11'],
+    ['4.0', '€360', '€9,000', '25 years'],
+    ['300', '0.7', '50', '9'],
+    ['97,200,000', 'less than 0.01', '0.02 rides fit', '100%'],
+    ['24,000', '1.3 points', '3.0 ×', '24 GB'],
+  ],
 })

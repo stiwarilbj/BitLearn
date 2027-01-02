@@ -2512,6 +2512,20 @@ export const interviews = {
   'Two billion numbers before sunrise': 'Room on the table=5',
   'Eighty buses, and how many plugs?': 'Play',
   'The pipe in Mill Street': 'where you > Way to row 7, column 9',
+  'Five thousand euros and a vet': 'Letters that the filter=99 > A second proof > Most that one=100',
+  'Forty thousand talking thermometers':
+    'Push it along=0 > This looks > the boat > Push it along=6 > This looks > twelve > Push it along=23 > This looks',
+  'Nineteen thousand tickets, no network': 'Try 200 endings*6',
+  'Comments with bold text, please':
+    '< becomes > In a text box > quotes, too > In a link > only https > In a script > as a JSON',
+  'The wedding video that kills the player':
+    'Put a secret letter > What the guest types=AAAAAAAS > Send it',
+  'The new bank account':
+    'Publish a list > Put the newsletter > Put our seal > Ask others > Mark letters',
+  'Three hundred alarms before breakfast': 'Only ring if a second > How sure the alarm has to be=2',
+  'A gift for the city: two million bike rides': 'The age=2 > The postal code=2 > Show the pet',
+  'A calendar that nobody else may read':
+    'Pieces that are needed=2 > Pieces that were stolen=1 > People who can’t come=1',
   'The bridge is up': 'only the distance left > Play',
   'One telescope and forty wishes': 'is the shortest > Play',
   'Two weeks with paper on the floor':
