@@ -63,4 +63,10 @@ export const terms: Record<string, string> = {
   'radix sort': 'Sorting numbers or words one digit or letter at a time, with a few piles in each round.',
   'bucket sort': 'Putting each item into a box for its size, and then sorting the few items inside each box.',
   'external sort': 'Sorting more data than fits into memory: sort parts of it, write them to disk, and then merge them.',
+  'two pointers': 'Two markers on a sorted list that only move in one direction each, and rule out many pairs with every step.',
+  'sweep line': 'An imaginary line that moves across all things from left to right and only stops where something begins or ends.',
+  'merging intervals': 'Turning overlapping stretches into as few separate ones as possible, going through them by their start.',
+  'sliding window': 'A stretch of a list that moves on step by step. What comes in gets added, and what drops out gets taken away.',
+  'convex hull': 'The tightest outline around a set of points that only bends outward, like a rubber band around lamps.',
+  median: 'The value in the middle when everything’s in order. Half of the others are smaller, and half are larger.',
 }

@@ -1369,6 +1369,14 @@ export type Sims = {
   alLetters: {}
   alReal: {}
   alTable: {}
+  alNear: {}
+  alEnds: {}
+  alMelt: {}
+  alStage: {}
+  alRubber: {}
+  alWindow: {}
+  alRooms: {}
+  alMiddle: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8926,6 +8934,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Compare a plain merge sort with the one in Python',
     course: 'Algorithms 1',
     numbers: 'looks late',
+  },
+  alEnds: {
+    name: 'One finger at each end',
+    about: 'Find two numbers with the right sum, and watch whole rows of pairs disappear',
+    course: 'Algorithms 1',
+    numbers: 'found looks',
+  },
+  alNear: {
+    name: 'Ask the neighbors',
+    about: 'Find the closest two numbers, with and without an order',
+    course: 'Algorithms 1',
+    numbers: 'step over looks best',
+  },
+  alStage: {
+    name: 'Who’s on stage?',
+    about: 'Move through the evening and count who comes and who goes',
+    course: 'Algorithms 1',
+    numbers: 'on',
+  },
+  alMelt: {
+    name: 'Melt what touches',
+    about: 'Turn overlapping visits into a few busy pieces',
+    course: 'Algorithms 1',
+    numbers: 'step over pieces',
+  },
+  alWindow: {
+    name: 'A window that slides',
+    about: 'Stretch and shrink a window until it’s as short as possible',
+    course: 'Algorithms 1',
+    numbers: 'best moves',
+  },
+  alRubber: {
+    name: 'A rubber band',
+    about: 'Put a rope around lamps, and take off those that are inside',
+    course: 'Algorithms 1',
+    numbers: 'step over inside used',
+  },
+  alMiddle: {
+    name: 'Where to put the table',
+    about: 'Find the place where everybody together walks the least',
+    course: 'Algorithms 1',
+    numbers: 'walk far',
+  },
+  alRooms: {
+    name: 'As few rooms as possible',
+    about: 'Hand out rooms in three different orders',
+    course: 'Algorithms 1',
+    numbers: 'step over rooms',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

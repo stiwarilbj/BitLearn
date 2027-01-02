@@ -2161,6 +2161,22 @@ export const moves = {
     'Room on the table=9',
   '3045 Nearly in order, and who notices':
     'in order, with > the one in Python',
+  '3046 Whole rows at once':
+    'Left finger > Right finger > Left finger > Left finger > Right finger',
+  '3047 Ask everybody, or ask a neighbor':
+    'Put them > Play',
+  '3048 The fullest moment':
+    'Time=13',
+  '3049 When is anybody there?':
+    'by their start > Play',
+  '3050 Stretch, then shrink':
+    'Right edge*8 > Left edge*6',
+  '3051 Which lamps hold the rope?':
+    'almost in a circle > Play',
+  '3052 Five houses and one table':
+    'Table at=18',
+  '3053 Twelve bookings':
+    'by their start > Play',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

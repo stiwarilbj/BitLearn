@@ -64,6 +64,10 @@
   stroke-width: 2.5;
 }
 .shape-box[data-tone='soft'],
+.shape-box[data-tone='empty'] {
+  fill: var(--bg);
+  stroke: var(--line);
+}
 .shape-box[data-tone='off'] {
   stroke: #9a9fab;
 }
