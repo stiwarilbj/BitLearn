@@ -5,7 +5,9 @@ import type { Bench, Control, Value } from './bench.ts'
 import { Shapes } from './Shapes'
 
 type Press = (what: string, value?: Value) => void
-function Field({ c, press }: { c: Extract<Control, { type: string }>; press: Press }) {
+// Enter presses the button of the field. Without one, it presses the main button of the simulator.
+type Field = { c: Extract<Control, { type: string }>; press: Press; enter: () => void }
+function Field({ c, press, enter }: Field) {
   const [text, write] = useState(c.value)
   // A change from outside, such as starting over
   const last = useRef(c.value)
@@ -18,7 +20,8 @@ function Field({ c, press }: { c: Extract<Control, { type: string }>; press: Pre
       className="bench-type"
       onSubmit={(e) => {
         e.preventDefault()
-        press(c.type, text)
+        if (c.button) press(c.type, text)
+        else enter()
       }}
     >
       <label>
@@ -40,7 +43,7 @@ function Field({ c, press }: { c: Extract<Control, { type: string }>; press: Pre
     </form>
   )
 }
-function Controls({ list, press }: { list: Control[]; press: Press }) {
+function Controls({ list, press, enter }: { list: Control[]; press: Press; enter: () => void }) {
   const out: ReactNode[] = []
   let row: ReactNode[] = []
   const close = () => {
@@ -98,7 +101,7 @@ function Controls({ list, press }: { list: Control[]; press: Press }) {
           set={(n) => press(c.count, n)}
         />,
       )
-    else out.push(<Field key={c.type} c={c} press={press} />)
+    else out.push(<Field key={c.type} c={c} press={press} enter={enter} />)
   }
   close()
   return out
@@ -124,7 +127,13 @@ export const show = (b: Bench) =>
       const id = setTimeout(() => latest.current('step'), b.pace ?? 600)
       return () => clearTimeout(id)
     }, [on, more, s])
-    const facts = b.facts?.(s) ?? []
+    const facts = b.facts?.(s) ?? [],
+      above = b.above?.(s) ?? [],
+      below = b.below?.(s) ?? []
+    const enter = () => {
+      const main = [...above, ...below].find((c) => 'do' in c && c.main && !c.off)
+      if (main && 'do' in main) act(main.do)
+    }
     const over = () => {
       turn(false)
       go(b.start(set))
@@ -133,7 +142,7 @@ export const show = (b: Bench) =>
     return (
       <>
         <Goal now={b.now(s)} />
-        <Controls list={b.above?.(s) ?? []} press={act} />
+        <Controls list={above} press={act} enter={enter} />
         <Shapes
           scene={b.scene(s)}
           tap={b.tap && ((what, x, y) => act('tap', what, x, y))}
@@ -141,7 +150,7 @@ export const show = (b: Bench) =>
         />
         {b.more ? (
           <>
-            <Controls list={b.below?.(s) ?? []} press={act} />
+            <Controls list={below} press={act} enter={enter} />
             <Row>
               <Do main run={() => act('step')} off={!more || on}>
                 <StepForward />
@@ -156,7 +165,7 @@ export const show = (b: Bench) =>
           </>
         ) : (
           <>
-            <Controls list={b.below?.(s) ?? []} press={act} />
+            <Controls list={below} press={act} enter={enter} />
             <Row>
               <Reset run={over} off={fresh} />
             </Row>

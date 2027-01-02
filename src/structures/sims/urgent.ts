@@ -417,7 +417,7 @@ const down = (a: number[]) => [...a].sort((x, y) => y - x)
 const upward = (a: number[]) => [...a].sort((x, y) => x - y)
 export const dsHalves = bench<Middle>({
   start: () => ({ low: [], high: [], next: 0, last: 0 }),
-  above: () => [{ type: 'add', name: 'Your own value, from 1 to 99', value: '' }],
+  above: () => [{ type: 'add', name: 'Your own value, from 1 to 99', value: '', button: 'Add' }],
   below: (s) => [
     {
       do: 'next',
