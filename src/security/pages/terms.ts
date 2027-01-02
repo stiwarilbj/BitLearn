@@ -112,4 +112,25 @@ export const terms: Record<string, string> = {
     'Dividing a network into parts with guarded doors in between, so that somebody in one part can’t simply walk into the next.',
   forensics:
     'Collecting traces after something has happened, without changing them, and putting them in order so that others can check it.',
+  'data trail':
+    'Everything that machines write down about you while you live your life: payments, antennas, clicks, doors.',
+  'data broker':
+    'A company that buys data about people from many places, puts it together, and sells it. Most people have never heard of it.',
+  metadata:
+    'Data about a message and not the message itself: who wrote to whom, when, from where and how much.',
+  'third party':
+    'Somebody who’s on a page but isn’t the website you wanted to visit, such as an ad company or a service that counts visitors.',
+  'tracking pixel':
+    'A picture so small that nobody sees it. Your browser asks for it, and the question tells who’s reading what, and when.',
+  bit: 'The answer to one yes-or-no question that cuts the possibilities in half. With 33 of them, you can pick one person out of all humans.',
+  fingerprinting:
+    'Recognizing a browser by its many small peculiarities, such as fonts, screen and language, without leaving a note in it.',
+  'anonymity set':
+    'All the people it could’ve been. The larger this group is, the better each one in it is hidden.',
+  're-identification':
+    'Finding out who somebody is in data without names, usually by laying it next to a second list.',
+  'k-anonymity':
+    'A rule for publishing data: each line has to look exactly like at least k − 1 others, so that nobody stands alone.',
+  'differencing attack':
+    'Asking two harmless questions about large groups that differ by one person. What’s left over is about that person.',
 }

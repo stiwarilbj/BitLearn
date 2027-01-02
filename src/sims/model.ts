@@ -1466,6 +1466,13 @@ export type Sims = {
   cyWalls: {}
   cyClocks: {}
   cyHour: {}
+  cyTrail: {}
+  cyEnvelope: {}
+  cyShops: {}
+  cyFace: {}
+  cyNames: {}
+  cyAsk: {}
+  cyDots: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9574,25 +9581,25 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'An alarm that’s right 99% of the time',
     about: 'Why most alarms are still false',
     course: 'Cybersecurity and Privacy',
-    numbers: 'right,caught,thieves',
+    numbers: 'right caught thieves',
   },
   cyNormal: {
     name: 'Three people, two weeks',
     about: 'One limit for all, or each with their own past',
     course: 'Cybersecurity and Privacy',
-    numbers: 'caught,false,own',
+    numbers: 'caught false own',
   },
   cyBait: {
     name: 'Doors with nothing behind them',
     about: 'Traps that only thieves walk into',
     course: 'Cybersecurity and Privacy',
-    numbers: 'caught,baits,thieves',
+    numbers: 'caught baits thieves',
   },
   cyWalls: {
     name: 'From the kitchen to the guest list',
     about: 'Close the ways that nobody needs',
     course: 'Cybersecurity and Privacy',
-    numbers: 'open,broken,cuts',
+    numbers: 'open broken cuts',
   },
   cyClocks: {
     name: 'Four diaries, two wrong clocks',
@@ -9604,7 +9611,49 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'The first hour',
     about: 'Stop a break-in without losing the traces',
     course: 'Cybersecurity and Privacy',
-    numbers: 'out,proof,lost,minutes',
+    numbers: 'out proof lost minutes',
+  },
+  cyTrail: {
+    name: 'A day, written down by others',
+    about: 'Five companies and one secret',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'secret phone lines',
+  },
+  cyEnvelope: {
+    name: 'Who writes to whom',
+    about: 'Find the one who holds it together, without opening a letter',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'groups gone',
+  },
+  cyShops: {
+    name: 'The same label on every page',
+    about: 'One jar, many jars or none',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'most sites visits jar',
+  },
+  cyFace: {
+    name: 'How many people look like you?',
+    about: 'Bits that add up to a name',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'alike calm',
+  },
+  cyNames: {
+    name: 'A list without names',
+    about: 'Blur it until nobody’s alone',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'small alone same',
+  },
+  cyAsk: {
+    name: 'Two averages too many',
+    about: 'Find a wage in answers that don’t contain it',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'known asked',
+  },
+  cyDots: {
+    name: 'Where the dots sleep',
+    about: 'A week on a map, without a name',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'homes night blur',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

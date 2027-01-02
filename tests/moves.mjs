@@ -2229,6 +2229,14 @@ export const moves = {
     'Close office → copies > Close office → admin > Close files → guests > a mail to Hedda',
   '3141 Four diaries, two wrong clocks': 'Move the camera=11 > Move the clock of the Wi-Fi=60',
   '3142 The first hour': 'Wake Hedda > Pull the network > Copy memory > Change the passwords',
+  '3143 A day, written down by others': 'Map app > Collect points',
+  '3144 Who writes to whom': 'Take away Edda',
+  '3145 The same label on every page':
+    'A jar for each website > The news > Shoe shop > Dr. Moor > Loans',
+  '3146 How many people look like you?': 'language > letter shapes > graphics > screen > version',
+  '3147 A list without names': 'The age=2 > The postal code=2 > Show the pet',
+  '3148 Two averages too many': 'Ask for the average > Leave out Kaspar > Ask for the average',
+  '3149 Where the dots sleep': 'midnight to 6 > Round each place to=2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
