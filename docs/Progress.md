@@ -2,7 +2,7 @@
 
 Where the project stands and what changed, updated with every change. For the details behind each entry, open the linked file in [changes](changes/README.md).
 
-**Last updated:** 2027-01-01
+**Last updated:** 2027-01-02
 
 ## Courses
 
@@ -46,8 +46,9 @@ Where the project stands and what changed, updated with every change. For the de
 | Software Testing | 37 | 259 | 42.86% | 28.57% | 28.57% | 37 | 37 |
 | Linux and Unix Internals | 50 | 350 | 42.86% | 28.57% | 28.57% | 50 | 50 |
 | Robotics and Embedded Systems | 88 | 616 | 42.86% | 28.57% | 28.57% | 88 | 88 |
+| Data Structures | 122 | 854 | 42.86% | 28.57% | 28.57% | 136 | 108 |
 
-All thirty-eight courses are complete. There are 2,860 lessons, 19,938 pages, 4,249 programs you can change and run, and 1,080 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All thirty-nine courses are complete. There are 2,982 lessons, 20,792 pages, 4,385 programs you can change and run, and 1,188 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
@@ -57,6 +58,10 @@ All thirty-eight courses are complete. There are 2,860 lessons, 19,938 pages, 4,
 ## Log
 
 Newest first.
+
+### 2027-01-02
+
+- **Data Structures, a new course.** Part 39 has 122 lessons in 15 units about how to put things away so that you find them again: shelves, chains, lines, lockers, trees, heaps, letters, ranges, maps, groups, sketches, and disks. It’s told in the lost-and-found office of a tram company. It comes with “Python that draws”, a practice language that shows what a program keeps in memory, 108 new simulators, 136 programs to change, and fifteen interview cases. [Details](changes/2027-01-02-data-structures.md)
 
 ### 2026-12-31
 

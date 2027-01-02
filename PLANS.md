@@ -2,6 +2,242 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 39 · Data Structures
+
+[Open Data Structures](https://stiwarilbj.github.io/BitLearn/#data-structures) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/data-structures) · [Visual guide](DESIGN-AND-REFERENCES.md#data-structures--2027-01-02) · [About the course](README.md#data-structures)
+
+Fifteen units, told in the lost-and-found office of a tram company. A unit takes about an hour and a half, and its last lesson puts the others together. You can start with any of them. If a word is new, tap it, and a short explanation opens.
+
+### Four questions before you pick a structure
+
+Nearly every interview about data structures begins with a story, and not with the name of a structure. Ask these four questions first. Each answer rules something out.
+
+| Question | What it decides | Lesson |
+| --- | --- | --- |
+| “What do you ask for most often?” | One exact thing: a hash table. Everything from here to there: something with an order. The most urgent one: a heap | [2981](https://stiwarilbj.github.io/BitLearn/#lesson/2981) |
+| “What changes, and how often?” | If nothing ever changes, a sorted shelf is hard to beat | [2874](https://stiwarilbj.github.io/BitLearn/#lesson/2874), [2942](https://stiwarilbj.github.io/BitLearn/#lesson/2942) |
+| “How much is it, and where is it?” | In memory, you save steps. On a disk, you save trips | [2866](https://stiwarilbj.github.io/BitLearn/#lesson/2866), [2974](https://stiwarilbj.github.io/BitLearn/#lesson/2974) |
+| “Does it have to be exactly right?” | If “surely not, or probably” is enough, it gets many times smaller | [2966](https://stiwarilbj.github.io/BitLearn/#lesson/2966) |
+
+Practice it the other way around, too: let your partner name a structure, and say for which question it would be the wrong one.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what’s in there, and what people ask for. | A question whose answer rules out a structure. |
+| 5–10 | Calculate. Move the sliders to your own numbers. | How long the simple way would take, before you improve it. |
+| 10–25 | Draw the plan in four steps. | At each step, what it costs and who pays for it. |
+| 25–35 | Trouble. Your partner picks a surprise. | What stays as it is, and what has to change. |
+| 35–45 | Last questions. Name the weak spot yourself. | The case in which your structure is a bad choice. |
+
+### Page balance and scope
+
+The course has **854 pages**: 366 with text and a graphic (42.9%), 244 that mix text with something to try (28.6%) and 244 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal had 48 lessons, from arrays to disjoint sets, and ended with this problem: choose representations for five changing workloads, then measure what each change costs. That’s what lessons 2981 and 2982 are about now. The additional lessons are about balanced trees in detail, ranges, text, sketches, disks and versions.
+
+Some neighbors are in other courses: patterns for interview problems in [DSA to Pass Interviews](README.md#dsa-to-pass-interviews), indexes and transactions in [Databases & Management](README.md#databases--management), and several threads at the same table in [Concurrency](README.md#concurrency).
+
+### 1. Where Did I Put It?
+
+**Interview** · [Forty thousand fish on one wall](https://stiwarilbj.github.io/BitLearn/#labs/structures-0) · Do you measure before you change something? And do you know that a computer can spend most of its time waiting for memory?
+
+- [A shelf is a decision](https://stiwarilbj.github.io/BitLearn/#lesson/2861) · Find a day on which the *sorted shelf* wins, with at least *50 visits*.
+- [One long street of boxes](https://stiwarilbj.github.io/BitLearn/#lesson/2862) · Get all *four* into *12 bytes*.
+- [What it does, and how it does it](https://stiwarilbj.github.io/BitLearn/#lesson/2863) · Put lockers behind the curtain.
+- [Count steps, not seconds](https://stiwarilbj.github.io/BitLearn/#lesson/2864) · Count the sorted shelf instead.
+- [Twice as much, and then?](https://stiwarilbj.github.io/BitLearn/#lesson/2865) · Find a size where comparing *everybody with everybody* takes at least *10 minutes*, and all others less than *a second*.
+- [Close by is quick](https://stiwarilbj.github.io/BitLearn/#lesson/2866) · Read all 64 numbers *column by column* with only *eight trips*.
+- [A promise that nobody breaks](https://stiwarilbj.github.io/BitLearn/#lesson/2867) · Find the right place: count the tags that are smaller than the new one.
+- [Put it together · The first morning](https://stiwarilbj.github.io/BitLearn/#lesson/2868) · Get through the morning in at most *2,100 steps*.
+
+### 2. One Long Shelf
+
+**Interview** · [The race car that stops writing](https://stiwarilbj.github.io/BitLearn/#labs/structures-1) · Do you recognize a growing array by its pattern? And do you know what to do if *usually fast* isn’t good enough?
+
+- [Straight to number 41](https://stiwarilbj.github.io/BitLearn/#lesson/2869) · The places lie on top of each other. Multiply `place` by `wide`.
+- [Make room in the middle](https://stiwarilbj.github.io/BitLearn/#lesson/2870) · Put in *three* new things with at most *three moves* in total.
+- [The shelf is full](https://stiwarilbj.github.io/BitLearn/#lesson/2871) · Put in *48* things with at most *1.5 moves* per thing, and at most *20* places empty at the end.
+- [Expensive once, cheap on average](https://stiwarilbj.github.io/BitLearn/#lesson/2872) · Find the *smallest* price with which the jar never runs dry, for *33* things.
+- [When to give room back](https://stiwarilbj.github.io/BitLearn/#lesson/2873) · With at least *20 visits*, get by with at most *10 moves*.
+- [In order, so you can halve](https://stiwarilbj.github.io/BitLearn/#lesson/2874) · Find out for sure whether tag *50* is here, with at most *four looks*.
+- [Rows and columns on one shelf](https://stiwarilbj.github.io/BitLearn/#lesson/2875) · Make place *17* land in *row 2, column 1*.
+- [Put it together · A summer of umbrellas](https://stiwarilbj.github.io/BitLearn/#lesson/2876) · Use `swap_out`.
+
+### 3. Follow the String
+
+**Interview** · [Who’s been silent for five minutes?](https://stiwarilbj.github.io/BitLearn/#labs/structures-2) · Do you see the order that’s hidden in the problem? And are you honest enough to calculate if the simple way would do?
+
+- [Each one knows the next](https://stiwarilbj.github.io/BitLearn/#lesson/2877) · Tie the ring to the end of the chain.
+- [In between, without moving anything](https://stiwarilbj.github.io/BitLearn/#lesson/2878) · Put *three* new things into the chain without losing anything.
+- [A hook at the front](https://stiwarilbj.github.io/BitLearn/#lesson/2879) · Put a hook in front of the chain.
+- [Strings in both directions](https://stiwarilbj.github.io/BitLearn/#lesson/2880) · Take out *three* things without a single step of searching. The umbrella *stays at the front*.
+- [Round and round](https://stiwarilbj.github.io/BitLearn/#lesson/2881) · Build a path on which they meet only after *at least 9 steps*.
+- [Turn the whole chain around](https://stiwarilbj.github.io/BitLearn/#lesson/2882) · Go on with the piece that `ahead` is holding.
+- [Why the shelf often wins](https://stiwarilbj.github.io/BitLearn/#lesson/2883) · At most *12 bytes* per number, at most *20 ns* per look, and at most *4 moves* to put one in.
+- [Put it together · A chain without strings](https://stiwarilbj.github.io/BitLearn/#lesson/2884) · The next new thing should land in place *1*, and the one after that in place *4*.
+
+### 4. At the Counter
+
+**Interview** · [A crackle in the interpreter’s ear](https://stiwarilbj.github.io/BitLearn/#labs/structures-3) · Can you build a queue that never grows and never makes anybody wait? And do you decide on purpose what happens if it’s full or empty?
+
+- [The last one in is on top](https://stiwarilbj.github.io/BitLearn/#lesson/2885) · If something is left on the pile, it isn’t fine. Return `len(pile) == 0`.
+- [Undo, redo, and a lost future](https://stiwarilbj.github.io/BitLearn/#lesson/2886) · End up with *hat, ring, key* in this order, after at least *two* steps back.
+- [First come, first served](https://stiwarilbj.github.io/BitLearn/#lesson/2887) · Use `move_the_mark`.
+- [A ring of places](https://stiwarilbj.github.io/BitLearn/#lesson/2888) · Get the line to go *past the end* of the shelf, with at least *four* people waiting.
+- [Full or empty?](https://stiwarilbj.github.io/BitLearn/#lesson/2889) · Get *four* people inside so that the program knows for sure that it’s full.
+- [Two piles make a line](https://stiwarilbj.github.io/BitLearn/#lesson/2890) · Serve *five* people so that one of them has to wait for at least *six* steps.
+- [Open at both ends](https://stiwarilbj.github.io/BitLearn/#lesson/2891) · Spread a line over *three blocks*, and let the first two people (1 and 2) go home.
+- [Put it together · Saturday at noon](https://stiwarilbj.github.io/BitLearn/#lesson/2892) · At least *seven* arrive per minute, *300* are served in time, and *nobody* is left waiting for nothing.
+
+### 5. A Locker With a Formula
+
+**Interview** · [Only the new tools are slow](https://stiwarilbj.github.io/BitLearn/#labs/structures-4) · Do you ask what the keys look like? And can you explain why one table can be quick for some numbers and slow for others?
+
+- [From a name to a number](https://stiwarilbj.github.io/BitLearn/#lesson/2893) · Put in *four* different names so that no locker holds more than *one*.
+- [Two names, one locker](https://stiwarilbj.github.io/BitLearn/#lesson/2894) · Throw *five* parties. In at least one of them, two should match with *15 guests or fewer*.
+- [A string in every locker](https://stiwarilbj.github.io/BitLearn/#lesson/2895) · All *24* things in at most *12* lockers, with no more than *1.9* looks on average.
+- [The next free one](https://stiwarilbj.github.io/BitLearn/#lesson/2896) · Seat *20* guests so that nobody had to look more than *6* times.
+- [An empty locker that isn’t](https://stiwarilbj.github.io/BitLearn/#lesson/2897) · Take *two* things out and still find the *lamp*.
+- [Too full, so everybody moves](https://stiwarilbj.github.io/BitLearn/#lesson/2898) · Without strings: at most *3* looks for a name that isn’t there, and at most *65%* empty places.
+- [A formula that mixes well](https://stiwarilbj.github.io/BitLearn/#lesson/2899) · Find a formula where one bit changes at least *6* others, and where at most *3* of 16 changes leave you behind the same door.
+- [Put it together · Your own dictionary](https://stiwarilbj.github.io/BitLearn/#lesson/2900) · Move when two thirds are taken, as Python does.
+
+### 6. Lockers at Work
+
+**Interview** · [Two thousand maps in a backpack](https://stiwarilbj.github.io/BitLearn/#labs/structures-5) · Can you build a memory with a limit, and decide who has to leave? And do you think about the case in which your rule fails?
+
+- [Have I seen this before?](https://stiwarilbj.github.io/BitLearn/#lesson/2901) · Go through all *eight* things with no more than *16* looks.
+- [Equal things, equal numbers](https://stiwarilbj.github.io/BitLearn/#lesson/2902) · Paint the coat at least once and still *find* it afterward.
+- [Remember the order](https://stiwarilbj.github.io/BitLearn/#lesson/2903) · Take at least *two* things out, have at least *five* inside, and leave *no gaps* in the lower row.
+- [Take from the rich](https://stiwarilbj.github.io/BitLearn/#lesson/2904) · Seat all *nine* so that nobody is more than *4* doors from home.
+- [Two homes for everybody](https://stiwarilbj.github.io/BitLearn/#lesson/2905) · Bring all *seven* home with no more than *3* pushes.
+- [Move a little every day](https://stiwarilbj.github.io/BitLearn/#lesson/2906) · No guest waits for more than *3* steps, and there are two tables for at most *60%* of the time.
+- [Throw out what nobody uses](https://stiwarilbj.github.io/BitLearn/#lesson/2907) · Ask at least *ten* times, for at least *five* different things, with at most *four* trips to the cellar.
+- [Put it together · Count, group, match](https://stiwarilbj.github.io/BitLearn/#lesson/2908) · Ask the map: `ownerOf.get(thing.tag)`.
+
+### 7. A Question at Every Fork
+
+**Interview** · [The next two free hours](https://stiwarilbj.github.io/BitLearn/#labs/structures-6) · Do you notice that an order saves you nearly all the comparing? And can you give a tree an extra note that answers a new kind of question?
+
+- [One above, many below](https://stiwarilbj.github.io/BitLearn/#lesson/2909) · Find the leaf that’s *furthest* from the root.
+- [Four ways to walk](https://stiwarilbj.github.io/BitLearn/#lesson/2910) · Write the numbers down *in order*, from the smallest to the largest.
+- [Smaller to the left, larger to the right](https://stiwarilbj.github.io/BitLearn/#lesson/2911) · Find a number that takes *five* questions.
+- [It goes where you got lost](https://stiwarilbj.github.io/BitLearn/#lesson/2912) · Plant all *seven* so that the tree has only *three* floors.
+- [Take one out](https://stiwarilbj.github.io/BitLearn/#lesson/2913) · Take the *root* out three times.
+- [Who comes next?](https://stiwarilbj.github.io/BitLearn/#lesson/2914) · After each number, its right branch is next.
+- [Everything from 20 to 40](https://stiwarilbj.github.io/BitLearn/#lesson/2915) · Find at least *three* numbers, while at least *nine* are never asked.
+- [Put it together · A crooked tree](https://stiwarilbj.github.io/BitLearn/#lesson/2916) · Plant all *15* tags so that the tree has only *four* floors.
+
+### 8. Trees That Straighten Up
+
+**Interview** · [You’re in place 18,204](https://stiwarilbj.github.io/BitLearn/#labs/structures-7) · Do you know what else a search tree can answer if each box knows how many are below it?
+
+- [A small turn](https://stiwarilbj.github.io/BitLearn/#lesson/2917) · Make this chain into a tree with only *three* floors.
+- [Never more than one apart](https://stiwarilbj.github.io/BitLearn/#lesson/2918) · Plant *twelve* numbers and straighten up whatever gets crooked.
+- [Four kinds of crooked](https://stiwarilbj.github.io/BitLearn/#lesson/2919) · Straighten up all *four* of them.
+- [Red and black](https://stiwarilbj.github.io/BitLearn/#lesson/2920) · Paint this tree so that all *three* rules are kept.
+- [Drawers for two or three](https://stiwarilbj.github.io/BitLearn/#lesson/2921) · Put *nine* numbers in, and then show the tree in red and black.
+- [Let the dice decide](https://stiwarilbj.github.io/BitLearn/#lesson/2922) · Get *12* numbers or more into a tree with at most *six* floors.
+- [What you use moves up](https://stiwarilbj.github.io/BitLearn/#lesson/2923) · Use *three* different numbers, *ten* times in all, with at most *30* questions.
+- [The express line](https://stiwarilbj.github.io/BitLearn/#lesson/2924) · Ride to station *65* or further with at most *five* looks.
+- [Put it together · Who’s in place 500?](https://stiwarilbj.github.io/BitLearn/#lesson/2925) · Find out who’s in place *9*.
+
+### 9. Most Urgent First
+
+**Interview** · [Five hundred diaries become one](https://stiwarilbj.github.io/BitLearn/#labs/structures-8) · Do you use the order that’s already there? And do you find the one structure that always knows who’s next?
+
+- [Who’s next?](https://stiwarilbj.github.io/BitLearn/#lesson/2926) · Serve *eight* with a heap, without a single wait longer than *eight* looks.
+- [A tree without strings](https://stiwarilbj.github.io/BitLearn/#lesson/2927) · Find the one that has only *one* below it.
+- [Climb until it fits](https://stiwarilbj.github.io/BitLearn/#lesson/2928) · Send somebody all the way to the *top*.
+- [Sink until it fits](https://stiwarilbj.github.io/BitLearn/#lesson/2929) · Serve *four* people, and leave everybody in the right place.
+- [A heap out of a pile](https://stiwarilbj.github.io/BitLearn/#lesson/2930) · Turn the pile with the *largest first* into a heap with fewer than *twelve* swaps.
+- [Change your mind](https://stiwarilbj.github.io/BitLearn/#lesson/2931) · Make *two* people more urgent, serve all *four*, and throw away the old notes.
+- [Right in the middle](https://stiwarilbj.github.io/BitLearn/#lesson/2932) · Let *nine* values arrive, and keep both sides balanced.
+- [Put it together · The ten best of a million](https://stiwarilbj.github.io/BitLearn/#lesson/2933) · Find the *ten* best of *2,000* things, with fewer than *1.5* looks for each of them.
+
+### 10. Letter by Letter
+
+**Interview** · [A dictionary on the wrist](https://stiwarilbj.github.io/BitLearn/#labs/structures-9) · Do you know what a letter tree really costs? And do you think about what should be on top, and not just about what fits?
+
+- [A path made of letters](https://stiwarilbj.github.io/BitLearn/#lesson/2934) · Choose your words so that at least *ten* letters are saved.
+- [What could come next?](https://stiwarilbj.github.io/BitLearn/#lesson/2935) · Get the *helmet* to the first place with only *two* letters.
+- [Squeeze the long hallways](https://stiwarilbj.github.io/BitLearn/#lesson/2936) · Fit at least *six* words into at most *eleven* nodes.
+- [How wide is a fork?](https://stiwarilbj.github.io/BitLearn/#lesson/2937) · Store *all 2,000* words in less than *300* KB, with at most *two* looks for each letter.
+- [Nothing but left and right](https://stiwarilbj.github.io/BitLearn/#lesson/2938) · Find an address whose path passes *three* rules.
+- [Every ending, in order](https://stiwarilbj.github.io/BitLearn/#lesson/2939) · Make a text in which a piece of *two* letters appears *three* times.
+- [A gap at the cursor](https://stiwarilbj.github.io/BitLearn/#lesson/2940) · Type *eight* letters in front of “hat”, with at most *three* moves.
+- [Put it together · A very long letter](https://stiwarilbj.github.io/BitLearn/#lesson/2941) · Cut the letter into *five* pieces, and then take everything back.
+
+### 11. Any Stretch of the Shelf
+
+**Interview** · [From Tuesday to Friday, corrected](https://stiwarilbj.github.io/BitLearn/#labs/structures-10) · Do you see that quick questions and quick corrections get in each other’s way? And do you know the middle ground?
+
+- [Add up once, ask forever](https://stiwarilbj.github.io/BitLearn/#lesson/2942) · Find a stretch with exactly *thirty* things.
+- [Corners are enough](https://stiwarilbj.github.io/BitLearn/#lesson/2943) · Find a rectangle with exactly *25* umbrellas.
+- [Sums that know their length](https://stiwarilbj.github.io/BitLearn/#lesson/2944) · Make *two* changes, and then ask for a day that needs *three* looks.
+- [Floors of sums](https://stiwarilbj.github.io/BitLearn/#lesson/2945) · Cover at least *five* days with at most *two* pieces.
+- [Change one, fix its path](https://stiwarilbj.github.io/BitLearn/#lesson/2946) · Make *three* changes that the top doesn’t even notice.
+- [Write it down, do it later](https://stiwarilbj.github.io/BitLearn/#lesson/2947) · Raise a stretch *once*, and then ask until there’s *no* note left.
+- [Two stickers that overlap](https://stiwarilbj.github.io/BitLearn/#lesson/2948) · Find *three* or more days in a row on which it never got below *six*.
+- [Put it together · Who was here at three?](https://stiwarilbj.github.io/BitLearn/#lesson/2949) · Find the hour when *five* visitors were here at once.
+
+### 12. The Tram Map
+
+**Interview** · [The elevator is broken again](https://stiwarilbj.github.io/BitLearn/#labs/structures-11) · Do you think about what a dot and a line on the map really are, before you start with the search?
+
+- [Stops and lines](https://stiwarilbj.github.io/BitLearn/#lesson/2950) · Connect *all* eight stops with at most *seven* lines.
+- [A table of yes and no](https://stiwarilbj.github.io/BitLearn/#lesson/2951) · With lines both ways, build a *ring*: each stop has exactly *two* neighbors.
+- [A note at every stop](https://stiwarilbj.github.io/BitLearn/#lesson/2952) · Each line goes both ways. So write it on both notes.
+- [Three long lists](https://stiwarilbj.github.io/BitLearn/#lesson/2953) · Build *three* lines without *anybody* having to move.
+- [One way, and how far](https://stiwarilbj.github.io/BitLearn/#lesson/2954) · Get to the museum in at most *16* minutes.
+- [The waiting room decides](https://stiwarilbj.github.io/BitLearn/#lesson/2955) · Find the *quickest* way to the museum: *13* minutes.
+- [A map that nobody drew](https://stiwarilbj.github.io/BitLearn/#lesson/2956) · Make the shortest way at least *18* steps long, with at most *eight* walls.
+- [Put it together · First this, then that](https://stiwarilbj.github.io/BitLearn/#lesson/2957) · Get all *eight* tasks done.
+
+### 13. What Belongs Together
+
+**Interview** · [One guest, nineteen spellings](https://stiwarilbj.github.io/BitLearn/#labs/structures-12) · Do you get around comparing everything with everything? And do you think about what happens if two people are merged by mistake?
+
+- [Is that the same suitcase?](https://stiwarilbj.github.io/BitLearn/#lesson/2958) · Make exactly *two* groups with *four* things each.
+- [The smaller group moves](https://stiwarilbj.github.io/BitLearn/#lesson/2959) · With the rule *on*, make a way of *three* steps.
+- [Shortcuts on the way back](https://stiwarilbj.github.io/BitLearn/#lesson/2960) · Ask *three* things with at most *nine* steps in all.
+- [How many, how far, and take it back](https://stiwarilbj.github.io/BitLearn/#lesson/2961) · Read on until one clue *can’t be true*.
+- [A number full of switches](https://stiwarilbj.github.io/BitLearn/#lesson/2962) · Let exactly *five* drivers be here *only* on Monday.
+- [Count the lights](https://stiwarilbj.github.io/BitLearn/#lesson/2963) · Make a number above *1,000* that’s dark after just *one* round.
+- [Three kinds of boxes](https://stiwarilbj.github.io/BitLearn/#lesson/2964) · Find the point at which a list and the switches are *equally* large.
+- [Put it together · Islands at high tide](https://stiwarilbj.github.io/BitLearn/#lesson/2965) · Find the water level with the most islands: *five*.
+
+### 14. Nearly Right Is Enough
+
+**Interview** · [The list that doesn’t fit on the phone](https://stiwarilbj.github.io/BitLearn/#labs/structures-13) · Do you find a way to be nearly sure with very little memory? And do you take privacy seriously enough to build it in?
+
+- [Surely not, or probably](https://stiwarilbj.github.io/BitLearn/#lesson/2966) · Find a name that’s *not* in the cellar, although the lamps say *probably*. Too hard? Put in more names first.
+- [How many switches does it take?](https://stiwarilbj.github.io/BitLearn/#lesson/2967) · Get below *1%* of false alarms, with at most *ten* lamps for each name.
+- [Fingerprints you can take back](https://stiwarilbj.github.io/BitLearn/#lesson/2968) · Put in names until one print has to *move*. Then take somebody *out* again.
+- [Count everything on four rows](https://stiwarilbj.github.io/BitLearn/#lesson/2969) · Let all calls come in. Then find somebody whose number is at least *five* too high.
+- [How many different ones?](https://stiwarilbj.github.io/BitLearn/#lesson/2970) · With *64* groups and at least *1,000* people, find a guess that’s off by at most *5%*.
+- [A fair handful](https://stiwarilbj.github.io/BitLearn/#lesson/2971) · Find the rule with which all twelve are kept *equally* often.
+- [How alike are two bags?](https://stiwarilbj.github.io/BitLearn/#lesson/2972) · Compare *256* numbers, and make the two bags exactly *half* alike.
+- [Put it together · Who’s calling all the time?](https://stiwarilbj.github.io/BitLearn/#lesson/2973) · Choose the *meanest* order, and still catch K. Use at most *two* counters.
+
+### 15. Cellars, Copies, and Choices
+
+**Interview** · [Written all day, read once a year](https://stiwarilbj.github.io/BitLearn/#labs/structures-14) · Do you choose the structure by how things are written, and not just by how they’re read? And do you know how to get rid of old data?
+
+- [Every trip downstairs costs](https://stiwarilbj.github.io/BitLearn/#lesson/2974) · Find one of a *billion* things in at most *four* trips, with drawers of at most 4 KB.
+- [Split the full drawer](https://stiwarilbj.github.io/BitLearn/#lesson/2975) · Make the tree *three* floors high.
+- [All the leaves in a row](https://stiwarilbj.github.io/BitLearn/#lesson/2976) · Find at least *seven* numbers with at most *five* drawers.
+- [Write first, tidy up later](https://stiwarilbj.github.io/BitLearn/#lesson/2977) · Take in *60* notes, with at most *five* piles and each note written at most *four* times.
+- [Every version, still there](https://stiwarilbj.github.io/BitLearn/#lesson/2978) · Make at least *three* changes. Then look at *version 1* again.
+- [Squares in squares](https://stiwarilbj.github.io/BitLearn/#lesson/2979) · Find a stop with at least *five* neighbors (green), for which you only have to look at *eight* or fewer.
+- [Two hands on one shelf](https://stiwarilbj.github.io/BitLearn/#lesson/2980) · Get at least *45* things done in half an hour.
+- [Which one?](https://stiwarilbj.github.io/BitLearn/#lesson/2981) · Find days on which at least *four* different structures win.
+- [Put it together · The whole office](https://stiwarilbj.github.io/BitLearn/#lesson/2982) · Get through a whole day without *anybody* waiting for the next hour.
+
 ## Part 38 · Robotics and Embedded Systems
 
 [Open Robotics and Embedded Systems](https://stiwarilbj.github.io/BitLearn/#robotics-and-embedded-systems) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/robotics-and-embedded-systems) · [Visual guide](DESIGN-AND-REFERENCES.md#robotics-and-embedded-systems--2027-01-01)

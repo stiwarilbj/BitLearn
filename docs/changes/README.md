@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2027-01-02 | [Data Structures, a new course](2027-01-02-data-structures.md) | 122 lessons, 854 pages, Python that draws its own memory, 108 new simulators, 136 programs and fifteen interviews |
 | 2027-01-01 | [Robotics and Embedded Systems](2027-01-01-robotics-and-embedded-systems.md) | 88 lessons, 616 pages, editable Python, eleven Robot lab tools and eleven interviews |
 | 2026-12-31 | [Linux and Unix Internals](2026-12-31-linux-and-unix-internals.md) | 50 lessons, 350 pages, editable Python, ten Unix tools and ten interviews |
 | 2026-12-31 | [Software Testing](2026-12-31-software-testing.md) | 37 lessons, 259 pages, editable Python, eight testing tools and eight interviews |

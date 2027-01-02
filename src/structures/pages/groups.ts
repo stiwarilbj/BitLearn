@@ -303,6 +303,7 @@ Or you use *one single number*. In a computer, a number is a row of 64 switches 
               bits('0110010100010110', '', '', { name: 'Tuesday', down: true }),
               bits(['0010010100010010', '0110110100110110', '0100100000100100'][i], '', '', {
                 name: 'the result',
+                down: true,
               }),
             ]),
         ),

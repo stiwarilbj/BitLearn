@@ -210,6 +210,10 @@ json.dump(out, sys.stdout)
     // Both stop at the same place. Some of the words are different.
     assert.equal(all.find((e) => e.error)?.error.text.split(':')[0] ?? '', fault, a.task)
     assert.deepEqual(JSON.parse(JSON.stringify(here)), want, a.task)
+    // A word behind something is its caption, and not another shelf with one letter in each place.
+    const notes = here.filter((e) => e.shape).map((e) => e.shape.note)
+    for (const [, note] of a.code.matchAll(/^show\(\w+, (?:.*note=)?"([^"]+)"\)/gm))
+      assert(fault || notes.includes(note), `${a.task}: ${note}`)
   }
 })
 fair({

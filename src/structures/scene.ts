@@ -279,7 +279,11 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const marks = marked(part.marks, String)
     const markRoom = marks.size ? Math.max(...[...marks.values()].map((v) => v.length)) * 21 + 6 : 0
     const at = new Map(nodes.map((n, i) => [n.id, i]))
-    const far = nodes.some((n, i) => n.next && Math.abs(at.get(n.next)! - i) !== 1)
+    // Everything that doesn’t go to the next one takes a way over the row, and needs some room there.
+    const far = nodes.some((n, i) => n.next && at.get(n.next) !== i + 1)
+    const low = nodes.some((n, i) => n.prev && at.get(n.prev) !== i - 1)
+    // Notes stay out of the way of such an arc.
+    const side = far && !low && !nodes.some((n) => n.sub) ? 'under' : 'over'
     const subs = Math.max(...nodes.map((n) => noted(n.sub))) * 16
     const step = h + 24 + markRoom + subs + (far ? 14 : 0)
     const shown = Math.min(per, nodes.length)
@@ -287,7 +291,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const first = top + 4 + (far ? 22 : 0)
     nodes.forEach((n, i) => {
       const x = left + (i % per) * (w + gap) + w / 2,
-        y = first + markRoom + Math.floor(i / per) * step + h / 2
+        y = first + (side === 'over' ? markRoom : 0) + Math.floor(i / per) * step + h / 2
       out.boxes.push({
         key: id(n.id),
         x,
@@ -341,7 +345,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     })
     for (const [who, texts] of marks)
       texts.forEach((text, n) =>
-        out.tags.push({ key: id('t' + text), at: id(who), text, side: 'over', line: n }),
+        out.tags.push({ key: id('t' + text), at: id(who), text, side, line: n }),
       )
     return first + markRoom + Math.ceil(nodes.length / per) * step - markRoom - 12
   }

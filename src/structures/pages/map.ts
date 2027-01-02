@@ -84,7 +84,7 @@ Stops and lines, and nothing else. That’s called a [[graph]], and the stops ri
     [
       page(
         'Seven bridges, and no walk',
-        `In 1736, people in Königsberg had a riddle: can you take a walk that crosses each of the city’s seven bridges exactly once? Leonhard Euler threw everything away except pieces of land and bridges, and then it was easy.
+        `People in Königsberg had a riddle: can you take a walk that crosses each of the city’s seven bridges exactly once? In 1736, Leonhard Euler threw everything away except pieces of land and bridges, and then it was easy.
 
 Each time you come to a piece of land, you leave it again. So bridges are used up in pairs. If their number is *odd*, you have to start or end there, and a walk only has two ends. In Königsberg, all four numbers were odd.`,
         shape(

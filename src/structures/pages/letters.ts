@@ -75,7 +75,7 @@ A search tree would ask about twenty times. And each time, it would compare two 
     [
       page(
         'It’s called a trie',
-        `The name comes from the middle of the word *retrieval*, and most people say it like “try”. It’s from 1960, and it’s one of the few structures that look *into* the thing you’re looking for instead of comparing it as a whole.
+        `Edward Fredkin took the name from the middle of the word *retrieval* in 1960, and most people say it like “try”. It’s one of the few structures that look *into* the thing you’re looking for instead of comparing it as a whole.
 
 The price is the number of nodes. We put all 11,019 different words from the pages of this website into a [[trie]]. It took 27,380 nodes for their 76,566 letters.`,
         lengths(

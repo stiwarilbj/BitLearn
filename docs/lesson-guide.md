@@ -103,6 +103,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **`shell` with `@laptop` is Jonna’s laptop**, with git, Python and pytest. The setup is the same as above, and `@laptop cloud` means that somebody has signed in.
 - **`shell` with `@git` or `@people tilda kofi` is the band’s Git.** The first is one folder on Tilda’s laptop. The second is a small GitHub with a folder for each person, and the program starts one level above them, so begin with `cd ~/tilda`. The setup tells how the history came about: `@commit [by=June] words` with the files of that commit below it, `@branch`, `@switch`, `@merge`, `@tag`, `@at kofi`, `@push`, `@fetch`, and `@run` for any other command. Files are written as `name=text\nmore`, `name+=one more line`, `name~old~new` or `-name`. `@desk` and `@staged` leave a change uncommitted, `@file concert.wav 640M` is only as heavy as it says, `@rule main pull reviews=1` protects a branch, `@outside june` may read but not push, and with `@plan`, the program is the to-do list of a rebase. The picture of the history draws itself. `src/run/flow/band.ts` explains it all at the top, and shared songs are in `src/git/made.ts`.
 - **What the pipeline says comes from the real tools.** If you add something, record what GitHub’s packages, pytest or git answer in `tests/flow-real.json`, or in `tests/git-real.json` for longer stories with Git. Its times are made up, so compare two plans and don’t quote a time.
+- **`shapes` is Python that draws what it keeps in memory.** After `show(x)`, the editor draws a list, a dictionary, a chain or a tree the way it really is. An object is a node if it has `next`, `left`, `right` or `kids`, and its text comes from `name`, `key`, `value` and a few others. Names point at something: `show(head, slow=node)` at a piece, and `show(shelf, left=2)` at a place. A text behind it is the caption. There’s also `show_heap` for a list as a tree, `show_grid`, `show_bits`, `show_levels` for express lanes, and `show_map` for a graph. `Shelf(...)` is a list that counts looks and moves, and after `watch(shelf)`, every move is a picture. It’s all in `src/run/shapes/shapes.py`, in plain Python, and a test compares its pictures with CPython. Look at the output of a new program yourself, before and after the change.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -167,6 +168,7 @@ Use a picture where an interactive part would only hide text.
 | `sheets` | Pages of a song next to each other, with who wrote what | `sheets([['Tilda’s', ['  The last ferry', '+T leaves at nine']]])` |
 | `request` | A pull request with its conversation | `request('12 Add an outro', 'outro > main', ['J+ Lovely.'], 'open')` |
 | `vault` | What Git keeps: commits, folders and texts | `vault('c1 First songs>t1', 't1>b1 ferry.txt', 'b1 The last ferry…')` |
+| `shape` | Shelves, chains, trees, lockers and maps, from the helpers in `src/structures/draw.ts`. `*` is being looked at, `+` is new, `!` is a problem, `~` is lost, and `_` is an empty place | `shape(row('hat key* _', '1:here'))`, `shape(chain('hat > key > glove', 'hat:first'))`, `shape(tree('(40 (20 10 30) 60)'))` |
 | `cheat` | A card to come back to, with a short rule per line | `cheat('Before you ship', 'Scope: …\|Limits: …')` |
 
 In a `table`, two exclamation marks at the end of a cell highlight it. A bar inside a text is written `¦`, because the usual one separates the parts.
@@ -179,7 +181,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 940 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 1,188 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -225,7 +227,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, and Git have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, Git, and data structures have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.
@@ -330,6 +332,16 @@ The ten Unix tools are in `src/unix/Bench.tsx` with calculations in `models.ts`.
 Keep IDs 2773–2860 in their original order. Edit `src/robot/lessons.txt` and run `python3 scripts/robot-lessons.py` to regenerate `outline.json` and `examples.json`. Inspect the resulting changes to both files. Each example needs two independent inputs, a readable calculation, two worked settings and a result the learner can reach. Keep the short editor prompt and reference in `src/robot/pages.ts` aligned with the code. Check the drawing in `Frame.tsx` at both ends of each input range.
 
 The eleven Robot tools are in `src/robot/Bench.tsx` with calculations in `models.ts`. The interview guide reads the questions in `briefs.ts` through `cases.ts` and links to a lesson from the same unit. Keep those links stable when editing a case. Update `tests/moves.mjs` when a target or title changes. Run `npm test` and `npm run build`. Start `npm run preview`, then pass its URL to `npm run test:robot -- URL`. Check one edited example, one pinned comparison and one interview with a changed constraint by hand.
+
+## Maintaining Data Structures
+
+Keep IDs 2861–2982 in their original order. Each unit has a file of the same name in `src/structures/pages/`, `hands/` and `sims/`, for example `tree.ts` for lessons 2909 to 2916. Terms are in `pages/terms.ts`, and the fifteen interviews in `talks/`.
+
+**A simulator here is a plain object.** Write it with `bench({...})` from `src/structures/bench.ts`: how it starts (`start`), what can be pressed (`above`, `below`, `tap`), what a press does (`act`), what it looks like (`scene`), and what it says about itself (`facts`, `say`). `now` gives the numbers that a task may use. `Workbench.tsx` shows all of them, so none needs any JSX. The tests play every one of them in Node within a second. Add a new one to `Sim.tsx`, `model.ts` and `starts.ts` in `src/sims/`, and its solution to `tests/moves.mjs`.
+
+**All pictures come from `scene.ts`**, no matter if they’re on a page, in a simulator or in the output of a program. If you change how something is placed, look at all four of its uses. `tests/structures.test.mjs` checks that no box covers another one or leaves the picture.
+
+Run `npm test` and `npm run build`. Start `npm run preview`, and then `npm run test:structures` and `npm run test:sims 2861 2982`.
 
 ## Before you publish
 

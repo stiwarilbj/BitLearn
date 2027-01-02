@@ -167,7 +167,7 @@ With a million days, that’s up to a million corrections, for one glove.`,
       ),
       page(
         'Quick to ask, or quick to change?',
-        `It looks as if you have to choose. But there’s something in the middle, and it’s one of the prettiest ideas in this course: a [[Fenwick tree|fenwick tree]], from 1994.`,
+        `It looks as if you have to choose. But there’s something in the middle, and it’s one of the prettiest ideas in this course: a [[Fenwick tree|fenwick tree]]. Boris Ryabko described it in 1989, and Peter Fenwick, who gave it its name, in 1994.`,
         choose(
           'just the numbers|running totals|a Fenwick tree',
           [

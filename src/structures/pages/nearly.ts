@@ -162,8 +162,8 @@ That would be the one mistake that a filter must never make. So with lamps, you 
         'Write down a print instead',
         `Let’s try something else. Turn each name into a tiny number, its [[fingerprint]], and put *that* in a drawer. To take somebody out, you just throw their print away.`,
         walk(
-          'Ada=The print is 77. It goes to drawer 0.|Ben=Print 14, and drawer 6.|Ada’s suitcase is gone=Take a 77 out of drawer 0. Nobody else notices.',
-          (i) => shape(slots(['0=77+|2=|4=|6=', '0=77|2=|4=|6=14+', '0=77~|2=|4=|6=14'][i])),
+          'Ada=The print is 77. It goes to drawer 0.|Ben=Print 14, and drawer 3.|Ada’s suitcase is gone=Take a 77 out of drawer 0. Nobody else notices.',
+          (i) => shape(slots(['0=77+|1=|2=|3=', '0=77|1=|2=|3=14+', '0=77~|1=|2=|3=14'][i])),
         ),
       ),
     ],

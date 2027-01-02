@@ -4,6 +4,66 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Data Structures · 2027-01-02
+
+[Open Data Structures](https://stiwarilbj.github.io/BitLearn/#data-structures) · [Course page](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-course.png) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/structures-0) · [Lesson index](PLANS.md#part-39--data-structures)
+
+On the course picture, a teddy bear and an umbrella look out of a shelf with five colored drawers. One of them has a tag on a string. It’s all in there: a place, a name for it, and something that points at it.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A program that draws](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-editor.png) | Broken umbrellas leave the shelf. Step back through the seven pictures and count how often somebody moves. |
+| [Two rooms become one](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-tree.png) | A tree of letters after its hallways were squeezed. The dashed nodes are the ones it doesn’t need anymore. |
+| [Eight for one trip](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-handful.png) | Sixty-four numbers, read column by column, in eight trips. |
+| [Tie the knots yourself](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-knots.png) | Three new things in the chain, two knots each, and nothing had to move. |
+| [Around the table](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-line.png) | The same line twice: as a ring, and in memory, where it’s cut in two. |
+| [Crowds](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-crowd.png) | Twenty guests and 24 places. Yellow is the way of the last guest. |
+| [Take from the rich](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-hood.png) | Nine guests who nearly all wanted door 3, and nobody is further than four doors from home. |
+| [Four on the desk](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-desk.png) | A map and a chain that work together, and the one that has to go next. |
+| [Four orders](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-walks.png) | The walk that writes the numbers down from the smallest to the largest. |
+| [Seven in a row](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-turn.png) | A chain that became a tree after four taps. The row below never changed. |
+| [Take the express](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-express.png) | Station 65 in four looks, thanks to nothing but coins. |
+| [Two pictures of one thing](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-places.png) | A heap as a tree and as a list, with the formula for the way between them. |
+| [Type, and see what’s left](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-suggest.png) | Two letters, and the helmet is the first suggestion. |
+| [Jump by the last 1](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-ladder.png) | Three places that add up seven days, and what each of them remembers. |
+| [Who was here?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-visits.png) | Eight of twelve visitors were asked. The gray ones could be skipped. |
+| [Build a maze](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-maze.png) | Eight walls that make the shortest way 18 steps long. |
+| [Ask your way up](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-shortcut.png) | What’s left of a chain of eight after a single question. |
+| [Let the water rise](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-tide.png) | Five islands at water level 4, each in its own color. |
+| [Find the best board](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-alarms.png) | False alarms for one to twelve fingers. The best number is in the middle. |
+| [From here to there](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-leaves.png) | Seven numbers out of five drawers, along the arrows at the bottom. |
+| [Change it, and keep the old one](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-versions.png) | Version 1 after three changes. Four versions take 16 boxes and not 28. |
+| [A city in squares](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-squares.png) | Forty stops in squares that only get small where it’s crowded. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-interview.png) | The plan for 60,000 runners, half drawn, with a sketch next to it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-dark.png) | Nine numbers in drawers, shown as the same tree in red and black. |
+
+### One drawing for everything
+
+Shelves, chains, trees, heaps, lockers and maps are all drawn by the same file, `src/structures/scene.ts`. It gets a description such as “these three things, and the second one points at the first”, and decides where everything goes. So a tree looks the same on a page, in a simulator, in an interview and in the output of your own program. If a thing moves, it slides to its new place, and you can follow it with your eyes.
+
+Colors mean the same everywhere, too. Yellow is where you are, green is new or found, and red is a problem. What’s dashed can’t be reached anymore.
+
+### What’s real, and what’s a model
+
+- **The programs are real.** Python runs in MicroPython, JavaScript and SQL in their own engines, and C in a small interpreter. “Python that draws” is normal Python with one extra file, `src/run/shapes/shapes.py`. It looks at your objects after each call of `show` and sends the picture. A test runs those programs in CPython as well and compares every picture. Only the ones with dice or a clock are left out.
+- **The simulators calculate.** Each has a model without any graphics in `src/structures/sims/`, and nothing in it is a recording. `tests/structures-models.test.mjs` checks 36 of their claims in a second way. For example, it compares the trees with a sorted list, and the islands with a count that somebody could do on foot.
+- **Times are estimates.** A trip to memory takes 100 nanoseconds here, one to an SSD 100 microseconds, and one to a spinning disk 10 milliseconds. Real machines differ, but the ratios are about right, and that’s what the lessons are about.
+- **Steps are counted, not measured.** One look at a place is one step, whether it’s in the cache or not. Only the units about memory and disks make a difference there.
+- **Hash functions are simplified** where you’re supposed to calculate along. Where a page talks about Python, its real rules are used.
+- **The people and the office are made up**, and so are the numbers in the interviews. The math comes from the functions in `src/structures/talks/`, and a test tries both ends of every slider.
+
+### Sources for rules and numbers
+
+- **What a Python list and a dictionary do when they’re full:** measured with CPython 3.13. Lists grow to 4, 8, 16, 24, 32, 40, 52 and 64 places. Dictionaries grow at the 6th, 11th, 22nd and 43rd entry.
+- **What others use:** Go has had [Swiss tables](https://go.dev/blog/swisstable) since version 1.24. VS Code keeps its text in a [tree of pieces](https://code.visualstudio.com/blogs/2018/03/23/text-buffer-reimplementation). Linux keeps memory areas in a [maple tree](https://blogs.oracle.com/linux/the-maple-tree). Three kinds of boxes for sets are from [Roaring](https://github.com/roaringbitmap/roaringformatspec).
+- **How large is a page on the disk?** 4 KB in [SQLite](https://www.sqlite.org/pgszchng2016.html), 8 KB in [PostgreSQL](https://www.postgresql.org/docs/18/storage-page-layout.html) and 16 KB in [InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-file-space.html).
+- **Counting a crowd with 12 KB:** [HyperLogLog in Redis](https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/), with a typical error of 0.81%.
+- **Nearly right:** [Bloom’s paper from 1970](https://redwood.berkeley.edu/wp-content/uploads/2021/08/Bloom1970.pdf), [cuckoo filters](https://www.pdl.cmu.edu/ftp/FS/cuckoo-conext2014.pdf), [MinHash](https://en.wikipedia.org/wiki/MinHash), and [the loudest callers](https://en.wikipedia.org/wiki/Misra%E2%80%93Gries_heavy_hitters_algorithm).
+- **Squares, and versions:** [quadtrees](https://doi.org/10.1007/BF00288933) and [structures that remember](https://courses.csail.mit.edu/6.854/21/Scribe/s2-persistent/s2-persistent.html).
+- **Who had the idea, and when?** [Linked lists](https://en.wikipedia.org/wiki/Linked_list), [AVL trees](https://en.wikipedia.org/wiki/AVL_tree), [red-black trees](https://en.wikipedia.org/wiki/Red%E2%80%93black_tree), [heapsort](https://en.wikipedia.org/wiki/Heapsort), [B-trees](https://en.wikipedia.org/wiki/B-tree), [tries](https://en.wikipedia.org/wiki/Trie), [Fenwick trees](https://en.wikipedia.org/wiki/Fenwick_tree), [union-find](https://en.wikipedia.org/wiki/Disjoint-set_data_structure), [the seven bridges](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg) and [Kahn’s method](https://en.wikipedia.org/wiki/Topological_sorting). Ryabko described the Fenwick tree five years before Fenwick, so the lesson names both.
+
+Some of these pages can’t be opened from the machine that builds BitLearn, and their content was checked through search results. A few details have no link here: the times above, the rules that Redis and Java use for their skip lists and hash maps, and the numbers for copying and disks in the interviews.
+
 ## Robotics and Embedded Systems · 2027-01-01
 
 [Open Robotics and Embedded Systems](https://stiwarilbj.github.io/BitLearn/#robotics-and-embedded-systems) · [Robot lab](https://stiwarilbj.github.io/BitLearn/#labs/sim-robotStudio) · [Course](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-course.png) · [Python editor](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-editor.png) · [Pinned comparison](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-map.png) · [Dark mode on a narrow screen](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-phone.png) · [Interview calculator](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ROB-interview.png)
@@ -352,6 +412,7 @@ The illustrations use SVG, HTML and CSS. The editor and simulations work locally
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Data Structures review](#data-structures--2027-01-02)
 - [Version Control review](#version-control-review)
 - [CI/CD review](#cicd-review)
 - [GPU Architecture review](#gpu-architecture-review)

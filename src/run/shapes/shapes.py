@@ -298,10 +298,18 @@ def _send(parts, note):
 # show(shelf, left=2, right=7)      points at two places
 # show(head, slow=node)             points at a node
 # show(undo=pile, redo=other)       draws several things with their names
-# show(root, "after the turn")      adds a note
+# show(root, "after the turn")      adds a note, and so does note="after the turn"
 def show(*things, **names):
-    notes = [t for t in things if isinstance(t, str) and " " in t or t == ""]
-    things = [t for t in things if t not in notes] if notes else list(things)
+    notes, kept = [], []
+    for t in things:
+        # A word on its own is drawn letter by letter. After something else, it's a note.
+        if isinstance(t, str) and (" " in t or t == "" or kept and not isinstance(kept[0], str)):
+            notes.append(t)
+        else:
+            kept.append(t)
+    things = kept
+    if isinstance(names.get("note"), str):
+        notes.append(names.pop("note"))
     under = names.pop("under", None)
     marks = [[k, names[k]] for k in names if isinstance(names[k], int) and not isinstance(names[k], bool)]
     nodes = [[k, names[k]] for k in names if _is_node(names[k])]

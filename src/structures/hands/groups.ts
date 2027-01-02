@@ -315,10 +315,10 @@ for height in [7, 6, 5, 4, 3, 2, 1]:
                 boss[top(other)] = top(square)
                 islands -= 0            # change 0 to 1
     show_land(dry, "water below " + str(height))
-    print("water below", height, "means", islands, "islands")`,
+    print("water below " + str(height) + ", islands:", islands)`,
         'Two different islands that meet are one island less.',
         'islands -= 0            # change 0 to 1 ~> islands -= 1',
-        'water below 3 means 2 islands',
+        'water below 3, islands: 2',
         `heights = [[6, 4, 1, 2, 5], [5, 1, 1, 3, 6], [1, 1, 4, 2, 4], [7, 5, 3, 6, 5]]
 places = [(r, c) for r in range(4) for c in range(5)]
 boss = {p: p for p in places}
