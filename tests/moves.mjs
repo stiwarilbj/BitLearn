@@ -2083,6 +2083,22 @@ export const moves = {
     'The card is=40',
   '3006 Against somebody who stalls':
     'Mark card 1 > Mark card 2 > Mark card 3 > Mark card 4 > Mark card 5 > Mark card 6 > Mark card 7 > Mark card 8 > Is it > Mark card 9 > Mark card 10 > Mark card 11 > Mark card 12 > Is it > Mark card 13 > Mark card 14 > Is it > Mark card 15 > Is it',
+  '3007 A wish that fits nowhere':
+    'Turn around Fire and Cards',
+  '3008 Take the smallest, every time':
+    'in order already > Play',
+  '3009 The card in your hand':
+    'One to the left > Leave it here > Leave it here > Leave it here > One to the left > One to the left > One to the left > Leave it here > One to the left > One to the left > One to the left > One to the left > One to the left > Leave it here > One to the left > Leave it here > One to the left > One to the left > One to the left > One to the left > One to the left > Leave it here',
+  '3010 A small card at the very end':
+    'right, then > Play',
+  '3011 Make a mess on purpose':
+    'Swap the 1 with the 2 > Swap the 1 with the 3 > Swap the 1 with the 4 > Swap the 1 with the 5 > Swap the 1 with the 6 > Swap the 2 with the 3 > Swap the 2 with the 4 > Swap the 2 with the 5 > Swap the 2 with the 6 > Swap the 3 with the 4',
+  '3012 Sixteen poles':
+    '4, then 1 > Play',
+  '3013 Two sorts in a row':
+    'slide > Sort by suit > Sort by number',
+  '3014 Trunks that nobody wants to lift':
+    'Pick up trunk 4 > Swap it with trunk 8 > Pick up trunk 8 > Swap it with trunk 5 > Pick up trunk 5 > Swap it with trunk 3 > Pick up trunk 3 > Swap it with trunk 1 > Pick up trunk 7 > Swap it with trunk 2',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

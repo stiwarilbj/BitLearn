@@ -376,7 +376,7 @@ And it ends, because the rest of a division is always *smaller* than the number 
         'What gets smaller?',
         `Most loops are friendlier than that one. Ask this for any loop you write, and you’ll know right away whether it can get stuck.`,
         tiles(
-          ':list: Go through a list=The number of cards you haven’t seen yet.|:search: Halve the range=The distance between the two ends. It has to shrink, even if it’s only 1.|:link: Follow a path=The number of rooms you’ve never been to. So you have to mark them.|:repeat: Try again=The number of tries that are left. Without one, it never ends.',
+          ':list: Go through a list=The number of cards you haven’t seen yet.|:search: Halve the range=The distance between the two ends. It has to shrink, even if it’s only 1.|:link: Follow a path=The number of rooms you’ve never been to. So you have to mark them.|:loop: Try again=The number of tries that are left. Without one, it never ends.',
         ),
       ),
     ],

@@ -24,4 +24,13 @@ export const terms: Record<string, string> = {
   galloping: 'Searching with strides that double each time, and then halving the last stretch. It’s quick for things near the start.',
   'interpolation search': 'Searching in a sorted list by estimating the place from the value, as with names in a phone book.',
   'lower bound': 'A number of steps that no algorithm can get below, however clever it is. It’s a statement about the problem.',
+  'total order': 'An order in which any two things can be compared, the answers never contradict each other, and there are no circles.',
+  'sort key': 'The part of an item that decides about its place, such as the number on a card or the last name of a guest.',
+  'selection sort': 'Sorting by looking for the smallest item of the rest and putting it next, again and again.',
+  'insertion sort': 'Sorting by sliding each new item to the left until it fits in between the ones that are already in order.',
+  adaptive: 'Getting faster when the input is easier, such as a list that’s nearly in order already.',
+  'bubble sort': 'Sorting by comparing neighbors and swapping them if they’re the wrong way around, round after round.',
+  inversion: 'Two items that are the wrong way around: the larger one comes first. They don’t have to be neighbors.',
+  shellsort: 'A sort that first compares items far apart, then closer and closer ones, and neighbors last.',
+  stable: 'A sort that leaves equal items in the order in which they were before.',
 }

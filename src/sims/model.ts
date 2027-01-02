@@ -1329,7 +1329,15 @@ export type Sims = {
   alFirst: {}
   alStride: {}
   alPeak: {}
+  alOrder: {}
   alAsk: {}
+  alInsert: {}
+  alSelect: {}
+  alMess: {}
+  alBubble: {}
+  alStable: {}
+  alShell: {}
+  alCycles: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8653,6 +8661,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Ask yes-or-no questions when every answer helps the least',
     course: 'Algorithms 1',
     numbers: 'questions left',
+  },
+  alOrder: {
+    name: 'Who goes first?',
+    about: 'Turn one comparison around, until no order exists',
+    course: 'Algorithms 1',
+    numbers: 'ring',
+  },
+  alSelect: {
+    name: 'The smallest one, again and again',
+    about: 'Sort by taking the smallest card each time',
+    course: 'Algorithms 1',
+    numbers: 'step over looks swaps',
+  },
+  alInsert: {
+    name: 'The right gap',
+    about: 'Slide each card into its gap with as few moves as possible',
+    course: 'Algorithms 1',
+    numbers: 'moves sorted',
+  },
+  alBubble: {
+    name: 'Only neighbors may swap',
+    about: 'Sort with swaps of neighbors, in one direction or in both',
+    course: 'Algorithms 1',
+    numbers: 'step over rounds swaps',
+  },
+  alMess: {
+    name: 'Lines that cross',
+    about: 'Measure how mixed up a deck is, one swap at a time',
+    course: 'Algorithms 1',
+    numbers: 'crossings',
+  },
+  alShell: {
+    name: 'Jump first',
+    about: 'Sort poles with wide jumps before the small ones',
+    course: 'Algorithms 1',
+    numbers: 'step over looks moves',
+  },
+  alStable: {
+    name: 'Equal cards',
+    about: 'Sort twice, and see whether the first sort survives',
+    course: 'Algorithms 1',
+    numbers: 'both sorts',
+  },
+  alCycles: {
+    name: 'Eight heavy trunks',
+    about: 'Sort trunks with as few swaps as possible',
+    course: 'Algorithms 1',
+    numbers: 'swaps sorted',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
