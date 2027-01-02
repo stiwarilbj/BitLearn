@@ -1290,6 +1290,14 @@ const views: { [K in SimName]: View<K> } = {
   alNose: made(() => import('../algorithms/sims/quickest.ts').then((m) => m.alNose)),
   alBack: made(() => import('../algorithms/sims/quickest.ts').then((m) => m.alBack)),
   alWide: made(() => import('../algorithms/sims/quickest.ts').then((m) => m.alWide)),
+  alCoins: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alCoins)),
+  alActs: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alActs)),
+  alSwap: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alSwap)),
+  alLate: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alLate)),
+  alRopes: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alRopes)),
+  alGrow: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alGrow)),
+  alNames: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alNames)),
+  alBag: made(() => import('../algorithms/sims/greedy.ts').then((m) => m.alBag)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

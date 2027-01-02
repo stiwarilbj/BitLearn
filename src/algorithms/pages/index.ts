@@ -10,6 +10,7 @@ import apart from './apart.ts'
 import after from './after.ts'
 import rooms from './rooms.ts'
 import quickest from './quickest.ts'
+import greedy from './greedy.ts'
 import trick from './trick.ts'
 
 export { terms } from './terms.ts'
@@ -25,6 +26,7 @@ export const taught = withHands(
     ...after,
     ...rooms,
     ...quickest,
+    ...greedy,
     ...trick,
   },
   tries,

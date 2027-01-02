@@ -484,7 +484,7 @@ Why does that work? You only leave a thing after everything behind it is finishe
       ),
       page(
         'Somebody sorts this for you every day',
-        `Programs do it all the time, and you only notice when there’s a circle somewhere and nothing works anymore.`,
+        `Programs do it all the time, and you don’t see it. You only notice when there’s a circle somewhere, and suddenly nothing works anymore.`,
         tiles(
           ':archive: Installing=An app needs a library, which needs another one. The deepest comes first.|:table: Spreadsheets=You change one cell. Everything that depends on it gets recalculated, in the right order.|:hammer: Building=Compile the parts before the whole, and as many as possible at the same time.',
         ),

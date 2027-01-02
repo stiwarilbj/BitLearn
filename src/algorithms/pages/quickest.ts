@@ -77,7 +77,7 @@ Think about what the rings do now. They move through the building minute by minu
     [
       page(
         'What could a price be?',
-        `The same map can have very different prices, depending on who’s asking. And the best way changes with them.`,
+        `The same map can have very different prices, depending on who’s asking. And when the prices change, the best way changes, too.`,
         choose('minutes|kilometers|money|risk', [
           'If the price is in {}, the highway wins, even if it’s a detour.',
           'If the price is in {}, the small road through the village may win. It’s shorter, but slower.',
@@ -357,7 +357,7 @@ Now a new room opens. The best way either uses it or not. If not, the old number
       ),
       page(
         'It answers more than distances',
-        `Change what “better” means, and the same five lines answer completely different questions, without a single extra loop.`,
+        `Change what “better” means, and the same five lines answer completely different questions. You don’t even need a single extra loop for that.`,
         labels(
           'stack',
           ':link: Can I get there?=Write yes or no instead of minutes. Through the new room, it’s yes if both parts are.|:truck: How heavy may it be?=For each pair: the weakest bridge on the best way.|:users: Who beats whom?=If A beats B, and B beats C, then A probably beats C.',
@@ -510,7 +510,7 @@ So every way has one number, and it isn’t a sum. It’s the *smallest* width a
       ),
       page(
         'Turn two screws',
-        `No. Take the method with the nearest place, and change only two things. Everything else stays.`,
+        `Do you need a new algorithm for that? No. Take the method with the nearest place, and change only two things. Everything else stays.`,
         flip(
           'Quickest way=New number: what it took so far *plus* the door. Next: the *smallest* one.',
           'Widest way=New number: the *smaller* one of the width so far and the door. Next: the *largest* one.',

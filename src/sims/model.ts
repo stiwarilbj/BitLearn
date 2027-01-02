@@ -1393,6 +1393,14 @@ export type Sims = {
   alChange: {}
   alWide: {}
   alBack: {}
+  alActs: {}
+  alCoins: {}
+  alLate: {}
+  alSwap: {}
+  alGrow: {}
+  alRopes: {}
+  alBag: {}
+  alNames: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9094,6 +9102,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Make the piano as wide as the doors on the best way allow',
     course: 'Algorithms 1',
     numbers: 'out wide',
+  },
+  alCoins: {
+    name: 'The largest coin first',
+    about: 'Pay any amount in three countries, and compare with the fewest coins',
+    course: 'Algorithms 1',
+    numbers: 'more',
+  },
+  alActs: {
+    name: 'As many acts as possible',
+    about: 'Four rules for a full evening, and only one of them is always right',
+    course: 'Algorithms 1',
+    numbers: 'step over acts',
+  },
+  alSwap: {
+    name: 'Swap and compare',
+    about: 'Turn a perfect plan into the greedy one without ever breaking it',
+    course: 'Algorithms 1',
+    numbers: 'same clashes',
+  },
+  alLate: {
+    name: 'One sewing machine',
+    about: 'Find an order in which no costume is very late',
+    course: 'Algorithms 1',
+    numbers: 'late',
+  },
+  alRopes: {
+    name: 'The cheapest ropes',
+    about: 'Connect all lamps with as little rope as possible',
+    course: 'Algorithms 1',
+    numbers: 'groups meters',
+  },
+  alGrow: {
+    name: 'Grow from one lamp',
+    about: 'Connect one lamp after the other, always the closest to the net',
+    course: 'Algorithms 1',
+    numbers: 'lamps meters',
+  },
+  alNames: {
+    name: 'Short codes for common calls',
+    about: 'Join the rarest calls and build a code with as few signals as possible',
+    course: 'Algorithms 1',
+    numbers: 'left bits',
+  },
+  alBag: {
+    name: 'What goes into the bag?',
+    about: 'Pack ten kilos of props, whole or cut into pieces',
+    course: 'Algorithms 1',
+    numbers: 'worth cut',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

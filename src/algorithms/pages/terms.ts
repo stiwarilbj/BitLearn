@@ -81,4 +81,11 @@ export const terms: Record<string, string> = {
   'floyd–warshall algorithm': 'Finds the cheapest way for all pairs by opening one place after the other for changing.',
   'a-star': 'A search that adds a guess for the rest of the way. If the guess is never too high, it still finds a shortest way.',
   'strongly connected component': 'A group of places where each one can be reached from every other one, and back.',
+  greedy: 'A method that always takes the piece that looks best right now, and never takes a decision back.',
+  'exchange argument': 'A proof that turns any perfect solution into yours, swap by swap, without ever making it worse.',
+  'minimum spanning tree': 'The cheapest set of connections that joins everything. It never has a circle.',
+  'union–find': 'A structure for groups in which each group has a leader. It answers quickly whether two things are in the same group.',
+  'prim’s algorithm': 'Builds the cheapest net from one starting point by always adding the closest thing that isn’t connected yet.',
+  'huffman coding': 'Gives short codes to common signs and long ones to rare signs, by joining the two rarest again and again.',
+  'knapsack problem': 'Choosing things with a weight and a value so that they fit into a bag and are worth as much as possible.',
 }

@@ -9,6 +9,7 @@ import apart from './apart.ts'
 import after from './after.ts'
 import rooms from './rooms.ts'
 import quickest from './quickest.ts'
+import greedy from './greedy.ts'
 import trick from './trick.ts'
 
 export const tries: Record<number, [Page, Page]> = {
@@ -22,5 +23,6 @@ export const tries: Record<number, [Page, Page]> = {
   ...after,
   ...rooms,
   ...quickest,
+  ...greedy,
   ...trick,
 }

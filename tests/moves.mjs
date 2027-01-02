@@ -2209,6 +2209,22 @@ export const moves = {
     'Start at I > Open I to A',
   '3069 How wide may it be?':
     'The piano=115',
+  '3070 When the largest coin is a trap':
+    '4, 3, 1 > Pay=6',
+  '3071 Four rules for one evening':
+    'ends first > Play',
+  '3072 One swap at a time':
+    'Swap act 1 > Swap act 2 > Swap act 3 > Swap act 4',
+  '3073 One hour late, and not more':
+    'Mask to > Coat to > Dress to > Vest to > Cape to',
+  '3074 Twenty-one meters':
+    'Take off EF > Hang up CD > Hang up AC > Hang up DF > Hang up AB > Hang up DE > Hang up EG',
+  '3075 Always the closest lamp':
+    'Begin at A > Connect C > Connect B > Connect D > Connect E > Connect F > Connect H > Connect I > Connect G',
+  '3076 The rarest two':
+    'Take bell 3 > Join with rain 5 > Take bell+rain > Join with fog > Take drop 12 > Join with song > Take bell+rain+fog > Join with drop+song > Take light > Join with bell',
+  '3077 The best thing stays at home':
+    'Leave the Cape > Pack the Mask > Pack the Sword',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
