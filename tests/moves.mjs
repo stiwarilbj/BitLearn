@@ -1979,6 +1979,15 @@ export const moves = {
   '2940 Write in the middle': 'at the cursor > Cursor left*3 > Type*8',
   '2941 Write without changing':
     'Write here=small > Insert > Cursor=12 > Delete the next 3 letters > Write here=new > Insert > Undo*3',
+  '2942 Yellow minus red': 'To=8 > From=2',
+  '2943 Cut out a rectangle': 'First corner at 6, row 1, column 1 > Second corner at 4, row 2, column 4',
+  '2944 Jump by the last 1': 'change one day > Day=3 > One more*2 > add up from day 1 > Day=7',
+  '2945 As few pieces as possible': 'From=0 > To=4',
+  '2946 Who hears about it?':
+    'the largest > Two more for the 2 on day 2 > Two more for the 4 on day 2 > Two more for the 6 on day 2',
+  '2947 Notes on the doors': 'Ten more > How much > From=4 > How much > From=6 > How much',
+  '2948 Two stickers for any stretch': 'To=4 > From=2',
+  '2949 Who was here?': 'Hour=17',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

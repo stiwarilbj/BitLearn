@@ -204,8 +204,9 @@ function Line({ w, a, b, round }: { w: Wire; a: Spot; b?: Spot; round: [boolean,
     mid = from
   } else {
     const lift = w.arrow && Math.abs(a.y - b.y) < 1 && a.h > 40 ? -6 : 0
-    const p = edge({ ...a, y: a.y }, b, round[0])
-    tip = edge(b, a, round[1], w.arrow ? 3 : 1)
+    const start = { x: a.x, y: a.y + a.h / 2 + 19 }
+    const p = w.low ? start : edge(a, b, round[0])
+    tip = edge(b, w.low ? start : a, round[1], w.arrow ? 3 : 1)
     d = `M${p.x} ${p.y + lift}L${tip.x} ${tip.y + lift}`
     tip = { x: tip.x, y: tip.y + lift }
     angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI

@@ -1266,6 +1266,14 @@ export type Sims = {
   dsEndings: {}
   dsGap: {}
   dsLetter: {}
+  dsTally: {}
+  dsCorners: {}
+  dsLadder: {}
+  dsFloors: {}
+  dsPath: {}
+  dsLater: {}
+  dsStickers: {}
+  dsVisits: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8205,6 +8213,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Edit a letter with a list of pieces, and undo everything',
     course: 'Data Structures',
     numbers: 'pieces most undone',
+  },
+  dsTally: {
+    name: 'Yellow minus red',
+    about: 'The sum of any stretch from two running totals',
+    course: 'Data Structures',
+    numbers: 'days sum',
+  },
+  dsCorners: {
+    name: 'Cut out a rectangle',
+    about: 'The sum of any rectangle from four corners',
+    course: 'Data Structures',
+    numbers: 'sum squares',
+  },
+  dsLadder: {
+    name: 'Jump by the last 1',
+    about: 'Ask and change a Fenwick tree',
+    course: 'Data Structures',
+    numbers: 'day looks changed ask',
+  },
+  dsFloors: {
+    name: 'As few pieces as possible',
+    about: 'Cover a stretch with ready-made pieces of a segment tree',
+    course: 'Data Structures',
+    numbers: 'days pieces',
+  },
+  dsPath: {
+    name: 'Who hears about it?',
+    about: 'Change a day, and correct only the sums above it',
+    course: 'Data Structures',
+    numbers: 'changes top most least',
+  },
+  dsLater: {
+    name: 'Notes on the doors',
+    about: 'Raise a whole stretch with notes, and hand them down later',
+    course: 'Data Structures',
+    numbers: 'days touched notes raised asked',
+  },
+  dsStickers: {
+    name: 'Two stickers for any stretch',
+    about: 'The smallest value of any stretch from two stickers',
+    course: 'Data Structures',
+    numbers: 'days least both',
+  },
+  dsVisits: {
+    name: 'Who was here?',
+    about: 'Search a tree of visits for everybody who was here at one moment',
+    course: 'Data Structures',
+    numbers: 'here asked',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

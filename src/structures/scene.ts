@@ -77,6 +77,8 @@ export type Wire = {
   text?: string
   tone?: Tone
   // straight, over or under the row, from line to line, or down to a tree
+  // It starts below the small text under the box.
+  low?: boolean
   bend: 'straight' | 'over' | 'under' | 'next' | 'last' | 'back' | 'end'
   arrow?: boolean
 }
@@ -159,7 +161,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       ? 22
       : longest(cells) < 2 && !cells.some((c) => c.sub)
         ? 25
-        : Math.min(86, Math.max(pictures ? 52 : 30, width(longest(cells))))
+        : Math.min(86, Math.max(pictures ? 52 : 29, width(longest(cells))))
     const gap = bits ? 1 : 3
     const most = Math.max(1, Math.min(part.wide ?? 99, Math.floor((W - 8 + gap) / (fit + gap))))
     const lines = Math.ceil(cells.length / most)
@@ -213,7 +215,12 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         })
       }
       if (numbers)
-        out.words.push({ key: id('i' + i), x, y: y + h / 2 + 14 + subs, text: String((part.from || 0) + i) })
+        out.words.push({
+          key: id('i' + i),
+          x,
+          y: y + h / 2 + 14 + subs,
+          text: String((part.from || 0) + i),
+        })
     })
     for (const [at, texts] of below) {
       const i = Number(at)
@@ -399,6 +406,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
             from: id(n.id),
             to: id(k[0]),
             text: k[1] || undefined,
+            low: !!n.sub,
             bend: 'straight',
             tone:
               n.tone === 'gone'

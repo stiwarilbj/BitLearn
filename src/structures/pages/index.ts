@@ -10,6 +10,7 @@ import tree from './tree.ts'
 import level from './level.ts'
 import urgent from './urgent.ts'
 import letters from './letters.ts'
+import stretch from './stretch.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
@@ -24,6 +25,7 @@ export const taught = withHands(
     ...level,
     ...urgent,
     ...letters,
+    ...stretch,
   },
   tries,
 )

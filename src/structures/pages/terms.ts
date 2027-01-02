@@ -97,4 +97,17 @@ export const terms: Record<string, string> = {
   'suffix array': 'The places where all endings of a text begin, sorted by what comes after them.',
   'gap buffer': 'A text with its free space at the cursor, so that typing doesn’t move anything.',
   'piece table': 'A text kept as a list of pieces from the original and from what was added later.',
+  // Any stretch of the shelf
+  'prefix sums':
+    'Running totals: for each place, the sum of everything in front of it. Two of them give you the sum of any stretch.',
+  'fenwick tree':
+    'A list of sums in which each place looks after as many things as the last 1 in its binary number says.',
+  'segment tree':
+    'A tree over a shelf: each node knows the answer for its stretch, put together from the two halves below.',
+  'lazy propagation':
+    'Leaving a note at the top of a branch, and only passing it on when somebody comes by.',
+  'sparse table':
+    'For each place, the smallest value of the next 2, 4, 8 and so on. Two of them cover any stretch.',
+  'interval tree':
+    'A search tree of stretches, in which each node also knows the latest end in its branch.',
 }

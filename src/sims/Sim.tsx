@@ -1163,6 +1163,14 @@ const views: { [K in SimName]: View<K> } = {
   dsEndings: made(() => import('../structures/sims/letters.ts').then((m) => m.dsEndings)),
   dsGap: made(() => import('../structures/sims/letters.ts').then((m) => m.dsGap)),
   dsLetter: made(() => import('../structures/sims/letters.ts').then((m) => m.dsLetter)),
+  dsTally: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsTally)),
+  dsCorners: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsCorners)),
+  dsLadder: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsLadder)),
+  dsFloors: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsFloors)),
+  dsPath: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsPath)),
+  dsLater: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsLater)),
+  dsStickers: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsStickers)),
+  dsVisits: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsVisits)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
