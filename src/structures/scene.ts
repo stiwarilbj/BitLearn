@@ -451,6 +451,18 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const space = Math.min(binary ? 54 : Math.max(44, size + 8), (W - 12) / wide)
     const w = Math.min(size, Math.max(26, binary ? space * 1.9 : space - 3))
     const left = (W - space * (wide - 1)) / 2
+    const at = (x: number) => left + x * space
+    const ball = Math.min(32, part.calls ? Math.max(15, space - 2) : Math.max(24, space * 1.5))
+    // Calls say what they’ve been given, and each one may be as wide as its neighbors allow.
+    const broad = (n: TreeNode) => {
+      if (!part.calls || long <= 2) return w
+      const me = spots.get(n.id)!
+      const gaps = [...spots.values()].flatMap((s) =>
+        s !== me && s.depth === me.depth ? [Math.abs(at(s.x) - at(me.x)) - 4] : [],
+      )
+      const side = 2 * Math.min(at(me.x), W - at(me.x)) - 4
+      return Math.max(w, Math.min(width(n.text.length), side, ...gaps))
+    }
     const tall = part.nodes.some((n) => n.sub) ? 16 : 0
     const marks = marked(part.marks, String)
     const edges = part.nodes.some((n) => n.kids.some((k) => k?.[1]))
@@ -463,17 +475,17 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       deep = Math.max(deep, s.depth)
       out.boxes.push({
         key: id(n.id),
-        x: Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, left + s.x * space)),
+        x: Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, at(s.x))),
         y: top + room + 18 + s.depth * step,
-        w: long > 2 ? w : Math.min(32, Math.max(24, space * 1.5)),
-        h: long > 2 ? 28 : Math.min(32, Math.max(24, space * 1.5)),
+        w: long > 2 ? broad(n) : ball,
+        h: long > 2 ? 28 : ball,
         text: n.text,
         sub: n.sub,
         flat: true,
         look: long > 2 ? 'box' : 'ball',
         tone: n.tone,
         tap: n.id,
-        size: w < width(long) - 8 ? 12 : undefined,
+        size: broad(n) < width(part.calls ? n.text.length : long) - 8 ? 12 : undefined,
       })
       for (const k of n.kids)
         if (k)

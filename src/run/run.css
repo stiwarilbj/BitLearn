@@ -1178,6 +1178,9 @@ details[open] > summary.flow-step > svg {
   background: color-mix(in srgb, #4e8df5 24%, transparent);
   box-shadow: inset 4px 0 #4e8df5;
 }
+.run-screen:has(.run-replay) {
+  max-height: 760px;
+}
 .run-replay {
   margin-top: 14px;
   padding-top: 4px;

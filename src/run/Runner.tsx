@@ -31,7 +31,7 @@ import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
 import { NetView } from './Machines'
 import { ShelvesView } from './Shelves'
-import { ReplayView } from './Replay'
+import { ReplayView, worth } from './Replay'
 import { clocks, FlowView, Shelves, tongue } from './Pipeline'
 import { FilmView } from './Film'
 import type { Film } from './flow/film'
@@ -573,7 +573,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
   let charts = 0,
     flows = 0
   const times = clocks(events.flatMap((e) => (e.flow ? [e.flow] : [])))
-  const replay = events.find((e) => e.replay)?.replay
+  const found = events.find((e) => e.replay)?.replay,
+    replay = found && worth(found) ? found : undefined
   // The replay starts at its end, where everything has been done.
   const [spot, move] = useState<number | null>(null)
   useEffect(() => move(null), [turn])
@@ -732,9 +733,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
                 {stopped ? 'You stopped it.' : 'It ran, but it didn’t print anything.'}
               </p>
             )}
-            {replay && replay.steps.length > 1 && !stale && (
-              <ReplayView r={replay} at={moment} go={move} code={code.split('\n')} />
-            )}
+            {replay && !stale && <ReplayView r={replay} at={moment} go={move} code={code.split('\n')} />}
           </div>
           {stale && !web && (
             <p className="run-stale">You changed the code. Run it again to see what happens.</p>

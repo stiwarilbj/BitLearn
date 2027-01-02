@@ -12,7 +12,8 @@ const small = (s: string, room = 13) => {
   const cut = text.slice(0, room - 1)
   return (cut.includes(' ') ? cut.slice(0, cut.lastIndexOf(' ')) : cut) + ' …'
 }
-// The calls of a function that calls itself. A call on the way is yellow, and a finished one is green.
+// The calls of a function that calls itself. The one at work is yellow, the ones that wait for it are
+// white, and finished ones are green, with their result below.
 export function callTree(r: Replay, at: number): { part?: Part; made: number; again: number } {
   const again = new Set<string>()
   const up = (i: number): number[] => (i ? [i, ...up(r.calls[i - 1]?.[0] ?? 0)] : [])
@@ -31,6 +32,7 @@ export function callTree(r: Replay, at: number): { part?: Part; made: number; ag
   const nodes = new Map<number, TreeNode>(),
     roots: string[] = []
   const here = r.steps[at]?.[1] ?? 0
+  const results = own.some((i) => r.calls[i - 1][3] !== null)
   for (const i of own) {
     const [by, name, given, result, from, to] = r.calls[i - 1]
     const begun = from <= at,
@@ -38,8 +40,9 @@ export function callTree(r: Replay, at: number): { part?: Part; made: number; ag
     nodes.set(i, {
       id: 'c' + i,
       text: several || !given ? small(name + ' ' + given) : small(given),
-      sub: over && result !== null ? small(result, 12) : undefined,
-      tone: !begun ? 'gone' : over ? 'good' : i === here ? 'hot' : 'new',
+      sub:
+        !results || !begun ? undefined : !over ? '…' : result === null ? undefined : small(result, 12),
+      tone: !begun ? 'gone' : over ? 'good' : i === here ? 'hot' : undefined,
       kids: [],
     })
     const parent = up(by).find((k) => nodes.has(k))
@@ -48,11 +51,13 @@ export function callTree(r: Replay, at: number): { part?: Part; made: number; ag
   }
   // The results below the boxes need the same room from the first step on.
   const list = [...nodes.values()]
-  if (r.calls.some((c) => c[3] !== null)) list[0].sub ??= ' '
+  if (results) list[0].sub ??= '…'
   return { part: { kind: 'tree', calls: true, nodes: list, roots }, made: own.length, again: twice }
 }
 
 // The run of a program, one line after the other
+// A program with a handful of steps, and nothing that repeats, is clear without a film.
+export const worth = (r: Replay) => r.steps.length > 5 || r.calls.length > 0
 export function ReplayView({
   r,
   at,
