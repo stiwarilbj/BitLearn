@@ -226,7 +226,8 @@ export const rods = (s: string, most: number): Part => ({
     return { name, discs: split(discs).map((d) => ({ size: parseInt(d), tone: signs[d.at(-1)!] })) }
   }),
 })
-// plane('30:60 32:58*', '0:0:50* 50:0:25'): dots, and squares as left:top:width, on a map of 100 × 100
+// plane('30:60 32:58:A*', '0:0:50* 50:0:25'): dots, some with a name, and squares as left:top:width,
+// on a map of 100 × 100
 export const plane = (
   s: string,
   areas = '',
@@ -240,8 +241,8 @@ export const plane = (
   ...more,
   dots: split(s).map((d, i) => {
     const { text, tone } = cell(d),
-      [x, y] = text.split(':').map(Number)
-    return { id: String(i), x, y, tone: tone ?? 'black' }
+      [x, y, name] = text.split(':')
+    return { id: String(i), x: +x, y: +y, text: name, tone: tone ?? (name ? undefined : 'black') }
   }),
   areas: split(areas).map((a) => {
     const { text, tone } = cell(a),

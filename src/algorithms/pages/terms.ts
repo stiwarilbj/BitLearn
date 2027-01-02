@@ -88,4 +88,11 @@ export const terms: Record<string, string> = {
   'prim’s algorithm': 'Builds the cheapest net from one starting point by always adding the closest thing that isn’t connected yet.',
   'huffman coding': 'Gives short codes to common signs and long ones to rare signs, by joining the two rarest again and again.',
   'knapsack problem': 'Choosing things with a weight and a value so that they fit into a bag and are worth as much as possible.',
+  'search space': 'Everything that could be a solution. Its size tells you whether you can simply try it all.',
+  backtracking: 'Building a solution piece by piece, and undoing the last piece as soon as it can’t go on.',
+  pruning: 'Cutting off a branch of the search because nothing behind it can be a solution.',
+  heuristic: 'A rule of thumb that usually makes things faster or better, without a guarantee.',
+  'branch and bound': 'A search for the best solution that skips a branch if even its most hopeful estimate can’t beat the best so far.',
+  'meet in the middle': 'Splitting a search into two halves, listing each one, and looking for a pair that fits together.',
+  'local search': 'Starting with any solution and improving it with small changes until none of them helps anymore.',
 }

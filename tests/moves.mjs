@@ -2225,6 +2225,22 @@ export const moves = {
     'Take bell 3 > Join with rain 5 > Take bell+rain > Join with fog > Take drop 12 > Join with song > Take bell+rain+fog > Join with drop+song > Take light > Join with bell',
   '3077 The best thing stays at home':
     'Leave the Cape > Pack the Mask > Pack the Sword',
+  '3078 A thousand numbers, and three clues':
+    'Each digit > Together > There’s a 7 > Turn to the next one',
+  '3079 Six queens, and no fight':
+    'Queen in row 1, place 2 > Queen in row 2, place 4 > Queen in row 3, place 6 > Queen in row 4, place 1 > Queen in row 5, place 3 > Queen in row 6, place 5',
+  '3080 Cut the tree':
+    'Stop when it’s too much > Stop when the rest > Heavy things first',
+  '3081 Not a single guess':
+    'Fill in row 2, place 5 > Fill in row 2, place 3 > Fill in row 2, place 4 > Fill in row 2, place 2 > Fill in row 3, place 4 > Fill in row 3, place 5 > Fill in row 4, place 2 > Fill in row 1, place 2 > Fill in row 4, place 1 > Fill in row 4, place 3 > Fill in row 5, place 6 > Fill in row 5, place 1 > Fill in row 1, place 1 > Fill in row 1, place 3 > Fill in row 6, place 1 > Fill in row 6, place 2 > Fill in row 6, place 3 > Fill in row 6, place 5 > Fill in row 6, place 6',
+  '3082 Three doors are enough':
+    'Open door D > Open door B > Open door G',
+  '3083 What’s missing to a hundred?':
+    'Left side with 51',
+  '3084 Until nothing crosses':
+    'Untie crossing 1*12',
+  '3085 Peace at the table':
+    'Ask Leo > Swap with Oskar > Ask Rosa > Swap with Zoe > Ask Vesna > Swap with Mara',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

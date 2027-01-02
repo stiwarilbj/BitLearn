@@ -1401,6 +1401,14 @@ export type Sims = {
   alRopes: {}
   alBag: {}
   alNames: {}
+  alQueens: {}
+  alLock: {}
+  alTight: {}
+  alStop: {}
+  alMeet: {}
+  alDoors: {}
+  alSeats: {}
+  alUntie: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9150,6 +9158,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Pack ten kilos of props, whole or cut into pieces',
     course: 'Algorithms 1',
     numbers: 'worth cut',
+  },
+  alLock: {
+    name: 'Three wheels of a lock',
+    about: 'Go through a thousand numbers, and use clues to throw most of them out',
+    course: 'Algorithms 1',
+    numbers: 'left',
+  },
+  alQueens: {
+    name: 'Queens on one board',
+    about: 'Put down queens that don’t attack each other, and pick them up again',
+    course: 'Algorithms 1',
+    numbers: 'full size',
+  },
+  alStop: {
+    name: 'Stop early',
+    about: 'Cut branches off a tree of choices without losing a solution',
+    course: 'Algorithms 1',
+    numbers: 'places found',
+  },
+  alTight: {
+    name: 'The hardest place first',
+    about: 'Solve a small number puzzle without guessing once',
+    course: 'Algorithms 1',
+    numbers: 'empty guesses',
+  },
+  alDoors: {
+    name: 'Nothing better behind this door',
+    about: 'Open as few doors as possible and still know the best one',
+    course: 'Algorithms 1',
+    numbers: 'left opened',
+  },
+  alMeet: {
+    name: 'Two halves that meet',
+    about: 'Find weights that make exactly 100 by looking up the missing half',
+    course: 'Algorithms 1',
+    numbers: 'found',
+  },
+  alUntie: {
+    name: 'Untie a tour',
+    about: 'Tap the crossings of a tour until no roads cross anymore',
+    course: 'Algorithms 1',
+    numbers: 'crossings km',
+  },
+  alSeats: {
+    name: 'The seating plan',
+    about: 'Seat twelve guests around one table without any trouble',
+    course: 'Algorithms 1',
+    numbers: 'trouble',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
