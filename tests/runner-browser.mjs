@@ -100,15 +100,60 @@ const jobs = {
       await pick(lang)
       await box.fill(loop)
       await page.locator('.run-go').click()
-      await page.waitForTimeout(300)
+      await page.waitForTimeout(700)
       await page.getByRole('button', { name: 'Stop' }).click()
       await page.locator('.run[data-state=done]').waitFor()
+      assert.equal(await page.locator('.run-screen').innerText(), 'You stopped it.', lang)
     }
     await pick('python')
     assert.match(await run('print(1)\nx = [1, 2\nprint(x)'), /Line [23]:/)
     assert.match(await run('print(1)\nprint(nothing)'), /1\s+Line 2: NameError/)
     assert.equal(await page.locator('.run-line.wrong').count(), 1)
     assert.equal(await run('print("works again")'), 'works again')
+    await end()
+  },
+  async 'a stopped program says so and keeps its output'() {
+    const { page, pick, box, run, end } = await open()
+    const screen = page.locator('.run-screen')
+    await pick('js')
+    await box.fill('console.log("first")\nwhile (true) {}')
+    await page.locator('.run-go').click()
+    await page.locator('.run-out').getByText('first').waitFor()
+    await page.waitForTimeout(700)
+    await page.getByRole('button', { name: 'Stop' }).click()
+    await page.locator('.run[data-state=done]').waitFor()
+    assert.equal(await screen.innerText(), 'first', 'output from before the stop stays')
+    // A stop is forgotten as soon as the next program runs to its end.
+    await box.fill('while (true) {}')
+    await page.locator('.run-go').click()
+    await page.waitForTimeout(700)
+    await page.getByRole('button', { name: 'Stop' }).click()
+    await screen.getByText('You stopped it.').waitFor()
+    assert.equal(await run('let quiet = 1'), 'It ran, but it didn’t print anything.')
+    await end()
+  },
+  async 'a double-click on Run doesn’t stop the program'() {
+    const { page, pick, box, end } = await open()
+    const screen = page.locator('.run-screen')
+    await pick('js')
+    // The program is still running when the second press arrives.
+    await box.fill('setTimeout(() => console.log("made it"), 900)')
+    await page.locator('.run-go').dblclick({ delay: 40 })
+    assert.equal(await page.locator('.run').getAttribute('data-state'), 'busy')
+    await page.locator('.run[data-state=done]').waitFor()
+    assert.equal(await screen.innerText(), 'made it')
+    // The same goes for Run right after the suggested change, which has started the program already.
+    await pick('python')
+    await page.getByRole('button', { name: 'Change it for me' }).click()
+    await page.locator('.run-go').click()
+    await page.locator('.run[data-won]').waitFor()
+    // An endless loop that started with a double-click can still be stopped.
+    await pick('js')
+    await box.fill('while (true) {}')
+    await page.locator('.run-go').dblclick()
+    await page.waitForTimeout(700)
+    await page.getByRole('button', { name: 'Stop' }).click()
+    await screen.getByText('You stopped it.').waitFor({ timeout: 2000 })
     await end()
   },
   async 'a program can’t reach saved progress or the page'() {

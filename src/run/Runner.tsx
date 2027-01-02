@@ -466,6 +466,10 @@ const inHarbor = (r: Run) =>
   (/^(shell|docker|yaml)$/.test(r.lang) && /^@(docker|kube)\b/m.test(r.before ?? ''))
 const columns = (text: string) => /^[A-Z][A-Z-]+( ID|\([A-Z]\))? {2,}[A-Z]/.test(text)
 
+// A double-click on Run lands its second press on Stop, because both share one place. Presses on Stop
+// don’t count for this many milliseconds, which is how long most systems wait for a second click.
+const settle = 500
+
 const flat = (list: Event[]) => new Set(list.flatMap((e) => e.out?.split('\n') ?? []))
 
 export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
@@ -474,8 +478,10 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     [past, keep] = useState<Event[]>([]),
     [ran, mark] = useState<string | null>(null),
     [state, go] = useState<'idle' | 'busy' | 'done'>('idle'),
+    [stopped, halt] = useState(false),
     [height, grow] = useState(120)
   const stop = useRef<(() => void) | null>(null),
+    began = useRef(0),
     main = useRef<HTMLButtonElement>(null),
     list = useRef<Event[]>([]),
     view = useRef<HTMLIFrameElement>(null)
@@ -519,6 +525,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     list.current = []
     set([])
     mark(what)
+    halt(false)
     again((n) => n + 1)
     if (web) {
       // A comment makes every run a new document, even for the same code.
@@ -529,6 +536,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       return go('done')
     }
     go('busy')
+    began.current = performance.now()
     let over = false
     const end = start({ lang: r.lang, code: what, before: r.before }, (e) => {
       if (over) return
@@ -542,6 +550,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       over = true
       stop.current = null
       end()
+      halt(true)
       go('done')
     }
     if (over) stop.current = null
@@ -653,7 +662,11 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
           <div className="run-bar-top">
             <b>{web ? 'Page' : 'Output'}</b>
             {state === 'busy' ? (
-              <button className="run-go stop" onClick={() => stop.current?.()}>
+              <button
+                className="run-go stop"
+                // The time of the press itself. A busy page may only hear about it later.
+                onClick={(e) => e.timeStamp - began.current > settle && stop.current?.()}
+              >
                 <Square />
                 Stop
               </button>
@@ -715,7 +728,9 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
               </p>
             )}
             {state === 'done' && !web && !events.some((e) => !e.replay) && (
-              <p className="run-hint">It ran, but it didn’t print anything.</p>
+              <p className="run-hint">
+                {stopped ? 'You stopped it.' : 'It ran, but it didn’t print anything.'}
+              </p>
             )}
             {replay && replay.steps.length > 1 && !stale && (
               <ReplayView r={replay} at={moment} go={move} code={code.split('\n')} />

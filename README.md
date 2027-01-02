@@ -1142,7 +1142,7 @@ Use Node 24 and npm. Run `npm ci` and `npm run dev` for local development. Run `
 - `npm run test:arch` reads every page of all 160 Computer Architecture lessons offline, runs the programs and uses the models, then checks all eleven labs and the course map.
 - `npm run test:concepts` reads every page of 112 lessons offline, runs the programs and uses the models, then checks all six labs, every answer in the interview guide, the sketchpad, practice, bookmarks and concept links.
 - `npm run test:sims` opens all 2,185 pages with a simulator and solves the task on each one. Add two lesson numbers to check only a part, such as `npm run test:sims 1 88`.
-- `npm run test:runner` types in the code editor, runs programs, stops an endless loop, checks error lines, and makes sure that a program can’t reach the site or the network.
+- `npm run test:runner` types in the code editor, runs programs, stops an endless loop, double-clicks Run, checks error lines, and makes sure that a program can’t reach the site or the network.
 - `npm run test:db` reads all 560 pages offline, runs each of the 80 SQL examples before and after an edit, exercises errors, stop and timeout, and checks the interview guide, gallery and practice.
 - `npm run test:git` reads all 126 pages offline, runs the programs, uses every model, reaches the goal of five of them with the keyboard alone, plays all six interview cases, and checks practice and the concept map.
 - `npm run test:cicd` reads all 336 pages offline, runs the programs, uses every model, reaches the goal of five of them with the keyboard alone, plays all six interview cases, and checks practice and the concept map.

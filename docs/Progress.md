@@ -61,6 +61,7 @@ Newest first.
 
 ### 2027-01-02
 
+- **Programs that were stopped say so.** The code editor no longer claims that a stopped program ran without printing anything, and a double-click on Run doesn’t stop the program anymore. [Details](changes/2027-01-02-stopped-programs.md)
 - **Data Structures, a new course.** Part 39 has 122 lessons in 15 units about how to put things away so that you find them again: shelves, chains, lines, lockers, trees, heaps, letters, ranges, maps, groups, sketches, and disks. It’s told in the lost-and-found office of a tram company. It comes with “Python that draws”, a practice language that shows what a program keeps in memory, 108 new simulators, 136 programs to change, and fifteen interview cases. [Details](changes/2027-01-02-data-structures.md)
 
 ### 2026-12-31
