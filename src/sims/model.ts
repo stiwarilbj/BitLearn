@@ -1345,7 +1345,15 @@ export type Sims = {
   alRods: {}
   alOrders: {}
   alMemo: {}
+  alMerge: {}
   alNotes: {}
+  alFloors: {}
+  alSplit: {}
+  alTaste: {}
+  alRuns: {}
+  alMaster: {}
+  alThree: {}
+  alStars: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8765,6 +8773,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Open boxes in boxes without any recursion',
     course: 'Algorithms 1',
     numbers: 'step over same',
+  },
+  alMerge: {
+    name: 'Two piles into one',
+    about: 'Merge two sorted piles by only looking at the front cards',
+    course: 'Algorithms 1',
+    numbers: 'done wrong',
+  },
+  alSplit: {
+    name: 'Half, half, merge',
+    about: 'Watch a deck fall apart and come back in order',
+    course: 'Algorithms 1',
+    numbers: 'step over looks',
+  },
+  alFloors: {
+    name: 'Floor by floor',
+    about: 'Cut a deck evenly or unevenly, and add up the work',
+    course: 'Algorithms 1',
+    numbers: 'work',
+  },
+  alRuns: {
+    name: 'From the bottom',
+    about: 'Merge small pieces, or use what’s already in order',
+    course: 'Algorithms 1',
+    numbers: 'step over rounds looks',
+  },
+  alTaste: {
+    name: 'Whose taste is closest?',
+    about: 'Count different opinions while two lists get merged',
+    course: 'Algorithms 1',
+    numbers: 'step over pairs',
+  },
+  alThree: {
+    name: 'Three instead of four',
+    about: 'Multiply long numbers with fewer small multiplications',
+    course: 'Algorithms 1',
+    numbers: 'digits small',
+  },
+  alMaster: {
+    name: 'Which floor does the work?',
+    about: 'Change the calls and the own work of a recursion',
+    course: 'Algorithms 1',
+    numbers: 'calls same',
+  },
+  alStars: {
+    name: 'The two closest stars',
+    about: 'Cut the sky in two, and don’t forget the strip in between',
+    course: 'Algorithms 1',
+    numbers: 'looks across',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

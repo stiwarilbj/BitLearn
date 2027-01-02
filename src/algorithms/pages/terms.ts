@@ -42,4 +42,12 @@ export const terms: Record<string, string> = {
   permutation: 'One possible order of some things. Three things have six of them, and ten have 3.6 million.',
   subset: 'Some of the things from a collection, in no particular order. It can also be empty, or have them all.',
   'tail call': 'A call that’s the very last thing a function does. Nothing has to be remembered, so a loop can do the same.',
+  merge: 'Making one sorted list out of two sorted lists, by always taking the smaller one of the two front items.',
+  'merge sort': 'Sorting by cutting a list in half, sorting both halves in the same way, and merging them.',
+  'divide and conquer': 'Cutting a problem into smaller ones of the same kind, solving those, and building the answer out of their answers.',
+  'recursion tree': 'A picture of all calls of a recursion, floor by floor, to add up how much work each floor has.',
+  recurrence: 'A formula that describes the time for a problem with the time for smaller ones, such as T(n) = 2 · T(n/2) + n.',
+  'bottom-up': 'Starting with the smallest pieces and putting them together, instead of starting at the top and cutting.',
+  run: 'A part of a list that’s in order already. Sorts like Timsort look for them before they do any work.',
+  'master theorem': 'A rule that tells how fast a recursion with equal parts is, by comparing the work on neighboring floors.',
 }

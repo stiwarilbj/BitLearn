@@ -2115,6 +2115,22 @@ export const moves = {
     'Put down the A > Put down the K > Put down the Q > Take the last > Take the last > Put down the Q > Put down the K > Take the last > Take the last > Take the last > Put down the K > Put down the A > Put down the Q > Take the last > Take the last > Put down the Q > Put down the A > Take the last > Take the last > Take the last > Put down the Q > Put down the A > Put down the K > Take the last > Take the last > Put down the K > Put down the A',
   '3022 Open every box':
     'from right > Play',
+  '3023 Always one of two cards':
+    'Take the 1 > Take the 2 > Take the 3 > Take the 4 > Take the 5 > Take the 6 > Take the 7 > Take the 8 > Take the 9',
+  '3024 A deck falls apart':
+    'in order already > Play',
+  '3025 Cut it badly':
+    '90%',
+  '3026 Use what’s there':
+    'pieces that are > Play',
+  '3027 Who likes the same songs?':
+    'Pia > Play',
+  '3028 One less on every floor':
+    'Digits=10 > three halves',
+  '3029 Top, bottom, or all of them':
+    'Calls with half the size=4 > n²',
+  '3030 Don’t forget the strip':
+    'Cut at=50',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

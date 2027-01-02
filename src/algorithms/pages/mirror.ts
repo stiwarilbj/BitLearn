@@ -403,7 +403,7 @@ Before doing anything, look whether the answer is in there. After working someth
     [
       page(
         'Three things have to be true',
-        `A notebook helps a lot, but not everywhere. So before you buy one, go through these three questions.`,
+        `A notebook helps a lot, but not everywhere. Before you go and buy one, go through these three questions first.`,
         labels(
           'stack',
           ':equal: Same question, same answer=The answer may only depend on what you ask.|:loop: It comes up again=If each question is asked once, the notebook is only extra work.|:folder: It fits=100 different questions are fine. A billion need a lot of paper.',

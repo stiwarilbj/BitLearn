@@ -1243,6 +1243,14 @@ const views: { [K in SimName]: View<K> } = {
   alMemo: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alMemo)),
   alOrders: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alOrders)),
   alNotes: made(() => import('../algorithms/sims/mirror.ts').then((m) => m.alNotes)),
+  alMerge: made(() => import('../algorithms/sims/half.ts').then((m) => m.alMerge)),
+  alSplit: made(() => import('../algorithms/sims/half.ts').then((m) => m.alSplit)),
+  alFloors: made(() => import('../algorithms/sims/half.ts').then((m) => m.alFloors)),
+  alRuns: made(() => import('../algorithms/sims/half.ts').then((m) => m.alRuns)),
+  alTaste: made(() => import('../algorithms/sims/half.ts').then((m) => m.alTaste)),
+  alThree: made(() => import('../algorithms/sims/half.ts').then((m) => m.alThree)),
+  alMaster: made(() => import('../algorithms/sims/half.ts').then((m) => m.alMaster)),
+  alStars: made(() => import('../algorithms/sims/half.ts').then((m) => m.alStars)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
