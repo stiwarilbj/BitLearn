@@ -56,4 +56,14 @@ export const terms: Record<string, string> = {
     'A note that says “something was here”. A search walks past it, and a new thing may use the place.',
   'load factor': 'How full a hash table is: the number of things divided by the number of places.',
   avalanche: 'When one small change to the input changes about half of the bits in the result.',
+  // Lockers at work
+  set: 'A group of names without an order and without duplicates. It answers “is it in there?” in one step.',
+  'robin hood':
+    'In a hash table, a newcomer takes the place of somebody who’s closer to home, and that one moves on.',
+  'swiss table':
+    'A hash table that keeps one byte for each place and compares a whole group of them at the same time.',
+  'cuckoo hashing':
+    'Each name has two possible places. A newcomer may push somebody out to their other place.',
+  cache: 'A small, quick place for things that will probably be needed again soon.',
+  lru: 'Least recently used: when there’s no room, the thing that hasn’t been used for the longest time goes.',
 }

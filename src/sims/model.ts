@@ -1227,6 +1227,13 @@ export type Sims = {
   dsGhost: {}
   dsLoad: {}
   dsMix: {}
+  dsLists: {}
+  dsCoat: {}
+  dsOrder: {}
+  dsHood: {}
+  dsNest: {}
+  dsMove: {}
+  dsLru: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7932,6 +7939,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Change one bit of a name and see what happens to its number',
     course: 'Data Structures',
     numbers: 'changed same',
+  },
+  dsLists: {
+    name: 'On both lists',
+    about: 'Find what two lists have in common, by reading or with a set',
+    course: 'Data Structures',
+    numbers: 'asked looks both',
+  },
+  dsCoat: {
+    name: 'Paint the coat',
+    about: 'Change a thing that’s already in its locker, and look for it',
+    course: 'Data Structures',
+    numbers: 'painted found hidden',
+  },
+  dsOrder: {
+    name: 'Two tables in one',
+    about: 'A list of entries and a small table that points into it',
+    course: 'Data Structures',
+    numbers: 'things out gaps',
+  },
+  dsHood: {
+    name: 'Take from the rich',
+    about: 'Seat guests so that nobody ends up far from home',
+    course: 'Data Structures',
+    numbers: 'seated far sum swaps',
+  },
+  dsNest: {
+    name: 'Two homes',
+    about: 'Each guest has two possible places, and may push somebody out',
+    course: 'Data Structures',
+    numbers: 'home pushes',
+  },
+  dsMove: {
+    name: 'A few at a time',
+    about: 'Move to a larger table at once, or bit by bit',
+    course: 'Data Structures',
+    numbers: 'longest both total',
+  },
+  dsLru: {
+    name: 'Four on the desk',
+    about: 'A map and a chain that remember what was used last',
+    course: 'Data Structures',
+    numbers: 'asked trips kinds',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

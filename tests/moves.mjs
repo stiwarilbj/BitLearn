@@ -1930,6 +1930,15 @@ export const moves = {
   '2897 The lamp is right there': 'was taken > Take key out > Take ring out > Look for lamp',
   '2898 When should everybody move?': 'Move at=50',
   '2899 Flip a bit': 'multiply, and fold the top down > Flip this bit',
+  '2901 On both lists': 'ask a set > Play > wait 6500',
+  '2902 Paint the coat': 'Take it out > blue > Put it in > Look for',
+  '2903 Two tables in one':
+    'Something new*2 > Take the hat out > Take the ring out > Something new > Close the gaps > Something new',
+  '2904 Take from the rich': 'Take from the rich > Seat the next one*9',
+  '2905 Two homes': 'Look at both homes > Play > wait 15000',
+  '2906 A few at a time': 'a few with each guest > Move with each guest=2',
+  '2907 Four on the desk':
+    'Ask for lamp > Ask for hat > Ask for key > Ask for phone > Ask for book > Ask for hat*5',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

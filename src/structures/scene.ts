@@ -165,9 +165,11 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const w = Math.min(bits ? 22 : 86, Math.max(fit, Math.min(bits ? 22 : 44, (W - 8) / per - gap)))
     const h = bits ? 24 : pictures ? 52 : 34
     const numbers = part.from !== false
+    // A small text below each box moves the numbers further down.
+    const subs = cells.some((c) => c.sub) ? 15 : 0
     const below = marked(part.marks, String)
     const markRoom = Math.max(0, ...[...below.values()].map((v) => v.length)) * 21 + (below.size ? 8 : 0)
-    const step = h + (numbers ? 18 : 6) + (below.size ? markRoom : 0)
+    const step = h + (numbers ? 18 : 6) + subs + (below.size ? markRoom : 0)
     const wide = Math.min(per, cells.length) * (w + gap) - gap
     const left = (W - wide) / 2
     const seen = new Map<string, number>()
@@ -209,7 +211,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         })
       }
       if (numbers)
-        out.words.push({ key: id('i' + i), x, y: y + h / 2 + 14, text: String((part.from || 0) + i) })
+        out.words.push({ key: id('i' + i), x, y: y + h / 2 + 14 + subs, text: String((part.from || 0) + i) })
     })
     for (const [at, texts] of below) {
       const i = Number(at)
@@ -228,7 +230,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
           at: inside ? id('s' + i) : key,
           text,
           side: 'under',
-          line: n + (numbers ? 0.75 : 0),
+          line: n + (numbers ? 0.75 : 0) + subs / 21,
         }),
       )
     }

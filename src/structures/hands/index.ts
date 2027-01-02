@@ -4,6 +4,7 @@ import shelf from './shelf.ts'
 import chain from './chain.ts'
 import counter from './counter.ts'
 import locker from './locker.ts'
+import work from './work.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...where,
@@ -11,4 +12,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...chain,
   ...counter,
   ...locker,
+  ...work,
 }

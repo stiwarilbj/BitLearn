@@ -1124,6 +1124,13 @@ const views: { [K in SimName]: View<K> } = {
   dsGhost: made(() => import('../structures/sims/locker.ts').then((m) => m.dsGhost)),
   dsLoad: made(() => import('../structures/sims/locker.ts').then((m) => m.dsLoad)),
   dsMix: made(() => import('../structures/sims/locker.ts').then((m) => m.dsMix)),
+  dsLists: made(() => import('../structures/sims/work.ts').then((m) => m.dsLists)),
+  dsCoat: made(() => import('../structures/sims/work.ts').then((m) => m.dsCoat)),
+  dsOrder: made(() => import('../structures/sims/work.ts').then((m) => m.dsOrder)),
+  dsHood: made(() => import('../structures/sims/work.ts').then((m) => m.dsHood)),
+  dsNest: made(() => import('../structures/sims/work.ts').then((m) => m.dsNest)),
+  dsMove: made(() => import('../structures/sims/work.ts').then((m) => m.dsMove)),
+  dsLru: made(() => import('../structures/sims/work.ts').then((m) => m.dsLru)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
