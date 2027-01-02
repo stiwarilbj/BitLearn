@@ -334,7 +334,7 @@ So besides the sentence that stays true, you need a second one: what gets *small
     [
       page(
         'In three short lines',
-        `You don’t have to cut square by square. The rest of a division says at once what’s left at the end. That’s how the [[greatest common divisor]] is found in every computer, billions of times a day: whenever a browser opens a secure page, for example.
+        `You don’t have to cut square by square. The rest of a division says at once what’s left at the end. Computers still find the [[greatest common divisor]] this way, for example when they make the keys for a secure website.
 
 And it ends, because the rest of a division is always *smaller* than the number you divide by.`,
         code(

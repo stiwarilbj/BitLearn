@@ -60,7 +60,7 @@ The lessons have the numbers 2983–3093. No existing number, answer or storage 
 - `npm run test:sims` solves the task on all 2,296 pages with a simulator.
 - All other browser suites: the 39 other courses, the code editor, and sync across three browsers.
 - All 555 explanation pages were looked at or measured at phone width in the dark, and all simulators and interviews in both themes.
-- **These checks found mistakes.** A step counter that broke on `cards[2:4] = …` left out the whole replay without a word. In the rubber band simulator, one lamp lay exactly on the rope and was still called “inside.” And a search for “Algorithms 1” on the courses page found nothing. All three are repaired and have a test now.
+- **These checks found mistakes.** A step counter that broke on `cards[2:4] = …` left out the whole replay without a word. In the rubber band simulator, one lamp lay exactly on the rope and was still called “inside.” A search for “Algorithms 1” on the courses page found nothing. And while a very short bar grew, its name had a negative width for a moment. All four are repaired, and each has a test that would notice it.
 - Names and years were checked against Wikipedia and the original papers. The [design notes](../../DESIGN-AND-REFERENCES.md#algorithms-1--2027-01-02) list the sources.
 
 ## Limits

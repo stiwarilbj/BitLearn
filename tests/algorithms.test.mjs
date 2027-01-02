@@ -99,6 +99,12 @@ test('each lesson has its own opening and its own programs', () => {
   const codes = pages.filter((p) => p.act?.touch === 'run').map((p) => p.act.code)
   assert.equal(new Set(codes).size, codes.length)
 })
+// A text that's too long for its box is pressed together, and that has an end.
+const readable = (boxes, at) => {
+  for (const b of boxes)
+    if (b.text && b.look !== 'card')
+      assert(b.w >= Math.max(12, b.text.length * 3.5), `${at}: no room for ${b.text} in ${b.w}`)
+}
 test('no box of a drawing covers another one or leaves the picture', () => {
   let count = 0
   const check = (scene, at) => {
@@ -113,6 +119,7 @@ test('no box of a drawing covers another one or leaves the picture', () => {
           `${at}: ${b.text} covers ${o.text}`,
         )
     }
+    readable(boxes, at)
     // Names at the scale of a timeline or a curve need room, too.
     for (const t of words) assert(t.x >= -1 && t.x <= w + 1, `${at}: ${t.text} is outside`)
     // The names below a chart stand next to each other, or in rows of their own.
@@ -155,6 +162,7 @@ test('every simulator reaches its goal, and only after somebody has done somethi
         /\*\w|undefined|NaN|Infinity|—|\ba 8\b|\b1 (?!is\b|was\b)\w+s\b(?! the)/,
         at + ': ' + said.slice(0, 300),
       )
+      readable(layout(b.scene(s)).boxes, at)
       for (const [name, n] of Object.entries(b.now(s))) assert(Number.isFinite(n), at + ': ' + name)
     })
     assert(meets(b.now(end), reach), `${at}: ${JSON.stringify(b.now(end))} misses ${reach}`)

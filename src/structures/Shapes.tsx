@@ -247,9 +247,10 @@ function Pin({ t, a }: { t: Tag; a: Spot }) {
     </g>
   )
 }
+// While a short bar grows, it can be narrower than the space around its name.
 const fits = (text: string, size: number, w: number) =>
   text.length * size * 0.56 > w - 3
-    ? { textLength: w - 6, lengthAdjust: 'spacingAndGlyphs' as const }
+    ? { textLength: Math.max(1, w - 6), lengthAdjust: 'spacingAndGlyphs' as const }
     : {}
 
 const suits = '♠♥♦♣'
