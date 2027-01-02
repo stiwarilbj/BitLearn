@@ -1214,6 +1214,12 @@ export type Sims = {
   dsRing: {}
   dsPieces: {}
   dsFree: {}
+  dsUndo: {}
+  dsLine: {}
+  dsFull: {}
+  dsTwo: {}
+  dsEnds: {}
+  dsNoon: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7841,6 +7847,42 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A chain on two plain shelves, where freed places are used again',
     course: 'Data Structures',
     numbers: 'one two used',
+  },
+  dsUndo: {
+    name: 'Two piles',
+    about: 'Do things, undo them and redo them, and see when a future is lost',
+    course: 'Data Structures',
+    numbers: 'back lost right done',
+  },
+  dsLine: {
+    name: 'Around the table',
+    about: 'A waiting line in a ring of eight places',
+    course: 'Data Structures',
+    numbers: 'waiting served round',
+  },
+  dsFull: {
+    name: 'What does the program know?',
+    about: 'Full and empty look the same. Choose what else to remember',
+    course: 'Data Structures',
+    numbers: 'waiting sure served',
+  },
+  dsTwo: {
+    name: 'Turn it over',
+    about: 'A waiting line made of two piles',
+    course: 'Data Structures',
+    numbers: 'served worst turns',
+  },
+  dsEnds: {
+    name: 'Grow in both directions',
+    about: 'A line made of small blocks that’s open at both ends',
+    course: 'Data Structures',
+    numbers: 'length blocks early',
+  },
+  dsNoon: {
+    name: 'The rule at the door',
+    about: 'More people come than can be served. Choose who waits',
+    course: 'Data Structures',
+    numbers: 'happy late come gone',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

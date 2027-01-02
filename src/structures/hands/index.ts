@@ -2,5 +2,6 @@ import type { Page } from '../../read/model.ts'
 import where from './where.ts'
 import shelf from './shelf.ts'
 import chain from './chain.ts'
+import counter from './counter.ts'
 
-export const tries: Record<number, [Page, Page]> = { ...where, ...shelf, ...chain }
+export const tries: Record<number, [Page, Page]> = { ...where, ...shelf, ...chain, ...counter }

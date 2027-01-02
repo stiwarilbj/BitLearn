@@ -3,6 +3,7 @@ import { tries } from '../hands/index.ts'
 import where from './where.ts'
 import shelf from './shelf.ts'
 import chain from './chain.ts'
+import counter from './counter.ts'
 
 export { terms } from './terms.ts'
-export const taught = withHands({ ...where, ...shelf, ...chain }, tries)
+export const taught = withHands({ ...where, ...shelf, ...chain, ...counter }, tries)

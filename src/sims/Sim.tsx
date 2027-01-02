@@ -1111,6 +1111,12 @@ const views: { [K in SimName]: View<K> } = {
   dsRing: made(() => import('../structures/sims/chain.ts').then((m) => m.dsRing)),
   dsPieces: made(() => import('../structures/sims/chain.ts').then((m) => m.dsPieces)),
   dsFree: made(() => import('../structures/sims/chain.ts').then((m) => m.dsFree)),
+  dsUndo: made(() => import('../structures/sims/counter.ts').then((m) => m.dsUndo)),
+  dsLine: made(() => import('../structures/sims/counter.ts').then((m) => m.dsLine)),
+  dsFull: made(() => import('../structures/sims/counter.ts').then((m) => m.dsFull)),
+  dsTwo: made(() => import('../structures/sims/counter.ts').then((m) => m.dsTwo)),
+  dsEnds: made(() => import('../structures/sims/counter.ts').then((m) => m.dsEnds)),
+  dsNoon: made(() => import('../structures/sims/counter.ts').then((m) => m.dsNoon)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

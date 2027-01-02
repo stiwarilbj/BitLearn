@@ -35,4 +35,13 @@ export const terms: Record<string, string> = {
   recursion: 'A function that solves a smaller version of the same problem by calling itself.',
   'unrolled linked list': 'A linked list whose pieces are small arrays with several things each.',
   'free list': 'The free places, tied into a chain of their own, so that the next one is found at once.',
+  // At the counter
+  stack: 'A pile. Things are put on top and taken from the top: last in, first out.',
+  'call stack':
+    'The computer’s own pile. For each function that’s still running, it keeps where to go on afterward.',
+  queue: 'A line. Things come in at one end and leave at the other: first in, first out.',
+  'ring buffer': 'An array of fixed size in which the place after the last one is the first one.',
+  deque: 'A row in which things can come and go at both ends. Short for “double-ended queue”.',
+  'littles law':
+    'The number of people in a system is the number that arrive per minute times the minutes each one stays.',
 }

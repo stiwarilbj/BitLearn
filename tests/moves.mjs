@@ -1915,6 +1915,12 @@ export const moves = {
   '2881 Will they meet?': 'Stops in the ring=9 > Step*9',
   '2883 How many in one piece?': 'Numbers in each piece=6',
   '2884 Free places hold hands': 'Take teddy > Take key',
+  '2886 Two piles': 'Add hat > Add key > Add ring > Undo*2 > Add ring > Add key',
+  '2888 Around the table': 'One is served*3 > One arrives*6',
+  '2889 What does the program know?': 'the marks and a count > One arrives*4',
+  '2890 Turn it over': 'One arrives*5 > One is served*5',
+  '2891 Grow in both directions': 'In on the right*7 > Out on the left*2 > In on the right*3',
+  '2892 The rule at the door': 'only so many get in > Places in the line=50',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
