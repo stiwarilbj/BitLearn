@@ -1,6 +1,6 @@
 import { n0, type Case } from '../../interview/model.ts'
 import { cheat, sim, table, wire } from '../../read/model.ts'
-import { bars, cells, lines, plane, row, shape, slots, spans } from '../../structures/draw.ts'
+import { bars, cells, lines, row, shape, slots, spans } from '../../structures/draw.ts'
 
 // Units 7 to 9: somebody was here, what they know about you, useful without knowing
 export const three: Case[] = [
@@ -106,7 +106,7 @@ export const three: Case[] = [
         ask: 'You switched off a rule. What if it would’ve been the one that counts?',
         weak: 'That’s a risk that we have to take.',
         strong:
-          'It’s a real risk, and I can make it smaller. I take the last twelve real cases, and the one that you missed, and play them through the new rules *before* I switch anything off. All of them have to ring. And each month, a colleague pretends to be a thief without telling the night shift. Then we know it, and don’t have to believe it.',
+          'It’s a real risk, and I can make it smaller. I take the last seven real cases, and the one that you missed, and play them through the new rules *before* I switch anything off. All of them have to ring. And each month, a colleague pretends to be a thief without telling the night shift. Then we know it, and don’t have to believe it.',
         at: [1, 7],
         look: shape(
           row('1= 2= 3= 4= 5! 6= 7= 8=', '4:not_yet', { from: false, name: 'Old cases, new rules' }),
@@ -219,7 +219,7 @@ export const three: Case[] = [
       return `With this rounding, ${alone > 99 ? 'nearly all rides' : alone > 1 ? 'about ' + n0(alone) + '% of the rides' : 'hardly any rides'} are the only one of their kind. ${alone > 20 ? 'Each of these is a person whom somebody could find. I wouldn’t publish that.' : alone > 1 ? 'That’s much better. The few that stand alone get left out.' : 'Now single people disappear in the crowd, and you can still see which district needs more bikes.'}`
     },
     plan: wire(
-      'All rides:0:0|Count:1:0|A little noise:2:0|Table for all:3:0|Small boxes out:2:1|A room for researchers:0:1|Somebody tries to break it:3:1',
+      'All rides:0:0|Count:1:0|A little noise:2:0|Public table:3:0|Small boxes out:2:1|A room for researchers:0:1|We try to find us:3:1',
       '0>1 district, hour|1>2 how many|4>2 fewer than 10|2>3 on Friday|0>5 they come to us|6>3 first',
       [1, 6],
     ),
@@ -251,9 +251,8 @@ export const three: Case[] = [
         slots('exact=97|published=96_or_98_or_99=|only_3_rides=fewer_than_10*', true),
         'For a map, it makes no difference',
       ),
-      shape(
-        plane('20:70:me? 25:65 30:72 60:30 64:35 70:28 75:80', '', 190),
-        'Two people spend an afternoon looking for themselves',
+      table(
+        'We look for|Found?\nmy way to work|no, 1,284 are the same\nmy bike’s number|no\nmy night shift on the hill|nearly, look again!',
       ),
     ],
     twists: [
@@ -343,7 +342,7 @@ export const three: Case[] = [
     dials: [
       { name: 'People who use it', min: 1000, max: 2000000, step: 1000, start: 120000 },
       { name: 'How many of 100 take part?', min: 1, max: 100, step: 1, start: 20 },
-      { name: 'Truth out of 100 coin tosses', min: 5, max: 95, step: 5, start: 50 },
+      { name: 'Honest answers out of 100', min: 5, max: 95, step: 5, start: 50 },
       { name: 'Kilobytes of entries per year', min: 10, max: 2000, step: 10, start: 200 },
     ],
     math: ([all, part, truth, kb]) => {
@@ -354,7 +353,7 @@ export const three: Case[] = [
       return [
         ['Answers', n0(n)],
         ['Off by at most, usually', off > 50 ? 'useless' : off.toFixed(off < 0.1 ? 2 : 1) + ' points'],
-        ['A “yes” is more likely if true by', (yes / (1 - yes)).toFixed(1) + ' ×'],
+        ['After a “yes,” the odds are', (yes / (1 - yes)).toFixed(1) + ' to 1'],
         [
           'Closed boxes on our server',
           all * kb < 1e9 ? n0((all * kb) / 1e6) + ' GB' : ((all * kb) / 1e9).toFixed(1) + ' TB',
@@ -364,11 +363,11 @@ export const three: Case[] = [
     say: ([all, part, truth]) => {
       const n = (all * part) / 100,
         off = (100 * 1.96 * Math.sqrt(0.25 / n)) / (truth / 100)
-      return `If ${n0(n)} people answer with a coin, the result is ${off > 50 ? 'useless' : `usually off by ${off < 0.1 ? 'less than 0.1' : 'up to ' + off.toFixed(1)} points`}. ${off < 3 ? 'For a button, that’s more than enough, and nobody has told us anything about themselves.' : 'That’s rough. I’d wait until more people take part, and not turn the coin toward the truth.'}`
+      return `If ${n0(n)} people answer with a coin, the result is ${off > 50 ? 'useless' : `usually off by ${off < 0.1 ? 'less than 0.1' : 'up to ' + off.toFixed(1)} points`}. ${off < 3 ? 'For a button, that’s more than enough, and nobody has told us anything for sure.' : 'That’s rough. I’d wait until more people take part, and not turn the coin toward the truth.'}`
     },
     plan: wire(
-      'Entries on the phone:0:0|Locked there:1:0|Our server:2:0|New phone:3:0|Recovery code:1:1|Partner:3:1|A coin:0:1|Sums:2:1',
-      '0>1 key stays here|1>2 closed box|2>3 closed box|4>3 24 words, on paper|0>6 which button?|3>5 from phone to phone',
+      'Entries on the phone:0:0|Locked there:1:0|Our server:2:0|New phone:3:0|Recovery words:3:1|Partner’s phone:0:1|A coin:1:1|Count:2:1',
+      '0>1 key stays here|1>2 closed box|2>3 closed box|4>3 24 of them, on paper|0>5 from phone to phone|0>6 which button?|6>7 blurred answers',
       [1],
     ),
     steps: [
@@ -386,9 +385,9 @@ export const three: Case[] = [
       ],
       [
         'Sharing, and the button',
-        'The partner’s phone gets its own key, from phone to phone, and it only opens what’s been shared. And for the designers, each phone tosses a coin before it answers. We get a good share and not one honest answer.',
+        'The partner’s phone gets its own key, from phone to phone, and it only opens what’s been shared. And for the designers, each phone tosses a coin before it answers. We get a good share, and no single answer proves anything.',
         8,
-        6,
+        7,
       ],
     ],
     looks: [

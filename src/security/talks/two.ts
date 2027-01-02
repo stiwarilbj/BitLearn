@@ -64,7 +64,7 @@ export const two: Case[] = [
       return `A comment that copies itself needs ${ten < 1 ? 'less than a minute' : 'about ' + n0(ten) + ' min'} to become ten times as many. ${min > 3 * ten ? `So after ${min} minutes, it’s too late for people to react.` : 'So somebody could still stop it by hand, if they’re awake.'} Checking ${n0(posts)} comments by hand isn’t a plan, either. It has to be impossible, and not just quickly found.`
     },
     plan: wire(
-      'Comment:0:0|Only four tags:1:0|Database:2:0|Page:3:0|Policy:3:1|Our pictures:1:1|Editors’ tool:2:1',
+      'Comment text:0:0|Filter, four tags:1:0|Database:2:0|Page:3:0|Policy:3:1|Our photos:1:1|Editors’ tool:2:1',
       '0>1 as typed|1>2 text and a few marks|2>3 built, not pasted|4>3 no foreign scripts|0>5 copied once|2>6 the same rules',
       [1, 4],
     ),
@@ -242,7 +242,7 @@ export const two: Case[] = [
     ],
     looks: [
       code(
-        'char title[64];\nread(file, title, length);\n//               ^ 65,535, says the file',
+        'char title[64];\nread(file, title, length);\n// length: 65,535, from the file',
         [1],
         'The file decides how much is written',
       ),
@@ -250,8 +250,11 @@ export const two: Case[] = [
         'The cage may|The cage may not\nread bytes|open files\ngive back pictures|use the network\nuse 200 MB|listen to the microphone',
       ),
       shape(
-        bars('by_hand:3 random:9 learning:20='),
-        'Crashes that are typically found in the same week. An example, and not a measurement',
+        slots(
+          'start_with=the_wedding|change=1_byte|new_place_in_the_code=keep_it*|crash=a_new_test=',
+          true,
+        ),
+        'That’s how the machine slowly learns what a video looks like',
       ),
     ],
     twists: [
@@ -287,7 +290,7 @@ export const two: Case[] = [
           'Right about the language, and careful with “everything.” The player has 400,000 lines, and most of them never see a strange file. The part that reads files has maybe 30,000, and that’s where nearly all of the danger is. I’d write *that* anew, one format at a time, oldest first, and each one runs next to the old one until both give the same pictures. New code is written in the safe language from now on. That’s how large companies have done it, too, and their numbers went down.',
         at: [1, 2],
         look: table(
-          'Part|Lines|New?\nreads files|30,000|yes, one format at a time\ndraws pictures|170,000|later\nmenus and buttons|200,000|leave it',
+          'Part|Lines|New?\nreads files|30,000|yes, step by step\ndraws pictures|170,000|later\nmenus and buttons|200,000|leave it',
         ),
       },
     ],
@@ -397,11 +400,7 @@ export const two: Case[] = [
         'Another way, and another head',
       ),
       shape(
-        spans(
-          'false sender:0-1_mail_rules=|real mailbox, stolen:1-2_phone_call=|angry boss:2-3_two_people=',
-          3,
-          'who stops what',
-        ),
+        slots('false_sender=mail_rules=|stolen_mailbox=a_phone_call=|angry_boss=two_people=', true),
         'Three tricks, and each has its own wall',
       ),
     ],
@@ -458,7 +457,7 @@ export const two: Case[] = [
     ],
     sheet: cheat(
       'When money changes its destination',
-      'First: Call the bank, today|The right address: Proves nothing|Ask back: On another way, at the old number|Two people: One changes it, and another says yes|In a hurry and secret: Slow down|Exceptions: Are the hole|Afterward: Thank whoever speaks up',
+      'First: Call the bank, today|The right address: Proves nothing|Ask back: On another way, at the old number|Two people: One changes it, and another says yes|Urgent and secret: Slow down|Exceptions: Are the hole|Afterward: Thank whoever speaks up',
     ),
     model: sim(
       'cyMail',

@@ -53,10 +53,10 @@ export const one: Case[] = [
     },
     say: ([mails, click, days, loss]) => {
       const year = ((mails * 52 * click) / 1000 / 50) * days * loss
-      return `I assume that one in 50 clicks gets through to something serious. Then it costs about ${euro(year)} per year on average. ${year > 5000 ? 'So 5,000 euros are well spent, even if they only prevent half of it.' : 'So I wouldn’t spend more than that each year, and I’d start with what’s nearly free.'} And if the files are back after one day, the damage is only ${euro(loss)}.`
+      return `I assume that one in 50 clicks gets through to something serious. Then it costs about ${euro(year)} per year on average. ${year > 10000 ? 'So 5,000 euros are well spent, even if they only prevent half of it.' : year > 5000 ? 'So 5,000 euros pay off within two years, if they prevent half of it.' : 'So I wouldn’t spend more than that each year, and I’d start with what’s nearly free.'} And if the files are back after one day, the damage is only ${euro(loss)}.`
     },
     plan: wire(
-      'Files:0:0|Copy, unplugged:1:0|Test in spring:2:0|Email:0:1|Second factor:1:1|Updates:2:1|Cabinet:3:0|A phone list:3:1',
+      'Files:0:0|Copy, unplugged:1:0|Test in spring:2:0|Email:0:1|Second factor:1:1|Updates:2:1|Medicine cabinet:3:0|A phone list:3:1',
       '0>1 each night|1>2 does it come back?|3>4 a password isn’t enough|4>5 old holes',
       [0, 1],
     ),
