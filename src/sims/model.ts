@@ -1234,6 +1234,13 @@ export type Sims = {
   dsNest: {}
   dsMove: {}
   dsLru: {}
+  dsFamily: {}
+  dsWalks: {}
+  dsAsk: {}
+  dsPlant: {}
+  dsPrune: {}
+  dsRange: {}
+  dsCrooked: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7981,6 +7988,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A map and a chain that remember what was used last',
     course: 'Data Structures',
     numbers: 'asked trips kinds',
+  },
+  dsFamily: {
+    name: 'Who’s above, who’s below?',
+    about: 'Tap a number in a tree to see its depth, height and branch',
+    course: 'Data Structures',
+    numbers: 'depth height size',
+  },
+  dsWalks: {
+    name: 'Four orders',
+    about: 'Walk through a tree in four ways and see what gets written down',
+    course: 'Data Structures',
+    numbers: 'sorted visited last',
+  },
+  dsAsk: {
+    name: 'Ask the tree',
+    about: 'Search for a number, and watch half of the tree drop out with each question',
+    course: 'Data Structures',
+    numbers: 'asked found over',
+  },
+  dsPlant: {
+    name: 'Plant seven tags',
+    about: 'The order of planting decides how high the tree gets',
+    course: 'Data Structures',
+    numbers: 'planted floors',
+  },
+  dsPrune: {
+    name: 'Who takes the place?',
+    about: 'Take numbers out of a search tree without breaking the order',
+    course: 'Data Structures',
+    numbers: 'roots out left',
+  },
+  dsRange: {
+    name: 'Skip whole branches',
+    about: 'Find everything between two limits',
+    course: 'Data Structures',
+    numbers: 'hits skipped extra',
+  },
+  dsCrooked: {
+    name: 'Crooked or straight?',
+    about: 'The same numbers, planted in different orders',
+    course: 'Data Structures',
+    numbers: 'tags floors chance',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

@@ -402,10 +402,21 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
                   : undefined,
           })
     }
-    for (const [who, texts] of marks)
-      if (spots.has(who))
-        out.tags.push({ key: id('t' + texts.join()), at: id(who), text: texts.join(', '), side: 'over' })
-    return top + room + 18 + deep * step + 18 + tall
+    // Below a leaf there’s always room. Above it, a label would hide the strings.
+    let under = 0
+    for (const [who, texts] of marks) {
+      const s = spots.get(who)
+      if (!s) continue
+      const low = s.depth > 0 && !by.get(who)!.kids.some(Boolean) && !by.get(who)!.sub
+      if (low && s.depth === deep) under = 24
+      out.tags.push({
+        key: id('t' + texts.join()),
+        at: id(who),
+        text: texts.join(', '),
+        side: low ? 'under' : 'over',
+      })
+    }
+    return top + room + 18 + deep * step + 18 + tall + under
   }
   if (part.kind === 'slots') {
     const all = part.slots.flatMap((s) => s.cells)

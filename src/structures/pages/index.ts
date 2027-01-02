@@ -6,6 +6,10 @@ import chain from './chain.ts'
 import counter from './counter.ts'
 import locker from './locker.ts'
 import work from './work.ts'
+import tree from './tree.ts'
 
 export { terms } from './terms.ts'
-export const taught = withHands({ ...where, ...shelf, ...chain, ...counter, ...locker, ...work }, tries)
+export const taught = withHands(
+  { ...where, ...shelf, ...chain, ...counter, ...locker, ...work, ...tree },
+  tries,
+)

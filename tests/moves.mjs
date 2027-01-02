@@ -1939,6 +1939,13 @@ export const moves = {
   '2906 A few at a time': 'a few with each guest > Move with each guest=2',
   '2907 Four on the desk':
     'Ask for lamp > Ask for hat > Ask for key > Ask for phone > Ask for book > Ask for hat*5',
+  '2909 Who’s above, who’s below?': 'Look at 43',
+  '2910 Four orders': 'left, me, right > Play > wait 5500',
+  '2911 Ask the tree': 'Look for=63 > Play > wait 3500',
+  '2912 Plant seven tags': '40 > 20 > 60 > 10 > 30 > 50 > 70',
+  '2913 Who takes the place?': 'Take 50 out > Take 60 out > Take 65 out',
+  '2915 Skip whole branches': 'From=27 > To=41',
+  '2916 Crooked or straight?': 'always the middle first > Tags=15',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

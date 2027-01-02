@@ -66,4 +66,9 @@ export const terms: Record<string, string> = {
     'Each name has two possible places. A newcomer may push somebody out to their other place.',
   cache: 'A small, quick place for things that will probably be needed again soon.',
   lru: 'Least recently used: when there’s no room, the thing that hasn’t been used for the longest time goes.',
+  // A question at every fork
+  tree: 'A structure that branches: one root at the top, and below each node any number of others.',
+  'binary search tree':
+    'A tree in which everything smaller is to the left of a node and everything larger to the right.',
+  iterator: 'Something that hands out one element after the other and remembers where it stopped.',
 }

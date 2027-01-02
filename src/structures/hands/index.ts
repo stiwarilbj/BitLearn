@@ -5,6 +5,7 @@ import chain from './chain.ts'
 import counter from './counter.ts'
 import locker from './locker.ts'
 import work from './work.ts'
+import tree from './tree.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...where,
@@ -13,4 +14,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...counter,
   ...locker,
   ...work,
+  ...tree,
 }
