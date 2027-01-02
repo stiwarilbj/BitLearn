@@ -46,7 +46,7 @@ print("gate:", far["gate"], "| places visited:", len(line))`,
       'You are the algorithm',
       'Settle one room after the other. You may only settle a room if nothing could make its number smaller anymore.',
       sim('alNearest', {}, 'Settle all seven rooms *without* being too early.', 'settled=7 wrong=0'),
-      'Always the yellow room with the smallest number. That’s the whole method, and it’s the one in every navigation system.',
+      'Always the yellow room with the smallest number. That’s the whole method, and the quick ones in navigation systems are built on it.',
     ),
     hands(
       'The heap that isn’t used',

@@ -379,7 +379,7 @@ export const alMeet = bench<Meet>({
 
 // Good enough, and quickly
 type Tour = { tour: number[]; cuts: number }
-const towns: [number, number][] = [
+export const towns: [number, number][] = [
   [6, 12],
   [30, 4],
   [55, 9],

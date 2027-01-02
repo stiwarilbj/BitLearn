@@ -4,6 +4,7 @@ One file per change, newest first. Each file says what changed, why, where to fi
 
 | Date | Change | In short |
 | --- | --- | --- |
+| 2027-01-02 | [Algorithms 1, a new course](2027-01-02-algorithms-1.md) | 111 lessons, 777 pages, Python that replays itself step by step, 111 new simulators, 111 programs and fourteen interviews |
 | 2027-01-02 | [Programs that were stopped say so](2027-01-02-stopped-programs.md) | The code editor says “You stopped it.”, and a double-click on Run no longer stops the program |
 | 2027-01-02 | [Data Structures, a new course](2027-01-02-data-structures.md) | 122 lessons, 854 pages, Python that draws its own memory, 108 new simulators, 136 programs and fifteen interviews |
 | 2027-01-01 | [Robotics and Embedded Systems](2027-01-01-robotics-and-embedded-systems.md) | 88 lessons, 616 pages, editable Python, eleven Robot lab tools and eleven interviews |

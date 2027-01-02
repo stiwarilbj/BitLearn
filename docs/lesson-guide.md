@@ -104,6 +104,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **`shell` with `@git` or `@people tilda kofi` is the band’s Git.** The first is one folder on Tilda’s laptop. The second is a small GitHub with a folder for each person, and the program starts one level above them, so begin with `cd ~/tilda`. The setup tells how the history came about: `@commit [by=June] words` with the files of that commit below it, `@branch`, `@switch`, `@merge`, `@tag`, `@at kofi`, `@push`, `@fetch`, and `@run` for any other command. Files are written as `name=text\nmore`, `name+=one more line`, `name~old~new` or `-name`. `@desk` and `@staged` leave a change uncommitted, `@file concert.wav 640M` is only as heavy as it says, `@rule main pull reviews=1` protects a branch, `@outside june` may read but not push, and with `@plan`, the program is the to-do list of a rebase. The picture of the history draws itself. `src/run/flow/band.ts` explains it all at the top, and shared songs are in `src/git/made.ts`.
 - **What the pipeline says comes from the real tools.** If you add something, record what GitHub’s packages, pytest or git answer in `tests/flow-real.json`, or in `tests/git-real.json` for longer stories with Git. Its times are made up, so compare two plans and don’t quote a time.
 - **`shapes` is Python that draws what it keeps in memory.** After `show(x)`, the editor draws a list, a dictionary, a chain or a tree the way it really is. An object is a node if it has `next`, `left`, `right` or `kids`, and its text comes from `name`, `key`, `value` and a few others. Names point at something: `show(head, slow=node)` at a piece, and `show(shelf, left=2)` at a place. A text behind it is the caption. There’s also `show_heap` for a list as a tree, `show_grid`, `show_bits`, `show_levels` for express lanes, and `show_map` for a graph. `Shelf(...)` is a list that counts looks and moves, and after `watch(shelf)`, every move is a picture. It’s all in `src/run/shapes/shapes.py`, in plain Python, and a test compares its pictures with CPython. Look at the output of a new program yourself, before and after the change.
+- **`steps` is Python that replays itself.** Every line counts as one step, and after Run, the reader walks through the program: the next line, the names and what they stand for, how often each line ran, and the tree of calls if a function calls itself. There are four helpers. `deck(n)` is a mixed deck with the cards 1 to n, always the same one. `steps(function, cards)` gives the number of steps. `race({'one': first, 'two': second}, sizes=(10, 20, 40))` draws a curve for each function. `lay(cards, 'a caption', hot=[i], done=range(i), low=low)` puts cards on the table, with names below the places. Everything from `shapes` works, too. A goal can ask for `line 6 ran 8×` or `36 steps`. After 400,000 steps, the program is stopped, and the reader is told why.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -181,7 +182,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 1,188 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 1,299 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -227,7 +228,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, Git, and data structures have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, Git, data structures, and algorithms have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.
@@ -342,6 +343,18 @@ Keep IDs 2861–2982 in their original order. Each unit has a file of the same n
 **All pictures come from `scene.ts`**, no matter if they’re on a page, in a simulator or in the output of a program. If you change how something is placed, look at all four of its uses. `tests/structures.test.mjs` checks that no box covers another one or leaves the picture.
 
 Run `npm test` and `npm run build`. Start `npm run preview`, and then `npm run test:structures` and `npm run test:sims 2861 2982`.
+
+## Maintaining Algorithms 1
+
+Keep IDs 2983–3093 in their original order. Each unit has a file of the same name in `src/algorithms/pages/`, `hands/` and `sims/`, for example `search.ts` for lessons 2999 to 3006. Terms are in `pages/terms.ts`, and the fourteen interviews in `talks/`.
+
+**Most simulators are films.** Write one with `film({...})` from `src/algorithms/kit.ts`. `shots` runs the algorithm once, from beginning to end, and takes a picture after each step. Stepping, going back and playing come for free. Use `bench({...})` if the reader makes the moves, as in Data Structures. Both are shown by the same `Workbench.tsx` and drawn by the same `scene.ts`, so look at the other course, too, if you change one of those.
+
+**Say what stays true.** A page about an algorithm should name the one sentence that holds from the first step to the last, and its picture should show that part in green.
+
+**Check each answer in a second way.** `tests/algorithms-models.test.mjs` compares the simulators with brute force. If a task says “only 88 meters”, there has to be a test that nobody can do it with 87.
+
+Run `npm test` and `npm run build`. Start `npm run preview`, and then `npm run test:algorithms` and `npm run test:sims 2983 3093`.
 
 ## Before you publish
 

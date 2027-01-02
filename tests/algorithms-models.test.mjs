@@ -723,6 +723,24 @@ test('untying a crossing always makes the tour shorter, so it has to end', () =>
     assert.equal(undo.alUntie.now(s).crossings, 0)
   }
 })
+test('the shortest tour of all has the length that the simulator names', () => {
+  // The best way through each set of towns, ending in each of them, starting in town 0
+  const far = (a, b) =>
+    Math.hypot(undo.towns[a][0] - undo.towns[b][0], undo.towns[a][1] - undo.towns[b][1])
+  const n = undo.towns.length
+  const best = range(2 ** n).map(() => Array(n).fill(Infinity))
+  best[1][0] = 0
+  for (let set = 1; set < 2 ** n; set += 2)
+    for (const a of range(n))
+      if (best[set][a] < Infinity)
+        for (const b of range(n))
+          if (!((set >> b) & 1))
+            best[set | (1 << b)][b] = Math.min(best[set | (1 << b)][b], best[set][a] + far(a, b))
+  const shortest = Math.round(Math.min(...range(n).map((a) => best[2 ** n - 1][a] + far(a, 0))))
+  let s = undo.alUntie.start({})
+  while (undo.alUntie.now(s).crossings) s = press(undo.alUntie, s, 'Untie')
+  assert(undo.alUntie.say(s).includes(`The shortest tour of all has ${shortest}`), String(shortest))
+})
 test('notes: stairs, tolls, trunks, words and climbs, each one tried out completely', () => {
   const stairs = (at, jumps, broken) =>
     at === 10

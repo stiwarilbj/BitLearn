@@ -2,6 +2,226 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 40 · Algorithms 1
+
+[Open Algorithms 1](https://stiwarilbj.github.io/BitLearn/#algorithms-1) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/algorithms-1) · [Visual guide](DESIGN-AND-REFERENCES.md#algorithms-1--2027-01-02) · [About the course](README.md#algorithms-1)
+
+Fourteen units, told backstage in a small magic theater. A unit takes about an hour and a half, and its last lesson puts the others together. Begin with the first two, since all the others use what they say about promises and steps. After that, go wherever you like. If a word is new, tap it, and a short explanation opens.
+
+### Four questions for every new problem
+
+Ask them in this order. You’ll often have the algorithm before you get to the last one.
+
+| Question | What it’s good for | Lesson |
+| --- | --- | --- |
+| “What would the simple way cost?” | Trying everything is always right. Sometimes it’s even quick enough, and then you’re done | [2989](https://stiwarilbj.github.io/BitLearn/#lesson/2989), [2998](https://stiwarilbj.github.io/BitLearn/#lesson/2998) |
+| “What gets easier if it’s in order?” | Once things are sorted, neighbors know a lot about each other | [3000](https://stiwarilbj.github.io/BitLearn/#lesson/3000), [3047](https://stiwarilbj.github.io/BitLearn/#lesson/3047) |
+| “Is the best choice now ever wrong later?” | If you can’t find such a case, try to prove that there is none. If you find one, write down all the small answers | [3072](https://stiwarilbj.github.io/BitLearn/#lesson/3072), [3087](https://stiwarilbj.github.io/BitLearn/#lesson/3087) |
+| “What stays true the whole time?” | That one sentence is the proof, and it also finds the mistake | [2986](https://stiwarilbj.github.io/BitLearn/#lesson/2986), [3064](https://stiwarilbj.github.io/BitLearn/#lesson/3064) |
+
+Practice it with a friend: one of you names a trick, and the other one looks for a deck that breaks it.
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask how large it gets, and what “right” means here. | An example in which the obvious answer is wrong. |
+| 5–10 | Calculate. Move the sliders to your own numbers. | How long the simple way would take, before you improve it. |
+| 10–25 | Draw the plan in four steps. | The sentence that stays true from one step to the next. |
+| 25–35 | Trouble. Your partner picks a surprise. | What stays as it is, and what has to change. |
+| 35–45 | Last questions. Name the weak spot yourself. | The case in which your trick is slow, or even wrong. |
+
+### Page balance and scope
+
+The course has **777 pages**: 333 with text and a graphic (42.9%), 222 that mix text with something to try (28.6%) and 222 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal had 56 lessons, from Big O to dynamic programming, and ended with this problem: find a greedy rule that’s broken, show a case in which it fails, and compare two repairs. That’s what lessons 3070, 3077 and 3087 are about now. Amortized analysis, the last topic in that list, has its place in [Data Structures](#part-39--data-structures), where a shelf doubles its size.
+
+Left for the next courses: matching text, flows and pairings in networks, number theory and secret keys, geometry beyond the first two problems, algorithms that are only nearly right, and problems that probably nobody can solve quickly.
+
+### 1. A Trick That Always Works
+
+**Interview** · [Bronze for the wrong skier](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-0) · Do you look for the one sentence that the program has to keep true, or do you just stare at the lines?
+
+- [Vesna never gets lucky](https://stiwarilbj.github.io/BitLearn/#lesson/2983) · Bring your card to the very *top* of the deck, in three rounds.
+- [Say what you promise](https://stiwarilbj.github.io/BitLearn/#lesson/2984) · Find a deck for which all three say something *different*.
+- [Find the highest card](https://stiwarilbj.github.io/BitLearn/#lesson/2985) · End up with the highest card, and look at each one only *once*.
+- [What stays true the whole time](https://stiwarilbj.github.io/BitLearn/#lesson/2986) · Find a start and a set of numbers for which the sentence *breaks*.
+- [It has to end, too](https://stiwarilbj.github.io/BitLearn/#lesson/2987) · Find a cloth, at most 21 feet long, that takes *six* rounds.
+- [One deck is enough to break it](https://stiwarilbj.github.io/BitLearn/#lesson/2988) · Build *one* deck that breaks all three tricks.
+- [Try everything first](https://stiwarilbj.github.io/BitLearn/#lesson/2989) · Look at all pairs of *eight* acts with at most *28* looks.
+- [Put it together · The missing card](https://stiwarilbj.github.io/BitLearn/#lesson/2990) · Find the missing card in a deck of *twelve*, with at most 11 looks and only *one* number to remember.
+
+### 2. Count the Steps
+
+**Interview** · [It worked with two hundred guests](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-1) · Do you calculate how the time grows before you blame the computer?
+
+- [A stopwatch tells lies](https://stiwarilbj.github.io/BitLearn/#lesson/2991) · Get two times for the same program, where one is at least *three* times the other.
+- [What grows with the deck?](https://stiwarilbj.github.io/BitLearn/#lesson/2992) · Make Ines prepare for at least *600* steps, and find a deck where Ines still wins.
+- [A name for each curve](https://stiwarilbj.github.io/BitLearn/#lesson/2993) · Buy a laptop that can handle at least *nine* more cards with 2ⁿ steps.
+- [Double it and look](https://stiwarilbj.github.io/BitLearn/#lesson/2994) · Take Box A, and double until the factor stays close to *4*.
+- [A loop in a loop](https://stiwarilbj.github.io/BitLearn/#lesson/2995) · Look at *ten* cards with exactly *45* steps.
+- [Half, and half again](https://stiwarilbj.github.io/BitLearn/#lesson/2996) · Get down to *one* card in at most *20* moves.
+- [Lucky days and bad days](https://stiwarilbj.github.io/BitLearn/#lesson/2997) · Play at least *500* evenings with the card anywhere, and get an average between 5.2 and 5.8.
+- [Put it together · Done before the curtain?](https://stiwarilbj.github.io/BitLearn/#lesson/2998) · Finish all three within *40* minutes, with at most *8* GB of memory.
+
+### 3. Think of a Card
+
+**Interview** · [One of nine hundred changes](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-2) · Do you see that the changes are in order, even though nobody has sorted anything?
+
+- [One after the other](https://stiwarilbj.github.io/BitLearn/#lesson/2999) · After at least *300* guests, get down to *3.6* looks on average.
+- [Higher or lower?](https://stiwarilbj.github.io/BitLearn/#lesson/3000) · Find the wanted card with at most *five* looks.
+- [Off by one](https://stiwarilbj.github.io/BitLearn/#lesson/3001) · Find a combination and a card for which the search *never* ends.
+- [The first of many](https://stiwarilbj.github.io/BitLearn/#lesson/3002) · Find the place where the sevens *end*, so the first card after them.
+- [Guess the answer, then check it](https://stiwarilbj.github.io/BitLearn/#lesson/3003) · Find the smallest van, and know for sure, with at most *seven* tries.
+- [Uphill in the fog](https://stiwarilbj.github.io/BitLearn/#lesson/3004) · Find a peak with at most *four* looks.
+- [Big steps first](https://stiwarilbj.github.io/BitLearn/#lesson/3005) · Find a place where halving the *whole* million from the start would have been better.
+- [Put it together · Nobody can do better](https://stiwarilbj.github.io/BitLearn/#lesson/3006) · Get down to a single card with at most *four* questions.
+
+### 4. Put Them in Order
+
+**Interview** · [A scoreboard that can’t sit still](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-3) · Do you use the order that’s already there, or do you throw it away?
+
+- [What “in order” means](https://stiwarilbj.github.io/BitLearn/#lesson/3007) · Turn wishes around until there’s *no* order that fits them all.
+- [Always the smallest one](https://stiwarilbj.github.io/BitLearn/#lesson/3008) · Play it to the end with a deck that needs *no swap at all*. Keep an eye on the looks.
+- [Into the right gap](https://stiwarilbj.github.io/BitLearn/#lesson/3009) · Get all eight cards in order.
+- [Only neighbors may swap](https://stiwarilbj.github.io/BitLearn/#lesson/3010) · Get it in order with at most *three* rounds.
+- [How mixed up is it?](https://stiwarilbj.github.io/BitLearn/#lesson/3011) · Swap neighbors until there are *ten* crossings.
+- [Jump first, tidy up later](https://stiwarilbj.github.io/BitLearn/#lesson/3012) · Get them in order with at most *55* looks.
+- [First come, still first](https://stiwarilbj.github.io/BitLearn/#lesson/3013) · Get both right, using *only* the two buttons.
+- [Put it together · As few moves as possible](https://stiwarilbj.github.io/BitLearn/#lesson/3014) · Get them in order with *five* swaps.
+
+### 5. The Mirror in the Mirror
+
+**Interview** · [The night it never came back](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-4) · Do you ask when a program that calls itself will stop, and how deep it goes until then?
+
+- [A trick inside the trick](https://stiwarilbj.github.io/BitLearn/#lesson/3015) · Keep a stop sign, and keep making n smaller. Still, find a way that *never stops*.
+- [A pile of half-finished tricks](https://stiwarilbj.github.io/BitLearn/#lesson/3016) · Get them to say *1 2 3 4*, in this order.
+- [Trust the small one](https://stiwarilbj.github.io/BitLearn/#lesson/3017) · Make it correct for *every* number of cards.
+- [Three rods](https://stiwarilbj.github.io/BitLearn/#lesson/3018) · Move three discs to the right with *seven* moves. Then try four, if you like.
+- [Two mirrors](https://stiwarilbj.github.io/BitLearn/#lesson/3019) · Find a month with at least *25* calls.
+- [Ask only once](https://stiwarilbj.github.io/BitLearn/#lesson/3020) · Get to month *10* or later with fewer than *20* calls.
+- [Every order there is](https://stiwarilbj.github.io/BitLearn/#lesson/3021) · Find all *six* orders, and put down at most *15* cards on the way.
+- [Put it together · Without a mirror](https://stiwarilbj.github.io/BitLearn/#lesson/3022) · Open everything in *exactly* the order of the recursion.
+
+### 6. Saw It in Half
+
+**Interview** · [Do we like the same music?](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-5) · Can you turn a vague wish into a number first, and only then into a program?
+
+- [Two sorted piles into one](https://stiwarilbj.github.io/BitLearn/#lesson/3023) · Get all nine cards together, in order.
+- [Half, half, merge](https://stiwarilbj.github.io/BitLearn/#lesson/3024) · Find a deck that needs only *twelve* comparisons, and play it to the end.
+- [The same work on every floor](https://stiwarilbj.github.io/BitLearn/#lesson/3025) · Find a cut that makes *at least 1.8 times* as much work as halves.
+- [From the bottom, without a saw](https://stiwarilbj.github.io/BitLearn/#lesson/3026) · Get this deck in order with only *two* rounds.
+- [Count while you merge](https://stiwarilbj.github.io/BitLearn/#lesson/3027) · Find the friend who disagrees with Ana about *fewer than five* pairs.
+- [Three small ones instead of four](https://stiwarilbj.github.io/BitLearn/#lesson/3028) · Multiply numbers with *1,024* digits, using fewer than *100,000* small multiplications.
+- [Which floor does the work?](https://stiwarilbj.github.io/BitLearn/#lesson/3029) · With *four* calls, find the amount of own work for which every floor does the same.
+- [Put it together · The two closest stars](https://stiwarilbj.github.io/BitLearn/#lesson/3030) · Find a cut that goes right *between* the two closest stars.
+
+### 7. One Card Decides
+
+**Interview** · [The unlucky one percent](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-6) · Do you know that you don’t have to sort everything to find one place in the order?
+
+- [Smaller here, larger there](https://stiwarilbj.github.io/BitLearn/#lesson/3031) · Find the card that splits this deck *in the middle*, and play it to the end.
+- [And both sides again](https://stiwarilbj.github.io/BitLearn/#lesson/3032) · Get all seven in order with only *ten* looks.
+- [The unlucky deck](https://stiwarilbj.github.io/BitLearn/#lesson/3033) · Find a deck for which *every* card gets compared with every other card.
+- [A shuffle nobody can predict](https://stiwarilbj.github.io/BitLearn/#lesson/3034) · Find the way to shuffle that’s *fair*, and prove it with 9,000 shuffles.
+- [Let the dice decide](https://stiwarilbj.github.io/BitLearn/#lesson/3035) · Sort it 100 times, with fewer than *700* looks on average.
+- [Many cards of the same kind](https://stiwarilbj.github.io/BitLearn/#lesson/3036) · Get them in order with fewer than *20* looks.
+- [Only the fifth card, please](https://stiwarilbj.github.io/BitLearn/#lesson/3037) · Find the card that belongs in place *8*.
+- [Put it together · Never an unlucky day](https://stiwarilbj.github.io/BitLearn/#lesson/3038) · Keep *the first card* as the one that decides, and still stay under *1,000* looks with this deck.
+
+### 8. Without Comparing
+
+**Interview** · [Two billion numbers before sunrise](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-7) · Do you look at what you’re sorting before you start to compare?
+
+- [The wall at n log n](https://stiwarilbj.github.io/BitLearn/#lesson/3039) · Find out the order with only *five* questions.
+- [Just count them](https://stiwarilbj.github.io/BitLearn/#lesson/3040) · Play the list that has *fewer counters than cards*.
+- [Digit by digit, from the back](https://stiwarilbj.github.io/BitLearn/#lesson/3041) · Get all eight numbers *in order*.
+- [Letter by letter, from the front](https://stiwarilbj.github.io/BitLearn/#lesson/3042) · Find the words that are in order after reading only *8* letters.
+- [Into boxes](https://stiwarilbj.github.io/BitLearn/#lesson/3043) · Sort the *spread out* numbers with at most *10* comparisons.
+- [More cards than the table holds](https://stiwarilbj.github.io/BitLearn/#lesson/3044) · Find the *smallest* table that needs only two trips.
+- [Put it together · What sorted() really does](https://stiwarilbj.github.io/BitLearn/#lesson/3045) · Sort the list with *three late ones*, using fewer than *60* comparisons.
+
+### 9. Once It’s in Order
+
+**Interview** · [Eighty buses, and how many plugs?](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-8) · Do you notice that it’s about the busiest moment, and not about the number of buses?
+
+- [One finger at each end](https://stiwarilbj.github.io/BitLearn/#lesson/3046) · Find the pair that adds up to *25*.
+- [Neighbors know it all](https://stiwarilbj.github.io/BitLearn/#lesson/3047) · Find the closest two with at most *11* looks.
+- [Who’s on stage right now?](https://stiwarilbj.github.io/BitLearn/#lesson/3048) · Find a moment with *five* people on stage.
+- [Make one out of two](https://stiwarilbj.github.io/BitLearn/#lesson/3049) · Play it until the visits have become *four* clean pieces.
+- [A window that slides](https://stiwarilbj.github.io/BitLearn/#lesson/3050) · Find a stretch of only *three* days with 24 or more.
+- [A rubber band around the lamps](https://stiwarilbj.github.io/BitLearn/#lesson/3051) · Find the yard where *every* lamp holds the rope, and play it to the end.
+- [Where to put the table](https://stiwarilbj.github.io/BitLearn/#lesson/3052) · Put the table where everybody *together* walks the least.
+- [Put it together · One evening, forty bookings](https://stiwarilbj.github.io/BitLearn/#lesson/3053) · Place all twelve with only *three* rooms.
+
+### 10. Room by Room
+
+**Interview** · [The pipe in Mill Street](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-9) · Do you see a map as places and connections, and walk through it step by step?
+
+- [Every position is a room](https://stiwarilbj.github.io/BitLearn/#lesson/3054) · Get exactly *four* liters in at most 6 moves.
+- [In rings, like a ripple](https://stiwarilbj.github.io/BitLearn/#lesson/3055) · Find a room from which *nothing* is more than 15 doors away, and play it.
+- [Crumbs for the way back](https://stiwarilbj.github.io/BitLearn/#lesson/3056) · Switch to arrows, and find the room that’s *18* doors away.
+- [Follow the wall](https://stiwarilbj.github.io/BitLearn/#lesson/3057) · Find the exit after entering at most *22* rooms.
+- [In and out](https://stiwarilbj.github.io/BitLearn/#lesson/3058) · Add the secret door, and play until the *circle* has been found.
+- [Two costumes are enough](https://stiwarilbj.github.io/BitLearn/#lesson/3059) · Make it work by changing only *one* line.
+- [What has to come first](https://stiwarilbj.github.io/BitLearn/#lesson/3060) · Get dressed in at most *four* rounds.
+- [Put it together · From both ends](https://stiwarilbj.github.io/BitLearn/#lesson/3061) · Find each other with at most *121* places seen.
+
+### 11. The Quickest Way Back
+
+**Interview** · [The bridge is up](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-10) · Do you know why the usual way of finding the quickest route works, and can you tell whether it still does here?
+
+- [Fewest doors isn’t quickest](https://stiwarilbj.github.io/BitLearn/#lesson/3062) · Get to the gate in at most *9* minutes.
+- [Always the nearest next](https://stiwarilbj.github.io/BitLearn/#lesson/3063) · Settle all seven rooms *without* being too early.
+- [Why that room is settled](https://stiwarilbj.github.io/BitLearn/#lesson/3064) · Find a price that makes the program *wrong*.
+- [A door that gives time back](https://stiwarilbj.github.io/BitLearn/#lesson/3065) · Add the arrow from C to B, and play until the *circle* is found.
+- [From everywhere to everywhere](https://stiwarilbj.github.io/BitLearn/#lesson/3066) · Open only *four* rooms, so that it takes 9 minutes from the stage to the gate.
+- [A nose for the direction](https://stiwarilbj.github.io/BitLearn/#lesson/3067) · Find a *shortest* way, and enter at most 26 places.
+- [Everybody can get back](https://stiwarilbj.github.io/BitLearn/#lesson/3068) · Turn it into *one* group by changing a single street.
+- [Put it together · The widest way](https://stiwarilbj.github.io/BitLearn/#lesson/3069) · Find the widest piano that still gets *out*.
+
+### 12. Take the Best One Now
+
+**Interview** · [One telescope and forty wishes](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-11) · Can you find a simple rule, and can you also say why it’s right?
+
+- [The largest coin first](https://stiwarilbj.github.io/BitLearn/#lesson/3070) · Find an amount for which the largest coin *first* is the wrong choice.
+- [As many acts as possible](https://stiwarilbj.github.io/BitLearn/#lesson/3071) · Find the rule that gets *four* acts on the program.
+- [Swap, and nothing gets worse](https://stiwarilbj.github.io/BitLearn/#lesson/3072) · Swap all four, and never let two acts *overlap* on the way.
+- [Who’s late the least?](https://stiwarilbj.github.io/BitLearn/#lesson/3073) · Find an order in which nothing is more than *one* hour late.
+- [The cheapest ropes](https://stiwarilbj.github.io/BitLearn/#lesson/3074) · Connect all lamps with only *21* meters.
+- [Grow from one lamp](https://stiwarilbj.github.io/BitLearn/#lesson/3075) · Connect all nine lamps with as little rope as possible: *88* meters.
+- [Short names for common things](https://stiwarilbj.github.io/BitLearn/#lesson/3076) · Join them all, so that one evening takes only *161* signals.
+- [Put it together · When greedy is wrong](https://stiwarilbj.github.io/BitLearn/#lesson/3077) · Pack things worth at least *$47*, without cutting any of them.
+
+### 13. Try, and Take It Back
+
+**Interview** · [Two weeks with paper on the floor](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-12) · Do you see that it’s about giving up early, and not about trying fast?
+
+- [Three wheels of a lock](https://stiwarilbj.github.io/BitLearn/#lesson/3078) · Use the clues until at most *3* numbers are left.
+- [Eight queens on one board](https://stiwarilbj.github.io/BitLearn/#lesson/3079) · Get *all six* queens on the board.
+- [Stop early](https://stiwarilbj.github.io/BitLearn/#lesson/3080) · Look at only *13* places, and still find both ways.
+- [The hardest place first](https://stiwarilbj.github.io/BitLearn/#lesson/3081) · Fill everything in without *one* guess.
+- [Nothing better behind this door](https://stiwarilbj.github.io/BitLearn/#lesson/3082) · Find the best one for certain, and open only *three* doors.
+- [Two halves that meet](https://stiwarilbj.github.io/BitLearn/#lesson/3083) · Find two numbers that make exactly *100* together.
+- [Good enough, and quickly](https://stiwarilbj.github.io/BitLearn/#lesson/3084) · Untie the tour until there are *no* crossings left.
+- [Put it together · The seating plan](https://stiwarilbj.github.io/BitLearn/#lesson/3085) · Seat them so that there’s *no* trouble left.
+
+### 14. Write It Down Once
+
+**Interview** · [The holes between the words](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-13) · Do you notice that the best line now can ruin the next one?
+
+- [How many ways up the stairs?](https://stiwarilbj.github.io/BitLearn/#lesson/3086) · Break steps until there are exactly *9* ways to the top.
+- [The fewest coins, for real](https://stiwarilbj.github.io/BitLearn/#lesson/3087) · Write down the fewest coins for every amount, and pay 10 cents with *3*.
+- [Through the grid](https://stiwarilbj.github.io/BitLearn/#lesson/3088) · Get to the bottom right for only *$22*.
+- [Pack the trunk](https://stiwarilbj.github.io/BitLearn/#lesson/3089) · Find the smallest trunk that holds *$20*, and fill its table.
+- [From one word to the other](https://stiwarilbj.github.io/BitLearn/#lesson/3090) · Type a word that’s exactly *three* changes away from “lantern.”
+- [The longest climb](https://stiwarilbj.github.io/BitLearn/#lesson/3091) · Deal all ten cards onto only *four* piles.
+- [Read the way back](https://stiwarilbj.github.io/BitLearn/#lesson/3092) · Go back to the top, and find out which *two* things are in it.
+- [Put it together · Which trick is it?](https://stiwarilbj.github.io/BitLearn/#lesson/3093) · For a trunk and *1,000* things, find a way that’s always right and quick.
+
 ## Part 39 · Data Structures
 
 [Open Data Structures](https://stiwarilbj.github.io/BitLearn/#data-structures) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/data-structures) · [Visual guide](DESIGN-AND-REFERENCES.md#data-structures--2027-01-02) · [About the course](README.md#data-structures)

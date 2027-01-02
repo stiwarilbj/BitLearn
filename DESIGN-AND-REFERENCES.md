@@ -4,6 +4,74 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Algorithms 1 · 2027-01-02
+
+[Open Algorithms 1](https://stiwarilbj.github.io/BitLearn/#algorithms-1) · [Course page](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-course.png) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-0) · [Lesson index](PLANS.md#part-40--algorithms-1)
+
+On the course picture, a white rabbit sits in a top hat on a small stage, between two playing cards. It looks like magic, and the whole course is about the fact that it isn’t.
+
+| Visual | What to inspect |
+| --- | --- |
+| [A program that replays itself](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-editor.png) | A whole merge sort in twelve lines. Next to each line is how often it ran, and below it, the calls. |
+| [Three lines that solve it](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-tree.png) | The tower with three rods as a tree of calls. |
+| [Two curves](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-race.png) | The same question, answered by two functions, on larger and larger decks. |
+| [The card in the middle](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-piles.png) | Twenty-one cards after three rounds. Yours is on top. |
+| [The sentence that stays true](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-true.png) | A start that breaks the promise, and where it breaks. |
+| [The new laptop](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-far.png) | A thousand times as fast, and only ten cards more. |
+| [Thirty-one cards, face down](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-half.png) | Four looks, and each one made half of the cards impossible. |
+| [Sixteen poles](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-shell.png) | First distance 4, then distance 1: 52 looks in place of 94. |
+| [Move the tower](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-rods.png) | Three discs in seven moves. |
+| [Always one of two cards](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-merge.png) | Two sorted piles that became one. |
+| [Cut it badly](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-floors.png) | The same work on every floor, and too many floors. |
+| [Don’t forget the strip](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-stars.png) | A cut right between the two closest stars, and 99 pairs in place of 190. |
+| [The one that decides](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-part.png) | The 5 in the middle for good, with four smaller cards on the left and four larger ones on the right. |
+| [The least helpful dealer](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-wall.png) | Four cards have 24 orders. Each answer crosses out as few as possible. |
+| [Eight numbers, ten piles](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-digits.png) | Sorted by the last digit first, without a single comparison. |
+| [The fullest moment](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-stage.png) | A line through the evening, and the five who are on stage. |
+| [Which lamps hold the rope?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-rubber.png) | A yard in which every lamp is on the outside. |
+| [Twelve bookings](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-rooms.png) | Three rooms are enough, because there are never more than three at once. |
+| [The room in the middle](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-ripple.png) | A cellar in rings, from the room that’s closest to everything. |
+| [Meet me halfway](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-both.png) | Two small circles cover 121 places, and one large one would cover 192. |
+| [You are the algorithm](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-nearest.png) | Seven settled rooms, and the quickest way to each of them. |
+| [Four rules for one evening](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-acts.png) | Whoever ends first goes first, and four acts fit. |
+| [Twenty-one meters](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-ropes.png) | Seven lamps, six ropes, and no circle. |
+| [Six queens, and no fight](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-queens.png) | One of only four ways to do it. |
+| [Until nothing crosses](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-untie.png) | A tour of twelve towns after its crossings were untied. |
+| [The smallest trunk for twenty dollars](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-trunk.png) | A table that answers every smaller question, too. |
+| [Four piles, and not one more](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-climb.png) | As many piles as the longest climb has cards. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-interview.png) | The plan for a burst pipe, half drawn, with a sketch next to it. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-dark.png) | The same tour of twelve towns in the dark. |
+
+### An algorithm is a film
+
+You understand a trick when you see it happen slowly. So most simulators here are films with a button for every step back, and not just a start button. Cards keep their identity: if two of them trade places, you see them slide past each other.
+
+Colors mean the same as in Data Structures. Yellow is being looked at, green is settled and won’t change anymore, and red is a problem. The green part is the promise that stays true, and in nearly every film, you can watch it grow.
+
+Steps are counted and never timed. A curve then shows what the numbers alone hide: two ways that look the same with ten cards, and have nothing in common with a thousand.
+
+### What’s real, and what’s a model
+
+- **The programs are real.** Python runs in MicroPython, and JavaScript in the browser’s own engine. “Python, step by step” is normal Python, too. Before it starts, `src/run/steps/weave.ts` puts a small call between your lines, and that’s how the editor knows where the program is and what the names stand for. A test runs all 50 of those programs in CPython as well, before and after the repair, and compares what they print, what they draw, and how often each line ran.
+- **One line is one step.** So a line that sorts a whole list counts as one, even though there’s a lot of work in it. The lessons say so where it matters.
+- **The simulators carry out the algorithm.** Nothing in them is a recording. `tests/algorithms-models.test.mjs` finds their answers a second time, in a way that’s slow but hard to get wrong: by trying all orders, all bags, all nets or all ways, or with a formula from a textbook.
+- **Times are estimates.** Where a page turns steps into seconds, it assumes a hundred million simple steps per second. Your computer may be a few times quicker or slower, which changes nothing about the shape of a curve.
+- **The theater and its people are made up**, and so are the numbers in the interviews. The math comes from the functions in `src/algorithms/talks/`, and a test tries both ends of every slider.
+
+### Sources for names, years and numbers
+
+- **Where it all began:** [al-Khwarizmi](https://en.wikipedia.org/wiki/Al-Khwarizmi), [Euclid](https://en.wikipedia.org/wiki/Euclidean_algorithm), [Fibonacci’s rabbits](https://en.wikipedia.org/wiki/Fibonacci_sequence), [eight queens](https://en.wikipedia.org/wiki/Eight_queens_puzzle) and the [tower with three rods](https://en.wikipedia.org/wiki/Tower_of_Hanoi).
+- **Searching:** the mistake that waited for years in Java’s own [binary search](https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/).
+- **Sorting:** [merge sort](https://en.wikipedia.org/wiki/Merge_sort) in 1945, [counting sort](https://en.wikipedia.org/wiki/Counting_sort) in 1954, [Shell’s distances](https://en.wikipedia.org/wiki/Shellsort) in 1959 and [Ciura’s](https://oeis.org/A102549) in 2001, and [quicksort](https://en.wikipedia.org/wiki/Quicksort), also from 1959. A [program that always finds the worst deck](https://www.cs.dartmouth.edu/~doug/mdmspe.pdf), and the [middle of the middles](https://en.wikipedia.org/wiki/Median_of_medians). [Timsort](https://en.wikipedia.org/wiki/Timsort) and its mistake from 2015, and [stable sorting in JavaScript](https://v8.dev/features/stable-sort).
+- **Shuffling:** [Fisher and Yates](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle), and how somebody [read a poker site’s cards](https://www.datamation.com/applications/how-to-cheat-at-online-poker-a-study-in-software-security/) in 1999.
+- **Multiplying:** [Karatsuba’s week](https://en.wikipedia.org/wiki/Karatsuba_algorithm) in 1960, and [what’s known since 2019](https://en.wikipedia.org/wiki/Multiplication_algorithm).
+- **Ways and nets:** [Dijkstra’s twenty minutes](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm), [Bellman and Ford](https://en.wikipedia.org/wiki/Bellman%E2%80%93Ford_algorithm), [Floyd and Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm), [A*](https://en.wikipedia.org/wiki/A*_search_algorithm) and [Borůvka’s power lines](https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm).
+- **Choices and notes:** [Huffman’s term paper](https://en.wikipedia.org/wiki/Huffman_coding), [2-opt](https://en.wikipedia.org/wiki/2-opt), [dynamic programming](https://en.wikipedia.org/wiki/Dynamic_programming), [Levenshtein’s distance](https://en.wikipedia.org/wiki/Levenshtein_distance), and [lines without holes](https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm).
+- **A rope around lamps:** [Graham’s way](https://en.wikipedia.org/wiki/Graham_scan) from 1972.
+- **Two teams, two units:** the [Mars Climate Orbiter](https://en.wikipedia.org/wiki/Mars_Climate_Orbiter).
+
+Some of these pages can’t be opened from the machine that builds BitLearn, and their content was checked through search results. The numbers for memory, disks and prices in the interviews are typical ones without a source.
+
 ## Data Structures · 2027-01-02
 
 [Open Data Structures](https://stiwarilbj.github.io/BitLearn/#data-structures) · [Course page](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/DST-course.png) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/structures-0) · [Lesson index](PLANS.md#part-39--data-structures)
@@ -412,6 +480,7 @@ The illustrations use SVG, HTML and CSS. The editor and simulations work locally
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Algorithms 1 review](#algorithms-1--2027-01-02)
 - [Data Structures review](#data-structures--2027-01-02)
 - [Version Control review](#version-control-review)
 - [CI/CD review](#cicd-review)
