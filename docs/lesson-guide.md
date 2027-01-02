@@ -105,6 +105,7 @@ The arguments are the program, the task, one way to do it (`old ~> new`, one per
 - **What the pipeline says comes from the real tools.** If you add something, record what GitHub’s packages, pytest or git answer in `tests/flow-real.json`, or in `tests/git-real.json` for longer stories with Git. Its times are made up, so compare two plans and don’t quote a time.
 - **`shapes` is Python that draws what it keeps in memory.** After `show(x)`, the editor draws a list, a dictionary, a chain or a tree the way it really is. An object is a node if it has `next`, `left`, `right` or `kids`, and its text comes from `name`, `key`, `value` and a few others. Names point at something: `show(head, slow=node)` at a piece, and `show(shelf, left=2)` at a place. A text behind it is the caption. There’s also `show_heap` for a list as a tree, `show_grid`, `show_bits`, `show_levels` for express lanes, and `show_map` for a graph. `Shelf(...)` is a list that counts looks and moves, and after `watch(shelf)`, every move is a picture. It’s all in `src/run/shapes/shapes.py`, in plain Python, and a test compares its pictures with CPython. Look at the output of a new program yourself, before and after the change.
 - **`steps` is Python that replays itself.** Every line counts as one step, and after Run, the reader walks through the program: the next line, the names and what they stand for, how often each line ran, and the tree of calls if a function calls itself. There are four helpers. `deck(n)` is a mixed deck with the cards 1 to n, always the same one. `steps(function, cards)` gives the number of steps. `race({'one': first, 'two': second}, sizes=(10, 20, 40))` draws a curve for each function. `lay(cards, 'a caption', hot=[i], done=range(i), low=low)` puts cards on the table, with names below the places. Everything from `shapes` works, too. A goal can ask for `line 6 ran 8×` or `36 steps`. After 400,000 steps, the program is stopped, and the reader is told why.
+- **`hall` is Python with a listener.** `send("Ana", "Ben", note)` goes through a hallway, and the editor shows what the listener makes of it: what it reads, which keys it has collected, and what it still doesn’t know. `heard=False` takes a way that nobody hears. `say("Ben", "+ It fits.")` lets somebody speak, in green with a plus and in red with a minus. To lock and prove things, there are `new_key()`, `lock` and `unlock`, `scramble` and `unscramble` (without a seal, so that changes go unnoticed), `xor`, `seal`, `same`, `fingerprint`, `stretch`, `pair` and `agree`, `signing_pair`, `sign` and `signed_by`. In the hidden setup, `listener.hand = function` changes what goes by, and a function called `then()` runs after the reader’s program. A goal can ask for `The listener knows: nothing`.
 - The shell knows about 70 commands, listed in `manual` in `src/run/shell.ts`. If you add one or change how one works, record what real bash prints in `tests/bash.json`.
 - MicroPython lacks a few things, such as `{**a}`, `str.ljust` and `statistics`. `npm test` runs every program and tells you.
 
@@ -182,7 +183,7 @@ Icons come from the words in the title. If one doesn’t fit, change the title o
 
 ### Simulators
 
-**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 1,299 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
+**Simulators come first.** If the idea can be run, use `sim`. A reader who adds three neurons and sees the border bend has understood something that no paragraph can show. There are 1,362 so far, listed in `src/sims/model.ts` and shown at `#labs/simulators`.
 
 - Give each one a **task** with a result you can measure. `reach` holds the rule, such as `'accuracy>=98 neurons<=3'`, and the names it may use are in `numbers` in `model.ts`. All conditions have to be true at the same moment.
 - The best tasks need the idea from the text. “Get the wait below 2 without a second worker” is better than “Move the slider to 5.”
@@ -228,7 +229,7 @@ Calculate every number that appears in the text. If a figure shows it, take it f
 
 ## Interview cases
 
-The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, Git, data structures, and algorithms have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
+The agent course has twelve, in `src/agents/cases.ts`, and the courses on AI, UI/UX, the terminal, human–computer interaction, the internet, networking, scalability with security and reliability, web applications, cloud computing, Docker, cloud-native architecture, compilers, concurrency, GPUs, CI/CD, Git, data structures, algorithms, and security have their own `cases.ts`. Each one follows the 45 minutes of a real interview, and nobody gets tested on anything.
 
 - **The brief is one or two sentences**, the way an interviewer would say it. It leaves something important out on purpose.
 - **Questions change the design.** Leave out any whose answer wouldn’t move a box.
@@ -355,6 +356,20 @@ Keep IDs 2983–3093 in their original order. Each unit has a file of the same n
 **Check each answer in a second way.** `tests/algorithms-models.test.mjs` compares the simulators with brute force. If a task says “only 88 meters”, there has to be a test that nobody can do it with 87.
 
 Run `npm test` and `npm run build`. Start `npm run preview`, and then `npm run test:algorithms` and `npm run test:sims 2983 3093`.
+
+## Maintaining Cybersecurity and Privacy
+
+Keep IDs 3094–3156 in their original order. Each unit has a file of the same name in `src/security/pages/`, `hands/` and `sims/`, for example `letters.ts` for lessons 3101 to 3107. Terms are in `pages/terms.ts`, and the nine interviews in `talks/`.
+
+**Keep it on the side of the house.** A page may show how an attack works, as far as somebody needs it to defend against it. Targets are made up, programs can’t reach anything outside the editor, and there’s nothing about staying unnoticed. Invented keys should look invented, such as `band_live_…`.
+
+**Attack first, then repair.** Most simulators let the reader do the damage before they get the tools against it. The goal is always the repair, or a repair at the end.
+
+**Two drawings are new.** `lines` from `src/structures/draw.ts` is paper with one line per row, for letters, logs and code. What’s between `{` and `}` gets a color: `{runs}=` is green, `{runs}!` is red, and `{runs}*` is yellow. `pixels` shows small pictures next to each other, one letter or digit per dot.
+
+**Ask the browser.** If a simulator says what a browser would do, `tests/security-browser.mjs` has to try the same thing in a real one. That’s how we found out that four ways in `One text in four places` only break the page and don’t run.
+
+Run `npm test` and `npm run build`. Start `npm run preview`, and then `npm run test:security` and `npm run test:sims 3094 3156`.
 
 ## Before you publish
 

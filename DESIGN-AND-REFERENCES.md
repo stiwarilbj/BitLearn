@@ -4,6 +4,93 @@
 
 The specifications and reviews describe the project at the time they were written. The referenced screenshots are now in the GitHub gallery.
 
+## Cybersecurity and Privacy · 2027-01-02
+
+[Open Cybersecurity and Privacy](https://stiwarilbj.github.io/BitLearn/#cybersecurity-and-privacy) · [Course page](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-course.png) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/security-0) · [Lesson index](PLANS.md#part-41--cybersecurity-and-privacy)
+
+On the course picture, a marabou carries the key to a room. The bird gave the hotel its name, and it’s in the same business as the course: it cleans up what others leave lying around.
+
+| Visual | What to inspect |
+| --- | --- |
+| [Python with a listener](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-hallway.png) | Two halves of a key go through the hallway, then a locked letter. The guest in room 12 hears everything and knows nothing. |
+| [A thief does the math](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-worth.png) | More work and less to win, until breaking in costs more than it brings. |
+| [A tree of ways in](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-tree.png) | Every way in costs at least €35 now. Only the cheapest branch ever needed work. |
+| [Turn the alphabet back](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-shift.png) | Two rings of letters, and a note that suddenly makes sense. |
+| [A key for every text](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-pad.png) | The same secret letter opens as three different sentences. |
+| [Two letters, one pad](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-twice.png) | Words pushed along, and what the other letter says there. |
+| [Ten rounds of AES](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-stir.png) | One changed bit, and how far it has spread after each round. |
+| [A bird that won’t go away](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-bird.png) | Locked with a counter, a stork turns into noise. Press “Block by block” to get it back. |
+| [Change what you can’t read](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-flip.png) | One flipped bit in a locked letter, and a payment of 900 euros. |
+| [Take a fingerprint](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-prints.png) | One letter is different, and half of the 256 bits change. |
+| [A secret on a clock](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-clock.png) | What both calculate, and what somebody in the middle would have to try. |
+| [You in the middle](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-middle.png) | Both halves swapped, and two keys that you share with the two of them. |
+| [One text in four places](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-places.png) | Four places, four kinds of protection, and everything stays text. |
+| [Write a policy](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-policy.png) | Four lines, and everything that your page needs still works. |
+| [A button under a button](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-layers.png) | A page that you can’t see lies exactly over the kittens. |
+| [Clean the guest book](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-clean.png) | Six entries, before and after the cleaner. |
+| [The note with the way back](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-canary.png) | A name that’s too long, and the secret letter that caught it. |
+| [Throw nonsense at a program](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-fuzz.png) | Keep what leads somewhere new, and a crash turns up. |
+| [It copies itself](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-worm.png) | 120 computers in the evening. With updates and walls, only seven are infected. |
+| [Rooms in a browser](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-rooms.png) | What a stranger’s picture can reach if it breaks. |
+| [An evening through the wall](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-radio.png) | What’s left to see once everything is locked. |
+| [Put the rules in order](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-doorman.png) | Six visitors, and the first rule that fits decides. |
+| [Who knows both?](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-tunnel.png) | Three helpers, and none of them knows the sender and the address. |
+| [Six letters, three of them real](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-mail.png) | Which ones arrive, and with which mark. |
+| [An alarm that’s right 99% of the time](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-rate.png) | Each dot is an alarm. With a second sign, nine of ten are real. |
+| [Doors with nothing behind them](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-bait.png) | Four false doors, and a thief who touched one on the second try. |
+| [From the kitchen to the guest list](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-walls.png) | Three closed ways and one mail, and the thief is stuck. |
+| [Four diaries, two wrong clocks](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-clocks.png) | Everything falls into place once the flicker is on one line. |
+| [Who writes to whom](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-envelope.png) | Edda writes the fewest letters, and holds everybody together. |
+| [A list without names](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-names.png) | Groups in which nobody stands alone, and no group shares one illness. |
+| [Where the dots sleep](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-dots.png) | The nights of one phone, rounded until 500 homes are possible. |
+| [With Ben, without Ben](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-noise.png) | Two hills that lie nearly on top of each other. |
+| [The code in pieces](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-pieces.png) | Three of five pieces open the safe, and two say nothing at all. |
+| [The cave with two ways in](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-cave.png) | Ottilie comes out on the right side ten times in a row. |
+| [The key that heals](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-ratchet.png) | A thief in the middle of a talk, and when the door closes again. |
+| [An interview step](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-interview.png) | The plan for a payment to a new account, half drawn. |
+| [Dark theme](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/SEC-dark.png) | The map of the hotel’s computers in the dark. |
+
+### See it with the eyes of the listener
+
+It’s easy to say that something is safe. So the pictures show what somebody else gets to see: the hallway with its notes, the radio waves of an evening, the envelope without the letter. Red is what the listener can use, green is what stays hidden, and yellow is what you’re touching.
+
+Most simulators let you attack first. You bend a payment that you can’t read, hide a button under kittens, or find out what one person earns from two harmless averages. Only then do you get the tools to stop it. A rule is easier to remember if you’ve seen what it’s for.
+
+Each of these attacks works on a made-up hotel inside the page. No lesson has a target outside, and none explains how to stay unnoticed.
+
+### What’s real, and what’s a model
+
+- **The locks are real.** “Python with a listener” has ChaCha20 and Poly1305, X25519, Ed25519, HMAC and SHA-256, written in plain Python in `src/run/hall/hall.py`. `tests/hall.test.mjs` compares them with the examples in the official documents, and lets them open what Node’s own library has locked, and the other way around. They’re made for learning. They’re slow, and a real program should use a library that many people have tested.
+- **The ciphers in the simulators are real, too.** AES works byte by byte with all ten rounds, and fingerprints are SHA-256. Where numbers are small so that you can follow them, such as on the clock with 23 hours or in the padlock made of two primes, the page says so.
+- **The browser was asked.** `tests/security-browser.mjs` puts 80 pieces of text into real pages, tries out all 64 policies, and cleans 40 entries of a guest book. 568 times, it compares what the simulator says with what Chromium does.
+- **The alarms, worms, letters and thieves are models.** They follow simple rules with fixed dice, so the same settings always give the same night. `tests/security-models.test.mjs` finds their answers a second time in 42 tests, mostly by trying everything.
+- **The listener is a model of a listener.** It reads what’s open, uses every key that it has heard, and notices pads that were used twice. If it says that it knows nothing, then it knows nothing with these three tricks.
+- **The hotel and its people are made up**, and so are the prices and the numbers in the interviews. The math comes from the functions in `src/security/talks/`, and a test tries both ends of every slider.
+
+### Sources for names, years and numbers
+
+The passages about these were read while the course was written, and the lessons agree with them:
+
+- **Codes:** [Venona](https://en.wikipedia.org/wiki/Venona_project), [sharing a secret](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing) (1979), [RSA-129](https://en.wikipedia.org/wiki/The_Magic_Words_are_Squeamish_Ossifrage), [DigiNotar](https://en.wikipedia.org/wiki/DigiNotar), and the [zero-knowledge proofs](https://en.wikipedia.org/wiki/Zero-knowledge_proof) of 1985 with their cave. The locks follow [RFC 8439](https://www.rfc-editor.org/rfc/rfc8439), [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748) and [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032), and pass the examples printed in them.
+- **Programs and worms:** the [Morris worm](https://en.wikipedia.org/wiki/Morris_worm), [Slammer](https://en.wikipedia.org/wiki/SQL_Slammer), [WannaCry](https://en.wikipedia.org/wiki/WannaCry_ransomware_attack), [fuzzing](https://en.wikipedia.org/wiki/Fuzzing) since 1988, [canaries](https://en.wikipedia.org/wiki/Buffer_overflow_protection), [moved furniture](https://en.wikipedia.org/wiki/Address_space_layout_randomization), [Heartbleed](https://en.wikipedia.org/wiki/Heartbleed), and [memory safety](https://en.wikipedia.org/wiki/Memory_safety), with its 70%.
+- **The line and the night:** [false answers for addresses](https://en.wikipedia.org/wiki/DNS_spoofing), [Dan Kaminsky](https://en.wikipedia.org/wiki/Dan_Kaminsky), [Clifford Stoll](https://en.wikipedia.org/wiki/Clifford_Stoll) and the 75 cents, the chain store with [40 million stolen cards](https://en.wikipedia.org/wiki/History_of_Target_Corporation), and the [video call that cost $25 million](https://en.wikipedia.org/wiki/Arup_Group).
+- **What others know:** [cookies](https://en.wikipedia.org/wiki/HTTP_cookie) since 1994, [fingerprints of browsers](https://en.wikipedia.org/wiki/Device_fingerprint) (83.6% of 470,161 were unique, and only 33.6% in a later study), [Latanya Sweeney](https://en.wikipedia.org/wiki/Latanya_Sweeney) and the 87%, the [search words of 650,000 people](https://en.wikipedia.org/wiki/AOL_search_log_release), and the [map of running tracks](https://en.wikipedia.org/wiki/Strava).
+- **Without knowing:** [coins for honest answers](https://en.wikipedia.org/wiki/Randomized_response) (1965), [differential privacy](https://en.wikipedia.org/wiki/Differential_privacy) (2006), and the [auction of sugar beets](https://en.wikipedia.org/wiki/Secure_multi-party_computation).
+
+These were compared with a web search that sums up the pages. The pages themselves haven’t been read from top to bottom:
+
+- **Codes:** [al-Kindi](https://www.historyofinformation.com/detail.php?entryid=3605), [Kerckhoffs](https://en.wikipedia.org/wiki/Auguste_Kerckhoffs), the [contest for AES](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/archived-crypto-projects/aes-development), the [hotline](https://cryptomuseum.com/crypto/hotline/index.htm) of 1963, a pad used twice in [Word and Excel](https://www.schneier.com/blog/archives/2005/01/microsoft_rc4_f.html) and in [Wi-Fi](https://www.krackattacks.com/), [Adobe’s passwords](https://www.schneier.com/blog/archives/2013/11/cryptographic_b.html), [Debian’s keys](https://www.schneier.com/blog/archives/2008/05/random_number_b.html), [two PDFs with one fingerprint](https://www.eff.org/deeplinks/2017/02/cryptographers-demonstrate-collision-popular-sha-1-algorithm), [Flame](https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained/), the [console](https://www.schneier.com/blog/archives/2011/01/sony_ps3_securi.html) with its random number, [James Ellis](https://www.gchq.gov.uk/person/james-ellis), the [number with 250 digits](https://www.schneier.com/blog/archives/2020/04/rsa-250_factore.html), and [Chrome’s new locks](https://developer.chrome.com/blog/chrome-124-beta) of 2024
+- **The web and the line:** [Samy](https://en.wikipedia.org/wiki/Samy_(computer_worm)), the [picture that changes a router](https://www.theregister.com/2008/01/23/pharming_attack_in_the_wild/), [Firesheep](https://krebsonsecurity.com/2010/10/firesheep-baaaaad-news-for-the-unwary/), the [rules for senders](https://support.google.com/a/answer/14229414) of 2024, the [phone number of Twitter’s boss](https://www.securityweek.com/sim-swapping-blamed-hacking-twitter-ceos-account/), the [phone that kept asking](https://techcrunch.com/2022/09/19/how-to-fix-another-uber-breach), and [false bills](https://www.npr.org/2019/03/25/706715377) for $100 million
+- **The night:** [416 days](https://cloud.google.com/blog/topics/threat-intelligence/mtrends-2020-insights-from-the-front-lines) in 2011 and [10](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2024) in 2023, the [supplier for air conditioning](https://www.darkreading.com/cyberattacks-data-breaches/target-breach-hvac-contractor-systems-investigated), the aquarium ([2017](https://www.securityweek.com/hacked-smart-fish-tank-exfiltrated-data-rare-external-destination/) and [2018](https://securityaffairs.com/71433/hacking/fish-tank-hack.html)), and [the server in Ghana](https://boingboing.net/2018/08/22/andy-greenberg.html)
+- **What others know:** [25 products](https://www.kdnuggets.com/2012/02/how-companies-learn-your-secrets.html), [Paul Revere](https://kieranhealy.org/blog/archives/2013/06/09/using-metadata-to-find-paul-revere/), [a photo with a place](https://www.npr.org/sections/thetwo-way/2012/12/04/166487197/betrayed-by-metadata-john-mcafee-admits-hes-really-in-guatemala), [3,000 labels](https://www.healthcareitnews.com/news/ftc-calls-out-health-data-brokers), [four places](https://pmc.ncbi.nlm.nih.gov/articles/PMC3607247), [50 billion dots](https://gijn.org/stories/how-the-new-york-times-is-visualizing-the-smartphone-tracking-industry/), the [census of 2010](https://arxiv.org/html/2312.11283v1), and [too many true answers](https://differentialprivacy.org/reconstruction-theory/)
+- **Without knowing:** [passports in a hotel chain](https://fortune.com/2019/01/04/marriott-hack-update-passport-theft/), and [five of seven people](https://www.iana.org/dnssec/procedures/ksk-operator/KSK_Key_Management_Policy_v3.6.pdf)
+
+These are well known, but they come from memory, and nobody has compared them with a source yet:
+
+- Shannon’s proof of 1949, the novel without an “e” (1969), and how quickly old Wi-Fi came back to the same number
+- Attack trees (1999), mail from 1982, the rule of origins since 1995, rooms in browsers since about 2008, and “Lax” since 2020
+- Free certificates since 2015, TLS of 2018, Shor’s idea of 1994, and phones that add their own noise since about 2014
+
 ## Algorithms 1 · 2027-01-02
 
 [Open Algorithms 1](https://stiwarilbj.github.io/BitLearn/#algorithms-1) · [Course page](https://github.com/stiwarilbj/BitLearn/blob/main/screenshots/ALG-course.png) · [Interview guide](https://stiwarilbj.github.io/BitLearn/#labs/algorithms-0) · [Lesson index](PLANS.md#part-40--algorithms-1)
@@ -480,6 +567,7 @@ The illustrations use SVG, HTML and CSS. The editor and simulations work locally
 
 - [BitLearn desktop design specification](#bitlearn-desktop-design-specification)
 - [Distributed Systems design specification](#distributed-systems-design-specification)
+- [Cybersecurity and Privacy review](#cybersecurity-and-privacy--2027-01-02)
 - [Algorithms 1 review](#algorithms-1--2027-01-02)
 - [Data Structures review](#data-structures--2027-01-02)
 - [Version Control review](#version-control-review)

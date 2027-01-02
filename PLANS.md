@@ -2,6 +2,153 @@
 
 [Back to the BitLearn guide](README.md) · [Design, reviews, and reference files](DESIGN-AND-REFERENCES.md)
 
+## Part 41 · Cybersecurity and Privacy
+
+[Open Cybersecurity and Privacy](https://stiwarilbj.github.io/BitLearn/#cybersecurity-and-privacy) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/cybersecurity-and-privacy) · [Visual guide](DESIGN-AND-REFERENCES.md#cybersecurity-and-privacy--2027-01-02) · [About the course](README.md#cybersecurity-and-privacy)
+
+Nine units, told at night in a hotel by a lake. A unit takes about an hour and a half, and its last lesson puts the others together. Begin with the first unit, since everything after it asks who would want what. Units 2 and 3 belong together. After that, go wherever you like: 4 to 7 for attacks and how to notice them, 8 and 9 for privacy. If a word is new, tap it, and a short explanation opens.
+
+### Four questions for every new problem
+
+You don’t need to know a single tool for these. They fit a bike shed, a bank, and your own phone.
+
+| Question | What it’s good for | Lesson |
+| --- | --- | --- |
+| “What’s worth protecting, and from whom?” | A fence against a neighbor’s cat looks different from one against a burglar | [3094](https://stiwarilbj.github.io/BitLearn/#lesson/3094), [3095](https://stiwarilbj.github.io/BitLearn/#lesson/3095) |
+| “What’s the cheapest way in?” | Nobody picks the lock if the window’s open. Only the weakest place counts | [3098](https://stiwarilbj.github.io/BitLearn/#lesson/3098), [3100](https://stiwarilbj.github.io/BitLearn/#lesson/3100) |
+| “What if this one layer fails?” | It will, one day. Then the next one has to hold, and somebody has to notice | [3121](https://stiwarilbj.github.io/BitLearn/#lesson/3121), [3137](https://stiwarilbj.github.io/BitLearn/#lesson/3137) |
+| “Do we need to know that at all?” | What isn’t there can’t be stolen, sold or lost | [3150](https://stiwarilbj.github.io/BitLearn/#lesson/3150), [3156](https://stiwarilbj.github.io/BitLearn/#lesson/3156) |
+
+Practice it on something harmless: how would somebody get a free coffee out of your office machine, and what would you do about it?
+
+### A 45-minute rehearsal
+
+Let your partner open the guide and read the brief to you. If you’re alone, cover the replies and say your part out loud.
+
+| Minutes | What to do | What your partner should hear |
+| --- | --- | --- |
+| 0–5 | Ask what’s valuable, who’d want it, and what has happened before. | One thing that you won’t protect, and why. |
+| 5–10 | Calculate. Move the sliders to your own numbers. | What an attack costs, what it brings, and how often it happens. |
+| 10–25 | Draw the plan in four steps. | For each step: which attack it stops, and which one it doesn’t. |
+| 25–35 | Trouble. Your partner picks a surprise. | What you do in the first ten minutes, and what you leave alone. |
+| 35–45 | Last questions. Name the weak spot yourself. | What’s still possible, and how you’d find out that it happened. |
+
+### Page balance and scope
+
+The course has **441 pages**: 189 with text and a graphic (42.9%), 126 that mix text with something to try (28.6%) and 126 mostly hands-on (28.6%). There are no questions to answer.
+
+The original proposal had 32 lessons, from assets and identity to monitoring and recovery. Identity, access rules and least privilege have found their place in [Scalability, Security and Reliability](README.md#scalability-security-and-reliability), units 6–10, and so have SQL injection, secrets and the supply chain. This course has room for what’s missing there: how codes work from the inside, what browsers do for you, memory mistakes, worms and blackmail, false letters, the night of a break-in, and privacy.
+
+Left for later: proofs about ciphers, elliptic curves in detail, hardware that leaks secrets, and how a law is put into practice. The attacks are explained far enough to defend against them, and every target is made up.
+
+### 1. Who Would Want That?
+
+**Interview** · [Five thousand euros and a vet](https://stiwarilbj.github.io/BitLearn/#labs/security-0) · Do you start with what’s worth protecting, or do you start with a shopping list?
+
+- [Secret, correct, and there](https://stiwarilbj.github.io/BitLearn/#lesson/3094) · Bring *all three* dangers down to 1% or less.
+- [Who’s at the door?](https://stiwarilbj.github.io/BitLearn/#lesson/3095) · Protect the *guest list* so that nobody gets in, for *7 coins* or less.
+- [Make it not worth it](https://stiwarilbj.github.io/BitLearn/#lesson/3096) · Turn it into a *bad* business: the thief has to lose money.
+- [The plan may be public](https://stiwarilbj.github.io/BitLearn/#lesson/3097) · With 30 people or more, keep the doors with the *key* open for at most 10 days.
+- [A tree of ways in](https://stiwarilbj.github.io/BitLearn/#lesson/3098) · Make even the *cheapest* way cost €35 or more.
+- [Locks that annoy people](https://stiwarilbj.github.io/BitLearn/#lesson/3099) · Lock the screens after *3 minutes* or less, and still have at least *22* people without a note.
+- [Put it together · The night before the summit](https://stiwarilbj.github.io/BitLearn/#lesson/3100) · Spend your coins so that as little danger as possible is left: *20* or less.
+
+### 2. Letters Nobody Can Read
+
+**Interview** · [Forty thousand talking thermometers](https://stiwarilbj.github.io/BitLearn/#labs/security-1) · Do you know what encryption doesn’t do, and can you make sure that a number is never used twice?
+
+- [Shift the alphabet](https://stiwarilbj.github.io/BitLearn/#lesson/3101) · Turn the alphabet back until you can *read* the note.
+- [The perfect secret](https://stiwarilbj.github.io/BitLearn/#lesson/3102) · Find keys for *three* different texts.
+- [Never use it twice](https://stiwarilbj.github.io/BitLearn/#lesson/3103) · Read at least *30* of the letters.
+- [Where does chance come from?](https://stiwarilbj.github.io/BitLearn/#lesson/3104) · Get codes until room 12 knows the *next* one. Then change the dice.
+- [Stir it ten times](https://stiwarilbj.github.io/BitLearn/#lesson/3105) · Get *50 or more* different bits at the end.
+- [You can still see the picture](https://stiwarilbj.github.io/BitLearn/#lesson/3106) · Encrypt it so that *no* block looks like another one.
+- [Put it together · Nobody touched it, either](https://stiwarilbj.github.io/BitLearn/#lesson/3107) · Let the bank pay *900 euros or more*. Then add a seal.
+
+### 3. Strangers Who Share a Secret
+
+**Interview** · [Nineteen thousand tickets, no network](https://stiwarilbj.github.io/BitLearn/#labs/security-2) · Do you see what a signature can do here, and what it can’t?
+
+- [A fingerprint for any file](https://stiwarilbj.github.io/BitLearn/#lesson/3108) · Change one character so that *135 bits or more* are different.
+- [Two with the same birthday](https://stiwarilbj.github.io/BitLearn/#lesson/3109) · Find a pair among *65,536* short fingerprints.
+- [A secret agreed in public](https://stiwarilbj.github.io/BitLearn/#lesson/3110) · Make it *more than a million* steps for the listener.
+- [A box that anyone can close](https://stiwarilbj.github.io/BitLearn/#lesson/3111) · Make the listener need *more than 1,000* tries.
+- [Only you could have signed that](https://stiwarilbj.github.io/BitLearn/#lesson/3112) · Find a text that fits Hedda’s signature.
+- [Somebody in the middle](https://stiwarilbj.github.io/BitLearn/#lesson/3113) · Read the PIN, without anybody noticing.
+- [Put it together · The little lock in the address bar](https://stiwarilbj.github.io/BitLearn/#lesson/3114) · Let *both* bad days come, and keep all six conversations secret.
+
+### 4. The Page That Obeys Strangers
+
+**Interview** · [Comments with bold text, please](https://stiwarilbj.github.io/BitLearn/#labs/security-3) · Do you rely on one filter, or do you build it so that one mistake isn’t enough?
+
+- [Tabs that can’t read each other](https://stiwarilbj.github.io/BitLearn/#lesson/3115) · Find a *different* page that may read the bank’s page.
+- [The guest book that gave orders](https://stiwarilbj.github.io/BitLearn/#lesson/3116) · Make all *sixteen* fields stay text.
+- [A list of who may speak](https://stiwarilbj.github.io/BitLearn/#lesson/3117) · Make everything *you* need work, and nothing else.
+- [A button on somebody else’s page](https://stiwarilbj.github.io/BitLearn/#lesson/3118) · Lose *no* money, and don’t make anybody log in twice.
+- [A window over the window](https://stiwarilbj.github.io/BitLearn/#lesson/3119) · Make a visitor delete the account *without noticing*.
+- [The wristband](https://stiwarilbj.github.io/BitLearn/#lesson/3120) · The copy works *4 hours* at most, the open computer not at all, and the guest logs in *4 times* or fewer.
+- [Put it together · A guest book for the whole world](https://stiwarilbj.github.io/BitLearn/#lesson/3121) · All *three* honest entries look right, and no nasty one works.
+
+### 5. When a Program Forgets Its Borders
+
+**Interview** · [The wedding video that kills the player](https://stiwarilbj.github.io/BitLearn/#labs/security-4) · Do you recognize that a crash may be the harmless form of something else?
+
+- [One letter too many](https://stiwarilbj.github.io/BitLearn/#lesson/3122) · Become staff just by typing a *name*. Then switch on the protection.
+- [The way back home](https://stiwarilbj.github.io/BitLearn/#lesson/3123) · Write over the note, and let the *secret letter* catch it.
+- [Move the furniture](https://stiwarilbj.github.io/BitLearn/#lesson/3124) · Use 4,096 places or more, and let somebody *stop* the attack.
+- [A thousand odd letters](https://stiwarilbj.github.io/BitLearn/#lesson/3125) · Find the crash by *keeping* what leads somewhere new.
+- [It copies itself](https://stiwarilbj.github.io/BitLearn/#lesson/3126) · Only *80%* or fewer have the update. Get through the day with at most 12 infected.
+- [A room without a window](https://stiwarilbj.github.io/BitLearn/#lesson/3127) · Get the damage down to 6 or less, with at most *three* rooms.
+- [Put it together · Everything’s locked, and there’s a note](https://stiwarilbj.github.io/BitLearn/#lesson/3128) · Lose two weeks of work at most, *whatever* happens.
+
+### 6. Someone on the Line
+
+**Interview** · [The new bank account](https://stiwarilbj.github.io/BitLearn/#labs/security-5) · Can you think about people and money, and not only about servers?
+
+- [Everyone in the hallway can hear](https://stiwarilbj.github.io/BitLearn/#lesson/3129) · Hide everything except the *film*.
+- [Who told you that address?](https://stiwarilbj.github.io/BitLearn/#lesson/3130) · With 200 false answers each, ask *1,000 times* without being fooled.
+- [A doorman with a list](https://stiwarilbj.github.io/BitLearn/#lesson/3131) · All *six* visitors should be treated right.
+- [A tunnel, and who’s at its other end](https://stiwarilbj.github.io/BitLearn/#lesson/3132) · Nobody should know who you are *and* where you go.
+- [A message from the director](https://stiwarilbj.github.io/BitLearn/#lesson/3133) · All *three* real ones arrive, and no false one looks real.
+- [Say it twice, in two ways](https://stiwarilbj.github.io/BitLearn/#lesson/3134) · With *40* questions or more, keep the thief’s chance at 5% or less.
+- [Put it together · Friday, ten past five](https://stiwarilbj.github.io/BitLearn/#lesson/3135) · Stop all *four*, with at most 40 minutes of work a week.
+
+### 7. Somebody Was Here
+
+**Interview** · [Three hundred alarms before breakfast](https://stiwarilbj.github.io/BitLearn/#labs/security-6) · Do you start with the alarms or with the people who read them, and can you calculate with rare events?
+
+- [The night book](https://stiwarilbj.github.io/BitLearn/#lesson/3136) · Answer all *five* questions.
+- [Ninety-nine percent right](https://stiwarilbj.github.io/BitLearn/#lesson/3137) · At least *half* of the alarms are real, and 85% of the thieves get noticed. Ten thieves at most.
+- [What’s normal here?](https://stiwarilbj.github.io/BitLearn/#lesson/3138) · Notice the thief, *without* a single false alarm.
+- [A room nobody should enter](https://stiwarilbj.github.io/BitLearn/#lesson/3139) · Notice *80%* of the thieves, with at most four false doors.
+- [From the kitchen to the safe](https://stiwarilbj.github.io/BitLearn/#lesson/3140) · From *neither* door does a thief reach the guest list or the copies. Everything that’s needed still works.
+- [Who was in the room at 2:14?](https://stiwarilbj.github.io/BitLearn/#lesson/3141) · Line up all *four* clocks.
+- [Put it together · The first hour](https://stiwarilbj.github.io/BitLearn/#lesson/3142) · The thief is out, the traces are *saved*, and at most 1.5 GB are gone.
+
+### 8. What They Know About You
+
+**Interview** · [A gift for the city: two million bike rides](https://stiwarilbj.github.io/BitLearn/#labs/security-7) · Do you see people in a list without names, and can you still save the competition?
+
+- [The trail you leave](https://stiwarilbj.github.io/BitLearn/#lesson/3143) · Keep your secret, but leave the phone *on*.
+- [The envelope tells enough](https://stiwarilbj.github.io/BitLearn/#lesson/3144) · Split the nine into *three* groups by taking away one.
+- [Followed from shop to shop](https://stiwarilbj.github.io/BitLearn/#lesson/3145) · Visit all *four* websites, and nobody can connect them.
+- [Your browser has a face](https://stiwarilbj.github.io/BitLearn/#lesson/3146) · Hide among at least *10,000* people.
+- [The list without names](https://stiwarilbj.github.io/BitLearn/#lesson/3147) · Nobody’s in a group of fewer than *three*, and no group shares one illness.
+- [One more question](https://stiwarilbj.github.io/BitLearn/#lesson/3148) · Find out what *one* person earns, to the euro.
+- [Put it together · Who was at the clinic?](https://stiwarilbj.github.io/BitLearn/#lesson/3149) · Look at the *night*, and hide the home among at least 100 others.
+
+### 9. Useful Without Knowing
+
+**Interview** · [A calendar that nobody else may read](https://stiwarilbj.github.io/BitLearn/#labs/security-8) · Can you turn a promise into a design, and do you say honestly what it costs?
+
+- [Ask for less](https://stiwarilbj.github.io/BitLearn/#lesson/3150) · Everything still *works*, and the damage is at most 2,400 points.
+- [An honest lie](https://stiwarilbj.github.io/BitLearn/#lesson/3151) · Be off by at most *3 points*, and a “yes” from Ben proves at most 60%.
+- [A little noise](https://stiwarilbj.github.io/BitLearn/#lesson/3152) · Off by at most *3*, and the spy’s right at most 65% of the time, even after ten questions.
+- [Split it among three](https://stiwarilbj.github.io/BitLearn/#lesson/3153) · Two are stolen, two are ill, the safe *opens*, and the thieves know nothing.
+- [Prove it without saying it](https://stiwarilbj.github.io/BitLearn/#lesson/3154) · Catch *Ruben*, who’s pretending. Then be 99.9% sure about Ottilie.
+- [From one phone to the other](https://stiwarilbj.github.io/BitLearn/#lesson/3155) · The thief comes at message *5* or earlier, and can read at most four.
+- [Put it together · The hotel that forgets](https://stiwarilbj.github.io/BitLearn/#lesson/3156) · All *six* wishes are granted, and a thief finds at most one point.
+
 ## Part 40 · Algorithms 1
 
 [Open Algorithms 1](https://stiwarilbj.github.io/BitLearn/#algorithms-1) · [Concept map](https://stiwarilbj.github.io/BitLearn/#map/algorithms-1) · [Visual guide](DESIGN-AND-REFERENCES.md#algorithms-1--2027-01-02) · [About the course](README.md#algorithms-1)

@@ -250,7 +250,7 @@ You don’t need many of them. Five in the right places, next to what’s valuab
     [
       page(
         'The thermometer in the aquarium',
-        `A casino in America had a beautiful aquarium. Its thermometer was connected to the internet, so that somebody could check if the fish were warm enough. In 2017, it became known that somebody had come in through that thermometer and then gone for a walk through the network. In the end, a good part of a database left the building the same way.
+        `A casino in America had a beautiful aquarium. Its thermometer was on the internet, so that somebody could check if the fish were warm enough. In 2017, a security company reported that 10 gigabytes had left the building through the aquarium. A year later, its boss told the rest: thieves had come in through the thermometer, found the list of the guests who bet the most, and pulled it out the same way.
 
 Nobody wanted the thermometer. It was only the smallest open window. What comes after that is called [[lateral movement]]: from room to room, sideways, until there’s something worth taking.`,
         shape(

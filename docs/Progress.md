@@ -48,13 +48,15 @@ Where the project stands and what changed, updated with every change. For the de
 | Robotics and Embedded Systems | 88 | 616 | 42.86% | 28.57% | 28.57% | 88 | 88 |
 | Data Structures | 122 | 854 | 42.86% | 28.57% | 28.57% | 136 | 108 |
 | Algorithms 1 | 111 | 777 | 42.86% | 28.57% | 28.57% | 111 | 111 |
+| Cybersecurity and Privacy | 63 | 441 | 42.86% | 28.57% | 28.57% | 63 | 63 |
 
-All forty courses are complete. There are 3,093 lessons, 21,569 pages, 4,496 programs you can change and run, and 1,299 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
+All forty-one courses are complete. There are 3,156 lessons, 22,010 pages, 4,559 programs you can change and run, and 1,362 simulators. The percentages count all screens of a course. The goal is 40–50% text with a graphic, about 30% mixed and 20–30% hands-on.
 
 ## Still to do
 
 - [ ] Check the Large Language Models text against the research papers listed in the README
 - [ ] Test in Safari and on a real phone
+- [ ] Compare the facts in Cybersecurity and Privacy that come from memory with a source ([list](../DESIGN-AND-REFERENCES.md#cybersecurity-and-privacy--2027-01-02))
 
 ## Log
 
@@ -62,6 +64,7 @@ Newest first.
 
 ### 2027-01-02
 
+- **Cybersecurity and Privacy, a new course.** Part 41 has 63 lessons in nine units about a hotel in which somebody always listens: thinking ahead, secret letters, keys between strangers, web pages, memory mistakes and worms, networks and false letters, the night of a break-in, and privacy. It comes with “Python with a listener”, a practice language with real locks and signatures, 63 new simulators, 63 programs to change, and nine interview cases. [Details](changes/2027-01-02-cybersecurity-and-privacy.md)
 - **Algorithms 1, a new course.** Part 40 has 111 lessons in 14 units about tricks that always work: counting steps, searching, sorting, recursion, graphs, quickest ways, greedy choices, backtracking, and dynamic programming. It’s told backstage in a small magic theater. It comes with “Python, step by step”, a practice language that replays your own program, 111 new simulators, 111 programs to change, and fourteen interview cases. [Details](changes/2027-01-02-algorithms-1.md)
 - **Programs that were stopped say so.** The code editor no longer claims that a stopped program ran without printing anything, and a double-click on Run doesn’t stop the program anymore. [Details](changes/2027-01-02-stopped-programs.md)
 - **Data Structures, a new course.** Part 39 has 122 lessons in 15 units about how to put things away so that you find them again: shelves, chains, lines, lockers, trees, heaps, letters, ranges, maps, groups, sketches, and disks. It’s told in the lost-and-found office of a tram company. It comes with “Python that draws”, a practice language that shows what a program keeps in memory, 108 new simulators, 136 programs to change, and fifteen interview cases. [Details](changes/2027-01-02-data-structures.md)

@@ -206,12 +206,18 @@ async function honest() {
   ]
   const stolen = async () => {
     await page.waitForTimeout(60)
-    await page.goto('https://hotel.example/empty')
     return page.evaluate(() => {
       const was = sessionStorage.stolen === '1'
       sessionStorage.clear()
       return was
     })
+  }
+  // A link that leads somewhere else is only done when that page is there.
+  const follow = async (link) => {
+    const to = await link.evaluate((a) => a.href)
+    if (to === page.url()) return
+    await link.click({ force: true, noWaitAfter: true })
+    if (!to.startsWith('javascript:')) await page.waitForURL((u) => u.href === to)
   }
   for (const [where, [before, after]] of Object.entries(rules.spots))
     for (const [name, [, guard]] of Object.entries(rules.guards))
@@ -220,7 +226,7 @@ async function honest() {
         await show(steal + (where === 'script' ? `<script>${piece}</script>` : piece))
         const it = page.locator({ body: 'p', box: 'input', link: 'a', script: 'html' }[where]).first()
         await it.hover({ force: true })
-        if (where === 'link') await it.click({ force: true, noWaitAfter: true })
+        if (where === 'link') await follow(it)
         assert.equal(await stolen(), rules.runs(where, text), `${name}: ${piece}`)
       }
   // 2. Every combination of the six lines of a policy
@@ -275,8 +281,8 @@ async function honest() {
       for (const entry of entries) {
         const clean = rules.cleaned(entry, { way, attrs: on, links: on })
         await show(steal + clean)
-        for (const x of await page.locator('b, a').all())
-          await x.click({ force: true, noWaitAfter: true, timeout: 3000 }).catch(() => {})
+        for (const b of await page.locator('b').all()) await b.click({ force: true })
+        for (const a of await page.locator('a[href]').all()) await follow(a)
         assert.equal(await stolen(), rules.harmful(clean), way + ' ' + on + ': ' + clean)
       }
 }
