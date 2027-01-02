@@ -63,7 +63,7 @@ say("Room 12", "With this pad, it says", text(xor(secret, invented)))
 say("Room 12", "- And that fits every guess. So I know nothing.")`,
         'Let room 12 “prove” the *opposite*. The guess has to be 12 characters long.',
         '"yes, tonight"     # try "no, tomorrow" ~> "no, tomorrow"',
-        'With this pad, it says “no, tomorrow”',
+        'With this pad, it says no, tomorrow',
       ),
       'Both pads are just 12 random-looking bytes. Nobody can say which one is real. That’s why this cipher is safe against every computer that will ever be built.',
     ),

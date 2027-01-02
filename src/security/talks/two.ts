@@ -71,7 +71,7 @@ export const two: Case[] = [
     steps: [
       [
         'Save marks, and not HTML',
-        'People type **bold** or click a button. We save a small tree: paragraph, bold, link. Everything that isn’t one of our four things is plain text, even if it looks like a script. So there’s nothing in the database that a browser could run.',
+        'People select a word and press “bold.” We save a small tree: paragraph, bold, link. Everything that isn’t one of our four things is plain text, even if it looks like a script. So there’s nothing in the database that a browser could run.',
         4,
         3,
       ],
@@ -164,8 +164,8 @@ export const two: Case[] = [
     model: sim(
       'cyPlaces',
       {},
-      'The same text, in four places. Make at least *fourteen* of the sixteen fields harmless.',
-      'runs<=2',
+      'The same text, in four places. Make at least *fourteen* of the sixteen fields stay text.',
+      'out<=2',
     ),
   },
   {

@@ -210,6 +210,7 @@ print("It dies out" if each_infects < 1 else "It explodes")`,
       html(
         `<p>Breakfast is from 7 to 10.</p>
 
+<!-- Each word after “sandbox” allows one thing. -->
 <iframe sandbox="allow-scripts" srcdoc="
   <h3 style='color: teal'>Cheap boats!</h3>
   <script>

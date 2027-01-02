@@ -103,8 +103,9 @@ function visit(page) {
   jars[jar] = tinyPicture(jars[jar], page)
 }
 
-for (const page of ['news', 'shoes', 'clinic', 'news', 'loans']) visit(page)
-for (const label in notebook) console.log(label, notebook[label].join(', '))`,
+const day = ['news', 'shoes', 'clinic', 'news', 'loans']
+for (const page of day) visit(page)
+for (const name in notebook) console.log(name, notebook[name].join(', '))`,
         'Use a jar of its own for each *page*.',
         "'all'             // try: const jar = page ~> page",
         'visitor-1 news, news',

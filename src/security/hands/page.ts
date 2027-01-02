@@ -44,7 +44,7 @@ export default {
     hands(
       'One text in four places',
       'The guest from room 12 writes four little entries. Your page puts each of them in four places. Choose what happens to the words at each place.',
-      sim('cyPlaces', {}, 'Make all *sixteen* fields harmless.', 'runs<=0'),
+      sim('cyPlaces', {}, 'Make all *sixteen* fields stay text.', 'out<=0'),
       'There isn’t one way to clean a text. What matters is *where* it goes. Good libraries know the place and do the right thing on their own, as long as you don’t go around them.',
     ),
     hands(

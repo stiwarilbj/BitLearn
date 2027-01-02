@@ -31,7 +31,7 @@ Still, there are notes about this day. The tram gate has written down when you p
       ),
       page(
         'Said, done, guessed',
-        `Not everything in such a file comes from you directly. Three kinds are in there.`,
+        `Not everything in such a file comes from you directly. Three kinds of knowledge are in there, and the last one is strange.`,
         choose('What you say|What you do|What they guess', [
           '{} is the smallest part: your name, your birthday, the address for the package. You know about it because you typed it.',
           '{} is much more: when you get up, how long you look at a picture, where you hesitate. You’ve seen none of it, and it’s all true.',
@@ -54,7 +54,7 @@ None of these products is a secret. You can talk about cotton balls with anybody
     [
       page(
         'Who buys a list?',
-        `Most people have never heard of the companies that trade in such lists. They’re called [[data broker]]s.`,
+        `Most people have never heard of the companies that trade in such lists. They’re called [[data broker]]s. Follow one line from hand to hand.`,
         walk(
           'Collect=An app for the weather knows where you are. A game knows when you’re bored. Both sell what they have.|Put together=The broker gets a thousand such lists. The same email or the same phone appears in many of them, and with that, they can be joined.|Sort=“Young parents.” “Worried about money.” “Likes expensive dogs.” One American broker had 3,000 such labels for nearly every adult in the country.|Sell=Shops buy it for advertising. But insurers, landlords and people with bad intentions can buy it, too.',
           (i) =>
@@ -99,7 +99,7 @@ A call to a doctor for women, 20 minutes. Then the mother, 50 minutes. Then a nu
       ),
       page(
         'The outside of the envelope',
-        `Each message has an outside. Somebody has to read it, or it wouldn’t arrive.`,
+        `Each message has an outside. Somebody has to read it, or it wouldn’t arrive. Often, that’s enough to tell a story. Try three.`,
         choose('A letter|An email|A photo', [
           '{} shows who it’s for, where it was mailed, and on which day. The mail carrier needs to know that.',
           '{} shows even more: both addresses, the time to the second, the size, and often the subject line.',
@@ -122,7 +122,7 @@ There’s another reason why agencies and companies like it. A computer doesn’
     [
       page(
         'Can you hide the envelope, too?',
-        `Encrypting the letter is easy by now. The envelope is harder. There are ideas, though.`,
+        `Encrypting the letter is easy by now. The envelope is harder, because somebody has to deliver it. There are ideas, though.`,
         flip(
           'With a lock only=The content is safe. The company in the middle still sees that Ana wrote to Ben at 2:14, and that the answer came after nine seconds.',
           'With the envelope inside=The sender’s name is inside the locked part, so the company only sees: something for Ben. Some messengers do that. But it still knows when Ben’s online.',
@@ -161,7 +161,7 @@ The newspaper and the recipe page don’t know each other. But both have rented 
       ),
       page(
         'How a cookie becomes a tracker',
-        `A cookie is a small note that a website leaves with your browser. That’s a good thing at first.`,
+        `A cookie is a small note that a website leaves with your browser. That’s a good thing at first. Then strangers join in.`,
         walk(
           'For the cart=In 1994, somebody at a browser company needed a way for a shop to remember what’s in your cart. So the browser keeps a note: “visitor 4711.”|For one shop=The note only goes back to the shop that wrote it. The newspaper never gets to see it.|The trick=But a page can contain a picture from somewhere else. The browser fetches it *there*, and there, it can get a note, too.|Everywhere=If the same picture is on ten thousand pages, then the same company gets its own note back ten thousand times. Nobody broke a rule.',
           (i) =>
@@ -192,7 +192,7 @@ The same dot is in many emails, by the way. That’s how a shop knows that you o
     [
       page(
         'What browsers do about it',
-        `For twenty years, all notes were in a single jar. Then the browsers began to change that.`,
+        `For twenty years, all notes were in a single jar. Then the browsers began to change that, each in its own way.`,
         choose('One jar|No jar for strangers|Many jars', [
           '{} for everybody is the old way. The ad company gets the same note back everywhere. Most browsers could still do this in 2018.',
           '{} means: pictures from elsewhere don’t get a note at all. That’s safe, but a few things stop working, such as the payment window inside a shop.',
@@ -224,7 +224,7 @@ So 33 answers are enough to pick anybody out of all humans. Information of this 
       ),
       page(
         'Small things that nobody hides',
-        `A website needs some of these to look right on your screen. Together, they’re a face.`,
+        `A website needs some of these to look right on your screen. None of them is a secret. Together, they’re a face.`,
         choose('your fonts|a circle|your settings', [
           'A page can find out {} by measuring how wide a word becomes. If you’ve ever installed a program for design, you have some that hardly anybody else has.',
           'A page can ask your computer to draw {} and then look at the edges. Different graphics chips round a little differently. You don’t see it, but a program does.',
@@ -247,7 +247,7 @@ A study from 2018 counted only about a third. Phones are more alike than compute
     [
       page(
         'Wear the same coat as everybody else',
-        `There are two ways to hide. One works better than you’d think, and the other one worse.`,
+        `There are two ways to hide. One works better than you’d think, and the other one worse. Look at both of them.`,
         flip(
           'Change all the time=Your browser claims to be a different one each day. But nobody has a phone with 64 processors and a font from 1993. You’re now the one person in the city with a false beard.',
           'Look like the rest=Everybody who uses this browser gives exactly the same answers: same size, same fonts, same time zone. They all know that you’re one of them. They don’t know which.',
@@ -277,7 +277,7 @@ A student, Latanya Sweeney, bought the public list of voters, with name, address
       ),
       page(
         'Which three things say who you are?',
-        `A name is only one way to point at somebody.`,
+        `A name is only one way to point at somebody. A few ordinary things do the job as well, if you put them together.`,
         choose('Birthday, code, gender|Four places|Three searches', [
           '{} are enough for most people in America. According to Sweeney’s estimate, 87 out of 100 can be told apart by them.',
           '{} with the time, from fifteen months of phone data. In 2013, researchers could pick out 95 of 100 people that way, among 1.5 million.',
@@ -300,7 +300,7 @@ Then somebody who knows everything about you finds five lines, and not one. That
     [
       page(
         'Five in a group, and all of them ill',
-        `Having company isn’t always enough.`,
+        `Having company isn’t always enough. It also depends on what the five have in common. Look at two groups in the same list.`,
         flip(
           'A mixed group=Five people in their forties, postal code 20•••. One has an allergy, two have a broken arm, two have migraines. You know that your neighbor’s in there, and that’s all you know.',
           'All the same=Five people in their fifties, postal code 20•••. All five have heart trouble. You can’t say which one is your neighbor. But it doesn’t matter anymore.',
@@ -333,7 +333,7 @@ In January, the average of 21 people is 3,102.40. In February, there are 22, bec
       ),
       page(
         'Three harmless questions',
-        `Each of these is about many people. What do you learn if you have all of them?`,
+        `Each of these is about many people. None of them has a name in it. What do you learn if you have all three?`,
         walk(
           'First=How many people in the house are ill this week? 4. All right.|Second=How many of them don’t work in the kitchen? 3. So one person in the kitchen is ill.|Third=How many people in the kitchen are ill and younger than 60? 0. And only Kaspar’s over 60.|What happened=This is a [[differencing attack]]. Each answer is a sum over a crowd. The attack is in the *space between* the answers.',
           (i) =>
@@ -366,7 +366,7 @@ After the count of 2010, the office itself tried an experiment. It took only its
     [
       page(
         'Can you forbid it?',
-        `You could look at each question and refuse the dangerous ones. Try to write the rule.`,
+        `You could look at each question and refuse the dangerous ones. Try to write the rule. It’s harder than it sounds.`,
         choose('Groups of five|Remember everything|Say no', [
           '{} at least. You’ve seen what that’s worth. Two large groups can differ by one person.',
           '{} that was asked before, and check if the new question adds up to something. With a thousand old questions, no computer can check that in time. And what if two people share the questions?',
@@ -409,7 +409,7 @@ Two months later, a student looked at it more closely. In the middle of a desert
       ),
       page(
         'How a dot gets a name',
-        `You don’t need to be an expert. You need patience and a map.`,
+        `You don’t need to be an expert. You need patience and a map. This is how reporters did it, more than once.`,
         walk(
           'Night=Where’s the dot between midnight and six? That’s the bed. There’s often just one doorbell.|Day=Where is it on weekdays at eleven? That’s the job. Now there’s one person who lives here and works there.|The exception=And on Wednesday at two, it’s somewhere else for an hour. You look it up, and it’s a clinic.|Everything else=From now on, every dot has a name: the bar, the demonstration, the new apartment of somebody else. Backward, too, for years.',
           (i) =>
@@ -438,7 +438,7 @@ In 2019, a newspaper got a file with 50 billion such dots from 12 million phones
     [
       page(
         'What would be enough?',
-        `The next time an app asks where you are, think about what it *needs*.`,
+        `The next time an app asks where you are, think about what it *needs*. That’s often much less than what it asks for.`,
         choose('The weather|A map|A flashlight', [
           '{} is the same for the whole town. So give it the rough place, and only while you’re using it. Phones have offered that for some years.',
           '{} needs to know it exactly, or it can’t lead you. But only now. What does it need your last three years for?',

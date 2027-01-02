@@ -50,7 +50,7 @@ Julius Caesar is said to have written to his generals like this. Text that every
       ),
       page(
         'Only 25 keys',
-        `You don’t need to be a genius to read this without the key. Just try all of them.`,
+        `You don’t need to be a genius to read this without the key. Just try all of them, one after the other.`,
         dial(
           'Places back',
           [1, 8, 1],
@@ -75,7 +75,7 @@ And still, it’s broken in an evening. In the 9th century, al-Kindi described h
     [
       page(
         'What gives a letter away?',
-        `The counts are only the beginning. Language has many habits, and each of them leaves a trace.`,
+        `The counts are only the beginning. Language has many habits, and each of them leaves a trace. Pick one and see what it tells you.`,
         choose('a single letter|a double letter|three letters, again and again', [
           'If {} stands alone, it’s “a” or “I.” There aren’t many others.',
           'If there’s {} at the end of a word, it’s often “ll,” “ss” or “ee.”',
@@ -139,7 +139,7 @@ So you could try every key in the world. You’d find the real message, and also
     [
       page(
         'Why doesn’t everybody use it?',
-        `If there’s a perfect cipher, why is there a whole unit about others? Look at what it costs.`,
+        `If there’s a perfect cipher, why is there a whole unit about others? Look at what it costs, and at what people use instead.`,
         flip(
           'What you get=Nobody can ever read it. Not in a thousand years, and not with any computer.',
           'What you pay=The pad has to be as long as everything you’ll ever say. To send a film, you first have to bring a film full of random numbers to your friend’s house.',
@@ -175,7 +175,7 @@ Starting in 1943, a small American team looked through piles of old telegrams an
       ),
       page(
         'The pad cancels out',
-        `Why is a second use so bad? Put the two secret letters together with XOR, and see what’s left.`,
+        `Why is a second use so bad? Put the two secret letters together with XOR, step by step, and see what’s left.`,
         walk(
           'Letter one=The first text, with the pad on top.|Letter two=The second text, with the same pad on top.|Both together=The pad is in there twice, and twice is the same as not at all. What’s left is only text on text.',
           (i) =>
@@ -209,7 +209,7 @@ Starting in 1943, a small American team looked through piles of old telegrams an
     [
       page(
         'Has this happened since?',
-        `The rule is simple. You’d think that it never goes wrong anymore.`,
+        `The rule is simple. You’d think that it never goes wrong anymore. But computers reuse pads, too, and usually without anybody noticing.`,
         choose('Wi-Fi in 1999|an office program in 2005|Wi-Fi in 2017', [
           'With {}, the number in front of each packet was so short that it came back after a few hours on a busy network. This is one of the reasons why WEP is dead.',
           'With {}, every saved version of a document was locked with the same stream. Two versions of one file were enough.',
@@ -242,7 +242,7 @@ Computers are worse. They do exactly what they’re told, every time. Ask one fo
       ),
       page(
         'Two kinds of dice',
-        `Every programming language has both, and they look nearly the same. Here’s what’s different.`,
+        `Every programming language has both, and they look nearly the same. Both print numbers that seem random to you. Here’s what’s different.`,
         flip(
           'For games=It starts with one number, the [[seed]], and calculates all others from it. It’s fast, and the same seed always gives the same row. Great for a game or a test.',
           'For keys=It takes real noise from the system. Even if you’ve seen a million numbers, you don’t know anything about the next one.',
@@ -266,7 +266,7 @@ The keys had 2,048 bits and looked wonderful. But of each kind, there were only 
     [
       page(
         'How many coins are in it?',
-        `Count in coin tosses. Each bit doubles the work for somebody who has to try them all.`,
+        `Count in coin tosses. Each bit doubles the work for somebody who has to try them all. How many are enough?`,
         dial(
           'Bits of real chance',
           '17|*40|64|128',
@@ -303,7 +303,7 @@ The most widely used recipe is [[AES]]. It takes a block of 16 bytes, lays them 
       ),
       page(
         'The four moves',
-        `Watch one byte that’s different, and where the difference goes.`,
+        `One round of AES does the same four things each time. Watch one byte that’s different, and where the difference goes.`,
         walk(
           'Swap=A fixed table says what each byte becomes. Close neighbors end up far apart. This is the only move that can’t be written as a simple sum, and without it, AES would fall apart.|Shift=The second row goes one place to the left, the third one two, the fourth one three. Now the bytes of each column live in four different columns.|Mix=Each column is stirred. What was in one byte is now in four.|Add=XOR with a part of the key. Only this move depends on the secret.',
           (i) =>
@@ -337,7 +337,7 @@ Change a single bit of the text, and about half of the 128 bits are different. T
     [
       page(
         'Could you try all the keys?',
-        `The shortest AES key has 128 bits. Let’s see how far you get.`,
+        `The shortest AES key has 128 bits. Let’s see how far you get if you simply try one after the other.`,
         choose('one laptop|all computers on earth|a much better computer', [
           'With {} that tries a billion keys per second, you’d need ten thousand billion billion years.',
           'With {}, let’s say ten billion of them, it’s still about a thousand billion years. The universe is 14 billion years old.',
@@ -388,7 +388,7 @@ You also get something for free. To read block 5,000 of a film, you don’t need
     [
       page(
         'Where else you can see the bird',
-        `It isn’t only about pictures. Wherever something repeats, this way of locking gives it away.`,
+        `It isn’t only about pictures. Wherever something repeats, this way of locking gives it away. Nobody needs the key for that.`,
         choose('salaries in a table|passwords|an order form', [
           'With {}, equal amounts look equal. You don’t know how much your colleague gets, but you know that it’s as much as you.',
           'With {}, everybody who chose the same one has the same entry. In 2013, a company lost about 150 million records that looked like this. People solved them like a crossword.',
@@ -450,7 +450,7 @@ Today you take both in one piece. It’s called [[authenticated encryption]], an
     [
       page(
         'What the seal doesn’t see',
-        `Nobody can change the letter now. But somebody can keep it, and send it again.`,
+        `Nobody can change the letter now. But somebody can keep it, and send it again. The seal still fits, because nothing was changed.`,
         choose('again tomorrow|in a different order|to somebody else', [
           'If “open room 214” arrives {}, the seal is perfect. So put a number or a time inside, and never accept the same one twice.',
           'If two letters arrive {}, each of them is fine on its own. Count them, and seal the number along with the text.',

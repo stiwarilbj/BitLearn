@@ -269,7 +269,7 @@ for number, box in enumerate(sent[:2], 1):
       'The backup tapes lie far away, and nobody can change single lines on them. But if each guest has a key of their own, there’s a trick.',
       hall(
         `keys = {"Ana": new_key(), "Ben": new_key()}
-tape = {name: lock(name + " stayed in room 7", keys[name]) for name in keys}
+tape = {name: lock(name + " had room 7", keys[name]) for name in keys}
 
 def forget(name, how="record"):    # try how="key"
     if how == "record":

@@ -147,16 +147,16 @@ That’s a comforting thought. You don’t have to make a break-in *impossible*.
       ),
       page(
         'The same lock, twice',
-        `A good lock takes an expert three hours. Is that a lot? Change what’s behind it.`,
+        `A good lock takes an expert three hours. Is that a lot? It depends on what’s behind the door. Change the prize.`,
         dial(
           'Prize in euros',
           '90|900|*9000|90000',
           (n) =>
             n < 1000
-              ? `For **€${n.toLocaleString('en-US')}**, nobody works through three hours at night. The lock is more than good enough.`
+              ? 'For {} euros, nobody works through three hours at night. The lock is more than good enough.'
               : n < 20000
-                ? `For **€${n.toLocaleString('en-US')}**, three hours are a good hourly wage. This lock needs a friend: a camera, or Henrike.`
-                : `For **€${n.toLocaleString('en-US')}**, somebody brings two experts and a van. Three hours are nothing. Don’t keep it here at all.`,
+                ? 'For {} euros, three hours are a good hourly wage. This lock needs a friend: a camera, or Henrike.'
+                : 'For {} euros, somebody brings two experts and a van. Three hours are nothing. Don’t keep it here at all.',
           (n) => ({
             ...shape(
               bars(
@@ -217,7 +217,7 @@ Which one would you buy? In 1883, a Dutch linguist named Auguste Kerckhoffs wrot
       ),
       page(
         'What happens after a leak?',
-        `Somebody always talks at some point. So the interesting question is how long it takes until everything’s fine again.`,
+        `Somebody always talks at some point. So the interesting question is how long it takes until everything’s fine again. Compare two kinds of secrets.`,
         flip(
           'The plan leaks=New locks for 63 doors, and somebody has to invent them first. That takes three months, if it goes well.',
           'A key leaks=A new key for that door, before lunch. The plan stays as it is.',
@@ -273,7 +273,7 @@ Turn it around. Write down what a thief *wants*, and draw it at the top. Below i
       ),
       page(
         'One is enough, or both',
-        `There are two kinds of branches. It makes a big difference which one you’re looking at.`,
+        `There are two kinds of branches, and it makes a big difference which one you’re looking at. Look at both, one after the other.`,
         flip(
           'One is enough=Pay somebody *or* lie to somebody. The thief takes the cheaper one. So you have to close both.',
           'Both are needed=Be alone at the desk *and* know the password. The prices add up. So it’s enough if you close one of them.',
@@ -310,7 +310,7 @@ What arrives at the top is what a break-in costs you. And the way down along the
       ),
       page(
         'When to stop',
-        `You could go on forever. Four rules keep the drawing useful.`,
+        `You could go on forever, down to the brand of the crowbar. Nobody would ever read that. Four rules keep the drawing useful.`,
         steps(
           'One tree for each goal, not one for everything|Stop when a leaf has a price|Work on the cheapest way, then draw it again|Look at it once a year, because prices fall',
         ),
@@ -331,7 +331,7 @@ Who made a mistake here? It’s tempting to say: the cooks. But a rule that gets
       ),
       page(
         'A new password every month?',
-        `For many years, this was a rule in nearly every company. Then somebody looked at what people really do.`,
+        `For many years, this was a rule in nearly every company. Then somebody looked at what people really do. Follow one password through the months.`,
         walk(
           'January=“Marabou2026!” It took a while to think of it, and it’s long enough.|February=“Marabou2026!!” Well, it’s different.|March=“Marabou2026!!!” You can see where this is going. So can a thief who knows one of them.|Today=The American agency NIST advises against such a rule. Change a password when there’s a reason, such as a leak. And make it long.',
           (i) =>
@@ -363,7 +363,7 @@ So treat those minutes like money. Spend them where they help the most, and stop
     [
       page(
         'Make the safe way the short way',
-        `The best rules are those that nobody notices. Try three of them.`,
+        `The best rules are those that nobody notices, because following them is less work than breaking them. Try three of them.`,
         choose('door|password|report', [
           'The {}: put a small table outside, and a card reader that works through a wet apron. The chair goes back to the kitchen.',
           'The {}: give people a program that remembers their passwords. Now a random one with 20 letters is *less* work than “Marabou.”',
@@ -372,7 +372,7 @@ So treat those minutes like money. Spend them where they help the most, and stop
       ),
       page(
         'A test for each new rule',
-        `Before you introduce one, spend a shift with the people it’s for. Then answer these questions honestly.`,
+        `Before you introduce one, spend a shift with the people it’s for. Carry their trays, open their doors. Then answer these questions honestly.`,
         table(
           'Question|A bad sign\nHow often a day?|more than ten times\nWhat does it cost each time?|more than a few seconds\nWhat happens when it fails?|“then I can’t work”\nWhat’s the easiest way around it?|you can think of one right away',
         ),

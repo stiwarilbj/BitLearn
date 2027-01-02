@@ -109,7 +109,7 @@ Or is it? With 23 people, the chance is already more than a half. It feels wrong
       ),
       page(
         'Count the pairs',
-        `The cake isn’t about the number of guests. It’s about the number of pairs.`,
+        `The cake isn’t about the number of guests. It’s about the number of pairs, and those grow much faster. Invite a few more.`,
         dial(
           'Guests',
           [5, 50, 23],
@@ -170,7 +170,7 @@ In 1976, Whitfield Diffie and Martin Hellman described something that sounds lik
       ),
       page(
         'It works with paint',
-        `Mixing two colors is easy. Getting them apart again is hopeless. Follow the cans.`,
+        `Mixing two colors is easy. Getting them apart again is hopeless. That’s all you need for a shared secret. Follow the cans.`,
         walk(
           'A common color=Both agree on yellow. Everybody may know that.|A secret one=Ana picks red, and Ben picks blue. They tell nobody.|Mix and swap=Each mixes the secret color with yellow, and sends the mixture. The listener sees orange and green.|Add your own=Ana adds red to the green, and Ben adds blue to the orange. Both have all three colors in the can now, and get the same brown.',
           (i) =>
@@ -206,7 +206,7 @@ Ana does this 6 times and says “8.” How many times was it? You’d have to t
     [
       page(
         'Why do they both get the same?',
-        `It looks like magic, but there’s only one small rule behind it.`,
+        `It looks like magic, but there’s only one small rule behind it: it doesn’t matter in which order you take your turns.`,
         flip(
           'Ana’s way=Ben’s 5 has been multiplied 15 times already. Ana does it 6 more times with the result. That’s 5, multiplied 15 × 6 times.',
           'Ben’s way=Ana’s 5 has been multiplied 6 times already, and Ben does it 15 times with that. That’s 5, multiplied 6 × 15 times. The same number.',
@@ -274,7 +274,7 @@ In 1977, a magazine printed a number with 129 digits and a secret message locked
     [
       page(
         'Slow locks, quick locks',
-        `So why not use this for everything? Because it’s slow, and because only short messages fit inside.`,
+        `So why not use this for everything? Because it’s slow, and because only short messages fit inside. Put both kinds next to each other.`,
         flip(
           'Everything with RSA=A film would have to be cut into millions of pieces, and each of them would need a huge multiplication. It’d take hours.',
           'Only the key=Ana makes a fresh key for AES, 32 bytes long. Only *that* goes into the slow box. The film is locked with the quick cipher. This is called *hybrid encryption*, and everybody does it this way.',
@@ -286,7 +286,7 @@ In 1977, a magazine printed a number with 129 digits and a secret message locked
       ),
       page(
         'Two ways to start a conversation',
-        `You know two methods now. Both solve the same problem, and it’s worth knowing what makes them different.`,
+        `You know two methods now. Both solve the same problem, and it’s worth knowing what makes them different. Nearly every website agrees on a key today.`,
         table(
           'Question|Agree on a key|A box with a lock\nWho makes the key?|both together|one side\nDo both have to be there?|yes, or leave a half behind|no\nIf the long-lived key is stolen|old talks stay secret|old talks can be read\nGood for|calls, web pages|letters, backups',
         ),
@@ -310,7 +310,7 @@ Now turn the two keys around. Kaspar calculates something with the *private* key
       ),
       page(
         'What’s being signed?',
-        `Nobody signs the whole contract with these huge numbers. Look at what really happens.`,
+        `Nobody signs the whole contract with these huge numbers, because that would take far too long. Look at what really happens.`,
         walk(
           'Fingerprint=The contract becomes 32 bytes.|Sign=The private key turns these 32 bytes into a signature of 64 bytes.|Send=Contract and signature travel together. Neither of them has to be secret.|Check=The other side takes the fingerprint again, and asks: does this signature fit this number and this public key? Yes or no.',
           (i) =>
@@ -339,7 +339,7 @@ With two signatures and a bit of school math, they calculated the maker’s priv
     [
       page(
         'What does it prove?',
-        `A signature proves less than people think. Point at a claim.`,
+        `A signature proves less than people think. It knows something about a key, and nothing about a person. Point at a claim.`,
         choose('the text is unchanged|this key was used|Kaspar wanted this', [
           'That {}? Yes. One changed comma, and it doesn’t fit anymore.',
           'That {}? Yes. Nobody else can make a signature that fits this public key.',
@@ -443,7 +443,7 @@ This is [[TLS]], the “s” in https. In the current version, from 2018, both s
       ),
       page(
         'Who sees what?',
-        `Go through the first messages, and look at them with the eyes of room 12.`,
+        `Go through the first messages, and look at them with the eyes of room 12. At which point does it go dark?`,
         walk(
           'Hello=Ana’s fresh half, and the name of the website. Both are still in the open.|Hello back=The bank’s fresh half. From now on, both have the key, and the rest is locked.|Papers=Certificate and signature. They’re locked already, so the guest can’t even read which certificate it is.|Talk=The question and the answer. The guest sees how long they are, and when they come.',
           (i) =>

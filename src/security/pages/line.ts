@@ -21,7 +21,7 @@ In 2010, somebody published a small add-on for a browser. In a café with open W
       ),
       page(
         'The lock in the address bar',
-        `Nearly every page begins with https today. What does room 12 still get?`,
+        `Nearly every page begins with https today, and that’s a great thing. But what does room 12 still get to see?`,
         choose('The words|The name|The time|The amount', [
           '{} on the page are gone. Passwords, messages, pictures: nothing but noise.',
           '{} of the website is usually still there, because your computer asks for the address, and because the first greeting says whom it’s for.',
@@ -44,7 +44,7 @@ With older systems, a guest who knew the password and heard your phone say hello
     [
       page(
         'The twin in the lobby',
-        `Room 12 doesn’t have to listen from outside. There’s a more comfortable way.`,
+        `Room 12 doesn’t have to listen from outside. There’s a more comfortable way, and it only takes a small box in a backpack.`,
         walk(
           'A name=Room 12 sets up a small router, and calls it “Hotel Marabou,” too. Anybody may choose any name.|A familiar voice=Your phone knows that name. It takes the one with the stronger signal, without asking you.|In the middle=Now everything you send goes through room 12 first. It can listen, and also answer.|And the lock?=The false router can’t prove that it’s your bank. Your browser shows a large warning. *That’s* the moment to stop.',
           (i) =>
@@ -93,7 +93,7 @@ Who was that? The voice doesn’t say. And your computer writes the answer down,
       ),
       page(
         'Three questions that believe anybody',
-        `Your computer doesn’t only ask for websites. It’s the same kind of trust each time.`,
+        `Your computer doesn’t only ask for websites. It asks for two other things as well, with the same kind of trust each time.`,
         choose('a name|a neighbor|the network itself', [
           'For {}, it asks a server: where’s `bank.example`? The false answer sends you to a false bank.',
           'For {}, it calls into the local network: who’s the router here? If room 12 answers, everything for the internet goes through room 12.',
@@ -116,7 +116,7 @@ For many years, this number had 16 bits, so 65,536 possibilities. It sounded lik
     [
       page(
         'Who can hear the question?',
-        `A secret number helps against some attackers, and against others, it’s useless.`,
+        `A secret number helps against some attackers, and against others, it’s useless. It depends on where they’re sitting when you ask.`,
         flip(
           'Somebody far away=They only know *that* you’re asking. They send thousands of answers and hope. With two random numbers, they’d need luck for years.',
           'Somebody in the hallway=They hear the question, with its number. They simply copy it. Against them, only a signature helps, or an encrypted line to a server that you trust.',
@@ -217,7 +217,7 @@ That’s a [[virtual private network]], or VPN: an encrypted line to somebody wh
       ),
       page(
         'Two very different tunnels',
-        `The same technology is used for two things that have little to do with each other.`,
+        `The same technology is used for two things that have little to do with each other. Ads like to mix them up.`,
         flip(
           'Into the office=Hedda works from home and needs the booking system, which isn’t on the internet. The tunnel ends *inside* the hotel. Both ends belong to people who trust each other.',
           'Out into the world=An app for three euros a month promises “military-grade security.” The tunnel ends at a company you’ve never met. You trust it with everything that your provider saw before.',
@@ -241,7 +241,7 @@ In a hallway full of strangers, or in a country that punishes people for reading
     [
       page(
         'Cut the knowledge in pieces',
-        `What if nobody had to be trusted? Send your letter through three strangers who don’t know each other.`,
+        `What if nobody had to be trusted? Send your letter through three strangers who don’t know each other. Each one learns very little.`,
         walk(
           'Pack=You put the letter into three envelopes, one inside the other, each locked for a different helper.|First helper=Sees you, opens the outer one, and finds the address of the second helper. Nothing more.|Second helper=Sees only the two others. It doesn’t know who began or where it ends.|Third helper=Sees the clinic, and has no idea who’s writing.',
           (i) =>
@@ -286,7 +286,7 @@ This is [[phishing]]: a letter that pretends to come from somebody you trust. An
       ),
       page(
         'How it gets you to hurry',
-        `These letters are bad at facts and good at feelings. Each one pulls the same few strings.`,
+        `These letters are bad at facts and good at feelings. Each one pulls the same few strings. Learn to notice the pull.`,
         choose('A boss|A deadline|A secret|A gift', [
           '{} is somebody you don’t want to keep waiting. So you don’t ask.',
           '{} means: “in one hour, your account will be closed.” You act before you’ve read it twice.',
@@ -309,7 +309,7 @@ Large mail companies read these three lines. Since 2024, they’ve demanded them
     [
       page(
         'The name next door',
-        `Now nobody can use your exact name anymore. So they register one of their own. Look closely.`,
+        `Now nobody can use your exact name anymore. So they register one of their own that looks like it. Look very closely.`,
         choose('rnarabou.example|marabou-booking.example|marabou.example.pay.example', [
           '{} begins with an r and an n. In a small font, that’s an m.',
           '{} could be real! It’s a completely different name, though, and anybody can buy it for ten dollars.',
@@ -370,7 +370,7 @@ The thief got in, and from there, nearly everywhere. Nobody had broken any encry
     [
       page(
         'Say what it’s about',
-        `“Confirm?” is a bad question, because you can’t see what you’re saying yes to. Compare these two.`,
+        `“Confirm?” is a bad question, because you can’t see what you’re saying yes to. At night, half asleep, nobody asks. Compare these two.`,
         flip(
           'Is that you?=You just wanted to log in somewhere anyway. Or did you? It’s quicker to press yes than to think about it.',
           'Pay 5,000 euros to room 12?=You see at once that something’s wrong, even at two in the morning, and even if your computer shows something completely different.',

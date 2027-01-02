@@ -81,7 +81,7 @@ Nobody knows exactly. Maybe ten, in 10,000 logins. Then let’s count. The alarm
       ),
       page(
         'The crowd makes the mistakes',
-        `The alarm is always the same. Only the number of thieves changes. What does it mean when it rings?`,
+        `The alarm is always the same. Only the number of thieves changes. What does it mean when it rings? Make them rarer.`,
         choose('1,000|100|10|1', [
           'With {} thieves among 10,000, nine of ten alarms are real. Everybody loves this alarm.',
           'With {}, half of them are real. That’s still worth getting up for.',
@@ -105,7 +105,7 @@ They weren’t lazy. Alarms came all day long, and nearly all of them were for n
     [
       page(
         'Three ways out',
-        `You can’t order more thieves. But you can change what’s being asked.`,
+        `You can’t order more thieves, and you wouldn’t want to. But you can change what’s being asked, and how loud the answer is.`,
         choose('Two signs|A better crowd|A cheap reaction', [
           '{} have to fit: a strange country *and* a download at night. Each one alone happens all the time. Together, they almost never do.',
           '{} helps, too. Don’t look at all logins, but only at those to the safe. There, thieves are a much larger share.',
@@ -137,7 +137,7 @@ Nobody has given Henrike a list of dangerous sounds. It’s the other way around
       ),
       page(
         'What’s normal depends on who you are',
-        `The same number can be boring for one person and alarming for another.`,
+        `The same number can be boring for one person and alarming for another. So one limit for everybody will always be wrong.`,
         choose('600 MB|3 a.m.|a login from Oslo', [
           '{} in a night is an ordinary Tuesday for Hedda, who does the accounts. For Paloma, it’s fifteen times as much as usual.',
           '{} is the middle of the workday for Henrike. For Kaspar, it would be the first time in nine years.',
@@ -160,7 +160,7 @@ So an odd night isn’t proof. It’s a reason to look, and the best next step i
     [
       page(
         'The patient thief',
-        `If you know how the alarm learns, you can teach it something wrong.`,
+        `If you know how the alarm learns, you can teach it something wrong. All it takes is time. Watch somebody do it.`,
         walk(
           'First week=Paloma’s account usually takes 40 megabytes a night. The thief takes 50. Nobody notices.|Second week=Now 60. The program adjusts: ah, that’s how much Paloma needs these days.|Fourth week=100, then 150. Each step is small, and the picture of “normal” moves along.|Tenth week=Now it’s 600, and the alarm is silent. It was never fooled in one night. It was *raised*.',
           (i) =>
@@ -204,7 +204,7 @@ So when it rings, somebody’s looking for something that isn’t theirs. No sta
       ),
       page(
         'What can you use as bait?',
-        `It doesn’t have to be a whole computer. Small things often work better.`,
+        `It doesn’t have to be a whole computer. Small things often work better, and they cost nothing. Here are four of them.`,
         choose('a file|a guest|a password|a link', [
           'Put {} called “passwords 2027” on the shared drive. Whoever opens it sends you a message.',
           'Add {} who doesn’t exist, with an email address that’s used nowhere else. If mail arrives there, your list has been sold.',
@@ -227,7 +227,7 @@ So the astronomer wrote a whole folder of boring documents about a secret defens
     [
       page(
         'Bait that doesn’t work',
-        `It sounds so easy that people get it wrong.`,
+        `It sounds so easy that people get it wrong. A bait has to be found, and it has to be believed.`,
         flip(
           'Too clever=A whole false hotel with forty rooms. It took three months to build, it’s out of date, and it has a hole through which a thief gets into the real one.',
           'Too quiet=The door has a bell. It rings in a mailbox that nobody has opened since March. Bait without somebody who *comes* is only a strange closet.',
@@ -260,7 +260,7 @@ Nobody wanted the thermometer. It was only the smallest open window. What comes 
       ),
       page(
         'Walk along with the thief',
-        `The first computer is almost never the one they want. Each room has something that opens the next one.`,
+        `The first computer is almost never the one they want. Each room has something that opens the next one. Follow the trail.`,
         walk(
           'The card reader=An old device in the kitchen, never updated. From here, you can see everything else. Why, actually?|Hedda’s computer=It shares a folder with the whole house. Inside, there’s a table with phone numbers and a few passwords.|Samir’s key=Samir repaired something on this computer last week, and the login is still in its memory. Now the thief is Samir.|The guest list=Samir may do everything. So the thief may, too.',
           (i) =>
@@ -297,7 +297,7 @@ In a network, it’s the same idea: the kitchen here, the office there, the gues
     [
       page(
         'The keys make the longest jumps',
-        `Walls help against walking. They don’t help if somebody has the master key. Where do thieves find keys?`,
+        `Walls help against walking. They don’t help if somebody has the master key. So where do thieves find keys? In three places, mostly.`,
         choose('in memory|in a file|everywhere the same', [
           'A computer keeps them {} after somebody has logged in. So a person with great rights should never log in on a computer where others read mail.',
           'Somebody saved them {} called “do not delete.” Every thief searches for the word “password” first.',
@@ -329,7 +329,7 @@ A door lock, a camera, the Wi-Fi, a file that was “last opened at 2:16.” Eac
       ),
       page(
         'Every clock tells its own time',
-        `Before you build a story from times, ask each clock how it knows.`,
+        `Before you build a story from times, ask each clock how it knows. There are three usual reasons why two clocks disagree.`,
         choose('too slow|another zone|daylight saving', [
           'The camera is {}. It was set once, when it was installed, and loses a minute a month. After a year, it’s eleven minutes behind.',
           'The Wi-Fi uses {}. Many devices write down the time in London, because that never changes. That’s good, as long as you know about it.',
@@ -352,7 +352,7 @@ Lay the four diaries next to each other so that this moment is on one line. Now 
     [
       page(
         'First copy, then look',
-        `Looking changes things. Open a file, and it says “last opened: just now.” The old time is gone.`,
+        `Looking changes things. Open a file, and it says “last opened: just now.” The old time is gone. So do it this way.`,
         walk(
           'Hands off=Don’t click around. Write down what you see, or take a photo of the screen.|Memory first=What’s in memory disappears with the power. So copy that first, and the disk after it.|Seal it=Take a fingerprint of the copy, and write it down together with a colleague. Later, you can show that nobody has changed anything.|Only now=Work with the *copy*. If you break something, make a new one. The original stays in the drawer.',
           (i) =>
@@ -394,7 +394,7 @@ Wait. Most damage in the first hour doesn’t come from the thief. It comes from
       ),
       page(
         'Three good ideas that go wrong',
-        `Each of these feels right. Look at what happens next.`,
+        `Each of these feels right at three in the morning, and each of them makes it worse. Look at what happens next.`,
         choose('Restart it|Write to everybody|Change one password', [
           '“{}!” The thief’s program only lived in memory. Now you’ll never know what it did. And ten minutes later, its starter brings it back.',
           '“{}!” The mail system is theirs, too. Now they know that you know, and they delete what they still can.',
@@ -420,7 +420,7 @@ And talk outside the house: by phone, or in a chat that isn’t connected to the
     [
       page(
         'Who has to know?',
-        `At 4:00, it’s quiet again. 1.2 gigabytes are gone, and it was the guest list. What now?`,
+        `At 4:00, it’s quiet again. 1.2 gigabytes are gone, and it was the guest list. Would you rather keep that to yourself?`,
         flip(
           'Say nothing=Maybe nobody will notice. Then the list turns up for sale in June. Now it’s in the newspaper, and the question isn’t “How did it happen?” anymore, but “Why did you hide it?”',
           'Say it=“Somebody has copied names and dates of stay. No card numbers. We’ve closed the hole. This is what you can do.” Unpleasant, for a week. In Europe, the authorities have to hear about it within 72 hours.',

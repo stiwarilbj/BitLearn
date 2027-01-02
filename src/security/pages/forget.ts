@@ -45,7 +45,7 @@ So you have to know where copies go *before* you make them. Each list gets a dat
     [
       page(
         'Time works for you or against you',
-        `How much can somebody steal tonight? It depends on a date.`,
+        `How much can somebody steal tonight? It depends on a date, and on whether anybody ever cleans up. Look at the same hotel twice.`,
         flip(
           'Never deleted=Twenty guests arrive each day. After ten years, there are 73,000 in the file. Most of them have long forgotten the hotel, and they’ll be surprised by the letter.',
           'After 30 days=There are never more than 600 in there, no matter how old the hotel gets. The pile doesn’t grow anymore.',
@@ -83,7 +83,7 @@ In 1965, a statistician had an idea. Give each guest a coin and turn around. Hea
       ),
       page(
         'Count it back',
-        `A hundred guests, and 30 of them have taken one. Follow them through the coins.`,
+        `A hundred guests, and 30 of them have taken one. None of the answers can be trusted. Follow them through the coins.`,
         walk(
           'The honest half=50 guests get heads and tell the truth. Of these, 15 say yes.|The other half=50 get tails. They toss again, and about 25 of them say yes, no matter what they did.|Together=15 and 25 make 40 yeses. That’s what the director sees.|Backward=The director knows about the coins. So: 40 minus 25 is 15, and that was only half of the guests. Times two, and it’s 30. That’s the right number, and nobody has confessed.',
           (i) =>
@@ -116,7 +116,7 @@ So you don’t have to trust anybody: not the company, not its employees, not a 
     [
       page(
         'The price is a crowd',
-        `Coins even each other out, but only if there are many of them.`,
+        `Coins even each other out, but only if there are many of them. So how many people do you have to ask?`,
         choose('10 people|1,000 people|a million people', [
           '{} are far too few. If eight coins happen to land on heads, then the result is nonsense.',
           'With {}, the result is usually off by about three points. That’s enough for towels.',
@@ -149,7 +149,7 @@ You remember the trick with the two averages. Each exact number has such a weak 
       ),
       page(
         'The same answer, with or without you',
-        `That’s the whole idea, and you can say it in one sentence.`,
+        `That’s the whole idea, and you can say it in one sentence. It doesn’t promise secrecy. It promises that you make no difference.`,
         choose('With you|Without you|The difference', [
           '{} in the list, the answer is probably somewhere between 9 and 15.',
           '{}, it’s probably somewhere between 8 and 14. Nearly the same.',
@@ -181,7 +181,7 @@ There’s no right setting that could be calculated. It’s a decision: how much
     [
       page(
         'The budget',
-        `Each answer gives away a little. If you ask twice, it’s twice as much. So you need a budget.`,
+        `Each answer gives away a little. If you ask twice, it’s twice as much. So you need a budget. Watch how quickly it’s gone.`,
         walk(
           'Full=The hotel decides: in total, no more than 1. That’s the budget for the whole list of guests.|First question=“How many are ill?” costs 0.3. What’s left is 0.7.|Second question=“How many come from Norway?” costs 0.3 as well. 0.4 is left.|Empty=After two more questions, there’s nothing left. Now the program doesn’t answer anymore, not even the director. It’s hard to accept, and it’s the only honest way.',
           (i) => shape(bars(['left:10=', 'left:7=', 'left:4*', 'left:0!'][i], undefined, 10)),
@@ -212,7 +212,7 @@ Nobody has it. In two buildings, far apart, there’s a copy in a safe, and it t
       ),
       page(
         'Cutting it up doesn’t work',
-        `The code is 7743. You could give Ana the 77 and Ben the 43. What’s wrong with that?`,
+        `The code is 7743. You could give Ana the 77 and Ben the 43. What’s wrong with that? Think about Ana’s evening.`,
         flip(
           'Cut up=Ana only has to try 100 numbers now, and not 10,000. The half is already most of the secret. And if Ben loses the note, the safe stays shut forever.',
           'Split properly=Ana gets a completely random number, 2918. Ben gets what’s missing: 4825. Together, it’s 7743. And each of the two alone has a random number that fits *every* code.',
@@ -246,7 +246,7 @@ Somebody with *one* point knows nothing: through one point, there are lines in e
     [
       page(
         'Calculating with pieces',
-        `It gets even better. You can *work* with the pieces without putting them together.`,
+        `It gets even better. You can *work* with the pieces without putting them together. Three people can add up their wages that way.`,
         walk(
           'Split=Each of three people cuts their wage into three random pieces.|Hand out=One piece stays, and the others go to the other two. Each piece looks like dice.|Add=Everybody adds up the three pieces in front of them. That’s still a random number.|Put together=Only now do they say their sums aloud and add them. The randomness cancels out, and what’s left is the sum of the wages.',
           (i) =>
@@ -315,7 +315,7 @@ So there are always three steps. First, you commit yourself. Then comes a questi
     [
       page(
         'What could you do with it?',
-        `It sounds like a game. But think of all the places where you show too much.`,
+        `It sounds like a game. But think of all the places where you show too much, just to prove one small thing.`,
         choose('Over 18|Enough money|The right person', [
           '{}? The bar sees “yes,” with a signature from the city. Not your birthday, not your name, and the city doesn’t find out that you were at a bar. Europe’s building that into digital ID cards right now.',
           '{} for the apartment? The landlord sees: “earns more than three times the rent.” Not how much, and not where.',
@@ -374,7 +374,7 @@ The small one turns with *each message*. The new key is a fingerprint of the old
     [
       page(
         'Is it really Ben?',
-        `The company hands out the locks. So what if it hands out a wrong one?`,
+        `The company hands out the locks. So what if it hands out a wrong one? Nothing on the screen would look different.`,
         choose('A lock from Ben|A lock from the company|The number', [
           '{} is what Ana expects. Then it’s all good.',
           '{} could have Ben’s name on it. Ana writes, the company opens it, reads, and locks it again for the real Ben. Nobody notices. You know this one: it’s the postcard trick from unit 3.',
@@ -406,7 +406,7 @@ This whole unit was about turning promises of the first kind into the second. It
       ),
       page(
         'Which tool for which wish?',
-        `You’ve got six tools now. They don’t compete with each other. Each one fits a different question.`,
+        `You’ve got six tools now. They don’t compete with each other. Each one fits a different question. Begin with the question, then.`,
         choose('Yes or no|How many|Only for the other one|Nobody alone', [
           '{}? Over 18, on the list, paid. Take a signed ticket or a proof. It answers one question and nothing else.',
           '{}? For planning, for research, for towels. Take sums with noise, or let everybody toss a coin.',
@@ -434,7 +434,7 @@ This whole unit was about turning promises of the first kind into the second. It
     [
       page(
         'A night at the Marabou',
-        `It’s 11 in the evening, and you arrive at the hotel by the lake.`,
+        `It’s 11 in the evening, and you arrive at the hotel by the lake. Walk through the night with everything you know.`,
         walk(
           'At the desk=Henrike looks at your passport, nods, and gives it back. Nothing is copied. Your phone gets a ticket: room 7, until Sunday.|At the bar=The bar sees a green check mark. You’re old enough. What’s your name? It doesn’t know.|At night=You write to the front desk: “One more pillow, please.” The server carries a closed box. The guest in room 12 listens and hears noise.|In the morning=You check out. The kitchen throws away the note about the nuts. Your key’s deleted, and with it everything that was locked with it. “Have a good trip,” says Henrike, who will remember you. That’s allowed.',
           (i) =>

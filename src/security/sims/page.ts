@@ -122,12 +122,19 @@ export const spots: Record<Place, [before: string, after: string, name: string]>
   link: ['<a href="', '">my page</a>', 'In a link'],
   script: ['let name = "', '"', 'In a script'],
 }
-// Would the browser run something that came with the text?
-export function runs(where: Place, text: string) {
+// Do the words leave their place? Then they’re no longer text, but a part of your page.
+export function leaves(where: Place, text: string) {
   if (where === 'body') return /<[a-z]/i.test(text)
   if (where === 'box') return text.includes('"')
   if (where === 'link') return text.includes('"') || /^\s*javascript:/i.test(text)
   return /(^|[^\\])(\\\\)*"/.test(text) || /<\/script/i.test(text)
+}
+// And does the browser run them, too? Some of them only break the page.
+export function runs(where: Place, text: string) {
+  if (!leaves(where, text)) return false
+  if (where === 'body') return /<[a-z]+[^>]* on[a-z]+=/i.test(text)
+  if (where === 'script') return /"; *[a-z]+\(\);/i.test(text)
+  return /"\s+on[a-z]+="/i.test(text) || (where === 'link' && /^\s*javascript:/i.test(text))
 }
 const places = Object.keys(spots) as Place[]
 type Book = { entry: number; at: Place } & Record<Place, string>
@@ -162,7 +169,7 @@ export const cyPlaces = bench<Book>({
             const t = guards[s[p]][1](tries[s.entry][1])
             return [
               { text: spots[p][0], tone: p === s.at ? 'hot' : undefined },
-              { text: t, tone: runs(p, t) ? 'bad' : 'good' },
+              { text: t, tone: runs(p, t) ? 'bad' : leaves(p, t) ? 'hot' : 'good' },
               { text: spots[p][1], tone: p === s.at ? 'hot' : undefined },
             ] as Ink[]
           }),
@@ -171,29 +178,34 @@ export const cyPlaces = bench<Book>({
       },
       {
         kind: 'grid',
-        name: 'Does it run?',
+        name: 'What happens to the words?',
         heads: tries.map((t) => t[0]),
         sides: places.map((p) => spots[p][2]),
         rows: places.map((p) =>
           tries.map(([, t]): Cell => {
-            const bad = runs(p, guards[s[p]][1](t))
-            return { text: bad ? 'runs' : 'no', tone: bad ? 'bad' : 'good' }
+            const text = guards[s[p]][1](t)
+            return runs(p, text)
+              ? { text: 'runs', tone: 'bad' }
+              : leaves(p, text)
+                ? { text: 'gets out', tone: 'hot' }
+                : { text: 'stays text', tone: 'good' }
           }),
         ),
       },
     ],
   }),
   say: (s) => {
-    const bad = tries.filter(([, t]) => runs(s.at, guards[s[s.at]][1](t))).length
-    const all = places.every((p) => tries.every(([, t]) => !runs(p, guards[s[p]][1](t))))
-    if (all)
-      return 'All sixteen are harmless. And it took more than one kind of protection, because each place has its own rules.'
-    return bad
-      ? `${spots[s.at][2]}, ${bad} of 4 tries would run. Which signs have a special meaning at this place?`
-      : `${spots[s.at][2]}, everything is harmless now. Take care of the other places.`
+    const here = tries.map(([, t]) => guards[s[s.at]][1](t)),
+      out = here.filter((t) => leaves(s.at, t)).length,
+      bad = here.filter((t) => runs(s.at, t)).length
+    if (places.every((p) => tries.every(([, t]) => !leaves(p, guards[s[p]][1](t)))))
+      return 'All sixteen stay text. And it took more than one kind of protection, because each place has its own rules.'
+    return out
+      ? `${spots[s.at][2]}, ${out} of 4 get out of their place, and ${bad || 'none'} of them ${bad === 1 ? 'runs' : 'run'}. Which signs have a special meaning here?`
+      : `${spots[s.at][2]}, everything stays text now. Take care of the other places.`
   },
   now: (s) => ({
-    runs: places.reduce((n, p) => n + tries.filter(([, t]) => runs(p, guards[s[p]][1](t))).length, 0),
+    out: places.reduce((n, p) => n + tries.filter(([, t]) => leaves(p, guards[s[p]][1](t))).length, 0),
   }),
 })
 

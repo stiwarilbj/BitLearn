@@ -211,6 +211,7 @@ try {
     [2860, 'robotics-and-embedded-systems'],
     [2982, 'data-structures'],
     [3093, 'algorithms-1'],
+    [3156, 'cybersecurity-and-privacy'],
     [2386, 'neural-networks'],
     [2256, 'software-architecture'],
     [2124, 'distributed-systems-architecture-and-design'],
@@ -316,7 +317,7 @@ try {
   assert.equal(files.size, 2)
   assert.deepEqual(errors, [])
   console.log(
-    'PASS two isolated browser profiles, mocked OAuth and Drive, all 40 courses merged, automatic and manual sync, third-profile offline backup',
+    'PASS two isolated browser profiles, mocked OAuth and Drive, all 41 courses merged, automatic and manual sync, third-profile offline backup',
     writes,
   )
 } finally {

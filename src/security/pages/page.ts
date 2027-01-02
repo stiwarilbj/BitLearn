@@ -16,7 +16,7 @@ It isn’t politeness. It’s a rule that’s been in every browser since 1995, 
       ),
       page(
         'Three parts of an address',
-        `So what’s an origin? It’s the first part of the address, and the browser compares it letter by letter.`,
+        `So what’s an origin? It’s the first part of the address, and the browser compares it letter by letter. Point at a part.`,
         choose('https://|bank.example|:443|/account', [
           'The beginning {} counts. A page over http could’ve been changed by anybody on the way, so it doesn’t belong to the family.',
           'The name {} counts, and it has to be exactly the same. Even `www.bank.example` is somebody else.',
@@ -74,7 +74,7 @@ It doesn’t know who wrote which part. To the browser, the whole page comes fro
       ),
       page(
         'Three ways to get in',
-        `The script always runs in the visitor’s browser. What differs is how it got there.`,
+        `The script always runs in the visitor’s browser. What differs is how it got there, and who would’ve had a chance to notice.`,
         choose('stored|in the link|in the browser', [
           'If it’s {}, the text sits in the database, like in the guest book. It hits everybody who opens the page.',
           'If it’s {}, the page repeats something from its own address, such as “No results for …” Somebody only has to send you that link.',
@@ -164,7 +164,7 @@ After two weeks, you know your own website better than ever before. Then you all
     [
       page(
         'More than scripts',
-        `The list can do a lot more, and some of it costs you nothing at all.`,
+        `The list can do a lot more than that, and some of it costs you nothing at all. Three lines are worth copying.`,
         choose('img-src|form-action|frame-ancestors', [
           'With {}, pictures only come from places you know. A secret can’t travel away inside the address of a picture.',
           'With {}, forms only go to your own server, even if somebody has changed the page.',
@@ -201,7 +201,7 @@ Now you open a page with kittens. Hidden in it, there’s a form with an address
       ),
       page(
         'The thief never sees anything',
-        `This is called [[cross-site request forgery]]. What’s strange about it is how little the thief knows.`,
+        `This is called [[cross-site request forgery]]. What’s strange about it is how little the thief knows, and how little that matters in the end.`,
         flip(
           'What the kitten page can’t do=It can’t read your cookie. It can’t read the bank’s answer. It doesn’t even know if you’re a customer there. The rule from the first lesson holds.',
           'What it can do=It can *send*. And for a transfer, that’s enough. Nobody has to see the receipt.',
@@ -262,7 +262,7 @@ You’ve pressed *that* one. Your click went through the air and landed on glass
       ),
       page(
         'Everything about it is real',
-        `That’s what makes this trick so strange. Go through the click, step by step.`,
+        `The button is real, and so is the click. That’s what makes this trick so strange. Go through it, step by step.`,
         walk(
           'The visitor=A real person moves a real mouse and presses the button.|The browser=It asks: what’s on top at this place? It’s the frame with the bank. So the bank gets the click.|The bank=A customer with the right cookie, on the bank’s own page, presses the bank’s own button. Even the secret number in the form is right.|And now?=The only thing that was wrong was what the visitor *saw*. And that’s the one thing the bank can’t know.',
           (i) =>
@@ -298,7 +298,7 @@ It’s a single line, and it costs nothing. There’s an older header that does 
     [
       page(
         'The same trick, in other clothes',
-        `Covering something up works in more places than you’d think.`,
+        `Covering something up works in more places than you’d think. It’s always about a click that was meant for something else.`,
         choose('a cookie banner|a question from the system|a download button', [
           'With {}, a page can put something important below “Accept all,” which people press without looking.',
           'With {}, such as “May this page use your camera?”, a page tries to make you double-click just when the question appears. So browsers wait a moment before the button works.',
@@ -413,7 +413,7 @@ If you remove the word “script” from \`<scrscriptipt>\`, what’s left is: \
     [
       page(
         'Everything from this unit, in one page',
-        `Samir builds the guest book with five layers. Take one away, and see who catches it.`,
+        `Samir builds the guest book with five layers, and none of them is perfect. Take one away, and see who catches it.`,
         choose('the cleaner|the policy|HttpOnly', [
           'Without {}, a script gets into the page. The policy keeps it silent, and a note arrives in the morning.',
           'Without {}, everything depends on the cleaner never making a mistake.',

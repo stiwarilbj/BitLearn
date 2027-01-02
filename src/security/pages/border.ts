@@ -16,7 +16,7 @@ A computer’s memory is just such a shelf, and a very long one. A program that 
       ),
       page(
         'Who watches the edge?',
-        `Whether this can happen depends on the language. Try the same mistake in three of them.`,
+        `Whether this can happen depends on the language. Somebody has to look at the edge. Try the same mistake in three of them.`,
         choose('C|Python|Rust', [
           'In {}, the program writes on. It’s very fast, because nobody checks. The programmer promised that it fits.',
           'In {}, the program stops at once with an error. It looks at the edge each time, and that takes a little time.',
@@ -149,7 +149,7 @@ Attackers of programs had floor plans, too. Everybody who buys the same program 
       ),
       page(
         'What a wrong guess costs',
-        `The trick only works because mistakes hurt. Compare it with a lock.`,
+        `The trick only works because mistakes hurt. Compare it with a lock that you can try as often as you like.`,
         flip(
           'Guessing a password=A wrong guess gives you an error message, and you try again. The program doesn’t care.',
           'Guessing an address=A wrong guess sends the program somewhere into the dark, and it falls over. It has to start again, and then everything is in a *different* place.',
@@ -173,7 +173,7 @@ But nobody has to try that often if somebody’s awake. A program that crashes f
     [
       page(
         'The leak before the break-in',
-        `There’s a much better way than guessing: get the program to tell you.`,
+        `There’s a much better way than guessing: get the program to tell you. Many programs are far too talkative. Look at three of them.`,
         choose('an error message|a log file|a number in an answer', [
           'If {} says “Problem at 0x7f3a…”, it’s helpful for the programmer, and for everybody else, too. Show strangers only a number that *you* can look up.',
           'If {} can be read by everybody, it’s full of addresses, names and paths. Keep it to yourself.',
@@ -270,7 +270,7 @@ Such a program is called a [[worm]]. What makes it dangerous isn’t how clever 
       ),
       page(
         'First nothing, then everything',
-        `A worm infects one computer, and an hour later, there are two. Go through the day.`,
+        `A worm infects one computer, and an hour later, there are two. That doesn’t sound so bad. Go through the day.`,
         choose('At 9|At 12|At 15|At 16', [
           '{}, there are 2. Somebody thinks that the computer is just slow today.',
           '{}, there are 16. Two people have called Samir.',
@@ -300,7 +300,7 @@ No human being reacts that quickly. And the saddest part: the repair had been th
     [
       page(
         'Three ways to slow it down',
-        `All of them change the same number: how many *others* does each infected computer infect?`,
+        `All of them change the same number: how many *others* does each infected computer infect? Below one, the worm dies out by itself.`,
         choose('updates|walls|switching off', [
           'With {}, most of its knocking hits closed doors. In May 2017, a worm locked computers in 150 countries. The update had been there for two months.',
           'With {} between departments, it stays where it is. The card reader in the kitchen has no reason to talk to the accountants.',
@@ -333,7 +333,7 @@ Programs that touch things from strangers can be treated the same way. Whoever r
       ),
       page(
         'What would it take?',
-        `Look at the same broken picture in two browsers, step by step.`,
+        `Look at the same broken picture in two browsers. In one of them, everything shares a big room. In the other one, nothing does.`,
         flip(
           'All in one room=The picture uses a mistake in the reader. Now the stranger’s program is where your passwords, your bank and your files are. It’s over.',
           'A room for each=The same mistake, and the same program. But it sits in a room with one picture and no door. It needs a *second* mistake, in the wall itself, and that one is thick.',
@@ -395,7 +395,7 @@ This is [[ransomware]]. It uses exactly what you learned in the second unit: goo
       ),
       page(
         'It didn’t start on Monday',
-        `The note comes at the very end. When Samir looks at the traces, they go back almost two weeks.`,
+        `The note comes at the very end. When Samir looks at the traces, they go back almost two weeks. Walk through them.`,
         walk(
           '12 days ago=Somebody opened an attachment. A small program got in and waited.|10 days ago=It collected passwords, until it found one from an administrator.|4 days ago=It looked around: where are the bookings, and where are the *copies*? It also carried a lot of data out.|Sunday night=First it deleted every copy it could reach. Then it locked the rest. On a Sunday, because nobody’s there.',
           (i) =>
@@ -429,7 +429,7 @@ All but one. In an office in Ghana, the power had failed, and the server there w
     [
       page(
         'Should the hotel pay?',
-        `The director already has a hand on the phone. Look at what you’d get.`,
+        `The director already has a hand on the phone. It sounds like the quickest way out. Look at what you’d really get.`,
         flip(
           'If you pay=Maybe a key comes, and maybe it works. It’s slow, and some files stay broken. The thieves are still inside, and now they know that you pay. In some countries, it may even be against the law.',
           'If you don’t=You need copies that they couldn’t reach, a list of what has to work first, and some days of paper and pencil. All of that had to be there *before* Monday.',

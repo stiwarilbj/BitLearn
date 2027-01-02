@@ -9462,7 +9462,7 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     name: 'One text in four places',
     about: 'What’s harmless in a paragraph is a command in a link',
     course: 'Cybersecurity and Privacy',
-    numbers: 'runs',
+    numbers: 'out',
   },
   cyPolicy: {
     name: 'Write a policy',
