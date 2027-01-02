@@ -1250,6 +1250,14 @@ export type Sims = {
   dsFame: {}
   dsSkip: {}
   dsRank: {}
+  dsNext: {}
+  dsPlaces: {}
+  dsClimb: {}
+  dsSink: {}
+  dsPileUp: {}
+  dsMind: {}
+  dsBest: {}
+  dsHalves: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8093,6 +8101,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find a place in a tree that knows its sizes',
     course: 'Data Structures',
     numbers: 'found place asked',
+  },
+  dsNext: {
+    name: 'Three waiting rooms',
+    about: 'Serve the most urgent with a pile, a sorted line and a heap',
+    course: 'Data Structures',
+    numbers: 'served work worst heap',
+  },
+  dsPlaces: {
+    name: 'Two pictures of one thing',
+    about: 'See a heap as a tree and as a list',
+    course: 'Data Structures',
+    numbers: 'place kids looked',
+  },
+  dsClimb: {
+    name: 'The newcomer climbs',
+    about: 'Let somebody into a heap',
+    course: 'Data Structures',
+    numbers: 'swaps done top newcomer',
+  },
+  dsSink: {
+    name: 'Who moves up?',
+    about: 'Serve the top one and repair the heap',
+    course: 'Data Structures',
+    numbers: 'served settled wrong',
+  },
+  dsPileUp: {
+    name: 'Climb or sink?',
+    about: 'Two ways to turn a pile into a heap',
+    course: 'Data Structures',
+    numbers: 'swaps done heap sinks backward',
+  },
+  dsMind: {
+    name: 'Old notes, new notes',
+    about: 'Change priorities without searching the heap',
+    course: 'Data Structures',
+    numbers: 'served skipped changes',
+  },
+  dsBest: {
+    name: 'Only the best get in',
+    about: 'Find the best few of thousands with a tiny heap',
+    course: 'Data Structures',
+    numbers: 'seen kept k work each',
+  },
+  dsHalves: {
+    name: 'Keep the balance',
+    about: 'Two heaps that always know the median',
+    course: 'Data Structures',
+    numbers: 'values balanced middle',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

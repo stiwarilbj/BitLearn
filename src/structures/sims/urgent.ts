@@ -22,7 +22,11 @@ export const heapPart = (
     marks: (more.marks ?? []).map(([i, t]) => ['h' + i, t]),
   }
 }
-export const arrayPart = (a: number[], tone?: (i: number) => Tone | undefined, name = 'the same thing as a list'): Part => ({
+export const arrayPart = (
+  a: number[],
+  tone?: (i: number) => Tone | undefined,
+  name = 'the same thing as a list',
+): Part => ({
   kind: 'row',
   name,
   cells: a.map((v, i) => ({ id: 'a' + i, text: String(v), tone: tone?.(i) })),
@@ -56,7 +60,11 @@ export const sink = (b: number[], i: number) => {
 export const ways = { pile: 'an untidy pile', sorted: 'a sorted line', heap: 'a heap' } as const
 type Way = keyof typeof ways
 const arrivals = [34, 12, 27, 45, 8, 30, 19, 41, 5, 22, 38, 15, 9, 28, 3, 25]
-export function care(way: Way, a: number[], v: number | null): { a: number[]; work: number; out?: number } {
+export function care(
+  way: Way,
+  a: number[],
+  v: number | null,
+): { a: number[]; work: number; out?: number } {
   if (v !== null) {
     if (way === 'pile') return { a: [...a, v], work: 1 }
     if (way === 'sorted') {
@@ -76,7 +84,15 @@ export function care(way: Way, a: number[], v: number | null): { a: number[]; wo
   const r = sink(rest, 0)
   return { a: r.a, work: 2 * r.swaps + 1, out }
 }
-type Room = { way: Way; a: number[]; next: number; work: number; worst: number; served: number; last: number }
+type Room = {
+  way: Way
+  a: number[]
+  next: number
+  work: number
+  worst: number
+  served: number
+  last: number
+}
 const room = (way: Way): Room => ({ way, a: [], next: 0, work: 0, worst: 0, served: 0, last: 0 })
 export const dsNext = bench<Room>({
   start: () => room('pile'),
@@ -89,7 +105,14 @@ export const dsNext = bench<Room>({
     if (what === 'way') return room(value as Way)
     if (what === 'out') {
       const r = care(s.way, s.a, null)
-      return { ...s, a: r.a, work: s.work + r.work, worst: Math.max(s.worst, r.work), served: s.served + 1, last: r.out! }
+      return {
+        ...s,
+        a: r.a,
+        work: s.work + r.work,
+        worst: Math.max(s.worst, r.work),
+        served: s.served + 1,
+        last: r.out!,
+      }
     }
     let { a, work, worst } = s
     for (const v of arrivals.slice(s.next, s.next + 4)) {
@@ -101,7 +124,10 @@ export const dsNext = bench<Room>({
     return { ...s, a, work, worst, next: s.next + 4, last: 0 }
   },
   scene: (s) => ({
-    parts: s.way === 'heap' ? [heapPart(s.a)] : [{ kind: 'row', from: false, cells: s.a.map((v) => ({ id: 'w' + v, text: String(v) })) }],
+    parts:
+      s.way === 'heap'
+        ? [heapPart(s.a)]
+        : [{ kind: 'row', from: false, cells: s.a.map((v) => ({ id: 'w' + v, text: String(v) })) }],
   }),
   facts: (s) => [
     ['Served', s.served],
@@ -131,7 +157,13 @@ export const dsPlaces = bench<Places>({
   scene: (s) => {
     const up = s.on ? (s.on - 1) >> 1 : -1
     const tone = (i: number): Tone | undefined =>
-      i === s.on ? 'hot' : i === up ? 'bad' : i === 2 * s.on + 1 || i === 2 * s.on + 2 ? 'good' : undefined
+      i === s.on
+        ? 'hot'
+        : i === up
+          ? 'bad'
+          : i === 2 * s.on + 1 || i === 2 * s.on + 2
+            ? 'good'
+            : undefined
     return { parts: [heapPart(family, { tone }), arrayPart(family, tone)] }
   },
   facts: (s) => {
@@ -144,8 +176,15 @@ export const dsPlaces = bench<Places>({
   },
   say: (s) => {
     const kids = [2 * s.on + 1, 2 * s.on + 2].filter((k) => k < family.length)
-    const down = kids.length ? `Below it: 2 × ${s.on} + 1 = ${2 * s.on + 1}${kids[1] ? `, and the one after that` : ''}. ` : 'Nobody’s below it. '
-    return down + (s.on ? `Above it: (${s.on} − 1) ÷ 2, rounded down, is ${(s.on - 1) >> 1}.` : 'It’s the root, so nobody’s above it.')
+    const down = kids.length
+      ? `Below it: 2 × ${s.on} + 1 = ${2 * s.on + 1}${kids[1] ? `, and the one after that` : ''}. `
+      : 'Nobody’s below it. '
+    return (
+      down +
+      (s.on
+        ? `Above it: (${s.on} − 1) ÷ 2, rounded down, is ${(s.on - 1) >> 1}.`
+        : 'It’s the root, so nobody’s above it.')
+    )
   },
   now: (s) => ({
     place: s.on,
@@ -157,7 +196,13 @@ export const dsPlaces = bench<Places>({
 // A newcomer climbs, one swap at a time.
 const crowd = [10, 20, 15, 35, 30, 40, 25, 50, 45, 60]
 type Climber = { a: number[]; at: number; v: number; swaps: number; done: boolean }
-const climber = (v: number): Climber => ({ a: [...crowd, v], at: crowd.length, v, swaps: 0, done: false })
+const climber = (v: number): Climber => ({
+  a: [...crowd, v],
+  at: crowd.length,
+  v,
+  swaps: 0,
+  done: false,
+})
 export const dsClimb = bench<Climber>({
   start: () => climber(33),
   above: (s) => [{ slide: 'v', name: 'The newcomer', value: s.v, min: 1, max: 69, step: 2 }],
@@ -172,7 +217,13 @@ export const dsClimb = bench<Climber>({
   },
   scene: (s) => {
     const tone = (i: number): Tone | undefined =>
-      i === s.at ? (s.done ? 'good' : 'new') : !s.done && s.at > 0 && i === (s.at - 1) >> 1 ? 'hot' : undefined
+      i === s.at
+        ? s.done
+          ? 'good'
+          : 'new'
+        : !s.done && s.at > 0 && i === (s.at - 1) >> 1
+          ? 'hot'
+          : undefined
     return { parts: [heapPart(s.a, { tone }), arrayPart(s.a, tone)] }
   },
   facts: (s) => [
@@ -212,7 +263,11 @@ export const dsSink = bench<Gap>({
     const i = num(String(value)),
       other = i % 2 ? i + 1 : i - 1
     if (other < s.a.length && s.a[other] < s.a[i])
-      return { ...s, wrong: s.wrong + 1, note: `If ${s.a[i]} moves up, it’ll be above ${s.a[other]}, which is more urgent.` }
+      return {
+        ...s,
+        wrong: s.wrong + 1,
+        note: `If ${s.a[i]} moves up, it’ll be above ${s.a[other]}, which is more urgent.`,
+      }
     const a = [...s.a]
     ;[a[i], a[s.at]] = [a[s.at], a[i]]
     return settle({ ...s, a, at: i, note: '' })
@@ -223,7 +278,16 @@ export const dsSink = bench<Gap>({
     return {
       parts: [
         heapPart(s.a, { tone }),
-        { kind: 'row', name: 'served', from: false, cells: range(7).map((i) => ({ id: 'o' + i, text: String(s.out[i] ?? ''), tone: s.out[i] ? 'good' : 'off' })) },
+        {
+          kind: 'row',
+          name: 'served',
+          from: false,
+          cells: range(7).map((i) => ({
+            id: 'o' + i,
+            text: String(s.out[i] ?? ''),
+            tone: s.out[i] ? 'good' : 'off',
+          })),
+        },
       ],
     }
   },
@@ -242,14 +306,21 @@ export const dsSink = bench<Gap>({
 })
 
 // Turn a pile into a heap: one after the other from the top, or all at once from the bottom.
-export const piles = { shuffled: 'shuffled', backward: 'largest first', sorted: 'smallest first' } as const
+export const piles = {
+  shuffled: 'shuffled',
+  backward: 'largest first',
+  sorted: 'smallest first',
+} as const
 type Order = keyof typeof piles
 const heapOf = (order: Order, n: number) =>
   order === 'sorted'
     ? range(n).map((i) => i + 1)
     : order === 'backward'
       ? range(n).map((i) => n - i)
-      : shuffled(range(n).map((i) => i + 1), dice(11))
+      : shuffled(
+          range(n).map((i) => i + 1),
+          dice(11),
+        )
 export function build(order: Order, n: number, up: boolean) {
   let a = heapOf(order, n),
     swaps = 0
@@ -261,7 +332,15 @@ export function build(order: Order, n: number, up: boolean) {
   }
   return { a, swaps }
 }
-type Builder = { order: Order; up: boolean; a: number[]; at: number; swaps: number; done: boolean; last: number }
+type Builder = {
+  order: Order
+  up: boolean
+  a: number[]
+  at: number
+  swaps: number
+  done: boolean
+  last: number
+}
 const builder = (order: Order, up: boolean): Builder => ({
   order,
   up,
@@ -296,7 +375,14 @@ export const dsPileUp = bench<Builder>({
   scene: (s) => ({
     parts: [
       heapPart(s.a, {
-        tone: (i) => (i === s.last ? 'new' : !s.done && i === s.at ? 'hot' : (s.up ? i < s.at : i > s.at) ? 'good' : undefined),
+        tone: (i) =>
+          i === s.last
+            ? 'new'
+            : !s.done && i === s.at
+              ? 'hot'
+              : (s.up ? i < s.at : i > s.at)
+                ? 'good'
+                : undefined,
       }),
     ],
   }),
@@ -312,7 +398,13 @@ export const dsPileUp = bench<Builder>({
         : s.swaps === 0 && s.last < 0
           ? 'Half of them are at the bottom already and have nothing to do. Begin with those just above.'
           : 'Most of them only have a short way down.',
-  now: (s) => ({ swaps: s.swaps, done: +s.done, heap: +good(s.a), sinks: +!s.up, backward: +(s.order === 'backward') }),
+  now: (s) => ({
+    swaps: s.swaps,
+    done: +s.done,
+    heap: +good(s.a),
+    sinks: +!s.up,
+    backward: +(s.order === 'backward'),
+  }),
 })
 
 // The middle of everything so far, held between two heaps
@@ -323,19 +415,31 @@ export const middle = (low: number[], high: number[]) =>
 // Both are kept sorted here. What counts is that only the two ends in the middle are used.
 const down = (a: number[]) => [...a].sort((x, y) => y - x)
 const upward = (a: number[]) => [...a].sort((x, y) => x - y)
-export const dsMiddle = bench<Middle>({
+export const dsHalves = bench<Middle>({
   start: () => ({ low: [], high: [], next: 0, last: 0 }),
   above: () => [{ type: 'add', name: 'Your own value, from 1 to 99', value: '' }],
   below: (s) => [
-    { do: 'next', name: s.next < values.length ? `${values[s.next]} arrives` : 'Nobody’s left', off: s.next >= values.length || s.low.length + s.high.length > 15 },
+    {
+      do: 'next',
+      name: s.next < values.length ? `${values[s.next]} arrives` : 'Nobody’s left',
+      off: s.next >= values.length || s.low.length + s.high.length > 15,
+    },
     { do: 'right', name: 'Move one to the right', off: s.low.length - s.high.length < 2 },
     { do: 'left', name: 'Move one to the left', off: s.high.length - s.low.length < 1 },
   ],
   act: (s, what, value) => {
-    if (what === 'right') return { ...s, low: s.low.slice(1), high: upward([...s.high, s.low[0]]), last: s.low[0] }
-    if (what === 'left') return { ...s, high: s.high.slice(1), low: down([...s.low, s.high[0]]), last: s.high[0] }
+    if (what === 'right')
+      return { ...s, low: s.low.slice(1), high: upward([...s.high, s.low[0]]), last: s.low[0] }
+    if (what === 'left')
+      return { ...s, high: s.high.slice(1), low: down([...s.low, s.high[0]]), last: s.high[0] }
     const v = what === 'add' ? Math.round(Number(value)) : values[s.next]
-    if (!(v >= 1 && v <= 99) || s.low.includes(v) || s.high.includes(v) || s.low.length + s.high.length > 15) return s
+    if (
+      !(v >= 1 && v <= 99) ||
+      s.low.includes(v) ||
+      s.high.includes(v) ||
+      s.low.length + s.high.length > 15
+    )
+      return s
     const next = what === 'next' ? s.next + 1 : s.next
     return s.low.length && v > s.low[0]
       ? { ...s, high: upward([...s.high, v]), next, last: v }
@@ -347,10 +451,17 @@ export const dsMiddle = bench<Middle>({
       kind: 'row',
       name,
       from: false,
-      cells: a.map((v, i) => ({ id: id + v, text: String(v), tone: v === s.last ? 'new' : i === (id === 'l' ? a.length - 1 : 0) ? 'hot' : undefined })),
+      cells: a.map((v, i) => ({
+        id: id + v,
+        text: String(v),
+        tone: v === s.last ? 'new' : i === (id === 'l' ? a.length - 1 : 0) ? 'hot' : undefined,
+      })),
     })
     return {
-      parts: [row('the smaller half, largest at the edge', 'l', [...s.low].reverse()), row('the larger half, smallest at the edge', 'u', s.high)],
+      parts: [
+        row('the smaller half, largest at the edge', 'l', [...s.low].reverse()),
+        row('the larger half, smallest at the edge', 'u', s.high),
+      ],
       note: even ? undefined : 'One side has too many',
     }
   },
@@ -422,7 +533,10 @@ export const dsBest = bench<Best>({
     const last = s.n ? stream(s.seed, s.n).at(-1)! : 0
     return {
       parts: [
-        heapPart(s.a, { tone: (i) => (i === 0 ? 'bad' : s.a[i] === last ? 'new' : undefined), marks: s.a.length ? [[0, 'the next one to go']] : [] }),
+        heapPart(s.a, {
+          tone: (i) => (i === 0 ? 'bad' : s.a[i] === last ? 'new' : undefined),
+          marks: s.a.length ? [[0, 'the next one to go']] : [],
+        }),
       ],
       note: s.n ? `The last one was ${last}` : '',
     }
@@ -438,7 +552,13 @@ export const dsBest = bench<Best>({
       : s.a.length < s.k
         ? 'There’s still room, so everybody gets in.'
         : `To get in, you have to beat ${s.a[0]}, the smallest of the best. Nearly everybody is turned away after one look.`,
-  now: (s) => ({ seen: s.n, kept: s.a.length, k: s.k, work: s.work, each: s.n ? Math.round((s.work / s.n) * 100) / 100 : 0 }),
+  now: (s) => ({
+    seen: s.n,
+    kept: s.a.length,
+    k: s.k,
+    work: s.work,
+    each: s.n ? Math.round((s.work / s.n) * 100) / 100 : 0,
+  }),
 })
 
 // Change your mind: a heap with outdated notes in it
@@ -462,12 +582,17 @@ export const dsMind = bench<Minds>({
   act: (s, what, value) => {
     if (what === 'take') {
       const n = s.notes[0]
-      return { ...s, notes: s.notes.slice(1), ...(n.old ? { skipped: s.skipped + 1 } : { taken: [...s.taken, n.who] }) }
+      return {
+        ...s,
+        notes: s.notes.slice(1),
+        ...(n.old ? { skipped: s.skipped + 1 } : { taken: [...s.taken, n.who] }),
+      }
     }
     const [who, v] = String(value).slice(1).split('-')
     const notes = s.notes.map((n) => (n.who === who && n.v === Number(v) ? { ...n, old: true } : n))
     let less = Number(v) - 25
-    while (less < 1 || notes.some((n) => n.v === less)) less = less < 1 ? 1 + notes.length + s.changes : less + 1
+    while (less < 1 || notes.some((n) => n.v === less))
+      less = less < 1 ? 1 + notes.length + s.changes : less + 1
     return { ...s, notes: byUrgency([...notes, { who, v: less, old: false }]), changes: s.changes + 1 }
   },
   scene: (s) => {
@@ -476,12 +601,23 @@ export const dsMind = bench<Minds>({
       text: n.who,
       sub: String(n.v),
       tone: n.old ? 'off' : i === 0 ? 'hot' : undefined,
-      kids: [2 * i + 1, 2 * i + 2].map((k) => (s.notes[k] ? [`n${s.notes[k].who}-${s.notes[k].v}`, ''] : null)),
+      kids: [2 * i + 1, 2 * i + 2].map((k) =>
+        s.notes[k] ? [`n${s.notes[k].who}-${s.notes[k].v}`, ''] : null,
+      ),
     }))
     return {
       parts: [
         { kind: 'tree', roots: nodes.length ? [nodes[0].id] : [], nodes },
-        { kind: 'row', name: 'served', from: false, cells: people.map((_, i) => ({ id: 's' + i, text: s.taken[i] ?? '', tone: s.taken[i] ? 'good' : 'off' })) },
+        {
+          kind: 'row',
+          name: 'served',
+          from: false,
+          cells: people.map((_, i) => ({
+            id: 's' + i,
+            text: s.taken[i] ?? '',
+            tone: s.taken[i] ? 'good' : 'off',
+          })),
+        },
       ],
     }
   },

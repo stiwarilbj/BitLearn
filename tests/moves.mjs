@@ -1958,6 +1958,16 @@ export const moves = {
     'Use 1 > Use 1 > Use 1 > Use 3 > Use 3 > Use 3 > Use 5 > Use 5 > Use 5 > Use 5',
   '2924 Take the express': '1 in 2 moves up',
   '2925 Who’s in place seven?': 'Who’s in place=9 > Go right > Go right > Go left > It’s this one',
+  '2926 Three waiting rooms': 'a heap > Four more arrive*3 > Who’s most urgent?*8',
+  '2927 Two pictures of one thing': 'Look at 8',
+  '2928 The newcomer climbs': 'The newcomer=3 > Play > wait 3200',
+  '2929 Who moves up?':
+    'Serve 5 > Let 8 move up > Let 9 move up > Serve 8 > Let 9 move up > Serve 9 > Let 12 move up > Let 14 move up > Serve 12 > Let 14 move up > Let 20 move up',
+  '2930 Climb or sink?': 'from the bottom > Play > wait 6500',
+  '2931 Old notes, new notes': 'Make Cleo more urgent > Make Dan more urgent > Take the top note*6',
+  '2932 Keep the balance':
+    '30 arrives > 50 arrives > 10 arrives > 20 arrives > Move one to the right > 80 arrives > Move one to the left > 60 arrives > 90 arrives > Move one to the left > 40 arrives > Move one to the right > 70 arrives > Move one to the left',
+  '2933 Only the best get in': 'How many of the best?=10 > A hundred more*20',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -83,4 +83,10 @@ export const terms: Record<string, string> = {
     'A search tree in which every node gets a random number, and higher numbers stay above lower ones.',
   'splay tree': 'A search tree that moves whatever was used last to the top.',
   'skip list': 'A sorted chain with additional, faster chains above it, built with the help of chance.',
+  // Most urgent first
+  'priority queue':
+    'A waiting room in which the most urgent one is always next, no matter who came first.',
+  heap: 'A full tree in which nobody has somebody smaller below them. The smallest is always at the top.',
+  heapsort: 'A way to sort: put everything into a heap, and then take out the top one again and again.',
+  median: 'The value in the middle: half of all values are below it, and half are above.',
 }

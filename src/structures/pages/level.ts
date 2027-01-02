@@ -467,12 +467,12 @@ So look at *two* above you. If all three stand in a line, turn the upper one fir
           'always the same few|one after the other|anything at random',
           [
             'If they ask for {}, it takes one or two questions instead of ten.',
-            'If they ask for {}, it’s just as good. The next one is always close by.',
+            'If they ask for {}, it’s good, too. The next one is usually close by.',
             'If they ask for {}, it’s worse. All the turning was for nothing.',
           ],
           (i) =>
             columns(
-              ['Learns:2|Perfect:9', 'Learns:3|Perfect:9', 'Learns:13|Perfect:9'][i],
+              ['Learns:2|Perfect:9', 'Learns:5|Perfect:9', 'Learns:12|Perfect:9'][i],
               '',
               'Questions on average, roughly, with 1,000 things',
             ),
