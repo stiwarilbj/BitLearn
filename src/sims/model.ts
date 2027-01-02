@@ -1459,6 +1459,13 @@ export type Sims = {
   cyMail: {}
   cyPush: {}
   cyFriday: {}
+  cyBook: {}
+  cyRate: {}
+  cyNormal: {}
+  cyBait: {}
+  cyWalls: {}
+  cyClocks: {}
+  cyHour: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9556,6 +9563,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Stop four attacks in 40 minutes a week',
     course: 'Cybersecurity and Privacy',
     numbers: 'stopped,minutes',
+  },
+  cyBook: {
+    name: 'What belongs in the night book?',
+    about: 'Enough to answer, and nothing that hurts',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'good',
+  },
+  cyRate: {
+    name: 'An alarm that’s right 99% of the time',
+    about: 'Why most alarms are still false',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'right,caught,thieves',
+  },
+  cyNormal: {
+    name: 'Three people, two weeks',
+    about: 'One limit for all, or each with their own past',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'caught,false,own',
+  },
+  cyBait: {
+    name: 'Doors with nothing behind them',
+    about: 'Traps that only thieves walk into',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'caught,baits,thieves',
+  },
+  cyWalls: {
+    name: 'From the kitchen to the guest list',
+    about: 'Close the ways that nobody needs',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'open,broken,cuts',
+  },
+  cyClocks: {
+    name: 'Four diaries, two wrong clocks',
+    about: 'Line them up until the night makes sense',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'off',
+  },
+  cyHour: {
+    name: 'The first hour',
+    about: 'Stop a break-in without losing the traces',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'out,proof,lost,minutes',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

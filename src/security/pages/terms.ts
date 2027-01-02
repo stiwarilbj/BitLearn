@@ -99,4 +99,17 @@ export const terms: Record<string, string> = {
     'A message that pretends to come from somebody you trust, to get you to give away a password, money or access.',
   'out of band':
     'Checking something through a second, independent way, for example with a call to a number that you already had.',
+  log: 'A list that a program writes while it runs: who did what, when, and if it worked. It’s read afterward, when somebody has questions.',
+  'alert fatigue':
+    'So many alarms are for nothing that people stop looking at them, and then miss the one that mattered.',
+  'anomaly detection':
+    'A program learns what’s usual and points out whatever doesn’t fit. Unusual isn’t the same as dangerous, though.',
+  honeypot:
+    'Something that looks valuable and has no real use. Whoever touches it is very likely up to no good, so the alarm is almost never false.',
+  'lateral movement':
+    'After the first break-in, a thief goes from computer to computer through the network, until there’s something worth taking.',
+  segmentation:
+    'Dividing a network into parts with guarded doors in between, so that somebody in one part can’t simply walk into the next.',
+  forensics:
+    'Collecting traces after something has happened, without changing them, and putting them in order so that others can check it.',
 }

@@ -2220,6 +2220,15 @@ export const moves = {
     'Publish a list > Put the newsletter > Put our seal > Ask others > Mark letters',
   '3134 Is that you?': 'Questions at night=40 > Type the number',
   '3135 48,000 euros, urgent': 'For new accounts > Over €10,000',
+  '3136 What belongs in the night book?':
+    'The time > Whose key > If it opened > The code that > Each step',
+  '3137 An alarm that’s right 99% of the time': 'Only ring if a second > How sure the alarm has to be=2',
+  '3138 Three people, two weeks': 'Compare each person > Ring above=6',
+  '3139 Doors with nothing behind them': 'Doors with nothing=4 > What’s written on them=2 > 100 thieves',
+  '3140 From the kitchen to the guest list':
+    'Close office → copies > Close office → admin > Close files → guests > a mail to Hedda',
+  '3141 Four diaries, two wrong clocks': 'Move the camera=11 > Move the clock of the Wi-Fi=60',
+  '3142 The first hour': 'Wake Hedda > Pull the network > Copy memory > Change the passwords',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
