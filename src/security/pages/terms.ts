@@ -58,4 +58,22 @@ export const terms: Record<string, string> = {
   tls: 'The protocol behind https. It agrees on a fresh key, checks who the other side is, and then encrypts and seals everything.',
   'forward secrecy':
     'Each conversation has a key of its own that’s thrown away afterward. Whoever steals a long-lived key later can’t open old recordings.',
+  origin:
+    'The beginning of an address: https or http, the name, and the port. Pages with the same origin may read each other, and all others may not.',
+  'cross-site scripting':
+    'Somebody gets a script of their own into your page. Your visitors’ browsers run it as if it were yours. Short: XSS.',
+  escaping:
+    'Writing signs with a special meaning in a harmless way, so that a text stays a text. In HTML, &lt; stands for <.',
+  'content security policy':
+    'A list that a server sends along with a page. It says which scripts, pictures and frames are allowed, and the browser enforces it.',
+  cookie:
+    'A short text that a website gives to your browser, and that the browser sends back with each later request.',
+  'cross-site request forgery':
+    'Another page makes your browser send a request to a website where you’re logged in. Your cookie comes along, so it looks as if it came from you.',
+  clickjacking:
+    'A page is laid invisibly over another one, so that a click lands on a button that the visitor doesn’t see.',
+  session:
+    'The time between login and logout. A random number in a cookie stands for it, and whoever has the number counts as logged in.',
+  sanitizer:
+    'A program that takes HTML from strangers and only lets harmless parts through, such as bold text and links.',
 }

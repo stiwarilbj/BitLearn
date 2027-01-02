@@ -2194,6 +2194,15 @@ export const moves = {
   '3113 You in the middle':
     'Swap the half that goes to the bank > Swap the half that goes to Ana > Ana sends',
   '3114 Record now, read later': 'Fresh halves and a new > 2031 > 2040',
+  '3115 May this tab read the bank?': 'bank.example',
+  '3116 One text in four places':
+    '< becomes > In a text box > quotes, too > In a link > only https > In a script > as a JSON',
+  '3117 Write a policy': 'Scripts from my own > Scripts from maps > Scripts with today > Pictures only',
+  '3118 Kittens with your cookie': 'Lax > The bank also pays',
+  '3119 A button under a button':
+    'Move the bank’s page sideways=3 > Move it up and down=1 > How visible=0 > Somebody clicks',
+  '3120 How long a wristband lasts': 'Ends after this long without=3 > Ends after this long in any=1',
+  '3121 Clean the guest book': 'Let only b > In tags > Links must',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

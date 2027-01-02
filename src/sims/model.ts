@@ -1438,6 +1438,13 @@ export type Sims = {
   cySign: {}
   cyMiddle: {}
   cyYears: {}
+  cyTabs: {}
+  cyPlaces: {}
+  cyPolicy: {}
+  cyForge: {}
+  cyLayers: {}
+  cyBand: {}
+  cyClean: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9409,6 +9416,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'What a stolen key and a new computer do to old conversations',
     course: 'Cybersecurity and Privacy',
     numbers: 'bad,out',
+  },
+  cyTabs: {
+    name: 'May this tab read the bank?',
+    about: 'Change one part of an address at a time',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'other',
+  },
+  cyPlaces: {
+    name: 'One text in four places',
+    about: 'What’s harmless in a paragraph is a command in a link',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'runs',
+  },
+  cyPolicy: {
+    name: 'Write a policy',
+    about: 'Let your own scripts speak, and nobody else’s',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'broken,open,rules',
+  },
+  cyForge: {
+    name: 'Kittens with your cookie',
+    about: 'Which requests from other pages move your money?',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'lost,annoyed',
+  },
+  cyLayers: {
+    name: 'A button under a button',
+    about: 'Slide an invisible page under somebody’s mouse',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'gone,ban',
+  },
+  cyBand: {
+    name: 'How long a wristband lasts',
+    about: 'Two limits, and two strangers with an open account',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'thief,sits,logins',
+  },
+  cyClean: {
+    name: 'Clean the guest book',
+    about: 'Keep bold text and links, and nothing that does something',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'bad,right',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
