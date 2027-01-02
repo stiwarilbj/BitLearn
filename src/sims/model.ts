@@ -1313,7 +1313,23 @@ export type Sims = {
   alTrue: {}
   alPairs: {}
   alBreak: {}
+  alClock: {}
   alMissing: {}
+  alFar: {}
+  alStarts: {}
+  alLoops: {}
+  alDouble: {}
+  alLuck: {}
+  alHalves: {}
+  alRequests: {}
+  alCurtain: {}
+  alOff: {}
+  alHalf: {}
+  alVan: {}
+  alFirst: {}
+  alStride: {}
+  alPeak: {}
+  alAsk: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8541,6 +8557,102 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Three ways to find a missing card, with looks and memory counted',
     course: 'Algorithms 1',
     numbers: 'step over looks keeps found cards',
+  },
+  alClock: {
+    name: 'Three runs, three times',
+    about: 'Time the same program again and again, on two laptops',
+    course: 'Algorithms 1',
+    numbers: 'runs times',
+  },
+  alStarts: {
+    name: 'A slow start',
+    about: 'Find the deck at which a slow start pays off',
+    course: 'Algorithms 1',
+    numbers: 'before cards wins',
+  },
+  alFar: {
+    name: 'The new laptop',
+    about: 'See how much a faster computer helps each kind of algorithm',
+    course: 'Algorithms 1',
+    numbers: 'more factor',
+  },
+  alDouble: {
+    name: 'A closed box',
+    about: 'Double the deck, and read the growth from the number of steps',
+    course: 'Algorithms 1',
+    numbers: 'ratio times box',
+  },
+  alLoops: {
+    name: 'A loop in a loop',
+    about: 'See the steps of nested loops as a square, a triangle or a strip',
+    course: 'Algorithms 1',
+    numbers: 'cards steps',
+  },
+  alHalves: {
+    name: 'From a million to one',
+    about: 'Get from a million cards down to a single one',
+    course: 'Algorithms 1',
+    numbers: 'moves left',
+  },
+  alLuck: {
+    name: 'Lucky and unlucky evenings',
+    about: 'Collect the best, the worst and the average search',
+    course: 'Algorithms 1',
+    numbers: 'evenings average best worst',
+  },
+  alCurtain: {
+    name: 'Done before the curtain',
+    about: 'Pick an algorithm for each of three jobs, with forty minutes to go',
+    course: 'Algorithms 1',
+    numbers: 'minutes memory',
+  },
+  alRequests: {
+    name: 'The deck that learns',
+    about: 'Let a deck put its favorites in front by itself',
+    course: 'Algorithms 1',
+    numbers: 'guests average',
+  },
+  alHalf: {
+    name: 'Thirty-one cards, face down',
+    about: 'Find a card among 31 with five looks',
+    course: 'Algorithms 1',
+    numbers: 'looks found left',
+  },
+  alOff: {
+    name: 'One sign decides',
+    about: 'Change one sign, and a search misses a card or never ends',
+    course: 'Algorithms 1',
+    numbers: 'step over rounds found stuck missed',
+  },
+  alFirst: {
+    name: 'The first of many',
+    about: 'Find the first seven, any seven, or the place after them',
+    course: 'Algorithms 1',
+    numbers: 'step over looks place',
+  },
+  alVan: {
+    name: 'How large a van?',
+    about: 'Find the smallest van with as few tries as possible',
+    course: 'Algorithms 1',
+    numbers: 'tries open',
+  },
+  alPeak: {
+    name: 'A mountain in the fog',
+    about: 'Find a peak while you only ever see two places',
+    course: 'Algorithms 1',
+    numbers: 'looks peak',
+  },
+  alStride: {
+    name: 'Double your stride',
+    about: 'Find a card by running too far and coming back',
+    course: 'Algorithms 1',
+    numbers: 'place looks worse',
+  },
+  alAsk: {
+    name: 'Against somebody who stalls',
+    about: 'Ask yes-or-no questions when every answer helps the least',
+    course: 'Algorithms 1',
+    numbers: 'questions left',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

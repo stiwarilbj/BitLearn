@@ -139,7 +139,7 @@ test('every simulator reaches its goal, and only after somebody has done somethi
       ])
       assert.doesNotMatch(
         said,
-        /undefined|NaN|Infinity|—|\ba 8\b|\b1 \w+s\b(?! the)/,
+        /\*\w|undefined|NaN|Infinity|—|\ba 8\b|\b1 \w+s\b(?! the)/,
         at + ': ' + said.slice(0, 300),
       )
       for (const [name, n] of Object.entries(b.now(s))) assert(Number.isFinite(n), at + ': ' + name)

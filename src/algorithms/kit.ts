@@ -99,3 +99,32 @@ export function film<S extends object>(o: {
     pace: o.pace,
   })
 }
+
+// 12,345 · 48 million · 10²⁵
+const names = ['million', 'billion', 'trillion', 'quadrillion', 'quintillion']
+export function big(n: number): string {
+  if (n < 1e6) return Math.round(n).toLocaleString('en-US')
+  const k = Math.floor(Math.log10(n) / 3 + 1e-9) - 2
+  if (k < names.length) {
+    const v = n / 1e6 / 1000 ** k
+    return (v < 10 ? +v.toFixed(1) : Math.round(v)) + ' ' + names[k]
+  }
+  const e = String(Math.floor(Math.log10(n)))
+  return '10' + [...e].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')
+}
+// A time in words: 0.02 s, 4 minutes, 300 years
+export function lasts(s: number): string {
+  if (s < 0.001) return 'no time'
+  if (s < 10) return +s.toPrecision(2) + ' s'
+  const unit = (
+    [
+      [60, 1, 's'],
+      [5400, 60, 'minutes'],
+      [172800, 3600, 'hours'],
+      [63e6, 86400, 'days'],
+      [Infinity, 31557600, 'years'],
+    ] as const
+  ).find(([to]) => s < to)!
+  const n = s / unit[1]
+  return (n < 10 && unit[1] > 1 ? +n.toFixed(1) : big(n)) + ' ' + unit[2]
+}

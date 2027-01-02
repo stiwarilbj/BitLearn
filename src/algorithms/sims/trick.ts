@@ -125,7 +125,7 @@ export const alPromise = bench<Desk>({
           name: '“The second highest card, please.”',
           slots: ['Ines', 'Oskar', 'Pia'].map((name, i) => ({
             name,
-            cells: [{ text: a[i], tone: a.filter((x) => x === a[i]).length === 1 ? 'bad' : undefined }],
+            cells: [{ id: name, text: a[i], tone: a.filter((x) => x === a[i]).length === 1 ? 'bad' : undefined }],
           })),
         },
       ],

@@ -664,9 +664,11 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const wide = Math.max(...part.rows.map((r) => r.length))
     const long = longest(part.rows.flat())
     const sides = part.sides ? Math.min(110, Math.max(...part.sides.map((s) => width(s.length, 13)))) : 0
+    // Wide enough for the words above the columns, too
+    const head = Math.max(0, ...(part.heads ?? []).map((t) => width(t.length, 12)))
     const w = Math.min(
-      long > 2 ? 74 : 40,
-      Math.max(long * 7 + 4, Math.min(34, (W - 8 - sides) / wide)),
+      Math.max(long > 2 ? 74 : 40, head),
+      Math.max(long * 7 + 4, Math.min(34, (W - 8 - sides) / wide), head),
       (W - 8 - sides) / wide,
     )
     const h = Math.min(w, 32)
@@ -834,7 +836,8 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
           y,
           w: Math.max(3, (b.to - b.from) * scale - 2),
           h,
-          text: b.text ?? '',
+          // A name that would be too small to read stays out.
+          text: b.text && width(b.text.length, 13) <= (b.to - b.from) * scale + 14 ? b.text : '',
           look: 'box',
           flat: true,
           tone: b.tone,

@@ -1,4 +1,6 @@
 import type { Page } from '../../read/model.ts'
+import count from './count.ts'
+import search from './search.ts'
 import trick from './trick.ts'
 
-export const tries: Record<number, [Page, Page]> = { ...trick }
+export const tries: Record<number, [Page, Page]> = { ...count, ...search, ...trick }

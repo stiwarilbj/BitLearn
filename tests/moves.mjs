@@ -2051,6 +2051,38 @@ export const moves = {
     'Also look > Play',
   '2990 Which card is missing?':
     'Cards in a full deck=12 > Add > Play',
+  '2991 Three runs, three times':
+    'Run it > Run it > the old one > Run it',
+  '2992 A slow start':
+    'Steps before=600 > Cards=150',
+  '2993 The new laptop':
+    '1,000 times',
+  '2994 A closed box':
+    'Double > Double > Double > Double > Double > Double > Double',
+  '2995 Squares, triangles and strips':
+    'Cards=10 > the cards after',
+  '2996 From a million to one':
+    'half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half',
+  '2997 A hundred evenings':
+    '100 evenings > 100 evenings > 100 evenings > 100 evenings > 100 evenings',
+  '2998 Forty minutes to go':
+    'sort, then > a table with',
+  '2999 The deck that learns':
+    'to the front > 100 guests > 100 guests > 100 guests',
+  '3000 Thirty-one cards, face down':
+    'Turn over card 16 > Turn over card 24 > Turn over card 20 > Turn over card 22',
+  '3001 One sign decides':
+    'Wanted card=7 > middle > Play',
+  '3002 The first of many sevens':
+    'the first card after > Play',
+  '3003 How large a van?':
+    'The van=38 > Load it > The van=23 > Load it > The van=15 > Load it > The van=19 > Load it > The van=17 > Load it > The van=18 > Load it',
+  '3004 A mountain in the fog':
+    'places 7 and > places 4 and > places 6 and > places 5 and',
+  '3005 Double your stride':
+    'The card is=40',
+  '3006 Against somebody who stalls':
+    'Mark card 1 > Mark card 2 > Mark card 3 > Mark card 4 > Mark card 5 > Mark card 6 > Mark card 7 > Mark card 8 > Is it > Mark card 9 > Mark card 10 > Mark card 11 > Mark card 12 > Is it > Mark card 13 > Mark card 14 > Is it > Mark card 15 > Is it',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

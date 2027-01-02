@@ -1211,6 +1211,22 @@ const views: { [K in SimName]: View<K> } = {
   alBreak: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alBreak)),
   alPairs: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alPairs)),
   alMissing: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alMissing)),
+  alClock: made(() => import('../algorithms/sims/count.ts').then((m) => m.alClock)),
+  alStarts: made(() => import('../algorithms/sims/count.ts').then((m) => m.alStarts)),
+  alFar: made(() => import('../algorithms/sims/count.ts').then((m) => m.alFar)),
+  alDouble: made(() => import('../algorithms/sims/count.ts').then((m) => m.alDouble)),
+  alLoops: made(() => import('../algorithms/sims/count.ts').then((m) => m.alLoops)),
+  alHalves: made(() => import('../algorithms/sims/count.ts').then((m) => m.alHalves)),
+  alLuck: made(() => import('../algorithms/sims/count.ts').then((m) => m.alLuck)),
+  alCurtain: made(() => import('../algorithms/sims/count.ts').then((m) => m.alCurtain)),
+  alRequests: made(() => import('../algorithms/sims/search.ts').then((m) => m.alRequests)),
+  alHalf: made(() => import('../algorithms/sims/search.ts').then((m) => m.alHalf)),
+  alOff: made(() => import('../algorithms/sims/search.ts').then((m) => m.alOff)),
+  alFirst: made(() => import('../algorithms/sims/search.ts').then((m) => m.alFirst)),
+  alVan: made(() => import('../algorithms/sims/search.ts').then((m) => m.alVan)),
+  alPeak: made(() => import('../algorithms/sims/search.ts').then((m) => m.alPeak)),
+  alStride: made(() => import('../algorithms/sims/search.ts').then((m) => m.alStride)),
+  alAsk: made(() => import('../algorithms/sims/search.ts').then((m) => m.alAsk)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
