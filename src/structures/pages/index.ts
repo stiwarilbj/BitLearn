@@ -9,9 +9,21 @@ import work from './work.ts'
 import tree from './tree.ts'
 import level from './level.ts'
 import urgent from './urgent.ts'
+import letters from './letters.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
-  { ...where, ...shelf, ...chain, ...counter, ...locker, ...work, ...tree, ...level, ...urgent },
+  {
+    ...where,
+    ...shelf,
+    ...chain,
+    ...counter,
+    ...locker,
+    ...work,
+    ...tree,
+    ...level,
+    ...urgent,
+    ...letters,
+  },
   tries,
 )

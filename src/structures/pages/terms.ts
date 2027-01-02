@@ -89,4 +89,12 @@ export const terms: Record<string, string> = {
   heap: 'A full tree in which nobody has somebody smaller below them. The smallest is always at the top.',
   heapsort: 'A way to sort: put everything into a heap, and then take out the top one again and again.',
   median: 'The value in the middle: half of all values are below it, and half are above.',
+  // Letter by letter
+  trie: 'A tree in which each step is one letter, so that words with the same beginning share a path.',
+  'radix tree': 'A trie in which hallways without a fork are squeezed into a single node.',
+  'longest prefix':
+    'Of all rules that fit the beginning of an address, the longest one. It’s the most precise.',
+  'suffix array': 'The places where all endings of a text begin, sorted by what comes after them.',
+  'gap buffer': 'A text with its free space at the cursor, so that typing doesn’t move anything.',
+  'piece table': 'A text kept as a list of pieces from the original and from what was added later.',
 }

@@ -1155,6 +1155,14 @@ const views: { [K in SimName]: View<K> } = {
   dsMind: made(() => import('../structures/sims/urgent.ts').then((m) => m.dsMind)),
   dsBest: made(() => import('../structures/sims/urgent.ts').then((m) => m.dsBest)),
   dsHalves: made(() => import('../structures/sims/urgent.ts').then((m) => m.dsHalves)),
+  dsWords: made(() => import('../structures/sims/letters.ts').then((m) => m.dsWords)),
+  dsSuggest: made(() => import('../structures/sims/letters.ts').then((m) => m.dsSuggest)),
+  dsSqueeze: made(() => import('../structures/sims/letters.ts').then((m) => m.dsSqueeze)),
+  dsForks: made(() => import('../structures/sims/letters.ts').then((m) => m.dsForks)),
+  dsParcel: made(() => import('../structures/sims/letters.ts').then((m) => m.dsParcel)),
+  dsEndings: made(() => import('../structures/sims/letters.ts').then((m) => m.dsEndings)),
+  dsGap: made(() => import('../structures/sims/letters.ts').then((m) => m.dsGap)),
+  dsLetter: made(() => import('../structures/sims/letters.ts').then((m) => m.dsLetter)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

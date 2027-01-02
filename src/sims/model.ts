@@ -1258,6 +1258,14 @@ export type Sims = {
   dsMind: {}
   dsBest: {}
   dsHalves: {}
+  dsWords: {}
+  dsSuggest: {}
+  dsSqueeze: {}
+  dsForks: {}
+  dsParcel: {}
+  dsEndings: {}
+  dsGap: {}
+  dsLetter: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8149,6 +8157,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Two heaps that always know the median',
     course: 'Data Structures',
     numbers: 'values balanced middle',
+  },
+  dsWords: {
+    name: 'Words that share a beginning',
+    about: 'Type words and see how many letters they share',
+    course: 'Data Structures',
+    numbers: 'words nodes saved',
+  },
+  dsSuggest: {
+    name: 'Type, and see what’s left',
+    about: 'Walk through a tree of words and get suggestions',
+    course: 'Data Structures',
+    numbers: 'letters left helmet',
+  },
+  dsSqueeze: {
+    name: 'Squeeze the hallways',
+    about: 'Turn a trie into a radix tree',
+    course: 'Data Structures',
+    numbers: 'words nodes tight',
+  },
+  dsForks: {
+    name: 'Room or looks?',
+    about: 'Three ways to build the nodes of a trie',
+    course: 'Data Structures',
+    numbers: 'words kb looks',
+  },
+  dsParcel: {
+    name: 'Flip the address',
+    about: 'The longest rule that fits an address wins',
+    course: 'Data Structures',
+    numbers: 'rules museum zoo',
+  },
+  dsEndings: {
+    name: 'Any piece of any text',
+    about: 'Find a piece in the sorted endings of a text',
+    course: 'Data Structures',
+    numbers: 'found piece text',
+  },
+  dsGap: {
+    name: 'Write in the middle',
+    about: 'Move a gap through a text and type into it',
+    course: 'Data Structures',
+    numbers: 'typed moves behind',
+  },
+  dsLetter: {
+    name: 'Write without changing',
+    about: 'Edit a letter with a list of pieces, and undo everything',
+    course: 'Data Structures',
+    numbers: 'pieces most undone',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

@@ -1968,6 +1968,17 @@ export const moves = {
   '2932 Keep the balance':
     '30 arrives > 50 arrives > 10 arrives > 20 arrives > Move one to the right > 80 arrives > Move one to the left > 60 arrives > 90 arrives > Move one to the left > 40 arrives > Move one to the right > 70 arrives > Move one to the left',
   '2933 Only the best get in': 'How many of the best?=10 > A hundred more*20',
+  '2934 Words that share a beginning':
+    'Add “ham” > Add “harp” > Add “hard” > Add “key” > Add “keys” > A word of your own=harps > Add',
+  '2935 Type, and see what’s left': 'Type h > Type e',
+  '2936 Squeeze the hallways':
+    'Add “keyboard” > Add “keychain” > Add “keyring” > Add “handles” > One node for each hallway',
+  '2937 Room or looks?': '4 drawers, and more if needed > Words=2000',
+  '2938 Flip the address': 'Flip switch 1 > Flip switch 3 > Flip switch 2 > Flip switch 3',
+  '2939 Any piece of any text': 'The text=bananana > Use > Look for=an > Find',
+  '2940 Write in the middle': 'at the cursor > Cursor left*3 > Type*8',
+  '2941 Write without changing':
+    'Write here=small > Insert > Cursor=12 > Delete the next 3 letters > Write here=new > Insert > Undo*3',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

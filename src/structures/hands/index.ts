@@ -8,6 +8,7 @@ import work from './work.ts'
 import tree from './tree.ts'
 import level from './level.ts'
 import urgent from './urgent.ts'
+import letters from './letters.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...where,
@@ -19,4 +20,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...tree,
   ...level,
   ...urgent,
+  ...letters,
 }

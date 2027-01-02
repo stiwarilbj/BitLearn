@@ -154,10 +154,12 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       return top + 30
     }
     const pictures = !bits && cells.some((c) => isThing(c.text))
-    const fit = Math.min(
-      bits ? 22 : 86,
-      Math.max(bits ? 22 : pictures ? 52 : 30, width(longest(cells)) + (bits ? -8 : 0)),
-    )
+    // Single letters may stand close together.
+    const fit = bits
+      ? 22
+      : longest(cells) < 2 && !cells.some((c) => c.sub)
+        ? 25
+        : Math.min(86, Math.max(pictures ? 52 : 30, width(longest(cells))))
     const gap = bits ? 1 : 3
     const most = Math.max(1, Math.min(part.wide ?? 99, Math.floor((W - 8 + gap) / (fit + gap))))
     const lines = Math.ceil(cells.length / most)
@@ -334,7 +336,11 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       return top + 30
     }
     const twoWay = part.nodes.some((n) => n.kids.length === 2 && n.kids.includes(null))
-    const binary = twoWay || part.nodes.every((n) => n.kids.length <= 2 && !n.kids.some((k) => k?.[1]))
+    // A single way on without an empty side belongs to a tree of letters: it goes straight down.
+    const binary =
+      twoWay ||
+      (!part.nodes.some((n) => n.kids.length === 1 && n.kids[0]) &&
+        part.nodes.every((n) => n.kids.length <= 2 && !n.kids.some((k) => k?.[1])))
     const long = longest(part.nodes)
     const size = long > 2 ? Math.min(96, width(long)) : 32
     const spots = new Map<string, { x: number; depth: number }>()
