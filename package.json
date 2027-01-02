@@ -40,6 +40,7 @@
     "test:cloud": "node --experimental-strip-types tests/cloud-browser.mjs",
     "test:structures": "node --experimental-strip-types tests/structures-browser.mjs",
     "test:algorithms": "node --experimental-strip-types tests/algorithms-browser.mjs",
+    "test:security": "node --experimental-strip-types tests/security-browser.mjs",
     "test:networking": "node --experimental-strip-types tests/networking-browser.mjs",
     "test:net": "node --experimental-strip-types tests/net-browser.mjs",
     "test:hci": "node --experimental-strip-types tests/hci-browser.mjs",

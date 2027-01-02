@@ -50,6 +50,7 @@ import {
   robot,
   structures,
   algorithms,
+  security,
   databases,
   type Course,
 } from './courses'
@@ -102,6 +103,7 @@ import { unixLinks } from './unix/course'
 import { robotLinks } from './robot/course'
 import { structuresLinks } from './structures/course'
 import { algorithmsLinks } from './algorithms/course'
+import { securityLinks } from './security/course'
 import { VisionIcon } from './vision/Art'
 import { PicksIcon } from './picks/Art'
 import { VectorsIcon } from './vectors/Art'
@@ -113,6 +115,7 @@ import { UnixIcon } from './unix/Art'
 import { RobotIcon } from './robot/Art'
 import { StructureIcon } from './structures/Art'
 import { AlgorithmIcon } from './algorithms/Art'
+import { SecurityIcon } from './security/Art'
 import { ScaleIcon } from './scale/Art'
 import { networkLinks } from './networking/course'
 import { NetworkIcon } from './networking/Art'
@@ -152,6 +155,7 @@ const UnixStudio = lazy(() => import('./unix/Studio'))
 const RobotStudio = lazy(() => import('./robot/Studio'))
 const StructureStudio = lazy(() => import('./structures/Studio'))
 const AlgorithmStudio = lazy(() => import('./algorithms/Studio'))
+const SecurityStudio = lazy(() => import('./security/Studio'))
 const SystemsStudio = lazy(() => import('./systems/Studio'))
 const ScaleStudio = lazy(() => import('./scale/Studio'))
 const NetworkStudio = lazy(() => import('./networking/Studio'))
@@ -308,6 +312,12 @@ export function Labs({ slug }: { slug?: string }) {
     return (
       <Suspense fallback={<p>Opening interview…</p>}>
         <AlgorithmStudio key={slug} unit={Number(slug.slice(11))} />
+      </Suspense>
+    )
+  if (slug && /^security-[0-8]$/.test(slug))
+    return (
+      <Suspense fallback={<p>Opening interview…</p>}>
+        <SecurityStudio key={slug} unit={Number(slug.slice(9))} />
       </Suspense>
     )
   if (slug && /^robot-(?:[0-9]|10)$/.test(slug))
@@ -640,6 +650,13 @@ export function Labs({ slug }: { slug?: string }) {
       </button>
       <button className="maplink" onClick={() => (location.hash = 'map/' + algorithms.path)}>
         <Network /> Algorithms 1 concept map <ArrowRight />
+      </button>
+      <h2>{security.title}</h2>
+      <button className="listitem" onClick={() => (location.hash = 'labs/security-0')}>
+        <SecurityIcon unit={0} job /> Security and privacy interview guide <ChevronRight />
+      </button>
+      <button className="maplink" onClick={() => (location.hash = 'map/' + security.path)}>
+        <Network /> Cybersecurity and Privacy concept map <ArrowRight />
       </button>
       <h2>{versions.title}</h2>
       <button className="listitem" onClick={() => (location.hash = 'labs/git-0')}>
@@ -988,7 +1005,9 @@ export function ConceptMap({ begin, course }: { begin: (id: number) => void; cou
                                                                                 ? structuresLinks
                                                                                 : course === algorithms
                                                                                   ? algorithmsLinks
-                                                                                  : machineLinks
+                                                                                  : course === security
+                                                                                    ? securityLinks
+                                                                                    : machineLinks
   const [focus, pick] = useState(0)
   const node = (i: number) => (
     <button key={i} onClick={() => pick(i)}>

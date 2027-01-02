@@ -32,6 +32,7 @@ import { LaneView, OrderView } from './Threads'
 import { NetView } from './Machines'
 import { ShelvesView } from './Shelves'
 import { ReplayView, worth } from './Replay'
+import { HallView } from './Hall'
 import { clocks, FlowView, Shelves, tongue } from './Pipeline'
 import { FilmView } from './Film'
 import type { Film } from './flow/film'
@@ -44,7 +45,7 @@ const tidy = (n: number) =>
     ? n.toExponential(1)
     : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
 
-const isPython = (l: Lang) => /^(python|threads|cluster|shapes|steps)$/.test(l)
+const isPython = (l: Lang) => /^(python|threads|cluster|shapes|steps|hall)$/.test(l)
 
 // The simulators of the compiler course use it as well, with lines that light up.
 export function Editor({
@@ -593,6 +594,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
       <Lamp key={i} film={e.lamp} />
     ) : e.net ? (
       <NetView key={i} n={e.net} previous={past.find((event) => event.net)?.net} />
+    ) : e.hall ? (
+      <HallView key={i} h={e.hall} />
     ) : e.lanes ? (
       <LaneView key={i} l={e.lanes} />
     ) : e.orders ? (

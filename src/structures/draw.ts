@@ -1,6 +1,6 @@
 import { curly } from '../read/quotes.ts'
 import type { Art } from '../read/model.ts'
-import type { Cell, ChainNode, Part, Tone, TreeNode, Way, WebNode } from './scene.ts'
+import type { Cell, ChainNode, Ink, Part, Tone, TreeNode, Way, WebNode } from './scene.ts'
 
 // Short ways to write down a picture for a page. Things are separated by spaces. `_` is an empty place,
 // and inside a word it's a space. A sign at the end says how something looks: `hat*` is being looked at,
@@ -255,4 +255,25 @@ export const plane = (
       [a, b] = (tone ? l.slice(0, -1) : l).split('-')
     return [a, b, tone]
   }),
+})
+// lines(`10:14  {room 12}*  opened the door`): every line of the text is a line on paper, and what’s between
+// { and } gets the color of the sign behind it.
+export const inked = (s: string): Ink[] =>
+  s.split(/(\{[^{}]*\}[*+!=~-])/).flatMap((t) => {
+    const m = t.match(/^\{([^{}]*)\}([*+!=~-])$/)
+    return m ? [{ text: m[1], tone: signs[m[2]] }] : t ? [{ text: t }] : []
+  })
+export const lines = (s: string, name?: string): Part => ({
+  kind: 'lines',
+  name,
+  lines: s
+    .replace(/^\n|\n\s*$/g, '')
+    .split('\n')
+    .map((l) => (l ? inked(l) : [{ text: ' ' }])),
+})
+// pixels({ Before: rows, After: rows })
+export const pixels = (pics: Record<string, string[]>, high?: number): Part => ({
+  kind: 'pixels',
+  high,
+  pics: Object.entries(pics).map(([name, rows]) => ({ name, rows })),
 })

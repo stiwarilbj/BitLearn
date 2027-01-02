@@ -633,12 +633,18 @@ async function runPython(load, { before, code, seed, files = {}, after = '', las
     if (line[0] === '\x03') return post({ net: JSON.parse(line.slice(1)) })
     if (line[0] === '\x05') return post({ shape: JSON.parse(line.slice(1)) })
     if (line[0] === '\x06') return post({ replay: JSON.parse(line.slice(1)) })
+    if (line[0] === '\x07') return post({ hall: JSON.parse(line.slice(1)) })
     if (line[0] === '\x04') return post({ orders: tallied(JSON.parse(line.slice(1))) })
     if (line[0] !== '\x01' && line[0] !== '\x02') return say(short(line))
     const [data, title] = JSON.parse(line.slice(1))
     ;(line[0] === '\x01' ? draw : cells)(data, title)
   }
-  const mp = await load({ stdout: write, stderr: write, heapsize: 16 * 1024 * 1024, ...(lines && { pystack: 256 * 1024 }) })
+  const mp = await load({
+    stdout: write,
+    stderr: write,
+    heapsize: 16 * 1024 * 1024,
+    ...(lines && { pystack: 256 * 1024 }),
+  })
   mp.runPython(helpers.replace('SEED', seed))
   for (const name in extras) mp.FS.writeFile('/' + name + '.py', extras[name])
   for (const name in files) mp.FS.writeFile('/' + name + '.py', files[name])
@@ -672,14 +678,12 @@ const tallied = ({ runs, orders, cut, rows }) => {
     runs: runs ? many(runs) : undefined,
     total: !runs && !cut ? many(orders) : undefined,
     cut,
-    rows: rows
-      .slice(0, 12)
-      .map(([say, n, bad]) => ({
-        say,
-        count: many(n),
-        share: (n / all) * 100,
-        bad: !!bad || undefined,
-      })),
+    rows: rows.slice(0, 12).map(([say, n, bad]) => ({
+      say,
+      count: many(n),
+      share: (n / all) * 100,
+      bad: !!bad || undefined,
+    })),
     more: Math.max(0, rows.length - 12) || undefined,
   }
 }

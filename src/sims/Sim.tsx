@@ -1314,6 +1314,20 @@ const views: { [K in SimName]: View<K> } = {
   alClimb: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alClimb)),
   alTrace: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alTrace)),
   alWhich: made(() => import('../algorithms/sims/notes.ts').then((m) => m.alWhich)),
+  cyPromises: made(() => import('../security/sims/doors.ts').then((m) => m.cyPromises)),
+  cyVisitors: made(() => import('../security/sims/doors.ts').then((m) => m.cyVisitors)),
+  cyWorth: made(() => import('../security/sims/doors.ts').then((m) => m.cyWorth)),
+  cyPlan: made(() => import('../security/sims/doors.ts').then((m) => m.cyPlan)),
+  cyTree: made(() => import('../security/sims/doors.ts').then((m) => m.cyTree)),
+  cyAnnoy: made(() => import('../security/sims/doors.ts').then((m) => m.cyAnnoy)),
+  cySummit: made(() => import('../security/sims/doors.ts').then((m) => m.cySummit)),
+  cyShift: made(() => import('../security/sims/letters.ts').then((m) => m.cyShift)),
+  cyPad: made(() => import('../security/sims/letters.ts').then((m) => m.cyPad)),
+  cyTwice: made(() => import('../security/sims/letters.ts').then((m) => m.cyTwice)),
+  cyDice: made(() => import('../security/sims/letters.ts').then((m) => m.cyDice)),
+  cyStir: made(() => import('../security/sims/letters.ts').then((m) => m.cyStir)),
+  cyBird: made(() => import('../security/sims/letters.ts').then((m) => m.cyBird)),
+  cyFlip: made(() => import('../security/sims/letters.ts').then((m) => m.cyFlip)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

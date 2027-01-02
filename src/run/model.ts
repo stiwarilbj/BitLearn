@@ -10,7 +10,7 @@ import { curly } from '../read/quotes.ts'
 // Workflow files run on the practice pipeline in flow/. Python for servers runs on the practice cluster in
 // cluster/, which draws every message. Python with pictures draws the lists, chains and trees of the
 // program itself, with the few functions in shapes/. Python step by step remembers every line that ran,
-// with the help of steps/.
+// with the help of steps/. And in hall/, programs send messages while somebody listens.
 export type Lang =
   | 'python'
   | 'js'
@@ -27,6 +27,7 @@ export type Lang =
   | 'cluster'
   | 'shapes'
   | 'steps'
+  | 'hall'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -151,6 +152,20 @@ export type Replay = {
   total: number
   made: number
 }
+// What went through the hallway, and what the listener made of it
+export type Hall = {
+  rows: [
+    kind: 'send' | 'say' | 'act',
+    who: string,
+    to: string,
+    text: string,
+    note: string,
+    tone: 'good' | 'bad' | '',
+    // What arrived, if somebody changed it on the way
+    instead: string,
+  ][]
+  reads: string[]
+}
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
@@ -173,6 +188,7 @@ export type Event = {
   // What a program keeps in memory at one moment
   shape?: Scene
   replay?: Replay
+  hall?: Hall
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -195,6 +211,7 @@ export const languages: Record<Lang, string> = {
   cluster: 'Python on servers',
   shapes: 'Python that draws',
   steps: 'Python, step by step',
+  hall: 'Python with a listener',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -250,6 +267,15 @@ export const withSteps = (files: { shapes: string; steps: string }, before: stri
     'from steps import *\nfrom steps import _at_, _see_, _for_, _in_, _out_, _me_, _all_, _done_\n' +
     before,
   last: '_done_()',
+})
+// `send("Ana", "Ben", message)` goes through a hallway in which somebody listens. `then()` in the setup runs
+// after the program. Locks, seals and everything else are explained in hall/hall.py.
+export const hall = make('hall')
+export const withHall = (file: string, before: string) => ({
+  files: { hall: file },
+  before: 'from hall import *\n' + before,
+  after: 'if "then" in globals(): then()',
+  last: '__import__("hall")._done_()',
 })
 export const onServers = (files: Record<string, string>, before: string, seed: number) => ({
   files,
@@ -357,38 +383,51 @@ const moments = (n: Net) => [
   ),
   ...n.links.filter((l) => l[5]).map((l) => `lost: ${l[4]} from ${n.names[l[0]]} to ${n.names[l[2]]}`),
 ]
+// Ana > Ben: “Room 214” (the listener reads it)
+const overheard = (h: Hall) => [
+  ...h.rows.map(([kind, who, to, text, note, , instead]) =>
+    kind === 'send'
+      ? `${who} > ${to}: ${text} (the listener ${note})${instead && ` arrives as ${instead}`}`
+      : `${kind === 'act' ? 'The listener' : who}: ${text}`,
+  ),
+  'The listener knows: ' + (h.reads.join(', ') || 'nothing'),
+]
 const drawn = (e: Event): string[] | undefined =>
-  e.replay
-    ? [...e.replay.times.map(([line, n]) => `line ${line} ran ${n}×`), `${e.replay.total} steps`]
-    : e.shape
-      ? [...pictured(e.shape), ...(e.shape.note ? [e.shape.note] : [])]
-      : e.net
-        ? moments(e.net)
-        : e.film
-          ? seen(e.film)
-          : e.flow
-            ? told(e.flow)
-            : e.pic
-              ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
-              : e.meter
-                ? e.meter.rows.map(
-                    (r) =>
-                      `${r.name}: ` +
-                      r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
-                  )
-                : e.strands
-                  ? e.strands.rows.map(
-                      (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+  e.hall
+    ? overheard(e.hall)
+    : e.replay
+      ? [...e.replay.times.map(([line, n]) => `line ${line} ran ${n}×`), `${e.replay.total} steps`]
+      : e.shape
+        ? [...pictured(e.shape), ...(e.shape.note ? [e.shape.note] : [])]
+        : e.net
+          ? moments(e.net)
+          : e.film
+            ? seen(e.film)
+            : e.flow
+              ? told(e.flow)
+              : e.pic
+                ? [
+                    `${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`,
+                  ]
+                : e.meter
+                  ? e.meter.rows.map(
+                      (r) =>
+                        `${r.name}: ` +
+                        r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
                     )
-                  : e.trays
-                    ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
-                    : e.tracks
-                      ? e.tracks.rows.flatMap((r) =>
-                          r.bars.map(
-                            (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
-                          ),
-                        )
-                      : undefined
+                  : e.strands
+                    ? e.strands.rows.map(
+                        (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+                      )
+                    : e.trays
+                      ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+                      : e.tracks
+                        ? e.tracks.rows.flatMap((r) =>
+                            r.bars.map(
+                              (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
+                            ),
+                          )
+                        : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list

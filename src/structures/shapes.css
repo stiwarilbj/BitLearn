@@ -314,3 +314,57 @@
   font-size: 15.5px;
   text-align: center;
 }
+/* Lines of text on paper, and small pictures */
+.shape-paper {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.shape-ink {
+  fill: none;
+}
+.shape-code {
+  fill: var(--ink);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+.shape-ink[data-tone='hot'] {
+  fill: #ffcf4a;
+}
+.shape-ink[data-tone='good'],
+.shape-ink[data-tone='new'] {
+  fill: #7fe5b4;
+}
+.shape-ink[data-tone='bad'] {
+  fill: #ffa593;
+}
+.shape-code[data-tone='hot'],
+.shape-code[data-tone='good'],
+.shape-code[data-tone='new'],
+.shape-code[data-tone='bad'] {
+  fill: #15171b;
+}
+.shape-code[data-tone='soft'] {
+  fill: var(--dim);
+}
+.shape-code[data-tone='gone'] {
+  fill: var(--dim);
+  text-decoration: line-through;
+}
+.shape-ink[data-tone='black'] {
+  fill: #15171b;
+  stroke: var(--line);
+}
+.shape-code[data-tone='black'] {
+  fill: #fff;
+}
+.sim-hit:not(:focus) > .shape-ink:not([data-tone]) {
+  fill: #9fc3ff22;
+  stroke: #9fc3ff;
+  stroke-width: 1;
+}
+.shape-frame {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}

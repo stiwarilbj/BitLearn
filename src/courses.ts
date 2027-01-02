@@ -255,6 +255,7 @@ import { unixLessons, unixUnits, type UnixLesson } from './unix/course.ts'
 import { robotLessons, robotUnits, type RobotLesson } from './robot/course.ts'
 import { structuresLessons, structuresUnits, type StructureLesson } from './structures/course.ts'
 import { algorithmsLessons, algorithmsUnits, type AlgorithmLesson } from './algorithms/course.ts'
+import { securityLessons, securityUnits, type SecurityLesson } from './security/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -525,6 +526,18 @@ export const algorithms = {
 export function isAlgorithm(l: Lesson): l is AlgorithmLesson {
   return 'algorithm' in l
 }
+export const security = {
+  path: 'cybersecurity-and-privacy',
+  title: 'Cybersecurity and Privacy',
+  lessons: securityLessons,
+  units: securityUnits,
+  art: './security.svg',
+  alt: 'A marabou stork by a lake, with the key to a hotel room hanging from its large beak',
+  intro: 'Keep secrets, notice break-ins, and build things that don’t need to know everything',
+}
+export function isSecurity(l: Lesson): l is SecurityLesson {
+  return 'security' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -572,6 +585,7 @@ export const courses = [
   robot,
   structures,
   algorithms,
+  security,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -615,6 +629,7 @@ export const allLessons = [
   ...robotLessons,
   ...structuresLessons,
   ...algorithmsLessons,
+  ...securityLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -660,6 +675,7 @@ export function courseOf(id?: number) {
   if (isRobot(lesson)) return robot
   if (isStructure(lesson)) return structures
   if (isAlgorithm(lesson)) return algorithms
+  if (isSecurity(lesson)) return security
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

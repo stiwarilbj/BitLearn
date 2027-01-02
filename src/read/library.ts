@@ -26,6 +26,7 @@ const shelves: Record<string, () => Promise<Shelf>> = {
   'robotics-and-embedded-systems': () => import('../robot/pages.ts'),
   'data-structures': () => import('../structures/pages/index.ts'),
   'algorithms-1': () => import('../algorithms/pages/index.ts'),
+  'cybersecurity-and-privacy': () => import('../security/pages/index.ts'),
   'web-applications': () => import('../webapp/pages/index.ts'),
   'scalability-security-and-reliability': () => import('../scale/pages/index.ts'),
   networking: () => import('../networking/pages/index.ts'),

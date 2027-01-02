@@ -1243,3 +1243,98 @@ details[open] > summary.flow-step > svg {
 .run-replay .shapes {
   margin-top: 12px;
 }
+/* The hallway: messages on their way, and the one who listens */
+.run-screen:has(.run-hall) {
+  max-height: 760px;
+}
+.run-hall {
+  margin-top: 12px;
+  font-family: 'Figtree Variable', sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+.run-hall ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.run-hall p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.run-hall li {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.run-hall li[data-kind='say'] {
+  padding: 3px 12px;
+  border-color: transparent;
+  background: none;
+}
+.run-hall li[data-kind='say'][data-tone='good'] {
+  border-color: #8fdcb5;
+  background: var(--good);
+}
+.run-hall li[data-kind='act'],
+.run-hall li[data-tone='bad'] {
+  border-color: color-mix(in srgb, #e0483a 50%, var(--line));
+  background: color-mix(in srgb, #e0483a 8%, var(--bg));
+}
+.run-hall li[data-kind='act'][data-tone='good'] {
+  border-color: #8fdcb5;
+  background: var(--good);
+}
+.hall-way {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.hall-way svg,
+.hall-ear svg,
+.hall-end svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.run-hall .hall-note {
+  margin: 3px 0 5px;
+  font-weight: 600;
+}
+.hall-note[data-code],
+.hall-instead [data-code] {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 400;
+}
+.hall-ear,
+.hall-end {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 14px;
+}
+.hall-ear svg,
+.hall-end svg {
+  margin-top: 2px;
+}
+.run-hall .hall-instead {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.run-hall .hall-end {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--good);
+}
+.run-hall .hall-end[data-tone='bad'] {
+  background: color-mix(in srgb, #e0483a 16%, var(--bg));
+}

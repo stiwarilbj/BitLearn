@@ -4,7 +4,7 @@ import type { Lang } from './model'
 export type Piece = [kind: '' | 'c' | 's' | 'n' | 'k' | 'f' | 'v', text: string]
 const words = (s: string) => new Set(s.split(' '))
 const keys: Record<
-  Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes' | 'steps'>,
+  Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes' | 'steps' | 'hall'>,
   Set<string>
 > = {
   python: words(
@@ -28,7 +28,7 @@ const keys: Record<
   yaml: words('true false null yes no'),
 }
 const rules: Record<
-  Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes' | 'steps'>,
+  Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes' | 'steps' | 'hall'>,
   RegExp
 > = {
   docker:
@@ -46,7 +46,7 @@ const rules: Record<
 }
 export function pieces(code: string, of: Lang): Piece[][] {
   const lang =
-    of === 'threads' || of === 'cluster' || of === 'shapes' || of === 'steps'
+    of === 'threads' || of === 'cluster' || of === 'shapes' || of === 'steps' || of === 'hall'
       ? 'python'
       : of === 'gpu'
         ? 'c'

@@ -2169,6 +2169,23 @@ export const moves = {
     'Begin a new pile > Begin a new pile > Put the 2 on pile 1 > Put the 7 on pile 2 > Begin a new pile > Put the 3 on pile 2 > Put the 6 on pile 3 > Put the 1 on pile 1 > Put the 4 on pile 3 > Begin a new pile',
   '3092 What’s in the trunk?': 'Take the Coat > Leave the Drum > Take the Books > Leave the Lamp',
   '3093 A thousand things, and one second': '1,000 > A table',
+  '3094 Keep all three promises': 'Lock every copy > Seal every copy > More: Copies*2 > More: People',
+  '3095 Who gets in where?': 'Long passwords > Collect old keys > Call people back > Two people for',
+  '3096 A thief does the math': 'Letters that the filter=99 > A second proof > Most that one=100',
+  '3097 Somebody always talks': 'People who know it=30 > Days until=1',
+  '3098 Always work on the red branch':
+    'Make “Paper bin” harder*3 > Make “Lie” harder*3 > Make “Be alone” harder',
+  '3099 Stricter, and less safe': 'A card on a cord > The screen locks after=3',
+  '3100 Seven coins for one night': 'Talk only > Call every > Own Wi-Fi > Badges',
+  '3101 Turn the alphabet back': 'Turn every letter back=11',
+  '3102 A key for every text':
+    'Four letters=lake north > Find the key > Four letters=meet henry > Find the key > Four letters=burn paper > Find the key',
+  '3103 Two letters, one pad':
+    'Push it along=0 > This looks > the boat > Push it along=6 > This looks > twelve > Push it along=23 > This looks',
+  '3104 Codes from a clock': 'Check in*2',
+  '3105 Ten rounds of AES': 'Shift the rows > Mix the columns > Step*40',
+  '3106 A bird that won’t go away': 'With a counter',
+  '3107 Change what you can’t read': 'Take byte 5 > Flip bit 4',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

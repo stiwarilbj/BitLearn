@@ -51,6 +51,7 @@ import {
   robot,
   structures,
   algorithms,
+  security,
   databases,
   concepts,
 } from './courses'
@@ -208,9 +209,16 @@ function App() {
                                                                                               slug,
                                                                                             )
                                                                                           ? algorithms
-                                                                                          : courseOf(
-                                                                                              p.last?.id,
-                                                                                            ))
+                                                                                          : page ===
+                                                                                                'labs' &&
+                                                                                              /^security-[0-8]$/.test(
+                                                                                                slug,
+                                                                                              )
+                                                                                            ? security
+                                                                                            : courseOf(
+                                                                                                p.last
+                                                                                                  ?.id,
+                                                                                              ))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

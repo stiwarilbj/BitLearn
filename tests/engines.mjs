@@ -12,7 +12,7 @@ import { Worker } from 'node:worker_threads'
 import { createRequire } from 'node:module'
 import { loadMicroPython } from '@micropython/micropython-webassembly-pyscript/micropython.mjs'
 import { compile } from '../src/run/c.ts'
-import { onServers, schema, withShapes, withSteps } from '../src/run/model.ts'
+import { onServers, schema, withHall, withShapes, withSteps } from '../src/run/model.ts'
 import { ordered } from '../src/run/ordered.ts'
 import { weave } from '../src/run/steps/weave.ts'
 import { sail } from '../src/run/harbor/index.ts'
@@ -21,6 +21,7 @@ import { terminal } from '../src/run/shell.ts'
 const glue = readFileSync(new URL('../src/run/glue.js', import.meta.url), 'utf8')
 const cluster = readFileSync(new URL('../src/run/cluster/cluster.py', import.meta.url), 'utf8')
 const drawing = readFileSync(new URL('../src/run/shapes/shapes.py', import.meta.url), 'utf8')
+const hallway = readFileSync(new URL('../src/run/hall/hall.py', import.meta.url), 'utf8')
 const stepping = readFileSync(new URL('../src/run/steps/steps.py', import.meta.url), 'utf8')
 const need = createRequire(import.meta.url)
 const init = need('sql.js')
@@ -74,7 +75,13 @@ export async function run({ lang, code, before = '', seed = 1 + Math.floor(Math.
     } catch {
       // Python finds the mistake itself, as in the browser.
     }
-  if (lang === 'python' || lang === 'cluster' || lang === 'shapes' || lang === 'steps') {
+  if (
+    lang === 'python' ||
+    lang === 'cluster' ||
+    lang === 'shapes' ||
+    lang === 'steps' ||
+    lang === 'hall'
+  ) {
     const { list, runPython } = kit()
     await runPython((o) => loadMicroPython({ ...o, url: file }), {
       ...(lang === 'cluster'
@@ -83,7 +90,9 @@ export async function run({ lang, code, before = '', seed = 1 + Math.floor(Math.
           ? withShapes(drawing, before)
           : lang === 'steps'
             ? withSteps({ shapes: drawing, steps: stepping }, before)
-            : { before }),
+            : lang === 'hall'
+              ? withHall(hallway, before)
+              : { before }),
       code,
       seed,
       lines,

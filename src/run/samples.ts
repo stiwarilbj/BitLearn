@@ -4,6 +4,7 @@ import {
   docker,
   flow,
   gpu,
+  hall,
   html,
   js,
   minnow,
@@ -387,6 +388,22 @@ print(cards)`,
       'Only two cards are in the wrong place, and it still takes seven rounds. Take away the `# ` in front of `if not swapped`, and it stops as soon as a round changes nothing.',
       '# if not swapped: break ~> if not swapped: break',
       'line 2 ran 2×',
+    ),
+  ],
+  [
+    'Somebody listens in the hallway',
+    hall(
+      `
+key = new_key()
+
+send("Ana", "Ben", "Dinner at eight?")
+
+# The key goes through the hallway, too.
+send("Ana", "Ben", key)  # try: (take this line out)
+send("Ana", "Ben", lock("Room 214, and be quiet", key))`,
+      'The second message is locked, and the listener opens it anyway. Take out the line that sends the key.',
+      'send("Ana", "Ben", key)  # try: (take this line out) ~> # Ana gave Ben the key at breakfast.',
+      '/^The listener knows: “Dinner at eight\\?”$/',
     ),
   ],
 ]

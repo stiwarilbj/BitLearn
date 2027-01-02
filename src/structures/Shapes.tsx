@@ -32,6 +32,7 @@ import {
   told,
   type Box,
   type Layout,
+  type Mosaic,
   type Scene,
   type Tag,
   type Tone,
@@ -312,6 +313,46 @@ const bends = ['#3f7de8', '#e0702f', '#12a66a', '#a35be0', '#d9a514']
 const inks: Record<number, string> = { [-1]: 'var(--line)', [-2]: 'var(--ink)' }
 const ink = (n: number) => inks[n] ?? bends[n % bends.length]
 
+// One path for each color, so a picture with a thousand pixels stays light
+const dye = (c: string) => {
+  if (c === '#') return '#15171b'
+  if (c === '.') return '#fffdf8'
+  if (c >= '0' && c <= '9') return `hsl(216 78% ${95 - 7.2 * +c}%)`
+  const k = 'abcdefgh'.indexOf(c)
+  if (k >= 0)
+    return ['#ffcf4a', '#9fc3ff', '#7fe5b4', '#ffa593', '#cbb5ff', '#e6bd8a', '#8fe3ee', '#f7b6dc'][k]
+  return `hsl(0 0% ${98 - 5.9 * (c.charCodeAt(0) - 65)}%)`
+}
+function Pixels({ m }: { m: Mosaic }) {
+  const by = new Map<string, string>()
+  m.rows.forEach((r, y) => {
+    for (let x = 0; x < r.length;) {
+      let n = 1
+      while (r[x + n] === r[x]) n++
+      const at = `M${(m.x + x * m.size).toFixed(2)} ${(m.y + y * m.size).toFixed(2)}`
+      const d = `${at}h${(n * m.size + 0.15).toFixed(2)}v${(m.size + 0.15).toFixed(2)}h${(-n * m.size - 0.15).toFixed(2)}z`
+      by.set(r[x], (by.get(r[x]) ?? '') + d)
+      x += n
+    }
+  })
+  const wide = Math.max(...m.rows.map((r) => r.length)) * m.size
+  return (
+    <g>
+      {[...by].map(([c, d]) => (
+        <path key={c} d={d} fill={dye(c)} />
+      ))}
+      <rect
+        className="shape-frame"
+        x={m.x}
+        y={m.y}
+        width={wide}
+        height={m.rows.length * m.size}
+        rx={1}
+      />
+    </g>
+  )
+}
+
 function Body({ b, s }: { b: Box; s: Spot }) {
   const { w, h } = s
   const size = b.size ?? 14
@@ -328,6 +369,32 @@ function Body({ b, s }: { b: Box; s: Spot }) {
           rx={b.look === 'slot' ? 7 : 3}
         />
         {b.text && <text className="shape-side" y={5} children={b.text} {...fits(b.text, size, w)} />}
+      </>
+    )
+  if (b.look === 'paper')
+    return <rect className="shape-paper" x={-w / 2} y={-h / 2} width={w} height={h} rx={6} />
+  if (b.look === 'ink')
+    return (
+      <>
+        <rect
+          className="shape-ink"
+          data-tone={b.tone}
+          x={-w / 2 - 1}
+          y={-h / 2}
+          width={w + 2}
+          height={h}
+          rx={3}
+        />
+        <text
+          className="shape-code"
+          data-tone={b.tone}
+          y={4.3}
+          fontSize={size}
+          textLength={w}
+          lengthAdjust="spacingAndGlyphs"
+        >
+          {b.text}
+        </text>
       </>
     )
   if (b.look === 'card') return <Card b={b} w={w} h={h} />
@@ -436,8 +503,9 @@ export function Shapes({
       </g>
     )
   }
-  const low = l.boxes.filter((b) => b.look === 'slot' || b.look === 'area'),
-    high = l.boxes.filter((b) => b.look !== 'slot' && b.look !== 'area')
+  const back = (b: Box) => b.look === 'slot' || b.look === 'area' || b.look === 'paper'
+  const low = l.boxes.filter(back),
+    high = l.boxes.filter((b) => !back(b))
   return (
     <svg
       className="shapes"
@@ -446,6 +514,9 @@ export function Shapes({
       aria-label={label ?? told(scene).join('. ')}
     >
       {low.map(draw)}
+      {l.maps.map((m) => (
+        <Pixels key={m.key} m={m} />
+      ))}
       {l.bends.map((b) => (
         <path
           key={b.key}

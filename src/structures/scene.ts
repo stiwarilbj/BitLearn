@@ -2,6 +2,8 @@
 // the same parts, so a tree looks the same wherever it turns up. This file finds the places for everything
 // and has no drawing in it. Shapes.tsx draws the result and moves things that have changed their place.
 export type Tone = 'hot' | 'new' | 'soft' | 'bad' | 'good' | 'gone' | 'red' | 'black' | 'empty' | 'off'
+// A few words in a line of text. What has a tone is marked, and what has an id can be tapped.
+export type Ink = { text: string; tone?: Tone; id?: string }
 export type Cell = { id?: string; text: string; tone?: Tone; sub?: string }
 type Mark<T> = [at: T, text: string]
 export type ChainNode = Cell & { id: string; next?: string; prev?: string }
@@ -98,10 +100,22 @@ export type Part = { name?: string } & (
       rods: { name: string; discs: { size: number; tone?: Tone }[] }[]
       most: number
     }
+  | {
+      // A sheet of paper with lines of text: a letter, a log, a request, a page
+      kind: 'lines'
+      lines: Ink[][]
+    }
+  | {
+      // Small pictures side by side. Each sign is a pixel: # and . are ink and paper, a to h are colors,
+      // 0 to 9 go from light to dark blue, and A to P from white to black.
+      kind: 'pixels'
+      pics: { name?: string; rows: string[] }[]
+      high?: number
+    }
 )
 export type Scene = { parts: Part[]; note?: string; more?: boolean }
 
-export type Look = 'box' | 'card' | 'ball' | 'small' | 'slot' | 'area' | 'dot' | 'bar'
+export type Look = 'box' | 'card' | 'ball' | 'small' | 'slot' | 'area' | 'dot' | 'bar' | 'ink' | 'paper'
 // x and y are the middle.
 export type Box = {
   key: string
@@ -152,6 +166,7 @@ export type Word = {
   dot?: number
 }
 export type Bend = { key: string; points: [x: number, y: number][]; color: number; soft?: boolean }
+export type Mosaic = { key: string; x: number; y: number; size: number; rows: string[] }
 export type Layout = {
   w: number
   h: number
@@ -160,6 +175,7 @@ export type Layout = {
   tags: Tag[]
   words: Word[]
   bends: Bend[]
+  maps: Mosaic[]
 }
 
 export const W = 400
@@ -185,7 +201,7 @@ const short = (n: number) =>
         : (+n.toFixed(1)).toLocaleString('en-US')
 
 export function layout(scene: Scene): Layout {
-  const out: Layout = { w: W, h: 0, boxes: [], wires: [], tags: [], words: [], bends: [] }
+  const out: Layout = { w: W, h: 0, boxes: [], wires: [], tags: [], words: [], bends: [], maps: [] }
   let y = 4
   scene.parts.forEach((part, p) => {
     const id = (s: string | number) => `${p}.${s}`
@@ -945,6 +961,81 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     })
     return foot + 36 + row * 18
   }
+  if (part.kind === 'lines') {
+    const wide = 7.3,
+      most = Math.floor((W - 16) / wide),
+      step = 20
+    let row = 0
+    part.lines.forEach((line, i) => {
+      let col = 0
+      line.forEach((ink, k) => {
+        // Words that don't fit go on in the next row, a little further in.
+        let text = '',
+          n = 0
+        const put = () => {
+          if (text)
+            out.boxes.push({
+              key: id(`${i}.${k}.${n++}`),
+              x: 8 + (col - text.length / 2) * wide,
+              y: top + 15 + row * step,
+              w: text.length * wide,
+              h: step - 1,
+              text,
+              look: 'ink',
+              tone: ink.tone,
+              tap: ink.id,
+              size: 12,
+            })
+          text = ''
+        }
+        for (const word of ink.text.match(/\s+|\S{1,40}/g) ?? []) {
+          if (col + word.length > most) {
+            put()
+            row++
+            col = 2
+            if (!word.trim()) continue
+          }
+          text += word
+          col += word.length
+        }
+        put()
+      })
+      row++
+    })
+    const high = row * step + 10
+    out.boxes.push({
+      key: id('paper'),
+      x: W / 2,
+      y: top + high / 2,
+      w: W - 4,
+      h: high,
+      text: '',
+      look: 'paper',
+    })
+    return top + high
+  }
+  if (part.kind === 'pixels') {
+    const n = part.pics.length,
+      space = (W - 8 - (n - 1) * 12) / n,
+      high = part.high ?? 190
+    const size = Math.min(
+      space / Math.max(...part.pics.map((p) => Math.max(...p.rows.map((r) => r.length)))),
+      high / Math.max(...part.pics.map((p) => p.rows.length)),
+    )
+    const tall = size * Math.max(...part.pics.map((p) => p.rows.length))
+    part.pics.forEach((p, i) => {
+      const x = 4 + i * (space + 12) + space / 2
+      out.maps.push({
+        key: id('p' + i),
+        x: x - (size * Math.max(...p.rows.map((r) => r.length))) / 2,
+        y: top + 2,
+        size,
+        rows: p.rows,
+      })
+      if (p.name) out.words.push({ key: id('n' + i), x, y: top + tall + 18, text: p.name })
+    })
+    return top + tall + (part.pics.some((p) => p.name) ? 24 : 4)
+  }
   // Bars: their heights say how much is in each
   if (part.kind === 'rods') {
     const space = (W - 8) / part.rods.length,
@@ -1049,6 +1140,10 @@ export function told(scene: Scene): string[] {
     if (part.kind === 'slots')
       return name + part.slots.map((s) => `${s.name}: ${list(s.cells) || 'empty'}`).join(', ')
     if (part.kind === 'grid') return name + part.rows.map(list).join(' / ')
+    if (part.kind === 'lines')
+      return name + part.lines.map((l) => l.map((i) => i.text).join('')).join(' / ')
+    if (part.kind === 'pixels')
+      return name + part.pics.map((p) => p.name ?? `${p.rows.length} rows of pixels`).join(', ')
     if (part.kind === 'levels') return name + part.nodes.map((n) => n.text + '^' + n.high).join(' ')
     if (part.kind === 'bars')
       return name + part.bars.map((b) => `${b.name} ${b.say ?? b.value}`).join(', ')

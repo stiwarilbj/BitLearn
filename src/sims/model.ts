@@ -1417,6 +1417,20 @@ export type Sims = {
   alWords: {}
   alWhich: {}
   alTrace: {}
+  cyPromises: {}
+  cyVisitors: {}
+  cyWorth: {}
+  cyPlan: {}
+  cyTree: {}
+  cyAnnoy: {}
+  cySummit: {}
+  cyShift: {}
+  cyPad: {}
+  cyTwice: {}
+  cyDice: {}
+  cyStir: {}
+  cyBird: {}
+  cyFlip: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9262,6 +9276,90 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Three problems, three ways each, and the time they take',
     course: 'Algorithms 1',
     numbers: 'right quick bag n',
+  },
+  cyPromises: {
+    name: 'Three promises',
+    about: 'Copies, locks and seals: each one helps one promise and costs another',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'worst',
+  },
+  cyVisitors: {
+    name: 'Who comes to the hotel?',
+    about: 'Five visitors, five defenses, and a few coins',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'spent,inside,list',
+  },
+  cyWorth: {
+    name: 'A thief’s calculation',
+    about: 'A million letters, and what makes them a bad business',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'profit',
+  },
+  cyPlan: {
+    name: 'A secret plan or a secret key',
+    about: 'Somebody always talks. How long are the doors open?',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'plan,key,people',
+  },
+  cyTree: {
+    name: 'A tree of ways in',
+    about: 'Make the cheapest way more expensive, again and again',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'price,left',
+  },
+  cyAnnoy: {
+    name: 'How much trouble people accept',
+    about: 'Locks, passwords and patience in a team of 24',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'safe,lock',
+  },
+  cySummit: {
+    name: 'Seven coins for one night',
+    about: 'Choose measures that overlap, and see what danger is left',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'left,spent',
+  },
+  cyShift: {
+    name: 'Turn the alphabet back',
+    about: 'The letter counts give away how far a text was shifted',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'right,letter',
+  },
+  cyPad: {
+    name: 'A key for every text',
+    about: 'Any guess fits a one-time pad, so none of them proves anything',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'fits',
+  },
+  cyTwice: {
+    name: 'Two letters, one pad',
+    about: 'Push a word along until the other letter starts to make sense',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'known',
+  },
+  cyDice: {
+    name: 'Codes from a clock',
+    about: 'Two codes are enough to find the starting point of bad dice',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'sure,none',
+  },
+  cyStir: {
+    name: 'Ten rounds of AES',
+    about: 'Follow a single changed bit through the real cipher',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'bits',
+  },
+  cyBird: {
+    name: 'A bird that won’t go away',
+    about: 'Encrypt a picture block by block, or with a counter',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'repeats,encrypted,counter',
+  },
+  cyFlip: {
+    name: 'Change what you can’t read',
+    about: 'Flip bits in an encrypted order, with and without a seal',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'amount,stopped',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
