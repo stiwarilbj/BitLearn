@@ -1241,6 +1241,15 @@ export type Sims = {
   dsPrune: {}
   dsRange: {}
   dsCrooked: {}
+  dsTurn: {}
+  dsLean: {}
+  dsKinds: {}
+  dsPaint: {}
+  dsDrawers: {}
+  dsDice: {}
+  dsFame: {}
+  dsSkip: {}
+  dsRank: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8030,6 +8039,60 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'The same numbers, planted in different orders',
     course: 'Data Structures',
     numbers: 'tags floors chance',
+  },
+  dsTurn: {
+    name: 'Seven in a row',
+    about: 'Turn a chain into a flat tree, one rotation at a time',
+    course: 'Data Structures',
+    numbers: 'floors turns',
+  },
+  dsLean: {
+    name: 'Nobody leans by more than one',
+    about: 'Plant numbers in an AVL tree and straighten it up',
+    course: 'Data Structures',
+    numbers: 'planted floors turns crooked',
+  },
+  dsKinds: {
+    name: 'Four times crooked',
+    about: 'Repair the four ways in which a tree can lean',
+    course: 'Data Structures',
+    numbers: 'done turns',
+  },
+  dsPaint: {
+    name: 'Paint by rules',
+    about: 'Color a tree so that it keeps the red-black rules',
+    course: 'Data Structures',
+    numbers: 'kept red',
+  },
+  dsDrawers: {
+    name: 'Drawers that split',
+    about: 'Watch a 2-3 tree grow, and see it in red and black',
+    course: 'Data Structures',
+    numbers: 'numbers floors colors',
+  },
+  dsDice: {
+    name: 'Roll for your place',
+    about: 'A tree that stays flat with the help of dice',
+    course: 'Data Structures',
+    numbers: 'n floors dice',
+  },
+  dsFame: {
+    name: 'The tree learns',
+    about: 'What you use moves to the top of a splay tree',
+    course: 'Data Structures',
+    numbers: 'asked steps kinds',
+  },
+  dsSkip: {
+    name: 'Take the express',
+    about: 'Ride through a skip list with as few looks as possible',
+    course: 'Data Structures',
+    numbers: 'looks wanted strings',
+  },
+  dsRank: {
+    name: 'Who’s in place seven?',
+    about: 'Find a place in a tree that knows its sizes',
+    course: 'Data Structures',
+    numbers: 'found place asked',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

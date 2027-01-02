@@ -1138,6 +1138,15 @@ const views: { [K in SimName]: View<K> } = {
   dsPrune: made(() => import('../structures/sims/tree.ts').then((m) => m.dsPrune)),
   dsRange: made(() => import('../structures/sims/tree.ts').then((m) => m.dsRange)),
   dsCrooked: made(() => import('../structures/sims/tree.ts').then((m) => m.dsCrooked)),
+  dsTurn: made(() => import('../structures/sims/level.ts').then((m) => m.dsTurn)),
+  dsLean: made(() => import('../structures/sims/level.ts').then((m) => m.dsLean)),
+  dsKinds: made(() => import('../structures/sims/level.ts').then((m) => m.dsKinds)),
+  dsPaint: made(() => import('../structures/sims/level.ts').then((m) => m.dsPaint)),
+  dsDrawers: made(() => import('../structures/sims/level.ts').then((m) => m.dsDrawers)),
+  dsDice: made(() => import('../structures/sims/level.ts').then((m) => m.dsDice)),
+  dsFame: made(() => import('../structures/sims/level.ts').then((m) => m.dsFame)),
+  dsSkip: made(() => import('../structures/sims/level.ts').then((m) => m.dsSkip)),
+  dsRank: made(() => import('../structures/sims/level.ts').then((m) => m.dsRank)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

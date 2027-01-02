@@ -71,4 +71,16 @@ export const terms: Record<string, string> = {
   'binary search tree':
     'A tree in which everything smaller is to the left of a node and everything larger to the right.',
   iterator: 'Something that hands out one element after the other and remembers where it stopped.',
+  // Trees that straighten up
+  rotation:
+    'A small change in a search tree: one node moves up, the one above moves down, and the order stays the same.',
+  'avl tree': 'A search tree in which the two sides of any node differ by one floor at most.',
+  'red-black tree':
+    'A search tree whose nodes are painted red or black, with rules that keep it from getting too high.',
+  '2-3 tree':
+    'A search tree whose nodes hold one or two numbers, and whose leaves are all on the same floor.',
+  treap:
+    'A search tree in which every node gets a random number, and higher numbers stay above lower ones.',
+  'splay tree': 'A search tree that moves whatever was used last to the top.',
+  'skip list': 'A sorted chain with additional, faster chains above it, built with the help of chance.',
 }

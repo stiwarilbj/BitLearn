@@ -1946,6 +1946,18 @@ export const moves = {
   '2913 Who takes the place?': 'Take 50 out > Take 60 out > Take 65 out',
   '2915 Skip whole branches': 'From=27 > To=41',
   '2916 Crooked or straight?': 'always the middle first > Tags=15',
+  '2917 Seven in a row': 'Lift 2 > Lift 4 > Lift 4 > Lift 6',
+  '2918 Nobody leans by more than one':
+    'Plant*3 > Straighten it up > Plant*2 > Straighten it up > Plant > Straighten it up > Plant > Straighten it up > Plant*2 > Straighten it up > Plant > Straighten it up > Plant > Straighten it up > Plant > Straighten it up',
+  '2919 Four times crooked':
+    'Turn the top one right > right, then right > Turn the top one left > left, then right > Turn the middle one left > Turn the top one right > right, then left > Turn the middle one right > Turn the top one left',
+  '2920 Paint by rules': 'Paint 60 red > Paint 10 red > Paint 70 red > Paint 90 red',
+  '2921 Drawers that split': 'Put*8 > Show the same tree in red and black',
+  '2922 Roll for your place': 'Everybody rolls the dice > Numbers=12 > Roll again',
+  '2923 The tree learns':
+    'Use 1 > Use 1 > Use 1 > Use 3 > Use 3 > Use 3 > Use 5 > Use 5 > Use 5 > Use 5',
+  '2924 Take the express': '1 in 2 moves up',
+  '2925 Who’s in place seven?': 'Who’s in place=9 > Go right > Go right > Go left > It’s this one',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
