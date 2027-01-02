@@ -101,7 +101,7 @@ export const final: Case[] = [
         'Be there within four minutes, or it gets expensive',
       ),
       table(
-        'Way|There at|Because\nover the bridge|2:16|up until 2:14\naround it|2:10|==nothing in the way',
+        'Way|There at|Because\nover the bridge|2:16|up until 2:14\naround it|2:10|nothing in the way',
       ),
       table(
         'At|The app says\n2:00|over the bridge, 7 minutes\n2:01|the ship’s early!!\n2:01|turn around, 11 minutes',
@@ -115,7 +115,7 @@ export const final: Case[] = [
         strong:
           'The next search starts from here, one minute later, and it doesn’t care why we’re here. If turning around gets us there at 2:12 and waiting at 2:16, it says to turn around. People find that hard, because they’ve already come this far. That’s exactly why a program should say it.',
         at: [5, 3],
-        look: table('From here|There at\nwait for the bridge|2:16\nturn around now|2:12=='),
+        look: table('From here|There at\nwait for the bridge|2:16\nturn around now|2:12'),
       },
       {
         name: 'Three minutes wrong',
@@ -213,7 +213,7 @@ export const final: Case[] = [
     },
     plan: wire(
       'Wishes:0:0|Plus five minutes:1:0|In order of their end:2:0|Take what still fits:3:0|Tonight’s plan:3:1|Who has waited longest?:2:1',
-      '0>1 same star? put together|1>2 sort once|2>3 one after the other|3>4 from now on|5>4 if two would fit',
+      '0>1 same star? share it|1>2 sort once|2>3 one after the other|3>4 from now on|5>4 if two would fit',
       [2],
     ),
     steps: [
@@ -259,7 +259,7 @@ export const final: Case[] = [
         spans('a perfect plan:1-3! 3-5 6-9|swapped:0-2= 3-5 6-9', 9, 'hours after dark'),
         'The green one ends earlier, so it can’t get in anybody’s way',
       ),
-      table('Ends at 11 p.m.|Nights without a turn\nZoe|4==\nKit|1'),
+      table('Ends at 11 p.m.|Nights without a turn\nZoe|4\nKit|1'),
     ],
     twists: [
       {
@@ -270,7 +270,7 @@ export const final: Case[] = [
           'A 10 that takes the whole night could push out five wishes with 8 points each. So that rule fails, and my old one doesn’t look at points at all. I still sort by the end. But now, I ask twice for each wish. Without it: the best up to here. With it: its points, plus the best plan that’s done before it starts. I write down the larger number, and go on. That’s 40 lines on a sheet of paper.',
         at: [3],
         look: table(
-          'Wish|Without it|With it|Best so far\n1, 5 points|0|5|5\n2, 9 points|5|9|9\n3, 6 points|9|5 + 6|11==',
+          'Wish|Without it|With it|Best so far\n1, 5 points|0|5|5\n2, 9 points|5|9|9\n3, 6 points|9|5 + 6|11',
         ),
       },
       {
@@ -395,9 +395,9 @@ export const final: Case[] = [
       ],
     ],
     looks: [
-      table('Lesson|Times left|Turn\nLeo, drums|2|first==\nRosa, piano|4|second\nBen, flute|11|later'),
+      table('Lesson|Times left|Turn\nLeo, drums|2|first\nRosa, piano|4|second\nBen, flute|11|later'),
       shape(
-        cells('Leo= _ Rosa=/~ Ben* _/_ ~ Ana=', 'Mon Tue Wed', '3_p.m. 4_p.m. 5_p.m.'),
+        cells('Leo= _ Rosa=/× Ben* _/_ × Ana=', 'Mon Tue Wed', '3_p.m. 4_p.m. 5_p.m.'),
         'The large room. Each lesson takes places away from others',
       ),
       shape(
@@ -421,7 +421,7 @@ export const final: Case[] = [
         strong:
           'But who? Nobody can do anything with just “impossible.” I let the program leave out one wish after the other and try again. “It works if Leo could also come on Wednesday” is a sentence that you can make a phone call with. Usually, there are three or four people who’d solve it. You know who’s the easiest to ask.',
         at: [3, 0],
-        look: table('If this one could move|Is there a plan?\nLeo|yes==\nRosa|no\nBen|no\nAna|yes=='),
+        look: table('If this one could move|Is there a plan?\nLeo|yes\nRosa|no\nBen|no\nAna|yes'),
       },
       {
         name: 'It works, but it’s ugly',
@@ -442,7 +442,7 @@ export const final: Case[] = [
         strong:
           'Then I’d get a great plan, and 35 people have a new time. So now the best plan is the one that changes the least. I keep everybody where they are, and only the lessons of that teacher are open. If that doesn’t work, one more may move, then two. The program’s the same, I just start it with a plan that’s nearly full.',
         at: [2, 4],
-        look: table('Start from|People with a new time\nan empty plan|35!!\nthe plan you have|8=='),
+        look: table('Start from|People with a new time\nan empty plan|35!!\nthe plan you have|8'),
       },
     ],
     more: [
@@ -546,7 +546,7 @@ export const final: Case[] = [
         'Line, 16 letters wide|Left over|Counts\nThe fox lives in|0|0\nan enormous|5|25!!\ntheater at night|0|0',
       ),
       table(
-        'Line, 16 letters wide|Left over|Counts\nThe fox lives|3|9\nin an enormous|2|4\ntheater at night|0|0==\ntogether|…|13 instead of 25',
+        'Line, 16 letters wide|Left over|Counts\nThe fox lives|3|9\nin an enormous|2|4\ntheater at night|0|0\ntogether|…|13 instead of 25',
       ),
       shape(
         row('The fox lives* in an enormous* theater at night=', '2:9 5:13 8:13', {
@@ -555,7 +555,7 @@ export const final: Case[] = [
         }),
         'The best number for each place where a line ends',
       ),
-      table('Keep|Size\nthe finished page|3 MB\nwhere each line begins|60 bytes=='),
+      table('Keep|Size\nthe finished page|3 MB\nwhere each line begins|60 bytes'),
     ],
     twists: [
       {
@@ -566,7 +566,7 @@ export const final: Case[] = [
           'The list stays as it is, I just get more places where a line can end: inside of words as well, where a dictionary allows it. Each cut gets extra points, say 20, and two in a row get more. Then it only happens if it prevents a bigger hole. I like that about this method: a new wish is usually just a new number.',
         at: [1, 2],
         look: table(
-          'The line ends|Counts extra\nafter a word|0\ninside a word|20\ninside a word, twice in a row|60',
+          'The line ends|Counts extra\nafter a word|nothing\ninside a word|20\ninside a word, twice in a row|60',
         ),
       },
       {

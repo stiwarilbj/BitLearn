@@ -134,7 +134,7 @@ export const middle: Case[] = [
           'It’s correct, and it means nothing. With four songs, there are only 24 possible orders, so one in 24 strangers gets 100 percent by luck. I’d say “too few songs” for less than 20 in common. A number should only be shown if I’d be willing to bet on it.',
         at: [4],
         look: table(
-          'Songs in common|All the same by luck\n4|1 in 24!!\n6|1 in 720\n10|1 in 3.6 million==',
+          'Songs in common|All the same by luck\n4|1 in 24!!\n6|1 in 720\n10|1 in 3.6 million',
         ),
       },
     ],
@@ -259,7 +259,7 @@ export const middle: Case[] = [
           'No. Say that one server is broken and has only 500 views, all of them slow, and the others have 100,000 quick ones each. The average of the lines treats them all the same, and it says something that’s true for nobody. Counts can be added up. Lines can’t. That’s why I collect boxes.',
         at: [4],
         look: table(
-          'Server|Views|Its line\n1|100,000|120 ms\n2|500|9,000 ms\naverage of both|…|4,560 ms!!\nreally|100,500|150 ms==',
+          'Server|Views|Its line\n1|100,000|120 ms\n2|500|9,000 ms\naverage of both|…|4,560 ms!!\nreally|100,500|150 ms',
         ),
       },
       {
@@ -423,7 +423,7 @@ export const middle: Case[] = [
           'After each file, I save the bits to the disk, together with a list of the files that are done. That’s a few seconds each time. If it stops in the middle of file 17, I load the bits and read file 17 again from the start. That’s harmless: switching on a bit that’s already on changes nothing. So doing it twice isn’t a mistake here.',
         at: [2, 0],
         look: shape(
-          row('15= 16= 17! 18 19', '1:saved 2:once_more', { name: 'files', from: false }),
+          row('15= 16= 17! 18 19', '2:once_more', { name: 'files', from: false }),
           'It never has to go back more than one file',
         ),
       },
@@ -710,7 +710,7 @@ export const middle: Case[] = [
         'E and F are fine themselves, but the water can’t get there anymore',
       ),
       table(
-        'Who|Until when|How\nthe hospital|first|a call\nMill Street 1 to 48|9 p.m.|a text message\nthe school|9 p.m.|a call',
+        'Who|By when|How\nthe hospital|right away|a call\nMill Street 1 to 48|9 p.m.|a text message\nthe school|9 p.m.|a call',
       ),
     ],
     twists: [

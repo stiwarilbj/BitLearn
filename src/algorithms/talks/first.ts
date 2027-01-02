@@ -106,7 +106,7 @@ export const first: Case[] = [
           'Nobody. My sentence wasn’t exact enough. It should say: “Everybody who’s no slower than the third fastest time.” Then the board sometimes has four names, and somebody has to design that. A computer can’t decide who deserves a medal. I’d ask the people who wrote the rules of the race.',
         at: [2, 3],
         look: shape(
-          row('48.1= 48.3= 48.9= 48.9= 49.2', '2:third 3:also_third', { from: false }),
+          row('48.1= 48.3= 48.9= 48.9= 49.2', '3:also_third', { from: false }),
           'Four people on three places',
         ),
       },
@@ -130,7 +130,7 @@ export const first: Case[] = [
           'Not if it looks at everybody after each runner. That would be five billion looks for each place on the board. But a new runner only has to beat the third place, and that’s one look. I go through the whole list only if somebody gets taken out. The sentence is still the same, and the slow check still watches over it.',
         at: [1, 2],
         look: table(
-          'What happens|Looks at each place\neverybody again, after each runner|5 billion!!\na new runner against third place|100,000\neverybody again, after 20 removals|2 million==',
+          'What happens|Looks at each place\neverybody again, after each runner|5 billion!!\na new runner against third place|100,000\neverybody again, after 20 removals|2 million',
         ),
       },
     ],
@@ -271,7 +271,7 @@ export const first: Case[] = [
           'It turns 83 minutes into 8. And with the same patience, you could only invite about three times as many guests, because three times three is roughly ten. The table is thousands of times faster, and it costs an afternoon. I’d still be happy about the server, just not for this.',
         at: [1],
         look: table(
-          'What you buy|20,000 guests take\nnothing|83 minutes\na new server|8 minutes\nan afternoon|1.5 seconds==',
+          'What you buy|20,000 guests take\nnothing|83 minutes\na new server|8 minutes\nan afternoon|1.5 seconds',
         ),
       },
       {
@@ -282,7 +282,7 @@ export const first: Case[] = [
           'Then I sort the list by address and walk through it once. Equal ones are neighbors then, and I only have to look at the line before. That’s about 17 comparisons for each guest, so a minute in total. It’s slower than the table, but it needs hardly any memory.',
         at: [4],
         look: shape(
-          row('ana@… ben@…! ben@…! kit@… zoe@…', '1:the_same', { from: false, wide: 62 }),
+          row('ana ben! ben! kit zoe', '1:the_same', { from: false }),
           'Sorted, and every double has its twin next to it',
         ),
       },
@@ -563,7 +563,7 @@ export const first: Case[] = [
         strong:
           'It takes 477 steps, and starting from scratch takes 4,483. So even that’s fine. But I can do better. Everything above is in order, so I find the right place by halving, with nine looks. Then the block in between moves down by one, in one go. It’ll look great on the screen, too.',
         at: [2],
-        look: table('How|Looks\nsort from scratch|4,483\nslide up|477\nhalve, then move the block|9=='),
+        look: table('How|Looks\nsort from scratch|4,483\nslide up|477\nhalve, then move the block|9'),
       },
       {
         name: 'The last minute of the final',
@@ -708,7 +708,7 @@ export const first: Case[] = [
           'Take the oldest note instead of the newest one. Then it opens all folders near the top first, and goes deeper from there. After a second, all the large names are on the screen, and their numbers grow. It’s one small change in the code, and it turns “deep first” into “wide first.” The sum’s the same in the end.',
         at: [1, 2],
         look: table(
-          'Take|After one second you see\nthe newest note|all of one folder, and nothing else\nthe oldest note|every folder at the top==',
+          'Take|After one second you see\nthe newest note|all of one folder, and nothing else\nthe oldest note|every folder at the top',
         ),
       },
       {
