@@ -1452,6 +1452,13 @@ export type Sims = {
   cyWorm: {}
   cyRooms: {}
   cySafe: {}
+  cyRadio: {}
+  cyRace: {}
+  cyDoorman: {}
+  cyTunnel: {}
+  cyMail: {}
+  cyPush: {}
+  cyFriday: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9507,6 +9514,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'A broken disk, a fire, and somebody with all the keys',
     course: 'Cybersecurity and Privacy',
     numbers: 'worst,usual',
+  },
+  cyRadio: {
+    name: 'An evening through the wall',
+    about: 'What encrypted pages still give away',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'known,https',
+  },
+  cyRace: {
+    name: 'The quickest answer wins',
+    about: 'False answers, secret numbers and signatures',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'asked,lied,fakes,signed',
+  },
+  cyDoorman: {
+    name: 'Put the rules in order',
+    about: 'The first rule that fits decides',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'wrong,moves',
+  },
+  cyTunnel: {
+    name: 'Who knows both?',
+    about: 'No tunnel, one tunnel or three helpers',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'both',
+  },
+  cyMail: {
+    name: 'Six letters, three of them real',
+    about: 'Lists, seals and look-alike names',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'real,fooled',
+  },
+  cyPush: {
+    name: 'Is that you?',
+    about: 'Questions at night, until somebody says yes',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'chance,times',
+  },
+  cyFriday: {
+    name: '48,000 euros, urgent',
+    about: 'Stop four attacks in 40 minutes a week',
+    course: 'Cybersecurity and Privacy',
+    numbers: 'stopped,minutes',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

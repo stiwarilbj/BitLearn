@@ -89,4 +89,14 @@ export const terms: Record<string, string> = {
     'A closed-off room for a program. It only gets what it needs for its job, and can’t reach anything else, even if somebody takes it over.',
   ransomware:
     'A harmful program that encrypts your files and asks for money for the key. Often, the thieves also copy the files first.',
+  spoofing:
+    'Giving a false answer or a false sender, so that somebody takes you for somebody else. It works wherever nobody asks for proof.',
+  firewall:
+    'A program or device that decides for each connection if it may pass. It reads a list of rules from the top, and the first one that fits counts.',
+  'virtual private network':
+    'An encrypted line to another computer, which passes your traffic on. Everybody in between only sees that line. Short: VPN.',
+  phishing:
+    'A message that pretends to come from somebody you trust, to get you to give away a password, money or access.',
+  'out of band':
+    'Checking something through a second, independent way, for example with a call to a number that you already had.',
 }

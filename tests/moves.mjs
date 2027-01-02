@@ -2210,6 +2210,16 @@ export const moves = {
   '3126 It copies itself': 'Computers with the update=80 > Walls between > Until the evening',
   '3127 Rooms in a browser': 'Move “bank tab” > Move “passwords”*2 > Move “your files”*2',
   '3128 Three bad days': 'A disk that’s unplugged > Old copies are kept=1',
+  '3129 An evening through the wall': 'Encrypt what > Hide the names > Fill everything',
+  '3130 The quickest answer wins':
+    'Secret numbers in the question=2 > False answers per question=2 > Ask 1,000 times',
+  '3131 Put the rules in order':
+    'Move rule 3 > Move rule 2 > Move rule 3 > Move rule 5 > Move rule 4 > Move rule 5',
+  '3132 Who knows both?': 'Three helpers > I log in',
+  '3133 Six letters, three of them real':
+    'Publish a list > Put the newsletter > Put our seal > Ask others > Mark letters',
+  '3134 Is that you?': 'Questions at night=40 > Type the number',
+  '3135 48,000 euros, urgent': 'For new accounts > Over €10,000',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

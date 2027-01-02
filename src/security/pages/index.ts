@@ -3,6 +3,7 @@ import { tries } from '../hands/index.ts'
 import border from './border.ts'
 import doors from './doors.ts'
 import letters from './letters.ts'
+import line from './line.ts'
 import page from './page.ts'
 import strangers from './strangers.ts'
 
@@ -14,6 +15,7 @@ export const taught = withHands(
     ...strangers,
     ...page,
     ...border,
+    ...line,
   },
   tries,
 )
