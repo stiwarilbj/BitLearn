@@ -8,10 +8,11 @@ import half from './half.ts'
 import quick from './quick.ts'
 import apart from './apart.ts'
 import after from './after.ts'
+import rooms from './rooms.ts'
 import trick from './trick.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
-  { ...count, ...search, ...sort, ...mirror, ...half, ...quick, ...apart, ...after, ...trick },
+  { ...count, ...search, ...sort, ...mirror, ...half, ...quick, ...apart, ...after, ...rooms, ...trick },
   tries,
 )

@@ -2177,6 +2177,22 @@ export const moves = {
     'Table at=18',
   '3053 Twelve bookings':
     'by their start > Play',
+  '3054 Exactly four liters':
+    'Fill the large > Pour large > Empty the small > Pour large > Fill the large > Pour large',
+  '3055 The room in the middle':
+    'Start in row 7, column 3 > Play',
+  '3056 The room furthest away':
+    'where you > Way to row 7, column 9',
+  '3057 Lucky or unlucky':
+    'deep, down > Play',
+  '3058 A door back to the start':
+    'Add a secret > Play',
+  '3059 One line too many':
+    'Take Ana > Keep Ben',
+  '3060 Dressed in four rounds':
+    'Put on everything*4',
+  '3061 Meet me halfway':
+    'you and your > Play',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

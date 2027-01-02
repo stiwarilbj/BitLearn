@@ -1377,6 +1377,14 @@ export type Sims = {
   alWindow: {}
   alRooms: {}
   alMiddle: {}
+  alRipple: {}
+  alJugs: {}
+  alDeep: {}
+  alCrumbs: {}
+  alTwo: {}
+  alTimes: {}
+  alBoth: {}
+  alDress: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8982,6 +8990,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Hand out rooms in three different orders',
     course: 'Algorithms 1',
     numbers: 'step over rooms',
+  },
+  alJugs: {
+    name: 'Two jugs, four liters',
+    about: 'Fill, pour and empty until there are exactly four liters',
+    course: 'Algorithms 1',
+    numbers: 'four moves',
+  },
+  alRipple: {
+    name: 'Rings in the cellar',
+    about: 'Choose a room and watch the rings spread through the maze',
+    course: 'Algorithms 1',
+    numbers: 'step over rings',
+  },
+  alCrumbs: {
+    name: 'Crumbs for the way back',
+    about: 'Tap any room and follow the arrows home',
+    course: 'Algorithms 1',
+    numbers: 'doors arrows',
+  },
+  alDeep: {
+    name: 'Deep into the cellar',
+    about: 'Look for the exit in rings, or by going as deep as possible',
+    course: 'Algorithms 1',
+    numbers: 'step over entered',
+  },
+  alTimes: {
+    name: 'In and out',
+    about: 'Write down two times for each room, and find a circle',
+    course: 'Algorithms 1',
+    numbers: 'step over cycle',
+  },
+  alTwo: {
+    name: 'Two costumes',
+    about: 'Change who stands next to whom until two costumes are enough',
+    course: 'Algorithms 1',
+    numbers: 'clash changes',
+  },
+  alDress: {
+    name: 'What comes first?',
+    about: 'Get dressed in the right order, in as few rounds as possible',
+    course: 'Algorithms 1',
+    numbers: 'done rounds',
+  },
+  alBoth: {
+    name: 'From both ends',
+    about: 'Search a yard alone or with a friend who comes from the other side',
+    course: 'Algorithms 1',
+    numbers: 'step over seen',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

@@ -69,4 +69,10 @@ export const terms: Record<string, string> = {
   'sliding window': 'A stretch of a list that moves on step by step. What comes in gets added, and what drops out gets taken away.',
   'convex hull': 'The tightest outline around a set of points that only bends outward, like a rubber band around lamps.',
   median: 'The value in the middle when everything’s in order. Half of the others are smaller, and half are larger.',
+  state: 'Everything you need to know about a position to go on from there, and nothing more.',
+  'breadth-first search': 'A search in rings. It sees everything one step away first, then two steps, and so it finds the fewest steps.',
+  'depth-first search': 'A search that goes through one door after another as far as it can, and turns around at dead ends.',
+  cycle: 'A way along arrows or doors that leads back to where it began.',
+  bipartite: 'Can be split into two groups so that connections only go between the groups and never stay inside one.',
+  'topological order': 'A line in which everything comes after the things it has to wait for, so no arrow points backward.',
 }

@@ -1274,6 +1274,14 @@ const views: { [K in SimName]: View<K> } = {
   alRubber: made(() => import('../algorithms/sims/after.ts').then((m) => m.alRubber)),
   alMiddle: made(() => import('../algorithms/sims/after.ts').then((m) => m.alMiddle)),
   alRooms: made(() => import('../algorithms/sims/after.ts').then((m) => m.alRooms)),
+  alJugs: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alJugs)),
+  alRipple: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alRipple)),
+  alCrumbs: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alCrumbs)),
+  alDeep: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alDeep)),
+  alTimes: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alTimes)),
+  alTwo: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alTwo)),
+  alDress: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alDress)),
+  alBoth: made(() => import('../algorithms/sims/rooms.ts').then((m) => m.alBoth)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
