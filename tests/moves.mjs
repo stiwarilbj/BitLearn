@@ -2203,6 +2203,13 @@ export const moves = {
     'Move the bank’s page sideways=3 > Move it up and down=1 > How visible=0 > Somebody clicks',
   '3120 How long a wristband lasts': 'Ends after this long without=3 > Ends after this long in any=1',
   '3121 Clean the guest book': 'Let only b > In tags > Links must',
+  '3122 Nine letters in a box for eight': 'The name of the guest=Bartholomew > Write it into',
+  '3123 The note with the way back': 'Put a secret letter > What the guest types=AAAAAAAS > Send it',
+  '3124 Guess the address': 'Places where it could be=12 > Somebody looks after 20 > Guess 500 times',
+  '3125 Throw nonsense at a program': 'Keep what leads > Throw 5,000',
+  '3126 It copies itself': 'Computers with the update=80 > Walls between > Until the evening',
+  '3127 Rooms in a browser': 'Move “bank tab” > Move “passwords”*2 > Move “your files”*2',
+  '3128 Three bad days': 'A disk that’s unplugged > Old copies are kept=1',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

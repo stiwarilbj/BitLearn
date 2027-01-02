@@ -76,4 +76,17 @@ export const terms: Record<string, string> = {
     'The time between login and logout. A random number in a cookie stands for it, and whoever has the number counts as logged in.',
   sanitizer:
     'A program that takes HTML from strangers and only lets harmless parts through, such as bold text and links.',
+  'buffer overflow':
+    'A program writes more into a piece of memory than fits. The rest lands in whatever comes next, and changes it.',
+  'return address':
+    'A note in memory that says where a program goes on when a function is done. Whoever can change it decides where the program goes.',
+  'address space layout randomization':
+    'Each time a program starts, its parts are put at different places in memory. So an attacker doesn’t know where anything is.',
+  fuzzing:
+    'Feeding a program with huge numbers of odd inputs to see which ones make it crash. Good fuzzers keep the inputs that reach something new.',
+  worm: 'A harmful program that copies itself from computer to computer through a network, without anybody having to click on anything.',
+  sandbox:
+    'A closed-off room for a program. It only gets what it needs for its job, and can’t reach anything else, even if somebody takes it over.',
+  ransomware:
+    'A harmful program that encrypts your files and asks for money for the key. Often, the thieves also copy the files first.',
 }

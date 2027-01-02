@@ -1,4 +1,5 @@
 import type { Page } from '../../read/model.ts'
+import border from './border.ts'
 import doors from './doors.ts'
 import letters from './letters.ts'
 import page from './page.ts'
@@ -9,4 +10,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...letters,
   ...strangers,
   ...page,
+  ...border,
 }

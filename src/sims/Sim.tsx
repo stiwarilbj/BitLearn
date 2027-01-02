@@ -1342,6 +1342,13 @@ const views: { [K in SimName]: View<K> } = {
   cyLayers: made(() => import('../security/sims/page.ts').then((m) => m.cyLayers)),
   cyBand: made(() => import('../security/sims/page.ts').then((m) => m.cyBand)),
   cyClean: made(() => import('../security/sims/page.ts').then((m) => m.cyClean)),
+  cyOverflow: made(() => import('../security/sims/borders.ts').then((m) => m.cyOverflow)),
+  cyReturn: made(() => import('../security/sims/borders.ts').then((m) => m.cyReturn)),
+  cyShuffle: made(() => import('../security/sims/borders.ts').then((m) => m.cyShuffle)),
+  cyFuzz: made(() => import('../security/sims/borders.ts').then((m) => m.cyFuzz)),
+  cyWorm: made(() => import('../security/sims/borders.ts').then((m) => m.cyWorm)),
+  cyRooms: made(() => import('../security/sims/borders.ts').then((m) => m.cyRooms)),
+  cySafe: made(() => import('../security/sims/borders.ts').then((m) => m.cySafe)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
