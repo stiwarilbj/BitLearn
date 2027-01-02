@@ -12,7 +12,7 @@ const places: Record<string, [number, number]> = {
   Gate: [3, 1],
 }
 const names = Object.keys(places)
-const doors: Door[] = [
+export const doors: Door[] = [
   ['Stage', 'Hall', 7],
   ['Stage', 'Office', 2],
   ['Office', 'Hall', 3],
@@ -193,7 +193,7 @@ const spots: Record<string, [number, number]> = {
   E: [2, 2],
   F: [3, 1],
 }
-const arrows: Door[] = [
+export const arrows: Door[] = [
   ['E', 'F', 3],
   ['D', 'F', 6],
   ['C', 'E', 4],
@@ -351,7 +351,7 @@ export const alChange = bench<Change>({
 
 // Search with a sense of direction
 type Nose = { nose: string }
-const park = [
+export const park = [
   '.............',
   '.............',
   '.............',
@@ -578,7 +578,7 @@ export const alBack = bench<Back>({
 
 // How wide may the piano be?
 type Wide = { wide: number }
-const width: Record<string, number> = {
+export const width: Record<string, number> = {
   'Stage-Hall': 130,
   'Stage-Office': 150,
   'Office-Hall': 120,

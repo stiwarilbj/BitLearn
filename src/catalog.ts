@@ -18,7 +18,7 @@ export const catalog = {
   ],
   'Algorithms and interviews': [
     'Data Structures',
-    'Algorithms',
+    'Algorithms 1',
     'DSA to Pass Interviews',
     'Theory of Computation',
     'Discrete Math for CS',

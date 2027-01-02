@@ -2,8 +2,12 @@ import { bench, film, plural, range, type Part, type Shot, type Tone } from '../
 
 // The largest coin first
 type Coins = { set: string; amount: number }
-const sets: Record<string, number[]> = { euro: [50, 20, 10, 5, 2, 1], odd: [4, 3, 1], gap: [25, 10, 1] }
-const largest = (coins: number[], amount: number) => {
+export const sets: Record<string, number[]> = {
+  euro: [50, 20, 10, 5, 2, 1],
+  odd: [4, 3, 1],
+  gap: [25, 10, 1],
+}
+export const largest = (coins: number[], amount: number) => {
   const out: number[] = []
   for (const c of coins)
     while (amount >= c) {
@@ -12,7 +16,7 @@ const largest = (coins: number[], amount: number) => {
     }
   return out
 }
-const fewest = (coins: number[], amount: number) => {
+export const fewest = (coins: number[], amount: number) => {
   const best: number[][] = [[]]
   for (let n = 1; n <= amount; n++) {
     let way: number[] | undefined
@@ -258,7 +262,7 @@ export const alSwap = bench<Swap>({
 
 // Who’s late the least?
 type Late = { order: string[]; moves: number }
-const sewing: Record<string, [hours: number, due: number]> = {
+export const sewing: Record<string, [hours: number, due: number]> = {
   Cape: [3, 6],
   Vest: [2, 8],
   Dress: [1, 9],
@@ -328,7 +332,7 @@ const lamps: Record<string, [number, number]> = {
   F: [3, 2],
   G: [4, 1],
 }
-const ropes: [string, number][] = [
+export const ropes: [string, number][] = [
   ['CD', 2],
   ['AC', 3],
   ['DF', 3],
@@ -423,7 +427,7 @@ export const alRopes = bench<Ropes>({
 })
 
 // Grow from one lamp
-const garden: Record<string, [number, number]> = {
+export const garden: Record<string, [number, number]> = {
   A: [0, 0.3],
   B: [1.1, 0],
   C: [0.5, 1.2],
@@ -513,7 +517,7 @@ export const alGrow = bench<Grow>({
 // Short names for common things
 type Huff = { trees: Tree[]; bits: number }
 type Tree = { name: string; n: number; kids?: [Tree, Tree] }
-const cues: Tree[] = [
+export const cues: Tree[] = [
   { name: 'light', n: 30 },
   { name: 'song', n: 14 },
   { name: 'drop', n: 12 },
@@ -585,7 +589,7 @@ export const alNames = bench<Huff & { from: string }>({
 
 // Half a cape is useless
 type Bag = { bag: string[]; cut: boolean }
-const things: [string, number, number][] = [
+export const things: [string, number, number][] = [
   ['Cape', 6, 30],
   ['Mask', 5, 24],
   ['Sword', 5, 23],

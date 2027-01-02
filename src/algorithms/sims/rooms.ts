@@ -75,7 +75,7 @@ export const alJugs = bench<Jugs>({
 })
 
 // The cellar of the theater
-const maze = [
+export const maze = [
   '...#.....',
   '.#.#.###.',
   '.#...#...',
@@ -528,7 +528,7 @@ export const alTwo = bench<Two>({
 
 // What has to come first
 type First = { on: string[]; rounds: number; knot: boolean }
-const clothes: Record<string, [x: number, y: number, needs: string[]]> = {
+export const clothes: Record<string, [x: number, y: number, needs: string[]]> = {
   shirt: [0, 0, []],
   trousers: [0, 1, []],
   socks: [0, 2, []],
@@ -606,7 +606,7 @@ const yardWide = 23,
   yardHigh = 17
 const here = [8, 6],
   there = [8, 16]
-const hedge = (r: number, c: number) => (c === 4 && r > 11) || (c === 18 && r < 5)
+export const hedge = (r: number, c: number) => (c === 4 && r > 11) || (c === 18 && r < 5)
 const spread = (from: number[]) => {
   const far = new Map([[from.join(), 0]]),
     line = [from]

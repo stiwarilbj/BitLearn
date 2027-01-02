@@ -517,7 +517,7 @@ export const alTable = bench<Table>({
 // What sorted() really does
 type Real = { list: string; way: string }
 const r32 = dice(31)
-const real: Record<string, number[]> = {
+export const real: Record<string, number[]> = {
   mixed: range(32)
     .map((i) => [r32(), i + 1])
     .sort((a, b) => a[0] - b[0])

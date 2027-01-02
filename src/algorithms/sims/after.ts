@@ -92,7 +92,7 @@ export const alEnds = bench<Ends>({
 
 // Neighbors know it all
 type Near = { sorted: boolean }
-const times = [47, 12, 83, 30, 65, 8, 91, 54, 24, 76, 39, 70]
+export const times = [47, 12, 83, 30, 65, 8, 91, 54, 24, 76, 39, 70]
 export const alNear = film<Near>({
   start: () => ({ sorted: false }),
   above: (s) => [{ turn: 'sorted', name: 'Put them in order first', on: s.sorted }],
@@ -155,7 +155,7 @@ export const alNear = film<Near>({
 })
 
 // Who's on stage right now?
-const acts: [name: string, from: number, to: number][] = [
+export const acts: [name: string, from: number, to: number][] = [
   ['Ana', 0, 5],
   ['Ben', 3, 9],
   ['Ines', 4, 7],
@@ -227,7 +227,7 @@ export const alStage = bench<Stage>({
 
 // Melt what touches
 type Melt = { order: string }
-const visits: [number, number][] = [
+export const visits: [number, number][] = [
   [11, 14],
   [1, 4],
   [17, 19],
@@ -322,8 +322,8 @@ export const alMelt = film<Melt>({
 })
 
 // A window that stretches and shrinks
-const week = [4, 2, 9, 3, 7, 1, 12, 5, 8, 6, 2, 10]
-const need = 24
+export const week = [4, 2, 9, 3, 7, 1, 12, 5, 8, 6, 2, 10]
+export const need = 24
 type Window = { from: number; to: number; best: number; moves: number }
 const total = (s: { from: number; to: number }) => week.slice(s.from, s.to).reduce((a, b) => a + b, 0)
 export const alWindow = bench<Window>({
@@ -375,11 +375,11 @@ export const alWindow = bench<Window>({
 
 // A rubber band around the lamps
 type Rubber = { lamps: string }
-const sets: Record<string, [number, number][]> = {
+export const sets: Record<string, [number, number][]> = {
   spread: [
     [8, 40],
     [18, 12],
-    [26, 62],
+    [28, 58],
     [34, 34],
     [44, 84],
     [50, 20],
@@ -519,7 +519,7 @@ export const alRubber = film<Rubber>({
 
 // Where to put the table
 type Middle = { table: number; far: boolean }
-const people: [string, number][] = [
+export const people: [string, number][] = [
   ['Ana', 4],
   ['Ben', 10],
   ['Ines', 18],
@@ -587,7 +587,7 @@ export const alMiddle = bench<Middle>({
 
 // As few rooms as possible
 type Rooms = { order: string }
-const bookings: [number, number][] = [
+export const bookings: [number, number][] = [
   [6, 13],
   [1, 4],
   [9, 12],

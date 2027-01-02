@@ -252,7 +252,7 @@ export const alOff = film<Signs>({
 
 // The first seven, any seven, or the place where they end
 type Many = { want: string; card: number }
-const doubles = [2, 3, 4, 4, 5, 7, 7, 7, 7, 9, 9, 10]
+export const doubles = [2, 3, 4, 4, 5, 7, 7, 7, 7, 9, 9, 10]
 export const alFirst = film<Many>({
   start: () => ({ want: 'any', card: 7 }),
   above: (s) => [
@@ -355,7 +355,7 @@ export const alFirst = film<Many>({
 
 // How large does the van have to be?
 type Van = { size: number; tries: number[] }
-const trunks = [7, 3, 9, 4, 6, 8, 2, 7, 5, 9, 3, 6]
+export const trunks = [7, 3, 9, 4, 6, 8, 2, 7, 5, 9, 3, 6]
 const tripsOf = (size: number) => {
   const trips: number[][] = [[]]
   for (const t of trunks) {

@@ -6,7 +6,8 @@ import { cases } from '../src/algorithms/cases.ts'
 import { algorithmsLinks, algorithmsUnits } from '../src/algorithms/course.ts'
 import { taught } from '../src/algorithms/pages/index.ts'
 import { terms } from '../src/algorithms/pages/terms.ts'
-import { algorithms, courseOf, isLast } from '../src/courses.ts'
+import { catalog } from '../src/catalog.ts'
+import { algorithms, courseOf, courses, isLast } from '../src/courses.ts'
 import { empty, validate } from '../src/progress.ts'
 import { pagesOf } from '../src/read/screens.ts'
 import { rules } from '../src/sims/goal.ts'
@@ -52,6 +53,11 @@ test('fourteen units with 111 lessons, with the IDs that saved work relies on', 
     // A unit only leads to later ones, so the map has a beginning and an end.
     for (const next of algorithmsLinks[unit] ?? []) assert(next > unit && next < 14)
   })
+})
+test('a search on the courses page finds every course by its title', () => {
+  const names = Object.values(catalog).flat()
+  for (const c of courses) assert(names.includes(c.title), c.title + ' is missing in the catalog')
+  assert.equal(new Set(names).size, names.length)
 })
 test('progress in this course can be saved and read again', () => {
   const p = empty()

@@ -321,7 +321,7 @@ export const alRuns = film<Runs>({
 
 // Whose taste is closest?
 type Taste = { who: string }
-const tastes: Record<string, number[]> = {
+export const tastes: Record<string, number[]> = {
   Ben: [3, 1, 6, 2, 8, 4, 5, 7],
   Ines: [8, 6, 7, 5, 3, 4, 2, 1],
   Pia: [2, 1, 4, 3, 5, 8, 6, 7],
@@ -544,7 +544,7 @@ export const alMaster = bench<Master>({
 
 // The two closest stars
 type Stars = { cut: number }
-const stars = [
+export const stars = [
   [6, 30],
   [12, 72],
   [17, 14],

@@ -122,7 +122,7 @@ export const alCents = bench<Cents>({
 
 // Through the grid
 type Streets = { path: string[]; sums: boolean }
-const TOLL = [
+export const TOLL = [
   [0, 2, 7, 5, 7],
   [3, 9, 6, 8, 4],
   [6, 2, 2, 3, 6],
@@ -194,13 +194,13 @@ export const alStreets = bench<Streets>({
 })
 
 // Pack the trunk
-const GEAR: [string, number, number][] = [
+export const GEAR: [string, number, number][] = [
   ['Lamp', 2, 6],
   ['Books', 3, 7],
   ['Drum', 4, 11],
   ['Coat', 5, 13],
 ]
-const packed = (room: number) => {
+export const packed = (room: number) => {
   const t: number[][] = [Array(room + 1).fill(0)]
   for (const [, k, v] of GEAR)
     t.push(t.at(-1)!.map((x, c) => (c >= k ? Math.max(x, t.at(-1)![c - k] + v) : x)))
@@ -283,7 +283,7 @@ export const alTrunk = film<{ room: number }>({
 // From one word to the other
 const TARGET = 'lantern'
 type Words = { word: string }
-const edits = (a: string, b: string) => {
+export const edits = (a: string, b: string) => {
   const t = range(a.length + 1).map((i) => range(b.length + 1).map((j) => (i && j ? 0 : i + j)))
   for (let i = 1; i <= a.length; i++)
     for (let j = 1; j <= b.length; j++)
@@ -357,7 +357,7 @@ export const alWords = bench<Words>({
 
 // The longest climb
 type Climb = { piles: number[][]; at: number }
-const DEALT = [5, 8, 2, 7, 9, 3, 6, 1, 4, 10]
+export const DEALT = [5, 8, 2, 7, 9, 3, 6, 1, 4, 10]
 export const alClimb = bench<Climb>({
   start: () => ({ piles: [], at: 0 }),
   tap: (s, what) => {

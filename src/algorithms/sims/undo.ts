@@ -257,7 +257,7 @@ export const alTight = bench<Six>({
 
 // Nothing better behind this door
 type Doors = { open: string[] }
-const doors: Record<string, [promise: number, real: number]> = {
+export const doors: Record<string, [promise: number, real: number]> = {
   A: [44, 40],
   B: [58, 52],
   C: [49, 31],
@@ -319,7 +319,7 @@ export const alDoors = bench<Doors>({
 
 // Two halves that meet
 type Meet = { tried: number[]; now: number }
-const LEFT = [28, 14, 9, 4],
+export const LEFT = [28, 14, 9, 4],
   RIGHT = [40, 22, 9, 3],
   FULL = 100
 const sums = (list: number[]) =>
@@ -396,7 +396,7 @@ const towns: [number, number][] = [
 const far = (a: number, b: number) => Math.hypot(towns[a][0] - towns[b][0], towns[a][1] - towns[b][1])
 const long = (t: number[]) => t.reduce((n, a, i) => n + far(a, t[(i + 1) % t.length]), 0)
 type Cross = { i: number; j: number; x: number; y: number }
-const crosses = (t: number[]) => {
+export const crosses = (t: number[]) => {
   const out: Cross[] = []
   const n = t.length
   for (let i = 0; i < n - 1; i++)
