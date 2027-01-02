@@ -177,11 +177,7 @@ export const dsStrings = bench<Strings>({
           const list = words.slice(0, s.things).filter((w) => home(s.by, w, s.n) === i)
           return {
             name: String(i),
-            cells: list.map((text, k): Cell => ({
-              id: text,
-              text,
-              tone: k > 2 ? 'bad' : k ? undefined : 'good',
-            })),
+            cells: list.map((text): Cell => ({ id: text, text })),
           }
         }),
       },
