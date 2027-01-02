@@ -2131,6 +2131,22 @@ export const moves = {
     'Calls with half the size=4 > n²',
   '3030 Don’t forget the strip':
     'Cut at=50',
+  '3031 The one that decides':
+    '5 > Play',
+  '3032 Seven cards, ten looks':
+    'Let the 4 > Let the 2 > Let the 6',
+  '3033 The worst deck of all':
+    'in order already',
+  '3034 Nine thousand shuffles':
+    'its own place > 9,000',
+  '3035 The same deck, a hundred times':
+    'a random card > Sort 100',
+  '3036 Two piles or three?':
+    'three piles > Play',
+  '3037 Cards, face down':
+    'Let card 1 decide > Let card 4 decide',
+  '3038 Somebody is watching':
+    'After eight floors',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

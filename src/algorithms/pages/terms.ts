@@ -50,4 +50,12 @@ export const terms: Record<string, string> = {
   'bottom-up': 'Starting with the smallest pieces and putting them together, instead of starting at the top and cutting.',
   run: 'A part of a list that’s in order already. Sorts like Timsort look for them before they do any work.',
   'master theorem': 'A rule that tells how fast a recursion with equal parts is, by comparing the work on neighboring floors.',
+  pivot: 'The item that everything else gets compared with in a split. Smaller ones go to one side, larger ones to the other.',
+  partition: 'Splitting a list into two sides with one question, such as “smaller than the pivot?”. It takes one walk and no extra space.',
+  quicksort: 'Sorting by splitting a list around a pivot, and then doing the same with both sides.',
+  'fisher–yates shuffle': 'A fair way to shuffle: go through the places, and for each, draw one of the cards that aren’t placed yet.',
+  'dutch national flag problem': 'Sorting a row of three colors in one walk, with swaps and three markers.',
+  quickselect: 'Finding the item in one place of the order by splitting around pivots and going on with one side only.',
+  'median of medians': 'A way to find a pivot that’s never bad: the middle of the middles of groups of five.',
+  introsort: 'A sort that starts as quicksort, counts its floors, and switches to heapsort if it goes too deep.',
 }

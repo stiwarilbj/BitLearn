@@ -1353,7 +1353,15 @@ export type Sims = {
   alRuns: {}
   alMaster: {}
   alThree: {}
+  alPart: {}
   alStars: {}
+  alUnlucky: {}
+  alQuick: {}
+  alDice: {}
+  alShuffle: {}
+  alPick: {}
+  alFlag: {}
+  alGuard: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8821,6 +8829,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Cut the sky in two, and don’t forget the strip in between',
     course: 'Algorithms 1',
     numbers: 'looks across',
+  },
+  alPart: {
+    name: 'One card decides',
+    about: 'Split a deck into smaller and larger cards',
+    course: 'Algorithms 1',
+    numbers: 'step over place',
+  },
+  alQuick: {
+    name: 'Pile by pile',
+    about: 'Choose who decides, and sort seven cards with as few looks as you can',
+    course: 'Algorithms 1',
+    numbers: 'done looks',
+  },
+  alUnlucky: {
+    name: 'The unlucky deck',
+    about: 'Find the deck on which a quick sort gets slow',
+    course: 'Algorithms 1',
+    numbers: 'looks',
+  },
+  alShuffle: {
+    name: 'Is that a fair shuffle?',
+    about: 'Shuffle three cards thousands of times and compare the results',
+    course: 'Algorithms 1',
+    numbers: 'shuffles uneven',
+  },
+  alDice: {
+    name: 'A thousand evenings',
+    about: 'Let the dice decide, and look at how the results spread',
+    course: 'Algorithms 1',
+    numbers: 'runs average',
+  },
+  alFlag: {
+    name: 'Many equal cards',
+    about: 'Make two piles or three when there are only three numbers',
+    course: 'Algorithms 1',
+    numbers: 'step over looks',
+  },
+  alPick: {
+    name: 'The card in the middle',
+    about: 'Find the middle card without sorting the others',
+    course: 'Algorithms 1',
+    numbers: 'found looks',
+  },
+  alGuard: {
+    name: 'Somebody keeps an eye on it',
+    about: 'Stop a bad day after eight floors',
+    course: 'Algorithms 1',
+    numbers: 'looks first bad',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

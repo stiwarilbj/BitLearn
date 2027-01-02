@@ -5,7 +5,11 @@ import search from './search.ts'
 import sort from './sort.ts'
 import mirror from './mirror.ts'
 import half from './half.ts'
+import quick from './quick.ts'
 import trick from './trick.ts'
 
 export { terms } from './terms.ts'
-export const taught = withHands({ ...count, ...search, ...sort, ...mirror, ...half, ...trick }, tries)
+export const taught = withHands(
+  { ...count, ...search, ...sort, ...mirror, ...half, ...quick, ...trick },
+  tries,
+)

@@ -1251,6 +1251,14 @@ const views: { [K in SimName]: View<K> } = {
   alThree: made(() => import('../algorithms/sims/half.ts').then((m) => m.alThree)),
   alMaster: made(() => import('../algorithms/sims/half.ts').then((m) => m.alMaster)),
   alStars: made(() => import('../algorithms/sims/half.ts').then((m) => m.alStars)),
+  alPart: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alPart)),
+  alQuick: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alQuick)),
+  alUnlucky: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alUnlucky)),
+  alShuffle: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alShuffle)),
+  alDice: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alDice)),
+  alFlag: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alFlag)),
+  alPick: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alPick)),
+  alGuard: made(() => import('../algorithms/sims/quick.ts').then((m) => m.alGuard)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

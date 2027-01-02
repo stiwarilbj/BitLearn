@@ -993,6 +993,9 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
   bars.forEach((b, i) => {
     const h = Math.max(1.5, (Math.min(b.value, most) / most) * high)
     const x = 4 + space * i + space / 2
+    // A number that would sit on the line goes just above it.
+    const rule = part.line === undefined ? undefined : foot - (part.line / most) * high
+    const over = rule !== undefined && rule < foot - h + 1 && rule > foot - h - 18
     out.boxes.push({
       key: id('bar' + i),
       x,
@@ -1008,7 +1011,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       out.words.push({
         key: id('v' + i),
         x,
-        y: foot - h - 5,
+        y: (over ? rule : foot - h) - 5,
         text: b.say ?? b.value.toLocaleString('en-US'),
       })
     if (space > 13 || i % Math.ceil(16 / space) === 0)
