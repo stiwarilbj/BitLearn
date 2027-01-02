@@ -58,4 +58,9 @@ export const terms: Record<string, string> = {
   quickselect: 'Finding the item in one place of the order by splitting around pivots and going on with one side only.',
   'median of medians': 'A way to find a pivot that’s never bad: the middle of the middles of groups of five.',
   introsort: 'A sort that starts as quicksort, counts its floors, and switches to heapsort if it goes too deep.',
+  'lower limit': 'A proof that no algorithm of a certain kind can do with fewer steps, not even one that nobody has invented yet.',
+  'counting sort': 'Sorting by counting how many times each value comes up, and working out the places from that.',
+  'radix sort': 'Sorting numbers or words one digit or letter at a time, with a few piles in each round.',
+  'bucket sort': 'Putting each item into a box for its size, and then sorting the few items inside each box.',
+  'external sort': 'Sorting more data than fits into memory: sort parts of it, write them to disk, and then merge them.',
 }

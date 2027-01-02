@@ -1361,7 +1361,14 @@ export type Sims = {
   alShuffle: {}
   alPick: {}
   alFlag: {}
+  alWall: {}
   alGuard: {}
+  alDigits: {}
+  alCount: {}
+  alBoxes: {}
+  alLetters: {}
+  alReal: {}
+  alTable: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8877,6 +8884,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Stop a bad day after eight floors',
     course: 'Algorithms 1',
     numbers: 'looks first bad',
+  },
+  alWall: {
+    name: 'The least helpful dealer',
+    about: 'Find out the order of four cards with as few questions as possible',
+    course: 'Algorithms 1',
+    numbers: 'done asked',
+  },
+  alCount: {
+    name: 'Just count them',
+    about: 'Sort by counting, and see when it pays',
+    course: 'Algorithms 1',
+    numbers: 'step over kinds steps',
+  },
+  alDigits: {
+    name: 'Digit by digit',
+    about: 'Sort numbers into ten piles, starting with the first digit or the last',
+    course: 'Algorithms 1',
+    numbers: 'step over order',
+  },
+  alLetters: {
+    name: 'As few letters as possible',
+    about: 'Sort words letter by letter, and see which letters nobody reads',
+    course: 'Algorithms 1',
+    numbers: 'step over letters',
+  },
+  alBoxes: {
+    name: 'Into boxes',
+    about: 'Choose the number of boxes, and watch how few comparisons are left',
+    course: 'Algorithms 1',
+    numbers: 'looks even',
+  },
+  alTable: {
+    name: 'More than the table holds',
+    about: 'Sort 64 cards with room for only a few of them',
+    course: 'Algorithms 1',
+    numbers: 'trips room',
+  },
+  alReal: {
+    name: 'What sorted() does',
+    about: 'Compare a plain merge sort with the one in Python',
+    course: 'Algorithms 1',
+    numbers: 'looks late',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

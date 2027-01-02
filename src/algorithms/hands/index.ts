@@ -5,6 +5,7 @@ import sort from './sort.ts'
 import mirror from './mirror.ts'
 import half from './half.ts'
 import quick from './quick.ts'
+import apart from './apart.ts'
 import trick from './trick.ts'
 
 export const tries: Record<number, [Page, Page]> = {
@@ -14,5 +15,6 @@ export const tries: Record<number, [Page, Page]> = {
   ...mirror,
   ...half,
   ...quick,
+  ...apart,
   ...trick,
 }

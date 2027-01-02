@@ -214,7 +214,7 @@ Lists come out of a database in order. Somebody sorts twice by mistake. New entr
           [
             row('3 8 12 17 21 30 44', '', { from: false, name: 'Fresh from a database' }),
             row('3 8 12 17 30 44 21+', '', { from: false, name: 'A new entry at the end' }),
-            row('44 30 21 17 12 8 3', '', { from: false, name: 'Newest first, now oldest first' }),
+            row('44 30 21 17 12 8 3', '', { from: false, name: 'Sorted the other way last time' }),
           ],
           'Three everyday lists. For a careless quicksort, each of them is a trap',
         ),

@@ -2147,6 +2147,20 @@ export const moves = {
     'Let card 1 decide > Let card 4 decide',
   '3038 Somebody is watching':
     'After eight floors',
+  '3039 The least helpful dealer':
+    'A or B > C or D > A or C > B or D > B or C',
+  '3040 One counter for each number':
+    '12 cards > Play',
+  '3041 Eight numbers, ten piles':
+    'the last one > Play',
+  '3042 The letters nobody reads':
+    'all start > Play',
+  '3043 How many boxes?':
+    'Boxes=24',
+  '3044 Two trips to the storeroom':
+    'Room on the table=9',
+  '3045 Nearly in order, and who notices':
+    'in order, with > the one in Python',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
