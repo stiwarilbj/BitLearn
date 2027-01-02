@@ -253,6 +253,7 @@ import { rlLessons, rlUnits, type RlLesson } from './rl/course.ts'
 import { qaLessons, qaUnits, type QaLesson } from './qa/course.ts'
 import { unixLessons, unixUnits, type UnixLesson } from './unix/course.ts'
 import { robotLessons, robotUnits, type RobotLesson } from './robot/course.ts'
+import { structuresLessons, structuresUnits, type StructureLesson } from './structures/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -381,7 +382,8 @@ export const neural = {
   units: neuralUnits,
   art: './neural.svg',
   alt: 'Two light signals travel through a row of smiling neurons',
-  intro: 'Wire a network, trace gradients through it and train it to recognize patterns in pictures, words and signals',
+  intro:
+    'Wire a network, trace gradients through it and train it to recognize patterns in pictures, words and signals',
 }
 export function isNeural(l: Lesson): l is NeuralLesson {
   return 'neural' in l
@@ -445,8 +447,7 @@ export const nlp = {
   units: nlpUnits,
   art: './nlp.svg',
   alt: 'Two smiling speech bubbles sharing a small yellow spark',
-  intro:
-    'Follow a message from raw text to meaning, train a tagger and decode a translation',
+  intro: 'Follow a message from raw text to meaning, train a tagger and decode a translation',
 }
 export function isNlp(l: Lesson): l is NlpLesson {
   return 'nlp' in l
@@ -458,8 +459,7 @@ export const rl = {
   units: rlUnits,
   art: './rl.svg',
   alt: 'A yellow rover following a path to a checkered flag',
-  intro:
-    'Guide a rover across a crater, learn from rewards and decide when to trust a policy',
+  intro: 'Guide a rover across a crater, learn from rewards and decide when to trust a policy',
 }
 export function isRl(l: Lesson): l is RlLesson {
   return 'rl' in l
@@ -471,8 +471,7 @@ export const qa = {
   units: qaUnits,
   art: './qa.svg',
   alt: 'A magnifying glass finding a bug on a train ticket',
-  intro:
-    'Test a railway booking system, reproduce failures and decide when to ship',
+  intro: 'Test a railway booking system, reproduce failures and decide when to ship',
 }
 export function isQa(l: Lesson): l is QaLesson {
   return 'qa' in l
@@ -484,8 +483,7 @@ export const unix = {
   units: unixUnits,
   art: './unix.svg',
   alt: 'A penguin peeking over a terminal with colorful pipes',
-  intro:
-    'Trace a system call, connect processes and debug a stalled service',
+  intro: 'Trace a system call, connect processes and debug a stalled service',
 }
 export function isUnix(l: Lesson): l is UnixLesson {
   return 'unix' in l
@@ -497,11 +495,22 @@ export const robot = {
   units: robotUnits,
   art: './robot.svg',
   alt: 'A turquoise rover lifting a gold cube with an articulated arm',
-  intro:
-    'Turn sensor readings into motion, steer a rover and debug its control loop',
+  intro: 'Turn sensor readings into motion, steer a rover and debug its control loop',
 }
 export function isRobot(l: Lesson): l is RobotLesson {
   return 'robot' in l
+}
+export const structures = {
+  path: 'data-structures',
+  title: 'Data Structures',
+  lessons: structuresLessons,
+  units: structuresUnits,
+  art: './structures.svg',
+  alt: 'A teddy bear peeking out of a cabinet with colorful drawers, next to a red umbrella',
+  intro: 'Build shelves, chains, lockers and trees that find anything again in a few steps',
+}
+export function isStructure(l: Lesson): l is StructureLesson {
+  return 'structure' in l
 }
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
@@ -548,6 +557,7 @@ export const courses = [
   qa,
   unix,
   robot,
+  structures,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -589,6 +599,7 @@ export const allLessons = [
   ...qaLessons,
   ...unixLessons,
   ...robotLessons,
+  ...structuresLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -632,6 +643,7 @@ export function courseOf(id?: number) {
   if (isQa(lesson)) return qa
   if (isUnix(lesson)) return unix
   if (isRobot(lesson)) return robot
+  if (isStructure(lesson)) return structures
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

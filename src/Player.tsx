@@ -36,6 +36,7 @@ import {
   isQa,
   isUnix,
   isRobot,
+  isStructure,
   isGit,
   isTerminal,
   isArchitecture,
@@ -211,6 +212,7 @@ function Links({ lesson }: { lesson: Lesson }) {
       {isQa(lesson) && to('qa-' + unit, 'Open the interview for this unit')}
       {isUnix(lesson) && to('unix-' + unit, 'Open the interview for this unit')}
       {isRobot(lesson) && to('robot-' + unit, 'Open the interview for this unit')}
+      {isStructure(lesson) && to('structures-' + unit, 'Open the interview for this unit')}
       {isCloud(lesson) && to('cloud-' + unit, 'Open the interview for this unit')}
       {isWebApp(lesson) && to('web-' + unit, 'Open the interview for this unit')}
       {isScale(lesson) && to('scale-' + unit, 'Open the interview for this unit')}

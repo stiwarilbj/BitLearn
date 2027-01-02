@@ -631,6 +631,7 @@ const short = (line) =>
 async function runPython(load, { before, code, seed, files = {}, after = '' }) {
   const write = (line) => {
     if (line[0] === '\x03') return post({ net: JSON.parse(line.slice(1)) })
+    if (line[0] === '\x05') return post({ shape: JSON.parse(line.slice(1)) })
     if (line[0] === '\x04') return post({ orders: tallied(JSON.parse(line.slice(1))) })
     if (line[0] !== '\x01' && line[0] !== '\x02') return say(short(line))
     const [data, title] = JSON.parse(line.slice(1))

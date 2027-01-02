@@ -1,3 +1,4 @@
+import type { Scene } from '../structures/scene.ts'
 import type { Box, Knot, Path, State } from './plan.ts'
 import type { Role, Shift, Tie, Wall } from './stage.ts'
 import { mosaicOf, sidesOf, teamsOf, type Mosaic, type Side, type Team } from './stones.ts'
@@ -218,6 +219,8 @@ export type Art =
     }
   | { art: 'tables'; sides: Side[]; signs: string[]; say: string }
   | { art: 'past'; past: Past; say: string }
+  // Shelves, chains, trees and lockers, written with the helpers in src/structures/draw.ts
+  | { art: 'shape'; scene: Scene }
   | { art: 'logs'; rows: LogRow[]; say: string }
   | {
       art: 'bands'

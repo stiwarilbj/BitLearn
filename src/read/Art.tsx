@@ -7,6 +7,7 @@ import { RlFrame } from '../rl/Frame'
 import { QaFrame } from '../qa/Frame'
 import { UnixFrame } from '../unix/Frame'
 import { RobotFrame } from '../robot/Frame'
+import { Shapes } from '../structures/Shapes'
 import { Plot as NeuralPlot } from '../neural/Plot'
 import { Journey } from '../software/Art'
 import '../software/journey.css'
@@ -663,6 +664,13 @@ export function Illustration({ a }: { a: Art }) {
       return <Racks a={a} />
     case 'ring':
       return <Ring a={a} />
+    case 'shape':
+      return (
+        <figure className="shape-art">
+          <Shapes scene={a.scene} />
+          {a.scene.note && <figcaption>{a.scene.note}</figcaption>}
+        </figure>
+      )
     case 'past':
       return <PastArt a={a} />
     case 'trays':

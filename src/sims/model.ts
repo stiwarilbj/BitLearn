@@ -1198,6 +1198,11 @@ export type Sims = {
   overlapgroups: {}
   blockdigger: {}
   bankledger: {}
+  dsOffice: {}
+  dsStreet: {}
+  dsGrowth: {}
+  dsHandful: {}
+  dsMorning: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -7729,6 +7734,36 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Four ways to keep a shared book, with crashes and liars',
     course: 'Distributed Systems Architecture and Design',
     numbers: 'banks liars runs honest wait per',
+  },
+  dsOffice: {
+    name: 'A day at the office',
+    about: 'Change what people come for, and watch which way of keeping things wins',
+    course: 'Data Structures',
+    numbers: 'best visits',
+  },
+  dsStreet: {
+    name: 'Boxes with house numbers',
+    about: 'Put letters and numbers into memory and count the boxes that stay empty',
+    course: 'Data Structures',
+    numbers: 'bytes placed',
+  },
+  dsGrowth: {
+    name: 'Twice as much, and then?',
+    about: 'Fill the office and see which programs still finish',
+    course: 'Data Structures',
+    numbers: 'n slow rest',
+  },
+  dsHandful: {
+    name: 'Eight for one trip',
+    about: 'Read 64 numbers row by row or column by column',
+    course: 'Data Structures',
+    numbers: 'trips read columns hold',
+  },
+  dsMorning: {
+    name: 'Three drawers, three questions',
+    about: 'Choose how each drawer keeps its things',
+    course: 'Data Structures',
+    numbers: 'steps',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

@@ -1,7 +1,14 @@
 import { Component, lazy, Suspense, type ComponentType, type ReactNode } from 'react'
 import { Task } from './kit'
 import type { Sim, SimName, Sims } from './model'
+import type { Bench } from '../structures/bench.ts'
 import './sims.css'
+
+// A simulator of the data structures course is an object, and the workbench shows it.
+const made = (load: () => Promise<Bench>) =>
+  lazy(() =>
+    Promise.all([import('../structures/Workbench'), load()]).then(([w, b]) => ({ default: w.show(b) })),
+  )
 
 type View<K extends SimName> = ComponentType<{ set: Sims[K] }>
 // Every group downloads when one of its simulators is opened for the first time.
@@ -22,7 +29,9 @@ const views: { [K in SimName]: View<K> } = {
   saMatrix: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saMatrix') }))),
   saLedger: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saLedger') }))),
   saQueue: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saQueue') }))),
-  saReserve: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saReserve') }))),
+  saReserve: lazy(() =>
+    import('../software/Workbench').then((m) => ({ default: m.bench('saReserve') })),
+  ),
   saCanary: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saCanary') }))),
   saAccess: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saAccess') }))),
   saTests: lazy(() => import('../software/Workbench').then((m) => ({ default: m.bench('saTests') }))),
@@ -1086,6 +1095,11 @@ const views: { [K in SimName]: View<K> } = {
   overlapgroups: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.OverlapgroupsSim }))),
   blockdigger: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.BlockdiggerSim }))),
   bankledger: lazy(() => import('./Proofs.tsx').then((m) => ({ default: m.BankledgerSim }))),
+  dsOffice: made(() => import('../structures/sims/where.ts').then((m) => m.dsOffice)),
+  dsStreet: made(() => import('../structures/sims/where.ts').then((m) => m.dsStreet)),
+  dsGrowth: made(() => import('../structures/sims/where.ts').then((m) => m.dsGrowth)),
+  dsHandful: made(() => import('../structures/sims/where.ts').then((m) => m.dsHandful)),
+  dsMorning: made(() => import('../structures/sims/where.ts').then((m) => m.dsMorning)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

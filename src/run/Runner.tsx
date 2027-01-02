@@ -30,6 +30,7 @@ import { start, webpage } from './engine'
 import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
 import { NetView } from './Machines'
+import { ShelvesView } from './Shelves'
 import { clocks, FlowView, Shelves, tongue } from './Pipeline'
 import { FilmView } from './Film'
 import type { Film } from './flow/film'
@@ -42,7 +43,7 @@ const tidy = (n: number) =>
     ? n.toExponential(1)
     : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
 
-const isPython = (l: Lang) => l === 'python' || l === 'threads' || l === 'cluster'
+const isPython = (l: Lang) => /^(python|threads|cluster|shapes)$/.test(l)
 
 // The simulators of the compiler course use it as well, with lines that light up.
 export function Editor({
@@ -465,6 +466,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     view = useRef<HTMLIFrameElement>(null)
   const [pages, open] = useState<string[]>([])
   const [won, win] = useState(false)
+  // Every run plays its pictures from the beginning.
+  const [turn, again] = useState(0)
   // Where the history stands before the first command
   const [opening, setOpening] = useState<Film>()
   useEffect(() => {
@@ -501,6 +504,7 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
     list.current = []
     set([])
     mark(what)
+    again((n) => n + 1)
     if (web) {
       // A comment makes every run a new document, even for the same code.
       const page =
@@ -545,10 +549,11 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
   let charts = 0,
     flows = 0
   const times = clocks(events.flatMap((e) => (e.flow ? [e.flow] : [])))
+  const pictures = events.flatMap((e) => (e.shape ? [e.shape] : []))
   const film = events.find((e) => e.film)?.film,
     side = film && film.frames.at(-1)!.places.length < 2
   const body: ReactNode[] = events.map((e, i) =>
-    e.film ? null : e.table ? (
+    e.film || e.shape ? null : e.table ? (
       <Grid key={i} t={e.table} />
     ) : e.chart ? (
       <Plot key={i} c={e.chart} old={old[charts++]?.chart} />
@@ -668,6 +673,9 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
             })}
             {ran === null && opening && <FilmView f={opening} start />}
             {ran === null && !web && <p className="run-hint">Press Run to see what it does.</p>}
+            {pictures.length > 0 && (
+              <ShelvesView key={'shape' + ran + turn} list={pictures} busy={state === 'busy'} />
+            )}
             {film ? (
               <div className="run-split" data-side={side || undefined}>
                 <FilmView key={ran} f={film} />

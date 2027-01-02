@@ -1895,6 +1895,13 @@ export const moves = {
   '2011 Find the number of votes': 'Servers=7 > Liars among them=2 > Votes needed=5',
   '2012 Forge a page': 'A name has to begin with=3 > Block 2=Ben pays Cleo 200 > Dig for a new number*3',
   '2013 Pick a book for four': 'Three rounds with signatures',
+  '2861 A day at the office': 'Somebody asks for one tag=0 > Somebody wants a list of 20 tags=60',
+  '2862 Boxes with house numbers': 'Take the last one back*4 > Put a letter*2 > Put a number*2',
+  '2865 Fill the office': 'Things in the office=5',
+  '2866 Eight for one trip':
+    'Rows that fit into the cache=8 > Read the numbers/column by column > Step*32',
+  '2868 Three drawers, three questions':
+    'Umbrellas: 300 come in, 10 are asked for by tag/Lockers > The auction list: 50 lists of 20 tags/A sorted shelf',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
@@ -2619,7 +2626,7 @@ Object.assign(moves, {
   '2540 Lab · Accepted but invisible': 'writes=7 > indexed=3 > Pin result',
   '2541 Lab · Deletes that still take space': 'dead pct=5 > segments=4 > Pin result',
   '2542 Lab · A snapshot needs its log': 'minutes=8 > events sec=5 > Pin result',
-  '2543 Lab · Switching embedding models': 'remaining k=7 > spare rate=2 > Pin result'
+  '2543 Lab · Switching embedding models': 'remaining k=7 > spare rate=2 > Pin result',
 })
 
 Object.assign(interviews, {
@@ -2627,7 +2634,7 @@ Object.assign(interviews, {
   'The city that fills one list': 'probes=2 > hot size=6 > Pin result',
   'Eight gigabytes for a gallery': 'pool=3 > true rank=5 > Pin result',
   'Error E42 in three languages': 'dense rank=1 > word rank=6 > Pin result',
-  'A replacement encoder by Friday': 'remaining k=7 > spare rate=2 > Pin result'
+  'A replacement encoder by Friday': 'remaining k=7 > spare rate=2 > Pin result',
 })
 
 Object.assign(moves, {
@@ -2652,7 +2659,7 @@ Object.assign(moves, {
   '2562 Lab · Collecting winners across shards': 'shards=3 > local depth=2 > Pin result',
   '2563 Lab · The slowest shard answers last': 'shards=8 > slow pct=0 > Pin result',
   '2564 Lab · Which query gets evicted?': 'capacity=1 > prefix=8 > Pin result',
-  '2565 Lab · When a new page becomes visible': 'arrival=3 > interval=3 > Pin result'
+  '2565 Lab · When a new page becomes visible': 'arrival=3 > interval=3 > Pin result',
 })
 
 Object.assign(interviews, {
@@ -2660,7 +2667,7 @@ Object.assign(interviews, {
   'A quotation lost in the archive': 'second=4 > extra=1 > Pin result',
   'The manual that never wins': 'frequency=3 > length=4 > Pin result',
   'Clicks up, answers down': 'seen pct=5 > appeal pct=2 > Pin result',
-  'The deadline after a split': 'shards=8 > slow pct=0 > Pin result'
+  'The deadline after a split': 'shards=8 > slow pct=0 > Pin result',
 })
 
 Object.assign(moves, {
@@ -2733,7 +2740,7 @@ Object.assign(moves, {
   '2632 Lab · Every label gets a voice': 'rare=5 > common=7 > Pin result',
   '2633 Lab · Can confidence be trusted': 'forecast=7 > correct=5 > Pin result',
   '2634 Lab · A changing mix of requests': 'new pct=7 > new errors=6 > Pin result',
-  '2635 Lab · A safe handoff': 'arrivals=3 > reviewers=5 > Pin result'
+  '2635 Lab · A safe handoff': 'arrivals=3 > reviewers=5 > Pin result',
 })
 
 Object.assign(interviews, {
@@ -2746,7 +2753,7 @@ Object.assign(interviews, {
   'Tomorrow’s words in today’s captions': 'query=5 > keys=5 > Pin result',
   'A translation misses the connection': 'first=7 > follow=3 > Pin result',
   'A timetable answer without a time': 'span=6 > empty=3 > Pin result',
-  'The review queue after launch': 'arrivals=3 > reviewers=5 > Pin result'
+  'The review queue after launch': 'arrivals=3 > reviewers=5 > Pin result',
 })
 
 Object.assign(moves, {

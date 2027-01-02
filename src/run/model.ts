@@ -1,4 +1,5 @@
 import type { Film } from './flow/film.ts'
+import { told as pictured, type Scene } from '../structures/scene.ts'
 import { curly } from '../read/quotes.ts'
 
 // Programs that run inside a lesson. Python is MicroPython, SQL is SQLite, JavaScript and web pages
@@ -7,7 +8,8 @@ import { curly } from '../read/quotes.ts'
 // compiler course, has a compiler of its own in minnow/. Python with threads runs on the machine in
 // threads/, which can also try every order of steps. Kernels in CUDA C run on the practice GPU in gpu/.
 // Workflow files run on the practice pipeline in flow/. Python for servers runs on the practice cluster in
-// cluster/, which draws every message.
+// cluster/, which draws every message. Python with pictures draws the lists, chains and trees of the
+// program itself, with the few functions in shapes/.
 export type Lang =
   | 'python'
   | 'js'
@@ -22,6 +24,7 @@ export type Lang =
   | 'gpu'
   | 'flow'
   | 'cluster'
+  | 'shapes'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -156,6 +159,8 @@ export type Event = {
   flow?: Flow
   film?: Film
   net?: Net
+  // What a program keeps in memory at one moment
+  shape?: Scene
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -176,6 +181,7 @@ export const languages: Record<Lang, string> = {
   gpu: 'CUDA C',
   flow: 'Workflow',
   cluster: 'Python on servers',
+  shapes: 'Python that draws',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -216,6 +222,12 @@ export const flow = make('flow')
 // in, `self.send`, `self.tell` and `self.after` send and wait. The scene around it, such as
 // `machines(Server, "A B C")`, `delay(20, 60)` and `crash("A", at=100)`, is explained in cluster/cluster.py.
 export const cluster = make('cluster')
+// `show(x)` draws what x looks like in memory. Everything it can do is explained in shapes/shapes.py.
+export const shapes = make('shapes')
+export const withShapes = (file: string, before: string) => ({
+  files: { shapes: file },
+  before: 'from shapes import *\n' + before,
+})
 export const onServers = (files: Record<string, string>, before: string, seed: number) => ({
   files,
   before: 'from cluster import *\n' + before,
@@ -323,32 +335,34 @@ const moments = (n: Net) => [
   ...n.links.filter((l) => l[5]).map((l) => `lost: ${l[4]} from ${n.names[l[0]]} to ${n.names[l[2]]}`),
 ]
 const drawn = (e: Event): string[] | undefined =>
-  e.net
-    ? moments(e.net)
-    : e.film
-      ? seen(e.film)
-      : e.flow
-        ? told(e.flow)
-        : e.pic
-          ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
-          : e.meter
-            ? e.meter.rows.map(
-                (r) =>
-                  `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
-              )
-            : e.strands
-              ? e.strands.rows.map(
-                  (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+  e.shape
+    ? [...pictured(e.shape), ...(e.shape.note ? [e.shape.note] : [])]
+    : e.net
+      ? moments(e.net)
+      : e.film
+        ? seen(e.film)
+        : e.flow
+          ? told(e.flow)
+          : e.pic
+            ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
+            : e.meter
+              ? e.meter.rows.map(
+                  (r) =>
+                    `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
                 )
-              : e.trays
-                ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
-                : e.tracks
-                  ? e.tracks.rows.flatMap((r) =>
-                      r.bars.map(
-                        (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
-                      ),
-                    )
-                  : undefined
+              : e.strands
+                ? e.strands.rows.map(
+                    (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+                  )
+                : e.trays
+                  ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+                  : e.tracks
+                    ? e.tracks.rows.flatMap((r) =>
+                        r.bars.map(
+                          (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
+                        ),
+                      )
+                    : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list

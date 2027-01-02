@@ -24,6 +24,7 @@ const shelves: Record<string, () => Promise<Shelf>> = {
   'software-testing': () => import('../qa/pages.ts'),
   'linux-and-unix-internals': () => import('../unix/pages.ts'),
   'robotics-and-embedded-systems': () => import('../robot/pages.ts'),
+  'data-structures': () => import('../structures/pages/index.ts'),
   'web-applications': () => import('../webapp/pages/index.ts'),
   'scalability-security-and-reliability': () => import('../scale/pages/index.ts'),
   networking: () => import('../networking/pages/index.ts'),

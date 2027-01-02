@@ -28,6 +28,7 @@ import { RlIcon } from './rl/Art'
 import { QaIcon } from './qa/Art'
 import { UnixIcon } from './unix/Art'
 import { RobotIcon } from './robot/Art'
+import { StructureIcon } from './structures/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -90,6 +91,7 @@ import {
   isQa,
   isUnix,
   isRobot,
+  isStructure,
   isGit,
   networks,
   scale,
@@ -114,6 +116,7 @@ import {
   qa,
   unix,
   robot,
+  structures,
   isTerminal,
   people,
   internet,
@@ -180,6 +183,8 @@ export function Row({
         <UnixIcon unit={l.unit} step={l.step} />
       ) : isRobot(l) && !l.last ? (
         <RobotIcon unit={l.unit} step={l.step} />
+      ) : isStructure(l) && !l.last ? (
+        <StructureIcon unit={l.unit} step={l.step} />
       ) : isBlueprint(l) && !l.last ? (
         <BlueprintIcon unit={l.unit} step={l.step} />
       ) : isGit(l) && !l.last ? (
@@ -257,6 +262,7 @@ export function Row({
             isQa(l) ||
             isUnix(l) ||
             isRobot(l) ||
+            isStructure(l) ||
             isSystem(l) ||
             l.id % 8 === 0
               ? 7
@@ -323,6 +329,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             qa,
             unix,
             robot,
+            structures,
             systems,
           ].some((c) => c === course)
             ? 'summary concepts'
@@ -509,6 +516,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
               Open the interview guide <ArrowRight size={18} />
             </a>
           </>
+        )}
+        {course === structures && (
+          <a className="mock-start" href="#labs/structures-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
         )}
         {course === systems && (
           <a className="mock-start" href="#labs/systems-0">
@@ -918,6 +930,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
             Open the interview guide <ArrowRight size={18} />
           </a>
         </>
+      )}
+      {course === structures && (
+        <a className="mock-start" href="#labs/structures-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
       )}
       {course === systems && (
         <a className="mock-start" href="#labs/systems-0">

@@ -49,6 +49,7 @@ import {
   qa,
   unix,
   robot,
+  structures,
   databases,
   concepts,
 } from './courses'
@@ -162,23 +163,47 @@ function App() {
                                                                           (lab) => lab.slug === slug,
                                                                         )
                                                                       ? systems
-                                                                      : page === 'labs' && /^picks-[0-7]$/.test(slug)
+                                                                      : page === 'labs' &&
+                                                                          /^picks-[0-7]$/.test(slug)
                                                                         ? picks
-                                                                        : page === 'labs' && /^vectors-[0-4]$/.test(slug)
+                                                                        : page === 'labs' &&
+                                                                            /^vectors-[0-4]$/.test(slug)
                                                                           ? vectors
-                                                                          : page === 'labs' && /^retrieval-[0-4]$/.test(slug)
+                                                                          : page === 'labs' &&
+                                                                              /^retrieval-[0-4]$/.test(
+                                                                                slug,
+                                                                              )
                                                                             ? retrieval
-                                                                            : page === 'labs' && /^nlp-[0-9]$/.test(slug)
+                                                                            : page === 'labs' &&
+                                                                                /^nlp-[0-9]$/.test(slug)
                                                                               ? nlp
-                                                                              : page === 'labs' && /^rl-[0-9]$/.test(slug)
+                                                                              : page === 'labs' &&
+                                                                                  /^rl-[0-9]$/.test(slug)
                                                                                 ? rl
-                                                                                : page === 'labs' && /^qa-[0-7]$/.test(slug)
+                                                                                : page === 'labs' &&
+                                                                                    /^qa-[0-7]$/.test(
+                                                                                      slug,
+                                                                                    )
                                                                                   ? qa
-                                                                                  : page === 'labs' && /^unix-[0-9]$/.test(slug)
+                                                                                  : page === 'labs' &&
+                                                                                      /^unix-[0-9]$/.test(
+                                                                                        slug,
+                                                                                      )
                                                                                     ? unix
-                                                                                    : page === 'labs' && /^robot-(?:[0-9]|10)$/.test(slug)
+                                                                                    : page === 'labs' &&
+                                                                                        /^robot-(?:[0-9]|10)$/.test(
+                                                                                          slug,
+                                                                                        )
                                                                                       ? robot
-                                                                                      : courseOf(p.last?.id))
+                                                                                      : page ===
+                                                                                            'labs' &&
+                                                                                          /^structures-(\d|1[0-4])$/.test(
+                                                                                            slug,
+                                                                                          )
+                                                                                        ? structures
+                                                                                        : courseOf(
+                                                                                            p.last?.id,
+                                                                                          ))
   // Fetch the pages of the course together with the player.
   if (lesson) shelf(course.path)
   const practicePath = course === machine ? 'practice' : 'practice/' + course.path

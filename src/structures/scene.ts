@@ -1,0 +1,737 @@
+// A picture of data: shelves, chains, trees, lockers and maps. Programs, simulators and pages all use
+// the same parts, so a tree looks the same wherever it turns up. This file finds the places for everything
+// and has no drawing in it. Shapes.tsx draws the result and moves things that have changed their place.
+export type Tone = 'hot' | 'new' | 'soft' | 'bad' | 'good' | 'gone' | 'red' | 'black' | 'empty' | 'off'
+export type Cell = { id?: string; text: string; tone?: Tone; sub?: string }
+type Mark<T> = [at: T, text: string]
+export type ChainNode = Cell & { id: string; next?: string; prev?: string }
+export type TreeNode = Cell & { id: string; kids: ([id: string, edge: string] | null)[] }
+export type WebNode = Cell & { id: string; x?: number; y?: number }
+export type Way = { from: string; to: string; text?: string; one?: boolean; tone?: Tone }
+export type Part = { name?: string } & (
+  | {
+      kind: 'row'
+      cells: Cell[]
+      marks?: Mark<number>[]
+      // The number of the first place. Without numbers, `false`.
+      from?: number | false
+      count?: [looks: number, moves: number]
+      // At most this many in a line
+      wide?: number
+    }
+  | {
+      kind: 'bits'
+      bits: string
+      hot?: number[]
+      marks?: Mark<number>[]
+      from?: number | false
+      wide?: number
+    }
+  | { kind: 'chain'; nodes: ChainNode[]; marks?: Mark<string>[]; wide?: number }
+  | { kind: 'tree'; nodes: TreeNode[]; roots: string[]; marks?: Mark<string>[] }
+  | { kind: 'slots'; slots: { name: string; cells: Cell[]; tone?: Tone }[]; wide?: boolean }
+  | { kind: 'web'; nodes: WebNode[]; ways: Way[]; marks?: Mark<string>[]; high?: number }
+  | { kind: 'grid'; rows: Cell[][]; heads?: string[]; sides?: string[] }
+  | {
+      kind: 'levels'
+      nodes: { id: string; text: string; high: number; tone?: Tone }[]
+      lit?: [level: number, id: string][]
+    }
+  | {
+      kind: 'plane'
+      size: number
+      dots: { id: string; x: number; y: number; text?: string; tone?: Tone }[]
+      areas?: { id: string; x: number; y: number; w: number; h: number; tone?: Tone; text?: string }[]
+      high?: number
+    }
+  | {
+      kind: 'bars'
+      bars: { name: string; value: number; tone?: Tone; say?: string }[]
+      line?: number
+      top?: number
+    }
+)
+export type Scene = { parts: Part[]; note?: string; more?: boolean }
+
+export type Look = 'box' | 'ball' | 'small' | 'slot' | 'area' | 'dot' | 'bar'
+// x and y are the middle.
+export type Box = {
+  key: string
+  x: number
+  y: number
+  w: number
+  h: number
+  text: string
+  look: Look
+  tone?: Tone
+  sub?: string
+  // What a simulator hears when somebody taps it
+  tap?: string
+  icon?: boolean
+  size?: number
+}
+export type Wire = {
+  key: string
+  from: string
+  to?: string
+  text?: string
+  tone?: Tone
+  // straight, over or under the row, from line to line, or down to a tree
+  bend: 'straight' | 'over' | 'under' | 'next' | 'back' | 'end'
+  arrow?: boolean
+}
+export type Tag = {
+  key: string
+  at: string
+  text: string
+  side: 'over' | 'under' | 'left'
+  line?: number
+}
+export type Word = {
+  key: string
+  x: number
+  y: number
+  text: string
+  anchor?: 'middle' | 'start' | 'end'
+  strong?: boolean
+}
+export type Layout = { w: number; h: number; boxes: Box[]; wires: Wire[]; tags: Tag[]; words: Word[] }
+
+export const W = 400
+// Things from the office. They get a picture wherever their name turns up.
+export const things = new Set(
+  'umbrella hat key glove scarf phone teddy trombone book ring boot cane drum kite lamp watch cup bag coat ball wallet camera guitar ticket glasses bike crown shirt card letter pen cat'.split(
+    ' ',
+  ),
+)
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '')
+export const isThing = (s: string) => things.has(plain(s))
+const longest = (cells: { text: string }[]) => Math.max(1, ...cells.map((c) => c.text.length))
+const width = (n: number, size = 14) => n * size * 0.56 + 12
+const noted = (s?: string) => (s ? 1 : 0)
+
+export function layout(scene: Scene): Layout {
+  const out: Layout = { w: W, h: 0, boxes: [], wires: [], tags: [], words: [] }
+  let y = 4
+  scene.parts.forEach((part, p) => {
+    const id = (s: string | number) => `${p}.${s}`
+    if (part.name) {
+      out.words.push({
+        key: id('name'),
+        x: 6,
+        y: y + 14,
+        text: part.name,
+        anchor: 'start',
+        strong: true,
+      })
+      y += 24
+    }
+    y = place(part, y, id, out) + 12
+  })
+  out.h = Math.max(24, y - 6)
+  return out
+}
+
+function place(part: Part, top: number, id: (s: string | number) => string, out: Layout): number {
+  const marked = <T>(marks: Mark<T>[] | undefined, at: (t: T) => string) => {
+    const by = new Map<string, string[]>()
+    for (const [where, text] of marks ?? []) {
+      const key = at(where)
+      by.set(key, [...(by.get(key) ?? []), text])
+    }
+    return by
+  }
+  if (part.kind === 'row' || part.kind === 'bits') {
+    const bits = part.kind === 'bits'
+    const cells: Cell[] = bits
+      ? [...part.bits].map((b, i) => ({
+          text: b,
+          tone: part.hot?.includes(i) ? 'hot' : b === '1' ? 'good' : undefined,
+        }))
+      : part.cells
+    if (!cells.length) {
+      out.words.push({ key: id('none'), x: 6, y: top + 20, text: '(empty)', anchor: 'start' })
+      return top + 30
+    }
+    const pictures = !bits && cells.some((c) => isThing(c.text))
+    const fit = Math.min(
+      bits ? 22 : 86,
+      Math.max(bits ? 22 : pictures ? 52 : 30, width(longest(cells)) + (bits ? -8 : 0)),
+    )
+    const gap = bits ? 1 : 3
+    const most = Math.max(1, Math.min(part.wide ?? 99, Math.floor((W - 8 + gap) / (fit + gap))))
+    const lines = Math.ceil(cells.length / most)
+    const per = part.wide ? most : lines > 1 ? Math.ceil(cells.length / lines) : cells.length
+    const w = Math.min(bits ? 22 : 86, Math.max(fit, Math.min(bits ? 22 : 44, (W - 8) / per - gap)))
+    const h = bits ? 24 : pictures ? 52 : 34
+    const numbers = part.from !== false
+    const below = marked(part.marks, String)
+    const markRoom = Math.max(0, ...[...below.values()].map((v) => v.length)) * 21 + (below.size ? 8 : 0)
+    const step = h + (numbers ? 18 : 6) + (below.size ? markRoom : 0)
+    const wide = Math.min(per, cells.length) * (w + gap) - gap
+    const left = (W - wide) / 2
+    const seen = new Map<string, number>()
+    const spot = (i: number) => ({
+      x: left + (i % per) * (w + gap) + w / 2,
+      y: top + 2 + Math.floor(i / per) * step + h / 2,
+    })
+    cells.forEach((c, i) => {
+      const { x, y } = spot(i)
+      out.boxes.push({
+        key: id('s' + i),
+        x,
+        y,
+        w,
+        h,
+        text: '',
+        look: 'slot',
+        tone: c.tone === 'hot' && !c.text ? 'hot' : undefined,
+        tap: String(i),
+      })
+      if (c.text) {
+        // The same thing keeps its key, so it slides when it moves to another place.
+        const again = (seen.get(c.text) ?? 0) + 1
+        seen.set(c.text, again)
+        const key = bits ? id('b' + i) : id((c.id ?? c.text) + '#' + again)
+        out.boxes.push({
+          key,
+          x,
+          y,
+          w: w - (bits ? 0 : 2),
+          h: h - (bits ? 0 : 2),
+          text: c.text,
+          sub: c.sub,
+          look: 'box',
+          tone: c.tone,
+          tap: String(i),
+          icon: pictures && isThing(c.text),
+          size: bits ? 14 : undefined,
+        })
+      }
+      if (numbers)
+        out.words.push({ key: id('i' + i), x, y: y + h / 2 + 14, text: String((part.from || 0) + i) })
+    })
+    for (const [at, texts] of below) {
+      const i = Number(at)
+      const inside = i >= 0 && i < cells.length
+      const near = inside ? i : i < 0 ? 0 : cells.length - 1
+      const { x, y } = spot(near)
+      const key = id('m' + i)
+      // An invisible place just before or behind the shelf
+      if (!inside) {
+        const free = Math.min(W - 16, Math.max(16, x + (i < 0 ? -1 : 1) * (w + gap)))
+        out.boxes.push({ key, x: free, y, w: 20, h, text: '', look: 'slot', tone: 'gone' })
+      }
+      texts.forEach((text, n) =>
+        out.tags.push({
+          key: id('t' + text),
+          at: inside ? id('s' + i) : key,
+          text,
+          side: 'under',
+          line: n + (numbers ? 0.75 : 0),
+        }),
+      )
+    }
+    const end = top + 2 + lines * step
+    if (!bits && part.count) {
+      out.words.push({
+        key: id('count'),
+        x: W - 6,
+        y: end + 12,
+        anchor: 'end',
+        text: `looked ${part.count[0]}×, put down ${part.count[1]}×`,
+      })
+      return end + 18
+    }
+    return end
+  }
+  if (part.kind === 'chain') {
+    const { nodes } = part
+    if (!nodes.length) {
+      out.words.push({ key: id('none'), x: 6, y: top + 20, text: '(empty)', anchor: 'start' })
+      return top + 30
+    }
+    const pictures = nodes.some((c) => isThing(c.text))
+    const w = Math.min(92, Math.max(pictures ? 54 : 34, width(longest(nodes))))
+    const h = pictures ? 52 : 36
+    const gap = 30
+    const per = Math.max(1, Math.min(part.wide ?? 99, Math.floor((W - 16 + gap) / (w + gap))))
+    const marks = marked(part.marks, String)
+    const markRoom = marks.size ? Math.max(...[...marks.values()].map((v) => v.length)) * 21 + 6 : 0
+    const at = new Map(nodes.map((n, i) => [n.id, i]))
+    const far = nodes.some((n, i) => n.next && Math.abs(at.get(n.next)! - i) !== 1)
+    const subs = Math.max(...nodes.map((n) => noted(n.sub))) * 16
+    const step = h + 24 + markRoom + subs + (far ? 14 : 0)
+    const shown = Math.min(per, nodes.length)
+    const left = Math.max(8, (W - (shown * (w + gap) - gap)) / 2 - (nodes.length < per ? 8 : 0))
+    const first = top + 4 + (far ? 22 : 0)
+    nodes.forEach((n, i) => {
+      const x = left + (i % per) * (w + gap) + w / 2,
+        y = first + markRoom + Math.floor(i / per) * step + h / 2
+      out.boxes.push({
+        key: id(n.id),
+        x,
+        y,
+        w,
+        h,
+        text: n.text,
+        sub: n.sub,
+        look: 'box',
+        tone: n.tone,
+        tap: n.id,
+        icon: pictures && isThing(n.text),
+      })
+      const line = (k: number) => Math.floor(k / per)
+      const go = (to: string | undefined, back: boolean) => {
+        const j = to === undefined ? -1 : at.get(to)!
+        if (to !== undefined && j === undefined) return
+        if (to === undefined) {
+          if (!back)
+            out.wires.push({
+              key: id(n.id + '>'),
+              from: id(n.id),
+              bend: 'end',
+              tone: n.tone === 'gone' ? 'gone' : undefined,
+            })
+          return
+        }
+        const near = Math.abs(j - i) === 1 && line(i) === line(j)
+        out.wires.push({
+          key: id(n.id + (back ? '<' : '>')),
+          from: id(n.id),
+          to: id(to),
+          arrow: true,
+          tone: n.tone === 'gone' ? 'gone' : back ? 'soft' : undefined,
+          bend:
+            near && (back ? j < i : j > i)
+              ? back
+                ? 'back'
+                : 'straight'
+              : line(j) === line(i) + 1 && j === i + 1 && !back
+                ? 'next'
+                : back
+                  ? 'under'
+                  : 'over',
+        })
+      }
+      go(n.next, false)
+      if (n.prev !== undefined) go(n.prev, true)
+    })
+    for (const [who, texts] of marks)
+      texts.forEach((text, n) =>
+        out.tags.push({ key: id('t' + text), at: id(who), text, side: 'over', line: n }),
+      )
+    return first + markRoom + Math.ceil(nodes.length / per) * step - markRoom - 12
+  }
+  if (part.kind === 'tree') {
+    const by = new Map(part.nodes.map((n) => [n.id, n]))
+    if (!part.roots.length) {
+      out.words.push({ key: id('none'), x: 6, y: top + 20, text: '(empty)', anchor: 'start' })
+      return top + 30
+    }
+    const twoWay = part.nodes.some((n) => n.kids.length === 2 && n.kids.includes(null))
+    const binary = twoWay || part.nodes.every((n) => n.kids.length <= 2 && !n.kids.some((k) => k?.[1]))
+    const long = longest(part.nodes)
+    const size = long > 2 ? Math.min(96, width(long)) : 32
+    const spots = new Map<string, { x: number; depth: number }>()
+    let column = 0
+    // From left to right, a search tree is in order. So every node gets a column of its own.
+    const walk = (who: string, depth: number): number => {
+      const n = by.get(who)!,
+        kids = n.kids
+      if (binary) {
+        if (kids[0]) walk(kids[0][0], depth + 1)
+        const x = column++
+        spots.set(who, { x, depth })
+        if (kids[1]) walk(kids[1][0], depth + 1)
+        return x
+      }
+      const xs = kids.flatMap((k) => (k ? [walk(k[0], depth + 1)] : []))
+      const x = xs.length ? (xs[0] + xs.at(-1)!) / 2 : column++
+      spots.set(who, { x, depth })
+      return x
+    }
+    part.roots.forEach((r, i) => {
+      if (i) column += 0.6
+      walk(r, 0)
+    })
+    const wide = Math.max(1, column)
+    const space = Math.min(binary ? 54 : Math.max(44, size + 8), (W - 12) / wide)
+    const w = Math.min(size, Math.max(26, binary ? space * 1.9 : space - 3))
+    const left = (W - space * (wide - 1)) / 2
+    const tall = part.nodes.some((n) => n.sub) ? 16 : 0
+    const marks = marked(part.marks, String)
+    const edges = part.nodes.some((n) => n.kids.some((k) => k?.[1]))
+    const step = 48 + tall + (edges ? 8 : 0)
+    const room = marks.size ? 20 : 0
+    let deep = 0
+    for (const n of part.nodes) {
+      const s = spots.get(n.id)
+      if (!s) continue
+      deep = Math.max(deep, s.depth)
+      out.boxes.push({
+        key: id(n.id),
+        x: Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, left + s.x * space)),
+        y: top + room + 18 + s.depth * step,
+        w: long > 2 ? w : Math.min(32, Math.max(24, space * 1.5)),
+        h: long > 2 ? 28 : Math.min(32, Math.max(24, space * 1.5)),
+        text: n.text,
+        sub: n.sub,
+        look: long > 2 ? 'box' : 'ball',
+        tone: n.tone,
+        tap: n.id,
+        size: w < width(long) - 8 ? 12 : undefined,
+      })
+      for (const k of n.kids)
+        if (k)
+          out.wires.push({
+            key: id(n.id + '-' + k[0]),
+            from: id(n.id),
+            to: id(k[0]),
+            text: k[1] || undefined,
+            bend: 'straight',
+            tone:
+              n.tone === 'gone'
+                ? 'gone'
+                : by.get(k[0])?.tone === 'hot' && n.tone === 'hot'
+                  ? 'hot'
+                  : undefined,
+          })
+    }
+    for (const [who, texts] of marks)
+      if (spots.has(who))
+        out.tags.push({ key: id('t' + texts.join()), at: id(who), text: texts.join(', '), side: 'over' })
+    return top + room + 18 + deep * step + 18 + tall
+  }
+  if (part.kind === 'slots') {
+    const all = part.slots.flatMap((s) => s.cells)
+    const pictures = false
+    const label = Math.min(130, Math.max(28, width(longest(part.slots.map((s) => ({ text: s.name }))))))
+    const w = Math.min(150, Math.max(34, width(longest(all))))
+    const h = pictures ? 44 : 28
+    const per = Math.max(1, Math.floor((W - 14 - label - 8) / (w + 16)))
+    // The lockers stand in the middle, as wide as the longest row needs.
+    const most = Math.min(per, Math.max(1, ...part.slots.map((s) => s.cells.length)))
+    const left = Math.max(6, (W - (label + 16 + most * (w + 16) - 16)) / 2)
+    let y = top + 2
+    part.slots.forEach((s, i) => {
+      const lines = Math.max(1, Math.ceil(s.cells.length / per))
+      const high = lines * (h + 5)
+      out.boxes.push({
+        key: id('slot' + i),
+        x: left + label / 2,
+        y: y + high / 2 - 2,
+        w: label,
+        h: high - 3,
+        text: s.name,
+        look: 'slot',
+        tone: s.tone ?? (s.cells.length ? undefined : 'empty'),
+        tap: s.name,
+      })
+      s.cells.forEach((c, k) => {
+        const x = left + label + 16 + (k % per) * (w + 16) + w / 2
+        const key = id(
+          (c.id ?? c.text) +
+            (part.wide ? '@' + s.name : '') +
+            '#' +
+            s.cells.slice(0, k).filter((o) => o.text === c.text).length,
+        )
+        out.boxes.push({
+          key,
+          x,
+          y: y + Math.floor(k / per) * (h + 5) + h / 2,
+          w,
+          h: h - 2,
+          text: c.text,
+          look: 'box',
+          tone: c.tone,
+          sub: c.sub,
+          tap: c.id ?? c.text,
+          icon: false,
+        })
+        if (k % per) {
+          const last = s.cells[k - 1]
+          const from = id(
+            (last.id ?? last.text) +
+              (part.wide ? '@' + s.name : '') +
+              '#' +
+              s.cells.slice(0, k - 1).filter((o) => o.text === last.text).length,
+          )
+          if (!part.wide)
+            out.wires.push({ key: id(`w${i}.${k}`), from, to: key, bend: 'straight', arrow: true })
+        } else if (!k)
+          out.wires.push({
+            key: id(`w${i}`),
+            from: id('slot' + i),
+            to: key,
+            bend: 'straight',
+            arrow: true,
+          })
+      })
+      y += high
+    })
+    return y
+  }
+  if (part.kind === 'web') {
+    const n = part.nodes.length
+    const placed = part.nodes.every((p) => p.x !== undefined)
+    const high = part.high ?? (placed ? 230 : Math.min(290, 150 + n * 12))
+    const xs = part.nodes.map((p) => p.x ?? 0),
+      ys = part.nodes.map((p) => p.y ?? 0)
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+    const long = longest(part.nodes)
+    const w = long > 2 ? Math.min(92, width(long, 13)) : 34
+    const tags = part.marks?.length ? 18 : 0
+    const pos = (i: number) =>
+      placed
+        ? {
+            x: x1 > x0 ? w / 2 + 6 + ((xs[i] - x0) / (x1 - x0)) * (W - w - 12) : W / 2,
+            y: top + tags + 18 + (y1 > y0 ? ((ys[i] - y0) / (y1 - y0)) * (high - 36) : (high - 36) / 2),
+          }
+        : {
+            x: W / 2 + (W / 2 - w / 2 - 12) * 0.86 * Math.sin((i / n) * 2 * Math.PI),
+            y: top + tags + high / 2 - (high / 2 - 20) * Math.cos((i / n) * 2 * Math.PI),
+          }
+    part.nodes.forEach((p, i) => {
+      out.boxes.push({
+        key: id(p.id),
+        ...pos(i),
+        w,
+        h: long > 2 ? 28 : 34,
+        text: p.text,
+        sub: p.sub,
+        look: long > 2 ? 'box' : 'ball',
+        tone: p.tone,
+        tap: p.id,
+        size: long > 2 ? 13 : undefined,
+      })
+    })
+    part.ways.forEach((e) =>
+      out.wires.push({
+        key: id(e.from + '-' + e.to),
+        from: id(e.from),
+        to: id(e.to),
+        text: e.text,
+        tone: e.tone,
+        bend: 'straight',
+        arrow: e.one,
+      }),
+    )
+    for (const [who, text] of part.marks ?? [])
+      out.tags.push({ key: id('t' + text), at: id(who), text, side: 'over' })
+    return top + tags + high + (part.nodes.some((p) => p.sub) ? 14 : 0)
+  }
+  if (part.kind === 'grid') {
+    const wide = Math.max(...part.rows.map((r) => r.length))
+    const long = longest(part.rows.flat())
+    const sides = part.sides ? Math.min(110, Math.max(...part.sides.map((s) => width(s.length, 13)))) : 0
+    const w = Math.min(
+      long > 2 ? 74 : 40,
+      Math.max(long * 7 + 4, Math.min(34, (W - 8 - sides) / wide)),
+      (W - 8 - sides) / wide,
+    )
+    const h = Math.min(w, 32)
+    const left = (W - w * wide - sides) / 2 + sides
+    let y = top + 2
+    if (part.heads) {
+      part.heads.forEach((t, i) =>
+        out.words.push({ key: id('h' + i), x: left + i * w + w / 2, y: y + 13, text: t }),
+      )
+      y += 20
+    }
+    part.rows.forEach((r, j) => {
+      if (part.sides)
+        out.words.push({
+          key: id('r' + j),
+          x: left - 7,
+          y: y + j * h + h / 2 + 5,
+          text: part.sides[j],
+          anchor: 'end',
+        })
+      r.forEach((c, i) =>
+        out.boxes.push({
+          key: id(`${j},${i}`),
+          x: left + i * w + w / 2,
+          y: y + j * h + h / 2,
+          w: w - 1,
+          h: h - 1,
+          text: c.text,
+          look: 'small',
+          tone: c.tone,
+          tap: `${j},${i}`,
+          size: w < 20 ? 11 : 13,
+        }),
+      )
+    })
+    return y + part.rows.length * h + 2
+  }
+  if (part.kind === 'levels') {
+    const top0 = Math.max(1, ...part.nodes.map((n) => n.high))
+    const w = Math.min(44, (W - 8) / part.nodes.length - 8)
+    const space = (W - 8) / part.nodes.length
+    const step = 32
+    const foot = top + 4 + top0 * step
+    const lit = new Set((part.lit ?? []).map(([level, who]) => level + '.' + who))
+    for (let level = 0; level < top0; level++) {
+      const row = part.nodes.filter((n) => n.high > level)
+      row.forEach((n, k) => {
+        const i = part.nodes.indexOf(n)
+        const key = id(`${n.id}^${level}`)
+        out.boxes.push({
+          key,
+          x: 4 + space * i + space / 2,
+          y: foot - level * step - 14,
+          w,
+          h: 24,
+          text: n.text,
+          look: 'box',
+          tone: n.tone ?? (lit.has(level + '.' + n.id) ? 'hot' : undefined),
+          tap: n.id,
+          size: w < 30 ? 11 : 13,
+        })
+        const next = row[k + 1]
+        if (next)
+          out.wires.push({
+            key: key + '>',
+            from: key,
+            to: id(`${next.id}^${level}`),
+            bend: 'straight',
+            arrow: true,
+            tone: lit.has(level + '.' + n.id) && lit.has(level + '.' + next.id) ? 'hot' : undefined,
+          })
+      })
+    }
+    return foot + 4
+  }
+  if (part.kind === 'plane') {
+    const high = part.high ?? 300,
+      s = high / part.size,
+      left = (W - high) / 2
+    out.boxes.push({
+      key: id('all'),
+      x: W / 2,
+      y: top + high / 2,
+      w: high,
+      h: high,
+      text: '',
+      look: 'area',
+      tap: 'plane',
+    })
+    for (const a of part.areas ?? [])
+      out.boxes.push({
+        key: id('a' + a.id),
+        x: left + (a.x + a.w / 2) * s,
+        y: top + (a.y + a.h / 2) * s,
+        w: a.w * s,
+        h: a.h * s,
+        text: a.text ?? '',
+        look: 'area',
+        tone: a.tone,
+      })
+    for (const d of part.dots)
+      out.boxes.push({
+        key: id('d' + d.id),
+        x: left + d.x * s,
+        y: top + d.y * s,
+        w: d.text ? 20 : 11,
+        h: d.text ? 20 : 11,
+        text: d.text ?? '',
+        look: 'dot',
+        tone: d.tone,
+        tap: d.id,
+        size: 12,
+      })
+    return top + high
+  }
+  // Bars: their heights say how much is in each
+  const { bars } = part,
+    most = part.top ?? Math.max(1, part.line ?? 0, ...bars.map((b) => b.value)),
+    high = 110,
+    space = (W - 8) / bars.length,
+    w = Math.min(46, space - (space > 12 ? 4 : 1)),
+    foot = top + 20 + high
+  bars.forEach((b, i) => {
+    const h = Math.max(1.5, (Math.min(b.value, most) / most) * high)
+    const x = 4 + space * i + space / 2
+    out.boxes.push({
+      key: id('bar' + i),
+      x,
+      y: foot - h / 2,
+      w,
+      h,
+      text: '',
+      look: 'bar',
+      tone: b.tone,
+      tap: b.name,
+    })
+    if (space > 20 || b.say)
+      out.words.push({ key: id('v' + i), x, y: foot - h - 5, text: b.say ?? String(b.value) })
+    if (space > 13 || i % Math.ceil(16 / space) === 0)
+      out.words.push({ key: id('n' + i), x, y: foot + 15, text: b.name })
+  })
+  if (part.line !== undefined)
+    out.boxes.push({
+      key: id('line'),
+      x: W / 2,
+      y: foot - (part.line / most) * high,
+      w: W - 8,
+      h: 0,
+      text: '',
+      look: 'area',
+      tone: 'bad',
+    })
+  return foot + 20
+}
+
+// The picture in words, for readers who can't see it and for the tests
+export function told(scene: Scene): string[] {
+  const list = (cells: Cell[]) => cells.map((c) => c.text || '_').join(' ')
+  return scene.parts.map((part) => {
+    const name = part.name ? part.name + ': ' : ''
+    const marks = 'marks' in part && part.marks?.length ? part.marks : []
+    if (part.kind === 'row')
+      return name + (list(part.cells) || 'empty') + marks.map(([i, t]) => ` · ${t} at ${i}`).join('')
+    if (part.kind === 'bits') return name + part.bits
+    if (part.kind === 'slots')
+      return name + part.slots.map((s) => `${s.name}: ${list(s.cells) || 'empty'}`).join(', ')
+    if (part.kind === 'grid') return name + part.rows.map(list).join(' / ')
+    if (part.kind === 'levels') return name + part.nodes.map((n) => n.text + '^' + n.high).join(' ')
+    if (part.kind === 'bars')
+      return name + part.bars.map((b) => `${b.name} ${b.say ?? b.value}`).join(', ')
+    if (part.kind === 'plane') return name + part.dots.length + ' points'
+    const by = new Map<string, Cell>(part.nodes.map((n) => [n.id, n]))
+    const points = marks.map(([who, t]) => ` · ${t} at ${by.get(String(who))?.text}`).join('')
+    if (part.kind === 'web')
+      return (
+        name +
+        part.nodes.map((n) => n.text).join(' ') +
+        ' · ' +
+        part.ways
+          .map(
+            (w) =>
+              by.get(w.from)?.text +
+              (w.one ? ' > ' : ' - ') +
+              by.get(w.to)?.text +
+              (w.text ? ' ' + w.text : ''),
+          )
+          .join(', ') +
+        points
+      )
+    if (part.kind === 'chain') {
+      const live = part.nodes.filter((n) => n.tone !== 'gone'),
+        lost = part.nodes.filter((n) => n.tone === 'gone')
+      return (
+        name +
+        live.map((n) => n.text).join(' > ') +
+        (lost.length ? ' · lost: ' + list(lost) : '') +
+        points
+      )
+    }
+    const tree = (who: string): string => {
+      const n = by.get(who) as TreeNode
+      const kids = n.kids.map((k) => (k ? tree(k[0]) : '_'))
+      return n.kids.some(Boolean) ? `(${n.text} ${kids.join(' ')})` : n.text
+    }
+    return name + part.roots.map(tree).join(' + ') + points
+  })
+}
