@@ -163,3 +163,24 @@ test('every simulator reaches its goal, and only after somebody has done somethi
     [],
   )
 })
+fair({
+  cases,
+  count: 14,
+  arts: ['shape', 'code'],
+  starts: [
+    ['420', '29,610', '3 ms', '5.6 KB'],
+    ['199,990,000', '83 min', '60,000', '1.5 s'],
+    ['8 days', '10', '2 h', '60 min'],
+    ['15', '4,483', '514', '20'],
+    ['20 s', '30,000', '6 MB', '1.3 MB'],
+    ['1,999,000', '6 s', '22,000', '66 ms'],
+    ['30,000', '645 ms', '102 ms', '1.8 KB'],
+    ['22 GB', '1.8 min', '4', '7.3 min'],
+    ['240', '40', '27', '$2,650,000'],
+    ['10,000', '240,000', '1.2 s', '1.7 h'],
+    ['2,560,000', '256 ms', '234', '6.4 GB'],
+    ['1.1 trillion', '40', '8', '280'],
+    ['a number with 44 digits', 'a number with 29 digits', '780', 'a number with 42 digits'],
+    ['a number with 30 digits', '1,000', '2 ms', '2 s'],
+  ],
+})

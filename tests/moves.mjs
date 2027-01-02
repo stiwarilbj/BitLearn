@@ -2035,228 +2035,140 @@ export const moves = {
     'Everything from one week=0 > Find one by its number=0 > Put one in=0 > Take the most urgent one=50 > Put one in=50 > Take the most urgent one=0',
   '2982 Open the office':
     'a hash table > Who’s been waiting longest? > a queue > What has to go first? > a heap > What came in this week? > a search tree > Names that begin with Um > a letter tree > Play > wait 5500',
-  '2983 The card in the middle':
-    'on top > Think of 7♥ > pile 1 > pile 1 > pile 2',
-  '2984 Three helpers, one question':
-    'Turn the 8',
+  '2983 The card in the middle': 'on top > Think of 7♥ > pile 1 > pile 1 > pile 2',
+  '2984 Three helpers, one question': 'Turn the 8',
   '2985 One hand, nine cards':
     'Turn over card 1 > Hold > Turn over card 2 > Put > Turn over card 3 > Hold > Turn over card 4 > Put > Turn over card 5 > Hold > Turn over card 6 > Put > Turn over card 7 > Hold > Turn over card 8 > Put > Turn over card 9 > Put',
-  '2986 The sentence that stays true':
-    'Winter > zero > Step',
-  '2987 The largest square':
-    'Length=21 > Width=13 > Play',
-  '2988 Break all three':
-    'Turn the 4 > Turn the 5 > Turn the 6 > Turn the 7 > Turn the 8',
-  '2989 Every pair of acts':
-    'Also look > Play',
-  '2990 Which card is missing?':
-    'Cards in a full deck=12 > Add > Play',
-  '2991 Three runs, three times':
-    'Run it > Run it > the old one > Run it',
-  '2992 A slow start':
-    'Steps before=600 > Cards=150',
-  '2993 The new laptop':
-    '1,000 times',
-  '2994 A closed box':
-    'Double > Double > Double > Double > Double > Double > Double',
-  '2995 Squares, triangles and strips':
-    'Cards=10 > the cards after',
+  '2986 The sentence that stays true': 'Winter > zero > Step',
+  '2987 The largest square': 'Length=21 > Width=13 > Play',
+  '2988 Break all three': 'Turn the 4 > Turn the 5 > Turn the 6 > Turn the 7 > Turn the 8',
+  '2989 Every pair of acts': 'Also look > Play',
+  '2990 Which card is missing?': 'Cards in a full deck=12 > Add > Play',
+  '2991 Three runs, three times': 'Run it > Run it > the old one > Run it',
+  '2992 A slow start': 'Steps before=600 > Cards=150',
+  '2993 The new laptop': '1,000 times',
+  '2994 A closed box': 'Double > Double > Double > Double > Double > Double > Double',
+  '2995 Squares, triangles and strips': 'Cards=10 > the cards after',
   '2996 From a million to one':
     'half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half > half',
-  '2997 A hundred evenings':
-    '100 evenings > 100 evenings > 100 evenings > 100 evenings > 100 evenings',
-  '2998 Forty minutes to go':
-    'sort, then > a table with',
-  '2999 The deck that learns':
-    'to the front > 100 guests > 100 guests > 100 guests',
+  '2997 A hundred evenings': '100 evenings > 100 evenings > 100 evenings > 100 evenings > 100 evenings',
+  '2998 Forty minutes to go': 'sort, then > a table with',
+  '2999 The deck that learns': 'to the front > 100 guests > 100 guests > 100 guests',
   '3000 Thirty-one cards, face down':
     'Turn over card 16 > Turn over card 24 > Turn over card 20 > Turn over card 22',
-  '3001 One sign decides':
-    'Wanted card=7 > middle > Play',
-  '3002 The first of many sevens':
-    'the first card after > Play',
+  '3001 One sign decides': 'Wanted card=7 > middle > Play',
+  '3002 The first of many sevens': 'the first card after > Play',
   '3003 How large a van?':
     'The van=38 > Load it > The van=23 > Load it > The van=15 > Load it > The van=19 > Load it > The van=17 > Load it > The van=18 > Load it',
-  '3004 A mountain in the fog':
-    'places 7 and > places 4 and > places 6 and > places 5 and',
-  '3005 Double your stride':
-    'The card is=40',
+  '3004 A mountain in the fog': 'places 7 and > places 4 and > places 6 and > places 5 and',
+  '3005 Double your stride': 'The card is=40',
   '3006 Against somebody who stalls':
     'Mark card 1 > Mark card 2 > Mark card 3 > Mark card 4 > Mark card 5 > Mark card 6 > Mark card 7 > Mark card 8 > Is it > Mark card 9 > Mark card 10 > Mark card 11 > Mark card 12 > Is it > Mark card 13 > Mark card 14 > Is it > Mark card 15 > Is it',
-  '3007 A wish that fits nowhere':
-    'Turn around Fire and Cards',
-  '3008 Take the smallest, every time':
-    'in order already > Play',
+  '3007 A wish that fits nowhere': 'Turn around Fire and Cards',
+  '3008 Take the smallest, every time': 'in order already > Play',
   '3009 The card in your hand':
     'One to the left > Leave it here > Leave it here > Leave it here > One to the left > One to the left > One to the left > Leave it here > One to the left > One to the left > One to the left > One to the left > One to the left > Leave it here > One to the left > Leave it here > One to the left > One to the left > One to the left > One to the left > One to the left > Leave it here',
-  '3010 A small card at the very end':
-    'right, then > Play',
+  '3010 A small card at the very end': 'right, then > Play',
   '3011 Make a mess on purpose':
     'Swap the 1 with the 2 > Swap the 1 with the 3 > Swap the 1 with the 4 > Swap the 1 with the 5 > Swap the 1 with the 6 > Swap the 2 with the 3 > Swap the 2 with the 4 > Swap the 2 with the 5 > Swap the 2 with the 6 > Swap the 3 with the 4',
-  '3012 Sixteen poles':
-    '4, then 1 > Play',
-  '3013 Two sorts in a row':
-    'slide > Sort by suit > Sort by number',
+  '3012 Sixteen poles': '4, then 1 > Play',
+  '3013 Two sorts in a row': 'slide > Sort by suit > Sort by number',
   '3014 Trunks that nobody wants to lift':
     'Pick up trunk 4 > Swap it with trunk 8 > Pick up trunk 8 > Swap it with trunk 5 > Pick up trunk 5 > Swap it with trunk 3 > Pick up trunk 3 > Swap it with trunk 1 > Pick up trunk 7 > Swap it with trunk 2',
-  '3015 Past the stop sign':
-    'n − 2 > Start with n=7',
-  '3016 Before or after?':
-    'after the > Play',
-  '3017 Two numbers to get right':
-    '0 > add the last card',
+  '3015 Past the stop sign': 'n − 2 > Start with n=7',
+  '3016 Before or after?': 'after the > Play',
+  '3017 Two numbers to get right': '0 > add the last card',
   '3018 Move the tower':
     'Take the top disc on the left > Put it on the right > Take the top disc on the left > Put it on the middle > Take the top disc on the right > Put it on the middle > Take the top disc on the left > Put it on the right > Take the top disc on the middle > Put it on the left > Take the top disc on the middle > Put it on the right > Take the top disc on the left > Put it on the right',
-  '3019 The same question, again and again':
-    'Month=7',
-  '3020 A tree becomes a branch':
-    'Write every > Month=10',
+  '3019 The same question, again and again': 'Month=7',
+  '3020 A tree becomes a branch': 'Write every > Month=10',
   '3021 All six orders':
     'Put down the A > Put down the K > Put down the Q > Take the last > Take the last > Put down the Q > Put down the K > Take the last > Take the last > Take the last > Put down the K > Put down the A > Put down the Q > Take the last > Take the last > Put down the Q > Put down the A > Take the last > Take the last > Take the last > Put down the Q > Put down the A > Put down the K > Take the last > Take the last > Put down the K > Put down the A',
-  '3022 Open every box':
-    'from right > Play',
+  '3022 Open every box': 'from right > Play',
   '3023 Always one of two cards':
     'Take the 1 > Take the 2 > Take the 3 > Take the 4 > Take the 5 > Take the 6 > Take the 7 > Take the 8 > Take the 9',
-  '3024 A deck falls apart':
-    'in order already > Play',
-  '3025 Cut it badly':
-    '90%',
-  '3026 Use what’s there':
-    'pieces that are > Play',
-  '3027 Who likes the same songs?':
-    'Pia > Play',
-  '3028 One less on every floor':
-    'Digits=10 > three halves',
-  '3029 Top, bottom, or all of them':
-    'Calls with half the size=4 > n²',
-  '3030 Don’t forget the strip':
-    'Cut at=50',
-  '3031 The one that decides':
-    '5 > Play',
-  '3032 Seven cards, ten looks':
-    'Let the 4 > Let the 2 > Let the 6',
-  '3033 The worst deck of all':
-    'in order already',
-  '3034 Nine thousand shuffles':
-    'its own place > 9,000',
-  '3035 The same deck, a hundred times':
-    'a random card > Sort 100',
-  '3036 Two piles or three?':
-    'three piles > Play',
-  '3037 Cards, face down':
-    'Let card 1 decide > Let card 4 decide',
-  '3038 Somebody is watching':
-    'After eight floors',
-  '3039 The least helpful dealer':
-    'A or B > C or D > A or C > B or D > B or C',
-  '3040 One counter for each number':
-    '12 cards > Play',
-  '3041 Eight numbers, ten piles':
-    'the last one > Play',
-  '3042 The letters nobody reads':
-    'all start > Play',
-  '3043 How many boxes?':
-    'Boxes=24',
-  '3044 Two trips to the storeroom':
-    'Room on the table=9',
-  '3045 Nearly in order, and who notices':
-    'in order, with > the one in Python',
-  '3046 Whole rows at once':
-    'Left finger > Right finger > Left finger > Left finger > Right finger',
-  '3047 Ask everybody, or ask a neighbor':
-    'Put them > Play',
-  '3048 The fullest moment':
-    'Time=13',
-  '3049 When is anybody there?':
-    'by their start > Play',
-  '3050 Stretch, then shrink':
-    'Right edge*8 > Left edge*6',
-  '3051 Which lamps hold the rope?':
-    'almost in a circle > Play',
-  '3052 Five houses and one table':
-    'Table at=18',
-  '3053 Twelve bookings':
-    'by their start > Play',
+  '3024 A deck falls apart': 'in order already > Play',
+  '3025 Cut it badly': '90%',
+  '3026 Use what’s there': 'pieces that are > Play',
+  '3027 Who likes the same songs?': 'Pia > Play',
+  '3028 One less on every floor': 'Digits=10 > three halves',
+  '3029 Top, bottom, or all of them': 'Calls with half the size=4 > n²',
+  '3030 Don’t forget the strip': 'Cut at=50',
+  '3031 The one that decides': '5 > Play',
+  '3032 Seven cards, ten looks': 'Let the 4 > Let the 2 > Let the 6',
+  '3033 The worst deck of all': 'in order already',
+  '3034 Nine thousand shuffles': 'its own place > 9,000',
+  '3035 The same deck, a hundred times': 'a random card > Sort 100',
+  '3036 Two piles or three?': 'three piles > Play',
+  '3037 Cards, face down': 'Let card 1 decide > Let card 4 decide',
+  '3038 Somebody is watching': 'After eight floors',
+  '3039 The least helpful dealer': 'A or B > C or D > A or C > B or D > B or C',
+  '3040 One counter for each number': '12 cards > Play',
+  '3041 Eight numbers, ten piles': 'the last one > Play',
+  '3042 The letters nobody reads': 'all start > Play',
+  '3043 How many boxes?': 'Boxes=24',
+  '3044 Two trips to the storeroom': 'Room on the table=9',
+  '3045 Nearly in order, and who notices': 'in order, with > the one in Python',
+  '3046 Whole rows at once': 'Left finger > Right finger > Left finger > Left finger > Right finger',
+  '3047 Ask everybody, or ask a neighbor': 'Put them > Play',
+  '3048 The fullest moment': 'Time=13',
+  '3049 When is anybody there?': 'by their start > Play',
+  '3050 Stretch, then shrink': 'Right edge*8 > Left edge*6',
+  '3051 Which lamps hold the rope?': 'almost in a circle > Play',
+  '3052 Five houses and one table': 'Table at=18',
+  '3053 Twelve bookings': 'by their start > Play',
   '3054 Exactly four liters':
     'Fill the large > Pour large > Empty the small > Pour large > Fill the large > Pour large',
-  '3055 The room in the middle':
-    'Start in row 7, column 3 > Play',
-  '3056 The room furthest away':
-    'where you > Way to row 7, column 9',
-  '3057 Lucky or unlucky':
-    'deep, down > Play',
-  '3058 A door back to the start':
-    'Add a secret > Play',
-  '3059 One line too many':
-    'Take Ana > Keep Ben',
-  '3060 Dressed in four rounds':
-    'Put on everything*4',
-  '3061 Meet me halfway':
-    'you and your > Play',
-  '3062 Nine minutes to the gate':
-    'Go to Office > Go to Hall > Go to Yard > Go to Loft > Go to Gate',
+  '3055 The room in the middle': 'Start in row 7, column 3 > Play',
+  '3056 The room furthest away': 'where you > Way to row 7, column 9',
+  '3057 Lucky or unlucky': 'deep, down > Play',
+  '3058 A door back to the start': 'Add a secret > Play',
+  '3059 One line too many': 'Take Ana > Keep Ben',
+  '3060 Dressed in four rounds': 'Put on everything*4',
+  '3061 Meet me halfway': 'you and your > Play',
+  '3062 Nine minutes to the gate': 'Go to Office > Go to Hall > Go to Yard > Go to Loft > Go to Gate',
   '3063 You are the algorithm':
     'Settle Stage > Settle Office > Settle Hall > Settle Yard > Settle Loft > Settle Cellar > Settle Gate',
-  '3064 Break the promise':
-    'Minutes from B to A=-5',
-  '3065 The circle that pays':
-    'Add an arrow > Play',
-  '3066 Four places to change':
-    'Change in Office > Change in Hall > Change in Yard > Change in Loft',
-  '3067 Follow your nose':
-    '+ distance > Play',
-  '3068 One street for everybody':
-    'Start at I > Open I to A',
-  '3069 How wide may it be?':
-    'The piano=115',
-  '3070 When the largest coin is a trap':
-    '4, 3, 1 > Pay=6',
-  '3071 Four rules for one evening':
-    'ends first > Play',
-  '3072 One swap at a time':
-    'Swap act 1 > Swap act 2 > Swap act 3 > Swap act 4',
-  '3073 One hour late, and not more':
-    'Mask to > Coat to > Dress to > Vest to > Cape to',
+  '3064 Break the promise': 'Minutes from B to A=-5',
+  '3065 The circle that pays': 'Add an arrow > Play',
+  '3066 Four places to change': 'Change in Office > Change in Hall > Change in Yard > Change in Loft',
+  '3067 Follow your nose': '+ distance > Play',
+  '3068 One street for everybody': 'Start at I > Open I to A',
+  '3069 How wide may it be?': 'The piano=115',
+  '3070 When the largest coin is a trap': '4, 3, 1 > Pay=6',
+  '3071 Four rules for one evening': 'ends first > Play',
+  '3072 One swap at a time': 'Swap act 1 > Swap act 2 > Swap act 3 > Swap act 4',
+  '3073 One hour late, and not more': 'Mask to > Coat to > Dress to > Vest to > Cape to',
   '3074 Twenty-one meters':
     'Take off EF > Hang up CD > Hang up AC > Hang up DF > Hang up AB > Hang up DE > Hang up EG',
   '3075 Always the closest lamp':
     'Begin at A > Connect C > Connect B > Connect D > Connect E > Connect F > Connect H > Connect I > Connect G',
   '3076 The rarest two':
     'Take bell 3 > Join with rain 5 > Take bell+rain > Join with fog > Take drop 12 > Join with song > Take bell+rain+fog > Join with drop+song > Take light > Join with bell',
-  '3077 The best thing stays at home':
-    'Leave the Cape > Pack the Mask > Pack the Sword',
+  '3077 The best thing stays at home': 'Leave the Cape > Pack the Mask > Pack the Sword',
   '3078 A thousand numbers, and three clues':
     'Each digit > Together > There’s a 7 > Turn to the next one',
   '3079 Six queens, and no fight':
     'Queen in row 1, place 2 > Queen in row 2, place 4 > Queen in row 3, place 6 > Queen in row 4, place 1 > Queen in row 5, place 3 > Queen in row 6, place 5',
-  '3080 Cut the tree':
-    'Stop when it’s too much > Stop when the rest > Heavy things first',
+  '3080 Cut the tree': 'Stop when it’s too much > Stop when the rest > Heavy things first',
   '3081 Not a single guess':
     'Fill in row 2, place 5 > Fill in row 2, place 3 > Fill in row 2, place 4 > Fill in row 2, place 2 > Fill in row 3, place 4 > Fill in row 3, place 5 > Fill in row 4, place 2 > Fill in row 1, place 2 > Fill in row 4, place 1 > Fill in row 4, place 3 > Fill in row 5, place 6 > Fill in row 5, place 1 > Fill in row 1, place 1 > Fill in row 1, place 3 > Fill in row 6, place 1 > Fill in row 6, place 2 > Fill in row 6, place 3 > Fill in row 6, place 5 > Fill in row 6, place 6',
-  '3082 Three doors are enough':
-    'Open door D > Open door B > Open door G',
-  '3083 What’s missing to a hundred?':
-    'Left side with 51',
-  '3084 Until nothing crosses':
-    'Untie crossing 1*12',
+  '3082 Three doors are enough': 'Open door D > Open door B > Open door G',
+  '3083 What’s missing to a hundred?': 'Left side with 51',
+  '3084 Until nothing crosses': 'Untie crossing 1*12',
   '3085 Peace at the table':
     'Ask Leo > Swap with Oskar > Ask Rosa > Swap with Zoe > Ask Vesna > Swap with Mara',
-  '3086 Break the stairs':
-    'Break step 1 > Break step 6',
+  '3086 Break the stairs': 'Break step 1 > Break step 6',
   '3087 One coin more':
     'Last coin 1 > Last coin 1 > Last coin 3 > Last coin 4 > Last coin 4 > Last coin 3 > Last coin 4 > Last coin 4 > Last coin 4 > Last coin 4',
   '3088 The cheapest way through':
     'Go down > Go down > Go right > Go down > Go right > Go down > Go right > Go right',
-  '3089 The smallest trunk for twenty dollars':
-    '8 kg > Play',
-  '3090 Three changes away':
-    'Your word=latin > Compare',
+  '3089 The smallest trunk for twenty dollars': '8 kg > Play',
+  '3090 Three changes away': 'Your word=latin > Compare',
   '3091 Four piles, and not one more':
     'Begin a new pile > Begin a new pile > Put the 2 on pile 1 > Put the 7 on pile 2 > Begin a new pile > Put the 3 on pile 2 > Put the 6 on pile 3 > Put the 1 on pile 1 > Put the 4 on pile 3 > Begin a new pile',
-  '3092 What’s in the trunk?':
-    'Take the Coat > Leave the Drum > Take the Books > Leave the Lamp',
-  '3093 A thousand things, and one second':
-    '1,000 > A table',
+  '3092 What’s in the trunk?': 'Take the Coat > Leave the Drum > Take the Books > Leave the Lamp',
+  '3093 A thousand things, and one second': '1,000 > A table',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
@@ -2512,6 +2424,23 @@ export const interviews = {
   'Slow, but only on Mondays at nine': 'Answer after at most=2 > After 45 ms, ask a second copy as well',
   'A wallet for nine million people':
     'Photo in Oslo at=80 > Photo in Cairo at=50 > Also count what was on its way',
+  'Bronze for the wrong skier': 'Turn the 4 > Turn the 5 > Turn the 6 > Turn the 7 > Turn the 8',
+  'It worked with two hundred guests': 'Cards=10 > the next two',
+  'One of nine hundred changes': 'the first one > Play',
+  'A scoreboard that can’t sit still':
+    'Swap the 1 with the 2 > Swap the 1 with the 3 > Swap the 1 with the 4 > Swap the 1 with the 5 > Swap the 1 with the 6 > Swap the 2 with the 3 > Swap the 2 with the 4 > Swap the 2 with the 5 > Swap the 2 with the 6 > Swap the 3 with the 4 > Swap the 3 with the 5 > Swap the 3 with the 6 > Swap the 4 with the 5 > Swap the 4 with the 6 > Swap the 5 with the 6',
+  'The night it never came back': 'the oldest one > Play',
+  'Do we like the same music?': 'Ines > Play',
+  'The unlucky one percent': 'Let card 1 decide > Let card 4 decide',
+  'Two billion numbers before sunrise': 'Room on the table=5',
+  'Eighty buses, and how many plugs?': 'Play',
+  'The pipe in Mill Street': 'where you > Way to row 7, column 9',
+  'The bridge is up': 'only the distance left > Play',
+  'One telescope and forty wishes': 'is the shortest > Play',
+  'Two weeks with paper on the floor':
+    'Fill in row 2, place 5 > Fill in row 2, place 3 > Fill in row 2, place 4 > Fill in row 2, place 2 > Fill in row 3, place 4 > Fill in row 3, place 5 > Fill in row 4, place 2 > Fill in row 1, place 2 > Fill in row 4, place 1',
+  'The holes between the words':
+    'Go right > Go right > Go right > Go right > Go down > Go down > Go down > Go down',
 }
 
 // Software Architecture rehearsals
