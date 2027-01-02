@@ -55,6 +55,8 @@ export type Part = { name?: string } & (
   | {
       kind: 'plane'
       size: number
+      // Wider than high: this many units from left to right
+      wide?: number
       dots: { id: string; x: number; y: number; text?: string; tone?: Tone }[]
       areas?: { id: string; x: number; y: number; w: number; h: number; tone?: Tone; text?: string }[]
       // Strings between two dots
@@ -225,7 +227,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const fit = bits
       ? 22
       : cards
-        ? Math.max(26, width(longest(cells), 15))
+        ? Math.min(Math.max(26, width(longest(cells), 15)), (W - 8) / (part.wide ?? 1) - 3)
         : longest(cells) < 2 && !cells.some((c) => c.sub)
           ? 25
           : Math.min(86, Math.max(pictures ? 52 : 29, width(longest(cells))))
@@ -743,12 +745,13 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
   if (part.kind === 'plane') {
     const high = part.high ?? 300,
       s = high / part.size,
-      left = (W - high) / 2
+      broad = (part.wide ?? part.size) * s,
+      left = (W - broad) / 2
     out.boxes.push({
       key: id('all'),
       x: W / 2,
       y: top + high / 2,
-      w: high,
+      w: broad,
       h: high,
       text: '',
       look: 'area',

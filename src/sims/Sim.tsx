@@ -1203,6 +1203,14 @@ const views: { [K in SimName]: View<K> } = {
   dsKeys: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsKeys)),
   dsWhich: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsWhich)),
   dsOneDay: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsOneDay)),
+  alPiles: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alPiles)),
+  alPromise: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alPromise)),
+  alHighest: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alHighest)),
+  alTrue: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alTrue)),
+  alSquares: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alSquares)),
+  alBreak: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alBreak)),
+  alPairs: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alPairs)),
+  alMissing: made(() => import('../algorithms/sims/trick.ts').then((m) => m.alMissing)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

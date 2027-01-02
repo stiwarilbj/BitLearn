@@ -254,6 +254,7 @@ import { qaLessons, qaUnits, type QaLesson } from './qa/course.ts'
 import { unixLessons, unixUnits, type UnixLesson } from './unix/course.ts'
 import { robotLessons, robotUnits, type RobotLesson } from './robot/course.ts'
 import { structuresLessons, structuresUnits, type StructureLesson } from './structures/course.ts'
+import { algorithmsLessons, algorithmsUnits, type AlgorithmLesson } from './algorithms/course.ts'
 export const clouds = {
   path: 'cloud-computing',
   title: 'Cloud Computing',
@@ -512,6 +513,18 @@ export const structures = {
 export function isStructure(l: Lesson): l is StructureLesson {
   return 'structure' in l
 }
+export const algorithms = {
+  path: 'algorithms-1',
+  title: 'Algorithms 1',
+  lessons: algorithmsLessons,
+  units: algorithmsUnits,
+  art: './algorithms.svg',
+  alt: 'A white rabbit in a top hat on a small stage, between two playing cards and a magic wand',
+  intro: 'Learn tricks that always work, see why, and count what each of them costs',
+}
+export function isAlgorithm(l: Lesson): l is AlgorithmLesson {
+  return 'algorithm' in l
+}
 export function isHarbor(l: Lesson): l is HarborLesson {
   return 'harbor' in l
 }
@@ -558,6 +571,7 @@ export const courses = [
   unix,
   robot,
   structures,
+  algorithms,
 ]
 export type Course = (typeof courses)[number]
 export const allLessons = [
@@ -600,6 +614,7 @@ export const allLessons = [
   ...unixLessons,
   ...robotLessons,
   ...structuresLessons,
+  ...algorithmsLessons,
   // Courses can grow, so new lessons may have higher numbers than the next course.
 ].sort((a, b) => a.id - b.id)
 export function isSystem(l: Lesson): l is SystemsLesson {
@@ -644,6 +659,7 @@ export function courseOf(id?: number) {
   if (isUnix(lesson)) return unix
   if (isRobot(lesson)) return robot
   if (isStructure(lesson)) return structures
+  if (isAlgorithm(lesson)) return algorithms
   if (isWebApp(lesson)) return webapps
   if (isScale(lesson)) return scale
   if (isNetwork(lesson)) return networks

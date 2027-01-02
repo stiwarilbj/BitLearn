@@ -1305,7 +1305,15 @@ export type Sims = {
   dsSquares: {}
   dsKeys: {}
   dsWhich: {}
+  alPiles: {}
   dsOneDay: {}
+  alHighest: {}
+  alPromise: {}
+  alSquares: {}
+  alTrue: {}
+  alPairs: {}
+  alBreak: {}
+  alMissing: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8485,6 +8493,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Choose a structure for each of five counters, and get through the day',
     course: 'Data Structures',
     numbers: 'hours waiting',
+  },
+  alPiles: {
+    name: 'The card in the middle',
+    about: 'Find anybody’s card with three piles and three rounds',
+    course: 'Algorithms 1',
+    numbers: 'rounds left spot',
+  },
+  alPromise: {
+    name: 'Three helpers, one question',
+    about: 'See three helpers understand one promise in three ways',
+    course: 'Algorithms 1',
+    numbers: 'answers cards',
+  },
+  alHighest: {
+    name: 'One hand, nine cards',
+    about: 'Find the highest card with one look at each',
+    course: 'Algorithms 1',
+    numbers: 'looks sure',
+  },
+  alTrue: {
+    name: 'The sentence that stays true',
+    about: 'Watch an invariant hold or break, step by step',
+    course: 'Algorithms 1',
+    numbers: 'step over wrong seen',
+  },
+  alSquares: {
+    name: 'The largest square',
+    about: 'Cut a cloth into equal squares with Euclid’s algorithm',
+    course: 'Algorithms 1',
+    numbers: 'step over rounds tile',
+  },
+  alBreak: {
+    name: 'Break all three',
+    about: 'Build a deck that proves three tricks wrong',
+    course: 'Algorithms 1',
+    numbers: 'broken',
+  },
+  alPairs: {
+    name: 'Every pair of acts',
+    about: 'Look at all pairs, and then at only half of them',
+    course: 'Algorithms 1',
+    numbers: 'step over looks acts best',
+  },
+  alMissing: {
+    name: 'Which card is missing?',
+    about: 'Three ways to find a missing card, with looks and memory counted',
+    course: 'Algorithms 1',
+    numbers: 'step over looks keeps found cards',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

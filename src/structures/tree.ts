@@ -1,7 +1,13 @@
 import type { Part, Tone, TreeNode } from './scene.ts'
 
 // Search trees for the simulators. Nothing is changed in place, so a state can be kept and compared.
-export type Node = { key: number; left: Node | null; right: Node | null; note?: number; color?: 'red' | 'black' }
+export type Node = {
+  key: number
+  left: Node | null
+  right: Node | null
+  note?: number
+  color?: 'red' | 'black'
+}
 export type Tree = Node | null
 export const leaf = (key: number): Node => ({ key, left: null, right: null })
 export const plant = (t: Tree, key: number): Node =>
@@ -31,8 +37,10 @@ export const cut = (t: Tree, key: number): Tree => {
   const next = smallest(t.right)
   return { ...t, key: next.key, right: cut(t.right, next.key) }
 }
-export const turnLeft = (t: Node): Node => (t.right ? { ...t.right, left: { ...t, right: t.right.left } } : t)
-export const turnRight = (t: Node): Node => (t.left ? { ...t.left, right: { ...t, left: t.left.right } } : t)
+export const turnLeft = (t: Node): Node =>
+  t.right ? { ...t.right, left: { ...t, right: t.right.left } } : t
+export const turnRight = (t: Node): Node =>
+  t.left ? { ...t.left, right: { ...t, left: t.left.right } } : t
 // Change one node somewhere in the tree
 export const at = (t: Tree, key: number, change: (n: Node) => Tree): Tree =>
   !t
@@ -64,7 +72,8 @@ export function draw(
       text: String(n.key),
       tone: tone(n.key, n) ?? n.color,
       sub: sub?.(n),
-      kids: n.left || n.right ? [n.left && ['k' + n.left.key, ''], n.right && ['k' + n.right.key, '']] : [],
+      kids:
+        n.left || n.right ? [n.left && ['k' + n.left.key, ''], n.right && ['k' + n.right.key, '']] : [],
     })
     if (n.left) visit(n.left)
     if (n.right) visit(n.right)

@@ -29,6 +29,7 @@ import { QaIcon } from './qa/Art'
 import { UnixIcon } from './unix/Art'
 import { RobotIcon } from './robot/Art'
 import { StructureIcon } from './structures/Art'
+import { AlgorithmIcon } from './algorithms/Art'
 import { TerminalIcon } from './terminal/Art'
 import { DesignArt } from './design/Art'
 import { ConceptArt } from './concepts/Art'
@@ -92,6 +93,7 @@ import {
   isUnix,
   isRobot,
   isStructure,
+  isAlgorithm,
   isGit,
   networks,
   scale,
@@ -117,6 +119,7 @@ import {
   unix,
   robot,
   structures,
+  algorithms,
   isTerminal,
   people,
   internet,
@@ -183,6 +186,8 @@ export function Row({
         <UnixIcon unit={l.unit} step={l.step} />
       ) : isRobot(l) && !l.last ? (
         <RobotIcon unit={l.unit} step={l.step} />
+      ) : isAlgorithm(l) && !l.last ? (
+        <AlgorithmIcon unit={l.unit} step={l.step} />
       ) : isStructure(l) && !l.last ? (
         <StructureIcon unit={l.unit} step={l.step} />
       ) : isBlueprint(l) && !l.last ? (
@@ -263,6 +268,7 @@ export function Row({
             isUnix(l) ||
             isRobot(l) ||
             isStructure(l) ||
+            isAlgorithm(l) ||
             isSystem(l) ||
             l.id % 8 === 0
               ? 7
@@ -330,6 +336,7 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
             unix,
             robot,
             structures,
+            algorithms,
             systems,
           ].some((c) => c === course)
             ? 'summary concepts'
@@ -519,6 +526,11 @@ export function Learn({ p, begin, openUnit, course }: Props & { openUnit?: numbe
         )}
         {course === structures && (
           <a className="mock-start" href="#labs/structures-0">
+            Open the interview guide <ArrowRight size={18} />
+          </a>
+        )}
+        {course === algorithms && (
+          <a className="mock-start" href="#labs/algorithms-0">
             Open the interview guide <ArrowRight size={18} />
           </a>
         )}
@@ -933,6 +945,11 @@ export function Practice({ p, begin, course }: Props & { course: Course }) {
       )}
       {course === structures && (
         <a className="mock-start" href="#labs/structures-0">
+          Open the interview guide <ArrowRight size={18} />
+        </a>
+      )}
+      {course === algorithms && (
+        <a className="mock-start" href="#labs/algorithms-0">
           Open the interview guide <ArrowRight size={18} />
         </a>
       )}

@@ -2035,6 +2035,22 @@ export const moves = {
     'Everything from one week=0 > Find one by its number=0 > Put one in=0 > Take the most urgent one=50 > Put one in=50 > Take the most urgent one=0',
   '2982 Open the office':
     'a hash table > Who’s been waiting longest? > a queue > What has to go first? > a heap > What came in this week? > a search tree > Names that begin with Um > a letter tree > Play > wait 5500',
+  '2983 The card in the middle':
+    'on top > Think of 7♥ > pile 1 > pile 1 > pile 2',
+  '2984 Three helpers, one question':
+    'Turn the 8',
+  '2985 One hand, nine cards':
+    'Turn over card 1 > Hold > Turn over card 2 > Put > Turn over card 3 > Hold > Turn over card 4 > Put > Turn over card 5 > Hold > Turn over card 6 > Put > Turn over card 7 > Hold > Turn over card 8 > Put > Turn over card 9 > Put',
+  '2986 The sentence that stays true':
+    'Winter > zero > Step',
+  '2987 The largest square':
+    'Length=21 > Width=13 > Play',
+  '2988 Break all three':
+    'Turn the 4 > Turn the 5 > Turn the 6 > Turn the 7 > Turn the 8',
+  '2989 Every pair of acts':
+    'Also look > Play',
+  '2990 Which card is missing?':
+    'Cards in a full deck=12 > Add > Play',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

@@ -36,7 +36,12 @@ export function buttons(b, s) {
       const full =
         box.look === 'slot' &&
         all.some(
-          (o) => o !== box && o.tap === box.tap && o.look === 'box' && o.x === box.x && o.y === box.y,
+          (o) =>
+            o !== box &&
+            o.tap === box.tap &&
+            (o.look === 'box' || o.look === 'card') &&
+            o.x === box.x &&
+            o.y === box.y,
         )
       const name = box.tap !== undefined && !full ? b.tap(s, box.tap, box.text) : undefined
       if (name) out.push({ name: plain(name), press: () => b.act(s, 'tap', box.tap, 0.5, 0.5) })

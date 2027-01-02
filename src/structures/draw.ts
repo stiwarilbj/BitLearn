@@ -218,10 +218,17 @@ export const bars = (s: string, line?: number, top?: number): Part => ({
   top,
 })
 // plane('30:60 32:58*', '0:0:50* 50:0:25'): dots, and squares as left:top:width, on a map of 100 × 100
-export const plane = (s: string, areas = '', high = 220, lines = ''): Part => ({
+export const plane = (
+  s: string,
+  areas = '',
+  high = 220,
+  lines = '',
+  more: { size?: number; wide?: number } = {},
+): Part => ({
   kind: 'plane',
   size: 100,
   high,
+  ...more,
   dots: split(s).map((d, i) => {
     const { text, tone } = cell(d),
       [x, y] = text.split(':').map(Number)
