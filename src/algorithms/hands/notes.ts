@@ -150,8 +150,8 @@ print("worth:", best[LIMIT])`,
   3090: [
     hands(
       'Three changes away',
-      'The table compares your word with “lantern”. The yellow way shows which changes it takes.',
-      sim('alWords', {}, 'Type a word that’s exactly *three* changes away from “lantern”.', 'changes=3'),
+      'The table compares your word with “lantern.” The yellow way shows which changes it takes.',
+      sim('alWords', {}, 'Type a word that’s exactly *three* changes away from “lantern.”', 'changes=3'),
       'Try your own name, or a word that has nothing to do with it. The number in the corner can never be larger than the longer word.',
     ),
     hands(

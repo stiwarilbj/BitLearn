@@ -109,6 +109,13 @@ test('no box of a drawing covers another one or leaves the picture', () => {
     }
     // Names at the scale of a timeline or a curve need room, too.
     for (const t of words) assert(t.x >= -1 && t.x <= w + 1, `${at}: ${t.text} is outside`)
+    // The names below a chart stand next to each other, or in rows of their own.
+    const below = words.filter((t) => t.dot !== undefined)
+    for (const [i, t] of below.entries()) {
+      const next = below[i + 1]
+      if (next && next.y === t.y)
+        assert(next.x - t.x > t.text.length * 6.5, `${at}: ${t.text} is covered`)
+    }
     count++
   }
   const visit = (x, at) => {

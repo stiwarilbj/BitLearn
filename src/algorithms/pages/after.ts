@@ -131,14 +131,11 @@ That’s how to think about it: sorting is an investment. You pay at the beginni
       page(
         'In order of what?',
         `The art is to find the right order. It isn’t always the obvious one. Ask yourself which things should end up side by side.`,
-        choose(
-          'words that are anagrams|people who were born close together|files with the same content',
-          [
-            'To find {}, sort the *letters* of each word first. “Listen” and “silent” both become “eilnst”, and then they’re twins.',
-            'To find {}, sort by birthday and only compare neighbors. Sorting by name wouldn’t help at all.',
-            'To find {}, sort by size. Files with different sizes can’t be equal, so you only compare those with the same size.',
-          ],
-        ),
+        choose('words that are anagrams|people of the same age|files with the same content', [
+          'To find {}, sort the *letters* of each word first. “Listen” and “silent” both become “eilnst,” and then they’re twins.',
+          'To find {}, sort by birthday and only compare neighbors. Sorting by name wouldn’t help at all.',
+          'To find {}, sort by size. Files with different sizes can’t be equal, so you only compare those with the same size.',
+        ]),
       ),
       page(
         'When neighbors aren’t enough',
@@ -294,7 +291,7 @@ So once there’s a gap, it stays a gap. No later visit can reach back and fill 
         'The same melting elsewhere',
         `Once you know it, you see it in many places. Whenever something consists of stretches, they can overlap, touch or leave a gap.`,
         tiles(
-          ':search: Marked words=Search for “art” and “arts”. Both hits overlap, so they get one yellow mark.|:clock: Working hours=Two overlapping shifts shouldn’t get paid twice.|:database: Files=Free stretches on a disk that touch each other become one large stretch.',
+          ':search: Marked words=Search for “art” and “arts.” Both hits overlap, so they get one yellow mark.|:clock: Working hours=Two overlapping shifts shouldn’t get paid twice.|:database: Files=Free stretches on a disk that touch each other become one large stretch.',
         ),
       ),
     ],

@@ -107,7 +107,7 @@ print("gate:", best["gate"])`,
         'if other not in best: ~> if new < best.get(other, 999):',
         'gate: 9',
       ),
-      'The hall was *seen* at 7, but it’s only *settled* when it leaves the heap. Until then, every number means “at most”.',
+      'The hall was *seen* at 7, but it’s only *settled* when it leaves the heap. Until then, every number means “at most.”',
     ),
   ],
   3065: [

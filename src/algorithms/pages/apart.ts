@@ -265,7 +265,7 @@ A normal sort that compares whole words starts at the first letter *every single
         `“Tea” is over where “team” still has a letter. What should you do with it? You have to decide, because there’s no fourth letter to look at.`,
         choose('before all letters|after all letters|like the letter A', [
           'If a missing letter comes {}, then “tea” comes first, just like in any dictionary.',
-          'If a missing letter comes {}, you get “team” before “tea”. It’s an order, too. But nobody would find anything.',
+          'If a missing letter comes {}, you get “team” before “tea.” It’s an order, too. But nobody would find anything.',
           'If a missing letter counts {}, “tea” and “teaa” are the same word. So now you’ve lost a difference.',
         ]),
       ),
@@ -338,7 +338,7 @@ Sort people by income, with boxes of the same width from zero to the highest. On
         'You’ve seen this before',
         `Guessing the place from the value is an old friend by now. The more you know about your data, the less you have to compare.`,
         tiles(
-          ':search: Searching=Opening the phone book near the back for “Zimmer”. It was called interpolation search.|:key: Hash tables=They calculate a place from a key, and mix it well so that everything’s spread out.|:clock: Calendars=One box per day. Inside a day, there are only a few appointments to sort.',
+          ':search: Searching=Opening the phone book near the back for “Zimmer.” It was called interpolation search.|:key: Hash tables=They calculate a place from a key, and mix it well so that everything’s spread out.|:clock: Calendars=One box per day. Inside a day, there are only a few appointments to sort.',
         ),
       ),
     ],

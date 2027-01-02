@@ -137,7 +137,7 @@ const start = border(card => card < 7)
 const end = border(card => card < 7)  // try <=
 console.log('from', start, 'to', end)
 console.log('sevens:', end - start)`,
-        'Both searches ask the same question. Let the second one count the sevens as “left”.',
+        'Both searches ask the same question. Let the second one count the sevens as “left.”',
         'const end = border(card => card < 7)  // try <= ~> const end = border(card => card <= 7)',
         'sevens: 4',
       ),

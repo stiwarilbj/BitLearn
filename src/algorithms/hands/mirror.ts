@@ -53,7 +53,7 @@ unpack(3)`,
         '# add a line here: print("close box", box) ~> print("close box", box)',
         '/close box 1\\s+close box 2\\s+close box 3/',
       ),
-      'You never said “in reverse”. The pile of waiting calls did it for you, because the last one in is the first one out.',
+      'You never said “in reverse.” The pile of waiting calls did it for you, because the last one in is the first one out.',
     ),
   ],
   3017: [

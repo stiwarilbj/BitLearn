@@ -293,7 +293,12 @@ function Card({ b, w, h }: { b: Box; w: number; h: number }) {
         </text>
       )}
       {suit && (
-        <text className="shape-suit" data-red={'♥♦'.includes(suit) || undefined} y={h / 2 - 7}>
+        <text
+          className="shape-suit"
+          data-tone={b.tone}
+          data-red={'♥♦'.includes(suit) || undefined}
+          y={h / 2 - 7}
+        >
           {suit}
         </text>
       )}

@@ -206,7 +206,7 @@ Flat, straight, slightly bent, or straight up to the ceiling: you can tell them 
       ),
       page(
         'The family album',
-        `People write these families with a large O, as in “order”. You say “O of n”, and it means: *the steps grow at most like n*. That’s called [[big O]].`,
+        `People write these families with a large O, as in “order.” You say “O of n,” and it means: *the steps grow at most like n*. That’s called [[big O]].`,
         parts(
           'stack',
           'O(1)=Always the same, such as taking the top card. The deck doesn’t matter.|O(log n)=Half of what’s left disappears each time. A million cards take 20 steps.|O(n)=One look at each card. You can’t find the highest one with less.|O(n log n)=Good sorting. A little more than one look each, and it feels almost the same.|O(n²)=Each card with each other card. It’s fine for a thousand, and painful for a million.|O(2ⁿ)=All groups of cards. Each new card doubles the work.',
@@ -335,7 +335,7 @@ Nothing about a handshake has become slower. There are just so many *pairs*.`,
         'The staircase',
         `The handshakes are a staircase: 0, 1, 2, 3, 4. Put a second staircase upside down on top of it, and you get a full rectangle, 5 long and 4 wide. Half of it is 10.
 
-For *n* people, that’s n × (n − 1) / 2. So “each pair once” is half as much work as “everybody with everybody”. It’s still O(n²), because half a square grows like a square.`,
+For *n* people, that’s n × (n − 1) / 2. So “each pair once” is half as much work as “everybody with everybody.” It’s still O(n²), because half a square grows like a square.`,
         shape(
           cells('■* _ _ _/■* ■* _ _/■* ■* ■* _/■* ■* ■* ■*', '', 'Timo Ines Oskar Pia'),
           'Half of a rectangle with 5 × 4 squares',

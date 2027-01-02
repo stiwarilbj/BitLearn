@@ -906,7 +906,8 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         ],
         color: -2,
       })
-    let x = left
+    let x = left,
+      row = 0
     part.lines.forEach((l, i) => {
       // A line that leaves the picture at the top ends there.
       const inside: [number, number][] = []
@@ -927,18 +928,22 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       })
       // The names stand below, each with a dot in the color of its line.
       const w = width(l.name.length, 12.5) + 10
-      if (i && x + w > W - 50) x = left
+      // The first row ends before the name of the axis. What doesn’t fit gets a row of its own.
+      if (i && x + w > W - (row ? 0 : width(part.x.length, 12.5) + 14)) {
+        x = left
+        row++
+      }
       out.words.push({
         key: id('name' + i),
         x: x + 12,
-        y: foot + 31,
+        y: foot + 31 + row * 18,
         text: l.name,
         anchor: 'start',
         dot: i,
       })
       x += w + 8
     })
-    return foot + 36
+    return foot + 36 + row * 18
   }
   // Bars: their heights say how much is in each
   if (part.kind === 'rods') {
@@ -1048,7 +1053,10 @@ export function told(scene: Scene): string[] {
     if (part.kind === 'bars')
       return name + part.bars.map((b) => `${b.name} ${b.say ?? b.value}`).join(', ')
     if (part.kind === 'rods')
-      return name + part.rods.map((r) => `${r.name}: ${r.discs.map((d) => d.size).join(' ') || 'empty'}`).join(', ')
+      return (
+        name +
+        part.rods.map((r) => `${r.name}: ${r.discs.map((d) => d.size).join(' ') || 'empty'}`).join(', ')
+      )
     if (part.kind === 'plane') return name + part.dots.length + ' points'
     if (part.kind === 'spans')
       return (

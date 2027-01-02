@@ -184,7 +184,7 @@ def contains(a, b):
 visit("home")
 print("photos contains 2026:", contains("photos", "2026"))
 print("photos contains live:", contains("photos", "live"))`,
-        '“live” comes later than “photos”, but it isn’t inside. Check that it came before “photos” was finished.',
+        '“live” comes later than “photos,” but it isn’t inside. Check that it came before “photos” was finished.',
         'return enter[a] < enter[b]  # try: enter[a] < enter[b] < leave[a] ~> return enter[a] < enter[b] < leave[a]',
         'photos contains live: False',
       ),
@@ -233,7 +233,7 @@ print("two are enough:", fine)`,
   3060: [
     hands(
       'Dressed in four rounds',
-      'An arrow means “this one first”. Many helpers can put on several things at the same time.',
+      'An arrow means “this one first.” Many helpers can put on several things at the same time.',
       sim('alDress', {}, 'Get dressed in at most *four* rounds.', 'done=1 rounds<=4'),
       'The longest chain of arrows decides, not the number of things. And with a circle in it, nobody can ever begin.',
     ),

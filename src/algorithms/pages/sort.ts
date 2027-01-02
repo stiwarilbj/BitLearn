@@ -31,7 +31,7 @@ export default {
 “So there’s an answer for every pair,” says Timo. “Then there’s an order.” But there isn’t. Put any of the three first, and there’s one that should have been before it. It’s rock, paper, scissors with costumes.`,
         shape(
           web('Fire:5:0! Doves:10:8! Cards:0:8!', 'Fire>Doves Doves>Cards Cards>Fire', '', 150),
-          'Each arrow says “I go before you”. Nobody is first',
+          'Each arrow says “I go before you.” Nobody is first',
         ),
       ),
       page(
@@ -39,7 +39,7 @@ export default {
         `“In order” means nothing until you’ve said by what. Some rules are fine, and some only look like it until you try them out.`,
         choose('their height|their last name|who wins at rock, paper, scissors|how funny they are', [
           'People sorted by {}? Works. If two are equally tall, either one may come first.',
-          'People sorted by {}? Works as well, once you’ve decided what happens to “de Vries” and “Öztürk”.',
+          'People sorted by {}? Works as well, once you’ve decided what happens to “de Vries” and “Öztürk.”',
           'People sorted by {}? No. A beats B, B beats C, and C beats A. There’s no first place.',
           'People sorted by {}? Only if the judge says the same thing every time. Otherwise, the sort may never agree with itself.',
         ]),
@@ -68,7 +68,7 @@ export default {
       ),
       page(
         'Why photo 10 comes before photo 9',
-        `You’ve seen it in some folder: photo1, photo10, photo11, photo2. The computer isn’t confused. It compares *text*, letter by letter, as in a dictionary. And the letter “1” comes before the letter “9”. What follows doesn’t matter anymore.
+        `You’ve seen it in some folder: photo1, photo10, photo11, photo2. The computer isn’t confused. It compares *text*, letter by letter, as in a dictionary. And the letter “1” comes before the letter “9.” What follows doesn’t matter anymore.
 
 With numbers, 10 is larger than 9. It’s the same pile of files, with a different key.`,
         compare(

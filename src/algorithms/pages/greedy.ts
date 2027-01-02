@@ -403,7 +403,7 @@ But “light” comes thirty times per evening, and “bell” only three times.
         'Where does one end?',
         `Short codes have a catch. If “light” is 0 and “song” is 01, what does 001 mean? You need codes that nobody can mix up.`,
         flip(
-          'Mixed up=light = 0, song = 01, drop = 1. Then 01 is either “song”, or “light, drop”. Nobody can tell.',
+          'Mixed up=light = 0, song = 01, drop = 1. Then 01 is either “song,” or “light, drop.” Nobody can tell.',
           'Clear=light = 0, song = 10, drop = 11. No code is the beginning of another one. As soon as a code is complete, you know it.',
           shape(row('0/light? 1/drop?', '', { from: false })),
           shape(tree('(·- light* (·- song= drop=))', '', { name: 'Left is 0, right is 1' })),

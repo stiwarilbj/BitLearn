@@ -420,7 +420,7 @@ If two people in the same ring were neighbors, you could walk from one of them b
         'Socks before shoes',
         `Some things have an order. Socks before shoes, walls before the roof, rehearsal before the premiere. Others don’t care: it doesn’t matter if you put on the shirt or the trousers first.
 
-Draw an arrow for each “before”. Now you want to put everything in *one* line, so that no arrow points backward. That’s a [[topological order]]. Usually, there are many correct ones.`,
+Draw an arrow for each “before.” Now you want to put everything in *one* line, so that no arrow points backward. That’s a [[topological order]]. Usually, there are many correct ones.`,
         shape(
           web(
             'socks:0:2 trousers:0:1 shirt:0:0 boots:1:1.6 vest:1:0 coat:2:0.6*',

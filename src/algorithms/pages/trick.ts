@@ -123,7 +123,7 @@ Is it the other 9? It’s the second card from the top. Or is it the 7, since th
         `Before you think about *how*, write down *what*. That’s called a [[specification]]. It has three parts, and each one answers a question before somebody has to ask it.`,
         parts(
           'row',
-          ':1: What comes in=A list of whole numbers. Can it be empty? Can numbers appear twice? Say so.|:2: What comes out=The highest number in the list, and not its place.|:3: What about the odd cases=For an empty list, the answer is “nothing”. Not zero, because zero could be a real answer.',
+          ':1: What comes in=A list of whole numbers. Can it be empty? Can numbers appear twice? Say so.|:2: What comes out=The highest number in the list, and not its place.|:3: What about the odd cases=For an empty list, the answer is “nothing.” Not zero, because zero could be a real answer.',
         ),
       ),
     ],
@@ -187,7 +187,7 @@ It was the sentence between them that was missing.`,
         'Nine cards, face down',
         `Nine cards lie on the table, and Timo’s allowed to turn over one at a time. Which one is the highest?
 
-With nine, you might just look at all of them. But there could be nine million, and then there’s no “at a glance”. A program never sees the whole table. It sees one card, and what it has kept.`,
+With nine, you might just look at all of them. But there could be nine million, and then there’s no “at a glance.” A program never sees the whole table. It sees one card, and what it has kept.`,
         shape(
           [
             cards('? ? 63* ? ? ? ? ? ?', '', { from: 1 }),

@@ -79,8 +79,14 @@
 .dark .shape-box {
   stroke: #0b0c0e;
 }
-.dark .shape-box[data-tone='gone'] {
+.dark .shape-box[data-tone='gone'],
+.dark .shape-box[data-tone='soft'] {
   stroke: var(--dim);
+}
+/* What’s out of the question stays in the background, in the dark as well. */
+.dark .shape-box[data-tone='off'] {
+  fill: #3b3f4a;
+  stroke: #5d6270;
 }
 .dark .shape-box[data-tone='hot'],
 .dark .shape-box[data-tone='new'] {
@@ -97,13 +103,23 @@
 .shape-text[data-tone='gone'] {
   fill: var(--soft);
 }
+.dark .shape-text[data-tone='soft'],
+.dark .shape-text[data-tone='empty'] {
+  fill: var(--soft);
+}
 .shape-text[data-tone='off'] {
   fill: #6a6f7b;
+}
+.dark .shape-text[data-tone='off'] {
+  fill: #b3b8c4;
 }
 .shapes svg {
   color: #15171b;
 }
-.shapes [data-tone='gone'] > svg {
+.shapes [data-tone='gone'] > svg,
+.dark .shapes [data-tone='soft'] > svg,
+.dark .shapes [data-tone='empty'] > svg,
+.dark .shapes [data-tone='off'] > svg {
   color: var(--soft);
 }
 .shape-back {
@@ -120,6 +136,17 @@
 }
 .shape-suit[data-red] {
   fill: #c9302c;
+}
+/* A card that’s out lies there without its color, so its suit can’t be black in the dark. */
+.dark .shape-suit[data-tone='soft'],
+.dark .shape-suit[data-tone='off'],
+.dark .shape-suit[data-tone='gone'] {
+  fill: var(--soft);
+}
+.dark .shape-suit[data-red][data-tone='soft'],
+.dark .shape-suit[data-red][data-tone='off'],
+.dark .shape-suit[data-red][data-tone='gone'] {
+  fill: #f0857f;
 }
 .shape-rule {
   fill: none;

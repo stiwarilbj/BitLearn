@@ -113,7 +113,7 @@ Edsger Dijkstra found this method in 1956, in about twenty minutes, over a cup o
       ),
       page(
         'Settle, and look around',
-        `Two kinds of numbers: green ones are final, and yellow ones mean “at most”. Each step turns one yellow number green.`,
+        `Two kinds of numbers: green ones are final, and yellow ones mean “at most.” Each step turns one yellow number green.`,
         walk(
           'Stage=Settled at 0. Its doors give the hall a 7 and the office a 2.|Office=2 is the smallest yellow number. Settle it. The hall gets better: 2 + 3 is 5.|Hall=5 is the smallest now. Settle it. The yard gets a 6.|Yard=Settle it at 6. The gate gets a 10. And so on, until all are green.',
           (i) =>
@@ -371,7 +371,7 @@ Now a new room opens. The best way either uses it or not. If not, the old number
         'Why look behind you?',
         `You want to go from Paris to Rome. The method with the nearest place next checks everything in the order of distance. So before it gets to Rome, it has settled half of France, Belgium, and a part of England. Nobody would plan a trip like that.
 
-You know that Rome is *southeast*. That’s worth something! So don’t only look at how far you’ve come. Add how far it still is, at least. This is [[A*|a-star]], pronounced “A star”.`,
+You know that Rome is *southeast*. That’s worth something! So don’t only look at how far you’ve come. Add how far it still is, at least. This is [[A*|a-star]], pronounced “A star.”`,
         shape(
           cells('· · ·* · · · ·/· ·* ·* ·* · · ·/·* ·* A+ ·* ·* · ·/· ·* ·* ·* · · B=/· · ·* · · · ·'),
           'The yellow places get settled first. Most of them lie in the wrong direction',
@@ -408,7 +408,7 @@ And that’s all it takes to be safe. If a place really lies on the best way, it
     [
       page(
         'How good should the nose be?',
-        `Between “no idea” and “knows everything”, there’s a lot of room. What changes if your guess gets better, or too high?`,
+        `Between “no idea” and “knows everything,” there’s a lot of room. What changes if your guess gets better, or too high?`,
         choose('always 0|as the crow flies|exactly right|twice as high', [
           'If the guess is {}, it’s the search from before, in all directions. Right, but slow.',
           'If the guess is {}, it’s right, and much quicker. Most programs use something like this.',

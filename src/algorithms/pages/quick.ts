@@ -358,7 +358,7 @@ And it isn’t only the extremes that disappear. Each split adds its own bit of 
         'Fixed rule against dice',
         `The same hundred cards, in order. On the left, a rule that everybody knows. On the right, a rule that nobody can know.
 
-You pay a little for it: the dice take time. But it turns “fast, unless somebody wants it to be slow” into “fast, whatever you bring”. That’s often worth more than being a bit faster on average.`,
+You pay a little for it: the dice take time. But it turns “fast, unless somebody wants it to be slow” into “fast, whatever you bring.” That’s often worth more than being a bit faster on average.`,
         columns('First card:4950|Random card:648', 'looks', ''),
       ),
     ],

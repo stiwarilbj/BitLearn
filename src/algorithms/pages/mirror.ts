@@ -62,7 +62,7 @@ A function can do that as well. It solves a problem by calling *itself* with a s
         'Two things, and no more',
         `Every recursion has the same two parts. The [[base case]] is a problem so small that you know the answer at once. The step makes the problem smaller, hands it on, and does something with the answer.
 
-Leave out the first part, and it never ends. Leave out the “smaller”, and it never ends either.`,
+Leave out the first part, and it never ends. Leave out the “smaller,” and it never ends either.`,
         code(
           `def ahead(person):
     if person == 1:
@@ -99,7 +99,7 @@ Leave out the first part, and it never ends. Leave out the “smaller”, and it
     [
       page(
         'Everybody waits on a pile',
-        `When a function calls another one, it has to remember where it was. So the computer writes a note, “tell(4), waiting in line 3”, and puts it on a pile. The new call gets a note on top of that.
+        `When a function calls another one, it has to remember where it was. So the computer writes a note, “tell(4), waiting in line 3,” and puts it on a pile. The new call gets a note on top of that.
 
 Only the top note is at work. When it’s done, it gets thrown away, and the one below goes on. This pile is the [[call stack]].`,
         shape(
@@ -526,9 +526,9 @@ Write a note with the first thing to do. As long as there are notes, take one, d
       ),
       page(
         'Notes instead of calls',
-        `A trunk with a rope and a bag in it. In the bag, there’s a dove. Each note says “still to open”.`,
+        `A trunk with a rope and a bag in it. In the bag, there’s a dove. Each note says “still to open.”`,
         walk(
-          'One note=“trunk”. Take it.|Open the trunk=There’s a rope and a bag in it. Two new notes, the bag first, so that the rope is on top.|Take the rope=Nothing in there. No new note.|Take the bag=There’s a dove in it. One new note, and then the pile is empty. Done.',
+          'One note=“trunk.” Take it.|Open the trunk=There’s a rope and a bag in it. Two new notes, the bag first, so that the rope is on top.|Take the rope=Nothing in there. No new note.|Take the bag=There’s a dove in it. One new note, and then the pile is empty. Done.',
           (i) =>
             shape([
               row(['trunk*', 'bag rope*', 'bag*', 'dove*'][i], '', { from: false, name: 'Notes' }),

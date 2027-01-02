@@ -573,7 +573,7 @@ export const alNotes = film<Notes>({
         facts: [['Notes', notes.length]],
         now: { same: seen.join() === wanted.join() ? 1 : 0 },
       })
-    shot('There’s one note, and it says “Stage”.')
+    shot('There’s one note, and it says “Stage.”')
     while (notes.length) {
       const now = take === 'new' ? notes.at(-1)! : notes[0]
       notes = take === 'new' ? notes.slice(0, -1) : notes.slice(1)

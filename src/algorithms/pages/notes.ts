@@ -268,9 +268,9 @@ Where did all those possibilities go? Most of them were the same in the end. Say
     [
       page(
         'Did you mean “lantern”?',
-        `Somebody searches for “latern”. A person sees at once what’s meant. How would a program? It needs a number that says how far apart two words are.
+        `Somebody searches for “latern.” A person sees at once what’s meant. How would a program? It needs a number that says how far apart two words are.
 
-Count the changes. You may change a letter, take one out, or put one in. From “latern” to “lantern”, it takes one: put in an n. From “pattern” to “lantern”, it takes two. The smallest number of changes is called the [[edit distance]]. Vladimir Levenshtein described it in 1965, when it was about repairing signals that got damaged on the way.`,
+Count the changes. You may change a letter, take one out, or put one in. From “latern” to “lantern,” it takes one: put in an n. From “pattern” to “lantern,” it takes two. The smallest number of changes is called the [[edit distance]]. Vladimir Levenshtein described it in 1965, when it was about repairing signals that got damaged on the way.`,
         shape(
           row('l a _/n* t e r n', '', { from: false }),
           'One letter is missing. So the distance is 1',
@@ -295,7 +295,7 @@ Count the changes. You may change a letter, take one out, or put one in. From �
         'A table for two words',
         `One word runs along the top, and the other one down the side. Each square answers a small question: how far is it from the *beginning* of one word to the beginning of the other?
 
-The first row is easy. From nothing to “cap”, you put in three letters. Then you go on row by row, and each square asks three neighbors. For two words with seven letters, that’s 64 squares. For two texts with a thousand letters each, it’s a million, and that still takes less than a second.`,
+The first row is easy. From nothing to “cap,” you put in three letters. Then you go on row by row, and each square asks three neighbors. For two words with seven letters, that’s 64 squares. For two texts with a thousand letters each, it’s a million, and that still takes less than a second.`,
         shape(
           cells('0* 1 2 3/1 0* 1 2/2 1 1* 2/3 2 2 1*', '– c a p', '– c u p'),
           'From “cup” to “cap”: change one letter in the middle',

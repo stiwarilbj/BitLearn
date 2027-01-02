@@ -101,7 +101,7 @@ for digit in (100, 10, 1):  # try: (1, 10, 100)
     ),
     hands(
       'Tea and team',
-      'This program stops with an error. Both words begin with “tea”, and then one of them is over.',
+      'This program stops with an error. Both words begin with “tea,” and then one of them is over.',
       python(
         `def by_letter(words, at):
     if len(words) < 2 or at > 6:

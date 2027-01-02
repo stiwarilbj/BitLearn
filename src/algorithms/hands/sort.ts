@@ -248,7 +248,7 @@ print(trunks, "after", swaps, "swaps")`,
         '[2, 1, 4, 3, 6, 5]  # try: [2, 3, 4, 5, 6, 1] ~> [2, 3, 4, 5, 6, 1]',
         'after 5 swaps',
       ),
-      'Three small circles need one swap each. One large circle of six needs five. It’s always “places minus circles”.',
+      'Three small circles need one swap each. One large circle of six needs five. It’s always “places minus circles.”',
     ),
   ],
 } satisfies Record<number, [Page, Page]>

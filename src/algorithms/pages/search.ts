@@ -174,7 +174,7 @@ And each look halves what’s left. So a million cards take 20 looks, and a bill
         `The two fingers are quick because they trust you. They rely on two things: the list is in order, and you can jump anywhere in it at once.`,
         choose('a sorted list|a messy list|a chain|a list that changes all the time', [
           'With {}, everything’s fine. About log n looks.',
-          'With {}, you throw away the half that the card is in. There’s no error message, only a wrong “not found”.',
+          'With {}, you throw away the half that the card is in. There’s no error message, only a wrong “not found.”',
           'With {}, where each item only knows the next one, you have to walk to the middle first. That takes longer than looking.',
           'With {}, you’d have to keep it in order after each change. Then a search tree is the better home for it.',
         ]),
@@ -202,7 +202,7 @@ It isn’t the idea that’s hard. It’s the ends: is it \`<\` or \`<=\`, is it
         `The whole search is a handful of lines. Each one of these has its own way of going wrong, and only some decks will show it.`,
         parts(
           'stack',
-          'high starts at n − 1=The last card is number n − 1, because counting starts at 0. With n, you’d look at a card that isn’t there.|as long as low is at most high=If both fingers are on the same card, that card still has to be looked at. With “below high”, you’d forget it.|low moves to middle + 1=You’ve seen the middle. Leave it out, or you may end up in the same place forever.|high moves to middle − 1=The same on the other side. One of them alone isn’t enough.',
+          'high starts at n − 1=The last card is number n − 1, because counting starts at 0. With n, you’d look at a card that isn’t there.|as long as low is at most high=If both fingers are on the same card, that card still has to be looked at. With “below high,” you’d forget it.|low moves to middle + 1=You’ve seen the middle. Leave it out, or you may end up in the same place forever.|high moves to middle − 1=The same on the other side. One of them alone isn’t enough.',
         ),
       ),
     ],
@@ -259,7 +259,7 @@ With four sevens, who cares? With a million sevens in a row, that walk would be 
         `The trick is to stop asking “is this it?”. Ask each card on which *side* it belongs, and let the search run until the sides meet.`,
         flip(
           'Is this it?=The search stops at the first seven that it comes across. Which one that is depends on the deck, and on luck.',
-          'Left or right?=Everything below 7 is “left”, all others are “right”. The search doesn’t stop at a seven. It goes on until it has found the border, and the first seven is right behind it.',
+          'Left or right?=Everything below 7 is “left,” all others are “right.” The search doesn’t stop at a seven. It goes on until it has found the border, and the first seven is right behind it.',
           shape(cards('2 3 4 4 5 7 7 7* 7 9 9 10', '', { from: false })),
           shape(cards('2= 3= 4= 4= 5= 7! 7! 7! 7! 9! 9! 10!', '5:border', { from: false })),
         ),
@@ -315,7 +315,7 @@ There’s exactly one border, and it always exists. Maybe it’s in front of the
       ),
       page(
         'Two borders and a subtraction',
-        `One border is “below 7”, the other one is “up to 7”. Between them are all the sevens. Most languages have both on board, under slightly different names.
+        `One border is “below 7,” the other one is “up to 7.” Between them are all the sevens. Most languages have both on board, under slightly different names.
 
 So “how many orders came in between nine and ten?” takes two searches and a minus sign, however many orders there are.`,
         table(
