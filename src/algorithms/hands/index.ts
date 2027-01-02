@@ -8,6 +8,7 @@ import quick from './quick.ts'
 import apart from './apart.ts'
 import after from './after.ts'
 import rooms from './rooms.ts'
+import quickest from './quickest.ts'
 import trick from './trick.ts'
 
 export const tries: Record<number, [Page, Page]> = {
@@ -20,5 +21,6 @@ export const tries: Record<number, [Page, Page]> = {
   ...apart,
   ...after,
   ...rooms,
+  ...quickest,
   ...trick,
 }

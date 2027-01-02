@@ -75,4 +75,10 @@ export const terms: Record<string, string> = {
   cycle: 'A way along arrows or doors that leads back to where it began.',
   bipartite: 'Can be split into two groups so that connections only go between the groups and never stay inside one.',
   'topological order': 'A line in which everything comes after the things it has to wait for, so no arrow points backward.',
+  weight: 'The price of a door, a road or an arrow: minutes, distance, money, or whatever should add up to as little as possible.',
+  'dijkstra’s algorithm': 'Finds the cheapest ways from one start by always settling the nearest place that’s left. It needs prices that are never below zero.',
+  'bellman–ford algorithm': 'Looks at all arrows round after round and improves what it can. It works with prices below zero and finds circles that pay.',
+  'floyd–warshall algorithm': 'Finds the cheapest way for all pairs by opening one place after the other for changing.',
+  'a-star': 'A search that adds a guess for the rest of the way. If the guess is never too high, it still finds a shortest way.',
+  'strongly connected component': 'A group of places where each one can be reached from every other one, and back.',
 }

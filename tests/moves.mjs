@@ -2193,6 +2193,22 @@ export const moves = {
     'Put on everything*4',
   '3061 Meet me halfway':
     'you and your > Play',
+  '3062 Nine minutes to the gate':
+    'Go to Office > Go to Hall > Go to Yard > Go to Loft > Go to Gate',
+  '3063 You are the algorithm':
+    'Settle Stage > Settle Office > Settle Hall > Settle Yard > Settle Loft > Settle Cellar > Settle Gate',
+  '3064 Break the promise':
+    'Minutes from B to A=-5',
+  '3065 The circle that pays':
+    'Add an arrow > Play',
+  '3066 Four places to change':
+    'Change in Office > Change in Hall > Change in Yard > Change in Loft',
+  '3067 Follow your nose':
+    '+ distance > Play',
+  '3068 One street for everybody':
+    'Start at I > Open I to A',
+  '3069 How wide may it be?':
+    'The piano=115',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

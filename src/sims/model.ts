@@ -1385,6 +1385,14 @@ export type Sims = {
   alTimes: {}
   alBoth: {}
   alDress: {}
+  alNearest: {}
+  alPrice: {}
+  alRounds: {}
+  alSettled: {}
+  alNose: {}
+  alChange: {}
+  alWide: {}
+  alBack: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -9038,6 +9046,54 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Search a yard alone or with a friend who comes from the other side',
     course: 'Algorithms 1',
     numbers: 'step over seen',
+  },
+  alPrice: {
+    name: 'Doors with a price',
+    about: 'Walk from the stage to the gate in as few minutes as possible',
+    course: 'Algorithms 1',
+    numbers: 'there minutes',
+  },
+  alNearest: {
+    name: 'You are the algorithm',
+    about: 'Settle one room after the other, always the nearest one',
+    course: 'Algorithms 1',
+    numbers: 'settled wrong',
+  },
+  alSettled: {
+    name: 'Break the promise',
+    about: 'Change the price of one door until the program is wrong',
+    course: 'Algorithms 1',
+    numbers: 'wrong price',
+  },
+  alRounds: {
+    name: 'Round after round',
+    about: 'Go through all arrows again and again until nothing gets better',
+    course: 'Algorithms 1',
+    numbers: 'step over circle',
+  },
+  alChange: {
+    name: 'A place to change',
+    about: 'Open rooms for changing and watch a whole table of ways get better',
+    course: 'Algorithms 1',
+    numbers: 'opened best',
+  },
+  alNose: {
+    name: 'A nose for the direction',
+    about: 'Search with and without a feeling for where the goal is',
+    course: 'Algorithms 1',
+    numbers: 'step over entered long',
+  },
+  alBack: {
+    name: 'There and back',
+    about: 'Open and close one-way streets until everybody can get back',
+    course: 'Algorithms 1',
+    numbers: 'groups changes',
+  },
+  alWide: {
+    name: 'The piano has to get out',
+    about: 'Make the piano as wide as the doors on the best way allow',
+    course: 'Algorithms 1',
+    numbers: 'out wide',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the
