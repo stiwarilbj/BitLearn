@@ -2038,6 +2038,24 @@ export const moves = {
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {
+  'Forty thousand fish on one wall': 'Rows that fit into the cache=1 > Step*64',
+  'The race car that stops writing': '8 more > Things put in=48',
+  'Who’s been silent for five minutes?':
+    'both neighbors > Take out key > Take out hat > Take out umbrella',
+  'A crackle in the interpreter’s ear': 'One arrives*4',
+  'Only the new tools are slow': 'Lockers=12 > Things=24',
+  'Two thousand maps in a backpack':
+    'Ask for lamp > Ask for hat > Ask for key > Ask for phone > Ask for book > Ask for lamp > Ask for hat > Ask for key > Ask for phone > Ask for book',
+  'The next two free hours': 'From=1 > To=60',
+  'You’re in place 18,204': 'Who’s in place=4 > Go left > It’s this one',
+  'Five hundred diaries become one': 'How many of the best?=15 > A hundred more*20',
+  'A dictionary on the wrist': 'only what’s used, in a chain > Words=2000',
+  'From Tuesday to Friday, corrected': 'add up from day 1 > Day=8',
+  'The elevator is broken again': 'a line > Play > wait 6500',
+  'One guest, nineteen spellings':
+    'Take the hat > It belongs to the key > Take the ring > It belongs to the key > Take the lamp > It belongs to the key > Take the drum > It belongs to the key > Take the book > It belongs to the key > Take the coin > It belongs to the key > Take the shoe > It belongs to the key',
+  'The list that doesn’t fit on the phone': 'Lamps for each name=14 > Fingers=10',
+  'Written all day, read once a year': 'never > Play > wait 7500',
   'Where’s my parcel?': 'live_scan > ask_customer > Run the loop',
   'Book me a room': 'Require both fields > Only rooms A to C > 15 to 60 minutes > No other fields',
   'Ask your numbers': 'Ideas to keep per step=2 > Think it through',

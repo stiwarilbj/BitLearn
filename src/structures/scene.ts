@@ -724,7 +724,12 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       tap: b.name,
     })
     if (space > 20 || b.say)
-      out.words.push({ key: id('v' + i), x, y: foot - h - 5, text: b.say ?? String(b.value) })
+      out.words.push({
+        key: id('v' + i),
+        x,
+        y: foot - h - 5,
+        text: b.say ?? b.value.toLocaleString('en-US'),
+      })
     if (space > 13 || i % Math.ceil(16 / space) === 0)
       out.words.push({ key: id('n' + i), x, y: foot + 15, text: b.name })
   })
@@ -734,7 +739,8 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       x: W / 2,
       y: foot - (part.line / most) * high,
       w: W - 8,
-      h: 0,
+      // A box without any height wouldn’t be drawn at all.
+      h: 1,
       text: '',
       look: 'area',
       tone: 'bad',
