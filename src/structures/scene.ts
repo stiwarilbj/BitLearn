@@ -65,6 +65,8 @@ export type Box = {
   look: Look
   tone?: Tone
   sub?: string
+  // The small text is in the box, and not below it.
+  inner?: boolean
   // What a simulator hears when somebody taps it
   tap?: string
   icon?: boolean
@@ -509,7 +511,12 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       ys = part.nodes.map((p) => p.y ?? 0)
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
     const long = longest(part.nodes)
-    const w = long > 2 ? Math.min(92, width(long, 13)) : 34
+    // The lines leave in all directions, so the small text goes inside.
+    const inner = part.nodes.some((p) => p.sub)
+    const w = Math.max(
+      long > 2 ? Math.min(92, width(long, 13)) : 34,
+      inner ? longest(part.nodes.map((p) => ({ text: p.sub ?? '' }))) * 6 + 12 : 0,
+    )
     const tags = part.marks?.length ? 18 : 0
     const pos = (i: number) =>
       placed
@@ -526,10 +533,11 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         key: id(p.id),
         ...pos(i),
         w,
-        h: long > 2 ? 28 : 34,
+        h: inner ? 42 : long > 2 ? 28 : 34,
         text: p.text,
         sub: p.sub,
-        look: long > 2 ? 'box' : 'ball',
+        inner,
+        look: inner || long > 2 ? 'box' : 'ball',
         tone: p.tone,
         tap: p.id,
         size: long > 2 ? 13 : undefined,
@@ -548,7 +556,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     )
     for (const [who, text] of part.marks ?? [])
       out.tags.push({ key: id('t' + text), at: id(who), text, side: 'over' })
-    return top + tags + high + (part.nodes.some((p) => p.sub) ? 14 : 0)
+    return top + tags + high + (inner ? 8 : 0)
   }
   if (part.kind === 'grid') {
     const wide = Math.max(...part.rows.map((r) => r.length))

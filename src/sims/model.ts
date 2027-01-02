@@ -1274,6 +1274,13 @@ export type Sims = {
   dsLater: {}
   dsStickers: {}
   dsVisits: {}
+  dsMap: {}
+  dsMatrix: {}
+  dsPacked: {}
+  dsTrip: {}
+  dsWaiting: {}
+  dsMaze: {}
+  dsFirst: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8261,6 +8268,48 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Search a tree of visits for everybody who was here at one moment',
     course: 'Data Structures',
     numbers: 'here asked',
+  },
+  dsMap: {
+    name: 'Build your own network',
+    about: 'Connect stops with lines, and count the separate pieces',
+    course: 'Data Structures',
+    numbers: 'lines groups',
+  },
+  dsMatrix: {
+    name: 'The table and the map',
+    about: 'Change a map by tapping squares in its table',
+    course: 'Data Structures',
+    numbers: 'ones least most groups both',
+  },
+  dsPacked: {
+    name: 'Three shelves for a whole city',
+    about: 'Keep all neighbors on one shelf, and add lines to it',
+    course: 'Data Structures',
+    numbers: 'lines built moved',
+  },
+  dsTrip: {
+    name: 'Sixteen minutes to the museum',
+    about: 'Find your own way through one-way streets',
+    course: 'Data Structures',
+    numbers: 'there minutes lines',
+  },
+  dsWaiting: {
+    name: 'Line, pile or heap?',
+    about: 'Walk through a map with three different waiting rooms',
+    course: 'Data Structures',
+    numbers: 'there minutes lines visited',
+  },
+  dsMaze: {
+    name: 'Build a maze',
+    about: 'Build walls, and watch the shortest way change',
+    course: 'Data Structures',
+    numbers: 'walls steps',
+  },
+  dsFirst: {
+    name: 'Start the day',
+    about: 'Do tasks in an order that respects all arrows',
+    course: 'Data Structures',
+    numbers: 'done ready circle',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

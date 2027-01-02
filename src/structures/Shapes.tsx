@@ -293,13 +293,16 @@ function Body({ b, s }: { b: Box; s: Spot }) {
         <text
           className="shape-text"
           data-tone={b.tone}
-          y={Icon ? h / 2 - 8 : size * 0.36}
+          y={Icon ? h / 2 - 8 : size * 0.36 - (b.inner && b.sub ? 8 : 0)}
           fontSize={Icon ? 13 : size}
           children={b.text}
           {...fits(b.text, Icon ? 13 : size, w)}
         />
       )}
-      {b.sub && <text className="shape-sub" y={h / 2 + 14} children={b.sub} />}
+      {b.sub && !b.inner && <text className="shape-sub" y={h / 2 + 14} children={b.sub} />}
+      {b.sub && b.inner && (
+        <text className="shape-text" data-tone={b.tone} y={13} fontSize={11.5} children={b.sub} />
+      )}
     </>
   )
 }

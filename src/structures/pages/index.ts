@@ -11,6 +11,7 @@ import level from './level.ts'
 import urgent from './urgent.ts'
 import letters from './letters.ts'
 import stretch from './stretch.ts'
+import map from './map.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
@@ -26,6 +27,7 @@ export const taught = withHands(
     ...urgent,
     ...letters,
     ...stretch,
+    ...map,
   },
   tries,
 )

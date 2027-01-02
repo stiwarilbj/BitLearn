@@ -110,4 +110,16 @@ export const terms: Record<string, string> = {
     'For each place, the smallest value of the next 2, 4, 8 and so on. Two of them cover any stretch.',
   'interval tree':
     'A search tree of stretches, in which each node also knows the latest end in its branch.',
+  // The tram map
+  graph:
+    'Things and the connections between them: stops and lines, people and friendships, pages and links.',
+  'adjacency matrix':
+    'A table with a row and a column for each stop. A 1 means that there’s a line between the two.',
+  'adjacency list': 'For each stop, a list of its neighbors. Only the lines that exist take up room.',
+  'compressed sparse row':
+    'All lists of neighbors on one shelf, plus a second shelf that says where each of them begins.',
+  'breadth-first search':
+    'Visiting a map in circles around the start, with a line as the waiting room. It finds the way with the fewest stops.',
+  'depth-first search':
+    'Visiting a map by running ahead as far as possible, with a pile as the waiting room.',
 }

@@ -1988,6 +1988,17 @@ export const moves = {
   '2947 Notes on the doors': 'Ten more > How much > From=4 > How much > From=6 > How much',
   '2948 Two stickers for any stretch': 'To=4 > From=2',
   '2949 Who was here?': 'Hour=17',
+  '2950 Build your own network':
+    'Start at Depot > Remove the line to Market > Start at Market > Build a line to School > Start at Station > Build a line to Market',
+  '2951 The table and the map': 'Build Dock to Hill > Build Mill to Lake > Build Lake to Zoo',
+  '2953 Three shelves for a whole city':
+    'Who are the neighbors of/Mill > Line to Zoo > Line to Park > Line to Dock',
+  '2954 Sixteen minutes to the museum': 'Go to Market > Go to School > Go to Harbor > Go to Museum',
+  '2955 Line, pile or heap?': 'a heap > Play > wait 6500',
+  '2956 Build a maze':
+    'Wall at row 2, column 1 > Wall at row 3, column 1 > Wall at row 1, column 3 > Wall at row 2, column 3 > Wall at row 3, column 3 > Wall at row 4, column 3',
+  '2957 Start the day':
+    'Do Unlock > Do Lights > Do Bags > Do Coffee > Do Mail > Do Sort > Do Tag > Do Open',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

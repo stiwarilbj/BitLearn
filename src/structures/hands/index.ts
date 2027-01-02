@@ -10,6 +10,7 @@ import level from './level.ts'
 import urgent from './urgent.ts'
 import letters from './letters.ts'
 import stretch from './stretch.ts'
+import map from './map.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...where,
@@ -23,4 +24,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...urgent,
   ...letters,
   ...stretch,
+  ...map,
 }

@@ -1171,6 +1171,13 @@ const views: { [K in SimName]: View<K> } = {
   dsLater: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsLater)),
   dsStickers: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsStickers)),
   dsVisits: made(() => import('../structures/sims/stretch.ts').then((m) => m.dsVisits)),
+  dsMap: made(() => import('../structures/sims/map.ts').then((m) => m.dsMap)),
+  dsMatrix: made(() => import('../structures/sims/map.ts').then((m) => m.dsMatrix)),
+  dsPacked: made(() => import('../structures/sims/map.ts').then((m) => m.dsPacked)),
+  dsTrip: made(() => import('../structures/sims/map.ts').then((m) => m.dsTrip)),
+  dsWaiting: made(() => import('../structures/sims/map.ts').then((m) => m.dsWaiting)),
+  dsMaze: made(() => import('../structures/sims/map.ts').then((m) => m.dsMaze)),
+  dsFirst: made(() => import('../structures/sims/map.ts').then((m) => m.dsFirst)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
