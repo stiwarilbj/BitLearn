@@ -1,5 +1,5 @@
 import type { Event, Lang } from './model'
-import { onServers, schema, withShapes } from './model'
+import { onServers, schema, withShapes, withSteps } from './model'
 import { ordered } from './ordered'
 import glue from './glue.js?raw'
 
@@ -48,6 +48,7 @@ const pythonParts = keep(async () => {
 })
 const clusterParts = keep(async () => (await import('./cluster/cluster.py?raw')).default)
 const shapeParts = keep(async () => (await import('./shapes/shapes.py?raw')).default)
+const stepParts = keep(async () => (await import('./steps/steps.py?raw')).default)
 const sqlParts = keep(async () => {
   const [a, b] = await Promise.all([
     import('sql.js/dist/sql-wasm-browser.js?raw'),
@@ -59,14 +60,23 @@ const count = (s: string) => s.split('\n').length - 1
 
 async function prepare(lang: Lang, code: string, before: string): Promise<Job> {
   const seed = 1 + Math.floor(Math.random() * 1e6)
-  if (lang === 'python' || lang === 'cluster' || lang === 'shapes') {
+  let lines: number[] | undefined
+  if (lang === 'steps')
+    try {
+      ;({ code, lines } = (await import('./steps/weave')).weave(code))
+    } catch {
+      // Python finds the mistake itself and says where it is.
+    }
+  if (lang === 'python' || lang === 'cluster' || lang === 'shapes' || lang === 'steps') {
     const { lib, wasm } = await pythonParts(),
       more =
         lang === 'cluster'
           ? onServers({ cluster: await clusterParts() }, before, seed)
           : lang === 'shapes'
             ? withShapes(await shapeParts(), before)
-            : { before }
+            : lang === 'steps'
+              ? withSteps({ shapes: await shapeParts(), steps: await stepParts() }, before)
+              : { before }
     return {
       skip: 0,
       source: `${lib}
@@ -75,7 +85,7 @@ onmessage = ({ data }) => {
   const url = URL.createObjectURL(new Blob([data.wasm], { type: 'application/wasm' }))
   runPython((o) => loadMicroPython({ ...o, url }), data)
 }`,
-      start: { ...more, code, seed, wasm },
+      start: { ...more, code, seed, wasm, lines },
     }
   }
   if (lang === 'sql') {

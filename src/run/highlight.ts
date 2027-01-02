@@ -3,7 +3,10 @@ import type { Lang } from './model'
 // Splits code into colored pieces, line by line.
 export type Piece = [kind: '' | 'c' | 's' | 'n' | 'k' | 'f' | 'v', text: string]
 const words = (s: string) => new Set(s.split(' '))
-const keys: Record<Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes'>, Set<string>> = {
+const keys: Record<
+  Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes' | 'steps'>,
+  Set<string>
+> = {
   python: words(
     'and as assert async await break class continue def del elif else except finally for from global if import in is lambda None nonlocal not or pass raise return True False try while with yield',
   ),
@@ -24,7 +27,10 @@ const keys: Record<Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shape
   ),
   yaml: words('true false null yes no'),
 }
-const rules: Record<Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes'>, RegExp> = {
+const rules: Record<
+  Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shapes' | 'steps'>,
+  RegExp
+> = {
   docker:
     /(^\s*#.*)|("(?:\\.|[^"\\\n])*"?|'[^'\n]*'?)|((?<![\w.:/@-])\d+(?![\w.-]))|([A-Za-z_][\w-]*)/gm,
   yaml: /((?<=^|\s)#.*)|("(?:\\.|[^"\\\n])*"?|(?<![\w])'[^'\n]*'?)|((?<![\w.:/-])\d[\d.]*(?:m|Ki|Mi|Gi|%|s)?(?![\w.:-]))|([A-Za-z_][\w./-]*)/gm,
@@ -40,7 +46,7 @@ const rules: Record<Exclude<Lang, 'threads' | 'gpu' | 'flow' | 'cluster' | 'shap
 }
 export function pieces(code: string, of: Lang): Piece[][] {
   const lang =
-    of === 'threads' || of === 'cluster' || of === 'shapes'
+    of === 'threads' || of === 'cluster' || of === 'shapes' || of === 'steps'
       ? 'python'
       : of === 'gpu'
         ? 'c'

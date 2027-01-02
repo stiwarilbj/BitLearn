@@ -31,6 +31,7 @@ import { pieces } from './highlight'
 import { LaneView, OrderView } from './Threads'
 import { NetView } from './Machines'
 import { ShelvesView } from './Shelves'
+import { ReplayView } from './Replay'
 import { clocks, FlowView, Shelves, tongue } from './Pipeline'
 import { FilmView } from './Film'
 import type { Film } from './flow/film'
@@ -43,7 +44,7 @@ const tidy = (n: number) =>
     ? n.toExponential(1)
     : String(+n.toFixed(Math.abs(n) < 10 ? 2 : 1))
 
-const isPython = (l: Lang) => /^(python|threads|cluster|shapes)$/.test(l)
+const isPython = (l: Lang) => /^(python|threads|cluster|shapes|steps)$/.test(l)
 
 // The simulators of the compiler course use it as well, with lines that light up.
 export function Editor({
@@ -55,6 +56,7 @@ export function Editor({
   run,
   out,
   lit,
+  times,
   name,
 }: {
   lang: Lang
@@ -65,6 +67,8 @@ export function Editor({
   run: () => void
   out: () => void
   lit?: Set<number>
+  // How often each line ran
+  times?: Map<number, number>
   name?: string
 }) {
   const help = useId()
@@ -73,8 +77,10 @@ export function Editor({
     was = useMemo(() => new Set(original.split('\n')), [original])
   // The browser's own way to insert text keeps undo working.
   const insert = (s: string) => document.execCommand('insertText', false, s)
+  const top = Math.max(1, ...(times?.values() ?? []))
+  const short = (n: number) => (n < 10000 ? String(n) : Math.round(n / 1000) + 'K')
   return (
-    <div className="run-editor">
+    <div className="run-editor" data-times={times ? '' : undefined}>
       <pre aria-hidden="true">
         {lines.map((l, i) => (
           <span
@@ -85,6 +91,15 @@ export function Editor({
               (wrong === i + 1 ? ' wrong' : inviting(text[i]) ? ' try' : !was.has(text[i]) ? ' own' : '')
             }
             data-n={i + 1}
+            data-times={times?.has(i + 1) ? short(times.get(i + 1)!) + '×' : undefined}
+            style={
+              times?.has(i + 1)
+                ? ({
+                    '--heat':
+                      Math.round((100 * Math.log(1 + times.get(i + 1)!)) / Math.log(1 + top)) + '%',
+                  } as CSSProperties)
+                : undefined
+            }
           >
             {l.map(([k, s], j) => (k ? <i key={j} className={'run-' + k} children={s} /> : s))}
             {'\n'}
@@ -549,11 +564,16 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
   let charts = 0,
     flows = 0
   const times = clocks(events.flatMap((e) => (e.flow ? [e.flow] : [])))
+  const replay = events.find((e) => e.replay)?.replay
+  // The replay starts at its end, where everything has been done.
+  const [spot, move] = useState<number | null>(null)
+  useEffect(() => move(null), [turn])
+  const moment = replay ? (spot ?? replay.steps.length - 1) : 0
   const pictures = events.flatMap((e) => (e.shape ? [e.shape] : []))
   const film = events.find((e) => e.film)?.film,
     side = film && film.frames.at(-1)!.places.length < 2
   const body: ReactNode[] = events.map((e, i) =>
-    e.film || e.shape ? null : e.table ? (
+    e.film || e.shape || e.replay ? null : e.table ? (
       <Grid key={i} t={e.table} />
     ) : e.chart ? (
       <Plot key={i} c={e.chart} old={old[charts++]?.chart} />
@@ -622,6 +642,8 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
             code={code}
             original={r.code}
             wrong={stale ? undefined : (fault?.line ?? events.find((e) => e.at)?.at)}
+            lit={replay && !stale ? new Set([replay.steps[moment]?.[0] ?? 0]) : undefined}
+            times={replay && !stale ? new Map(replay.times) : undefined}
             change={write}
             run={() => run()}
             out={() => main.current?.focus()}
@@ -692,8 +714,11 @@ export function Runner({ r, solved }: { r: Run; solved?: () => void }) {
                 {fault.text}
               </p>
             )}
-            {state === 'done' && !web && !events.length && (
+            {state === 'done' && !web && !events.some((e) => !e.replay) && (
               <p className="run-hint">It ran, but it didn’t print anything.</p>
+            )}
+            {replay && replay.steps.length > 1 && !stale && (
+              <ReplayView r={replay} at={moment} go={move} code={code.split('\n')} />
             )}
           </div>
           {stale && !web && (

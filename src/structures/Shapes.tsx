@@ -252,6 +252,60 @@ const fits = (text: string, size: number, w: number) =>
     ? { textLength: w - 6, lengthAdjust: 'spacingAndGlyphs' as const }
     : {}
 
+const suits = '♠♥♦♣'
+// A playing card with its number in the middle, and the back of one that lies on its face
+function Card({ b, w, h }: { b: Box; w: number; h: number }) {
+  const back = b.text === '?',
+    last = b.text.at(-1)!,
+    suit = b.text.length > 1 && suits.includes(last) ? last : '',
+    text = suit ? b.text.slice(0, -1) : b.text,
+    faded = b.tone === 'soft' || b.tone === 'off' || b.tone === 'gone'
+  const fill = back ? (faded ? '#a9b2c7' : '#4a63c9') : ((b.tone && tones[b.tone]) ?? '#fffdf8')
+  const size = Math.min(19, (w - 4) / Math.max(1, text.length * 0.62))
+  return (
+    <>
+      <rect
+        className="shape-box"
+        data-tone={b.tone}
+        x={-w / 2}
+        y={-h / 2}
+        width={w}
+        height={h}
+        rx={6}
+        fill={fill}
+      />
+      {back ? (
+        <>
+          <rect
+            className="shape-back"
+            x={-w / 2 + 4}
+            y={-h / 2 + 4}
+            width={w - 8}
+            height={h - 8}
+            rx={3}
+          />
+          <path className="shape-back" d={`M0 ${-h / 4}L${w / 4} 0L0 ${h / 4}L${-w / 4} 0Z`} />
+          {b.tone === 'hot' && <circle r={5} fill="#ffcf4a" stroke="none" />}
+        </>
+      ) : (
+        <text className="shape-text shape-number" data-tone={b.tone} y={suit ? 1 : 6.5} fontSize={size}>
+          {text}
+        </text>
+      )}
+      {suit && (
+        <text className="shape-suit" data-red={'♥♦'.includes(suit) || undefined} y={h / 2 - 7}>
+          {suit}
+        </text>
+      )}
+      {b.sub && <text className="shape-sub" y={h / 2 + 14} children={b.sub} />}
+    </>
+  )
+}
+// The lines of a chart. The first colors are for lines, and the rest for rules and markers.
+const bends = ['#3f7de8', '#e0702f', '#12a66a', '#a35be0', '#d9a514']
+const inks: Record<number, string> = { [-1]: 'var(--line)', [-2]: 'var(--ink)' }
+const ink = (n: number) => inks[n] ?? bends[n % bends.length]
+
 function Body({ b, s }: { b: Box; s: Spot }) {
   const { w, h } = s
   const size = b.size ?? 14
@@ -270,6 +324,7 @@ function Body({ b, s }: { b: Box; s: Spot }) {
         {b.text && <text className="shape-side" y={5} children={b.text} {...fits(b.text, size, w)} />}
       </>
     )
+  if (b.look === 'card') return <Card b={b} w={w} h={h} />
   const fill = fillOf(b)
   const Icon = b.icon ? icons[plain(b.text)]?.[0] : undefined
   const round = b.look === 'ball' || b.look === 'dot'
@@ -325,7 +380,7 @@ export function Shapes({
   const text = JSON.stringify(scene)
   const l = useMemo(() => layout(JSON.parse(text)), [text])
   const spots = useSlide(l)
-  const round = new Set(l.boxes.filter((b) => b.look === 'ball').map((b) => b.key))
+  const round = new Set(l.boxes.filter((b) => b.look === 'ball' || b.look === 'dot').map((b) => b.key))
   const inside = (b: Box) => <Body b={b} s={spots.get(b.key)!} />
   const draw = (b: Box) => {
     const s = spots.get(b.key)!
@@ -334,7 +389,14 @@ export function Shapes({
     // Where a thing lies in a place, only the thing can be tapped.
     const full =
       b.look === 'slot' &&
-      l.boxes.some((o) => o !== b && o.tap === b.tap && o.look === 'box' && o.x === b.x && o.y === b.y)
+      l.boxes.some(
+        (o) =>
+          o !== b &&
+          o.tap === b.tap &&
+          (o.look === 'box' || o.look === 'card') &&
+          o.x === b.x &&
+          o.y === b.y,
+      )
     const say = tap && b.tap !== undefined && !full ? name?.(b.tap, b.text) : undefined
     if (!say)
       return (
@@ -378,6 +440,15 @@ export function Shapes({
       aria-label={label ?? told(scene).join('. ')}
     >
       {low.map(draw)}
+      {l.bends.map((b) => (
+        <path
+          key={b.key}
+          className={b.color < 0 ? 'shape-rule' : 'shape-bend'}
+          data-soft={b.soft || undefined}
+          stroke={ink(b.color)}
+          d={b.points.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join('')}
+        />
+      ))}
       {l.wires.map((w) => {
         const a = spots.get(w.from),
           b = w.to ? spots.get(w.to) : undefined
@@ -385,6 +456,12 @@ export function Shapes({
           <Line key={w.key} w={w} a={a} b={b} round={[round.has(w.from), round.has(w.to ?? '')]} />
         ) : null
       })}
+      {l.words.map(
+        (w) =>
+          w.dot !== undefined && (
+            <circle key={'dot' + w.key} cx={w.x - 7} cy={w.y - 4.5} r={4.5} fill={ink(w.dot)} />
+          ),
+      )}
       {l.words.map((w) => (
         <text
           key={w.key}

@@ -44,6 +44,57 @@ export const row = (s: string, marks = '', more: Extra = {}): Part => ({
   marks: marked(marks).map(([i, t]) => [Number(i), t]),
   ...more,
 })
+// Playing cards: cards('7♥ 3♠* ?', '1:here'). A ? lies on its face.
+export const cards = (s: string, marks = '', more: Extra = { from: false }): Part =>
+  ({
+    ...row(s, marks, more),
+    cards: true,
+  }) as Part
+// Bars on a scale: spans('Stage:0-3_Ana* 4-6|Bar:1-2', 8, 'hours'). A bar is from-to, and after a `_` what’s in it.
+export const spans = (
+  s: string,
+  to: number,
+  unit = '',
+  more: { from?: number; line?: number } = {},
+): Part => ({
+  kind: 'spans',
+  to,
+  unit,
+  ...more,
+  rows: s.split('|').map((r, i) => {
+    const k = r.indexOf(':'),
+      name = r.slice(0, k).trim()
+    return {
+      name: name || undefined,
+      bars: split(r.slice(k + 1)).map((b, j) => {
+        const tone = signs[b.at(-1)!],
+          [time, ...text] = (tone ? b.slice(0, -1) : b).split('_'),
+          [from, end] = time.split('-').map(Number)
+        return { id: `${i}.${j}`, from, to: end, text: text.join(' '), tone }
+      }),
+    }
+  }),
+})
+// How something grows: curve({ 'one by one': (n) => n, halving: Math.log2 }, [1, 64], 'cards', 'looks')
+export const curve = (
+  ways: Record<string, (n: number) => number>,
+  [from, to]: [number, number],
+  x: string,
+  y: string,
+  more: { top?: number; at?: number; high?: number } = {},
+): Part => ({
+  kind: 'curve',
+  x,
+  y,
+  ...more,
+  lines: Object.entries(ways).map(([name, f]) => ({
+    name,
+    points: Array.from({ length: 41 }, (_, i) => {
+      const n = from + ((to - from) * i) / 40
+      return [n, f(n)] as [number, number]
+    }),
+  })),
+})
 // bits('01100', '1 2')
 export const bits = (s: string, hot = '', marks = '', more: Extra = {}): Part => ({
   kind: 'bits',
@@ -75,7 +126,7 @@ export function chain(s: string, marks = '', ways = '', more: Extra = {}): Part 
   return { kind: 'chain', nodes, marks: marked(marks), ...more }
 }
 // tree('(m (d a g) (t _ z))') · A node with a / has a small text below it, as in m/3.
-export function tree(s: string, marks = '', more: { name?: string } = {}): Part {
+export function tree(s: string, marks = '', more: { name?: string; calls?: boolean } = {}): Part {
   const words = s.match(/[()]|[^\s()]+/g)!,
     nodes: TreeNode[] = [],
     roots: string[] = [],
@@ -167,7 +218,7 @@ export const bars = (s: string, line?: number, top?: number): Part => ({
   top,
 })
 // plane('30:60 32:58*', '0:0:50* 50:0:25'): dots, and squares as left:top:width, on a map of 100 × 100
-export const plane = (s: string, areas = '', high = 220): Part => ({
+export const plane = (s: string, areas = '', high = 220, lines = ''): Part => ({
   kind: 'plane',
   size: 100,
   high,
@@ -180,5 +231,11 @@ export const plane = (s: string, areas = '', high = 220): Part => ({
     const { text, tone } = cell(a),
       [x, y, w] = text.split(':').map(Number)
     return { id: text, x, y, w, h: w, tone }
+  }),
+  // '0-3 3-5*': strings between the dots, which are numbered from 0
+  lines: split(lines).map((l) => {
+    const tone = signs[l.at(-1)!],
+      [a, b] = (tone ? l.slice(0, -1) : l).split('-')
+    return [a, b, tone]
   }),
 })

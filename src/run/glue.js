@@ -628,16 +628,17 @@ const short = (line) =>
       : s
   })
 // `files` are modules that a program can import, and `after` runs at the end.
-async function runPython(load, { before, code, seed, files = {}, after = '' }) {
+async function runPython(load, { before, code, seed, files = {}, after = '', last = '', lines }) {
   const write = (line) => {
     if (line[0] === '\x03') return post({ net: JSON.parse(line.slice(1)) })
     if (line[0] === '\x05') return post({ shape: JSON.parse(line.slice(1)) })
+    if (line[0] === '\x06') return post({ replay: JSON.parse(line.slice(1)) })
     if (line[0] === '\x04') return post({ orders: tallied(JSON.parse(line.slice(1))) })
     if (line[0] !== '\x01' && line[0] !== '\x02') return say(short(line))
     const [data, title] = JSON.parse(line.slice(1))
     ;(line[0] === '\x01' ? draw : cells)(data, title)
   }
-  const mp = await load({ stdout: write, stderr: write, heapsize: 16 * 1024 * 1024 })
+  const mp = await load({ stdout: write, stderr: write, heapsize: 16 * 1024 * 1024, ...(lines && { pystack: 256 * 1024 }) })
   mp.runPython(helpers.replace('SEED', seed))
   for (const name in extras) mp.FS.writeFile('/' + name + '.py', extras[name])
   for (const name in files) mp.FS.writeFile('/' + name + '.py', files[name])
@@ -647,17 +648,20 @@ async function runPython(load, { before, code, seed, files = {}, after = '' }) {
     mp.runPython(code)
     if (after) mp.runPython(after)
   } catch (e) {
-    const lines = String(e.message).trim().split('\n')
+    const rows = String(e.message).trim().split('\n')
     // The deepest line that belongs to the editor.
     const at = [...e.message.matchAll(/File "<stdin>", line (\d+)/g)].at(-1)
-    const lacking = /has no attribute|no module named|can't import/.test(lines.at(-1))
+    const lacking = /has no attribute|no module named|can't import/.test(rows.at(-1))
     const hint = lacking
       ? ' (This is a small Python. Some extras are missing.)'
-      : /only slices with step=1/.test(lines.at(-1))
+      : /only slices with step=1/.test(rows.at(-1))
         ? ' (This is a small Python. Use reversed() here.)'
         : ''
-    post({ error: { text: lines.at(-1) + hint, line: Number(at?.[1]) } })
+    const line = Number(at?.[1])
+    post({ error: { text: rows.at(-1) + hint, line: lines ? (lines[line - 1] ?? NaN) : line } })
   }
+  // What a program has done up to a mistake is worth seeing, too.
+  if (last) mp.runPython(last)
   post({ done: true })
 }
 // How many runs of a cluster ended in the same way

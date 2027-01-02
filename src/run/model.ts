@@ -9,7 +9,8 @@ import { curly } from '../read/quotes.ts'
 // threads/, which can also try every order of steps. Kernels in CUDA C run on the practice GPU in gpu/.
 // Workflow files run on the practice pipeline in flow/. Python for servers runs on the practice cluster in
 // cluster/, which draws every message. Python with pictures draws the lists, chains and trees of the
-// program itself, with the few functions in shapes/.
+// program itself, with the few functions in shapes/. Python step by step remembers every line that ran,
+// with the help of steps/.
 export type Lang =
   | 'python'
   | 'js'
@@ -25,6 +26,7 @@ export type Lang =
   | 'flow'
   | 'cluster'
   | 'shapes'
+  | 'steps'
 export type Run = {
   touch: 'run'
   lang: Lang
@@ -140,6 +142,15 @@ export type Net = {
   title: string
   more: number
 }
+// Everything that a program did, one line after the other. Line 0 is the end.
+export type Replay = {
+  times: [line: number, times: number][]
+  // `call` is 0 for the program itself, and then counts through `calls`.
+  steps: [line: number, call: number, now: [name: string, value: string][]][]
+  calls: [by: number, name: string, given: string, result: string | null, from: number, to: number][]
+  total: number
+  made: number
+}
 export type Fault = { text: string; line?: number }
 export type Event = {
   out?: string
@@ -161,6 +172,7 @@ export type Event = {
   net?: Net
   // What a program keeps in memory at one moment
   shape?: Scene
+  replay?: Replay
   error?: Fault
   // The line of the edited file that an error message names
   at?: number
@@ -182,6 +194,7 @@ export const languages: Record<Lang, string> = {
   flow: 'Workflow',
   cluster: 'Python on servers',
   shapes: 'Python that draws',
+  steps: 'Python, step by step',
 }
 
 // The fix is written as "old ~> new", one per line. An empty line in the program is kept.
@@ -227,6 +240,16 @@ export const shapes = make('shapes')
 export const withShapes = (file: string, before: string) => ({
   files: { shapes: file },
   before: 'from shapes import *\n' + before,
+})
+// Everything from `shapes`, and the editor also shows how often each line ran and plays the run back.
+// `race`, `lay`, `deck` and `steps` are explained in steps/steps.py.
+export const steps = make('steps')
+export const withSteps = (files: { shapes: string; steps: string }, before: string) => ({
+  files,
+  before:
+    'from steps import *\nfrom steps import _at_, _see_, _for_, _in_, _out_, _me_, _all_, _done_\n' +
+    before,
+  last: '_done_()',
 })
 export const onServers = (files: Record<string, string>, before: string, seed: number) => ({
   files,
@@ -335,34 +358,37 @@ const moments = (n: Net) => [
   ...n.links.filter((l) => l[5]).map((l) => `lost: ${l[4]} from ${n.names[l[0]]} to ${n.names[l[2]]}`),
 ]
 const drawn = (e: Event): string[] | undefined =>
-  e.shape
-    ? [...pictured(e.shape), ...(e.shape.note ? [e.shape.note] : [])]
-    : e.net
-      ? moments(e.net)
-      : e.film
-        ? seen(e.film)
-        : e.flow
-          ? told(e.flow)
-          : e.pic
-            ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
-            : e.meter
-              ? e.meter.rows.map(
-                  (r) =>
-                    `${r.name}: ` + r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
-                )
-              : e.strands
-                ? e.strands.rows.map(
-                    (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+  e.replay
+    ? [...e.replay.times.map(([line, n]) => `line ${line} ran ${n}×`), `${e.replay.total} steps`]
+    : e.shape
+      ? [...pictured(e.shape), ...(e.shape.note ? [e.shape.note] : [])]
+      : e.net
+        ? moments(e.net)
+        : e.film
+          ? seen(e.film)
+          : e.flow
+            ? told(e.flow)
+            : e.pic
+              ? [`${e.pic.title}: ${e.pic.laid} of ${e.pic.cells.length} stones, ${colors(e.pic.cells)}`]
+              : e.meter
+                ? e.meter.rows.map(
+                    (r) =>
+                      `${r.name}: ` +
+                      r.values.map((v, i) => `${e.meter!.columns[i]} ${v.say}`).join(', '),
                   )
-                : e.trays
-                  ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
-                  : e.tracks
-                    ? e.tracks.rows.flatMap((r) =>
-                        r.bars.map(
-                          (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
-                        ),
-                      )
-                    : undefined
+                : e.strands
+                  ? e.strands.rows.map(
+                      (r) => `line ${r.line}: ${r.on.filter(Boolean).length} of ${r.on.length}`,
+                    )
+                  : e.trays
+                    ? e.trays.rows.map((r) => `line ${r.line}: ${r.trays.length} from ${r.room}`)
+                    : e.tracks
+                      ? e.tracks.rows.flatMap((r) =>
+                          r.bars.map(
+                            (b) => `${r.name}: ${b.say} ${Math.round(b.from)} to ${Math.round(b.to)}`,
+                          ),
+                        )
+                      : undefined
 // The printed text, with tables written out as rows.
 export const printed = (list: Event[]) =>
   list

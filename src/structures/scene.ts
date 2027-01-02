@@ -7,6 +7,7 @@ type Mark<T> = [at: T, text: string]
 export type ChainNode = Cell & { id: string; next?: string; prev?: string }
 export type TreeNode = Cell & { id: string; kids: ([id: string, edge: string] | null)[] }
 export type WebNode = Cell & { id: string; x?: number; y?: number }
+export type Span = { id: string; from: number; to: number; text?: string; tone?: Tone }
 export type Way = { from: string; to: string; text?: string; one?: boolean; tone?: Tone }
 export type Part = { name?: string } & (
   | {
@@ -20,6 +21,8 @@ export type Part = { name?: string } & (
       wide?: number
       // With more than one row that can be tapped: this goes in front of the number of the place.
       tap?: string
+      // Playing cards: 7, 7♥, and ? for one that lies on its face
+      cards?: boolean
     }
   | {
       kind: 'bits'
@@ -33,7 +36,14 @@ export type Part = { name?: string } & (
       wide?: number
     }
   | { kind: 'chain'; nodes: ChainNode[]; marks?: Mark<string>[]; wide?: number }
-  | { kind: 'tree'; nodes: TreeNode[]; roots: string[]; marks?: Mark<string>[] }
+  | {
+      kind: 'tree'
+      nodes: TreeNode[]
+      roots: string[]
+      marks?: Mark<string>[]
+      // Parents stand over the middle of their kids, and not each in a column of its own.
+      calls?: boolean
+    }
   | { kind: 'slots'; slots: { name: string; cells: Cell[]; tone?: Tone }[]; wide?: boolean }
   | { kind: 'web'; nodes: WebNode[]; ways: Way[]; marks?: Mark<string>[]; high?: number }
   | { kind: 'grid'; rows: Cell[][]; heads?: string[]; sides?: string[] }
@@ -47,6 +57,31 @@ export type Part = { name?: string } & (
       size: number
       dots: { id: string; x: number; y: number; text?: string; tone?: Tone }[]
       areas?: { id: string; x: number; y: number; w: number; h: number; tone?: Tone; text?: string }[]
+      // Strings between two dots
+      lines?: [from: string, to: string, tone?: Tone][]
+      high?: number
+    }
+  | {
+      // Who does what, and when: bars on a scale
+      kind: 'spans'
+      rows: { name?: string; bars: Span[] }[]
+      from?: number
+      to: number
+      unit?: string
+      ticks?: [at: number, text: string][]
+      // A line at this moment
+      line?: number
+    }
+  | {
+      // How something grows. All lines share the same scale.
+      kind: 'curve'
+      lines: { name: string; points: [x: number, y: number][]; soft?: boolean }[]
+      x: string
+      y: string
+      top?: number
+      // A moment to point at
+      at?: number
+      dots?: boolean
       high?: number
     }
   | {
@@ -58,7 +93,7 @@ export type Part = { name?: string } & (
 )
 export type Scene = { parts: Part[]; note?: string; more?: boolean }
 
-export type Look = 'box' | 'ball' | 'small' | 'slot' | 'area' | 'dot' | 'bar'
+export type Look = 'box' | 'card' | 'ball' | 'small' | 'slot' | 'area' | 'dot' | 'bar'
 // x and y are the middle.
 export type Box = {
   key: string
@@ -105,8 +140,19 @@ export type Word = {
   text: string
   anchor?: 'middle' | 'start' | 'end'
   strong?: boolean
+  // A dot in the color of this line stands in front of it.
+  dot?: number
 }
-export type Layout = { w: number; h: number; boxes: Box[]; wires: Wire[]; tags: Tag[]; words: Word[] }
+export type Bend = { key: string; points: [x: number, y: number][]; color: number; soft?: boolean }
+export type Layout = {
+  w: number
+  h: number
+  boxes: Box[]
+  wires: Wire[]
+  tags: Tag[]
+  words: Word[]
+  bends: Bend[]
+}
 
 export const W = 400
 // Things from the office. They get a picture wherever their name turns up.
@@ -120,9 +166,18 @@ export const isThing = (s: string) => things.has(plain(s))
 const longest = (cells: { text: string }[]) => Math.max(1, ...cells.map((c) => c.text.length))
 const width = (n: number, size = 14) => n * size * 0.56 + 12
 const noted = (s?: string) => (s ? 1 : 0)
+// 1,200 and 45K and 3M
+const short = (n: number) =>
+  n >= 1e9
+    ? +(n / 1e9).toFixed(1) + 'B'
+    : n >= 1e6
+      ? +(n / 1e6).toFixed(1) + 'M'
+      : n >= 1e4
+        ? +(n / 1e3).toFixed(1) + 'K'
+        : (+n.toFixed(1)).toLocaleString('en-US')
 
 export function layout(scene: Scene): Layout {
-  const out: Layout = { w: W, h: 0, boxes: [], wires: [], tags: [], words: [] }
+  const out: Layout = { w: W, h: 0, boxes: [], wires: [], tags: [], words: [], bends: [] }
   let y = 4
   scene.parts.forEach((part, p) => {
     const id = (s: string | number) => `${p}.${s}`
@@ -164,19 +219,25 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       out.words.push({ key: id('none'), x: 6, y: top + 20, text: '(empty)', anchor: 'start' })
       return top + 30
     }
-    const pictures = !bits && cells.some((c) => isThing(c.text))
+    const pictures = !bits && !part.cards && cells.some((c) => isThing(c.text)),
+      cards = !bits && part.cards
     // Single letters may stand close together.
     const fit = bits
       ? 22
-      : longest(cells) < 2 && !cells.some((c) => c.sub)
-        ? 25
-        : Math.min(86, Math.max(pictures ? 52 : 29, width(longest(cells))))
+      : cards
+        ? Math.max(26, width(longest(cells), 15))
+        : longest(cells) < 2 && !cells.some((c) => c.sub)
+          ? 25
+          : Math.min(86, Math.max(pictures ? 52 : 29, width(longest(cells))))
     const gap = bits ? 1 : 3
     const most = Math.max(1, Math.min(part.wide ?? 99, Math.floor((W - 8 + gap) / (fit + gap))))
     const lines = Math.ceil(cells.length / most)
     const per = part.wide ? most : lines > 1 ? Math.ceil(cells.length / lines) : cells.length
-    const w = Math.min(bits ? 22 : 86, Math.max(fit, Math.min(bits ? 22 : 44, (W - 8) / per - gap)))
-    const h = bits ? 24 : pictures ? 52 : 34
+    const w = Math.min(
+      bits ? 22 : 86,
+      Math.max(fit, Math.min(bits ? 22 : cards ? 38 : 44, (W - 8) / per - gap)),
+    )
+    const h = bits ? 24 : cards ? 50 : pictures ? 52 : 34
     const numbers = part.from !== false
     // A small text below each box moves the numbers further down.
     const subs = cells.some((c) => c.sub) ? 15 : 0
@@ -216,7 +277,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
           h: h - (bits ? 0 : 2),
           text: c.text,
           sub: c.sub,
-          look: 'box',
+          look: cards ? 'card' : 'box',
           tone: c.tone,
           tap: ('tap' in part && part.tap ? part.tap : '') + i,
           icon: pictures && isThing(c.text),
@@ -358,9 +419,10 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const twoWay = part.nodes.some((n) => n.kids.length === 2 && n.kids.includes(null))
     // A single way on without an empty side belongs to a tree of letters: it goes straight down.
     const binary =
-      twoWay ||
-      (!part.nodes.some((n) => n.kids.length === 1 && n.kids[0]) &&
-        part.nodes.every((n) => n.kids.length <= 2 && !n.kids.some((k) => k?.[1])))
+      !part.calls &&
+      (twoWay ||
+        (!part.nodes.some((n) => n.kids.length === 1 && n.kids[0]) &&
+          part.nodes.every((n) => n.kids.length <= 2 && !n.kids.some((k) => k?.[1]))))
     const long = longest(part.nodes)
     const size = long > 2 ? Math.min(96, width(long)) : 32
     const spots = new Map<string, { x: number; depth: number }>()
@@ -704,7 +766,155 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
         tap: d.id,
         size: 12,
       })
+    for (const [from, to, tone] of part.lines ?? [])
+      out.wires.push({
+        key: id('l' + from + '-' + to),
+        from: id('d' + from),
+        to: id('d' + to),
+        bend: 'straight',
+        tone,
+      })
     return top + high
+  }
+  if (part.kind === 'spans') {
+    const from = part.from ?? 0
+    const label = Math.min(
+      104,
+      Math.max(0, ...part.rows.map((r) => (r.name ? width(r.name.length, 13) : 0))),
+    )
+    const left = label + 10,
+      scale = (W - left - 12) / (part.to - from)
+    const at = (t: number) => left + (t - from) * scale
+    const h = 26,
+      step = h + 7,
+      foot = top + 4 + part.rows.length * step
+    const every = [1, 2, 5, 10, 15, 30, 60, 120, 240].find((n) => (part.to - from) / n <= 8) ?? 480
+    const ticks: [number, string][] =
+      part.ticks ??
+      Array.from({ length: Math.floor((part.to - from) / every) + 1 }, (_, i) => [
+        from + i * every,
+        String(from + i * every),
+      ])
+    for (const [t, text] of ticks) {
+      out.bends.push({
+        key: id('tick' + t),
+        points: [
+          [at(t), top + 2],
+          [at(t), foot],
+        ],
+        color: -1,
+      })
+      out.words.push({ key: id('at' + t), x: at(t), y: foot + 15, text })
+    }
+    if (part.unit)
+      out.words.push({ key: id('unit'), x: W - 6, y: foot + 31, text: part.unit, anchor: 'end' })
+    part.rows.forEach((r, i) => {
+      const y = top + 4 + i * step + h / 2
+      if (r.name)
+        out.words.push({ key: id('row' + i), x: left - 8, y: y + 5, text: r.name, anchor: 'end' })
+      for (const b of r.bars)
+        out.boxes.push({
+          key: id(b.id),
+          x: at((b.from + b.to) / 2),
+          y,
+          w: Math.max(3, (b.to - b.from) * scale - 2),
+          h,
+          text: b.text ?? '',
+          look: 'box',
+          flat: true,
+          tone: b.tone,
+          tap: b.id,
+          size: 13,
+        })
+    })
+    if (part.line !== undefined)
+      out.bends.push({
+        key: id('now'),
+        points: [
+          [at(part.line), top],
+          [at(part.line), foot + 2],
+        ],
+        color: 1,
+      })
+    return foot + (part.unit ? 36 : 20)
+  }
+  if (part.kind === 'curve') {
+    const high = part.high ?? 170
+    const all = part.lines.flatMap((l) => l.points)
+    const most = part.top ?? Math.max(1, ...all.map((p) => p[1])),
+      x0 = Math.min(...all.map((p) => p[0])),
+      x1 = Math.max(...all.map((p) => p[0]), x0 + 1e-9)
+    const big = short(most),
+      left = Math.max(34, big.length * 7.4 + 10)
+    const foot = top + 22 + high
+    const at = (x: number) => left + ((x - x0) / (x1 - x0)) * (W - left - 14),
+      up = (y: number) => foot - (Math.min(y, most) / most) * high
+    for (const [n, text] of [
+      [0, '0'],
+      [most / 2, short(most / 2)],
+      [most, big],
+    ] as const) {
+      out.bends.push({
+        key: id('rule' + n),
+        points: [
+          [left, up(n)],
+          [W - 10, up(n)],
+        ],
+        color: -1,
+      })
+      out.words.push({ key: id('y' + n), x: left - 6, y: up(n) + 4.5, text, anchor: 'end' })
+    }
+    out.words.push({ key: id('unit'), x: 4, y: top + 11, text: part.y, anchor: 'start' })
+    const ends = [...new Set(part.lines[0].points.map((p) => p[0]))]
+    const shown = ends.filter((x, i) => i === 0 || i === ends.length - 1 || at(x) - at(ends[0]) > 44)
+    shown.forEach((x, i) => {
+      const next = shown[i + 1]
+      if (next !== undefined && i && at(next) - at(x) < 44) return
+      out.words.push({ key: id('x' + x), x: Math.min(W - 14, at(x)), y: foot + 15, text: short(x) })
+    })
+    out.words.push({ key: id('xname'), x: W - 6, y: foot + 31, text: part.x, anchor: 'end' })
+    if (part.at !== undefined)
+      out.bends.push({
+        key: id('at'),
+        points: [
+          [at(part.at), top + 16],
+          [at(part.at), foot],
+        ],
+        color: -2,
+      })
+    let x = left
+    part.lines.forEach((l, i) => {
+      // A line that leaves the picture at the top ends there.
+      const inside: [number, number][] = []
+      for (const [k, p] of l.points.entries()) {
+        const before = l.points[k - 1]
+        if (p[1] > most && before && before[1] <= most) {
+          const share = (most - before[1]) / (p[1] - before[1])
+          inside.push([before[0] + share * (p[0] - before[0]), most])
+        }
+        if (p[1] > most) break
+        inside.push(p)
+      }
+      out.bends.push({
+        key: id('line' + i),
+        points: inside.map(([a, b]) => [at(a), up(b)]),
+        color: i,
+        soft: l.soft,
+      })
+      // The names stand below, each with a dot in the color of its line.
+      const w = width(l.name.length, 12.5) + 10
+      if (i && x + w > W - 50) x = left
+      out.words.push({
+        key: id('name' + i),
+        x: x + 12,
+        y: foot + 31,
+        text: l.name,
+        anchor: 'start',
+        dot: i,
+      })
+      x += w + 8
+    })
+    return foot + 36
   }
   // Bars: their heights say how much is in each
   const { bars } = part,
@@ -768,6 +978,27 @@ export function told(scene: Scene): string[] {
     if (part.kind === 'bars')
       return name + part.bars.map((b) => `${b.name} ${b.say ?? b.value}`).join(', ')
     if (part.kind === 'plane') return name + part.dots.length + ' points'
+    if (part.kind === 'spans')
+      return (
+        name +
+        part.rows
+          .map(
+            (r) =>
+              (r.name ? r.name + ': ' : '') +
+              (r.bars.map((b) => `${b.text ? b.text + ' ' : ''}${b.from} to ${b.to}`).join(', ') ||
+                'empty'),
+          )
+          .join('; ')
+      )
+    if (part.kind === 'curve')
+      return (
+        name +
+        part.lines
+          .map(
+            (l) => `${l.name}: ` + l.points.map(([x, y]) => `${x} ${part.x} ${y} ${part.y}`).join(', '),
+          )
+          .join('; ')
+      )
     const by = new Map<string, Cell>(part.nodes.map((n) => [n.id, n]))
     const points = marks.map(([who, t]) => ` · ${t} at ${by.get(String(who))?.text}`).join('')
     if (part.kind === 'web')

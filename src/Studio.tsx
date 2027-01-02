@@ -27,6 +27,8 @@ const starters: Record<Own, string> = {
   flow: 'name: CI\non: push\njobs:\n  greet:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo "Hello from a new machine"',
   cluster:
     'class Server(Node):\n    def greet(self):\n        self.tell("hello")\n\n    def on_hello(self, sender):\n        print("Hello,", sender)\n\nmachines(Server, "A B C")\nat(0, "A", "greet")',
+  steps:
+    'def find(cards, card):\n    for place in range(len(cards)):\n        if cards[place] == card:\n            return place\n\nprint(find(deck(8), 3))',
   shapes:
     'shelf = Shelf(["hat", "key", "cup"])\nwatch(shelf)\nshelf.insert(1, "lamp")\nprint("moved:", shelf.moves)',
   minnow: 'repeat 3 {\n  flash(2)\n  dark(1)\n}',

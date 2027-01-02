@@ -1150,3 +1150,93 @@ details[open] > summary.flow-step > svg {
     animation: none;
   }
 }
+
+/* Python, step by step: how often each line ran, and the run as a film */
+.run-editor[data-times] {
+  --run-gutter: 5.6em;
+}
+.run-editor[data-times] .run-line::before {
+  width: 1.8em;
+}
+.run-line[data-times]::after {
+  content: attr(data-times);
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 2.2em;
+  width: 3.3em;
+  border-radius: 5px;
+  background: color-mix(in srgb, #ffb84d calc(var(--heat) * 0.75), transparent);
+  color: var(--ink);
+  font-size: 0.86em;
+  text-align: center;
+}
+.dark .run-line[data-times]::after {
+  background: color-mix(in srgb, #e08a1e calc(var(--heat) * 0.62), transparent);
+}
+.run-editor[data-times] .run-line.lit {
+  background: color-mix(in srgb, #4e8df5 24%, transparent);
+  box-shadow: inset 4px 0 #4e8df5;
+}
+.run-replay {
+  margin-top: 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+  font-family: 'Figtree Variable', sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+}
+.run-replay p {
+  margin: 10px 0 0;
+}
+.run-now {
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+}
+.run-now code {
+  margin-left: 4px;
+  font-size: 0.9em;
+}
+.run-path {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.run-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+.run-names div {
+  display: flex;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.run-names div[data-fresh] {
+  border-color: #c98f00;
+  background: color-mix(in srgb, #ffcf4a 34%, transparent);
+}
+.run-names dt,
+.run-names dd {
+  margin: 0;
+  padding: 3px 8px;
+}
+.run-names dt {
+  background: var(--shade);
+  color: var(--soft);
+}
+.run-names dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.run-calls {
+  color: var(--soft);
+}
+.run-replay .shapes {
+  margin-top: 12px;
+}

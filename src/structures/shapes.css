@@ -102,6 +102,35 @@
 .shapes [data-tone='gone'] > svg {
   color: var(--soft);
 }
+.shape-back {
+  fill: none;
+  stroke: #ffffffa8;
+  stroke-width: 1.5;
+}
+.shape-number {
+  font-weight: 700;
+}
+.shape-suit {
+  fill: #15171b;
+  font-size: 15px;
+}
+.shape-suit[data-red] {
+  fill: #c9302c;
+}
+.shape-rule {
+  fill: none;
+  stroke-width: 1;
+}
+.shape-bend {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.shape-bend[data-soft] {
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
 .shape-side {
   fill: var(--ink);
   font-size: 14px;
