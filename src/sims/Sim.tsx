@@ -1194,6 +1194,15 @@ const views: { [K in SimName]: View<K> } = {
   dsFairHand: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsFairHand)),
   dsBags: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsBags)),
   dsLoudest: made(() => import('../structures/sims/nearly.ts').then((m) => m.dsLoudest)),
+  dsWide: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsWide)),
+  dsSplit: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsSplit)),
+  dsLeaves: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsLeaves)),
+  dsPiles: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsPiles)),
+  dsVersions: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsVersions)),
+  dsSquares: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsSquares)),
+  dsKeys: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsKeys)),
+  dsWhich: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsWhich)),
+  dsOneDay: made(() => import('../structures/sims/cellar.ts').then((m) => m.dsOneDay)),
 }
 class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }

@@ -2022,6 +2022,19 @@ export const moves = {
   '2972 Pack the second bag':
     '256 > Take the scarf out > Take the glove out > Take the ball out > Put the hat in > Put the key in',
   '2973 Will K be caught?': 'in the meanest order > Counters=2 > Play > wait 7000',
+  '2974 Make the tree wide': 'a billion > Numbers in a drawer=180',
+  '2975 Fill it until it splits':
+    'A number from 1 to 99=50 > Put it in > A number from 1 to 99=70 > Put it in > A number from 1 to 99=90 > Put it in',
+  '2976 From here to there': 'Walk on to the next drawer > From=11 > To=41',
+  '2977 When do the piles get merged?': 'when two are the same size > Play > wait 7500',
+  '2978 Change it, and keep the old one':
+    'Move the hat to another shelf > Move the pen to another shelf > Move the lamp to another shelf > Look at version/1',
+  '2979 A city in squares': 'What’s near stop 3?',
+  '2980 How many keys?': 'one for each > Play > wait 7500',
+  '2981 Let another one win':
+    'Everything from one week=0 > Find one by its number=0 > Put one in=0 > Take the most urgent one=50 > Put one in=50 > Take the most urgent one=0',
+  '2982 Open the office':
+    'a hash table > Who’s been waiting longest? > a queue > What has to go first? > a heap > What came in this week? > a search tree > Names that begin with Um > a letter tree > Play > wait 5500',
 }
 // The simulators at the end of the interviews about agents and artificial intelligence
 export const interviews = {

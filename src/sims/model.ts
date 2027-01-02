@@ -1297,6 +1297,15 @@ export type Sims = {
   dsFairHand: {}
   dsBags: {}
   dsLoudest: {}
+  dsWide: {}
+  dsSplit: {}
+  dsLeaves: {}
+  dsPiles: {}
+  dsVersions: {}
+  dsSquares: {}
+  dsKeys: {}
+  dsWhich: {}
+  dsOneDay: {}
 }
 export type Sort = 'bubble' | 'insertion' | 'selection' | 'merge' | 'quick' | 'heap'
 export type Shape = 'mixed' | 'sorted' | 'nearly' | 'backward' | 'few'
@@ -8422,6 +8431,60 @@ export const sims: Record<SimName, { name: string; about: string; course: string
     about: 'Find the loudest caller with just a few counters',
     course: 'Data Structures',
     numbers: 'counters mean done found',
+  },
+  dsWide: {
+    name: 'Make the tree wide',
+    about: 'Choose how much fits into a drawer, and count the trips',
+    course: 'Data Structures',
+    numbers: 'things trips keys',
+  },
+  dsSplit: {
+    name: 'Fill it until it splits',
+    about: 'Put numbers into a B-tree and watch the drawers split',
+    course: 'Data Structures',
+    numbers: 'count floors room',
+  },
+  dsLeaves: {
+    name: 'From here to there',
+    about: 'Walk along the bottom of a B+ tree',
+    course: 'Data Structures',
+    numbers: 'found drawers walk',
+  },
+  dsPiles: {
+    name: 'When do the piles get merged?',
+    about: 'Choose how an LSM tree tidies up',
+    course: 'Data Structures',
+    numbers: 'things piles work',
+  },
+  dsVersions: {
+    name: 'Change it, and keep the old one',
+    about: 'Change a tree and go back to any older version',
+    course: 'Data Structures',
+    numbers: 'versions look nodes',
+  },
+  dsSquares: {
+    name: 'A city in squares',
+    about: 'Build tram stops, and find the ones close by with a quadtree',
+    course: 'Data Structures',
+    numbers: 'stops asked looked near',
+  },
+  dsKeys: {
+    name: 'How many keys?',
+    about: 'Share a shelf between up to eight people',
+    course: 'Data Structures',
+    numbers: 'people keys done minutes',
+  },
+  dsWhich: {
+    name: 'Let another one win',
+    about: 'Change what people ask, and see which structure is the cheapest',
+    course: 'Data Structures',
+    numbers: 'won heap',
+  },
+  dsOneDay: {
+    name: 'Open the office',
+    about: 'Choose a structure for each of five counters, and get through the day',
+    course: 'Data Structures',
+    numbers: 'hours waiting',
   },
 }
 // One shape for all simulators: with a thousand of them, a type for each one was too much for the

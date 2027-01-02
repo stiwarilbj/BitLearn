@@ -13,6 +13,7 @@ import stretch from './stretch.ts'
 import map from './map.ts'
 import groups from './groups.ts'
 import nearly from './nearly.ts'
+import cellar from './cellar.ts'
 
 export const tries: Record<number, [Page, Page]> = {
   ...where,
@@ -29,4 +30,5 @@ export const tries: Record<number, [Page, Page]> = {
   ...map,
   ...groups,
   ...nearly,
+  ...cellar,
 }

@@ -14,6 +14,7 @@ import stretch from './stretch.ts'
 import map from './map.ts'
 import groups from './groups.ts'
 import nearly from './nearly.ts'
+import cellar from './cellar.ts'
 
 export { terms } from './terms.ts'
 export const taught = withHands(
@@ -32,6 +33,7 @@ export const taught = withHands(
     ...map,
     ...groups,
     ...nearly,
+    ...cellar,
   },
   tries,
 )

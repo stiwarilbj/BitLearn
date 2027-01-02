@@ -140,4 +140,13 @@ export const terms: Record<string, string> = {
   'reservoir sampling': 'Keeping a fair choice of a stream without knowing how long it will be.',
   minhash:
     'The smallest hash number of a set. How often two sets agree on it tells you how alike they are.',
+  // Cellars, copies, and choices
+  page: 'The smallest piece that a disk or a database reads at once, usually 4, 8 or 16 KB.',
+  'b-tree':
+    'A search tree whose boxes hold hundreds of numbers. It’s very flat, so you need only a few trips to the disk.',
+  'lsm tree':
+    'New things are collected in memory, written down as sorted piles, and merged later. Writing is cheap, and reading has to look at a few piles.',
+  'persistent structure':
+    'A structure that keeps all of its old versions. A change makes new boxes and never touches an old one.',
+  quadtree: 'A tree for places on a map. Each square that gets too full is cut into four smaller ones.',
 }

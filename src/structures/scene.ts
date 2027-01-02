@@ -521,10 +521,23 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
     const long = longest(part.nodes)
     // The lines leave in all directions, so the small text goes inside.
     const inner = part.nodes.some((p) => p.sub)
-    const w = Math.max(
+    let w = Math.max(
       long > 2 ? Math.min(92, width(long, 13)) : 34,
       inner ? longest(part.nodes.map((p) => ({ text: p.sub ?? '' }))) * 6 + 12 : 0,
     )
+    // One long name can’t push its neighbors into each other.
+    const own = (i: number) => Math.max(34, width(longest([part.nodes[i]]), 13))
+    const crowded =
+      placed &&
+      !inner &&
+      part.nodes.some((_, i) =>
+        part.nodes.some(
+          (_, k) =>
+            k > i && ys[k] === ys[i] && (Math.abs(xs[k] - xs[i]) / (x1 - x0)) * (W - w - 12) < w + 8,
+        ),
+      )
+    if (crowded)
+      w = Math.max(...part.nodes.flatMap((_, i) => (xs[i] === x0 || xs[i] === x1 ? [own(i)] : [])))
     const tags = part.marks?.length ? 18 : 0
     const pos = (i: number) =>
       placed
@@ -540,7 +553,7 @@ function place(part: Part, top: number, id: (s: string | number) => string, out:
       out.boxes.push({
         key: id(p.id),
         ...pos(i),
-        w,
+        w: crowded ? own(i) : w,
         h: inner ? 42 : long > 2 ? 28 : 34,
         text: p.text,
         sub: p.sub,
