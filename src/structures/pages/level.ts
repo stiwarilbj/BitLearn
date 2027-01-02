@@ -481,7 +481,7 @@ So look at *two* above you. If all three stand in a line, turn the upper one fir
     ],
     [
       page(
-        'The catch',
+        'A tree that changes when you look',
         `Something’s odd about this tree: *looking* changes it. If two people look at the same time, they both turn strings, and they’ll get in each other’s way. All other trees can be read by a thousand people at once.
 
 And a single question can be slow. Only on average over many, it’s as good as a balanced tree. That’s been proven, by the way.`,

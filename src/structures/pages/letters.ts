@@ -425,7 +425,7 @@ Reading the whole text for each snippet would take years. With sorted endings, i
         shape(slots('3=ACGT|2=CACGT|4=CGT|1=GCACGT|5=GT|6=T|0=TGCACGT'), 'Snippets, sorted'),
       ),
       page(
-        'The catch',
+        'Made for texts that stay as they are',
         `The list only works for *this* text. If you change one letter in the middle, all endings before it are different, and you can sort again.
 
 So it’s for texts that stay as they are: books, genomes, old letters. For a text that somebody’s still writing, you need something else. That’s what comes next.`,

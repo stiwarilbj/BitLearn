@@ -70,7 +70,7 @@ function askEach() {
 }
 function walkOnce() {
   let sum = 0
-  for (let here = first; here; here = here.next, steps++) sum += here.number
+  for (let at = first; at; at = at.next, steps++) sum += at.number
   return sum
 }
 console.log('sum:', askEach())          // try walkOnce()

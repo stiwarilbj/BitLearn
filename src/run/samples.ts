@@ -8,6 +8,7 @@ import {
   js,
   minnow,
   python,
+  shapes,
   shell,
   sql,
   threads,
@@ -337,6 +338,33 @@ delay(20, 40)`,
       'Server A saves two songs and sends a copy to the others. Let C crash only after 200 ms, when it has both.',
       'crash("C", at=50)  # try at=200 ~> crash("C", at=200)',
       'C: copy Moon River',
+    ),
+  ],
+  [
+    'A tree that grows while you watch',
+    shapes(
+      `
+class Node:
+    def __init__(self, number):
+        self.number = number
+        self.left = self.right = None
+
+def put(node, number):
+    if node is None:
+        return Node(number)
+    if number < node.number:
+        node.left = put(node.left, number)
+    else:
+        node.right = put(node.right, number)
+    return node
+
+tree = None
+for number in [10, 20, 30, 40, 50, 60, 70]:  # change the order
+    tree = put(tree, number)
+    show(tree)`,
+      'Numbers in order make a long chain. Start with 40, then 20 and 60, and it turns into a wide tree.',
+      '[10, 20, 30, 40, 50, 60, 70] ~> [40, 20, 60, 10, 30, 50, 70]',
+      '(40 (20 10 30) (60 50 70))',
     ),
   ],
 ]

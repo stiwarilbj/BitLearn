@@ -75,7 +75,7 @@ export function care(
     return { a: r.a, work: r.swaps + 1 }
   }
   const out = Math.min(...a)
-  if (way === 'pile') return { a: a.filter((x) => x !== out), work: a.length, out }
+  if (way === 'pile') return { a: a.filter((_, i) => i !== a.indexOf(out)), work: a.length, out }
   if (way === 'sorted') return { a: a.slice(1), work: 1, out }
   const last = a.at(-1)!
   const rest = a.slice(0, -1)

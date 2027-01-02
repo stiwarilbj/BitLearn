@@ -605,7 +605,7 @@ Fewer requests for memory, everything close together, and still two knots to cha
         ),
       ),
       page(
-        'What you take along from this unit',
+        'What string can do, and what it can’t',
         `String gives you freedom: nothing has to move, and everything can be rearranged. It costs you trips to memory, and the ability to jump to a place.
 
 In the next unit, you’ll use both, shelf and string, for the two most ordinary things in the world: a pile and a line.`,

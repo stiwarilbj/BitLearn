@@ -19,7 +19,9 @@ const programs = shelves.flatMap(({ course, taught }) =>
 const queries = (course) =>
   course.lessons.flatMap((l) => pagesOf(taught[l.id])).filter((p) => p.show?.database === 'sql').length
 // These start with an error on purpose. Fixing it is the task.
-const broken = [403, 434, 815, 1041, 1728, 1737, 1743, 1747, 1752, 1753, 1754, 1820, 1822, 1970]
+const broken = [
+  403, 434, 815, 1041, 1728, 1737, 1743, 1747, 1752, 1753, 1754, 1820, 1822, 1970, 2867, 2888,
+]
 const text = (lang, code, before) => run({ lang, code, before }).then(printed)
 const c = (body, top = '') =>
   text(

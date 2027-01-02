@@ -540,7 +540,7 @@ When you compare, look at the numbers first. If they’re different, the names a
     ],
     [
       page(
-        'What you take along from this unit',
+        'When to take lockers, and when not to',
         `If you only ever ask for the exact name, take lockers. Nothing’s quicker. If you need “the next one”, “the smallest” or “everything from A to C”, they can’t help you, and you’ll want the trees from unit 7.
 
 But first, a whole unit about what you can *do* with lockers.`,

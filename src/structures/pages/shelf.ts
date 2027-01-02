@@ -153,7 +153,7 @@ A computer moves things surprisingly fast, because they lie side by side: a few 
 
 The remedy is often simple: add at the end, and turn everything around once when you’re done.`,
         race(
-          'At the end, then turn:200|Always at the front:5000',
+          'Add, then turn:200|Always at the front:5000',
           'thousand moves',
           'For 100,000 tags, the real gap is 25,000 times. It wouldn’t fit on this page.',
         ),
@@ -237,7 +237,7 @@ Write down the *place* instead, “number 3”. That stays true after the move.`
 
 If you know from the start how many things are coming, say so. \`reserve\` in C++ and \`make([]int, 0, 1000)\` in Go build the right shelf at once, and nobody has to move.`,
         table(
-          'Language|Growth\nPython list|about 1/8 more\nJava ArrayList|1/2 more\nC++ vector|×2 or ×1.5\nGo slice|×2 when small, 1/4 when large',
+          'Language,A new shelf is/Python list,an eighth larger/Java ArrayList,half as large again/C++ vector,1.5 or 2 times as large/Go slice,2 times; later a quarter more',
         ),
       ),
     ],
